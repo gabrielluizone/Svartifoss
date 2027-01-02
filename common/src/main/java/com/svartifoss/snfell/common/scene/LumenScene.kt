@@ -93,12 +93,14 @@ internal object LumenScene : Scene() {
             }
             if (!now.isMessage) {
                 pen.pausedMark(CENTER, COVER_Y, 15f, shown = 1f - now.flow)
+                if (!now.showHeard) return
                 val reach = LINE * now.heard.coerceIn(.01f, 1f)
                 canvas.drawLine(CENTER - LINE, LINE_Y, CENTER + LINE, LINE_Y, pen.stroke(faded(WHITE, .12f), 1f))
-                canvas.drawLine(CENTER - reach, LINE_Y, CENTER + reach, LINE_Y, pen.stroke(faded(light, .85f), 1.4f, round = true))
+                canvas.drawLine(CENTER - reach, LINE_Y, CENTER + reach, LINE_Y,
+                        pen.stroke(now.lit(faded(light, .85f)), 1.4f, round = true))
                 if (now.details) {
-                    pen.glow(CENTER - reach, LINE_Y, 7f, light, .6f)
-                    pen.glow(CENTER + reach, LINE_Y, 7f, light, .6f)
+                    pen.glow(CENTER - reach, LINE_Y, 7f, now.lit(light), .6f)
+                    pen.glow(CENTER + reach, LINE_Y, 7f, now.lit(light), .6f)
                 }
             }
         }
@@ -138,7 +140,7 @@ internal object LumenScene : Scene() {
             pen.clock(it, CENTER, 104f, Lettering(SceneFont(now.clockFamily, weight = 300), 34f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 172f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.55f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 172f, Lettering(SceneFont(now.titleFamily), 13f), now.titleInk, 150f, min = 12f)
         }
     }
 }

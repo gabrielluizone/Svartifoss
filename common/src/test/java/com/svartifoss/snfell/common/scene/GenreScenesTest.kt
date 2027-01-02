@@ -37,9 +37,7 @@ class GenreScenesTest {
             assertTrue(key, face.dressed)
             assertTrue(key, face.grounded)
             assertTrue(key, face.hasCoverWindow)
-            assertFalse(key, face.coversGlass)
             assertTrue(key, face.drawsCover)
-            assertTrue(key, face.fixed.isEmpty())
         }
     }
 

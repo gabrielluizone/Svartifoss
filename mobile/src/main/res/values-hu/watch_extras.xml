@@ -37,6 +37,7 @@
         <item>Egész nap</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
+        <item>@string/aod_shift_system</item>
         <item>Enyhe</item>
         <item>Normál</item>
         <item>Széles</item>

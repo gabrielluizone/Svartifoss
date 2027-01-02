@@ -94,7 +94,6 @@
     <string name="tutorial_quick_panel_title">Panel szybkich akcji</string>
     <string name="tutorial_quick_panel_desc">Dwukrotnie dotknij środka ekranu odtwarzania, aby otworzyć panel z czterema miejscami — trzema okrągłymi przyciskami i jednym szerokim wierszem pod nimi. Jeśli ich nie zmienisz, miejsca odzwierciedlają przyciski z powiadomienia aplikacji odtwarzającej, więc otrzymujesz jej prawdziwe sterowanie polubieniem, losowaniem i powtarzaniem. Przypisz dowolną akcję do miejsca albo ustaw „Brak”, aby je ukryć, w sekcji Akcje na telefonie.</string>
     <string name="tutorial_gestures_title">Pojedyncze, podwójne i długie naciśnięcie</string>
-    <string name="tutorial_gestures_desc">Każda z czterech stref krawędzi obsługuje oddzielne akcje pojedynczego, podwójnego i długiego naciśnięcia. Pojedyncze dotknięcie środka również można skonfigurować; podwójne zawsze otwiera Szybkie akcje, a długie otwiera wybór tarczy, kolejkę lub nie robi nic, zgodnie z Ustawienia → Zachowanie.</string>
 
     <string name="tutorial_buttons_title">Przyciski fizyczne</string>
     <string name="tutorial_buttons_desc">Jeśli zegarek ma przyciski boczne, możesz przypisać do nich akcje pojedynczego, podwójnego i długiego naciśnięcia. Działają nawet przy wyłączonym ekranie.</string>
@@ -443,20 +442,6 @@
     <string name="quick_panel_default_repeat">Powtarzaj</string>
     <string name="quick_panel_default_up_next">Następne</string>
     <string name="setting_wear_center_long_press">Długie przytrzymanie środka</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Zmień tarczę zegarka</item>
-        <item>Otwórz kolejkę</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Nic</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Układ bazowy</string>
     <string name="setting_wear_screen_face_description">Wybierz strukturę używaną przez ten motyw. Zapisane motywy mogą łączyć ten układ z własną czcionką, kolorami, rozmyciem, cieniowaniem, AOD i panelami.</string>
     <string name="setting_wear_show_track_title">Pokaż tytuł utworu</string>

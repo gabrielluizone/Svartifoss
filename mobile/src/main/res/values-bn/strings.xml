@@ -94,7 +94,6 @@
     <string name="tutorial_quick_panel_title">কুইক অ্যাকশন প্যানেল</string>
     <string name="tutorial_quick_panel_desc">নাও-প্লেয়িং স্ক্রিনের মাঝখানে ডাবল-ট্যাপ করলে চারটি স্লটের প্যানেল খুলবে—তিনটি গোল বাটন এবং নিচে একটি চওড়া সারি। কিছু না বদলালে স্লটগুলো প্লেয়িং অ্যাপের নিজস্ব নোটিফিকেশনের বাটন অনুকরণ করে, তাই তার আসল লাইক, শাফল ও রিপিট নিয়ন্ত্রণ পাবেন। ফোনের অ্যাকশন বিভাগে কোনো স্লটে যেকোনো অ্যাকশন দিন, বা লুকাতে \"কিছু নয়\" সেট করুন।</string>
     <string name="tutorial_gestures_title">একবার, দুবার ও দীর্ঘক্ষণ চাপ</string>
-    <string name="tutorial_gestures_desc">চারটি প্রান্তের অঞ্চলেই একবার, দুবার ও দীর্ঘক্ষণ চাপের জন্য আলাদা অ্যাকশন থাকে। মাঝখানে একবার ট্যাপও কনফিগার করা যায়; ডাবল-ট্যাপ সবসময় কুইক অ্যাকশন খুলবে, আর দীর্ঘক্ষণ চাপ সেটিংস → আচরণ অনুযায়ী ফেস পিকার, কিউ বা কিছুই না খুলবে।</string>
 
     <string name="tutorial_buttons_title">ফিজিক্যাল বাটন</string>
     <string name="tutorial_buttons_desc">আপনার ঘড়িতে সাইড বাটন থাকলে সেগুলোতেও একবার, দুবার ও দীর্ঘক্ষণ চাপের অ্যাকশন নির্ধারণ করতে পারবেন। স্ক্রিন বন্ধ থাকলেও এগুলো কাজ করে।</string>
@@ -441,20 +440,6 @@
     <string name="quick_panel_default_repeat">রিপিট</string>
     <string name="quick_panel_default_up_next">পরবর্তী</string>
     <string name="setting_wear_center_long_press">মাঝখানে দীর্ঘ-চাপ</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>ওয়াচ ফেস পরিবর্তন করুন</item>
-        <item>কিউ খুলুন</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>কিছুই নয়</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">বেস লেআউট</string>
     <string name="setting_wear_screen_face_description">এই থিম যে কাঠামো ব্যবহার করবে তা বেছে নিন। সংরক্ষিত থিম এই লেআউটের সাথে নিজস্ব ফন্ট, রং, ব্লার, শেডিং, AOD ও প্যানেল মিলিয়ে নিতে পারে।</string>
     <string name="setting_wear_show_track_title">গানের নাম দেখান</string>

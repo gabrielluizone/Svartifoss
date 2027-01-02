@@ -79,7 +79,7 @@ internal object InstantScene : Scene() {
             val top = CENTER_Y - TALL / 2f + EDGE
             // A stream has no start to count from, so its photo is there at once. So is one that was
             // on top before.
-            val done = empty || card?.returned == true || (card?.live ?: (now.progress == null))
+            val done = empty || !now.showHeard || card?.returned == true || (card?.live ?: (now.progress == null))
             val dark = if (done) 0f else (1f - developed(card?.positionMs ?: now.positionMs)) * (card?.shows ?: 1f)
             if (dark > 0f) {
                 canvas.drawRect(left, top, left + PHOTO, top + PHOTO, pen.fill(faded(0xFF26241E.toInt(), dark * .92f)))
@@ -156,13 +156,17 @@ internal object InstantScene : Scene() {
         val canvas = pen.canvas
         canvas.drawRect(CENTER - WIDE / 2f, CENTER_Y - TALL / 2f, CENTER + WIDE / 2f, CENTER_Y + TALL / 2f,
                 pen.stroke(now.ink(.45f), 1f))
+        pen.reaches(CENTER_Y + TALL / 2f)
         val top = CENTER_Y - TALL / 2f + EDGE
         canvas.drawRect(CENTER - PHOTO / 2f, top, CENTER + PHOTO / 2f, top + PHOTO, pen.stroke(now.ink(.2f), 1f))
+        if (now.showProgress && !now.isMessage) {
+            pen.heardLine(CENTER - PHOTO / 2f, CENTER + PHOTO / 2f, top + PHOTO, now.heard, now.ink(.7f), 1.4f)
+        }
         now.clock?.let {
             pen.clock(it, CENTER, top + PHOTO / 2f + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.88f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, top + PHOTO + 22f, Lettering(SceneFont(now.titleFamily), 15f), now.ink(.6f),
+            pen.line(now.title, CENTER, top + PHOTO + 22f, Lettering(SceneFont(now.titleFamily), 15f), now.titleInk,
                     WIDE - 14f, min = 12f)
         }
     }

@@ -94,7 +94,6 @@
     <string name="tutorial_quick_panel_title">빠른 동작 패널</string>
     <string name="tutorial_quick_panel_desc">현재 재생 화면 가운데를 두 번 탭하면 4개 슬롯(원형 버튼 3개와 그 아래 넓은 행 1개)이 있는 패널이 열립니다. 그대로 두면 슬롯은 재생 앱이 자체 알림에 표시하는 버튼을 반영하므로 실제 좋아요, 셔플, 반복 컨트롤을 사용할 수 있습니다. 휴대전화의 동작에서 슬롯에 원하는 동작을 지정하거나 \"없음\"으로 설정해 숨길 수 있습니다.</string>
     <string name="tutorial_gestures_title">한 번, 두 번 &amp; 길게 누르기</string>
-    <string name="tutorial_gestures_desc">네 개의 가장자리 영역은 각각 한 번, 두 번, 길게 누르기 동작을 따로 지원합니다. 가운데의 한 번 탭도 설정할 수 있으며, 두 번 탭은 항상 빠른 동작을 열고 길게 누르기는 설정 → 동작에 따라 페이스 선택기, 대기열 또는 아무 동작 없음으로 설정됩니다.</string>
 
     <string name="tutorial_buttons_title">물리 버튼</string>
     <string name="tutorial_buttons_desc">시계에 측면 버튼이 있다면 한 번, 두 번, 길게 누르기 동작도 지정할 수 있습니다. 화면이 꺼져 있어도 계속 작동합니다.</string>
@@ -440,20 +439,6 @@
     <string name="quick_panel_default_repeat">반복</string>
     <string name="quick_panel_default_up_next">다음 항목</string>
     <string name="setting_wear_center_long_press">가운데 길게 누르기</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>시계 화면 변경</item>
-        <item>대기열 열기</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>없음</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">기본 레이아웃</string>
     <string name="setting_wear_screen_face_description">이 테마에서 사용할 구조를 선택합니다. 저장된 테마는 이 레이아웃에 자체 글꼴, 색상, 흐림, 음영, AOD 및 패널을 조합할 수 있습니다.</string>
     <string name="setting_wear_show_track_title">노래 제목 표시</string>

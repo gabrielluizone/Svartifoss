@@ -1,11 +1,15 @@
 package com.svartifoss.snfell.view.watchface
 
 import com.svartifoss.snfell.common.CoverCut
-import com.svartifoss.snfell.common.scene.SceneLine
 import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.common.FaceElements
+import com.svartifoss.snfell.common.AodTransportRow
 import com.svartifoss.snfell.common.AlbumArtSource
-
+import com.svartifoss.snfell.common.AccentFloorStyle
+import com.svartifoss.snfell.common.BackgroundLayer
+import com.svartifoss.snfell.common.BackgroundLayerColor
+import com.svartifoss.snfell.common.BackgroundLayerStack
+import com.svartifoss.snfell.common.PlayerShadingStyle
 import com.svartifoss.snfell.common.MiniButtonPlacement
 import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.MiscPreferences
@@ -117,6 +121,22 @@ internal object WatchSearchTargetResolver {
     private fun isTrackTimeRow(key: String): Boolean =
             key == "wear_track_time_mode" || key.startsWith("wear_track_time_font")
 
+    /** The washes of [face]'s background, as far as they say whether its cover can be seen. */
+    private fun washOf(face: String, readString: (String, String) -> String): List<BackgroundLayer> =
+            BackgroundLayerStack.parse(readString(MiscPreferences.WEAR_BACKGROUND_LAYERS.key, ""))
+                    ?: BackgroundLayerStack.implicitStack(
+                            background = PlayerBackgroundStyle.fromPreference(readString(
+                                    MiscPreferences.ALBUM_ART_STYLE.key, MiscPreferences.ALBUM_ART_STYLE.defaultValue)),
+                            dimEnabled = false,
+                            dimPercent = MiscPreferences.ALBUM_ART_DIM_STRENGTH.defaultValue,
+                            shading = PlayerShadingStyle.fromPreference(readString(
+                                    MiscPreferences.WEAR_PLAYER_SHADING_STYLE.key,
+                                    MiscPreferences.WEAR_PLAYER_SHADING_STYLE.defaultValue)),
+                            shadingColor = BackgroundLayerColor.DEFAULT,
+                            floor = AccentFloorStyle.OFF,
+                            floorColor = BackgroundLayerColor.DEFAULT,
+                            baseWashDrawn = face !in BackgroundLayerStack.SELF_BACKDROP_FACES)
+
     fun resolve(
             section: String,
             key: String,
@@ -128,10 +148,10 @@ internal object WatchSearchTargetResolver {
         fun redirect(targetSection: String, targetKey: String) =
                 Target(targetSection, targetKey, redirected = true)
 
-        // Text that is a piece of the drawing takes no font, size or effect there, so the page does
-        // not offer them - see FaceElements.isPictured.
+        // A text may have no room for more lines or for space between its letters, and the page does
+        // not offer those - see FaceElements.linesCanBeChosen. Note's artist leads to the title below.
         val drawn = TypographyEditorModel.specFor(key)
-        if (drawn != null && TypographyEditorModel.isPictured(drawn.target, face) &&
+        if (drawn != null && !(face == "note" && drawn.target == TypographyTarget.ARTIST) &&
                 !TypographyEditorModel.appliesToFace(drawn.target, drawn.control, face)) {
             return redirect(WatchFacePrefsFragment.SECTION_STYLE, "wear_screen_face")
         }
@@ -143,13 +163,12 @@ internal object WatchSearchTargetResolver {
         }
         // Before the switch check below: on a face with no mark at all the switch is not offered
         // either, so pointing at it would point at nothing - see FaceElements.
-        if (key == "wear_track_time_mode" && FaceElements.isFixed(face, SceneLine.Part.TIME) ||
-                key == "wear_track_time_count" && !FaceElements.countsTrackTime(face)) {
+        if (key == "wear_track_time_count" && !FaceElements.countsTrackTime(face)) {
             return redirect(WatchFacePrefsFragment.SECTION_STYLE, "wear_screen_face")
         }
         if (key in sourceIconRows && !FaceElements.drawsSourceIcon(face) ||
                 isTrackTimeRow(key) && !FaceElements.drawsTrackTime(face) ||
-                key.startsWith("wear_clock_") && !FaceElements.writesClock(face) ||
+                (key.startsWith("wear_clock_font") || key == "wear_clock_opacity") && !FaceElements.writesClock(face) ||
                 key == "wear_show_up_next_pill" && !FaceElements.drawsUpNextPill(face)) {
             return redirect(WatchFacePrefsFragment.SECTION_STYLE, "wear_screen_face")
         }
@@ -240,11 +259,17 @@ internal object WatchSearchTargetResolver {
                     MiscPreferences.WEAR_MINI_BUTTONS_MODE.key)
         }
 
+        // A layout's own ground hides the background and how far it is blurred.
+        val ground = readBoolean(
+                MiscPreferences.WEAR_SCENE_GROUND.key, MiscPreferences.WEAR_SCENE_GROUND.defaultValue)
+        if (key == MiscPreferences.ALBUM_ART_BLUR_RADIUS.key && FaceElements.groundCovers(face, ground)) {
+            return redirect(WatchFacePrefsFragment.SECTION_STYLE, MiscPreferences.WEAR_SCENE_GROUND.key)
+        }
         // No cover on screen, no filter - see FaceElements.artworkFilterApplies.
         if (key == MiscPreferences.ALBUM_ART_FILTER.key &&
                 !FaceElements.artworkFilterApplies(face, readString(
                         MiscPreferences.ALBUM_ART_STYLE.key,
-                        MiscPreferences.ALBUM_ART_STYLE.defaultValue))) {
+                        MiscPreferences.ALBUM_ART_STYLE.defaultValue), ground, washOf(face, readString))) {
             return redirect(WatchFacePrefsFragment.SECTION_BACKGROUND,
                     MiscPreferences.ALBUM_ART_STYLE.key)
         }
@@ -337,9 +362,20 @@ internal object WatchSearchTargetResolver {
                 !AodEditorModel.appliesToStyle(styleGatedAod.control, effectiveAod)) {
             return redirect(WatchFacePrefsFragment.SECTION_AOD, "wear_aod_style")
         }
+        if (key in setOf("wear_aod_show_date", "wear_aod_show_battery") &&
+                !readBoolean("wear_aod_show_clock", true)) {
+            return redirect(WatchFacePrefsFragment.SECTION_AOD, "wear_aod_show_clock")
+        }
         if (key == "wear_aod_show_progress" && AodEditorModel.progressNeedsTransport(effectiveAod) &&
                 !readBoolean("wear_aod_show_transport", true)) {
             return redirect(WatchFacePrefsFragment.SECTION_AOD, "wear_aod_show_transport")
+        }
+        // The mini buttons have the place of the playback buttons on a style that has none of its own.
+        if (key == "wear_aod_show_transport" && !AodTransportRow.countsWithMiniButtons(effectiveAod) &&
+                readBoolean(MiscPreferences.WEAR_AOD_SHOW_MINI_BUTTONS.key, false) &&
+                AodEditorModel.hasMiniButtons(readString(MiscPreferences.WEAR_MINI_BUTTONS_MODE.key,
+                        MiscPreferences.WEAR_MINI_BUTTONS_MODE.defaultValue))) {
+            return redirect(WatchFacePrefsFragment.SECTION_AOD, MiscPreferences.WEAR_AOD_SHOW_MINI_BUTTONS.key)
         }
         // They are the theme's own, so there has to be a row of them first.
         if (key == MiscPreferences.WEAR_AOD_SHOW_MINI_BUTTONS.key && !AodEditorModel.hasMiniButtons(

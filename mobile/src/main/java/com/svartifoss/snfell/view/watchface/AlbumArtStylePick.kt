@@ -47,7 +47,7 @@ internal object AlbumArtStylePick {
             val shadingColor: BackgroundLayerColor,
             val floor: AccentFloorStyle,
             val floorColor: BackgroundLayerColor,
-            /** False for a layout that paints its own backdrop, where no wash reaches the screen. */
+            /** False for a layout that shows the plain cover until a wash is picked for it: Split. */
             val baseWashDrawn: Boolean
     ) {
         fun implicitFor(style: PlayerBackgroundStyle): List<BackgroundLayer> =
@@ -75,7 +75,6 @@ internal object AlbumArtStylePick {
             newStyle: String,
             legacy: LegacyBackground
     ): String? {
-        if (!legacy.baseWashDrawn) return null
         val picked = PlayerBackgroundStyle.fromPreference(newStyle)
         val previous = PlayerBackgroundStyle.fromPreference(oldStyle)
         val stored = BackgroundLayerStack.parse(storedRaw)

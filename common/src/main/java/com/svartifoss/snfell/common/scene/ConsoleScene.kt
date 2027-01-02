@@ -56,7 +56,7 @@ internal object ConsoleScene : Scene() {
                 filled = cells
                 written = bar(cells)
             }
-            pen.text(written, LEFT - 2f, BAR_Y, letters.sized(16f), ink, Paint.Align.LEFT)
+            if (now.showHeard) pen.text(written, LEFT - 2f, BAR_Y, letters.sized(16f), now.lit(ink), Paint.Align.LEFT)
             val shown = !now.playing || !now.decorated || (now.seconds * 2f).toInt() % 2 == 0
             pen.text(if (now.playing) "\$" else "\$ paused", LEFT + 26f, CURSOR_Y, letters, ink, Paint.Align.LEFT)
             if (shown) {
@@ -124,7 +124,7 @@ internal object ConsoleScene : Scene() {
             pen.clock(it, CENTER, 118f, Lettering(SceneFont(now.clockFamily), 52f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line("> " + now.title, CENTER, 146f, Lettering(SceneFont(now.titleFamily), 16f), now.ink(.5f), 160f, min = 12f)
+            pen.line("> " + now.title, CENTER, 146f, Lettering(SceneFont(now.titleFamily), 16f), now.titleInk, 160f, min = 12f)
         }
         if (now.showProgress && !now.isMessage) {
             pen.text(bar((now.heard.coerceIn(0f, 1f) * BAR).roundToInt()), CENTER, 170f,

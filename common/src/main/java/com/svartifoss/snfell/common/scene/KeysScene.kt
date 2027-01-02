@@ -88,10 +88,10 @@ internal object KeysScene : Scene() {
                 val pressed = down[(KEYS + key).coerceAtMost(down.size - 1)]
                 canvas.drawPath(path, pen.fill(if (pressed > 0f) mix(ebony, deep, .8f * pressed) else ebony))
             }
-            canvas.drawArc(arc, TO, FROM - TO, false, pen.stroke(faded(WHITE, .12f), 1.2f))
-            if (!now.isMessage) {
+            if (now.showHeard) canvas.drawArc(arc, TO, FROM - TO, false, pen.stroke(faded(WHITE, .12f), 1.2f))
+            if (!now.isMessage && now.showHeard) {
                 val at = FROM + (TO - FROM) * now.heard.coerceIn(.004f, 1f)
-                canvas.drawArc(arc, at, FROM - at, false, pen.stroke(line, 1.6f))
+                canvas.drawArc(arc, at, FROM - at, false, pen.stroke(now.lit(line), 1.6f))
             }
             if (now.details) canvas.drawPath(shadow, pen.fill(faded(BLACK, .45f)))
             disc.draw(pen, cover, CENTER, COVER_Y, heard = now.moonHeard)
@@ -142,15 +142,13 @@ internal object KeysScene : Scene() {
                     pen.stroke(now.ink(.18f), .6f))
         }
         if (now.showProgress && !now.isMessage) {
-            val at = FROM + (TO - FROM) * now.heard.coerceIn(.01f, 1f)
-            canvas.drawArc(CENTER - INNER + 4f, CENTER - INNER + 4f, CENTER + INNER - 4f, CENTER + INNER - 4f, at, FROM - at,
-                    false, pen.stroke(now.ink(.55f), 1.2f))
+            pen.heardArc(CENTER, CENTER, INNER - 4f, now.heard, now.ink(.55f), 1.2f, from = FROM, sweep = TO - FROM)
         }
         now.clock?.let {
             pen.clock(it, CENTER, 84f, Lettering(SceneFont(now.clockFamily), 32f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 130f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.5f), 140f, min = 12f)
+            pen.line(now.title, CENTER, 130f, Lettering(SceneFont(now.titleFamily), 13f), now.titleInk, 140f, min = 12f)
         }
     }
 }

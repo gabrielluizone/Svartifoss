@@ -92,10 +92,10 @@ internal object HoarfrostScene : Scene() {
                 canvas.restore()
                 canvas.drawPath(spikes, pen.stroke(faded(snow, .45f), .6f))
             }
-            if (!now.isMessage) {
+            if (!now.isMessage && now.showHeard) {
                 val end = lerp(left, right, now.heard.coerceIn(.004f, 1f))
                 canvas.drawLine(left, HORIZON, right, HORIZON, pen.stroke(faded(snow, .12f), .8f))
-                canvas.drawLine(left, HORIZON, end, HORIZON, pen.stroke(faded(snow, .75f), 1f))
+                canvas.drawLine(left, HORIZON, end, HORIZON, pen.stroke(now.lit(faded(snow, .75f)), 1f))
                 var x = left + 8f
                 while (x < end) {
                     for (arm in 0 until 3) {
@@ -103,7 +103,7 @@ internal object HoarfrostScene : Scene() {
                         crystal.rewind()
                         crystal.moveTo(x - cos(angle) * 2.2f, HORIZON - sin(angle) * 2.2f)
                         crystal.lineTo(x + cos(angle) * 2.2f, HORIZON + sin(angle) * 2.2f)
-                        canvas.drawPath(crystal, pen.stroke(faded(snow, .6f), .5f))
+                        canvas.drawPath(crystal, pen.stroke(now.lit(faded(snow, .6f)), .5f))
                     }
                     x += 14f
                 }
@@ -163,13 +163,13 @@ internal object HoarfrostScene : Scene() {
         val canvas = pen.canvas
         canvas.drawCircle(CENTER, COVER_Y, COVER, pen.stroke(now.ink(.16f), 1f))
         if (now.showProgress && !now.isMessage) {
-            canvas.drawLine(left, HORIZON, lerp(left, right, now.heard.coerceIn(0f, 1f)), HORIZON, pen.stroke(now.ink(.5f), 1f))
+            pen.heardLine(left, right, HORIZON, now.heard, now.ink(.55f), 1.2f)
         }
         now.clock?.let {
             pen.clock(it, CENTER, COVER_Y + 12f, Lettering(SceneFont(now.clockFamily), 32f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 172f, Lettering(SceneFont(now.titleFamily), 12f, tracking = 2.5f), now.ink(.5f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 172f, Lettering(SceneFont(now.titleFamily), 12f, tracking = 2.5f), now.titleInk, 150f, min = 12f)
         }
     }
 }

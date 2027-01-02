@@ -116,7 +116,8 @@ internal object SpectrumScene : Scene() {
                 }
                 canvas.restore()
             }
-            if (now.isMessage) return
+            if (now.isMessage || !now.showHeard) return
+            val line = now.lit(line)
             canvas.drawLine(LEFT, FLOOR + .6f, LEFT + WIDE, FLOOR + .6f,
                     pen.stroke(faded(line, .25f), .9f, round = true))
             canvas.drawLine(LEFT, FLOOR + .6f, end, FLOOR + .6f, pen.stroke(line, 1.3f, round = true))
@@ -215,10 +216,10 @@ internal object SpectrumScene : Scene() {
                     pen.stroke(now.ink(if (x + BAR / 2f <= end) .7f else .2f), 1f))
         }
         now.clock?.let {
-            pen.text(it, CENTER, 96f, Lettering(SceneFont(now.clockFamily, 400), 42f), now.ink(.9f))
+            pen.clock(it, CENTER, 96f, Lettering(SceneFont(now.clockFamily, 400), 42f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 170f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.62f), 148f,
+            pen.line(now.title, CENTER, 170f, Lettering(SceneFont(now.titleFamily), 13f), now.titleInk, 148f,
                     min = 12f)
         }
     }

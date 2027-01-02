@@ -56,8 +56,9 @@ internal object EightOhEightScene : Scene() {
                 pen.glow(CENTER + sin(puff * 2.1f + now.seconds * .3f) * 50f, 230f - rise * 70f, 30f, smoke,
                         .12f * (1f - rise) * (.4f + .6f * now.flow))
             }
-            canvas.drawArc(ring, 0f, 360f, false, pen.stroke(faded(red, .15f), 3f))
-            if (!now.isMessage) {
+            val red = now.lit(red)
+            if (now.showHeard) canvas.drawArc(ring, 0f, 360f, false, pen.stroke(faded(red, .15f), 3f))
+            if (!now.isMessage && now.showHeard) {
                 val heard = now.heard.coerceIn(.005f, 1f)
                 canvas.drawArc(ring, -90f, 360f * heard, false, pen.stroke(red, 3f, round = true))
                 if (now.details) {
@@ -128,14 +129,13 @@ internal object EightOhEightScene : Scene() {
         val canvas = pen.canvas
         canvas.drawCircle(CENTER, CONE_Y, EDGE, pen.stroke(now.ink(.12f), 1f))
         if (now.showProgress && !now.isMessage) {
-            canvas.drawArc(CENTER - RING, CONE_Y - RING, CENTER + RING, CONE_Y + RING, -90f,
-                    360f * now.heard.coerceIn(.01f, 1f), false, pen.stroke(now.ink(.55f), 1.6f, round = true))
+            pen.heardArc(CENTER, CONE_Y, RING, now.heard, now.ink(.55f), 1.6f)
         }
         now.clock?.let {
             pen.clock(it, CENTER, CONE_Y + 10f, Lettering(SceneFont(now.clockFamily), 26f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 180f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 180f, Lettering(SceneFont(now.titleFamily), 12f), now.titleInk, 150f, min = 12f)
         }
     }
 }

@@ -296,7 +296,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     cookieSize = metrics.cookie,
                     ringStroke = metrics.ringStroke,
                     colors = colors,
-                    ringColor = Color(if (sheet == null) ground.ring(state.progressColor) else colors.ring),
+                    ringColor = if (sheet == null) state.ringColor() else Color(colors.ring),
                     ringRest = Color(if (sheet == null) ground.ringRest(.30f) else colors.ringRest),
                     iconAlpha = expressiveIconAlpha,
                     iconScale = themeTokens.iconScale,
@@ -932,7 +932,9 @@ private fun CookiePlayButton(
                 val baseRadius = (size.minDimension / 2f - stroke) / (1f + RING_MODULATION)
                 // Only the lobes turn. The two gaps stay at noon and the seek angle.
                 val phase = spin.floatValue
-                FaceGeometry.Expressive.ringArcs(scrubFraction ?: progress.value) { from, to, played ->
+                // A finger on the ring is followed even where it does not show how far the song is.
+                val heard = if (state.showInternalProgress) progress.value else 0f
+                FaceGeometry.Expressive.ringArcs(scrubFraction ?: heard) { from, to, played ->
                     drawContourStroke(center, baseRadius, ringModulation, from, to,
                             if (played) ringColor else ringRest, stroke, phaseDeg = phase)
                 }

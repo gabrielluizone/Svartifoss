@@ -92,14 +92,14 @@ internal object DatamoshScene : Scene() {
                 }
             }
             if (!now.isMessage) pen.pausedMark(CENTER, COVER_Y, 15f, shown = 1f - now.flow)
-            if (now.isMessage) return
+            if (now.isMessage || !now.showHeard) return
             val wide = BARS_WIDE / BARS
             val left = CENTER - BARS_WIDE / 2f
             val current = (now.heard.coerceIn(0f, 1f) * BARS).toInt()
             for (bar in 0 until BARS) {
                 val color = when {
                     bar == current && now.playing && now.decorated && now.details -> if (step % 2 == 0) cyan else magenta
-                    (bar + .5f) / BARS <= now.heard -> WHITE
+                    (bar + .5f) / BARS <= now.heard -> now.lit(WHITE)
                     else -> faded(WHITE, .18f)
                 }
                 canvas.drawRect(left + bar * wide + .4f, BARS_Y - heights[bar] / 2f, left + (bar + 1) * wide - .5f,
@@ -140,7 +140,7 @@ internal object DatamoshScene : Scene() {
             pen.clock(it, CENTER, 100f, Lettering(SceneFont(now.clockFamily), 28f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 150f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 150f, Lettering(SceneFont(now.titleFamily), 12f), now.titleInk, 150f, min = 12f)
         }
         if (now.showProgress && !now.isMessage) {
             pen.heardLine(CENTER - 60f, CENTER + 60f, 170f, now.heard, now.ink(.6f), 1.6f)

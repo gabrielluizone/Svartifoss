@@ -48,11 +48,14 @@ internal object SideAScene : Scene() {
         private val title = ArcText(pen, song.type.title.said(song.title, TextCase.UPPERCASE),
                 song.type.title.lettering(Lettering(SceneFont("jost", 600), 21f, 3.2f), most = 1.2f),
                 TITLE_RADIUS, UP, TITLE_SPAN, SceneMath.LEAST_TITLE)
-                .Light(song.type.title.ink(song.titleInk ?: WHITE), faded(WHITE, UNLIT))
+                .Light(song.type.title.ink(song.titleInk ?: WHITE), unlit(song.type.title, song.titleInk))
         private val artist = ArcText(pen, song.type.artist.said(song.artist, TextCase.UPPERCASE),
                 song.type.artist.lettering(Lettering(SceneFont("jost"), 17f, 3f), most = 1.2f),
                 ARTIST_RADIUS, DOWN, ARTIST_SPAN, clockwise = false)
-                .Light(song.type.artist.ink(song.artistInk ?: song.colors.m[80]), faded(WHITE, UNLIT))
+                .Light(song.type.artist.ink(song.artistInk ?: song.colors.m[80]), unlit(song.type.artist, song.artistInk))
+
+        /** What has not been read yet, in the chosen colour too: most of a song passes before the artist is lit. */
+        private fun unlit(type: SceneType, ink: Int?): Int = type.ink(faded(ink ?: WHITE, UNLIT))
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             pen.picture(label, CENTER - LABEL, CENTER - LABEL, 2f * LABEL, 2f * LABEL)

@@ -137,7 +137,7 @@
     <string name="tutorial_quick_panel_title">Quick actions panel</string>
     <string name="tutorial_quick_panel_desc">Double-tap the center of the player to open a panel with three round buttons and an Up Next row. The buttons come from the app that is playing, so you get its real like, shuffle and repeat. To choose them yourself, set Quick actions to \"Configured buttons\" under Watch → Panels. You can also add blocks there, such as volume, skipping, a sleep timer or your favorite actions.</string>
     <string name="tutorial_gestures_title">Single, double &amp; long press</string>
-    <string name="tutorial_gestures_desc">The four edge zones each support separate single, double and long-press actions. With no action on the long press, holding a zone or a button that changes track moves through the song until you let go. The center\'s single tap is also configurable; its double-tap always opens Quick actions, while its long-press opens the face picker, queue, or nothing according to Settings → Behavior.</string>
+    <string name="tutorial_presses_desc">Each edge of the screen and its center can run one action for a single press, another for a double press and another for a long press. Choose them in Controls. Until you do, a double press on the center opens Quick actions and holding it changes the watch face. With nothing on the long press, holding an edge or a button that changes track moves through the song until you let go.</string>
 
     <string name="tutorial_buttons_title">Physical buttons</string>
     <string name="tutorial_buttons_desc">If your watch has a side button to spare, it plays and pauses. With two, the first one skips to the next track. Give each its own single, double and long-press actions in Controls. They also work on the always-on screen.</string>
@@ -436,7 +436,6 @@
     <string name="category_wf_typography_title">Title</string>
     <string name="category_wf_typography_artist">Artist</string>
     <string name="category_wf_typography_icon">App icon</string>
-    <string name="typography_pictured_hint">This layout draws this text as part of its picture, so it has no outline or shadow. Pick its color under Colors.</string>
     <string name="category_wf_typography_flex">Google Sans Flex axes</string>
     <string name="category_wf_metadata">Metadata face content</string>
     <string name="category_wf_typography_secondary">Text on other screens</string>
@@ -815,26 +814,12 @@
     <string name="quick_tool_search">Search</string>
     <string name="quick_tool_menu">Menu</string>
     <string name="setting_wear_center_long_press">Long-press center</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Change watch face</item>
-        <item>Open the queue</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Nothing</item>
-    </string-array>
     <string name="setting_track_buttons">Previous and next buttons</string>
     <string name="setting_track_buttons_description">Songs change track. In podcasts, audiobooks and long videos, the buttons on the watch go back and ahead by seconds. You can choose what they do in each app.</string>
     <string name="track_buttons_automatic">Automatic</string>
     <string name="track_buttons_tracks">Change tracks</string>
     <string name="track_buttons_speech">10 seconds back, 30 ahead</string>
     <string name="track_buttons_video">10 seconds back, 10 ahead</string>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Base layout</string>
     <string name="setting_wear_screen_face_description">Choose the structure used by this theme. Saved themes can combine this layout with their own font, colors, blur, shading, AOD and panels.</string>
     <string name="setting_wear_show_track_title">Show song title</string>
@@ -1157,7 +1142,7 @@
     <string name="setting_wear_aod_intensity">Always-on brightness</string>
     <string name="setting_wear_aod_intensity_description">How bright the always-on display renders (20–100%%). Lower is dimmer and uses less battery. Currently <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Transport buttons on always-on display</string>
-    <string name="setting_wear_aod_show_transport_about">Show the outlined previous, play and next buttons in the always-on styles that have them. \"Tap on the dimmed screen\" says whether they work before the watch lights up.</string>
+    <string name="setting_wear_aod_show_transport_about">Show previous, play and next as outlines. A style without buttons of its own has them at the bottom, where mini buttons or Up Next go first. \"Tap on the dimmed screen\" says whether they work before the watch lights up.</string>
     <string name="setting_wear_aod_show_progress">Progress ring on always-on display</string>
     <string name="setting_wear_aod_show_progress_description">Show the progress ring around the play button in ambient mode — the position only refreshes about once a minute there</string>
     <string name="setting_wear_aod_show_pills">Up Next on always-on display</string>
@@ -1194,6 +1179,10 @@
     </string-array>
     <string name="setting_wear_aod_show_clock">Clock on always-on display</string>
     <string name="setting_wear_aod_show_clock_description">Display the clock when the watch is in ambient mode</string>
+    <string name="setting_wear_aod_show_date">Date on always-on display</string>
+    <string name="setting_wear_aod_show_date_description">Show the day beside the clock in ambient mode</string>
+    <string name="setting_wear_aod_show_battery">Battery on always-on display</string>
+    <string name="setting_wear_aod_show_battery_description">Show how full the watch is beside the clock in ambient mode</string>
     <string name="setting_wear_aod_show_track_info">Track info on always-on display</string>
     <string name="setting_wear_aod_show_track_info_description">Show the track title and artist in ambient mode</string>
     <string name="setting_wear_aod_show_mini_buttons">Mini buttons on always-on display</string>
@@ -2458,6 +2447,8 @@
          preference title still reaches screen readers through the control's content description. -->
     <string name="aod_element_artwork">Artwork</string>
     <string name="aod_element_clock">Clock</string>
+    <string name="aod_element_date">Date</string>
+    <string name="aod_element_battery">Battery</string>
     <string name="aod_element_track_info">Track info</string>
     <string name="aod_element_transport">Transport</string>
     <string name="aod_element_progress">Progress</string>

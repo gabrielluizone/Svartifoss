@@ -32,6 +32,9 @@ internal object SwellScene : Scene() {
     private const val POINTS = 78
     private const val FIRST = -2f
 
+    /** The most lines of a title may take of the glass. */
+    private const val ROOM = 150f
+
     /** The room the shadow of the words needs around them. */
     private const val SHADOW = 8f
 
@@ -71,12 +74,12 @@ internal object SwellScene : Scene() {
             val canvas = pen.canvas
             val level = if (now.isMessage) EMPTY else levelAt(now.heard)
             roll(level - 5.5f, 4.6f * now.flow, 2.1f, now.seconds)
-            canvas.drawPath(sea(pen), pen.fill(behind))
+            canvas.drawPath(sea(pen), pen.fill(now.heardInk?.let { faded(it, .34f) } ?: behind))
             if (dry != null && words != null) pen.picture(dry, 0f, words.top, SIZE, words.height)
 
             roll(level, 4.2f * now.flow, 0f, now.seconds)
             val sea = sea(pen)
-            canvas.drawPath(sea, pen.shade(water))
+            canvas.drawPath(sea, now.heardInk?.let(pen::fill) ?: pen.shade(water))
             stretch.setScale(1f, SIZE - level)
             stretch.postTranslate(0f, level)
             depth.setLocalMatrix(stretch)
@@ -114,7 +117,8 @@ internal object SwellScene : Scene() {
         private val heading = song.type.title.lettering(TITLE, most = 1.2f)
         private val under = song.type.artist.lettering(ARTIST, most = 1.2f)
         private val title = if (!song.showTitle || song.title.isBlank()) TextFit.Fitted(heading.size, emptyList())
-                else TextFit.fit(song.type.title.said(song.title), heading.size, 19f, 3, leading = 1f,
+                else TextFit.fit(song.type.title.said(song.title), heading.size,
+                        song.type.title.least(19f, heading.size), song.type.title.lines(3), height = ROOM, leading = 1f,
                         width = { text, size -> pen.widthOf(text, heading.sized(size)) }) { line, size ->
                     2f * halfWidth(CENTER - 10f + (line - .5f) * size, 24f)
                 }
@@ -180,7 +184,7 @@ internal object SwellScene : Scene() {
         }
         now.clock?.let { pen.clock(it, CENTER, CENTER - 2f, clock, now.ink(.88f)) }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, CENTER + 22f, title, now.ink(.62f), 150f, SceneMath.LEAST_TITLE)
+            pen.line(now.title, CENTER, CENTER + 22f, title, now.titleInk, 150f, SceneMath.LEAST_TITLE)
         }
     }
 }

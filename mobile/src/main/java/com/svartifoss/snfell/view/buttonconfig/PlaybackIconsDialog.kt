@@ -22,7 +22,6 @@ import com.svartifoss.snfell.common.CenterButton
 import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
-import com.svartifoss.snfell.common.buttonconfig.GESTURE_LONG_TAP
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 import com.svartifoss.snfell.common.buttonconfig.NUM_BUTTON_GESTURES
 import com.svartifoss.snfell.config.actionKeyOf
@@ -52,10 +51,7 @@ class PlaybackIconsDialog : DialogFragment() {
     private inner class Position(val button: ButtonInfo, val label: String) {
         val code = button.buttonCode
         val key = button.getKey()
-        val actions = List(NUM_BUTTON_GESTURES) {
-            if (!button.physicalButton && code == CenterButton.TAP && it == GESTURE_LONG_TAP) null
-            else config.getScreenAction(button.copy(gesture = it))
-        }
+        val actions = List(NUM_BUTTON_GESTURES) { config.getScreenAction(button.copy(gesture = it)) }
         val initial = PlaybackIconChoice(PlayerControls.ownAction(button), actions.map {
             PlayerControls.Press(it?.let(::actionKeyOf), it?.followsPlayer ?: true, it?.usePlayerIcon == true)
         }, actions[GESTURE_SINGLE_TAP]?.customIconUri?.toString(), actions[GESTURE_SINGLE_TAP]?.iconInk)

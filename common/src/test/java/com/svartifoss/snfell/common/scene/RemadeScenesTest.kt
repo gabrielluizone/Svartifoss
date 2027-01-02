@@ -34,10 +34,8 @@ class RemadeScenesTest {
             val face = SceneFaces.of(key)!!
             assertTrue(key, face.dressed)
             assertTrue(key, face.grounded)
-            assertFalse(key, face.coversGlass)
             assertTrue(key, face.drawsCover)
             assertTrue(key, face.pictured.isEmpty())
-            assertTrue(key, face.fixed.isEmpty())
             assertEquals(key, face.panels, PanelSkins.of(face.panels)?.key)
             assertTrue(key, QueueStyles.isKnown(face.panels))
         }

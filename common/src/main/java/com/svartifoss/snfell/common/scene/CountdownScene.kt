@@ -152,7 +152,13 @@ internal object CountdownScene : Scene() {
                 pen.text(below, CENTER, lower, digits, dark)
                 return
             }
-            if (now.countdownDrain && now.progress != null) {
+            if (now.showTime) digits(pen, now)
+            if (now.showTitle) title.draw(pen, titleInk)
+            if (now.showArtist) artist.draw(pen, artistInk)
+        }
+
+        private fun digits(pen: ScenePen, now: SceneMoment) {
+            if (now.countdownDrain && now.showHeard && now.progress != null) {
                 val cover = if (now.flow < .5f) still else filled
                 write(pen, cover, .27f * time.alpha)
                 pen.canvas.save()
@@ -162,8 +168,6 @@ internal object CountdownScene : Scene() {
             } else {
                 write(pen, if (now.countdownDrain && now.flow < .5f) still else filled, time.alpha)
             }
-            if (now.showTitle) title.draw(pen, titleInk)
-            if (now.showArtist) artist.draw(pen, artistInk)
         }
 
         private fun write(pen: ScenePen, cover: Shader, alpha: Float) {
@@ -237,6 +241,7 @@ internal object CountdownScene : Scene() {
         val top = foot - 57f
         val level = if (now.showProgress && !now.isMessage) lerp(top, foot, now.heard) else top
         now.clock?.let { clock ->
+            pen.notes(CENTER, top - 7f)
             val drawn = Lettering(SceneFont(WatchTypography.FLEX_FONT_KEY, 900, 50f, 144f), 80f, 3f)
             val digits = digitsIn(pen, drawn, drawn.font.copy(family = now.clockFamily))
             for (drained in listOf(true, false)) {
@@ -253,7 +258,7 @@ internal object CountdownScene : Scene() {
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, CENTER + 42f, Lettering(SceneFont(now.titleFamily, 500), 15f),
-                    now.ink(.6f), 160f, SceneMath.LEAST_TITLE)
+                    now.titleInk, 160f, SceneMath.LEAST_TITLE)
         }
     }
 }

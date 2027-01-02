@@ -11,6 +11,7 @@ import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.LauncherIconController
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
+import com.svartifoss.snfell.common.OwnProgressMigration
 import com.svartifoss.snfell.common.RemadeFacesMigration
 import com.svartifoss.snfell.common.logging.ReleaseLogcatTree
 import com.svartifoss.snfell.config.ActionConfig
@@ -120,6 +121,13 @@ class SvartifossApp : Application(), HasAndroidInjector {
         MatejdroArtistAutosizeMigration.repair(
                 PreferenceManager.getDefaultSharedPreferences(this))
         RemadeFacesMigration.run(PreferenceManager.getDefaultSharedPreferences(this))
+        try {
+            if (OwnProgressMigration.run(PreferenceManager.getDefaultSharedPreferences(this))) {
+                WatchThemeRepository(this).keepOwnProgress()
+            }
+        } catch (e: RuntimeException) {
+            Timber.w(e, "Could not keep the progress of the saved themes")
+        }
         repairShortcutArtworkStore()
         // The on-watch face picker reads the theme library from a synced preference that only the
         // library's own save path writes, so a library created before that key existed never

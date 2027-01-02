@@ -303,35 +303,23 @@ private fun CurrentMessageBubble(state: NowPlayingFaceState, color: Color) {
                     )
                 }
                 if (showArtist) {
-                    // Not ArtistLineText: that helper centres and this bubble's text is
-                    // start-aligned inside a Column it does not own. The spec is therefore applied
-                    // here, and all of it - family, slant, size and case were already read while
-                    // weight, tracking and opacity were not, so three of the six controls moved
-                    // this line and three silently did nothing.
-                    val artistSpec = state.artistTypography
-                    // The track-change slide the helpers carry for every other face's artist
-                    // line, asked for directly: this one cannot go through ArtistLineText (see
-                    // above), and a bubble whose title slid while the name under it swapped
-                    // would read as the animation being broken here.
+                    // The bubble is the ground of this line, so its ink is found here and the slide asked
+                    // for by itself. All else, the three effects included, is as on every other layout.
                     TrackTextSlide(state.artist, state) { artist, slide ->
-                        Text(
-                                text = artistSpec.case.apply(artist),
-                                // Same: the artist colour mode reaches every other face and was
-                                // dropped here. The face's own .70f alpha is preserved.
-                                color = Color(state.artistColor).copy(alpha = .70f).let {
-                                    if (!state.artistHeld) it
-                                    else Color(CoverInk.onPanel(it.toArgb(), color.toArgb(), CoverInk.Size.SMALL))
-                                }.let { it.copy(alpha = it.alpha * artistSpec.alpha) },
-                                fontFamily = state.artistFont,
-                                fontStyle = state.artistFontStyle,
-                                fontWeight = state.artistFontWeight,
-                                letterSpacing = state.artistLetterSpacing,
-                                fontSize = artistSpec.scaled(
-                                        FaceGeometry.Chat.CURRENT_BUBBLE_ARTIST_SP).sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                modifier = slide
-                        )
+                        CompositionLocalProvider(LocalTrackTextSlideActive provides true) {
+                            ArtistLineText(
+                                    text = artist,
+                                    state = state,
+                                    color = Color(state.artistColor).copy(alpha = .70f).let {
+                                        if (!state.artistHeld) it
+                                        else Color(CoverInk.onPanel(it.toArgb(), color.toArgb(), CoverInk.Size.SMALL))
+                                    },
+                                    fontSize = FaceGeometry.Chat.CURRENT_BUBBLE_ARTIST_SP.sp,
+                                    modifier = slide,
+                                    textAlign = TextAlign.Start,
+                                    // A bubble is as wide as its words, so there is no width to fit a name to.
+                                    mode = STATIC_TEXT_MODE)
+                        }
                     }
                 }
             }
@@ -427,12 +415,11 @@ private fun VoiceBubble(
             ) {
                 // The waveform *is* this face's progress indicator, so it takes the resolved
                 // progress colour rather than the raw accent - the progress colour treatment
-                // reached every other face and was dropped here. It stays drawn regardless of
-                // showInternalProgress for the reason Expressive's cookie ring does: it is
-                // structural, not an optional overlay. Without it the voice bubble is a blank
-                // capsule and the composition stops reading as a message at all.
+                // reached every other face and was dropped here. Without it the voice bubble would
+                // be a blank capsule, so where it does not show how far the song is, it is a
+                // message that was heard to its end.
                 Waveform(
-                        progress = state.progress,
+                        progress = if (state.showInternalProgress) state.progress else 1f,
                         playing = state.playing,
                         played = Color(state.progressColor),
                         remaining = Color.White.copy(alpha = .35f))

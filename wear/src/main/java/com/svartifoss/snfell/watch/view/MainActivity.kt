@@ -299,10 +299,13 @@ import com.svartifoss.snfell.watch.view.face.ChronoAmbientFace
 import com.svartifoss.snfell.watch.view.face.HexFrameAmbientFace
 import com.svartifoss.snfell.watch.view.face.MinuteRingAmbientFace
 import com.svartifoss.snfell.common.AodArtworkSpec
+import com.svartifoss.snfell.common.AmbientRoom
+import com.svartifoss.snfell.common.AodClockNotes
 import com.svartifoss.snfell.common.AodMiniButtons
 import com.svartifoss.snfell.common.AodNightDim
 import com.svartifoss.snfell.common.AodShift
 import com.svartifoss.snfell.common.AodTap
+import com.svartifoss.snfell.common.AodTransportRow
 import com.svartifoss.snfell.common.AodStandaloneStyles
 import com.svartifoss.snfell.common.CenterLongPressAction
 import com.svartifoss.snfell.watch.view.facepicker.FacePickerActivity
@@ -332,7 +335,9 @@ import com.svartifoss.snfell.watch.view.face.AlbumFaceColors
 import androidx.compose.ui.geometry.Rect as ComposeRect
 import com.svartifoss.snfell.watch.view.face.AmbientControl
 import com.svartifoss.snfell.watch.view.face.AmbientControls
+import com.svartifoss.snfell.watch.view.face.AmbientExtras
 import com.svartifoss.snfell.watch.view.face.AmbientPlace
+import com.svartifoss.snfell.watch.view.face.AmbientSmallClock
 import com.svartifoss.snfell.watch.view.face.LocalAmbientControls
 import com.svartifoss.snfell.watch.view.face.LocalCoverGround
 import com.svartifoss.snfell.watch.view.face.NowPlayingFaceState
@@ -653,6 +658,8 @@ class MainActivity : WearCompanionWatchActivity(),
     private var aodShowArt = true
     private var aodArtTreatment = AodArtTreatment.BLUR
     private var aodShowClock = true
+    private var aodShowDate = false
+    private var aodShowBattery = false
     private var aodShowTrackInfo = true
     private var aodColorMode: String = "white"
     private var aodCustomColor: String = ""
@@ -692,8 +699,8 @@ class MainActivity : WearCompanionWatchActivity(),
 
     private var centerLongPressQueueEnabled = false
 
-    /** Resolved from the three-way preference, falling back to the legacy boolean above - see
-     *  [CenterLongPressAction]. Re-read alongside it in the preference pass. */
+    /** What the centre does when held while it has no action of its own - see
+     *  [CenterLongPressAction]. Re-read in the preference pass. */
     private var centerLongPressAction = CenterLongPressAction.FACES
 
     /**
@@ -703,6 +710,7 @@ class MainActivity : WearCompanionWatchActivity(),
      * behind when the behaviour grows a third case.
      */
     private fun performCenterLongPress() {
+        if (runControl(CenterButton.hold())) return
         val target = when (centerLongPressAction) {
             CenterLongPressAction.NONE -> return
             CenterLongPressAction.RESTART -> return restartTrack(viewModel::restartTrack)
@@ -956,6 +964,7 @@ class MainActivity : WearCompanionWatchActivity(),
      */
     private var clockAlbumAccentColor = 0
     private var progressAccentColor = 0
+    private var progressPicked = false
     private var progressSecondaryAccentColor = 0
     private var progressTertiaryAccentColor = 0
     private var volumeAccentColor = 0
@@ -1337,8 +1346,11 @@ class MainActivity : WearCompanionWatchActivity(),
                     "chrono" -> ChronoAmbientFace(state = sized)
                     "minute_ring" -> MinuteRingAmbientFace(state = sized)
                     "hex_frame" -> HexFrameAmbientFace(state = sized)
+                    // Made of Views. Its always-on screen has the same extras as every other one.
+                    "classic" -> Unit
                     else -> ExpressiveFace(state = sized, listener = expressiveFaceListener)
                 }
+                AmbientExtras(state = sized)
             }
         }
 
@@ -1466,6 +1478,10 @@ class MainActivity : WearCompanionWatchActivity(),
             }
             ambientButtonHoles.follow(faceUnderAmbientButtons())
             true
+        }
+        // A song that begins while the screen is dimmed can have more lines than the one before.
+        binding.classicMetadataBlock.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+            if (inAmbient) placeClassicAmbient()
         }
 
         // Anything that changes the vertical space available to the mini buttons - the title
@@ -1856,6 +1872,7 @@ class MainActivity : WearCompanionWatchActivity(),
         if (faceState.value.clockText != time) {
             updateFaceState { it.copy(clockText = time) }
         }
+        if (inAmbient) syncAmbientExtras()
     }
 
     private fun updateDeveloperOverlay() {
@@ -2873,6 +2890,7 @@ class MainActivity : WearCompanionWatchActivity(),
         titleAccentColor = titlePalette?.primary ?: 0
         artistAccentColor = artistPalette.primary
         progressAccentColor = progressPalette.primary
+        progressPicked = progressPalette.treatment.isPicked
         progressSecondaryAccentColor = progressPalette.secondary
         progressTertiaryAccentColor = progressPalette.tertiary
         volumeAccentColor = volumePalette.primary
@@ -2952,6 +2970,12 @@ class MainActivity : WearCompanionWatchActivity(),
                     // rather than re-reading the preference.
                     backgroundLayers = resolvedBackgroundLayers(),
                     progressColor = binding.seekBar.progressColor,
+<<<<<<< HEAD
+                    progressColorChosen = progressColorMode != MiscPreferences.WEAR_PROGRESS_COLOR_MODE.defaultValue,
+=======
+                    progressPicked = progressPicked,
+                    accentPicked = resolvedGlobalColorTreatment().isPicked,
+>>>>>>> origin/master
                     artistColor = binding.textArtist.currentTextColor,
                     artistColorChosen = artistColorMode != ARTIST_COLOR_FOLLOW,
                     song = it.song?.copy(artistColor = resolvedArtistTextColor()),
@@ -4750,9 +4774,69 @@ class MainActivity : WearCompanionWatchActivity(),
                     // The buttons take its place wherever they are, as on the player.
                     ambientShowPills = aodShowPills && !onAmbient)
         }
+        if (inAmbient) syncAmbientExtras()
         if (visible && !(keepPlace && wasVisible)) {
             binding.screenButtonsRow.post { repositionScreenButtonsRow() }
         }
+    }
+
+    /**
+     * What the always-on screen has besides its layout, see [AmbientExtras]: the buttons at its foot
+     * and what stands by the time. Called whenever one of the things they depend on may have changed,
+     * and at least once a minute.
+     */
+    private fun syncAmbientExtras() {
+        val style = effectiveAodStyle()
+        val metrics = resources.displayMetrics
+        val screenDp = minOf(metrics.widthPixels, metrics.heightPixels) / metrics.density
+        val largeClock = AodStandaloneStyles.hasOwnClock(style)
+        val song = faceState.value.song
+        // Every other screen with the name of the song writes "Paused" in the place of the artist.
+        val saysPaused = !largeClock && style != FACE_METADATA && aodShowTrackInfo
+        val notes = if (!aodShowClock) AodClockNotes.NONE else AodClockNotes.of(
+                paused = song != null && !faceState.value.playing && !saysPaused,
+                showDate = aodShowDate,
+                now = java.util.Date(),
+                battery = if (aodShowBattery) AodClockNotes.batteryOf(this) else null)
+        val buttons = song != null &&
+                AodTransportRow.isShown(style, aodShowTransport, aodShowPills, ambientMiniButtons())
+        val clock = binding.ambientClock
+        val smallClock = if (largeClock || notes.isEmpty) null else AmbientSmallClock(
+                width = clock.paint.measureText(clock.text.toString()) / metrics.density,
+                baseline = (clock.paddingTop - clock.paint.fontMetrics.ascent) / metrics.density,
+                size = clock.textSize / metrics.density)
+        updateFaceState {
+            it.copy(
+                    ambientTransportTop = if (!buttons) null else AodTransportRow.topFraction(
+                            screenDp, resources.configuration.isScreenRound),
+                    ambientCoverBehind = coverIsBehindAmbient(),
+                    ambientClockNotes = notes,
+                    ambientSmallClock = smallClock)
+        }
+        placeClassicAmbient()
+    }
+
+    /** Classic is made of Views, and its always-on screen ends above the buttons at the foot of it as
+     *  every other one does, see [AmbientRoom]. Nothing of it is moved on the player. */
+    private fun placeClassicAmbient() {
+        val block = binding.classicTextBlock
+        val height = binding.contentFrame.height.toFloat()
+        val rowTop = faceState.value.ambientTransportTop
+        val lines = listOf(binding.textArtist, binding.textTitle).filter { it.isShown && it.height > 0 }
+        val place = if (!inAmbient || rowTop == null || height <= 0f || lines.isEmpty()) {
+            AmbientRoom.WHOLE
+        } else {
+            val drawn = lines.map { line ->
+                Rect(0, 0, line.width, line.height).also { block.offsetDescendantRectToMyCoords(line, it) }
+            }
+            AmbientRoom.fit((block.top + drawn.minOf { it.top }) / height,
+                    (block.top + drawn.maxOf { it.bottom }) / height, rowTop)
+        }
+        block.pivotX = block.width / 2f
+        block.pivotY = -block.top.toFloat()
+        block.translationY = place.shift * height
+        block.scaleX = place.scale
+        block.scaleY = place.scale
     }
 
     /** Smart vertical placement for the mini buttons. Classic's title/artist/time block is an
@@ -5480,7 +5564,7 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun faceUnderAmbientButtons(): View? {
         if (!inAmbient || ambientButtonShapes.isEmpty() || !binding.screenButtonsRow.isShown ||
                 binding.screenButtonsRow.alpha == 0f || !coverIsBehindAmbient()) return null
-        return binding.expressiveFace.takeIf { it.isShown } ?: binding.classicTextBlock.takeIf { it.isShown }
+        return binding.classicTextBlock.takeIf { it.isShown } ?: binding.expressiveFace.takeIf { it.isShown }
     }
 
     /** The form of a mini button [size] dp large that is no rectangle, by its place among the ones
@@ -5742,6 +5826,8 @@ class MainActivity : WearCompanionWatchActivity(),
         aodArtTreatment = AodArtTreatment.fromPreference(
                 faceString(MiscPreferences.WEAR_AOD_ART_TREATMENT))
         aodShowClock = faceBool(MiscPreferences.WEAR_AOD_SHOW_CLOCK)
+        aodShowDate = faceBool(MiscPreferences.WEAR_AOD_SHOW_DATE)
+        aodShowBattery = faceBool(MiscPreferences.WEAR_AOD_SHOW_BATTERY)
         aodShowTrackInfo = faceBool(MiscPreferences.WEAR_AOD_SHOW_TRACK_INFO)
         aodColorMode = faceString(MiscPreferences.WEAR_AOD_COLOR_MODE)
         aodCustomColor = faceString(MiscPreferences.WEAR_AOD_CUSTOM_COLOR)
@@ -6244,7 +6330,7 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.playerBackground.background = playerBackgroundDrawable(
                 playerBackgroundLayers(), resources.displayMetrics.density)
         updateGlass()
-        if (!overlayActive) binding.seekBar.ground = playerRingGround()
+        if (!overlayActive) layRingOnPlayer()
         applyClassicInk()
         if (inAmbient) return
         val ground = playerGround()
@@ -6372,6 +6458,12 @@ class MainActivity : WearCompanionWatchActivity(),
             if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) null
             else playerGround().takeIf { it.ringInk != null }
 
+    /** A picked colour stays as it is there: only the part that is not played yet turns dark. */
+    private fun layRingOnPlayer() {
+        binding.seekBar.keepsColor = progressPicked
+        binding.seekBar.ground = playerRingGround()
+    }
+
     private val glassBackdrop by lazy(LazyThreadSafetyMode.NONE) {
         GlassBackdrop(lifecycleScope, onReady = ::publishGlass)
     }
@@ -6456,7 +6548,9 @@ class MainActivity : WearCompanionWatchActivity(),
             materialSurface = currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor,
             materialSurfaceSoftened = colorTreatment == "desaturated",
             density = density,
-            round = resources.configuration.isScreenRound).also { it.heard = heard }
+            round = resources.configuration.isScreenRound,
+            // A Compose layout draws its own, and this one is what its text is measured on.
+            wholeGradients = screenFace in composeFaces).also { it.heard = heard }
 
     /** Keep the bezel scrubber inert whenever another full-screen surface owns input. Merely
      * fading the ring to alpha=0 is insufficient because an invisible View remains hit-testable. */
@@ -7349,7 +7443,9 @@ class MainActivity : WearCompanionWatchActivity(),
         val art = latestAlbumArt?.takeIf { !it.isRecycled }
         val layers = playerBackgroundLayers()
         val filter = resolveAlbumArtFilter(albumArtFilter, playerBackgroundStyle)
-        val blurred = blurAlbumArtBackground || playerBackgroundStyle.blurredArtwork
+        // Split draws its cover sharp down to the seam and blurred below it, whatever the style says.
+        val sharpTop = screenFace == "split"
+        val blurred = sharpTop || blurAlbumArtBackground || playerBackgroundStyle.blurredArtwork
         val shown = art != null && !albumArtHidden && !playerBackgroundStyle.hidesArtwork
         val split = if (screenFace != "split") null else CoverInk.splitWash(
                 faceTonal(currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor,
@@ -7375,13 +7471,16 @@ class MainActivity : WearCompanionWatchActivity(),
             if (blurred) {
                 // A blur keeps each region's average and loses its detail, which is what drawing
                 // the cover a few pixels wide and stretching it back does.
-                val small = Bitmap.createBitmap(BLUR_PROXY_PX, BLUR_PROXY_PX, Bitmap.Config.ARGB_8888)
-                Canvas(small).drawBitmap(art, source, Rect(0, 0, BLUR_PROXY_PX, BLUR_PROXY_PX), paint)
+                val small = averagedArt(art, source, BLUR_PROXY_PX, paint)
                 canvas.drawBitmap(small, null, Rect(0, 0, size, size),
                         android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))
                 small.recycle()
-            } else {
+            }
+            if (!blurred || sharpTop) {
+                canvas.save()
+                if (sharpTop) canvas.clipRect(0f, 0f, size.toFloat(), size * FaceGeometry.Split.SEAM_FRACTION)
                 canvas.drawBitmap(art, source, Rect(0, 0, size, size), paint)
+                canvas.restore()
             }
         }
         split?.let {
@@ -7740,7 +7839,6 @@ class MainActivity : WearCompanionWatchActivity(),
             view.strokeOutlineWidthFraction =
                     if (outline.isNone) 0f else outline.style.widthFraction
             view.strokeOutlineMinWidthPx = TextOutlineStyle.MIN_WIDTH_DP * density
-            view.textBackdropColor = 0
             if (!outline.isNone) {
                 view.strokeOutlineColor = TextOutlineSpec.resolveColor(
                         outline.colorMode,
@@ -7850,8 +7948,8 @@ class MainActivity : WearCompanionWatchActivity(),
 
         // Chrono is Compose-rendered like the face AODs, just not one of the interactive faces.
         val composeAod = style in composeFaces || AodStandaloneStyles.isStandalone(style)
+        composeFaceKind.value = if (composeAod) style else "classic"
         if (composeAod) {
-            composeFaceKind.value = style
             updateFaceState { it.copy(clockText = binding.ambientClock.text.toString()) }
         }
         updateFaceState {
@@ -7879,7 +7977,8 @@ class MainActivity : WearCompanionWatchActivity(),
         syncScreenButtonsVisibility(keepPlace = true)
         // Drops the filled source-icon glyph from the Classic artist line for ambient.
         applyClassicSourceIcon()
-        binding.expressiveFace.visibility = if (composeAod) View.VISIBLE else View.GONE
+        // Over Classic it has the buttons at the foot and what stands by the time.
+        binding.expressiveFace.visibility = View.VISIBLE
         binding.classicTextBlock.visibility =
                 if (!composeAod && aodShowTrackInfo) View.VISIBLE else View.GONE
         binding.classicTextBlock.alpha = effectiveAodIntensity()
@@ -8015,8 +8114,8 @@ class MainActivity : WearCompanionWatchActivity(),
                     hideNotificationIfOverdue()
 
                     refreshAodIntensity()
-                    // Wider than the old fixed five pixels on request: a wider hop spreads the wear
-                    // further, a gentler one keeps the clock from visibly jumping.
+                    // Nothing unless somebody asked for it: the system moves the picture by itself on
+                    // the panels that need it.
                     val shift = aodShift.maxPixels
                     binding.contentFrame.translationX = Random.nextInt(-shift, shift + 1).toFloat()
                     binding.contentFrame.translationY = Random.nextInt(-shift, shift + 1).toFloat()
@@ -8040,6 +8139,8 @@ class MainActivity : WearCompanionWatchActivity(),
                                 // Released here rather than left standing: it is a second full
                                 // cover, and nothing awake has any use for it.
                                 ambientAlbumArt = null,
+                                ambientTransportTop = null,
+                                ambientSmallClock = null,
                                 // The counterpart to the nulls applyAmbientPresentation writes.
                                 titleShadow = composeShadow(titleShadowSpec),
                                 artistShadow = composeShadow(artistShadowSpec),
@@ -8054,6 +8155,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     binding.textTitle.setMarqueePaused(false)
                     binding.textArtist.setMarqueePaused(false)
                     binding.classicTextBlock.alpha = 1f
+                    placeClassicAmbient()
                     binding.ambientClock.alpha = 1f
                     // Restore the user's awake-clock colour/font, not the raw layout default -
                     // the ambient pass overwrote the colour with the AOD tint.
@@ -8445,7 +8547,10 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.volumeBar.ground = panelGround
         binding.seekOverlayMeter.ground = panelGround
         // The edge ring is the player's own, which the seek panel borrows.
-        if (kind == OverlayKind.SEEK) binding.seekBar.ground = panelGround
+        if (kind == OverlayKind.SEEK) {
+            binding.seekBar.keepsColor = false
+            binding.seekBar.ground = panelGround
+        }
     }
 
     private fun rotaryAction(): RotaryAction = RotaryAction.resolve(
@@ -8735,7 +8840,7 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun updateLyricsFeed() {
         val panelWantsLyrics = isQuickActionsPanelShowing() &&
                 panelShows(QuickPanelBlockType.LYRIC)
-        viewModel.setLyricsEnabled(showsFace(FACE_VERSE) || panelWantsLyrics)
+        viewModel.setLyricsEnabled(screenFace == FACE_VERSE || panelWantsLyrics)
     }
 
     /** Mirrors the user-configured Actions menu below the primary media controls. This turns the
@@ -10474,7 +10579,7 @@ class MainActivity : WearCompanionWatchActivity(),
 
     /** Gives the ring back the look it has on the player, once the seek panel is gone. */
     private fun restoreEdgeRing() {
-        binding.seekBar.ground = playerRingGround()
+        layRingOnPlayer()
         binding.seekBar.edgeStrokeScale = 1f
         binding.seekBar.panelStyle = null
         binding.seekBar.panelSkin = null

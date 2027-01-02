@@ -107,20 +107,22 @@ internal object LamplightScene : Scene() {
                 canvas.restore()
             }
             if (!now.isMessage) {
-                val end = lerp(lineLeft, lineRight, now.heard.coerceIn(0f, 1f))
-                val ink = if (now.ground) mix(graphite, WHITE, .55f) else faded(WHITE, .7f)
-                canvas.drawLine(lineLeft, LINE_Y, end, LINE_Y + sin(end * .2f) * .5f, pen.stroke(ink, 1.2f, round = true))
-                canvas.save()
-                canvas.rotate(-35f, end, LINE_Y)
-                canvas.drawRect(end + 4f, LINE_Y - 1.8f, end + 26f, LINE_Y + 1.8f, pen.fill(pencil))
-                tip.rewind()
-                tip.moveTo(end, LINE_Y)
-                tip.lineTo(end + 4f, LINE_Y - 1.8f)
-                tip.lineTo(end + 4f, LINE_Y + 1.8f)
-                tip.close()
-                canvas.drawPath(tip, pen.fill(0xFFE8CFA0.toInt()))
-                canvas.drawRect(end + 26f, LINE_Y - 1.8f, end + 29f, LINE_Y + 1.8f, pen.fill(0xFFE59AA0.toInt()))
-                canvas.restore()
+                if (now.showHeard) {
+                    val end = lerp(lineLeft, lineRight, now.heard.coerceIn(0f, 1f))
+                    val ink = now.lit(if (now.ground) mix(graphite, WHITE, .55f) else faded(WHITE, .7f))
+                    canvas.drawLine(lineLeft, LINE_Y, end, LINE_Y + sin(end * .2f) * .5f, pen.stroke(ink, 1.2f, round = true))
+                    canvas.save()
+                    canvas.rotate(-35f, end, LINE_Y)
+                    canvas.drawRect(end + 4f, LINE_Y - 1.8f, end + 26f, LINE_Y + 1.8f, pen.fill(pencil))
+                    tip.rewind()
+                    tip.moveTo(end, LINE_Y)
+                    tip.lineTo(end + 4f, LINE_Y - 1.8f)
+                    tip.lineTo(end + 4f, LINE_Y + 1.8f)
+                    tip.close()
+                    canvas.drawPath(tip, pen.fill(0xFFE8CFA0.toInt()))
+                    canvas.drawRect(end + 26f, LINE_Y - 1.8f, end + 29f, LINE_Y + 1.8f, pen.fill(0xFFE59AA0.toInt()))
+                    canvas.restore()
+                }
                 pen.pausedMark(SLEEVE_X, SLEEVE_Y, 13f, shown = 1f - now.flow)
             }
         }
@@ -189,7 +191,7 @@ internal object LamplightScene : Scene() {
             }
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 160f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 124f, min = 12f)
+            pen.line(now.title, CENTER, 160f, Lettering(SceneFont(now.titleFamily), 12f), now.titleInk, 124f, min = 12f)
         }
     }
 }

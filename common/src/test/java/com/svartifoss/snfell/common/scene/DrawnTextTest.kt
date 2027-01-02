@@ -52,9 +52,8 @@ class DrawnTextTest {
                     face.song("Title", "Artist", null, colors, 2f, ink, ink, shown, shown)
             val draws = SceneLine.Part.TITLE in face.pictured || SceneLine.Part.ARTIST in face.pictured
             assertEquals(face.key, !draws, song(null, true) == song(0xFFFFFF, true))
-            // The switch of a text that cannot be switched off changes nothing.
-            val switched = (face.pictured - face.fixed).any { it == SceneLine.Part.TITLE || it == SceneLine.Part.ARTIST }
-            assertEquals(face.key, !switched, song(null, true) == song(null, false))
+            // And for its switch: nothing a layout draws is there to stay.
+            assertEquals(face.key, !draws, song(null, true) == song(null, false))
         }
     }
 
@@ -64,7 +63,13 @@ class DrawnTextTest {
         assertFalse(FaceElements.isPictured("side_a", SceneLine.Part.CLOCK))
         assertFalse(FaceElements.isPictured("classic", SceneLine.Part.TITLE))
         assertFalse(FaceElements.isPictured(null, SceneLine.Part.TITLE))
-        SceneFaces.ALL.forEach { assertTrue(it.key, it.pictured.containsAll(it.fixed)) }
+        SceneFaces.ALL.forEach { assertTrue(it.key, it.pictured.containsAll(it.lined)) }
+        assertFalse("a board has a flap for each letter", FaceElements.lettersMove("departures", SceneLine.Part.TITLE))
+        assertTrue(FaceElements.lettersMove("cutout", SceneLine.Part.TITLE))
+        assertTrue(FaceElements.lettersMove("classic", SceneLine.Part.TITLE))
+        assertTrue(FaceElements.linesCanBeChosen("cutout", SceneLine.Part.TITLE))
+        assertFalse("an arc has one line", FaceElements.linesCanBeChosen("side_a", SceneLine.Part.TITLE))
+        assertTrue(FaceElements.linesCanBeChosen("transit", SceneLine.Part.TITLE))
     }
 
     // ------------------------------------------------------------------ Side A

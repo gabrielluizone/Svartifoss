@@ -43,7 +43,11 @@ internal object CassetteScene : Scene() {
     private const val COUNTER = 144.5f
 
     /** How much of the tape has run. A stream is halfway for as long as it plays. */
-    private fun runOf(now: SceneMoment): Float = if (now.isMessage) 0f else now.progress ?: .5f
+    private fun runOf(now: SceneMoment): Float = when {
+        now.isMessage -> 0f
+        now.showHeard -> now.progress ?: .5f
+        else -> .5f
+    }
 
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Cassette(song, pen)
 
@@ -76,7 +80,7 @@ internal object CassetteScene : Scene() {
                 straight(pen, 192f, RIGHT, right, side = 1f)
             }
             wound(pen, LEFT, left, ahead, turnedLeft)
-            wound(pen, RIGHT, right, played, turnedRight)
+            wound(pen, RIGHT, right, played, turnedRight, now.heardInk)
             for (x in ROLLERS) {
                 canvas.drawCircle(x, 150f, 4.4f, pen.fill(PLASTIC))
                 canvas.drawCircle(x, 150f, 1.6f, pen.fill(BLACK))
@@ -94,11 +98,11 @@ internal object CassetteScene : Scene() {
             pen.canvas.drawLine(x, 150f, x + length * cos(angle), 150f + length * sin(angle), pen.stroke(line, 1.4f))
         }
 
-        private fun wound(pen: ScenePen, x: Float, radius: Float, tape: Shader, turned: Float) {
+        private fun wound(pen: ScenePen, x: Float, radius: Float, tape: Shader, turned: Float, ink: Int? = null) {
             val canvas = pen.canvas
             canvas.save()
             canvas.translate(x, Y)
-            canvas.drawCircle(0f, 0f, radius, pen.shade(tape))
+            canvas.drawCircle(0f, 0f, radius, if (ink == null) pen.shade(tape) else pen.fill(ink))
             canvas.drawCircle(0f, 0f, HUB, pen.fill(BLACK))
             canvas.drawCircle(0f, 0f, HUB - 3.2f, pen.stroke(PLASTIC, 2.6f))
             canvas.rotate(turned)
@@ -233,7 +237,7 @@ internal object CassetteScene : Scene() {
             pen.clock(it, CENTER, 178f, Lettering(SceneFont(now.clockFamily, 500), 32f), now.ink(.88f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 199f, Lettering(SceneFont(now.titleFamily, 500), 17f), now.ink(.62f), 130f,
+            pen.line(now.title, CENTER, 199f, Lettering(SceneFont(now.titleFamily, 500), 17f), now.titleInk, 130f,
                     min = 12f)
         }
     }

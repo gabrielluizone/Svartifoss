@@ -50,11 +50,11 @@ internal object GeysirScene : Scene() {
                 }
             }
             canvas.drawArc(box, 0f, 360f, false, pen.stroke(crust, 6f))
-            if (!now.isMessage) {
+            if (!now.isMessage && now.showHeard) {
                 val heard = now.heard.coerceIn(.004f, 1f)
-                canvas.drawArc(box, -90f, 360f * heard, false, pen.stroke(sinter, 6f, round = true))
+                canvas.drawArc(box, -90f, 360f * heard, false, pen.stroke(now.lit(sinter), 6f, round = true))
                 val end = -PI.toFloat() / 2f + 2f * PI.toFloat() * heard
-                if (now.details) pen.glow(CENTER + RIM * cos(end), POOL_Y + RIM * sin(end), 10f, spark, .5f)
+                if (now.details) pen.glow(CENTER + RIM * cos(end), POOL_Y + RIM * sin(end), 10f, now.lit(spark), .5f)
             }
             // Steam, which rises more slowly once the song stops.
             if (now.details) for (puff in 0 until 7) {
@@ -115,7 +115,7 @@ internal object GeysirScene : Scene() {
             pen.clock(it, CENTER, POOL_Y + 12f, Lettering(SceneFont(now.clockFamily), 34f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 186f, Lettering(SceneFont(now.titleFamily), 14f), now.ink(.6f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 186f, Lettering(SceneFont(now.titleFamily), 14f), now.titleInk, 150f, min = 12f)
         }
     }
 }

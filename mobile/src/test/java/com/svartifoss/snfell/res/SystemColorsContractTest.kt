@@ -46,6 +46,9 @@ class SystemColorsContractTest {
                     assertTrue("$ink on $ground in $mode: $ratio", ratio >= 4.5)
                 }
             }
+            val controls = Contrast.ratioOfTones(
+                    tones.getValue("controls_watch_ink"), tones.getValue("controls_watch_glass"))
+            assertTrue("The watch of Controls in $mode: $controls", controls >= 7.0)
         }
     }
 

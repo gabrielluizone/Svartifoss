@@ -63,19 +63,32 @@ object FaceElements {
 
     /**
      * Whether [face] draws [part] as a piece of its picture: letters filled with the cover, lying on
-     * an arc or printed on paper. Of the settings of such a text only its colour and its switch reach
-     * the drawing, so the phone offers no others.
+     * an arc or printed on paper. Every setting of a text reaches it there too, but for the two that
+     * [lettersMove] and [linesCanBeChosen] are about.
      */
     fun isPictured(face: String?, part: SceneLine.Part): Boolean =
             SceneFaces.of(face)?.pictured?.contains(part) == true
 
-    /** Whether the drawing of [face] says how large [part] is, so that no size is offered for it. */
-    fun isFilled(face: String?, part: SceneLine.Part): Boolean =
-            SceneFaces.of(face)?.filled?.contains(part) == true
+    /** Whether space can be added between the letters of [part]: not on a board with a flap for each. */
+    fun lettersMove(face: String?, part: SceneLine.Part): Boolean =
+            SceneFaces.of(face)?.placed?.contains(part) != true
 
-    /** Whether [face] is made of [part], which cannot be switched off then. */
-    fun isFixed(face: String?, part: SceneLine.Part): Boolean =
-            SceneFaces.of(face)?.fixed?.contains(part) == true
+    /**
+     * The layouts that settle by themselves what a text that does not fit does. A bubble of Chat is as
+     * wide as its words, and the header of Metadata leaves two lines to the title so that its table
+     * has room, whatever was stored for it when nothing asked.
+     */
+    private val OWN_LINES: Map<String, Set<SceneLine.Part>> = mapOf(
+            "chat" to setOf(SceneLine.Part.TITLE, SceneLine.Part.ARTIST),
+            "metadata" to setOf(SceneLine.Part.TITLE))
+
+    /**
+     * Whether it can be chosen what a [part] that does not fit does on [face]. A text that is drawn
+     * along an arc or a band has one line there, which becomes smaller and is then cut.
+     */
+    fun linesCanBeChosen(face: String?, part: SceneLine.Part): Boolean =
+            if (isPictured(face, part)) SceneFaces.of(face)?.lined?.contains(part) == true
+            else OWN_LINES[face]?.contains(part) != true
 
     /** Faces whose awake composition draws the playing app's mark. */
     val SOURCE_ICON_FACES: Set<String> = ThemeAppearance.ALLOWED_BASE_FACES - WITHOUT_SOURCE_ICON
@@ -99,11 +112,19 @@ object FaceElements {
      * Whether the artwork filter (`album_art_filter`) has a picture to act on: always while the
      * background shows the cover, and on a background that hides it only for a face that draws
      * the cover anyway. Offered elsewhere, the filter's thirty choices drew thirty identical
-     * pictures - on the watch as well as in its picker.
+     * pictures - on the watch as well as in its picker. [ground] is the layout's own ground
+     * (`wear_scene_ground`), which hides the background as well where there is one, and [layers] is
+     * what lies over the cover.
      */
-    fun artworkFilterApplies(face: String?, backgroundStyle: String?): Boolean =
-            !PlayerBackgroundStyle.fromPreference(backgroundStyle).hidesArtwork ||
+    fun artworkFilterApplies(
+            face: String?, backgroundStyle: String?, ground: Boolean = false, layers: List<BackgroundLayer> = emptyList()
+    ): Boolean =
+            !PlayerBackgroundStyle.fromPreference(backgroundStyle).hidesArtwork && !groundCovers(face, ground) &&
+                    !BackgroundLayerStack.coversArtwork(layers) ||
                     face in COVER_UNDER_HIDDEN_BACKGROUND_FACES
+
+    /** Whether [face] lies on a ground of its own, [ground] being its setting, with the background behind it. */
+    fun groundCovers(face: String?, ground: Boolean): Boolean = ground && face in SceneFaces.GROUNDED
 
     /** Layouts that show the time of day with hands, so that nothing about its text applies to them. */
     private val WITHOUT_CLOCK_TEXT: Set<String> =

@@ -9,8 +9,10 @@ import android.os.SystemClock
 import com.google.android.gms.wearable.DataItem
 import com.google.android.gms.wearable.DataItemAsset
 import com.matejdro.wearutils.lifecycle.Resource
+import com.svartifoss.snfell.common.CenterButton
 import com.svartifoss.snfell.common.ScreenButtons
 import com.svartifoss.snfell.common.actions.StandardActions
+import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 import com.svartifoss.snfell.proto.MusicState
 import com.svartifoss.snfell.proto.WatchActions
@@ -35,7 +37,8 @@ import timber.log.Timber
  * ```
  *
  * `--ez live true` makes it a stream without a length, and `--ez buttons true` adds the row of three
- * mini buttons. `--ez shuffled true` has shuffle on. Exists in debug builds only (`src/debug`), and its manifest entry requires `DUMP`.
+ * mini buttons. `--es hold <action key>` gives that action to holding the centre. `--ez shuffled true` has
+ * shuffle on. Exists in debug builds only (`src/debug`), and its manifest entry requires `DUMP`.
  */
 class SimulatedSongReceiver : BroadcastReceiver() {
     @EntryPoint
@@ -64,19 +67,26 @@ class SimulatedSongReceiver : BroadcastReceiver() {
         connection.playbackClock.onMusicState(state, SystemClock.elapsedRealtime())
         connection.musicState.postValue(Resource.success(state))
         connection.albumArt.postValue(cover)
-        if (intent.getBooleanExtra("buttons", false)) {
-            connection.rawPlaybackConfig.postValue(threeButtons())
-            connection.rawStoppedConfig.postValue(threeButtons())
+        val controls = buildMap {
+            if (intent.getBooleanExtra("buttons", false)) putAll(threeButtons())
+            intent.getStringExtra("hold")?.let { put(CenterButton.hold(), it) }
+        }
+        if (controls.isNotEmpty()) {
+            connection.rawPlaybackConfig.postValue(sent(controls))
+            connection.rawStoppedConfig.postValue(sent(controls))
         }
     }
 
-    private fun threeButtons(): DataItem {
+    private fun threeButtons(): Map<ButtonInfo, String> =
+            listOf(StandardActions.ACTION_LIKE, StandardActions.ACTION_OPEN_PLAYLIST_MENU,
+                    StandardActions.ACTION_OPEN_MENU).withIndex().associate { (index, action) ->
+                ButtonInfo(false, ScreenButtons.ALL_SLOTS[index], GESTURE_SINGLE_TAP) to action
+            }
+
+    private fun sent(controls: Map<ButtonInfo, String>): DataItem {
         val config = WatchActions.newBuilder().setVolumeStep(.1f)
-        listOf(StandardActions.ACTION_LIKE, StandardActions.ACTION_OPEN_PLAYLIST_MENU,
-                StandardActions.ACTION_OPEN_MENU).forEachIndexed { index, action ->
-            config.addActions(WatchActions.ProtoButtonInfo.newBuilder().setPhysicalButton(false)
-                    .setButtonIndex(ScreenButtons.ALL_SLOTS[index]).setGesture(GESTURE_SINGLE_TAP)
-                    .setActionKey(action).setIconTintable(true))
+        controls.forEach { (button, action) ->
+            config.addActions(button.buildProtoVersion().setActionKey(action).setIconTintable(true))
         }
         return Sent(config.build().toByteArray())
     }

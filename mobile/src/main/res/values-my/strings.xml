@@ -606,7 +606,6 @@
     <string name="tutorial_quick_panel_title">အမြန်လုပ်ဆောင်ချက် panel</string>
     <string name="tutorial_quick_panel_desc">လက်ရှိဖွင့်နေသော မျက်နှာပြင်အလယ်ကို နှစ်ချက်နှိပ်ပါက slot လေးခုပါ panel တစ်ခု ဖွင့်မည် — စက်ဝိုင်းခလုတ်သုံးခုနှင့် အောက်ဘက်ရှိ အလျားလိုက် row တစ်ခု။ မပြင်ဘဲထားပါက slot များသည် ဖွင့်နေသော app က notification တွင် ထည့်ထားသော ခလုတ်များကို အတိုင်းယူမည်ဖြစ်ပြီး ၎င်း၏ like၊ shuffle နှင့် repeat ထိန်းချုပ်မှုများကို အမှန်တကယ် အသုံးပြုနိုင်မည်။ ဖုန်းရှိ Actions တွင် slot တစ်ခုစီအတွက် လုပ်ဆောင်ချက်တစ်ခု သတ်မှတ်နိုင်သလို ဖျောက်ရန် \"မရှိ\" ဟု သတ်မှတ်နိုင်သည်။</string>
     <string name="tutorial_gestures_title">တစ်ချက်၊ နှစ်ချက်နှင့် ကြာကြာနှိပ်ခြင်း</string>
-    <string name="tutorial_gestures_desc">အစွန်းဧရိယာလေးခုစလုံးတွင် တစ်ချက်၊ နှစ်ချက်နှင့် ကြာကြာနှိပ်သည့် လုပ်ဆောင်ချက်များကို သီးခြားသတ်မှတ်နိုင်သည်။ အလယ်တစ်ချက်နှိပ်မှုကိုလည်း ပြင်ဆင်နိုင်သည်။ နှစ်ချက်နှိပ်ခြင်းက Quick actions ကို အမြဲဖွင့်ပြီး ကြာကြာနှိပ်ခြင်းက Settings → Behavior အတိုင်း face picker၊ queue သို့မဟုတ် ဘာမှမလုပ်ခြင်းကို လုပ်ဆောင်သည်။</string>
     <string name="tutorial_buttons_title">ရုပ်ပိုင်းဆိုင်ရာ ခလုတ်များ</string>
     <string name="tutorial_buttons_desc">သင့်နာရီတွင် ဘေးခလုတ်များရှိပါက တစ်ချက်၊ နှစ်ချက်နှင့် ကြာကြာနှိပ် လုပ်ဆောင်ချက်များကိုလည်း သတ်မှတ်နိုင်သည်။ မျက်နှာပြင်ပိတ်နေသော်လည်း ၎င်းတို့ ဆက်လက်အလုပ်လုပ်မည်။</string>
     <string name="tutorial_rotary_title">လှည့်နိုင်သော crown</string>
@@ -907,13 +906,6 @@
     <string name="quick_panel_default_repeat">ထပ်ဖွင့်ရန်</string>
     <string name="quick_panel_default_up_next">နောက်တစ်ခု</string>
     <string name="setting_wear_center_long_press">အလယ်ကို ကြာကြာနှိပ်</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>နာရီ face ပြောင်းရန်</item>
-        <item>Queue ဖွင့်ရန်</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>ဘာမှမရှိ</item>
-    </string-array>
     <string name="setting_wear_screen_face">Base layout</string>
     <string name="setting_wear_screen_face_description">ဤ theme အသုံးပြုမည့် ဖွဲ့စည်းပုံကို ရွေးပါ။ သိမ်းထားသော themes များသည် ဤ layout ကို ကိုယ်ပိုင် font၊ colors၊ blur၊ shading၊ AOD နှင့် panels တို့နှင့် ပေါင်းစပ်နိုင်သည်။</string>
     <string name="setting_wear_show_track_title">သီချင်းခေါင်းစဉ် ပြရန်</string>

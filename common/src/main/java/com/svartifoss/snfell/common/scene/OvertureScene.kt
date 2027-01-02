@@ -86,7 +86,7 @@ internal object OvertureScene : Scene() {
                 canvas.restore()
                 canvas.drawLine(noteX[note] + 2.6f, noteY[note] - .5f, noteX[note] + 2.6f, noteY[note] - 14f, pen.stroke(color, .8f))
             }
-            if (!now.isMessage) canvas.drawLine(at, lineY(0) - 6f, at, lineY(4) + 4f, pen.stroke(bar, 1.6f, round = true))
+            if (!now.isMessage && now.showHeard) canvas.drawLine(at, lineY(0) - 6f, at, lineY(4) + 4f, pen.stroke(now.lit(bar), 1.6f, round = true))
         }
     }
 
@@ -126,7 +126,7 @@ internal object OvertureScene : Scene() {
             pen.clock(it, CENTER, 90f, Lettering(SceneFont(now.clockFamily), 32f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 176f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.5f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 176f, Lettering(SceneFont(now.titleFamily), 13f), now.titleInk, 150f, min = 12f)
         }
     }
 }

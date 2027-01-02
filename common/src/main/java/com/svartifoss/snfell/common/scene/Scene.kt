@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.scene
 
+import com.svartifoss.snfell.common.AodClockNotes
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.MoonPhase
 import com.svartifoss.snfell.common.TrackTimeFormat
@@ -47,6 +48,16 @@ abstract class Scene {
      * shows no pictures.
      */
     abstract fun drawAlwaysOn(pen: ScenePen, now: SceneMoment)
+
+    /** The playback buttons in that drawing, for one that has its own. The others have them at the foot
+     *  of the screen, see `AodTransportRow`. */
+    open val alwaysOnButtons: List<SceneButton> get() = emptyList()
+
+    /**
+     * Where the song stands in a drawing that is itself how far it is, while that is switched off: at
+     * its end, where everything is lit and filled, unless the drawing says otherwise.
+     */
+    open val rest: Float get() = 1f
 
     /**
      * How fast the drawing moves, in dp a second, which decides how often it is drawn. A song and a
@@ -114,6 +125,9 @@ data class SceneSong(
         val coverShape: CoverShape? = null
 )
 
+/** One of previous, play and next, by its place in `AodTransportRow`, [width] by [height] around [x], [y]. */
+class SceneButton(val index: Int, val x: Float, val y: Float, val width: Float, val height: Float)
+
 /**
  * What a frame shows. One object is used for all of them, so a frame makes no garbage.
  */
@@ -148,6 +162,19 @@ class SceneMoment {
     var ground = true
     var details = true
     var countdownDrain = true
+
+    /**
+     * Whether the drawing shows how far the song is. Off, the line, the ring or the hand that says so
+     * is left out, and a drawing that is that itself stands still at [Scene.rest].
+     */
+    var showHeard = true
+    var rest = 1f
+
+    /** The colour chosen for how far the song is, or null for the one of the drawing. */
+    var heardInk: Int? = null
+
+    /** The colour of what shows how far the song is, [drawn] in this one until another is chosen. */
+    fun lit(drawn: Int): Int = heardInk ?: drawn
     /** The song after this one, where it is known. */
     var next: SceneCover? = null
     var nextTitle = ""
@@ -200,6 +227,16 @@ class SceneMoment {
 
     fun ink(alpha: Float): Int = SceneColors.faded(ink, alpha * brightness)
 
+    /** What the title is written in there. It was half as bright as it could be, which at a glance is
+     *  not enough for the one thing somebody looks for. */
+    val titleInk: Int get() = ink(TITLE)
+
+    /** What stands by the time there. */
+    var clockNotes = AodClockNotes.NONE
+
+    /** Whether the playback buttons are wanted there, see [Scene.alwaysOnButtons]. */
+    var showTransport = false
+
     /**
      * The time as written: how much was heard where [drawnUp] or the user says so, how much is left
      * otherwise, with the length after it or without the minus where the user chose that. A stream
@@ -214,10 +251,10 @@ class SceneMoment {
             drawn = if (drawnUp) TrackTimeFormat.Count.ELAPSED else TrackTimeFormat.Count.REMAINING)
 
     /** How much of the song has been heard, with a stream at the end of its road. */
-    val heard: Float get() = progress ?: 1f
+    val heard: Float get() = if (showHeard) progress ?: 1f else rest
 
     /** How much of a cover cut as a moon is lit. It stands still where nothing says how far the song is. */
-    val moonHeard: Float get() = if (isMessage) MoonPhase.RESTING else progress ?: MoonPhase.RESTING
+    val moonHeard: Float get() = if (isMessage || !showHeard) MoonPhase.RESTING else progress ?: MoonPhase.RESTING
 
     /**
      * How fast something moves that covers [length] dp in the course of the song, for [Scene.speed].
@@ -228,6 +265,8 @@ class SceneMoment {
             else minOf(length * 1000f / durationMs, 4f)
 
     companion object {
+        private const val TITLE = .7f
+
         /** Read from the text, so that hands and digits always agree, in any digits it is written in. */
         internal fun minuteOfDay(clock: String): Int {
             var hours = -1

@@ -97,12 +97,15 @@ internal object LavaScene : Scene() {
             canvas.restore()
             pen.picture(metal)
             bandBox.set(CENTER - band / 2f, BAND_Y, CENTER + band / 2f, BAND_Y + 4f)
-            canvas.drawRoundRect(bandBox, 2f, 2f, pen.fill(faded(ScenePen.BLACK, .55f)))
+            if (now.showHeard) canvas.drawRoundRect(bandBox, 2f, 2f, pen.fill(faded(ScenePen.BLACK, .55f)))
             if (!now.isMessage) {
-                val heard = now.heard.coerceIn(0f, 1f)
-                bandBox.right = bandBox.left + maxOf(4f, band * heard)
-                canvas.drawRoundRect(bandBox, 2f, 2f, pen.fill(lit))
-                pen.glow(CENTER - band / 2f + band * heard, BAND_Y + 2f, 8f, lit, .6f)
+                if (now.showHeard) {
+                    val lit = now.lit(lit)
+                    val heard = now.heard.coerceIn(0f, 1f)
+                    bandBox.right = bandBox.left + maxOf(4f, band * heard)
+                    canvas.drawRoundRect(bandBox, 2f, 2f, pen.fill(lit))
+                    pen.glow(CENTER - band / 2f + band * heard, BAND_Y + 2f, 8f, lit, .6f)
+                }
                 pen.pausedMark(CENTER, 98f, 13f, shown = 1f - now.flow)
             }
         }
@@ -152,11 +155,15 @@ internal object LavaScene : Scene() {
         val canvas = pen.canvas
         canvas.drawPath(lamp, pen.stroke(now.ink(.3f), 1f))
         if (now.showProgress && !now.isMessage) {
-            canvas.drawLine(CENTER - band / 2f, BAND_Y + 2f, CENTER - band / 2f + band * now.heard.coerceIn(0f, 1f),
-                    BAND_Y + 2f, pen.stroke(now.ink(.7f), 1.4f, round = true))
+            pen.heardLine(CENTER - band / 2f, CENTER + band / 2f, BAND_Y + 2f, now.heard, now.ink(.7f), 1.4f)
         }
         now.clock?.let {
-            pen.clock(it, CENTER, 198f, Lettering(SceneFont(now.clockFamily), 26f), now.ink(.88f))
+            val named = now.showTitle
+            pen.clockAtTheFoot(it, CENTER, if (named) 191f else 198f,
+                    Lettering(SceneFont(now.clockFamily), if (named) 18f else 26f), now.ink(.88f), top = 22f)
+        }
+        if (now.showTitle) {
+            pen.line(now.title, CENTER, 205f, Lettering(SceneFont(now.titleFamily), 12.5f), now.titleInk, 110f, min = 12f)
         }
     }
 }

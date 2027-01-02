@@ -82,6 +82,7 @@ import com.svartifoss.snfell.common.BackgroundLayer
 import com.svartifoss.snfell.common.BackgroundLayerColor
 import com.svartifoss.snfell.common.BackgroundLayerKind
 import com.svartifoss.snfell.common.BackgroundLayerStack
+import com.svartifoss.snfell.common.AodTransportRow
 import com.svartifoss.snfell.common.AccentFloorStyle
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.PlayerShadingStyle
@@ -668,7 +669,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             settingKey(typographyTarget, TypographyControl.CASE)?.let(::openPreferenceDialog)
         }
         root.findViewById<MaterialButton>(R.id.typography_behavior_button).setOnClickListener {
-            openPreferenceDialog(MiscPreferences.WEAR_TITLE_TEXT_MODE.key)
+            settingKey(typographyTarget, TypographyControl.TEXT_BEHAVIOR)?.let(::openPreferenceDialog)
         }
         root.findViewById<MaterialButton>(R.id.typography_shadow_button).setOnClickListener {
             settingKey(typographyTarget, TypographyControl.SHADOW)?.let(::openPreferenceDialog)
@@ -759,8 +760,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         if (!typographyTargetDrawn(typographyTarget, face)) {
             typographyTarget = TypographyTarget.entries.first { typographyTargetDrawn(it, face) }
         }
-        val pictured = TypographyEditorModel.isPictured(typographyTarget, face)
-        root.findViewById<View>(R.id.typography_pictured_hint).isVisible = pictured
 
         val targetGroup = root.findViewById<MaterialButtonToggleGroup>(R.id.typography_target_group)
         if (targetGroup.checkedButtonId != buttonIdFor(typographyTarget)) {
@@ -802,7 +801,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
         val elementFlexButton = root.findViewById<MaterialButton>(
                 R.id.typography_element_flex_button)
-        elementFlexButton.isVisible = !pictured && isExplicitElementFlexFont(typographyTarget)
+        elementFlexButton.isVisible = isExplicitElementFlexFont(typographyTarget)
         if (elementFlexButton.isVisible) {
             val label = getString(R.string.category_wf_typography_flex)
             elementFlexButton.text = label
@@ -885,14 +884,13 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
 
         val behaviorButton = root.findViewById<MaterialButton>(R.id.typography_behavior_button)
-        behaviorButton.isVisible = typographyTarget == TypographyTarget.TITLE && !pictured
-        if (behaviorButton.isVisible) {
-            val value = readStringPreference(
-                    MiscPreferences.WEAR_TITLE_TEXT_MODE.key,
-                    MiscPreferences.WEAR_TITLE_TEXT_MODE.defaultValue)
-            behaviorButton.text = choiceLabel(MiscPreferences.WEAR_TITLE_TEXT_MODE.key, value)
-            behaviorButton.contentDescription = buildPreferenceDescription(
-                    MiscPreferences.WEAR_TITLE_TEXT_MODE.key, behaviorButton.text)
+        val behaviorKey = settingKey(typographyTarget, TypographyControl.TEXT_BEHAVIOR)
+        behaviorButton.isVisible = behaviorKey != null
+        behaviorKey?.let { key ->
+            val value = readStringPreference(key, choiceDefault(key))
+            val offered = offerTextBehaviors(key)
+            behaviorButton.text = choiceLabel(key, if (value in offered) value else offered.first())
+            behaviorButton.contentDescription = buildPreferenceDescription(key, behaviorButton.text)
         }
 
         val shadowButton = root.findViewById<MaterialButton>(R.id.typography_shadow_button)
@@ -1556,6 +1554,22 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             (TypographyEditorModel.specFor(key)?.value as? TypographyValueSpec.Choice)
                     ?.defaultValue ?: ""
 
+    /** Puts into the picker of [key] what the text of this layout can do, see [TypographyEditorModel.behaviorsOn]. */
+    private fun offerTextBehaviors(key: String): List<String> {
+        val isTitle = key == MiscPreferences.WEAR_TITLE_TEXT_MODE.key
+        val entries = resources.getStringArray(
+                if (isTitle) R.array.wear_title_text_mode_entries else R.array.wear_artist_text_mode_entries)
+        val values = resources.getStringArray(
+                if (isTitle) R.array.wear_title_text_mode_values else R.array.wear_artist_text_mode_values)
+        val offered = TypographyEditorModel.behaviorsOn(
+                readStringPreference("wear_screen_face", "classic"), typographyTarget, values.toList())
+        findPreference<ListPreference>(key)?.let { preference ->
+            preference.entries = offered.map { entries[values.indexOf(it)] }.toTypedArray()
+            preference.entryValues = offered.toTypedArray()
+        }
+        return offered
+    }
+
     private fun choiceLabel(key: String, value: String): CharSequence {
         val preference = findPreference<ListPreference>(key) ?: return value
         val index = preference.findIndexOfValue(value)
@@ -1772,10 +1786,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 root.findViewById(R.id.color_editor_palette_switch),
                 MiscPreferences.WEAR_NORMAL_COLOR_MULTI.key,
                 MiscPreferences.WEAR_NORMAL_COLOR_MULTI.defaultValue)
-
-        val writesClock = FaceElements.writesClock(readStringPreference("wear_screen_face", "classic"))
-        root.findViewById<View>(R.id.color_editor_target_clock).isVisible = writesClock
-        if (colorTarget == ColorTarget.CLOCK && !writesClock) colorTarget = ColorTarget.TITLE
 
         val targetGroup = root.findViewById<MaterialButtonToggleGroup>(R.id.color_editor_target_group)
         if (targetGroup.checkedButtonId != colorButtonIdFor(colorTarget)) {
@@ -2441,7 +2451,12 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         return text.append('\n').append(value)
     }
 
-    private fun bindPanelSwitch(switch: SwitchMaterial, key: String, defaultValue: Boolean) {
+    private fun bindPanelSwitch(
+            switch: SwitchMaterial,
+            key: String,
+            defaultValue: Boolean,
+            onChanged: () -> Unit = ::refreshPanelEditor
+    ) {
         switch.setOnCheckedChangeListener(null)
         switch.text = findPreference<Preference>(key)?.title ?: switch.text
         switch.isChecked = store.getBoolean(key, defaultValue)
@@ -2452,7 +2467,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             if (preference != null && preference.callChangeListener(checked)) {
                 preference.isChecked = checked
             }
-            refreshPanelEditor()
+            onChanged()
         }
     }
 
@@ -3266,9 +3281,9 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         val context = requireContext()
         val scope = FaceScopedPreferences.scopeFor(ThemeAppearance.resolve(rawPrefs))
         if (scope == ThemeAppearance.CUSTOM_SCOPE) return
-        // Picking an album art style writes the background layers too.
+        // Picking an album art style writes the background layers too, and the layout's own ground.
         val keys = if (key == "album_art_style") {
-            listOf(key, MiscPreferences.WEAR_BACKGROUND_LAYERS.key)
+            listOf(key, MiscPreferences.WEAR_BACKGROUND_LAYERS.key, MiscPreferences.WEAR_SCENE_GROUND.key)
         } else {
             listOf(key)
         }
@@ -4114,6 +4129,9 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         val hasMiniButtons = AodEditorModel.hasMiniButtons(readStringPreference(
                 MiscPreferences.WEAR_MINI_BUTTONS_MODE.key,
                 MiscPreferences.WEAR_MINI_BUTTONS_MODE.defaultValue))
+        val clockShown = store.getBoolean(
+                MiscPreferences.WEAR_AOD_SHOW_CLOCK.key,
+                MiscPreferences.WEAR_AOD_SHOW_CLOCK.defaultValue)
         renderAodChips(
                 root.findViewById(R.id.aod_editor_element_chips),
                 AodEditorModel.visibleIn(AodSlot.ELEMENT, style).filter { spec ->
@@ -4121,6 +4139,13 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                         AodControl.SHOW_PROGRESS -> transportShown ||
                                 !AodEditorModel.progressNeedsTransport(style)
                         AodControl.SHOW_MINI_BUTTONS -> hasMiniButtons
+                        // The two rows have the same place, and the mini buttons have it first.
+                        AodControl.SHOW_TRANSPORT -> AodTransportRow.countsWithMiniButtons(style) ||
+                                !(hasMiniButtons && store.getBoolean(
+                                        MiscPreferences.WEAR_AOD_SHOW_MINI_BUTTONS.key,
+                                        MiscPreferences.WEAR_AOD_SHOW_MINI_BUTTONS.defaultValue))
+                        // They stand beside it.
+                        AodControl.SHOW_DATE, AodControl.SHOW_BATTERY -> clockShown
                         else -> true
                     }
                 })
@@ -4590,6 +4615,17 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
 
     @SuppressLint("SetTextI18n") // "Title · value" is the editor's own notation, not prose.
     private fun renderBackgroundEditor(root: View) {
+        // A drawn layout may lie on a ground of its own, which covers everything below it on this
+        // page. So its switch leads here as well, and a pick turns it off - see uncoverBackground.
+        val covered = layoutGroundCovers()
+        val grounded = readStringPreference("wear_screen_face", "classic") in SceneFaces.GROUNDED
+        root.findViewById<SwitchMaterial>(R.id.background_editor_ground_switch).run {
+            isVisible = grounded
+            bindPanelSwitch(this, MiscPreferences.WEAR_SCENE_GROUND.key,
+                    MiscPreferences.WEAR_SCENE_GROUND.defaultValue) { refreshBackgroundEditor() }
+        }
+        root.findViewById<View>(R.id.background_editor_ground_note).isVisible = grounded
+
         val sourceKey = MiscPreferences.WEAR_ALBUM_ART_SOURCE.key
         val sourceButton = root.findViewById<MaterialButton>(R.id.background_editor_source_button)
         val sourceValue = readStringPreference(
@@ -4646,7 +4682,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 readStringPreference(
                         MiscPreferences.WEAR_SCREEN_FACE.key,
                         MiscPreferences.WEAR_SCREEN_FACE.defaultValue),
-                artworkValue)
+                artworkValue, covered, currentBackgroundLayers())
         val filterValue = readStringPreference(
                 filterKey, MiscPreferences.ALBUM_ART_FILTER.defaultValue)
         filterButton.text = choiceLabel(filterKey, filterValue)
@@ -4657,7 +4693,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         // the rule updatePlayerCapabilityVisibility already follows for the per-face rows.
         val blurKey = MiscPreferences.ALBUM_ART_BLUR_RADIUS.key
         val blurButton = root.findViewById<MaterialButton>(R.id.background_editor_blur_button)
-        blurButton.isVisible = PlayerBackgroundStyle.fromPreference(artworkValue).usesBlurRadius
+        blurButton.isVisible =
+                !covered && PlayerBackgroundStyle.fromPreference(artworkValue).usesBlurRadius
         if (blurButton.isVisible) {
             val radius = store.getInt(blurKey, MiscPreferences.ALBUM_ART_BLUR_RADIUS.defaultValue)
             blurButton.text = "${findPreference<Preference>(blurKey)?.title} · $radius"
@@ -4774,8 +4811,27 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
      * reads the style being replaced.
      */
     private fun showPickedAlbumArtStyle(style: String) {
+        uncoverBackground()
         val stack = backgroundStackForAlbumArtStyle(style) ?: return
         store.putString(BACKGROUND_LAYERS_KEY, stack)
+        refreshBackgroundEditor()
+    }
+
+    /** Whether the layout's own ground is drawn, with the chosen background behind it. */
+    private fun layoutGroundCovers(): Boolean = FaceElements.groundCovers(
+            readStringPreference("wear_screen_face", "classic"),
+            store.getBoolean(MiscPreferences.WEAR_SCENE_GROUND.key,
+                    MiscPreferences.WEAR_SCENE_GROUND.defaultValue))
+
+    /**
+     * Switches the layout's own ground off for a background that was just picked. It would stay
+     * hidden behind it otherwise, as if thirty layouts had a background that cannot be changed.
+     */
+    private fun uncoverBackground() {
+        if (!layoutGroundCovers()) return
+        val key = MiscPreferences.WEAR_SCENE_GROUND.key
+        findPreference<TwoStatePreference>(key)?.isChecked = false
+        notifyPreviewInteraction(key, false)
         refreshBackgroundEditor()
     }
 
@@ -4786,9 +4842,14 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private fun choiceCompanions(key: String, value: String): Map<String, Any?> = when (key) {
         MiscPreferences.ALBUM_ART_STYLE.key -> backgroundStackForAlbumArtStyle(value)
                 ?.let { mapOf(BACKGROUND_LAYERS_KEY to it) }
-                .orEmpty()
+                .orEmpty() + uncovered()
+        BACKGROUND_LAYERS_KEY -> uncovered()
         else -> emptyMap()
     }
+
+    /** What [uncoverBackground] writes along with a background that is picked. */
+    private fun uncovered(): Map<String, Any?> =
+            if (layoutGroundCovers()) mapOf(MiscPreferences.WEAR_SCENE_GROUND.key to false) else emptyMap()
 
     /**
      * Persists [layers] and repaints both the list and the miniature.
@@ -4801,6 +4862,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private fun writeBackgroundLayers(layers: List<BackgroundLayer>) {
         val encoded = BackgroundLayerStack.encode(layers.take(BackgroundLayerStack.MAX_LAYERS))
         store.putString(BACKGROUND_LAYERS_KEY, encoded)
+        uncoverBackground()
         notifyPreviewInteraction(BACKGROUND_LAYERS_KEY, encoded)
         refreshBackgroundEditor()
     }
@@ -4859,6 +4921,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 labels = labels,
                 values = offered.map<String, CharSequence> { it }.toTypedArray(),
                 selected = layer.style,
+                companions = { choiceCompanions(BACKGROUND_LAYERS_KEY, it) },
                 pictureValue = { style -> BackgroundLayerStack.encode(withStyle(style)) },
                 onChosen = { style ->
                     if (style != layer.style) writeBackgroundLayers(withStyle(style))
@@ -5188,9 +5251,11 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             }
         }
 
-        root.findViewById<SwitchMaterial>(R.id.background_editor_fade_switch)?.apply {
-            setTextColor(onSurface)
-            SvtfsAccent.applyToSwitch(this, accent)
+        listOf(R.id.background_editor_ground_switch, R.id.background_editor_fade_switch).forEach { id ->
+            root.findViewById<SwitchMaterial>(id)?.run {
+                setTextColor(onSurface)
+                SvtfsAccent.applyToSwitch(this, accent)
+            }
         }
     }
 

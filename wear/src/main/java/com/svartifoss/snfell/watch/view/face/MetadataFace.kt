@@ -29,6 +29,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
@@ -300,7 +301,7 @@ private fun LivePositionRow(state: NowPlayingFaceState) {
     MetadataRow(MetadataEntry(stringResource(R.string.metadata_position), value), state, isTime = true)
 }
 
-/** [isTime] is the playback position, which takes the font, weight and slant chosen for the track time. */
+/** [isTime] is the playback position, which takes every setting of the track time. */
 @Composable
 private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState, isTime: Boolean = false) {
     // A wrapped value needs a smaller face to be worth wrapping to: at 11sp two lines hold barely
@@ -309,6 +310,7 @@ private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState, isTime
     val label = line.letters(Color.White.copy(alpha = LABEL_ALPHA), CoverInk.Size.SMALL)
     val value = line.letters(Color.White.copy(alpha = VALUE_ALPHA), CoverInk.Size.SMALL)
     val valueSize = (if (entry.lines > 1) FaceGeometry.Metadata.WRAPPED_VALUE_SP else FaceGeometry.Metadata.VALUE_SP).sp
+            .let { if (isTime) state.trackTimeTextSize(it) else it }
 
     if (entry.wide) {
         Text(
@@ -343,8 +345,9 @@ private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState, isTime
         Box(Modifier.width(FaceGeometry.Metadata.LABEL_GAP_DP.dp))
         Text(
                 text = entry.value,
-                color = value.color,
+                color = if (isTime) state.trackTimeColor(value.color) else value.color,
                 style = LocalTextStyle.current.held(value),
+                letterSpacing = if (isTime) state.trackTimeLetterSpacing(TextUnit.Unspecified) else TextUnit.Unspecified,
                 fontFamily = state.trackTimeFont?.takeIf { isTime } ?: state.artistFont,
                 fontWeight = state.trackTimeFontWeight?.takeIf { isTime },
                 fontStyle = state.trackTimeFontStyle?.takeIf { isTime },

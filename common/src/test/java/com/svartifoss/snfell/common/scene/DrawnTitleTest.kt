@@ -18,7 +18,7 @@ class DrawnTitleTest {
         return Ink(.05f, text.length * (.14f + .0052f * percent), .71f, .01f)
     }
 
-    private fun arranged(title: String) = CutoutScene.arrange(title.uppercase(), ::ink)
+    private fun arranged(title: String) = CutoutScene.arrange(title.uppercase(), ink = ::ink)
 
     private val titles = listOf("7", "Halo", "Golden Hour Motel", "Harbour Lights", "Supercalifragilisticexpialidocious",
             "The Day We Drove to the End of the Coast and Back Again", "夜の音楽と雨の降る街",

@@ -1,6 +1,5 @@
 package com.svartifoss.snfell.common
 
-import com.svartifoss.snfell.common.scene.SceneFaces
 
 /**
  * The ordered stack of treatments drawn between the artwork and a face's own content.
@@ -119,13 +118,12 @@ object BackgroundLayerStack {
     /**
      * Faces that paint their own opaque backdrop, so the base treatment never reaches the screen.
      *
-     * Of the older ones Split alone: its two-band panel *is* its background, and the shared layer
-     * underneath is simply covered. That is why [implicitStack] must be told - writing the base wash
-     * into the seed for a face that has never shown it would redesign that face the first time
-     * somebody reordered a shading. The scenes that cover the whole glass are the same case.
+     * Split alone: its two-band panel *is* its background, and the shared layer underneath is simply
+     * covered. That is why [implicitStack] must be told - writing the base wash into the seed for a
+     * face that has never shown it would redesign that face the first time somebody reordered a
+     * shading. No scene is here: one that brings a ground of its own has a switch for it.
      */
-    val SELF_BACKDROP_FACES: Set<String> = setOf("split") +
-            SceneFaces.ALL.filter { it.coversGlass }.map { it.key }
+    val SELF_BACKDROP_FACES: Set<String> = setOf("split")
 
     /**
      * The explicit stack [raw] encodes, or null when there is none.
@@ -254,6 +252,11 @@ object BackgroundLayerStack {
     fun washPercentFor(dimPercent: Int): Int =
             ((dimPercent.coerceIn(0, SHADING_MAX_PERCENT) / 0.8f) + 0.5f).toInt()
                     .coerceIn(0, MAX_OPACITY_PERCENT)
+
+    /** Whether one of [layers] lies over the cover like a lid, see [PlayerBackgroundStyle.washCoversArtwork]. */
+    fun coversArtwork(layers: List<BackgroundLayer>): Boolean = layers.any {
+        it.kind == BackgroundLayerKind.WASH && PlayerBackgroundStyle.fromPreference(it.style).washCoversArtwork
+    }
 
     /** True when [style] is one [kind] accepts, i.e. the pairing survives [parse]. */
     fun accepts(kind: BackgroundLayerKind, style: String): Boolean = when (kind) {

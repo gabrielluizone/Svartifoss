@@ -1,7 +1,6 @@
 package com.svartifoss.snfell.view.watchface
 
 import com.svartifoss.snfell.common.CoverCut
-import com.svartifoss.snfell.common.scene.SceneLine
 import androidx.annotation.StringRes
 import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
 import com.svartifoss.snfell.R
@@ -175,10 +174,14 @@ internal object PlayerEditorModel {
      * Frame's bar along the bottom of its cover are both drawn, both honour the switch on the
      * watch, and none of the three knew about either, so the control was hidden on the phone while
      * the watch went on obeying it. Every other face ignores the switch entirely, so offering it
-     * there reads as broken rather than as inapplicable.
+     * there reads as broken rather than as inapplicable. The drawn layouts are here since they can
+     * leave their line, ring or hand out, or stand still where the whole drawing is the progress. So
+     * do the ring around the play button of Expressive and Material, which stays as its outline, and
+     * Chat's voice message.
      */
     val INTERNAL_PROGRESS_FACES: Set<String> = setOf(
-            "poster", "studio", "verse", "ribbon", "frame") + TransportRow.faces + SceneFaces.WITH_BUTTONS
+            "poster", "studio", "verse", "ribbon", "frame", "chat", TransportRow.EXPRESSIVE, TransportRow.MATERIAL) +
+            TransportRow.faces + SceneFaces.PROGRESSING
 
     /**
      * Faces where [MiscPreferences.WEAR_PLAYER_CONTROLS_VISIBLE] hides something.
@@ -584,9 +587,7 @@ internal object PlayerEditorModel {
         // Two elements a handful of faces have no place for - see FaceElements. Offered there they
         // moved nothing, which a theme author cannot tell from a broken setting.
         PlayerControl.SOURCE_ICON -> FaceElements.drawsSourceIcon(face)
-        // The digits of a layout that is made of its time are always there.
-        PlayerControl.TRACK_TIME_MODE ->
-            FaceElements.drawsTrackTime(face) && !FaceElements.isFixed(face, SceneLine.Part.TIME)
+        PlayerControl.TRACK_TIME_MODE -> FaceElements.drawsTrackTime(face)
         // Every face with a readout writes it the way chosen there - see FaceElements.countsTrackTime.
         PlayerControl.TRACK_TIME_COUNT -> FaceElements.countsTrackTime(face)
         else -> true

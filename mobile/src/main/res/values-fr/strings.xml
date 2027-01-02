@@ -101,7 +101,6 @@ comme l’eau à travers la pierre.
     <string name="tutorial_quick_panel_title">Panneau d’actions rapides</string>
     <string name="tutorial_quick_panel_desc">Touchez deux fois le centre de l’écran de lecture pour ouvrir un panneau de quatre emplacements : trois boutons ronds et une large rangée en dessous. Sans personnalisation, les emplacements reproduisent les boutons que l’application en cours de lecture place dans sa notification, afin de fournir ses véritables commandes J’aime, lecture aléatoire et répétition. Attribuez n’importe quelle action à un emplacement, ou choisissez « Aucun » pour le masquer, dans Actions sur le téléphone.</string>
     <string name="tutorial_gestures_title">Pression simple, double et longue</string>
-    <string name="tutorial_gestures_desc">Les quatre zones de bord prennent chacune en charge des actions distinctes pour une pression simple, double ou longue. La pression simple au centre est également configurable ; la double pression ouvre toujours les Actions rapides, tandis que la pression longue ouvre le sélecteur de cadran, la file d’attente ou rien, selon Paramètres → Comportement.</string>
 
     <string name="tutorial_buttons_title">Boutons physiques</string>
     <string name="tutorial_buttons_desc">Si votre montre possède des boutons latéraux, vous pouvez aussi leur attribuer des actions pour une pression simple, double ou longue. Ils continuent de fonctionner même lorsque l’écran est éteint.</string>
@@ -462,20 +461,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="quick_panel_default_repeat">Répéter</string>
     <string name="quick_panel_default_up_next">À suivre</string>
     <string name="setting_wear_center_long_press">Appui long au centre</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Changer de cadran</item>
-        <item>Ouvrir la file d’attente</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Rien</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Disposition de base</string>
     <string name="setting_wear_screen_face_description">Choisissez la structure utilisée par ce thème. Les thèmes enregistrés peuvent combiner cette disposition avec leurs propres police, couleurs, flou, ombrage, AOD et panneaux.</string>
     <string name="setting_wear_show_track_title">Afficher le titre de la chanson</string>

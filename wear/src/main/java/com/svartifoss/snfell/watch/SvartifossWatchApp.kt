@@ -6,6 +6,7 @@ import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.common.LauncherIconController
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
+import com.svartifoss.snfell.common.OwnProgressMigration
 import com.svartifoss.snfell.common.RemadeFacesMigration
 import com.svartifoss.snfell.watch.communication.CatalogFontReceiver
 import com.svartifoss.snfell.watch.communication.PhoneConnection
@@ -77,6 +78,7 @@ class SvartifossWatchApp : android.app.Application() {
         // well as the phone's source copy before any screen resolves the active face.
         MatejdroArtistAutosizeMigration.repair(preferences)
         RemadeFacesMigration.run(preferences)
+        OwnProgressMigration.run(preferences)
         PreferencesBus.value = preferences
         WindowPieces.start()
 

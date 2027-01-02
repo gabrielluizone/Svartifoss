@@ -7,6 +7,7 @@ import androidx.annotation.FontRes
 import androidx.core.content.res.ResourcesCompat
 import com.svartifoss.snfell.common.FlexTypefaceCache
 import com.svartifoss.snfell.common.FlexTypefaces
+import com.svartifoss.snfell.common.WatchTypography
 
 /**
  * One family as a scene wants it. [family] is a key of the font picker. [width] is in percent, and
@@ -18,8 +19,20 @@ data class SceneFont(
         val weight: Int = 400,
         val width: Float = 100f,
         val opticalSize: Float? = null,
-        val italic: Boolean = false
-)
+        val italic: Boolean = false,
+        /**
+         * What was moved of Google Sans Flex. Its width is a part of the drawn one, so that a text
+         * that is drawn wide or narrow still is.
+         */
+        val axes: WatchTypography.FlexAxes? = null
+) {
+    /** How wide the letters are, in percent. */
+    val drawnWidth: Float get() = axes?.let { width * it.width / WatchTypography.FLEX_WIDTH_DEFAULT } ?: width
+
+    /** The size they are shaped for. */
+    val shapedFor: Float?
+        get() = axes?.opticalSize?.takeIf { it != WatchTypography.FLEX_OPTICAL_SIZE_DEFAULT } ?: opticalSize
+}
 
 interface SceneFonts {
     /**
@@ -60,7 +73,7 @@ class AppSceneFonts(
     }
 
     private fun make(font: SceneFont, @FontRes resource: Int): Typeface {
-        val settings = factsOf(resource).settings(font.weight, font.width, font.opticalSize)
+        val settings = factsOf(resource).settings(font.weight, font.drawnWidth, font.shapedFor, font.axes)
                 // One look is all there is of it.
                 ?: return styled(plain(font.family) ?: googleSans, font)
         // Before Android 8 no font can be drawn at another weight than its file's, and most of these

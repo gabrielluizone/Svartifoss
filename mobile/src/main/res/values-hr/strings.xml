@@ -94,7 +94,6 @@
     <string name="tutorial_quick_panel_title">Panel brzih radnji</string>
     <string name="tutorial_quick_panel_desc">Dvaput dodirnite sredinu zaslona trenutačne reprodukcije da biste otvorili panel s četiri mjesta — tri okrugla gumba i jednim širokim retkom ispod. Ako ih ne mijenjate, mjesta zrcale gumbe koje aplikacija za reprodukciju prikazuje u svojoj obavijesti, pa dobivate njezine stvarne kontrole za sviđanje, nasumičnu reprodukciju i ponavljanje. Dodijelite bilo koju radnju mjestu ili postavite „Ništa” da biste ga sakrili, u odjeljku Radnje na telefonu.</string>
     <string name="tutorial_gestures_title">Jedan, dvostruki i dugi pritisak</string>
-    <string name="tutorial_gestures_desc">Svaka od četiri rubne zone podržava zasebne radnje za jedan, dvostruki i dugi pritisak. Jedan dodir središta također se može postaviti; dvostruki dodir uvijek otvara Brze radnje, dok dugi pritisak otvara odabir lica, red ili ne radi ništa, prema Postavke → Ponašanje.</string>
 
     <string name="tutorial_buttons_title">Fizički gumbi</string>
     <string name="tutorial_buttons_desc">Ako vaš sat ima bočne gumbe, možete im dodijeliti i radnje za jedan, dvostruki i dugi pritisak. Rade čak i kada je zaslon isključen.</string>
@@ -442,20 +441,6 @@
     <string name="quick_panel_default_repeat">Ponavljaj</string>
     <string name="quick_panel_default_up_next">Sljedeće</string>
     <string name="setting_wear_center_long_press">Dugi pritisak sredine</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Promijeni lice sata</item>
-        <item>Otvori red čekanja</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Ništa</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Osnovni raspored</string>
     <string name="setting_wear_screen_face_description">Odaberite strukturu koju ova tema koristi. Spremljene teme mogu kombinirati ovaj raspored s vlastitim fontom, bojama, zamućenjem, sjenčanjem, AOD-om i pločama.</string>
     <string name="setting_wear_show_track_title">Prikaži naslov pjesme</string>

@@ -100,8 +100,13 @@ internal object DeparturesScene : Scene() {
         return letters.subList(0, if (space > flaps * .45f) space else flaps).joinToString("")
     }
 
-    /** A row and what it says. */
-    private class Row(private val place: Place, private val font: SceneFont = FONT) {
+    /** A row and what it says, in the lettering that was chosen for it. */
+    private class Row(
+            private val place: Place, private val font: SceneFont = FONT, type: SceneType = SceneType(),
+            private val effects: LetterEffects? = type.effects
+    ) {
+        /** The letters have the height of a flap, and a larger size reaches its edges. */
+        private val scale = type.part(most = 1.12f)
         private val top = place.y
         private val height = place.height
         private val middle = top + height / 2f
@@ -114,7 +119,7 @@ internal object DeparturesScene : Scene() {
         var flaps = 0
             private set
         private var start = 0f
-        private var lettering = Lettering(font, place.size)
+        private var lettering = Lettering(font, place.size * scale)
 
         /** The letters from the first flap on, and how much narrower one has to be. */
         private var letters: List<String> = emptyList()
@@ -123,14 +128,16 @@ internal object DeparturesScene : Scene() {
         /** A text whose letters cannot stand alone, in one piece. */
         private var whole = ""
 
-        fun say(pen: ScenePen, text: String, cell: Float, size: Float = place.size, paused: Boolean = false) {
+        fun say(pen: ScenePen, text: String, cell: Float, drawn: Float = place.size, paused: Boolean = false) {
+            val size = drawn * scale
             val saying = if (paused) "$PLAY $text" else text
             if (saying == said && cell == this.cell) return
             said = saying
             this.cell = cell
             flaps = place.flaps(cell)
             start = CENTER - (flaps * (cell + GAP) - GAP) / 2f
-            lettering = Lettering(font, size)
+            // Every letter has a flap for its plate.
+            lettering = Lettering(font, size, effects = effects?.copy(plate = 0))
             letters = emptyList()
             whole = ""
             if (text.isEmpty()) return
@@ -167,6 +174,13 @@ internal object DeparturesScene : Scene() {
                 val x = start + flap * (cell + GAP) + 1.2f
                 canvas.drawRoundRect(x, top + 1.2f, x + cell - 2.4f, top + height - 1.2f, 1f, 1f,
                         pen.fill(if (part >= 1f) light else mix(FLAP, light, .25f + .75f * part)))
+            }
+            effects?.plate?.takeIf { it != 0 }?.let { plate ->
+                for (flap in 0 until flaps) {
+                    if (whole.isEmpty() || letters.isNotEmpty() && letters.getOrElse(flap) { " " } == " ") continue
+                    val x = start + flap * (cell + GAP)
+                    canvas.drawRoundRect(x, top, x + cell, top + height, 1.7f, 1.7f, pen.fill(plate))
+                }
             }
             val baseline = middle + lettering.size * .355f
             if (letters.isEmpty() && whole.isNotEmpty()) pen.text(whole, CENTER, baseline, lettering, color)
@@ -207,12 +221,12 @@ internal object DeparturesScene : Scene() {
 
     private class Board(song: SceneSong, pen: ScenePen) : Prepared() {
         private val type = song.type
-        private val clock = Row(CLOCK, type.clock.font(FONT))
-        private val upper = Row(UPPER, type.title.font(FONT))
-        private val lower = Row(LOWER, type.title.font(FONT))
-        private val artist = Row(ARTIST, type.artist.font(FONT))
+        private val clock = Row(CLOCK, type.clock.font(FONT), type.clock)
+        private val upper = Row(UPPER, type.title.font(FONT), type.title)
+        private val lower = Row(LOWER, type.title.font(FONT), type.title)
+        private val artist = Row(ARTIST, type.artist.font(FONT), type.artist)
         private val progress = Row(PROGRESS)
-        private val times = Row(TIMES, type.time.font(FONT))
+        private val times = Row(TIMES, type.time.font(FONT), type.time)
         private val next = Row(NEXT, type.title.face(FONT))
 
         private val titleInk = type.title.ink(song.titleInk?.let { Legibility.on(it, FLAP) } ?: INK)
@@ -222,6 +236,7 @@ internal object DeparturesScene : Scene() {
         // A frame that says the same as the one before makes no new text.
         private var second = -1L
         private var length = -1L
+        private var count: TrackTimeFormat.Count? = null
         private var time = ""
         private var following: String? = null
         private var follower = ""
@@ -248,8 +263,8 @@ internal object DeparturesScene : Scene() {
                 lower.draw(pen, titleInk, since)
             }
             artist.draw(pen, artistInk, since)
-            progress.draw(pen, INK, since, if (now.isMessage) 0f else now.heard * progress.flaps,
-                    if (now.flow < .5f) PAUSED else light)
+            if (now.showHeard) progress.draw(pen, INK, since, if (now.isMessage) 0f else now.heard * progress.flaps,
+                    if (now.flow < .5f) PAUSED else now.lit(light))
             times.say(pen, if (now.showTime && !now.isMessage) timeOf(now) else "", CELL,
                     paused = !now.playing && now.showTime && !now.isMessage)
             times.draw(pen, type.time.ink(faded(INK, .72f)), since)
@@ -266,9 +281,10 @@ internal object DeparturesScene : Scene() {
         private fun timeOf(now: SceneMoment): String {
             val at = now.positionMs / 1000L
             val ends = if (now.progress == null) 0L else now.durationMs
-            if (at != second || ends != length) {
+            if (at != second || ends != length || count != now.timeCount) {
                 second = at
                 length = ends
+                count = now.timeCount
                 // The board writes the length itself, on its own flaps.
                 val position = now.time(drawnUp = true, withLength = false)
                 val end = if (ends > 0L) TrackTimeFormat.format(ends) else now.live.uppercase()
@@ -293,9 +309,13 @@ internal object DeparturesScene : Scene() {
     }
 
     override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) {
-        now.clock?.let { outlined(pen, it, if (now.showTitle) 54f else 86f, 40f, 29f, now.clockFamily, now.ink(.9f), now) }
+        now.clock?.let {
+            val top = if (now.showTitle) 54f else 86f
+            outlined(pen, it, top, 40f, 29f, now.clockFamily, now.ink(.9f), now)
+            pen.notes(CENTER, top - 7f)
+        }
         if (now.showTitle) {
-            outlined(pen, cut(now.title.uppercase(), DASHES), 118f, 18f, 13f, now.titleFamily, now.ink(.66f), now)
+            outlined(pen, cut(now.title.uppercase(), DASHES), 118f, 18f, 13f, now.titleFamily, now.titleInk, now)
         }
         if (now.showProgress && !now.isMessage) {
             for (dash in 0 until DASHES) {

@@ -94,7 +94,6 @@
     <string name="tutorial_quick_panel_title">Pikatoimintopaneeli</string>
     <string name="tutorial_quick_panel_desc">Kaksoisnapauta Nyt soi -näytön keskiosaa avataksesi neljän paikan paneelin — kolme pyöreää painiketta ja yksi leveä rivi niiden alla. Jos paikkoja ei muuteta, ne peilaavat toistosovelluksen oman ilmoituksen painikkeita, joten saat käyttöön sen aidot tykkäys-, sekoitus- ja toistotoiminnot. Määritä paikalle haluamasi toiminto tai piilota se valitsemalla \"Ei mitään\" puhelimen Toiminnot-osiossa.</string>
     <string name="tutorial_gestures_title">Yksi, kaksi &amp; pitkä painallus</string>
-    <string name="tutorial_gestures_desc">Neljä reuna-aluetta tukevat kukin erillisiä yhden, kahden ja pitkän painalluksen toimintoja. Myös keskikohdan yksittäinen napautus voidaan määrittää; kaksoisnapautus avaa aina Pikatoiminnot, ja pitkä painallus avaa kellotauluvalitsimen, jonon tai ei tee mitään asetuksen Asetukset → Toiminta mukaan.</string>
 
     <string name="tutorial_buttons_title">Fyysiset painikkeet</string>
     <string name="tutorial_buttons_desc">Jos kellossasi on sivupainikkeita, voit määrittää niille myös yhden, kahden ja pitkän painalluksen toiminnot. Ne toimivat myös näytön ollessa pois päältä.</string>
@@ -441,20 +440,6 @@
     <string name="quick_panel_default_repeat">Toista uudelleen</string>
     <string name="quick_panel_default_up_next">Seuraavaksi</string>
     <string name="setting_wear_center_long_press">Keskikohdan pitkä painallus</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Vaihda kellotaulua</item>
-        <item>Avaa jono</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Ei mitään</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Perusasettelu</string>
     <string name="setting_wear_screen_face_description">Valitse tämän teeman käyttämä rakenne. Tallennetut teemat voivat yhdistää tämän asettelun omiin fontteihin, väreihin, sumennukseen, varjostukseen, AOD:hen ja paneeleihin.</string>
     <string name="setting_wear_show_track_title">Näytä kappaleen nimi</string>

@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
 <layer-list xmlns:android="http://schemas.android.com/apk/res/android">
-    <!-- Watch screen face (always dark, like a real device) -->
+    <!-- The glass: dark in the dark theme and light in the light one, with what is drawn on it. -->
     <!-- Using a shape oval ensures a mathematically perfect circle that is never clipped -->
     <item>
         <shape android:shape="oval">
-            <solid android:color="#16161A" />
+            <solid android:color="@color/controls_watch_glass" />
         </shape>
     </item>
 
@@ -19,14 +19,14 @@
                 android:fillColor="#00000000"
                 android:pathData="M302.3,51.9 L51.9,302.4"
                 android:strokeAlpha="0.10"
-                android:strokeColor="#FFFFFF"
+                android:strokeColor="@color/controls_watch_ink"
                 android:strokeLineCap="round"
                 android:strokeWidth="2" />
             <path
                 android:fillColor="#00000000"
                 android:pathData="M52,51.9 L302.4,302.4"
                 android:strokeAlpha="0.10"
-                android:strokeColor="#FFFFFF"
+                android:strokeColor="@color/controls_watch_ink"
                 android:strokeLineCap="round"
                 android:strokeWidth="2" />
         </vector>

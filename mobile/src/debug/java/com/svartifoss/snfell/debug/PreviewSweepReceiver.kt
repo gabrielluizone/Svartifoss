@@ -22,8 +22,6 @@ import com.svartifoss.snfell.common.ArchivedFaces
 import com.svartifoss.snfell.common.BackgroundLayerColor
 import com.svartifoss.snfell.common.BackgroundLayerStack
 import com.svartifoss.snfell.common.ColorModifier
-import com.svartifoss.snfell.common.FaceElements
-import com.svartifoss.snfell.common.scene.SceneLine
 import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.QueueAppearance
 import com.svartifoss.snfell.common.MiscPreferences
@@ -309,11 +307,7 @@ internal object PreviewSweep {
         /** The options run supplies visible artwork, a source mark and an empty bottom band. */
         private fun offered(face: String, key: String): Boolean {
             val spec = PlayerEditorModel.specFor(key)
-            return when (key) {
-                "wear_show_track_title" -> !FaceElements.isFixed(face, SceneLine.Part.TITLE)
-                "wear_show_track_artist" -> !FaceElements.isFixed(face, SceneLine.Part.ARTIST)
-                else -> spec == null || PlayerEditorModel.appliesToFace(spec.control, face)
-            }
+            return spec == null || PlayerEditorModel.appliesToFace(spec.control, face)
         }
 
         private fun render(

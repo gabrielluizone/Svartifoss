@@ -94,7 +94,6 @@
     <string name="tutorial_quick_panel_title">Flýtiaðgerðaspjald</string>
     <string name="tutorial_quick_panel_desc">Tvísmelltu á miðju núspilunarskjásins til að opna spjald með fjórum reitum — þremur kringlóttum hnöppum og einni breiðri röð fyrir neðan þá. Ef ekkert er stillt spegla reitirnir hnappana sem spilandi appið setur í eigin tilkynningu, svo þú færð þess raunverulegu líkar-, stokka- og endurtaka-stýringar. Úthlutaðu hvaða aðgerð sem er á reit, eða stilltu hann á „Ekkert“ til að fela hann, undir Aðgerðum í símanum.</string>
     <string name="tutorial_gestures_title">Einfalt, tvöfalt og langt ýti</string>
-    <string name="tutorial_gestures_desc">Hvert af fjórum jaðarsvæðunum styður aðskildar aðgerðir fyrir eitt ýti, tvöfalt ýti og langt ýti. Eitt ýti í miðju er einnig stillanlegt; tvöfalt ýti opnar alltaf flýtiaðgerðir en langt ýti opnar úrskífuval, biðröð eða ekkert samkvæmt Stillingar → Hegðun.</string>
 
     <string name="tutorial_buttons_title">Áþreifanlegir hnappar</string>
     <string name="tutorial_buttons_desc">Ef úrið þitt er með hliðarhnöppum geturðu úthlutað eins, tvöfalds og lengi-ýti aðgerðum á þá líka. Þeir halda áfram að virka jafnvel þegar slökkt er á skjánum.</string>
@@ -417,20 +416,6 @@
     <string name="quick_panel_default_repeat">Endurtaka</string>
     <string name="quick_panel_default_up_next">Næst</string>
     <string name="setting_wear_center_long_press">Langt ýti á miðju</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Skipta um úraskífu</item>
-        <item>Opna biðröðina</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Ekkert</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Grunnútlit</string>
     <string name="setting_wear_screen_face_description">Veldu byggingu þessa þema. Vistuð þemu geta sameinað þetta útlit með eigin letri, litum, óskýrleika, skyggingu, alltaf-virkum skjá og spjöldum.</string>
     <string name="setting_wear_show_track_title">Sýna titil lags</string>

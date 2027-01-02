@@ -49,22 +49,28 @@ internal object EightBitScene : Scene() {
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Level(song, pen)
 
     private class Level(song: SceneSong, pen: ScenePen) : Prepared() {
-        private val picture = pen.paint(song.scale) { level(song) }
+        private val ground = pen.paint(song.scale) { level(song) }
+        private val picture = pen.paint(song.scale) { boxes(song) }
+        private val bar = pen.paint(song.scale) { lifeBar(song) }
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
+            if (now.ground) pen.picture(ground)
             pen.picture(picture)
-            val left = lifeOf(now)
-            for (life in 0 until livesOf(left)) {
-                val x = LIFE + 1f + life * STEP
-                canvas.drawRect(x, LIFE_TOP + 1.2f, x + STEP - 1.4f, LIFE_TOP + 6.8f, pen.fill(when {
-                    left > .5f -> GOOD
-                    left > .2f -> FAIR
-                    else -> BAD
-                }))
+            if (now.showHeard) {
+                pen.picture(bar)
+                val left = lifeOf(now)
+                for (life in 0 until livesOf(left)) {
+                    val x = LIFE + 1f + life * STEP
+                    canvas.drawRect(x, LIFE_TOP + 1.2f, x + STEP - 1.4f, LIFE_TOP + 6.8f, pen.fill(now.heardInk ?: when {
+                        left > .5f -> GOOD
+                        left > .2f -> FAIR
+                        else -> BAD
+                    }))
+                }
             }
             // It waits for a button, as it always did.
-            if (!now.playing || !now.decorated || (now.seconds * 2f).toInt() % 2 == 0) {
+            if (now.details && (!now.playing || !now.decorated || (now.seconds * 2f).toInt() % 2 == 0)) {
                 for (row in 0 until 3) {
                     val half = 4f - row * 1.4f
                     canvas.drawRect(ARROW - half, 165.5f + row * 2f, ARROW + half, 167.5f + row * 2f, pen.fill(WHITE))
@@ -92,6 +98,7 @@ internal object EightBitScene : Scene() {
     /** How many pieces of the bar are there. The last one goes with the song. */
     internal fun livesOf(left: Float): Int = kotlin.math.ceil(left * LIVES - .001f).toInt().coerceIn(0, LIVES)
 
+    /** The cover as the level it takes place in, which is the ground of this layout. */
     private fun ScenePen.level(song: SceneSong) {
         val cover = song.cover ?: SceneCover(paint(1f, DOTS.toFloat(), DOTS.toFloat()) {
             canvas.drawRect(0f, 0f, DOTS.toFloat(), DOTS.toFloat(), shade(LinearGradient(0f, 0f, 0f, DOTS.toFloat(),
@@ -105,12 +112,18 @@ internal object EightBitScene : Scene() {
         canvas.drawRect(0f, 0f, SIZE, 62f, shade(LinearGradient(0f, 0f, 0f, 62f,
                 faded(BLACK, .82f), faded(BLACK, 0f), Shader.TileMode.CLAMP)))
         canvas.drawRect(0f, 186f, SIZE, SIZE, fill(faded(BLACK, .55f)))
+    }
 
+    /** The frame that the lives of the song are in. */
+    private fun ScenePen.lifeBar(song: SceneSong) {
         text("HP", 51.2f, 43.6f, LETTERS, BLACK)
         text("HP", 50f, 42.4f, LETTERS, song.colors.m[80])
         canvas.drawRect(LIFE - 1.5f, LIFE_TOP - 1.5f, LIFE + LIFE_WIDTH + 1.5f, LIFE_TOP + 9.5f, fill(WHITE))
         canvas.drawRect(LIFE, LIFE_TOP, LIFE + LIFE_WIDTH, LIFE_TOP + 8f, fill(BLACK))
+    }
 
+    /** The dialogue box and the name on it. */
+    private fun ScenePen.boxes(song: SceneSong) {
         box(canvas, LEFT, TOP, WIDTH, HEIGHT, INSIDE)
         if (!song.showArtist || song.artist.isBlank()) return
         val name = song.type.artist.said(song.artist, TextCase.UPPERCASE)
@@ -159,6 +172,7 @@ internal object EightBitScene : Scene() {
         val canvas = pen.canvas
         now.clock?.let {
             pen.line(it, CENTER, 98f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.9f), 180f, 18f)
+            pen.notes(CENTER, 62f)
         }
         if (now.showProgress && !now.isMessage) {
             canvas.drawRect(LIFE, LIFE_TOP, LIFE + LIFE_WIDTH, LIFE_TOP + 8f, pen.stroke(now.ink(.5f), 1f))
@@ -167,6 +181,7 @@ internal object EightBitScene : Scene() {
         }
         if (!now.showTitle) return
         canvas.drawRect(26f, 128f, 199f, 178f, pen.stroke(now.ink(.55f), 1.6f))
+        pen.reaches(179f)
         val letters = Lettering(SceneFont(now.titleFamily), SceneMath.LEAST_TITLE)
         val said = TextFit.fit(now.title.uppercase(), letters.size, letters.size, 2,
                 width = { text, size -> pen.widthOf(text, letters.sized(size)) }) { _, _ -> 160f }

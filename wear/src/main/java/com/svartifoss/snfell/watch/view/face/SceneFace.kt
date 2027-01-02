@@ -1,6 +1,8 @@
 package com.svartifoss.snfell.watch.view.face
 
 import androidx.compose.animation.animateColorAsState
+import com.svartifoss.snfell.common.AodTransportRow
+import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.CoverFrame
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.watch.theme.FetchedFonts
@@ -17,6 +19,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -27,22 +30,26 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.TransformOrigin
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.drawIntoCanvas
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.nativeCanvas
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.layout.LastBaseline
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.platform.LocalContext
@@ -74,6 +81,7 @@ import com.svartifoss.snfell.common.TitleTextMode
 import com.svartifoss.snfell.common.TransportMorph
 import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.common.scene.AppSceneFonts
+import com.svartifoss.snfell.common.scene.LetterEffects
 import com.svartifoss.snfell.common.scene.SceneAlwaysOn
 import com.svartifoss.snfell.common.scene.SceneBlock
 import com.svartifoss.snfell.common.scene.SceneClock
@@ -185,7 +193,7 @@ private fun SceneMoment.take(face: SceneFace, state: NowPlayingFaceState, colors
     progress = if (state.live) null else state.progress
     positionMs = state.positionMs
     durationMs = state.durationMs
-    showTitle = state.showTitle || song == null || SceneLine.Part.TITLE in face.fixed
+    showTitle = state.showTitle || song == null
     showArtist = if (song != null) song.showArtist else state.artist.isNotBlank()
     showTime = face.drawsTime && state.showTrackTime && song != null
     timeCount = state.timeCount
@@ -193,6 +201,9 @@ private fun SceneMoment.take(face: SceneFace, state: NowPlayingFaceState, colors
     ground = state.sceneGround
     details = state.sceneDetails
     countdownDrain = state.countdownDrain
+    showHeard = state.showInternalProgress
+    rest = face.scene.rest
+    heardInk = state.progressColor.takeIf { state.progressColorChosen }
     showButtons = state.showsButtons
     // The queue has an order while it is shuffled too, and the player does not follow it.
     nextTitle = if (state.shuffled) "" else state.upNextTitle
@@ -327,7 +338,7 @@ private fun ScenePictures(
     val song = face.song(title, artist, picture, colors, scale, titleInk = state.titleColor,
             artistInk = state.song?.artistColor?.takeIf { state.artistColorChosen },
             showTitle = state.showTitle, showArtist = state.song?.showArtist != false,
-            type = typesOf(state), fontRevision = FetchedFonts.revision * 31 + UserFont.changes, coverShape = state.windowShape)
+            type = typesOf(state, LocalDensity.current.density), fontRevision = FetchedFonts.revision * 31 + UserFont.changes, coverShape = state.windowShape)
     val shown = SceneStudio.shown
     LaunchedEffect(face, song, shown == null) {
         // A new song brings its name, its cover and its colours one after the other.
@@ -435,14 +446,34 @@ private fun SceneCards(face: SceneFace, state: NowPlayingFaceState, frames: Scen
 }
 
 /** What is chosen for the texts, for a scene that draws some of them by itself. */
-private fun typesOf(state: NowPlayingFaceState): SceneTypes = SceneTypes(
-        countdownArtistPosition = state.countdownArtistPosition,
-        countdownTitlePosition = state.countdownTitlePosition,
-        title = SceneType.of(WatchTypography.titleFontKey(state.titleFontKey, state.fontKey), state.titleTypography),
-        artist = SceneType.of(WatchTypography.artistFontKey(state.artistFontKey, state.fontKey),
-                state.artistTypography),
-        time = SceneType.of(timeFamily(state), state.trackTimeTypography),
-        clock = SceneType.of(WatchTypography.clockFontKey(state.clockFontKey, state.fontKey), state.clockTypography))
+private fun typesOf(state: NowPlayingFaceState, density: Float): SceneTypes {
+    // The axes of a text that has Flex for itself are its own, and those of the theme's font otherwise.
+    fun axesOf(key: String?, own: WatchTypography.FlexAxes) =
+            if (key == WatchTypography.FLEX_FONT_KEY) own else state.flexAxes
+    return SceneTypes(
+            countdownArtistPosition = state.countdownArtistPosition,
+            countdownTitlePosition = state.countdownTitlePosition,
+            title = SceneType.of(WatchTypography.titleFontKey(state.titleFontKey, state.fontKey), state.titleTypography,
+                    axesOf(state.titleFontKey, state.titleFlexAxes),
+                    effectsOf(state.titleShadow, state.titleOutline, state.titleBackdrop, density), state.titleTextMode),
+            artist = SceneType.of(WatchTypography.artistFontKey(state.artistFontKey, state.fontKey),
+                    state.artistTypography, axesOf(state.artistFontKey, state.artistFlexAxes),
+                    effectsOf(state.artistShadow, state.artistOutline, state.artistBackdrop, density),
+                    state.artistTextMode),
+            time = SceneType.of(timeFamily(state), state.trackTimeTypography,
+                    axesOf(state.trackTimeFontKey, state.trackTimeFlexAxes)),
+            clock = SceneType.of(WatchTypography.clockFontKey(state.clockFontKey, state.fontKey), state.clockTypography,
+                    axesOf(state.clockFontKey, state.clockFlexAxes)))
+}
+
+/** What the other layouts' text has around its letters, for the letters a scene draws. */
+private fun effectsOf(shadow: Shadow?, outline: TextOutlinePaint?, plate: Color?, density: Float): LetterEffects? =
+        if (shadow == null && outline == null && plate == null) null else LetterEffects(
+                shadow = shadow?.color?.toArgb() ?: 0, shadowBlur = (shadow?.blurRadius ?: 0f) / density,
+                shadowDrop = (shadow?.offset?.y ?: 0f) / density,
+                outline = outline?.color?.toArgb() ?: 0, outlineWidth = outline?.widthFraction ?: 0f,
+                outlineLeast = (outline?.minWidthPx ?: 0f) / density,
+                plate = plate?.toArgb() ?: 0)
 
 /** What a layout has over its text, for the song on screen. */
 @Composable
@@ -469,7 +500,8 @@ private fun SceneAmbient(face: SceneFace, state: NowPlayingFaceState) {
     val pen = remember { ScenePen(watchSceneFonts(context)) }
     val now = remember { SceneMoment() }
     val colors = rememberSceneColors(state)
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+    var scale by remember { mutableFloatStateOf(1f) }
+    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = AbsoluteAlignment.TopLeft) {
         Canvas(Modifier.fillMaxSize()) {
             now.take(face, state, colors)
             now.deal = SceneStudio.deal
@@ -477,6 +509,8 @@ private fun SceneAmbient(face: SceneFace, state: NowPlayingFaceState) {
             now.seconds = 0f
             now.decorated = false
             now.clock = state.clockText.takeIf { state.ambientShowClock && it.isNotBlank() }
+            now.clockNotes = state.ambientClockNotes
+            now.showTransport = state.ambientShowTransport
             now.showTitle = now.showTitle && state.ambientShowTrackInfo
             now.showArtist = now.showArtist && state.ambientShowTrackInfo
             now.showProgress = state.ambientShowProgress
@@ -487,7 +521,26 @@ private fun SceneAmbient(face: SceneFace, state: NowPlayingFaceState) {
             now.clockFamily = face.aodClockFamily(
                     WatchTypography.clockFontKey(state.clockFontKey, state.fontKey) ?: AppSceneFonts.GOOGLE_SANS)
             drawIntoCanvas {
-                SceneAlwaysOn.draw(face.scene, pen, it.nativeCanvas, size.minDimension, now, state.ambientRowTop)
+                scale = SceneAlwaysOn.draw(
+                        face.scene, pen, it.nativeCanvas, size.minDimension, now, state.ambientRowTop)
+            }
+        }
+        if (state.ambientShowTransport && state.song != null) {
+            val screen = minOf(maxWidth, maxHeight)
+            val one = screen * scale / SceneMath.SIZE
+            for (button in face.scene.alwaysOnButtons) {
+                // An empty zone has no picture there, and what is not drawn cannot be pressed.
+                val zone = when (button.index) {
+                    AodTransportRow.PREVIOUS -> ScreenQuadrant.LEFT
+                    AodTransportRow.NEXT -> ScreenQuadrant.RIGHT
+                    else -> null
+                }
+                if (zone != null && state.zoneIcons.getOrNull(zone) == null) continue
+                Box(Modifier
+                        .absoluteOffset(screen * (1f - scale) / 2f + one * (button.x - button.width / 2f),
+                                one * (button.y - button.height / 2f))
+                        .ambientControl(AmbientControl.transport(button.index))
+                        .size(one * button.width, one * button.height))
             }
         }
     }

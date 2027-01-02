@@ -15,6 +15,8 @@ import android.graphics.Shader
 import android.graphics.Typeface
 import android.util.SparseArray
 import com.svartifoss.snfell.common.AmbientGeometry
+import com.svartifoss.snfell.common.AodClockArc
+import com.svartifoss.snfell.common.AodClockNotes
 import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.TransportMorph
 import com.svartifoss.snfell.common.over
@@ -22,11 +24,16 @@ import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import kotlin.math.abs
 import kotlin.math.ceil
 import kotlin.math.cos
+import kotlin.math.min
 import kotlin.math.sin
 
 /** The letters of a line: the family, the size in dp and the space added between them, in dp too. */
-class Lettering(val font: SceneFont, val size: Float, val tracking: Float = 0f) {
-    fun sized(size: Float) = Lettering(font, size, tracking)
+class Lettering(
+        val font: SceneFont, val size: Float, val tracking: Float = 0f,
+        /** What was chosen to lie around them. */
+        val effects: LetterEffects? = null
+) {
+    fun sized(size: Float) = Lettering(font, size, tracking, effects)
 
     // What it was last asked about. A frame writes the same words as the one before.
     private var last: Pair<String, Typeface>? = null
@@ -215,8 +222,8 @@ class ScenePen(val fonts: SceneFonts) {
     }
 
     /** What the letters of [text] cover in [font]. */
-    internal fun inkOf(text: String, font: SceneFont): Ink {
-        prepare(text, Lettering(font, MEASURED))
+    internal fun inkOf(text: String, font: SceneFont, trackingEm: Float = 0f): Ink {
+        prepare(text, Lettering(font, MEASURED, trackingEm * MEASURED))
         letters.textAlign = Paint.Align.LEFT
         val covered = Rect().also { letters.getTextBounds(text, 0, text.length, it) }
         return Ink(covered.left / MEASURED, covered.width() / MEASURED, -covered.top / MEASURED, covered.bottom / MEASURED)
@@ -231,15 +238,17 @@ class ScenePen(val fonts: SceneFonts) {
             align: Paint.Align = Paint.Align.CENTER, of: String = text
     ) {
         prepare(of, lettering)
-        letters.color = color
         letters.textAlign = align
         // The added space sits on both sides of a letter, so a line set from its edge starts late.
         val edge = lettering.tracking / 2f
-        canvas.drawText(text, when (align) {
+        val from = when (align) {
             Paint.Align.LEFT -> x - edge
             Paint.Align.RIGHT -> x + edge
             else -> x
-        }, y, letters)
+        }
+        // A letter of a longer text has no plate of its own: who writes them one by one lays it.
+        lettering.effects?.takeIf { it.plate != 0 && of === text }?.let { plate(text, from, y, it.plate) }
+        withEffects(lettering, color) { canvas.drawText(text, from, y, letters) }
         val end = y + lettering.size * BELOW_BASELINE
         textEnd = maxOf(textEnd, if (turn == 0f) end else {
             // One end of a line that lies askew is lower than its middle.
@@ -247,6 +256,51 @@ class ScenePen(val fonts: SceneFonts) {
             val angle = Math.toRadians(turn.toDouble()).toFloat()
             turnY + (end - turnY) * cos(angle) + half * abs(sin(angle))
         })
+    }
+
+    /**
+     * Writes in [color] with whatever was chosen for [lettering] under it: first the outline, with the
+     * shadow falling from it, and then the letters, as the other layouts' text has them.
+     */
+    private inline fun withEffects(lettering: Lettering, color: Int, write: () -> Unit) {
+        val effects = lettering.effects
+        if (effects == null) {
+            letters.color = color
+            write()
+            return
+        }
+        if (effects.shadow != 0) letters.setShadowLayer(
+                maxOf(effects.shadowBlur, LEAST_BLUR), 0f, effects.shadowDrop, under(effects.shadow, color))
+        if (effects.outline != 0) {
+            val filling = letters.shader
+            letters.shader = null
+            letters.style = Paint.Style.STROKE
+            letters.strokeWidth = maxOf(lettering.size * effects.outlineWidth, effects.outlineLeast)
+            letters.strokeJoin = Paint.Join.ROUND
+            letters.color = under(effects.outline, color)
+            write()
+            letters.style = Paint.Style.FILL
+            letters.shader = filling
+            if (effects.shadow != 0) letters.clearShadowLayer()
+        }
+        letters.color = color
+        write()
+        if (effects.shadow != 0) letters.clearShadowLayer()
+    }
+
+    /** [color] as strong as the letters in [ink] over it are. */
+    private fun under(color: Int, ink: Int): Int = faded(color, (color ushr 24) / 255f * (ink ushr 24) / 255f)
+
+    /** The plate behind a line: as wide as its words and as high as its font. [letters] are ready. */
+    private fun plate(text: String, x: Float, y: Float, color: Int) {
+        val width = letters.measureText(text)
+        val left = when (letters.textAlign) {
+            Paint.Align.LEFT -> x
+            Paint.Align.RIGHT -> x - width
+            else -> x - width / 2f
+        }
+        val reach = letters.fontMetrics
+        canvas.drawRect(left, y + reach.top, left + width, y + reach.bottom, fill(color))
     }
 
     /** What [draw] draws is turned by [degrees] around [x], [y], and [textEnd] knows of it. */
@@ -261,26 +315,132 @@ class ScenePen(val fonts: SceneFonts) {
         turn = 0f
     }
 
+    /** Where the date, the battery and the paused mark stand by the time of an always-on screen. */
+    enum class Notes {
+        /** One line over the digits. */
+        OVER,
+
+        /** At both sides of them, for a clock that has something right above it. */
+        BESIDE,
+
+        /** The same along the glass, for a small clock at the top. */
+        ALONG_GLASS,
+
+        /** Where the drawing has room for them, which writes them itself with [notes]. */
+        ELSEWHERE
+    }
+
+    private var notes = AodClockNotes.NONE
+    private var notesFont = SceneFont(AppSceneFonts.GOOGLE_SANS)
+    private var notesColor = BLACK
+    private val arc = AodClockArc()
+
+    /** What [clock] has by its digits from now on. */
+    internal fun stand(notes: AodClockNotes, font: SceneFont, color: Int) {
+        this.notes = notes
+        notesFont = font
+        notesColor = color
+    }
+
     /**
      * The time on an always-on screen. Many of these drawings pass behind it, and a line through the
      * digits is what makes a dim clock hard to read, so the lines stop a little before them.
+     *
+     * @param place where what stands by it goes, which has [room] there, or as much as the glass has.
      */
     fun clock(
             text: String, x: Float, y: Float, lettering: Lettering, color: Int,
-            align: Paint.Align = Paint.Align.CENTER
+            align: Paint.Align = Paint.Align.CENTER, place: Notes = Notes.OVER, room: Float = SceneMath.SIZE
     ) {
+        clear { text(text, x, y, lettering, BLACK, align) }
+        text(text, x, y, lettering, color, align)
+        if (notes.isEmpty || place == Notes.ELSEWHERE) return
+        if (place == Notes.OVER) {
+            notes(x, y - inkOf(text, lettering.font).above * lettering.size - NOTES_GAP, align, room)
+            return
+        }
+        val width = widthOf(text, lettering)
+        arc.draw(canvas, notes, x, SceneMath.CENTER, y, width, NOTES_SIZE * lineScale,
+                fonts.typefaceFor(notesFont, notes.shortDate + notes.battery), notesColor,
+                round = place == Notes.ALONG_GLASS, reach = SceneMath.RADIUS - NOTES_MARGIN)
+    }
+
+    /**
+     * The time at the foot of a drawing that has something right over the digits. What stands by it is
+     * at its sides while the drawing makes room for buttons, which has it where the glass is wide, and
+     * otherwise over all of the drawing, on [top].
+     */
+    fun clockAtTheFoot(text: String, x: Float, y: Float, lettering: Lettering, color: Int, top: Float) {
+        val raised = lineScale > 1f
+        clock(text, x, y, lettering, color, place = if (raised) Notes.BESIDE else Notes.ELSEWHERE)
+        if (!raised) notes(x, top)
+    }
+
+    /** What stands by the time, as one line on [baseline], for a drawing whose time is no [clock]. */
+    fun notes(
+            x: Float, baseline: Float, align: Paint.Align = Paint.Align.CENTER, room: Float = SceneMath.SIZE
+    ) {
+        if (notes.isEmpty) return
+        val letters = Lettering(notesFont, NOTES_SIZE * lineScale)
+        val half = letters.size * AodClockNotes.BARS
+        val marked = if (notes.paused) letters.size * AodClockNotes.BARS_TO_LETTERS + half else 0f
+        val glass = SceneMath.lineWidth(baseline, letters.size, NOTES_MARGIN)
+        val free = min(room, if (align == Paint.Align.LEFT) SceneMath.CENTER + glass / 2f - x else glass) - marked
+        val said = notes.lines.firstOrNull { widthOf(it, letters) <= free } ?: notes.lines.last()
+        if (said.isEmpty()) {
+            if (notes.paused) bars(if (align == Paint.Align.LEFT) x + half else x, baseline, half * 1.25f)
+            return
+        }
+        val fitting = fitted(said, letters, free, SceneMath.LEAST_TEXT * .8f * lineScale)
+        val written = cut(said, fitting, free)
+        val left = if (align == Paint.Align.LEFT) x else x - (widthOf(written, fitting) + marked) / 2f
+        if (notes.paused) bars(left + half, baseline, half)
+        clear { text(written, left + marked, baseline, fitting, BLACK, Paint.Align.LEFT) }
+        text(written, left + marked, baseline, fitting, notesColor, Paint.Align.LEFT)
+    }
+
+    /** The mark of a paused song, standing on [foot] with its middle at [x] and [half] as high as it is. */
+    private fun bars(x: Float, foot: Float, half: Float) {
+        box.set(x - half, foot - 2f * half, x + half, foot)
+        box.inset(-CLOCK_CLEARANCE, -CLOCK_CLEARANCE)
+        canvas.drawRect(box, fill(BLACK))
+        playMark(x, foot - half, half / .8f, playing = true, color = notesColor)
+    }
+
+    /** What [draw] writes takes away the lines around it. */
+    private inline fun clear(draw: () -> Unit) {
         letters.style = Paint.Style.FILL_AND_STROKE
         letters.strokeWidth = CLOCK_CLEARANCE * 2f
         letters.strokeJoin = Paint.Join.ROUND
-        text(text, x, y, lettering, BLACK, align)
+        draw()
         letters.style = Paint.Style.FILL
-        text(text, x, y, lettering, color, align)
     }
 
-    /** How much was [heard], as a line from [left] towards [right]. Like the text, it needs its room. */
+    /**
+     * How much was [heard], as a line from [left] towards [right] on a fainter one that is as long as
+     * the song. Like the text, it needs its room.
+     */
     fun heardLine(left: Float, right: Float, y: Float, heard: Float, color: Int, width: Float) {
+        canvas.drawLine(left, y, right, y, stroke(trackOf(color), width * .7f, round = true))
         canvas.drawLine(left, y, left + (right - left) * heard.coerceIn(0f, 1f), y, stroke(color, width, round = true))
         textEnd = maxOf(textEnd, y + width / 2f)
+    }
+
+    /** The same around [x], [y], from the degree [from] over [sweep] degrees. */
+    fun heardArc(
+            x: Float, y: Float, radius: Float, heard: Float, color: Int, width: Float,
+            from: Float = -90f, sweep: Float = 360f
+    ) {
+        box.set(x - radius, y - radius, x + radius, y + radius)
+        canvas.drawArc(box, from, sweep, false, stroke(trackOf(color), width * .7f, round = true))
+        canvas.drawArc(box, from, sweep * heard.coerceIn(.01f, 1f), false, stroke(color, width, round = true))
+    }
+
+    private fun trackOf(color: Int): Int = faded(color or BLACK, (color ushr 24) / 255f * TRACK)
+
+    /** Says that something down to [y] has to stay whole, which [textEnd] cannot know by itself. */
+    fun reaches(y: Float) {
+        textEnd = maxOf(textEnd, y)
     }
 
     /**
@@ -337,9 +497,8 @@ class ScenePen(val fonts: SceneFonts) {
 
     fun textAlong(text: String, path: Path, from: Float, lettering: Lettering, color: Int) {
         prepare(text, lettering)
-        letters.color = color
         letters.textAlign = Paint.Align.LEFT
-        canvas.drawTextOnPath(text, path, from, 0f, letters)
+        withEffects(lettering, color) { canvas.drawTextOnPath(text, path, from, 0f, letters) }
         path.computeBounds(box, false)
         textEnd = maxOf(textEnd, box.bottom + lettering.size * BELOW_BASELINE)
     }
@@ -483,8 +642,19 @@ class ScenePen(val fonts: SceneFonts) {
         /** How much of its size a letter has below the line it stands on. */
         private const val BELOW_BASELINE = .24f
 
+        /** How bright what is left of a song is, as a part of what was heard. */
+        private const val TRACK = .36f
+
+        /** The letters by the time, the space under them and the one they leave at the glass. */
+        private const val NOTES_SIZE = 12f
+        private const val NOTES_GAP = 6.5f
+        private const val NOTES_MARGIN = 7f
+
         /** How far a line stays away from the digits of [clock]. */
         private const val CLOCK_CLEARANCE = 3f
+
+        /** A shadow without any blur would be none at all to the platform. */
+        private const val LEAST_BLUR = .1f
 
         /** The size letters are measured at. Their edges come in whole numbers. */
         private const val MEASURED = 200f

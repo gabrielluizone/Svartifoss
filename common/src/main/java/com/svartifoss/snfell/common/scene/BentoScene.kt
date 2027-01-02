@@ -4,6 +4,7 @@ import android.graphics.RectF
 import android.graphics.LinearGradient
 import android.graphics.Shader
 import com.svartifoss.snfell.common.TrackTimeFormat
+import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
 import com.svartifoss.snfell.common.scene.SceneMath.CENTER
@@ -66,11 +67,11 @@ internal object BentoScene : Scene() {
             val top = playTop(now)
             canvas.drawRoundRect(RIGHT, top, SIZE - OUTSIDE, PLAY_BOTTOM, CORNER, CORNER, pen.fill(ahead))
             mark(pen, now, markAhead)
-            if (now.isMessage) return
+            if (now.isMessage || !now.showHeard) return
             canvas.save()
             canvas.clipRect(RIGHT, top, RIGHT + (END - RIGHT) * now.heard, PLAY_BOTTOM)
-            canvas.drawRoundRect(RIGHT, top, SIZE - OUTSIDE, PLAY_BOTTOM, CORNER, CORNER, pen.fill(heard))
-            mark(pen, now, markHeard)
+            canvas.drawRoundRect(RIGHT, top, SIZE - OUTSIDE, PLAY_BOTTOM, CORNER, CORNER, pen.fill(now.lit(heard)))
+            mark(pen, now, now.heardInk?.let(Legibility::ink) ?: markHeard)
             canvas.restore()
         }
 
@@ -109,7 +110,7 @@ internal object BentoScene : Scene() {
             pen.clock(it, CENTER, CENTER + 8f, Lettering(SceneFont(now.clockFamily), 54f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 176f, Lettering(SceneFont(now.titleFamily), 16f), now.ink(.66f), 160f,
+            pen.line(now.title, CENTER, 176f, Lettering(SceneFont(now.titleFamily), 16f), now.titleInk, 160f,
                     min = SceneMath.LEAST_TITLE)
         }
     }

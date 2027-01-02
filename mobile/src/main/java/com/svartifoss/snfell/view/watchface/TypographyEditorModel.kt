@@ -5,6 +5,7 @@ import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.TextBackdropSpec
 import com.svartifoss.snfell.common.TextShadowSpec
+import com.svartifoss.snfell.common.TitleTextMode
 import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.common.scene.SceneLine
 
@@ -131,12 +132,13 @@ internal object TypographyEditorModel {
     /**
      * The Artist controls that do nothing on Note, whose `Artist: Title` is one sentence: the
      * artist is a span inside the title's line, so it takes its weight, slant, tracking, opacity,
-     * case and colour, while the size and the three text effects are the title's for the whole
-     * sentence (NoteFace builds it that way so it reads as one line). Offered there, they changed
+     * case and colour, while the size, the three text effects and what happens to a sentence that
+     * does not fit are the title's for the whole of it (NoteFace builds it that way so it reads as one line). Offered there, they changed
      * nothing on the wrist.
      */
     val NOTE_ARTIST_FROM_TITLE: Set<TypographyControl> = setOf(
             TypographyControl.SIZE,
+            TypographyControl.TEXT_BEHAVIOR,
             TypographyControl.SHADOW,
             TypographyControl.SHADOW_COLOR,
             TypographyControl.SHADOW_STRENGTH,
@@ -153,26 +155,24 @@ internal object TypographyEditorModel {
     /** Whether [control] of [target] has anything to act on in [face]'s composition. */
     fun appliesToFace(target: TypographyTarget, control: TypographyControl, face: String): Boolean = when {
         control in GLOBAL -> true
-        isPictured(target, face) -> when (control) {
-            TypographyControl.VISIBILITY -> !isFixed(target, face)
-            TypographyControl.ELEMENT_FONT, TypographyControl.WEIGHT, TypographyControl.ITALIC,
-            TypographyControl.OPACITY, TypographyControl.CASE -> true
-            TypographyControl.SIZE, TypographyControl.TRACKING ->
-                partOf(target)?.let { FaceElements.isFilled(face, it) } != true
-            // Outline, shadow, backdrop, line breaks and the Flex axes are not part of a drawing.
-            else -> false
-        }
-        else -> !(face == "note" && target == TypographyTarget.ARTIST &&
-                control in NOTE_ARTIST_FROM_TITLE)
+        face == "note" && target == TypographyTarget.ARTIST && control in NOTE_ARTIST_FROM_TITLE -> false
+        control == TypographyControl.TRACKING ->
+            partOf(target)?.let { FaceElements.lettersMove(face, it) } != false
+        control == TypographyControl.TEXT_BEHAVIOR ->
+            partOf(target)?.let { FaceElements.linesCanBeChosen(face, it) } != false
+        else -> true
     }
 
     /** Whether [face] draws [target] as a piece of its picture, see [FaceElements.isPictured]. */
     fun isPictured(target: TypographyTarget, face: String): Boolean =
             partOf(target)?.let { FaceElements.isPictured(face, it) } == true
 
-    /** Whether there is nothing to set about [target] on [face], not even whether it is shown. */
-    fun isFixed(target: TypographyTarget, face: String): Boolean =
-            partOf(target)?.let { FaceElements.isPictured(face, it) && FaceElements.isFixed(face, it) } == true
+    /**
+     * What somebody can choose from for a text of [face] that does not fit. One that is a piece of a
+     * picture does not scroll.
+     */
+    fun behaviorsOn(face: String, target: TypographyTarget, all: List<String>): List<String> =
+            if (isPictured(target, face)) all - TitleTextMode.MARQUEE else all
 
     private fun partOf(target: TypographyTarget): SceneLine.Part? = when (target) {
         TypographyTarget.TITLE -> SceneLine.Part.TITLE

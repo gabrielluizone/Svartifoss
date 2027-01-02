@@ -70,6 +70,8 @@ tasks.withType(Test).configureEach {
         includeTestsMatching '*ScreenshotTest'
         // Keeps no picture, and asks that every layout can be drawn on every screen.
         includeTestsMatching '*EverySceneDrawsTest'
+        // What text is measured on, which takes real pixels too.
+        includeTestsMatching '*BackdropGroundTest'
     }
     systemProperty 'roborazzi.test.record', 'true'
     systemProperty 'screenshots.dir', outputDir.absolutePath

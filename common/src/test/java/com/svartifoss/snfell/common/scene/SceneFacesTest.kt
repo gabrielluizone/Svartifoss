@@ -52,7 +52,7 @@ class SceneFacesTest {
             assertFalse(key, FaceElements.drawsSourceIcon(key))
             assertFalse(key, FaceElements.drawsUpNextPill(key))
             assertEquals(key, face.drawsCover, key in FaceElements.COVER_UNDER_HIDDEN_BACKGROUND_FACES)
-            assertEquals(key, face.coversGlass, key in BackgroundLayerStack.SELF_BACKDROP_FACES)
+            assertFalse("$key hides the background for good", key in BackgroundLayerStack.SELF_BACKDROP_FACES)
             assertEquals(key, face.background, PlayerBackgroundStyle.defaultForFace(key))
             assertEquals(key, face.hasButtons, key in TransportRow.allFaces)
             assertEquals(key, face.hasButtons, face.scene.buttons != null)

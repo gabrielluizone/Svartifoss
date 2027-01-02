@@ -119,7 +119,7 @@ internal object HerbariumScene : Scene() {
             vine.rewind()
             val last = (STEPS * heard).toInt().coerceAtLeast(1)
             for (step in 0..last) if (step == 0) vine.moveTo(vineX[0], vineY[0]) else vine.lineTo(vineX[step], vineY[step])
-            canvas.drawPath(vine, pen.stroke(stem, 1.2f, round = true))
+            canvas.drawPath(vine, pen.stroke(now.lit(stem), 1.2f, round = true))
             if (now.details) {
                 var u = .03f
                 var index = 0
@@ -210,7 +210,7 @@ internal object HerbariumScene : Scene() {
             pen.clock(it, CENTER, 98f, Lettering(SceneFont(now.clockFamily), 34f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 176f, Lettering(SceneFont(now.titleFamily), 14f), now.ink(.55f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 176f, Lettering(SceneFont(now.titleFamily), 14f), now.titleInk, 150f, min = 12f)
         }
     }
 }

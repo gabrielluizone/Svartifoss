@@ -91,7 +91,8 @@ internal object AnvilScene : Scene() {
             canvas.drawPath(edge, pen.stroke(faded(BLACK, .7f), 1.4f))
             canvas.drawCircle(CENTER, CENTER, GROOVE, pen.stroke(faded(BLACK, .55f), 3f))
             canvas.drawCircle(CENTER, CENTER, GROOVE + 1.4f, pen.stroke(faded(steel, .25f), .6f))
-            if (!now.isMessage) {
+            if (!now.isMessage && now.showHeard) {
+                val ember = now.lit(ember)
                 val angle = angleAt(now.heard)
                 val sweep = Math.toDegrees((angle + PI / 2).toDouble()).toFloat()
                 canvas.drawArc(CENTER - GROOVE, CENTER - GROOVE, CENTER + GROOVE, CENTER + GROOVE, -90f, sweep, false,
@@ -157,15 +158,13 @@ internal object AnvilScene : Scene() {
         val canvas = pen.canvas
         canvas.drawCircle(CENTER, COVER_Y, COVER + 9f, pen.stroke(now.ink(.18f), 1f))
         if (now.showProgress && !now.isMessage) {
-            val sweep = now.heard.coerceIn(0f, 1f) * 360f
-            canvas.drawArc(CENTER - GROOVE, CENTER - GROOVE, CENTER + GROOVE, CENTER + GROOVE, -90f, sweep, false,
-                    pen.stroke(now.ink(.5f), 1.4f, round = true))
+            pen.heardArc(CENTER, CENTER, GROOVE, now.heard, now.ink(.55f), 1.4f)
         }
         now.clock?.let {
             pen.clock(it, CENTER, COVER_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 165f, Lettering(SceneFont(now.titleFamily), 12f, tracking = 1.5f), now.ink(.5f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 165f, Lettering(SceneFont(now.titleFamily), 12f, tracking = 1.5f), now.titleInk, 150f, min = 12f)
         }
     }
 }

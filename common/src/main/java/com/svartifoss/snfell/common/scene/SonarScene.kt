@@ -62,8 +62,8 @@ internal object SonarScene : Scene() {
             val canvas = pen.canvas
             if (now.ground) canvas.drawColor(glass)
             pen.picture(grid)
-            if (!now.isMessage) {
-                canvas.drawArc(box, -90f, 360f * now.heard.coerceIn(.004f, 1f), false, pen.stroke(lit, 2.2f))
+            if (!now.isMessage && now.showHeard) {
+                canvas.drawArc(box, -90f, 360f * now.heard.coerceIn(.004f, 1f), false, pen.stroke(now.lit(lit), 2.2f))
             }
             val angle = now.seconds * TURN + .6f - PI.toFloat() / 2f
             turn.setRotate((angle - 1.1f) * 180f / PI.toFloat())
@@ -145,14 +145,13 @@ internal object SonarScene : Scene() {
         val canvas = pen.canvas
         for (radius in floatArrayOf(30f, 58f, 86f)) canvas.drawCircle(CENTER, CENTER, radius, pen.stroke(now.ink(.14f), .8f))
         if (now.showProgress && !now.isMessage) {
-            canvas.drawArc(CENTER - RING, CENTER - RING, CENTER + RING, CENTER + RING, -90f,
-                    360f * now.heard.coerceIn(.01f, 1f), false, pen.stroke(now.ink(.6f), 1.4f))
+            pen.heardArc(CENTER, CENTER, RING, now.heard, now.ink(.6f), 1.4f)
         }
         now.clock?.let {
             pen.clock(it, CENTER, CENTER + 12f, Lettering(SceneFont(now.clockFamily), 36f), now.ink(.88f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, CENTER + 34f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 130f, min = 12f)
+            pen.line(now.title, CENTER, CENTER + 34f, Lettering(SceneFont(now.titleFamily), 12f), now.titleInk, 130f, min = 12f)
         }
     }
 }

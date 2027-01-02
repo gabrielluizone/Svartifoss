@@ -59,7 +59,16 @@ enum class GesturePlace {
  * a person who learned one of them can read the others. Everything is measured on a square of 100
  * units. Only a drawing: the words beside it are what a screen reader reads.
  */
-class GestureFigure {
+class GestureFigure(private val glass: Glass = Glass.BLACK) {
+
+    /** The colours of the watch itself: its face, its edge and what is on the screen. */
+    class Glass(val body: Int, val rim: Int, val content: Int, val buttons: Int) {
+        companion object {
+            /** As on the wrist, and on the phone in the dark. */
+            val BLACK = Glass(0xFF000000.toInt(), 0xFF5A5A5A.toInt(), 0xFF7A7A7A.toInt(), 0xFF3A3A3A.toInt())
+        }
+    }
+
     private val fill = Paint(Paint.ANTI_ALIAS_FLAG)
     private val line = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
@@ -95,10 +104,10 @@ class GestureFigure {
             fill.color = accent
             canvas.drawRoundRect(88f, 41f, 98f, 59f, 4f, 4f, fill)
         }
-        fill.color = BODY
+        fill.color = glass.body
         canvas.drawCircle(50f, 50f, RADIUS, fill)
         val rim = if (showsPlayer) 2f else 4f
-        stroke(if (hand) accent else RIM, if (hand) rim * 2f else rim)
+        stroke(if (hand) accent else glass.rim, if (hand) rim * 2f else rim)
         canvas.drawCircle(50f, 50f, RADIUS, line)
 
         if (showsPlayer) drawPlayer(canvas, place, accent)
@@ -126,10 +135,10 @@ class GestureFigure {
 
     /** What is playing: a title, an artist, the play mark in the middle and the small buttons. */
     private fun drawPlayer(canvas: Canvas, place: GesturePlace?, accent: Int) {
-        fill.color = DIM
+        fill.color = glass.content
         canvas.drawRoundRect(33f, 25f, 67f, 29f, 2f, 2f, fill)
         canvas.drawRoundRect(39f, 33f, 61f, 36f, 1.5f, 1.5f, fill)
-        fill.color = if (place == GesturePlace.CENTER) accent else DIM
+        fill.color = if (place == GesturePlace.CENTER) accent else glass.content
         path.rewind()
         path.moveTo(45f, 42f)
         path.lineTo(58f, 50f)
@@ -141,7 +150,7 @@ class GestureFigure {
 
     private fun drawMiniButtons(canvas: Canvas, place: GesturePlace?, accent: Int) {
         MINI_BUTTONS.forEachIndexed { index, button ->
-            fill.color = if (place == button) accent else FAINT
+            fill.color = if (place == button) accent else glass.buttons
             canvas.drawCircle(33f + 17f * index, if (index == 1) 78f else 71f, 7f, fill)
         }
     }
@@ -186,7 +195,7 @@ class GestureFigure {
         canvas.save()
         canvas.rotate(degrees, 50f, 50f)
         if (showsPlayer) {
-            stroke(BODY, 13f)
+            stroke(glass.body, 13f)
             canvas.drawLine(26f, 50f, 74f, 50f, line)
         }
         stroke(accent, width)
@@ -222,11 +231,5 @@ class GestureFigure {
 
         val MINI_BUTTONS = listOf(
                 GesturePlace.MINI_BUTTON_1, GesturePlace.MINI_BUTTON_2, GesturePlace.MINI_BUTTON_3)
-
-        // The watch is black in both themes, as it is on the wrist.
-        const val BODY = 0xFF000000.toInt()
-        const val RIM = 0xFF5A5A5A.toInt()
-        const val DIM = 0xFF7A7A7A.toInt()
-        const val FAINT = 0xFF3A3A3A.toInt()
     }
 }

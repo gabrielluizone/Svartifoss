@@ -128,14 +128,18 @@ internal object DepthScene : Scene() {
                 canvas.restore()
             }
             if (now.isMessage) return
-            canvas.save()
-            canvas.translate(x, y)
-            canvas.drawPath(edges[0], pen.stroke(faded(light, .22f), 1f))
-            canvas.drawPath(upTo(now.heard), pen.stroke(faded(light, .3f), 4.6f, round = true))
-            canvas.drawPath(walked, pen.stroke(core, 1.7f, round = true))
-            if (now.details) pen.glow(end[0], end[1], 13f, light, .55f + .25f * now.flow)
-            canvas.drawCircle(end[0], end[1], 2.6f, pen.fill(core))
-            canvas.restore()
+            if (now.showHeard) {
+                val light = now.lit(light)
+                val core = now.lit(core)
+                canvas.save()
+                canvas.translate(x, y)
+                canvas.drawPath(edges[0], pen.stroke(faded(light, .22f), 1f))
+                canvas.drawPath(upTo(now.heard), pen.stroke(faded(light, .3f), 4.6f, round = true))
+                canvas.drawPath(walked, pen.stroke(core, 1.7f, round = true))
+                if (now.details) pen.glow(end[0], end[1], 13f, light, .55f + .25f * now.flow)
+                canvas.drawCircle(end[0], end[1], 2.6f, pen.fill(core))
+                canvas.restore()
+            }
             pen.pausedMark(CENTER, middle, 15f, shown = 1f - now.flow)
         }
 
@@ -232,10 +236,10 @@ internal object DepthScene : Scene() {
             canvas.drawPath(walked, pen.stroke(now.ink(.72f), 1.8f, round = true))
         }
         now.clock?.let {
-            pen.text(it, CENTER, MIDDLE[3] + 11f, Lettering(SceneFont(now.clockFamily, 400), 33f), now.ink(.9f))
+            pen.clock(it, CENTER, MIDDLE[3] + 11f, Lettering(SceneFont(now.clockFamily, 400), 33f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 182f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.62f), 128f,
+            pen.line(now.title, CENTER, 182f, Lettering(SceneFont(now.titleFamily), 13f), now.titleInk, 128f,
                     min = 12f)
         }
     }
