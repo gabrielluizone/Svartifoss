@@ -16,7 +16,7 @@ concurrency:
 
 jobs:
   phone:
-    if: contains(github.event.head_commit.message, '[pieces]') || contains(github.event.head_commit.message, '[pieces phone]')
+    if: contains(github.event.head_commit.message, '[pieces]') || contains(github.event.head_commit.message, '[pieces phone]') || contains(github.event.head_commit.message, '[custom]')
     runs-on: ubuntu-latest
     timeout-minutes: 40
     steps:
@@ -38,7 +38,7 @@ jobs:
           set -o pipefail
           mkdir -p build/screenshots
           for attempt in 1 2; do
-            if ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --tests '*LayoutPiecesScreenshotTest' --stacktrace 2>&1 | tee build/screenshots/gradle.log; then exit 0; fi
+            if ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --tests '${{ contains(github.event.head_commit.message, '[custom]') && '*CustomizedLayouts*' || '*LayoutPiecesScreenshotTest' }}' --stacktrace 2>&1 | tee build/screenshots/gradle.log; then exit 0; fi
             sleep 20
           done
           exit 1
