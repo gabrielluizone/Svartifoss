@@ -28,4 +28,10 @@ object WatchTextSize {
      */
     fun shrinkFloor(designed: Float, minimum: Float): Float =
             maxOf(designed * SHRINK, minOf(designed, minimum))
+
+    /**
+     * What a line that is [width] wide has for its words. Slanted letters lean out of the width they
+     * are measured with, and a view cuts off what is past its edge, so they get a little less.
+     */
+    fun room(width: Float, slanted: Boolean): Float = if (slanted) width * .96f else width
 }
