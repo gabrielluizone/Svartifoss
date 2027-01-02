@@ -86,13 +86,16 @@ internal object LaserScene : Scene() {
             } else {
                 cover.draw(pen, now)
             }
-            val lit = if (now.isMessage) 0 else litAt(now.heard)
-            val step = (rowRight - rowLeft) / (LIGHTS - 1)
-            for (light in 0 until LIGHTS) {
-                val x = rowLeft + light * step
-                val on = light < lit
-                canvas.drawCircle(x, ROW_Y, 1.8f, pen.fill(if (on) lights[light] else faded(lights[light], .18f)))
-                if (on && light == lit - 1 && now.details) pen.glow(x, ROW_Y, 6f, lights[light], .6f)
+            if (now.showHeard) {
+                val lit = if (now.isMessage) 0 else litAt(now.heard)
+                val step = (rowRight - rowLeft) / (LIGHTS - 1)
+                for (light in 0 until LIGHTS) {
+                    val x = rowLeft + light * step
+                    val on = light < lit
+                    val color = now.lit(lights[light])
+                    canvas.drawCircle(x, ROW_Y, 1.8f, pen.fill(if (on) color else faded(color, .18f)))
+                    if (on && light == lit - 1 && now.details) pen.glow(x, ROW_Y, 6f, color, .6f)
+                }
             }
             if (!now.isMessage) pen.pausedMark(CENTER, COVER_Y, 14f, shown = 1f - now.flow)
         }

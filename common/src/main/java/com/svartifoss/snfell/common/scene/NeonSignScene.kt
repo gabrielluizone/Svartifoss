@@ -32,8 +32,10 @@ internal object NeonSignScene : Scene() {
             val canvas = pen.canvas
             if (now.ground) pen.picture(wall)
             pen.glow(CENTER, 105f, 110f, glow, .3f * now.flow)
+            if (!now.showHeard) return
             canvas.drawLine(TUBE_FROM, TUBE_Y, TUBE_TO, TUBE_Y, pen.stroke(cold, 3f, round = true))
             if (!now.isMessage) {
+                val tube = now.lit(tube)
                 val end = lerp(TUBE_FROM, TUBE_TO, now.heard.coerceIn(0f, 1f))
                 canvas.drawLine(TUBE_FROM, TUBE_Y, end, TUBE_Y, pen.stroke(faded(tube, .2f), 9f, round = true))
                 canvas.drawLine(TUBE_FROM, TUBE_Y, end, TUBE_Y, pen.stroke(faded(tube, .5f), 5f, round = true))

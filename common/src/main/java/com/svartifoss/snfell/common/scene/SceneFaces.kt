@@ -29,6 +29,13 @@ class SceneFace internal constructor(
         private val aodClockFont: String = clockFont,
         /** Whether it says how far the song is in numbers. */
         val drawsTime: Boolean = true,
+        /** Whether it shows how far the song is by itself, with a line, a hand or the whole drawing. */
+        val drawsHeard: Boolean = true,
+        /**
+         * Whether what shows that takes the colour chosen for the progress. Not where it is the cover,
+         * the light on it or the letters of the title, which have a setting of their own.
+         */
+        val tintsHeard: Boolean = drawsHeard,
         /** Whether it writes the time of day, which hands can also show. */
         val writesClock: Boolean = true,
         /** Whether it shows the cover by itself, whatever the background setting says. */
@@ -164,7 +171,7 @@ object SceneFaces {
     /** In the order they were approved in, which is the one the pickers have. */
     val ALL: List<SceneFace> = listOf(
             SceneFace("basalt", R.string.scene_basalt, font = "space_grotesk",
-                    titleWeight = 600, drawsTime = false) { BasaltScene },
+                    titleWeight = 600, drawsTime = false, tintsHeard = false) { BasaltScene },
             SceneFace("satellite", R.string.scene_satellite, font = "outfit",
                     titleWeight = 600, hasCoverWindow = true) { SatelliteScene },
             SceneFace("movement", R.string.scene_movement, font = "marcellus", drawsTime = false,
@@ -183,7 +190,7 @@ object SceneFaces {
                 AcousticScene
             },
             SceneFace("lunar", R.string.scene_lunar, font = "marcellus", drawsTime = false,
-                    hasCoverWindow = true) { LunarScene },
+                    tintsHeard = false, hasCoverWindow = true) { LunarScene },
             SceneFace("departures", R.string.scene_departures, font = "saira",
                     titleWeight = 600, artistWeight = 600, clockWeight = 600, timeWeight = 600,
                     drawsCover = false, pictured = SceneLine.Part.entries.toSet(), placed = SceneLine.Part.entries.toSet(),
@@ -194,13 +201,15 @@ object SceneFaces {
                             MiscPreferences.WEAR_CLOCK_CUSTOM_COLOR.key to "#F3EFE2")) { DeparturesScene },
             SceneFace("cutout", R.string.scene_cutout, font = WatchTypography.FLEX_FONT_KEY,
                     titleWeight = 900, artistWeight = 600, clockWeight = 500, drawsTime = false,
-                    pictured = TITLE, lined = TITLE,
+                    tintsHeard = false, pictured = TITLE, lined = TITLE,
                     own = mapOf(MiscPreferences.WEAR_TITLE_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue)) { CutoutScene },
             SceneFace("tuner", R.string.scene_tuner, font = "saira",
                     titleWeight = 600, titleWidth = 87.5f, clockWeight = 500) { TunerScene },
             SceneFace("countdown", R.string.scene_countdown, font = WatchTypography.FLEX_FONT_KEY,
                     titleWeight = 700, artistWeight = 500, clockWeight = 500, timeWeight = 900,
-                    // The large digits are the drawing, and take the settings of the track time.
+                    // The large digits are the drawing, and take the settings of the track time. They
+                    // have a switch of their own for running out with the song.
+                    drawsHeard = false,
                     pictured = setOf(SceneLine.Part.TITLE, SceneLine.Part.ARTIST, SceneLine.Part.TIME),
                     own = mapOf(MiscPreferences.WEAR_CLOCK_OPACITY.key to "75")) { CountdownScene },
             SceneFace("ticket", R.string.scene_ticket, font = "bebas_neue", pictured = SONG, lined = TITLE, hasCoverWindow = true,
@@ -214,7 +223,8 @@ object SceneFaces {
                     titleWeight = 750, artistWeight = 500, clockWeight = 500, timeWeight = 600, hasCoverWindow = true,
                     own = mapOf(MiscPreferences.WEAR_TITLE_FONT_TRACKING.key to "-2")) { TransitScene },
             SceneFace("side_a", R.string.scene_side_a, font = "jost",
-                    titleWeight = 600, clockWeight = 500, drawsTime = false, pictured = SONG, hasCoverWindow = true,
+                    titleWeight = 600, clockWeight = 500, drawsTime = false, tintsHeard = false, pictured = SONG,
+                    hasCoverWindow = true,
                     own = mapOf(
                             MiscPreferences.WEAR_TITLE_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
                             MiscPreferences.WEAR_ARTIST_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
@@ -228,7 +238,7 @@ object SceneFaces {
                             MiscPreferences.WEAR_ARTIST_FONT_TRACKING.key to "2")) { StarsScene },
             SceneFace("encore", R.string.scene_encore, font = WatchTypography.FLEX_FONT_KEY,
                     titleWeight = 900, artistWeight = 600, clockWeight = 600, drawsTime = false, drawsCover = false,
-                    pictured = TITLE,
+                    tintsHeard = false, pictured = TITLE,
                     own = mapOf(
                             MiscPreferences.WEAR_TITLE_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
                             MiscPreferences.WEAR_CLOCK_OPACITY.key to "75")) { EncoreScene },
@@ -243,7 +253,7 @@ object SceneFaces {
                             MiscPreferences.WEAR_ARTIST_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
                             // Its letters are as wide as they are high, and would cut most of a menu.
                             MiscPreferences.WEAR_FONT_ALL_SCREENS.key to "false")) { EightBitScene },
-            SceneFace("kaleido", R.string.scene_kaleido, font = "outfit", titleWeight = 600) { KaleidoScene },
+            SceneFace("kaleido", R.string.scene_kaleido, font = "outfit", titleWeight = 600, tintsHeard = false) { KaleidoScene },
             SceneFace("cookie", R.string.scene_cookie, font = AppSceneFonts.GOOGLE_SANS, titleWeight = 700,
                     drawsCover = false, background = PlayerBackgroundStyle.COVER, hasButtons = true, hasCoverWindow = true,
                     // It has a shade of its own, where its text is.
@@ -260,7 +270,7 @@ object SceneFaces {
                 SonarScene
             },
             SceneFace(dressed = true, grounded = true, key = "instant", label = R.string.scene_instant, font = "shadows_into_light", clockFont = "dm_sans",
-                    clockWeight = 500) { InstantScene },
+                    clockWeight = 500, drawsHeard = false) { InstantScene },
             SceneFace(dressed = true, grounded = true, key = "rose_window", label = R.string.scene_rose_window, font = "cinzel", titleWeight = 700,
                     artistWeight = 500, clockWeight = 500, drawsTime = false, hasCoverWindow = true,
                     own = mapOf(
@@ -321,7 +331,7 @@ object SceneFaces {
             genre("anvil", R.string.scene_anvil, "russo_one",
                     own = mapOf(MiscPreferences.WEAR_TITLE_TEXT_CASE.key to UPPERCASE,
                             MiscPreferences.WEAR_TITLE_FONT_TRACKING.key to "1")) { AnvilScene },
-            genre("porteira", R.string.scene_porteira, "alfa_slab_one", clockFont = "arvo", timeFont = "arvo") { PorteiraScene },
+            genre("porteira", R.string.scene_porteira, "alfa_slab_one", clockFont = "arvo", timeFont = "arvo", tintsHeard = false) { PorteiraScene },
             genre("paredao", R.string.scene_paredao, "bungee", timeFont = "dm_sans", timeWeight = 500) { ParedaoScene },
             genre("calcadao", R.string.scene_calcadao, "josefin_sans", titleWeight = 600, artistWeight = 300,
                     clockWeight = 600) { CalcadaoScene },
@@ -351,11 +361,11 @@ object SceneFaces {
     private fun genre(
             key: String, @StringRes label: Int, font: String, clockFont: String = font, timeFont: String = font,
             titleWeight: Int = 400, artistWeight: Int = 400, clockWeight: Int = 400, timeWeight: Int = 400,
-            pictured: Set<SceneLine.Part> = emptySet(), filled: Set<SceneLine.Part> = emptySet(),
+            tintsHeard: Boolean = true, pictured: Set<SceneLine.Part> = emptySet(),
             own: Map<String, String> = emptyMap(), make: () -> Scene
     ) = SceneFace(key, label, font = font, clockFont = clockFont, timeFont = timeFont, titleWeight = titleWeight,
             artistWeight = artistWeight, clockWeight = clockWeight, timeWeight = timeWeight, hasCoverWindow = true,
-            dressed = true, grounded = true, pictured = pictured, filled = filled, own = own, make = make)
+            tintsHeard = tintsHeard, dressed = true, grounded = true, pictured = pictured, own = own, make = make)
 
     /** One of the six layouts that came back from the archive: a ground and extras that switch off. */
     private fun remade(
@@ -382,6 +392,9 @@ object SceneFaces {
      * next photo and contact never showed on the watch.
      */
     val SHOWS_NEXT: Set<String> = setOf("satellite", "instant", "sonar")
+
+    /** The ones whose own progress can be switched off, see [SceneFace.drawsHeard]. */
+    val PROGRESSING: Set<String> = ALL.filter { it.drawsHeard }.map { it.key }.toSet()
 
     /** The ones with playback buttons of their own. */
     val WITH_BUTTONS: Set<String> = ALL.filter { it.hasButtons }.map { it.key }.toSet()

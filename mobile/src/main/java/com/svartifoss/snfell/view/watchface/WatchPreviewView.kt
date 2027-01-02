@@ -14592,6 +14592,10 @@ class WatchPreviewView @JvmOverloads constructor(
         ground = this@WatchPreviewView.sceneGround
         details = this@WatchPreviewView.sceneDetails
         countdownDrain = this@WatchPreviewView.countdownDrain
+        showHeard = internalProgressVisible
+        rest = scene.scene.rest
+        heardInk = if (progressMode == MiscPreferences.WEAR_PROGRESS_COLOR_MODE.defaultValue) null
+                else resolveTint(progressMode, progressCustom, progressDesaturated)
         showButtons = playerControlsVisible && screenThemeSpec().iconAlpha > 0f
         next = if (scene.key in SceneFaces.SHOWS_NEXT) scenes.nextOf(sampleNextArt, coverTreatment) else null
         nextTitle = nextSongTitle()
@@ -14876,6 +14880,8 @@ class WatchPreviewView @JvmOverloads constructor(
         now.showTitle = aodShowTrackInfo && now.showTitle
         now.showArtist = aodShowTrackInfo && showTrackArtist
         now.showProgress = aodShowProgress
+        // The always-on screen has a switch of its own for how far the song is.
+        now.showHeard = true
         now.ink = resolvedAodTint()
         now.brightness = aodIntensity / 100f
         now.titleFamily = trackTextFontKey(title = true) ?: AppSceneFonts.GOOGLE_SANS

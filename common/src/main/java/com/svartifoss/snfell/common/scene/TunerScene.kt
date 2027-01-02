@@ -78,7 +78,8 @@ internal object TunerScene : Scene() {
             canvas.drawCircle(CENTER, HUB_Y, OUTER, pen.stroke(faded(rim, .55f), 1f))
             canvas.drawCircle(CENTER, HUB_Y, INNER, pen.stroke(faded(rim, .28f), 1f))
 
-            val seconds = if (now.isMessage) 0f else now.positionMs / 1000f
+            // The dial stands at the start of the song while it does not follow it.
+            val seconds = if (now.isMessage || !now.showHeard) 0f else now.positionMs / 1000f
             val end = if (now.isMessage || now.progress == null) Float.MAX_VALUE else now.durationMs / 1000f
             var mark = floor((seconds - SEEN) / STEP).toInt()
             while (mark * STEP < seconds + SEEN) {
@@ -101,7 +102,7 @@ internal object TunerScene : Scene() {
             pen.picture(light, CENTER - NEEDLE_ROOM, NEEDLE_TOP - NEEDLE_ROOM, NEEDLE_ROOM * 2f,
                     NEEDLE + NEEDLE_ROOM * 2f)
             canvas.drawRoundRect(CENTER - 1.3f, NEEDLE_TOP, CENTER + 1.3f, NEEDLE_TOP + NEEDLE, 1.3f, 1.3f,
-                    pen.fill(needle))
+                    pen.fill(now.lit(needle)))
         }
 
         /** The [mark]th line of the scale, [away] seconds from the needle. */

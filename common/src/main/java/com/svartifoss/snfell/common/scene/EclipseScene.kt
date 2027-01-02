@@ -64,16 +64,18 @@ internal object EclipseScene : Scene() {
             canvas.restore()
             canvas.drawCircle(CENTER, CENTER, MOON, pen.fill(BLACK))
             canvas.drawCircle(CENTER, CENTER, MOON, pen.stroke(faded(fire, .3f), 1f))
-            if (now.isMessage) return
+            if (now.isMessage || !now.showHeard) return
             val at = beadAt(now.heard)
             canvas.drawArc(CENTER - MOON, CENTER - MOON, CENTER + MOON, CENTER + MOON, -90f, at, false,
-                    pen.stroke(mix(fire, WHITE, .5f), 2.2f, round = true))
+                    pen.stroke(now.lit(mix(fire, WHITE, .5f)), 2.2f, round = true))
             diamond(pen, now, at, beat)
         }
 
         /** The last light of the sun between the mountains of the moon, with a few smaller ones behind it. */
         private fun diamond(pen: ScenePen, now: SceneMoment, at: Float, beat: Float) {
             val canvas = pen.canvas
+            val fire = now.lit(fire)
+            val core = now.heardInk?.let { mix(it, WHITE, .6f) } ?: core
             canvas.save()
             canvas.rotate(at, CENTER, CENTER)
             val y = CENTER - MOON

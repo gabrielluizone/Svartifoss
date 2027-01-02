@@ -116,7 +116,8 @@ internal object SpectrumScene : Scene() {
                 }
                 canvas.restore()
             }
-            if (now.isMessage) return
+            if (now.isMessage || !now.showHeard) return
+            val line = now.lit(line)
             canvas.drawLine(LEFT, FLOOR + .6f, LEFT + WIDE, FLOOR + .6f,
                     pen.stroke(faded(line, .25f), .9f, round = true))
             canvas.drawLine(LEFT, FLOOR + .6f, end, FLOOR + .6f, pen.stroke(line, 1.3f, round = true))

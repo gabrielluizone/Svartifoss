@@ -158,7 +158,7 @@ internal object CountdownScene : Scene() {
         }
 
         private fun digits(pen: ScenePen, now: SceneMoment) {
-            if (now.countdownDrain && now.progress != null) {
+            if (now.countdownDrain && now.showHeard && now.progress != null) {
                 val cover = if (now.flow < .5f) still else filled
                 write(pen, cover, .27f * time.alpha)
                 pen.canvas.save()

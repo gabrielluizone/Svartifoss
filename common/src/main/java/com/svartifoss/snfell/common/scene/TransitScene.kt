@@ -67,7 +67,8 @@ internal object TransitScene : Scene() {
             canvas.drawRect(LINE - WIDE / 2f, HERE, LINE + WIDE / 2f, NEXT, pen.fill(ahead))
             // A stream goes nowhere, so its train waits.
             val train = lerp(LEAVES, ARRIVES, if (now.isMessage) 0f else now.progress ?: 0f)
-            if (!now.isMessage) canvas.drawRect(LINE - WIDE / 2f, HERE, LINE + WIDE / 2f, train, pen.fill(heard))
+            val heard = now.lit(heard)
+            if (!now.isMessage && now.showHeard) canvas.drawRect(LINE - WIDE / 2f, HERE, LINE + WIDE / 2f, train, pen.fill(heard))
 
             if (hasBefore) station(pen, BEFORE, 5f, faded(WHITE, .55f))
             if (hasNext) {
@@ -86,10 +87,12 @@ internal object TransitScene : Scene() {
             if (now.isMessage) return
 
             pen.pausedMark(LINE, HERE, COVER, shown = 1f - now.flow)
-            canvas.drawRoundRect(LINE - 6.6f, train - 10f, LINE + 6.6f, train + 10f, 4.4f, 4.4f, pen.fill(WHITE))
-            canvas.drawRoundRect(LINE - 4.2f, train + 2.2f, LINE + 4.2f, train + 7f, 1.4f, 1.4f, pen.fill(heard))
-            canvas.drawRoundRect(LINE - 4.2f, train - 7.2f, LINE + 4.2f, train - .2f, 1.4f, 1.4f,
-                    pen.fill(faded(BLACK, .78f)))
+            if (now.showHeard) {
+                canvas.drawRoundRect(LINE - 6.6f, train - 10f, LINE + 6.6f, train + 10f, 4.4f, 4.4f, pen.fill(WHITE))
+                canvas.drawRoundRect(LINE - 4.2f, train + 2.2f, LINE + 4.2f, train + 7f, 1.4f, 1.4f, pen.fill(heard))
+                canvas.drawRoundRect(LINE - 4.2f, train - 7.2f, LINE + 4.2f, train - .2f, 1.4f, 1.4f,
+                        pen.fill(faded(BLACK, .78f)))
+            }
             before.draw(pen, now.previousTitle, NAMES, BEFORE + 4.4f, faded(WHITE, .5f), Paint.Align.LEFT)
             next.draw(pen, now.nextTitle, NAMES, NEXT + 4.8f, faded(WHITE, .86f), Paint.Align.LEFT)
         }
@@ -122,7 +125,7 @@ internal object TransitScene : Scene() {
                                 if (now.countsUp == true) now.positionMs else now.durationMs - now.positionMs)
                     },
                     x = NAMES, side = SceneLine.Side.START,
-                    y = (lerp(LEAVES, ARRIVES, now.progress ?: 0f) + 4.4f).coerceIn(BLOCK_BOTTOM + 14f, NEXT - 11f),
+                    y = (lerp(LEAVES, ARRIVES, if (now.showHeard) now.progress ?: 0f else .5f) + 4.4f).coerceIn(BLOCK_BOTTOM + 14f, NEXT - 11f),
                     size = 12f, color = faded(WHITE, .72f), width = 90f, top = BLOCK_BOTTOM))
 
     private const val BLOCK_BOTTOM = 128f

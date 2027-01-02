@@ -29,6 +29,9 @@ internal object StackScene : Scene() {
     /** Where the pointer of the big knob is, in degrees from the right, for [heard] of the song. */
     fun pointerAt(heard: Float): Float = -225f + minOf(heard.coerceIn(0f, 1f) * 1.1f, 1.1f) * 270f
 
+    /** The big knob points up while it does not follow the song. */
+    override val rest: Float get() = .45f
+
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Stack(song, pen)
 
     private class Stack(song: SceneSong, pen: ScenePen) : Prepared() {
@@ -83,7 +86,7 @@ internal object StackScene : Scene() {
             canvas.drawCircle(CENTER, KNOB_Y, KNOB, pen.shade(bigKnob))
             val pointer = Math.toRadians(pointerAt(heard).toDouble()).toFloat()
             canvas.drawLine(CENTER, KNOB_Y, CENTER + KNOB * .8f * cos(pointer), KNOB_Y + KNOB * .8f * sin(pointer),
-                    pen.stroke(0xFF1A1410.toInt(), 2f, round = true))
+                    pen.stroke(now.lit(0xFF1A1410.toInt()), 2f, round = true))
             if (now.details) {
                 val x = CENTER - SceneMath.halfWidth(KNOB_Y, 18f) + 6f
                 canvas.drawCircle(x, KNOB_Y, 3.6f, pen.fill(if (now.playing) jewel else mix(jewel, BLACK, .7f)))

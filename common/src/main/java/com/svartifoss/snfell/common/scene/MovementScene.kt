@@ -78,12 +78,14 @@ internal object MovementScene : Scene() {
 
         override fun drawOver(pen: ScenePen, now: SceneMoment) {
             if (now.clock != null) {
-                hours.draw(pen, now.minuteOfDay / 720f)
-                minutes.draw(pen, now.minuteOfDay / 60f)
+                // White is what the clock has until a colour is chosen, and the hands are as drawn then.
+                val ink = (now.clockInk or BLACK).takeIf { it != WHITE }
+                hours.draw(pen, now.minuteOfDay / 720f, ink)
+                minutes.draw(pen, now.minuteOfDay / 60f, ink)
             }
             // A stream has no end to point at.
-            if (!now.isMessage) now.progress?.let { song.draw(pen, it) }
-            pen.canvas.drawCircle(CENTER, CENTER, 4.6f, pen.fill(song.color))
+            if (!now.isMessage && now.showHeard) now.progress?.let { song.draw(pen, it, now.lit(song.color)) }
+            pen.canvas.drawCircle(CENTER, CENTER, 4.6f, pen.fill(now.lit(song.color)))
             pen.canvas.drawCircle(CENTER, CENTER, 1.7f, pen.fill(PIN))
         }
     }
@@ -95,7 +97,7 @@ internal object MovementScene : Scene() {
             canvas.drawPath(outline(this), soft(faded(BLACK, .6f), 3f))
         }
 
-        fun draw(pen: ScenePen, turn: Float) {
+        fun draw(pen: ScenePen, turn: Float, ink: Int?) {
             val canvas = pen.canvas
             canvas.save()
             canvas.translate(CENTER, CENTER + 1.2f)
@@ -105,14 +107,14 @@ internal object MovementScene : Scene() {
             canvas.save()
             canvas.rotate(turn * 360f, CENTER, CENTER)
             canvas.translate(CENTER, CENTER)
-            canvas.drawPath(outline(pen), pen.fill(HAND))
+            canvas.drawPath(outline(pen), pen.fill(ink ?: HAND))
             canvas.drawPath(pen.shape {
                 moveTo(0f, tail)
                 lineTo(0f, -length)
                 lineTo(half * .72f, 5f - length)
                 lineTo(half, tail)
                 close()
-            }, pen.fill(HAND_SHADE))
+            }, pen.fill(ink?.let { mix(it, BLACK, .22f) } ?: HAND_SHADE))
             canvas.restore()
         }
 
@@ -135,7 +137,7 @@ internal object MovementScene : Scene() {
             canvas.drawCircle(0f, TAIL, WEIGHT, paint)
         }
 
-        fun draw(pen: ScenePen, turn: Float) {
+        fun draw(pen: ScenePen, turn: Float, color: Int) {
             val canvas = pen.canvas
             canvas.save()
             canvas.translate(CENTER, CENTER + 1.4f)

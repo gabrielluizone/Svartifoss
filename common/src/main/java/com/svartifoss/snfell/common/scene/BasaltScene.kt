@@ -64,12 +64,13 @@ internal object BasaltScene : Scene() {
 
     /** A stream has no length and a message no song, so the water is in the middle. */
     private fun fallAt(now: SceneMoment): Float =
-            if (now.isMessage) SceneMath.CENTER else now.progress?.let(::fallAt) ?: SceneMath.CENTER
+            if (now.isMessage || !now.showHeard) SceneMath.CENTER
+            else now.progress?.let(::fallAt) ?: SceneMath.CENTER
 
     /** How far the light of the cover reaches. */
     private fun litTo(now: SceneMoment): Float = when {
         now.isMessage -> 0f
-        now.progress == null -> SceneMath.SIZE
+        now.progress == null || !now.showHeard -> SceneMath.SIZE
         else -> fallAt(now)
     }
 

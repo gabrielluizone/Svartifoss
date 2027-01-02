@@ -63,12 +63,12 @@ internal object WheelScene : Scene() {
             val turn = if (now.isMessage) 0f else now.heard * 4f * QUARTER
             if (turn > 0f) {
                 canvas.drawArc(whole, -90f, turn * DEGREES, true, pen.shade(heard))
-                if (now.progress != null) {
+                if (now.progress != null && now.showHeard) {
                     val across = sin(turn)
                     val up = -cos(turn)
                     canvas.drawLine(CENTER + (INNER + 3f) * across, CENTER + (INNER + 3f) * up,
                             CENTER + (OUTER - 3f) * across, CENTER + (OUTER - 3f) * up,
-                            pen.stroke(hand, 2.4f, round = true))
+                            pen.stroke(now.lit(hand), 2.4f, round = true))
                 }
             }
             icons(pen, now, (INNER + OUTER) / 2f, ICON, icons)

@@ -137,7 +137,9 @@ internal object AuroraScene : Scene() {
                 canvas.restore()
             }
             if (now.ground) pen.picture(land)
-            if (now.isMessage) return
+            if (now.isMessage || !now.showHeard) return
+            val light = now.lit(light)
+            val core = now.lit(core)
             val end = litTo(now.heard)
             canvas.drawPath(outline, pen.stroke(faded(light, .28f), 1f))
             canvas.save()

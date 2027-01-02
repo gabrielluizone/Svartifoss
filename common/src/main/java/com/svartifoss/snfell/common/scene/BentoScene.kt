@@ -66,11 +66,11 @@ internal object BentoScene : Scene() {
             val top = playTop(now)
             canvas.drawRoundRect(RIGHT, top, SIZE - OUTSIDE, PLAY_BOTTOM, CORNER, CORNER, pen.fill(ahead))
             mark(pen, now, markAhead)
-            if (now.isMessage) return
+            if (now.isMessage || !now.showHeard) return
             canvas.save()
             canvas.clipRect(RIGHT, top, RIGHT + (END - RIGHT) * now.heard, PLAY_BOTTOM)
-            canvas.drawRoundRect(RIGHT, top, SIZE - OUTSIDE, PLAY_BOTTOM, CORNER, CORNER, pen.fill(heard))
-            mark(pen, now, markHeard)
+            canvas.drawRoundRect(RIGHT, top, SIZE - OUTSIDE, PLAY_BOTTOM, CORNER, CORNER, pen.fill(now.lit(heard)))
+            mark(pen, now, now.heardInk?.let(Legibility::ink) ?: markHeard)
             canvas.restore()
         }
 

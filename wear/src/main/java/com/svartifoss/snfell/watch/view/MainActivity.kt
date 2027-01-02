@@ -2967,6 +2967,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     // rather than re-reading the preference.
                     backgroundLayers = resolvedBackgroundLayers(),
                     progressColor = binding.seekBar.progressColor,
+                    progressColorChosen = progressColorMode != MiscPreferences.WEAR_PROGRESS_COLOR_MODE.defaultValue,
                     artistColor = binding.textArtist.currentTextColor,
                     artistColorChosen = artistColorMode != ARTIST_COLOR_FOLLOW,
                     song = it.song?.copy(artistColor = resolvedArtistTextColor()),

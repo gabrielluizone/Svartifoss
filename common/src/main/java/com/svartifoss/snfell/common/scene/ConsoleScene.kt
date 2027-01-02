@@ -56,7 +56,7 @@ internal object ConsoleScene : Scene() {
                 filled = cells
                 written = bar(cells)
             }
-            pen.text(written, LEFT - 2f, BAR_Y, letters.sized(16f), ink, Paint.Align.LEFT)
+            if (now.showHeard) pen.text(written, LEFT - 2f, BAR_Y, letters.sized(16f), now.lit(ink), Paint.Align.LEFT)
             val shown = !now.playing || !now.decorated || (now.seconds * 2f).toInt() % 2 == 0
             pen.text(if (now.playing) "\$" else "\$ paused", LEFT + 26f, CURSOR_Y, letters, ink, Paint.Align.LEFT)
             if (shown) {

@@ -41,7 +41,7 @@ internal object SatelliteScene : Scene() {
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
-            val stream = now.progress == null && !now.isMessage
+            val stream = (now.progress == null || !now.showHeard) && !now.isMessage
             canvas.drawCircle(CENTER, CENTER, ORBIT, pen.stroke(if (stream) whole else faded(WHITE, .16f), 1f))
             if (now.isMessage) return
 
@@ -50,8 +50,8 @@ internal object SatelliteScene : Scene() {
                 next.draw(pen, it, CENTER, CENTER - ORBIT)
             }
             // A stream has no end to go to, so its cover rests at the top.
-            val angle = AROUND * (now.progress ?: 0f)
-            trail(pen, angle)
+            val angle = if (stream) 0f else AROUND * (now.progress ?: 0f)
+            trail(pen, angle, now.heardInk)
             val x = CENTER + ORBIT * sin(angle)
             val y = CENTER - ORBIT * cos(angle)
             under(pen, ground, x, y, COVER + 2.2f)
@@ -73,11 +73,16 @@ internal object SatelliteScene : Scene() {
         }
 
         /** The ribbon lies straight in its picture. It is bent once and then turns with the cover. */
-        private fun trail(pen: ScenePen, angle: Float) {
+        private fun trail(pen: ScenePen, angle: Float, ink: Int?) {
             val length = min(angle, LONGEST)
             if (length <= 0f) return
-            if (length != bentTo) bend(length)
             val canvas = pen.canvas
+            if (ink != null) {
+                canvas.drawArc(CENTER - ORBIT, CENTER - ORBIT, CENTER + ORBIT, CENTER + ORBIT,
+                        (angle - length) * DEGREES - 90f, length * DEGREES, false, pen.stroke(ink, 2f * HALF))
+                return
+            }
+            if (length != bentTo) bend(length)
             canvas.save()
             canvas.rotate(angle * DEGREES, CENTER, CENTER)
             canvas.drawBitmapMesh(ribbon, BENDS, 1, bent, 0, null, 0, pen.fill(BLACK))

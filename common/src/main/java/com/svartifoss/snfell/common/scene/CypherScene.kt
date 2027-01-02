@@ -94,7 +94,7 @@ internal object CypherScene : Scene() {
             }
             canvas.restore()
             if (!now.isMessage) pen.pausedMark(CENTER, COVER_Y, 15f, shown = 1f - now.flow)
-            if (now.isMessage) return
+            if (now.isMessage || !now.showHeard) return
             val start = CENTER - LINE
             val end = lerp(start, CENTER + LINE, heard)
             if (now.details) {
@@ -107,7 +107,7 @@ internal object CypherScene : Scene() {
                     index++
                 }
             }
-            canvas.drawLine(start, LINE_Y, end, LINE_Y, pen.stroke(faded(WHITE, .9f), 2f, round = true))
+            canvas.drawLine(start, LINE_Y, end, LINE_Y, pen.stroke(now.lit(faded(WHITE, .9f)), 2f, round = true))
             canvas.drawCircle(end + 2f, LINE_Y, 3.2f, pen.fill(0xFFD8D8D8.toInt()))
         }
     }

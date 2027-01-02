@@ -130,7 +130,8 @@ internal object TicketScene : Scene() {
                     pen.text(title.lines[line], PRINT, first + line * leading, lettering, titleInk, Paint.Align.LEFT)
                 }
             }
-            Barcode.draw(canvas, pen.fill(ink), bars, PRINT, ROOM, BARS_TOP, BARS, ink, now.progress)
+            Barcode.draw(canvas, pen.fill(ink), bars, PRINT, ROOM, BARS_TOP, BARS, now.lit(ink),
+                    if (now.showHeard) now.progress else rest)
         }
 
         private fun fitted(title: String, pen: ScenePen): TextFit.Fitted {

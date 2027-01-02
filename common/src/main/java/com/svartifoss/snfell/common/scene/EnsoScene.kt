@@ -46,6 +46,9 @@ internal object EnsoScene : Scene() {
         private val brushes = Array(STRANDS) { Paint(Paint.ANTI_ALIAS_FLAG) }
         private val painted = Path()
 
+        /** What the brushes were last dipped in. */
+        private var dipped = ink
+
         init {
             val random = SongRandom.of(song.title, song.artist)
             for (strand in 0 until STRANDS) {
@@ -68,7 +71,7 @@ internal object EnsoScene : Scene() {
                     // them, and the stroke read as a ribbed tube rather than ink.
                     strokeWidth = 2.5f
                     strokeCap = Paint.Cap.ROUND
-                    color = faded(ink, .7f + .25f * (1f - abs(strand - 4) / 4f))
+                    color = hairOf(strand, ink)
                     // Every third hair runs dry for a while, which leaves the gaps of a real brush.
                     if (strand % 3 == 0) {
                         val gap = lengths[strand] * (.1f + random.next() * .15f)
@@ -78,10 +81,18 @@ internal object EnsoScene : Scene() {
             }
         }
 
+        /** The outer hairs of the brush hold less ink. */
+        private fun hairOf(strand: Int, ink: Int): Int = faded(ink, .7f + .25f * (1f - abs(strand - 4) / 4f))
+
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
             if (now.ground) pen.picture(paper)
             val heard = if (now.isMessage) 0f else now.heard.coerceIn(.01f, 1f)
+            val ink = now.lit(ink)
+            if (ink != dipped) {
+                dipped = ink
+                for (strand in 0 until STRANDS) brushes[strand].color = hairOf(strand, ink)
+            }
             for (strand in 0 until STRANDS) {
                 painted.rewind()
                 measures[strand].getSegment(0f, lengths[strand] * heard, painted, true)

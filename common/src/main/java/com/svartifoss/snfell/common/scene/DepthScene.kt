@@ -128,14 +128,18 @@ internal object DepthScene : Scene() {
                 canvas.restore()
             }
             if (now.isMessage) return
-            canvas.save()
-            canvas.translate(x, y)
-            canvas.drawPath(edges[0], pen.stroke(faded(light, .22f), 1f))
-            canvas.drawPath(upTo(now.heard), pen.stroke(faded(light, .3f), 4.6f, round = true))
-            canvas.drawPath(walked, pen.stroke(core, 1.7f, round = true))
-            if (now.details) pen.glow(end[0], end[1], 13f, light, .55f + .25f * now.flow)
-            canvas.drawCircle(end[0], end[1], 2.6f, pen.fill(core))
-            canvas.restore()
+            if (now.showHeard) {
+                val light = now.lit(light)
+                val core = now.lit(core)
+                canvas.save()
+                canvas.translate(x, y)
+                canvas.drawPath(edges[0], pen.stroke(faded(light, .22f), 1f))
+                canvas.drawPath(upTo(now.heard), pen.stroke(faded(light, .3f), 4.6f, round = true))
+                canvas.drawPath(walked, pen.stroke(core, 1.7f, round = true))
+                if (now.details) pen.glow(end[0], end[1], 13f, light, .55f + .25f * now.flow)
+                canvas.drawCircle(end[0], end[1], 2.6f, pen.fill(core))
+                canvas.restore()
+            }
             pen.pausedMark(CENTER, middle, 15f, shown = 1f - now.flow)
         }
 
