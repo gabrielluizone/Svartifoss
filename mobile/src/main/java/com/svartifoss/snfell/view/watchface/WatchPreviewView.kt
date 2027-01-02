@@ -15029,7 +15029,7 @@ class WatchPreviewView @JvmOverloads constructor(
         strokePaint.strokeWidth = stroke
         strokePaint.strokeCap = Paint.Cap.ROUND
         val ground = rowGround()
-        FaceGeometry.Expressive.ringArcs(progressFraction()) { from, to, played ->
+        FaceGeometry.Expressive.ringArcs(if (internalProgressVisible) progressFraction() else 0f) { from, to, played ->
             strokePaint.color = when {
                 !played -> if (sheet == null) ground.ringRest(.30f) else colors.ringRest
                 sheet != null -> colors.ring
@@ -15793,7 +15793,8 @@ class WatchPreviewView @JvmOverloads constructor(
             val waveCy = glyphCy
             val slot = (waveRight - waveLeft) / CHAT_WAVE_PATTERN.size
             val barW = (slot * .45f).coerceAtLeast(1f)
-            val played = (progressFraction().coerceIn(0f, 1f) * CHAT_WAVE_PATTERN.size).toInt()
+            val heard = if (internalProgressVisible) progressFraction() else 1f
+            val played = (heard.coerceIn(0f, 1f) * CHAT_WAVE_PATTERN.size).toInt()
             // Match Waveform's 620ms tween/reverse. The Canvas preview must explicitly schedule
             // frames; Compose does that for its infinite transition. Moderation output remains
             // deterministic and therefore does not keep invalidating itself.
@@ -17504,7 +17505,7 @@ class WatchPreviewView @JvmOverloads constructor(
         canvas.drawArc(ring, -90f, 360f, false, strokePaint)
         strokePaint.color = if (sheet != null) colors.ring
                 else ground.ring(resolveTint(progressMode, progressCustom, progressDesaturated))
-        canvas.drawArc(ring, -90f, progressFraction() * 360f, false, strokePaint)
+        if (internalProgressVisible) canvas.drawArc(ring, -90f, progressFraction() * 360f, false, strokePaint)
 
         drawPlayMark(canvas, playing, cx + if (playing) 0f else dp(1f), cy,
                 dp(if (playing) 34f else 38f) * scale, tints?.get(1)?.shownInk ?: colors.ink, alpha,

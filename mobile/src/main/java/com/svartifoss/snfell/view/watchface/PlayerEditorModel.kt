@@ -175,10 +175,13 @@ internal object PlayerEditorModel {
      * watch, and none of the three knew about either, so the control was hidden on the phone while
      * the watch went on obeying it. Every other face ignores the switch entirely, so offering it
      * there reads as broken rather than as inapplicable. The drawn layouts are here since they can
-     * leave their line, ring or hand out, or stand still where the whole drawing is the progress.
+     * leave their line, ring or hand out, or stand still where the whole drawing is the progress. So
+     * do the ring around the play button of Expressive and Material, which stays as its outline, and
+     * Chat's voice message.
      */
     val INTERNAL_PROGRESS_FACES: Set<String> = setOf(
-            "poster", "studio", "verse", "ribbon", "frame") + TransportRow.faces + SceneFaces.PROGRESSING
+            "poster", "studio", "verse", "ribbon", "frame", "chat", TransportRow.EXPRESSIVE, TransportRow.MATERIAL) +
+            TransportRow.faces + SceneFaces.PROGRESSING
 
     /**
      * Faces where [MiscPreferences.WEAR_PLAYER_CONTROLS_VISIBLE] hides something.
