@@ -1,6 +1,8 @@
 package com.svartifoss.snfell.watch.screenshots
 
 import android.app.Application
+import android.content.Context
+import android.content.SharedPreferences
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.LinearGradient
@@ -26,10 +28,18 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.Density
+import androidx.core.content.edit
+import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
+import com.svartifoss.snfell.common.ActivityVisibility
+import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.CoverShape
+import com.svartifoss.snfell.common.FaceScopedPreferences
+import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.watch.view.face.ArtistFace
 import com.svartifoss.snfell.watch.view.face.AuroraFace
@@ -62,6 +72,7 @@ import com.svartifoss.snfell.watch.view.face.TransportFace
 import com.svartifoss.snfell.watch.view.face.VerseFace
 import com.svartifoss.snfell.watch.view.face.VinylFace
 import com.svartifoss.snfell.watch.view.face.withSystemFontScale
+import org.json.JSONObject
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -123,7 +134,7 @@ class WatchFacesScreenshotTest {
     fun alwaysOn() {
         val ambient = playingState().copy(ambient = true)
         for (face in AMBIENT_FACES) {
-            shoot("aod_$face", face) { Face(face, ambient) }
+            shoot("aod_$face") { Face(face, ambient) }
         }
     }
 
@@ -137,7 +148,8 @@ class WatchFacesScreenshotTest {
             try {
                 shoot("${prefix}_$face", face) {
                     // Same as MainActivity: the system font size goes into the faces' own sizes.
-                    val sized = if (face == "chat") state() else state().withSystemFontScale(fontScale)
+                    val own = asNew(state(), face)
+                    val sized = if (face == "chat") own else own.withSystemFontScale(fontScale)
                     Face(face, sized)
                 }
             } catch (e: Throwable) {
@@ -145,6 +157,49 @@ class WatchFacesScreenshotTest {
             }
         }
         check(failures.isEmpty()) { "Faces that could not be drawn:\n" + failures.joinToString("\n") }
+    }
+
+    /** What the phone writes on a new install, as the watch then receives it. */
+    private val newInstall: SharedPreferences by lazy {
+        val shipped = JSONObject(File("../mobile/src/main/res/raw/default_config.json").readText())
+                .getJSONObject("preferences")
+        ApplicationProvider.getApplicationContext<Application>()
+                .getSharedPreferences("new install", Context.MODE_PRIVATE)
+                .also { prefs ->
+                    prefs.edit {
+                        for (key in shipped.keys()) {
+                            when (val value = shipped.getJSONObject(key).get("value")) {
+                                is Boolean -> putBoolean(key, value)
+                                else -> putString(key, value.toString())
+                            }
+                        }
+                    }
+                }
+    }
+
+    /**
+     * [state] as `MainActivity` has it for [face] on a new install: what sits at the bottom of the
+     * screen is the row of mini buttons where the face comes with it, and nothing where it does
+     * not. The row itself is a View of the host, so it is a gap here. Half of each, which is what
+     * the state's own defaults are, pushed the time up into the covers and the controls.
+     */
+    private fun asNew(state: NowPlayingFaceState, face: String): NowPlayingFaceState {
+        val context = AppearanceContext.BuiltIn(face)
+        fun on(setting: PreferenceDefinition<Boolean>) =
+                FaceScopedPreferences.getBoolean(newInstall, setting, context)
+        fun text(setting: PreferenceDefinition<String>) =
+                FaceScopedPreferences.getString(newInstall, setting, context)
+        val buttons = text(MiscPreferences.WEAR_MINI_BUTTONS_MODE) != ActivityVisibility.NEVER
+        return state.copy(
+                showDefaultBottomPills = !buttons,
+                miniButtonsTopFraction = if (buttons) TitleBand.UP_NEXT_PILL_TOP else 1f,
+                showControls = on(MiscPreferences.WEAR_PLAYER_CONTROLS_VISIBLE) ||
+                        face == "expressive" || face == "material",
+                showInternalProgress = on(MiscPreferences.WEAR_INTERNAL_PROGRESS_VISIBLE),
+                showTrackTime = text(MiscPreferences.WEAR_TRACK_TIME_MODE) != "never",
+                titleTextMode = text(MiscPreferences.WEAR_TITLE_TEXT_MODE),
+                showClock = on(MiscPreferences.ALWAYS_SHOW_TIME),
+                titleCentered = on(MiscPreferences.WEAR_TITLE_CENTERED))
     }
 
     /** What the one composition shows; swapped per picture, since a rule takes one setContent. */
