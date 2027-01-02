@@ -14,7 +14,7 @@ Situação em 1º de janeiro de 2027. A opção fica em Configurações → Comp
 
 1. ~~Compilar e testar.~~ Feito no GitHub: o celular, o relógio e a parte comum compilam e os testes passam. O único erro era a folga entre as partes da barra, que encolhia junto com o ponto na ponta da lista.
 2. **Juntar com a outra sessão.** A pasta principal tinha mudanças sem commit, e `MenuScreen.kt` foi alterado nas duas. Faça o commit delas antes do `git pull`.
-3. **Instalar e olhar no relógio.** Nada foi visto na tela. Com a opção ligada, conferir:
+3. **Instalar e olhar no relógio.** Os prints de `ExpressiveListsScreenshotTest` já mostram a fila e os temas em 192 dp, com a fonte normal e a grande. Na fila aberta na primeira música, a pílula do relógio fica por cima do título. Falta ver em movimento, com a opção ligada:
    - o fim de uma fila com mais de 20 músicas: a seta, o botão crescendo e as barras enquanto carrega;
    - o relógio parado no meio da lista, sobre fundos claros e escuros;
    - o menu, com a confirmação pelo botão da coroa;
