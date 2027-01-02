@@ -332,7 +332,8 @@ private fun BoxScope.ArtistTextBlock(state: NowPlayingFaceState, screen: Dp) {
 private fun ArtistAmbient(state: NowPlayingFaceState) {
     val geo = FaceGeometry.Artist.Ambient
     val tint = Color(state.ambientTint).copy(alpha = state.ambientIntensity.coerceIn(.2f, 1f))
-    BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)
+            .ambientRoom(state, "artist")) {
         if (!state.ambientShowTrackInfo) return@BoxWithConstraints
         val screen = maxWidth
         // The same chord measurement the awake block makes, and needed just as much: this variant

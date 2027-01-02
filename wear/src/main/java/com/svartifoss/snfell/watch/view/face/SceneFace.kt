@@ -69,6 +69,7 @@ import com.svartifoss.snfell.common.TitleTextMode
 import com.svartifoss.snfell.common.TransportMorph
 import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.common.scene.AppSceneFonts
+import com.svartifoss.snfell.common.scene.SceneAlwaysOn
 import com.svartifoss.snfell.common.scene.SceneBlock
 import com.svartifoss.snfell.common.scene.SceneClock
 import com.svartifoss.snfell.common.scene.SceneColors
@@ -390,7 +391,9 @@ private fun SceneAmbient(face: SceneFace, state: NowPlayingFaceState) {
                     ?: AppSceneFonts.GOOGLE_SANS
             now.clockFamily = face.aodClockFamily(
                     WatchTypography.clockFontKey(state.clockFontKey, state.fontKey) ?: AppSceneFonts.GOOGLE_SANS)
-            draw(pen) { face.scene.drawAlwaysOn(pen, now) }
+            drawIntoCanvas {
+                SceneAlwaysOn.draw(face.scene, pen, it.nativeCanvas, size.minDimension, now, state.ambientRowTop)
+            }
         }
     }
 }

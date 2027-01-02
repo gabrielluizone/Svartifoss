@@ -79,6 +79,13 @@ class ScenePen(val fonts: SceneFonts) {
     var scale = 1f
         private set
 
+    /** Where the lowest text ends that was written since [on], in dp of the drawing. */
+    var textEnd = 0f
+        private set
+
+    /** What [line] makes its letters larger by, in a drawing that had to become smaller. */
+    var lineScale = 1f
+
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG or Paint.DITHER_FLAG)
 
     // Laid out at the size it is drawn at. Without these two flags the letters are placed on whole
@@ -104,6 +111,7 @@ class ScenePen(val fonts: SceneFonts) {
     internal fun start(canvas: Canvas, scale: Float) {
         this.canvas = canvas
         this.scale = scale
+        textEnd = 0f
         canvas.save()
         canvas.scale(scale, scale)
     }
@@ -224,6 +232,7 @@ class ScenePen(val fonts: SceneFonts) {
             Paint.Align.RIGHT -> x + edge
             else -> x
         }, y, letters)
+        textEnd = maxOf(textEnd, y + lettering.size * BELOW_BASELINE)
     }
 
     /**
@@ -250,7 +259,8 @@ class ScenePen(val fonts: SceneFonts) {
             text: String, x: Float, y: Float, lettering: Lettering, color: Int, room: Float,
             min: Float = 10f, align: Paint.Align = Paint.Align.CENTER
     ): Float {
-        val fitting = fitted(text, lettering, room, min)
+        val large = if (lineScale == 1f) lettering else lettering.sized(lettering.size * lineScale)
+        val fitting = fitted(text, large, room, min * lineScale)
         text(cut(text, fitting, room), x, y, fitting, color, align)
         return fitting.size
     }
@@ -298,6 +308,8 @@ class ScenePen(val fonts: SceneFonts) {
         letters.color = color
         letters.textAlign = Paint.Align.LEFT
         canvas.drawTextOnPath(text, path, from, 0f, letters)
+        path.computeBounds(box, false)
+        textEnd = maxOf(textEnd, box.bottom + lettering.size * BELOW_BASELINE)
     }
 
     /**
@@ -435,6 +447,9 @@ class ScenePen(val fonts: SceneFonts) {
         const val WHITE = -1
         const val BLACK = 0xFF shl 24
         private val PAUSE_BARS = floatArrayOf(-.62f, .18f)
+
+        /** How much of its size a letter has below the line it stands on. */
+        private const val BELOW_BASELINE = .24f
 
         /** How far a line stays away from the digits of [clock]. */
         private const val CLOCK_CLEARANCE = 3f

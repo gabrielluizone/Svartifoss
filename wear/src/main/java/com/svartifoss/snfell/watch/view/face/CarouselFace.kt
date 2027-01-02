@@ -413,7 +413,8 @@ private fun CarouselAmbient(state: NowPlayingFaceState) {
     val geo = FaceGeometry.Carousel.Ambient
     val intensity = state.ambientIntensity.coerceIn(.2f, 1f)
     val tint = Color(state.ambientTint)
-    BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)
+            .ambientRoom(state, "carousel")) {
         val screen = maxWidth
         // state.ambientAlbumArt, never state.albumArt: this is the one ambient face that draws a
         // cover, so it is the one that has to follow the always-on artwork controls. Reading the
@@ -444,11 +445,12 @@ private fun CarouselAmbient(state: NowPlayingFaceState) {
                     Modifier.align(state.blockPlacement(Alignment.BottomCenter))
                             // Its own band, not the shared centred stand-in: this block is
                             // grounded, which is the depth where the chord actually bites.
-                            .padding(horizontal = state.blockSafeSideInset(
-                                    screen,
-                                    designedTop = 1f - geo.TEXT_BOTTOM_FRACTION -
-                                            AMBIENT_TEXT_HEIGHT_FRACTION,
-                                    designedHeight = AMBIENT_TEXT_HEIGHT_FRACTION))
+                            .padding(horizontal = maxOf(screen * geo.TEXT_INSET_FRACTION,
+                                    state.blockSafeSideInset(
+                                            screen,
+                                            designedTop = 1f - geo.TEXT_BOTTOM_FRACTION -
+                                                    AMBIENT_TEXT_HEIGHT_FRACTION,
+                                            designedHeight = AMBIENT_TEXT_HEIGHT_FRACTION)))
                             .padding(vertical = state.blockSafeVerticalInset(screen))
                             .padding(bottom = state.blockDesignedBottomPadding(
                                     screen * geo.TEXT_BOTTOM_FRACTION))

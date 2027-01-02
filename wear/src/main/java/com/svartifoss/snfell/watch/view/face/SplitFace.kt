@@ -408,7 +408,8 @@ private const val BADGE_FRACTION = FaceGeometry.Split.BADGE_FRACTION
 private fun SplitAmbient(state: NowPlayingFaceState) {
     val geo = FaceGeometry.Split.Ambient
     val tint = Color(state.ambientTint).copy(alpha = state.ambientIntensity.coerceIn(.2f, 1f))
-    BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)
+            .ambientRoom(state, "split")) {
         val screen = maxWidth
         val lines = geo.lines(screen.value)
         Box(
@@ -444,7 +445,9 @@ private fun SplitAmbient(state: NowPlayingFaceState) {
                             color = tint,
                             fontFamily = state.titleFont,
                             fontWeight = FontWeight.SemiBold,
-                            fontSize = geo.TITLE_SP.sp,
+                            fontSize = fittingSp(state.title, state.titleFont, FontWeight.SemiBold,
+                                    geo.TITLE_SP, geo.TITLE_LEAST_SP,
+                                    screen * (1f - lines.titleInset * 2f)).sp,
                             lineHeight = geo.TITLE_LINE_HEIGHT_SP.sp,
                             maxLines = 1,
                             overflow = TextOverflow.Ellipsis,
