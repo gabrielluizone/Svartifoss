@@ -1,0 +1,19 @@
+--------- beginning of main
+01-02 10:45:54.978  3220  3268 W Screenshots: classic starts
+01-02 10:46:04.192  3220  3268 W Screenshots: expressive starts
+01-02 10:46:12.241  3220  3268 W Screenshots: poster starts
+01-02 10:46:19.396  3220  3268 W Screenshots: studio starts
+01-02 10:46:25.800  3220  3268 W Screenshots: material starts
+01-02 10:46:32.160  3220  3268 W Screenshots: immersive starts
+01-02 10:46:38.413  3220  3268 W Screenshots: carousel starts
+01-02 10:46:44.722  3220  3268 W Screenshots: chat starts
+01-02 10:46:51.239  3220  3268 W Screenshots: split starts
+01-02 10:46:58.197  3220  3268 W Screenshots: note starts
+01-02 10:47:04.500  3220  3268 W Screenshots: verse starts
+01-02 10:47:10.597  3220  3268 W Screenshots: metadata starts
+01-02 10:47:16.906  3220  3268 W Screenshots: artist starts
+01-02 10:47:23.245  3220  3268 W Screenshots: ribbon starts
+01-02 10:47:29.833  3220  3268 W Screenshots: frame starts
+01-02 10:47:36.197  3220  3268 W Screenshots: matejdro starts
+01-02 10:47:42.357  3220  3268 W Screenshots: now_playing starts
+01-02 10:47:48.866  3220  3268 W Screenshots: kitkat starts
