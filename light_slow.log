@@ -1,0 +1,5 @@
+--------- beginning of main
+--------- beginning of system
+01-02 06:31:26.250 I/Choreographer( 5717): Skipped 117 frames!  The application may be doing too much work on its main thread.
+01-02 06:31:26.456 I/OpenGLRenderer( 5717): Initialized EGL, version 1.4
+01-02 06:31:28.147 I/Choreographer( 5717): Skipped 30 frames!  The application may be doing too much work on its main thread.

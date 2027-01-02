@@ -1,0 +1,5 @@
+--------- beginning of main
+--------- beginning of system
+01-02 06:33:38.703 I/OpenGLRenderer( 7814): Initialized EGL, version 1.4
+01-02 06:33:41.586 I/Choreographer( 7814): Skipped 40 frames!  The application may be doing too much work on its main thread.
+01-02 06:33:41.643 I/OpenGLRenderer( 7814): Davey! duration=727ms; Flags=0, IntendedVsync=218038576060, Vsync=218705242700, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=218713530099, AnimationStart=218713574649, PerformTraversalsStart=218714564587, DrawStart=218714826278, SyncQueued=218715369682, SyncStart=218718964604, IssueDrawCommandsStart=218720831617, SwapBuffers=218721542955, FrameCompleted=218770127514, DequeueBufferDuration=41929000, QueueBufferDuration=50000, 
