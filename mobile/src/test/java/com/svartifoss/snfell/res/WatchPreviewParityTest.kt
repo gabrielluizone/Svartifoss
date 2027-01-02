@@ -3,7 +3,6 @@ package com.svartifoss.snfell.res
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.AodLayouts
 import com.svartifoss.snfell.common.ArchivedFaces
-import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.scene.SceneFaces
 import java.io.File
 import org.junit.Assert.assertEquals
