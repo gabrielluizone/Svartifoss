@@ -1,7 +1,9 @@
 package com.svartifoss.snfell.common.scene
 
 import android.graphics.Bitmap
+import android.graphics.BitmapShader
 import android.graphics.LinearGradient
+import android.graphics.Matrix
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Shader
@@ -32,6 +34,10 @@ internal object HaloScene : Scene() {
     private const val RING = 79f
     private const val HORIZON = 140f
     private const val CRYSTALS = 34
+
+    /** How many steps the light of the ring ends in, and how wide one is, in degrees. */
+    private const val FADE = 7
+    private const val STEP = 2.5f
     private const val AROUND = 2f * PI.toFloat()
 
     /** How far below the height of the sun the ring meets the snow, as an angle. */
@@ -58,8 +64,9 @@ internal object HaloScene : Scene() {
         private val drawnOut = SweepGradient(0f, 0f, intArrayOf(core, faded(core, 0f), faded(core, 0f), core),
                 floatArrayOf(0f, .045f, .955f, 1f))
         private val wide = RectF(CENTER - SIZE, SUN_Y - SIZE, CENTER + SIZE, SUN_Y + SIZE)
-        private val heard = Path()
-        private var heardTo = -1f
+        private val lit = BitmapShader(ring, Shader.TileMode.CLAMP, Shader.TileMode.CLAMP).apply {
+            setLocalMatrix(Matrix().apply { setScale(SIZE / ring.width, SIZE / ring.height) })
+        }
         private val glint = Path()
         private val tempo = tempoOf(song, 72f, 104f)
 
@@ -70,12 +77,8 @@ internal object HaloScene : Scene() {
             pen.glow(CENTER, SUN_Y, SUN + 24f + 5f * beat, light, .42f + .14f * beat)
             pen.picture(if (now.details) dim else ring, if (now.isMessage) .5f else .34f)
             if (!now.isMessage) {
-                val at = dogAt(now.heard)
-                canvas.save()
-                canvas.clipPath(upTo(now.heard))
-                pen.picture(ring, .8f + .2f * now.flow)
-                canvas.restore()
-                dog(pen, now, at, beat)
+                shine(pen, now)
+                dog(pen, now, dogAt(now.heard), beat)
             }
             if (now.details) crystals(pen, now)
             disc.draw(pen, cover, CENTER, SUN_Y, heard = now.moonHeard)
@@ -83,16 +86,19 @@ internal object HaloScene : Scene() {
             if (!now.isMessage) pen.pausedMark(CENTER, SUN_Y, 13f, shown = 1f - now.flow)
         }
 
-        /** The part of the sky the song has lit, as a slice around the sun. Made when it has moved. */
-        private fun upTo(share: Float): Path {
-            if (share != heardTo) {
-                heardTo = share
-                heard.rewind()
-                heard.moveTo(CENTER, SUN_Y)
-                heard.arcTo(wide, degrees(dogAt(0f)) - 8f, degrees(sweep) * share.coerceIn(0f, 1f) + 8f, false)
-                heard.close()
+        /**
+         * The part of the ring the song has lit, as a slice around the sun. It fades out in a few steps
+         * before the sun dog, whose light covers them: its end was a straight edge through the sky.
+         */
+        private fun shine(pen: ScenePen, now: SceneMoment) {
+            val strong = .8f + .2f * now.flow
+            val from = degrees(dogAt(0f)) - 8f
+            val until = degrees(dogAt(now.heard)) - FADE * STEP
+            if (until > from) pen.canvas.drawArc(wide, from, until - from, true, pen.shade(lit, strong))
+            for (step in 0 until FADE) {
+                pen.canvas.drawArc(wide, until + step * STEP, STEP, true,
+                        pen.shade(lit, strong * (1f - (step + 1f) / (FADE + 1f))))
             }
-            return heard
         }
 
         private fun dog(pen: ScenePen, now: SceneMoment, at: Float, beat: Float) {

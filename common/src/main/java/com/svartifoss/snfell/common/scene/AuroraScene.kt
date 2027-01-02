@@ -80,8 +80,8 @@ internal object AuroraScene : Scene() {
                 SUMMITS -> SIZE + 16f
                 else -> (x[at - 1] + x[at + 1]) / 2f + off(apart * .1f)
             }
-            high[at] = if (pass == 0 || pass == SUMMITS) 6f else minOf(high[at - 1],
-                    high[at + 1]) * (.3f + random.next() * .25f)
+            high[at] = if (pass == 0 || pass == SUMMITS) 6f
+                    else minOf(high[at - 1], high[at + 1]) * (.3f + random.next() * .25f)
         }
         // Crags between them, as rough as the slope is long.
         val xs = FloatArray((x.size - 1) * CRAGS + 1)
@@ -222,7 +222,8 @@ internal object AuroraScene : Scene() {
             canvas.drawCircle(random.next() * SIZE, random.next() * 120f, .35f + random.next() * .6f,
                     fill(faded(WHITE, .25f + random.next() * .5f)))
         }
-        glow(CENTER, SHORE - 8f, 110f, song.colors.m[60], .2f)
+        // The last light of the day, which the mountains stand before.
+        glow(CENTER, SHORE - 4f, 124f, song.colors.m[60], .36f)
     }
 
     /** The mountains, snow on the sides that face the light, and the lake, dark where the text lies. */
@@ -251,8 +252,8 @@ internal object AuroraScene : Scene() {
                     close()
                 }
                 canvas.drawPath(side, shade(LinearGradient(0f, y, 0f, SHORE,
-                        mix(rock, snow, if (lit) .5f else .14f), mix(rock, snow,
-                                if (lit) .12f else 0f), Shader.TileMode.CLAMP)))
+                        mix(rock, snow, if (lit) .34f else .1f), mix(rock, snow, if (lit) .06f else 0f),
+                        Shader.TileMode.CLAMP)))
             }
         }
         canvas.drawRect(0f, SHORE, SIZE, SIZE, shade(LinearGradient(0f, SHORE, 0f, SIZE,
