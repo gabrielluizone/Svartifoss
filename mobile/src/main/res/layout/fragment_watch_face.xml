@@ -54,6 +54,14 @@
                 android:contentDescription="@string/watch_preview_description"
                 android:importantForAccessibility="yes" />
 
+            <!-- The covers the preview can be drawn on, by the watch's lower corner.
+                 WatchFaceFragment puts it there when it sizes the preview. -->
+            <com.svartifoss.snfell.view.watchface.sample.SampleCoverButton
+                android:id="@+id/watch_preview_cover"
+                android:layout_width="48dp"
+                android:layout_height="48dp"
+                android:layout_gravity="center" />
+
             <ImageButton
                 android:id="@+id/watch_preview_next"
                 android:layout_width="48dp"

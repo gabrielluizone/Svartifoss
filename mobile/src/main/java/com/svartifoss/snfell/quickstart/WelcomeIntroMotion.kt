@@ -62,7 +62,8 @@ internal object WelcomeIntroMotion {
     const val PHOTO_SCALE = 1.08f
 
     fun at(ms: Float): WelcomeIntroFrame = WelcomeIntroFrame(
-            loop = 1f - part(ms, 0, CLOSE_MS),
+            // Under the outline until that is whole: both halfway would be a flicker.
+            loop = 1f - part(ms, CLOSE_MS, 80),
             outline = part(ms, 0, CLOSE_MS),
             fill = ease(part(ms, CLOSE_MS, FILL_MS - CLOSE_MS), 0.4f, 0f, 0.2f, 1f),
             // Slow to leave and slow to land, so the eye can hold on to the logo the whole way.

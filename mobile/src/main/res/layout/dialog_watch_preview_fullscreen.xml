@@ -24,6 +24,14 @@
         android:contentDescription="@string/watch_preview_description"
         android:importantForAccessibility="yes" />
 
+    <!-- The covers to draw it on, where the screen that opened this has a choice of them. -->
+    <com.svartifoss.snfell.view.watchface.sample.SampleCoverButton
+        android:id="@+id/watch_preview_fullscreen_cover"
+        android:layout_width="64dp"
+        android:layout_height="64dp"
+        android:layout_gravity="center"
+        android:visibility="gone" />
+
     <!--
         The author's photograph, for a theme that carries one. Same geometry as the preview it
         replaces, so enlarging either answers the same question at the same size.

@@ -13,6 +13,7 @@ Nada aqui começa sem a resposta dele.
 - **Cabeçalho de Watch themes, Notifications e da busca dos Ajustes**, encontrado na revisão de 01/01.
 - **Deslocar a imagem do always-on contra marcas na tela.** O sistema já faz isso nos relógios que precisam, e o Google pede que os apps não façam. O app ainda desloca a sua.
 - **Material dos blocos do Bento** (cinza liso, translúcido, vidro ou fundo desfocado), etapa 3 de [shared-pieces-handoff.md](shared-pieces-handoff.md). Primeiro uma imagem com as opções numeradas.
+- **Quatro propostas do guia do Google** para Expressive, Material e a tela de volume, em [guia-google-wear.md](guia-google-wear.md). As imagens foram para a conversa.
 - **Opções que a prévia não consegue mostrar**, em [preview-honesty](preview-honesty/README.md): esconder, explicar ou deixar como estão. A principal: Show Up Next pill não faz nada enquanto os mini botões aparecem.
 
 ## 2. Conferir nos aparelhos
@@ -37,6 +38,9 @@ Passou nos testes e, quando dava, foi olhado em imagem, mas ninguém viu em um a
 - [ ] curtida certa em uma música já curtida no YouTube Music;
 - [ ] pinça dupla, gesto de braço e pausa ao tirar do pulso, agora que os sensores ligam fora da tela principal (`SensorCalls`);
 - [ ] sair só pela borda esquerda;
+- [ ] tela de progresso: tocar perto da velocidade troca a velocidade, e não pausa; os saltos de 5 e 30 segundos pegam o toque na primeira;
+- [ ] tela de volume com a barra em pé: aumentar e diminuir com o dedo, sem arrastar a barra;
+- [ ] Expressive e Material sobre uma capa quase branca sem escurecimento: título e tempo em preto;
 - [ ] transição das cores ao trocar de música;
 - [ ] tela de um atalho (playlist): pílulas, botões e profundidade;
 - [ ] imagens do painel rápido com capa quadrada, redonda e outras formas;

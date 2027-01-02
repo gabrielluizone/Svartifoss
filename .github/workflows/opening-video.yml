@@ -44,10 +44,32 @@ jobs:
         include:
           - api: 29
             target: google_apis
-          - api: 31
-            target: google_apis
+            part: a
+            cases: light_slow dark_slow
           - api: 34
             target: google_apis
+            part: a
+            cases: light_slow dark_slow
+          - api: 29
+            target: google_apis
+            part: b
+            cases: skip press leave_and_return turn no_animations
+          - api: 34
+            target: google_apis
+            part: b
+            cases: skip press leave_and_return turn no_animations
+          - api: 29
+            target: google_apis
+            part: c
+            cases: narrow_large landscape tablet
+          - api: 34
+            target: google_apis
+            part: c
+            cases: narrow_large landscape tablet
+          - api: 31
+            target: google_apis
+            part: a
+            cases: light_slow
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -73,7 +95,7 @@ jobs:
           script: |
             sleep 15
             adb install -r -t "$(ls apk/*.apk | head -n 1)"
-            python3 tools/welcome-video/record.py out $(cat tools/welcome-video/cases.txt) > record.log 2>&1 || true
+            python3 tools/welcome-video/record.py out ${{ matrix.cases }} > record.log 2>&1 || true
             mkdir -p out && cp record.log out/record.log
       # A ref of its own for each device: no branch to clean up, and nobody else pushes to it.
       - name: Publish
@@ -89,4 +111,4 @@ jobs:
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
           git commit -q -m "Opening video of ${{ github.sha }}"
-          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/opening-video/api-${{ matrix.api }}
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/opening-video/api-${{ matrix.api }}-${{ matrix.part }}

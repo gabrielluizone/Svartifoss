@@ -97,6 +97,10 @@ def skip():
     def tap(): time.sleep(AT); sh(f"input tap {w//2} {h//3}")
     scales(20); record("skip", 48, tap)
 @case
+def press():
+    def tap(): time.sleep(46); sh("input tap 390 1072")
+    scales(20); record("press", 62, tap)
+@case
 def leave_and_return():
     def go():
         time.sleep(AT); sh("input keyevent KEYCODE_HOME"); time.sleep(3)

@@ -10,7 +10,9 @@ import androidx.compose.animation.scaleIn
 import androidx.compose.animation.scaleOut
 import androidx.activity.compose.BackHandler
 import androidx.compose.foundation.ExperimentalFoundationApi
+import androidx.compose.foundation.LocalIndication
 import androidx.compose.foundation.combinedClickable
+import androidx.compose.foundation.indication
 import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Row
 import androidx.compose.runtime.remember
@@ -21,6 +23,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.offset
@@ -28,6 +31,7 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.wrapContentSize
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -47,6 +51,7 @@ import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.PanelPlace
+import com.svartifoss.snfell.common.PanelRoom
 import com.svartifoss.snfell.common.SeekMarkerVisibility
 import com.svartifoss.snfell.common.SeekPanelPlaces
 import com.svartifoss.snfell.common.ProgressShape
@@ -138,6 +143,7 @@ fun ProgressScreen(
         // Where the player's panel keeps the time, with this screen's controls round the meter.
         val readoutY = SeekPanelPlaces.readoutY(appearance.seekLayout).dp
         val controls = SeekPanelPlaces.controls(appearance.seekLayout, diameter, plated = skin != null)
+        val stepTarget = SeekPanelPlaces.stepTarget(appearance.seekLayout, diameter, plated = skin != null)
         val plateWidth = with(LocalDensity.current) { (screenWidth * PLATE_WIDTH_FRACTION).roundToPx() }
 
         val ground = LocalGroundPicture.current
@@ -269,7 +275,7 @@ fun ProgressScreen(
                         place = step.place(if (forward) controls.forward else controls.back),
                         glyph = if (step.main) MAIN_GLYPH_SIZE else GLYPH_SIZE,
                         size = (if (step.main) SeekPanelPlaces.MAIN_STEP_DP else SeekPanelPlaces.STEP_DP).dp,
-                        target = (if (step.main) SeekPanelPlaces.MAIN_STEP_DP else SeekPanelPlaces.STEP_TARGET_DP).dp,
+                        target = (if (step.main) SeekPanelPlaces.MAIN_STEP_DP else stepTarget).dp,
                         colors = skinColors,
                         skin = skin,
                         onClick = { onSkipBy(step.seconds * (if (forward) 1_000L else -1_000L)) })
@@ -280,9 +286,8 @@ fun ProgressScreen(
         SpeedChip(
                 speed = shownSpeed,
                 appearance = appearance,
-                modifier = Modifier
-                        .align(Alignment.Center)
-                        .offset(controls.speed.x.dp, controls.speed.y.dp),
+                place = controls.speed,
+                target = SeekPanelPlaces.speedTarget(appearance.seekLayout, diameter, plated = skin != null),
                 skin = skin,
                 skinColors = skinColors,
                 onClick = onCycleSpeed,
@@ -334,18 +339,22 @@ private val SKIPS = listOf(
                 commonR.drawable.action_skip_30_seconds) { it.thirty })
 
 /**
- * The speed pill. A tap steps the shared ladder ([PlaybackSpeeds.next]); a long press opens the
+ * The speed pill at [place], in a [target] of its own: it is less than half as tall as a finger
+ * needs, and the ring and the centre's tap on either side would take every touch beside it.
+ *
+ * A tap steps the shared ladder ([PlaybackSpeeds.next]); a long press opens the
  * fine control, which is the only way to reach the tenths and the range above 2x - kept off the
  * tap so the one-press habit the quick panel's chip teaches still works here.
  */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-private fun SpeedChip(
+private fun BoxScope.SpeedChip(
         speed: Float,
         appearance: PanelAppearance,
+        place: PanelPlace,
+        target: PanelRoom,
         skin: PanelSkin?,
         skinColors: PanelColors,
-        modifier: Modifier = Modifier,
         onClick: () -> Unit,
         onLongClick: () -> Unit
 ) {
@@ -356,18 +365,34 @@ private fun SpeedChip(
     } else {
         Modifier.skinRow(skin, skinColors).clip(RoundedCornerShape(50))
     }
+    val presses = remember { MutableInteractionSource() }
     Box(
-            modifier = modifier
-                    .then(surface)
-                    .combinedClickable(onClick = onClick, onLongClick = onLongClick)
-                    .semantics { contentDescription = description }
-                    .padding(horizontal = 8.dp, vertical = 4.dp),
+            modifier = Modifier
+                    .align(Alignment.Center)
+                    .offset(target.middle.x.dp, target.middle.y.dp)
+                    .size(target.width.dp, target.height.dp)
+                    .combinedClickable(interactionSource = presses, indication = null,
+                            onClick = onClick, onLongClick = onLongClick)
+                    .semantics { contentDescription = description },
             contentAlignment = Alignment.Center
     ) {
-        Text(
-                text = PlaybackSpeeds.label(speed),
-                color = Color(skin?.ink(skinColors) ?: PanelReadout.contrastingIconColor(fill)),
-                fontSize = 10.sp)
+        Box(
+                modifier = Modifier
+                        .offset((place.x - target.middle.x).dp, (place.y - target.middle.y).dp)
+                        // Its own size, whatever the target's: a larger font makes it wider.
+                        .wrapContentSize(unbounded = true)
+                        .then(surface)
+                        .indication(presses, LocalIndication.current)
+                        .padding(horizontal = 8.dp, vertical = 4.dp),
+                contentAlignment = Alignment.Center
+        ) {
+            Text(
+                    text = PlaybackSpeeds.label(speed),
+                    color = Color(skin?.ink(skinColors) ?: PanelReadout.contrastingIconColor(fill)),
+                    fontSize = 10.sp,
+                    maxLines = 1,
+                    softWrap = false)
+        }
     }
 }
 

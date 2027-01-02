@@ -1,5 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- The pile of covers beside the watch preview. Said by the screen reader, not shown. -->
+    <string name="preview_cover_change">Try another cover</string>
+    <string name="preview_cover_back">Back to the song that is playing</string>
     <string name="setting_wear_volume_thickness">Volume thickness</string>
     <string name="setting_wear_volume_thickness_description">Weight of the volume bar\'s stroke, from 50%% to 180%% of the default. Thicker strokes still keep clear of the bezel.</string>
     <string name="setting_wear_volume_haptics">Crown vibration on volume</string>

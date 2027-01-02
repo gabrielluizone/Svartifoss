@@ -2,7 +2,10 @@ package com.svartifoss.snfell.common
 
 import kotlin.math.abs
 import kotlin.math.hypot
+import kotlin.math.max
 import kotlin.math.min
+import kotlin.math.sign
+import kotlin.math.sqrt
 
 /** A place on the glass, in dp from the middle of the screen: right and down are positive. */
 data class PanelPlace(val x: Float, val y: Float) {
@@ -12,6 +15,13 @@ data class PanelPlace(val x: Float, val y: Float) {
         val MIDDLE = PanelPlace(0f, 0f)
     }
 }
+
+/** A rectangle on the glass, in dp. */
+data class PanelRoom(val middle: PanelPlace, val width: Float, val height: Float)
+
+/** The smallest touch target of Google's Wear OS app quality guidelines (WO-V2): a control may be
+ *  drawn smaller, but never answers to less where there is room for this. */
+const val TOUCH_TARGET_DP = 48f
 
 /**
  * Where the volume panel keeps what goes with its meter: the louder and quieter glyphs and the
@@ -26,6 +36,9 @@ object VolumePanelPlaces {
 
     /** The side of one glyph. */
     const val GLYPH_DP = 24f
+
+    /** How far a glyph's target leans off it beside an upright meter. */
+    private const val LEAN_DP = 4f
 
     /** From the glass to a glyph's middle: above and below, and at the sides. */
     private const val POLE_DP = 24f
@@ -92,6 +105,16 @@ object VolumePanelPlaces {
     /** The middle of the glyph that means quieter: across from [louder] on the panel's own axis. */
     fun quieter(layout: String, centered: Boolean, width: Float, height: Float): PanelPlace =
             across(layout, louder(layout, centered, width, height))
+
+    /**
+     * How far what a finger hits stands off its [glyph]. Beside an upright meter it leans inwards
+     * and away from the bar: round the glyph it would lie over the bar's end, which is dragged.
+     */
+    fun lean(layout: String, glyph: PanelPlace): PanelPlace = when (layout) {
+        "vertical_left", "vertical_right" ->
+            PanelPlace(-sign(glyph.x) * LEAN_DP, sign(glyph.y) * LEAN_DP)
+        else -> PanelPlace.MIDDLE
+    }
 
     private fun across(layout: String, louder: PanelPlace) =
             if (sideways(layout)) louder.mirrored() else PanelPlace(louder.x, -louder.y)
@@ -160,7 +183,7 @@ object SeekPanelPlaces {
     const val STEP_DP = 36f
     const val MAIN_STEP_DP = 48f
 
-    /** What a finger may hit of a smaller one, as much as fits between its neighbours. */
+    /** What a finger hits of a smaller one at the least, see [stepTarget]. */
     const val STEP_TARGET_DP = 42f
 
     /** The speed's pill, at its widest ("1.25x"), and how far above the time it stands. */
@@ -170,6 +193,13 @@ object SeekPanelPlaces {
 
     /** The same over a layout's plate, which is taller than the plain time. */
     private const val SPEED_RISE_OVER_PLATE = .225f
+
+    /** Half the height of the time, plain and on a plate. */
+    private const val TIME_HALF_DP = 11f
+    private const val PLATE_HALF_DP = 15f
+
+    /** The band at the glass that takes a finger for the ring, which is dragged in every layout. */
+    private const val RING_BAND_DP = 16f
 
     /** The watch the places are written for; any other scales them with its glass. */
     private const val REFERENCE_DP = 192f
@@ -254,5 +284,58 @@ object SeekPanelPlaces {
             }
             else -> pairs(at(55f, -46f), at(64f, 0f), at(55f, 46f))
         }
+    }
+
+    /**
+     * The side of what a finger hits of the smaller skips: [TOUCH_TARGET_DP], or what fits between
+     * the ten seconds, each other and the speed on a small watch.
+     */
+    fun stepTarget(layout: String, diameter: Float, plated: Boolean = false): Float {
+        val controls = controls(layout, diameter, plated)
+        val small = listOf(controls.back, controls.forward).flatMap { listOf(it.five, it.thirty) }
+        val large = listOf(controls.back.ten, controls.forward.ten)
+        fun apart(a: PanelPlace, b: PanelPlace) = max(abs(a.x - b.x), abs(a.y - b.y))
+        val room = small.minOf { one ->
+            minOf(large.minOf { 2f * apart(one, it) - MAIN_STEP_DP },
+                    (small - one).minOf { apart(one, it) },
+                    2f * max(abs(one.x - controls.speed.x) - SPEED_WIDTH_DP / 2f,
+                            abs(one.y - controls.speed.y) - SPEED_HEIGHT_DP / 2f))
+        }
+        return room.coerceIn(STEP_TARGET_DP, TOUCH_TARGET_DP)
+    }
+
+    /**
+     * What a finger hits of the speed, whose pill is less than half of that tall. It begins halfway
+     * to the time, whose tap pauses the music, and runs away from it: [TOUCH_TARGET_DP] on a side,
+     * or as far as the next skip or the ring.
+     */
+    fun speedTarget(layout: String, diameter: Float, plated: Boolean = false): PanelRoom {
+        val controls = controls(layout, diameter, plated)
+        val speed = controls.speed
+        val time = readoutY(layout)
+        // Everything below is measured away from the time, up or down as the speed stands.
+        val away = sign(speed.y - time)
+        val pill = away * speed.y - SPEED_HEIGHT_DP / 2f
+        val near = (pill + away * time + if (plated) PLATE_HALF_DP else TIME_HALF_DP) / 2f
+        val inside = diameter / 2f - RING_BAND_DP
+        var far = min(near + TOUCH_TARGET_DP,
+                sqrt(inside * inside - TOUCH_TARGET_DP * TOUCH_TARGET_DP / 4f))
+        var half = TOUCH_TARGET_DP / 2f
+        val reach = stepTarget(layout, diameter, plated) / 2f
+        (controls.back.all + controls.forward.all).forEach { skip ->
+            val radius = if (skip == controls.back.ten || skip == controls.forward.ten) {
+                MAIN_STEP_DP / 2f
+            } else {
+                reach
+            }
+            val beside = abs(skip.x) - radius
+            val from = away * skip.y - radius
+            if (from < far && away * skip.y + radius > near) {
+                if (beside >= SPEED_WIDTH_DP / 2f) half = min(half, beside) else far = min(far, from)
+            }
+        }
+        // The pill itself is always its own, also where a skip's target laps over it.
+        far = max(far, pill + SPEED_HEIGHT_DP)
+        return PanelRoom(PanelPlace(speed.x, away * (near + far) / 2f), 2f * half, far - near)
     }
 }

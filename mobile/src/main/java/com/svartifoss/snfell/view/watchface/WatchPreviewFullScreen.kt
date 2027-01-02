@@ -14,6 +14,7 @@ import com.google.android.material.imageview.ShapeableImageView
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.settings.PhoneTheme
+import com.svartifoss.snfell.view.watchface.sample.SampleCoverButton
 
 /**
  * Opens the watch miniature at full-screen size.
@@ -46,18 +47,26 @@ object WatchPreviewFullScreen {
      * of its own: the caller is responsible for applying either a theme profile or the live
      * preference/now-playing state, exactly as it did for its own small preview. Returns the
      * created [WatchPreviewView] so a caller driving a live ticker can keep feeding it, and null
-     * if the Activity is not in a state where a dialog can be shown.
+     * if the Activity is not in a state where a dialog can be shown. [covers] gets the button that
+     * changes the cover the face is drawn on; without it there is none.
      */
     fun show(
             activity: Activity,
             onDismiss: () -> Unit = {},
             host: LifecycleOwner? = activity as? LifecycleOwner,
+            covers: ((SampleCoverButton) -> Unit)? = null,
             configure: (WatchPreviewView) -> Unit
     ): WatchPreviewView? {
         val content = inflate(activity) ?: return null
         val preview = content.findViewById<WatchPreviewView>(R.id.watch_preview_fullscreen)
         sizeToScreen(activity, preview)
         configure(preview)
+        covers?.let { own ->
+            val button = content.findViewById<SampleCoverButton>(R.id.watch_preview_fullscreen_cover)
+            button.visibility = View.VISIBLE
+            placeBeside(activity, button, preview.layoutParams.width)
+            own(button)
+        }
         return if (present(activity, content, onDismiss, host)) preview else null
     }
 
@@ -97,6 +106,15 @@ object WatchPreviewFullScreen {
             width = size
             height = size
         }
+    }
+
+    /** In the empty part of the screen next to the face: under it, or after it in landscape. */
+    private fun placeBeside(activity: Activity, button: View, faceSize: Int) {
+        val metrics = activity.resources.displayMetrics
+        val away = faceSize / 2f + button.layoutParams.height * .6f
+        if (metrics.heightPixels >= metrics.widthPixels) button.translationY = away
+        else button.translationX = if (activity.resources.configuration.layoutDirection ==
+                View.LAYOUT_DIRECTION_RTL) -away else away
     }
 
     private fun present(
