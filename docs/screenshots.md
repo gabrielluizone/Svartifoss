@@ -32,6 +32,29 @@ player does with it, and only a real watch shows that the system hands it over. 
 workflow's matrix one more entry for a run: `api: 36`, `target: android-wear-signed`, the rest as for
 `watch`.
 
+## Every setting on every layout
+
+`-Ppieces` compiles `mobile/src/piecesTest/`, `wear/src/piecesAndroidTest/` and
+`common/src/testShared/`, and runs only the tests named `*LayoutPiecesTest`:
+
+```
+./gradlew :mobile:testGithubDebugUnitTest -Ppieces
+```
+
+The test puts every layout in the phone's preview, changes each setting of `LayoutPieces.kt` to very
+different values and compares the pictures. A setting that is offered and changes nothing, one that
+works and is not offered, or one that is missing fails it, with the layout and the setting named.
+It runs with the other tests on every push. What it drew is in `mobile/build/screenshots/mobile/`:
+`pieces_phone_<layout>.png` has a pair of pictures for each setting, `pieces_phone_*.tsv` how many points
+changed, and `base_phone_<layout>.png` the layout as it comes, to compare before and after a change.
+
+A limit that a layout has for a reason goes in `LayoutLimits.kt`, with the reason. A new setting
+needs one line in `LayoutPieces.kt`. A new layout needs nothing.
+
+The `Layout pieces on the watch` workflow asks the same of the real player, on ten emulators at a time. Start it by
+hand after a change to what the watch draws. Its last job says where the watch and the preview
+disagree.
+
 ## The personal test copy
 
 `./gradlew :mobile:assembleGithubCloneTest -PtestClone` (`gradle/test-clone.gradle`) builds a copy
