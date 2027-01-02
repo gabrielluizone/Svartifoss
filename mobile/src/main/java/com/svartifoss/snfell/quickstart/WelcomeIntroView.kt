@@ -2,6 +2,7 @@ package com.svartifoss.snfell.quickstart
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -12,14 +13,17 @@ import android.widget.ImageView
 import androidx.core.graphics.ColorUtils
 import androidx.core.graphics.PathParser
 import com.svartifoss.snfell.R
+import kotlin.math.ceil
+import kotlin.math.floor
 import kotlin.math.roundToInt
 
 /**
  * What [WelcomeIntro] draws between the photo and the words: the opening's background, its moving
  * strokes in the middle, and the logo on its way up.
  *
- * The logo is drawn from its outlines and not as a scaled picture, so it is as sharp at the size of
- * the opening as at the size it lands on.
+ * The logo is drawn from its outlines at every size it passes through, into a small picture of its
+ * own first, which is how Android draws a vector. A vector made smaller would blur, and the same
+ * outlines drawn straight on the screen come out with rough edges that change when it lands.
  */
 @SuppressLint("ViewConstructor")
 internal class WelcomeIntroView(context: Context, curtain: Int, private val accent: Int) : FrameLayout(context) {
@@ -44,10 +48,12 @@ internal class WelcomeIntroView(context: Context, curtain: Int, private val acce
     private val outlines = listOf(R.string.traco_right, R.string.traco_middle, R.string.traco_note)
             .map { PathParser.createPathFromPathData(context.getString(it)) }
 
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
+    private val pen = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         strokeCap = Paint.Cap.ROUND
         strokeJoin = Paint.Join.ROUND
     }
+    private val ink = Paint()
+    private var picture: Bitmap? = null
 
     private var frame = WelcomeIntroMotion.at(-1f)
     private var place: MarkPlace? = null
@@ -71,26 +77,52 @@ internal class WelcomeIntroView(context: Context, curtain: Int, private val acce
     override fun dispatchDraw(canvas: Canvas) {
         super.dispatchDraw(canvas)
         val place = place ?: return
+<<<<<<< HEAD
         val color = ColorUtils.blendARGB(accent, Color.WHITE,
                 WelcomeIntroMotion.white(frame.curtain, light = ColorUtils.calculateLuminance(curtain) > 0.5))
         val line = MarkPlace.LINE * (1f - frame.rise)
         canvas.save()
         canvas.translate(place.x, place.y)
+=======
+        if (frame.outline <= 0f || place.unit <= 0f) return
+        val reach = ceil(MarkPlace.REACH * place.unit).toInt() + 1
+        // On whole pixels, with what is left over inside the picture, so it is never resampled.
+        val left = floor(place.x).toInt() - reach
+        val top = floor(place.y).toInt() - reach
+        val picture = draw(place, left, top, 2 * reach + 1)
+        ink.color = ColorUtils.blendARGB(accent, Color.WHITE,
+                WelcomeIntroMotion.white(frame.curtain, light = ColorUtils.calculateLuminance(curtain) > 0.5))
+        canvas.drawBitmap(picture, left.toFloat(), top.toFloat(), ink)
+    }
+
+    /** The logo at [place], in a picture whose corner is at [left] and [top]. */
+    private fun draw(place: MarkPlace, left: Int, top: Int, side: Int): Bitmap {
+        // The first one is the largest: the logo only gets smaller.
+        val picture = this.picture?.takeIf { it.width >= side }
+                ?: Bitmap.createBitmap(side, side, Bitmap.Config.ALPHA_8).also {
+                    it.density = Bitmap.DENSITY_NONE
+                    this.picture = it
+                }
+        picture.eraseColor(Color.TRANSPARENT)
+        val canvas = Canvas(picture)
+        canvas.translate(place.x - left, place.y - top)
+>>>>>>> claude/welcome-intro
         canvas.scale(place.unit, place.unit)
         canvas.translate(-MarkPlace.MIDDLE_X, -MarkPlace.MIDDLE_Y)
         if (frame.fill > 0f) {
-            paint.style = Paint.Style.FILL
-            paint.color = faded(color, frame.fill)
-            outlines.forEach { canvas.drawPath(it, paint) }
+            pen.style = Paint.Style.FILL
+            pen.color = faded(Color.BLACK, frame.fill)
+            outlines.forEach { canvas.drawPath(it, pen) }
         }
         // The logo at the top has no line around it, so the line thins away on the way there.
-        if (frame.outline > 0f && line > THINNEST_LINE) {
-            paint.style = Paint.Style.STROKE
-            paint.strokeWidth = line
-            paint.color = faded(color, frame.outline)
-            outlines.forEach { canvas.drawPath(it, paint) }
+        val line = MarkPlace.LINE * (1f - frame.rise)
+        if (line > THINNEST_LINE) {
+            pen.style = Paint.Style.STROKE
+            pen.strokeWidth = line
+            pen.color = faded(Color.BLACK, frame.outline)
+            outlines.forEach { canvas.drawPath(it, pen) }
         }
-        canvas.restore()
+        return picture
     }
 
     private fun faded(color: Int, alpha: Float) = ColorUtils.setAlphaComponent(color, (alpha * 255).roundToInt().coerceIn(0, 255))

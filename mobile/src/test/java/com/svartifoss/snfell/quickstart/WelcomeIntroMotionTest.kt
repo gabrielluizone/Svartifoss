@@ -2,6 +2,7 @@ package com.svartifoss.snfell.quickstart
 
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
+import kotlin.math.abs
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -138,6 +139,14 @@ class WelcomeIntroMotionTest {
     @Test
     fun theOutlineAndTheFillAreTheOpenings() {
         val res = "mobile/src/main/res"
+        val outlines = drawing("$res/values/traco.xml").getElementsByTagName("string")
+        for (at in 0 until outlines.length) {
+            val numbers = Regex("-?\\d+(\\.\\d+)?").findAll(outlines.item(at).textContent).map { it.value.toFloat() }.toList()
+            for ((x, y) in numbers.chunked(2).map { it[0] to it[1] }) {
+                assertTrue("$x, $y would be cut", abs(x - MarkPlace.MIDDLE_X) + MarkPlace.LINE / 2 <= MarkPlace.REACH &&
+                        abs(y - MarkPlace.MIDDLE_Y) + MarkPlace.LINE / 2 <= MarkPlace.REACH)
+            }
+        }
         assertEquals(MarkPlace.LINE, drawing("$res/drawable/traco_mark.xml").first("path").number("strokeWidth"), 0f)
         assertEquals(WelcomeIntroMotion.FILL_MS.toFloat(), drawing("$res/animator/traco_fill.xml").number("duration"), 0f)
     }

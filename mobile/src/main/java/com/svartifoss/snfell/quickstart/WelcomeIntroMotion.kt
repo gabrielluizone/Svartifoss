@@ -84,7 +84,11 @@ internal object WelcomeIntroMotion {
      * white.
      */
     fun white(curtain: Float, light: Boolean): Float =
+<<<<<<< HEAD
             if (light) ((0.76f - curtain) / 0.18f).coerceIn(0f, 1f) else 1f - curtain
+=======
+            if (light) ((0.66f - curtain) / 0.16f).coerceIn(0f, 1f) else 1f - curtain
+>>>>>>> claude/welcome-intro
 
     private fun arrive(ms: Float, from: Long): Float = ease(part(ms, from, 440), 0.2f, 0.3f, 0.1f, 1f)
 
@@ -143,6 +147,9 @@ internal data class MarkPlace(val x: Float, val y: Float, val unit: Float) {
 
         /** The width of the opening's line, in the same units. */
         const val LINE = 3.4f
+
+        /** From the middle to beyond the farthest point of the logo, its line included. */
+        const val REACH = 80f
 
         /** The logo as [drawing] shows it in a square with its middle at [x] and [y] and this [side]. */
         fun of(drawing: MarkDrawing, x: Float, y: Float, side: Float): MarkPlace {

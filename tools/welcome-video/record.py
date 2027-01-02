@@ -57,8 +57,8 @@ def record(name, seconds, during, tap_icon=True):
 def night(on): sh(f"cmd uimode night {'yes' if on else 'no'}"); time.sleep(1.5)
 def nothing(): pass
 
-# Seconds from the tap to the middle of the movement, at a tenth of the speed.
-AT = 16
+# Seconds from the tap to the middle of the movement, at a twentieth of the speed.
+AT = 30
 
 CASES = {}
 def case(f): CASES[f.__name__] = f; return f
@@ -68,50 +68,50 @@ def light_real():
     night(False); scales(1); record("light_real", 12, nothing)
 @case
 def light_slow():
-    night(False); scales(10); record("light_slow", 42, nothing)
+    night(False); scales(20); record("light_slow", 64, nothing)
 @case
 def dark_slow():
-    night(True); scales(10); record("dark_slow", 42, nothing); night(False)
+    night(True); scales(20); record("dark_slow", 64, nothing); night(False)
 @case
 def dark_real():
     night(True); scales(1); record("dark_real", 12, nothing); night(False)
 @case
 def narrow_large():
     w, h = size()
-    sh("settings put system font_scale 1.3"); sh("wm density 400"); time.sleep(3); scales(10)
-    record("narrow_large", 40, nothing, tap_icon=False)
-    sh("wm density reset"); sh("wm density 320"); sh("settings put system font_scale 1.0"); time.sleep(3)
+    sh("settings put system font_scale 1.3"); sh("wm density 300"); time.sleep(3); scales(20)
+    record("narrow_large", 64, nothing, tap_icon=False)
+    sh("wm density 240"); sh("settings put system font_scale 1.0"); time.sleep(3)
 @case
 def landscape():
-    scales(10); sh("settings put system accelerometer_rotation 0"); sh("settings put system user_rotation 1"); time.sleep(3)
-    record("landscape", 40, nothing, tap_icon=False)
+    scales(20); sh("settings put system accelerometer_rotation 0"); sh("settings put system user_rotation 1"); time.sleep(3)
+    record("landscape", 64, nothing, tap_icon=False)
     sh("settings put system user_rotation 0"); time.sleep(3)
 @case
 def tablet():
-    sh("wm size 1600x2560"); sh("wm density 320"); time.sleep(4); scales(10)
-    record("tablet", 40, nothing, tap_icon=False)
-    sh("wm size 720x1600"); time.sleep(3)
+    sh("wm size 800x1280"); sh("wm density 160"); time.sleep(4); scales(20)
+    record("tablet", 64, nothing, tap_icon=False)
+    sh("wm size 540x1200"); sh("wm density 240"); time.sleep(3)
 @case
 def skip():
     w, h = size()
     def tap(): time.sleep(AT); sh(f"input tap {w//2} {h//3}")
-    scales(10); record("skip", 30, tap)
+    scales(20); record("skip", 48, tap)
 @case
 def leave_and_return():
     def go():
         time.sleep(AT); sh("input keyevent KEYCODE_HOME"); time.sleep(3)
         sh(f"am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {PKG}/.view.mainactivity.MainActivity")
-    scales(10); record("leave_and_return", 30, go)
+    scales(20); record("leave_and_return", 48, go)
 @case
 def turn():
     def go(): time.sleep(AT); sh("settings put system user_rotation 1")
-    sh("settings put system accelerometer_rotation 0"); scales(10); record("turn", 30, go)
+    sh("settings put system accelerometer_rotation 0"); scales(20); record("turn", 48, go)
     sh("settings put system user_rotation 0"); time.sleep(3)
 @case
 def no_animations():
     scales(0); record("no_animations", 10, nothing); scales(1)
 
-sh("wm size 720x1600"); sh("wm density 320"); time.sleep(5)
+sh("wm size 540x1200"); sh("wm density 240"); time.sleep(5)
 sh("settings put global hide_error_dialogs 1")
 for name in sys.argv[2:]:
     try: CASES[name]()

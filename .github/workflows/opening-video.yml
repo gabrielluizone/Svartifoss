@@ -75,32 +75,18 @@ jobs:
             adb install -r -t "$(ls apk/*.apk | head -n 1)"
             python3 tools/welcome-video/record.py out $(cat tools/welcome-video/cases.txt) > record.log 2>&1 || true
             mkdir -p out && cp record.log out/record.log
-      - name: Publish to the screenshots branch
+      # A ref of its own for each device: no branch to clean up, and nobody else pushes to it.
+      - name: Publish
         if: always()
         shell: bash
-        env:
-          FOLDER: ${{ github.ref_name }}/api-${{ matrix.api }}
-          SOURCE: out
-          SHA: ${{ github.sha }}
         run: |
           set -eu
-          [ -d "$SOURCE" ] || { echo "Nothing to publish"; exit 0; }
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          for attempt in 1 2 3 4 5 6 7 8; do
-            rm -rf branch
-            git clone -q --depth 1 -b screenshots "$url" branch
-            old=$(git -C branch rev-parse HEAD)
-            rm -rf "branch/$FOLDER"; mkdir -p "branch/$FOLDER"
-            cp -r "$SOURCE"/. "branch/$FOLDER/"
-            echo "$SHA" > "branch/$FOLDER/SOURCE.txt"
-            cd branch
-            git checkout -q --orphan fresh
-            git add -A
-            git commit -q -m "Opening video ($FOLDER) of $SHA"
-            if git push -q --force-with-lease=screenshots:$old "$url" fresh:screenshots; then exit 0; fi
-            cd ..
-            sleep $((attempt * 5))
-          done
-          exit 1
+          [ -d out ] || exit 0
+          echo "${{ github.sha }}" > out/SOURCE.txt
+          cd out
+          git init -q
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Opening video of ${{ github.sha }}"
+          git push -q --force "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" HEAD:refs/opening-video/api-${{ matrix.api }}
