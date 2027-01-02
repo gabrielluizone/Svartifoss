@@ -98,7 +98,9 @@ internal object BasaltScene : Scene() {
             val x = fallAt(now)
             val lit = litTo(now)
             half(pen, dark, lit, SceneMath.SIZE)
+            pen.through(now.heardInk)
             half(pen, this.lit, 0f, lit)
+            pen.through(null)
 
             val canvas = pen.canvas
             val top = edgeAt(x)
@@ -154,6 +156,7 @@ internal object BasaltScene : Scene() {
                 lineTo(x - middle, 96f)
                 close()
             }
+            pen.through(now.heardInk)
             canvas.drawPath(shape, pen.shade(veil))
             // Ice has no gaps.
             if (now.flow < 1f) canvas.drawPath(shape, pen.fill(faded(frozen, .5f * (1f - now.flow))))
@@ -162,6 +165,7 @@ internal object BasaltScene : Scene() {
                 layer(pen, x, top, now, spread * .8f, speed = .95f, start = .57f, alpha = .56f * now.flow, turned = true)
                 layer(pen, x, top, now, spread * 1.14f, speed = 1.3f, start = .31f, alpha = .32f * now.flow)
             }
+            pen.through(null)
             canvas.translate(0f, top)
             canvas.drawRect(x - 5.4f, 0f, x + 5.4f, 3.4f, pen.shade(lip))
             canvas.restore()

@@ -128,12 +128,14 @@ internal object EncoreScene : Scene() {
                     solid(pen, now, solid[band], y, (done - band).coerceIn(0f, 1f))
                     continue
                 }
+                if (band < current) pen.through(now.heardInk)
                 val way = if (band % 2 == 1) PACE else -PACE
                 var x = (now.seconds * way + band * period * SHIFT).mod(period) - period * 1.25f
                 while (x < SIZE) {
                     if (x + period > 0f) pen.picture(if (band < current) filled else outlined, x, y, period, BAND)
                     x += period
                 }
+                pen.through(null)
             }
         }
 
@@ -142,13 +144,16 @@ internal object EncoreScene : Scene() {
             val half = halfWidth(y + BAND / 2f)
             val end = lerp(CENTER - half, CENTER + half, part)
             val baseline = y + BAND / 2f + title.baseline
+            val chosen = now.heardInk?.let(type::ink)
+            val lit = chosen ?: ink
             pen.text(title.text, CENTER, baseline, title.lettering, ink)
-            canvas.drawRect(0f, y, SIZE, y + RULE, pen.fill(ink))
-            canvas.drawRect(0f, y + SOLID - RULE, SIZE, y + SOLID, pen.fill(ink))
+            canvas.drawRect(0f, y, SIZE, y + RULE, pen.fill(lit))
+            canvas.drawRect(0f, y + SOLID - RULE, SIZE, y + SOLID, pen.fill(lit))
             canvas.save()
             canvas.clipRect(0f, y, end, y + SOLID)
-            canvas.drawRect(0f, y, SIZE, y + SOLID, pen.fill(mix(PAUSED, ink, now.flow)))
-            pen.text(title.text, CENTER, baseline, title.lettering, if (now.flow < .5f) still else covered)
+            canvas.drawRect(0f, y, SIZE, y + SOLID, pen.fill(mix(PAUSED, lit, now.flow)))
+            pen.text(title.text, CENTER, baseline, title.lettering,
+                    if (now.flow < .5f) still else chosen?.let { type.ink(Legibility.on(DARK, it)) } ?: covered)
             canvas.restore()
         }
     }

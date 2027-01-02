@@ -509,7 +509,9 @@ class ScenePen(val fonts: SceneFonts) {
             align: Paint.Align = Paint.Align.CENTER
     ) {
         letters.shader = shader
+        letters.colorFilter = paint.colorFilter
         text(text, x, y, lettering, faded(BLACK, alpha), align)
+        letters.colorFilter = null
         letters.shader = null
     }
 

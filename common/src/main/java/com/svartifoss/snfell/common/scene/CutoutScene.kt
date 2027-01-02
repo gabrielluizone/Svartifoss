@@ -242,7 +242,9 @@ internal object CutoutScene : Scene() {
             pen.picture(colored, 0f, top, SIZE, height, UNREAD * now.flow)
             lockup.lit(pen, now.heard) {
                 if (now.flow < 1f) pen.picture(grey, 0f, top, SIZE, height)
+                pen.through(now.heardInk)
                 if (now.flow > 0f) pen.picture(colored, 0f, top, SIZE, height, now.flow)
+                pen.through(null)
             }
         }
 
