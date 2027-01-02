@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.watchface
 
+import com.svartifoss.snfell.common.ChatThread
 import com.svartifoss.snfell.common.CoverFrame
 import com.svartifoss.snfell.common.CoverCut
 import com.svartifoss.snfell.common.CoverPixels
@@ -439,12 +440,9 @@ class WatchPreviewView @JvmOverloads constructor(
         private val CHAT_OUTGOING_LIGHTNESS = FaceGeometry.Chat.OUTGOING_LIGHTNESS
         private val CHAT_WAVE_PATTERN = FaceGeometry.Chat.WAVE_PATTERN
         private val CHAT_SIDE_PADDING_FRACTION = FaceGeometry.Chat.SIDE_PADDING_FRACTION
-        private val CHAT_TOP_PADDING_FRACTION = FaceGeometry.Chat.TOP_PADDING_FRACTION
-        private val CHAT_BOTTOM_PADDING_FRACTION = FaceGeometry.Chat.BOTTOM_PADDING_FRACTION
         private val CHAT_DAY_TEXT_SP = FaceGeometry.Chat.DAY_CHIP_TEXT_SP
         private val CHAT_DAY_HORIZONTAL_PADDING_DP = FaceGeometry.Chat.DAY_CHIP_HORIZONTAL_PADDING_DP
         private val CHAT_DAY_VERTICAL_PADDING_DP = FaceGeometry.Chat.DAY_CHIP_VERTICAL_PADDING_DP
-        private val CHAT_DAY_TO_MESSAGE_GAP_DP = FaceGeometry.Chat.DAY_TO_MESSAGE_GAP_DP
         private val CHAT_TITLE_SP = FaceGeometry.Chat.CURRENT_BUBBLE_TITLE_SP
         private val CHAT_ARTIST_SP = FaceGeometry.Chat.CURRENT_BUBBLE_ARTIST_SP
         private val CHAT_CURRENT_BUBBLE_MAX_WIDTH_DP =
@@ -453,10 +451,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 FaceGeometry.Chat.CURRENT_BUBBLE_HORIZONTAL_PADDING_DP
         private val CHAT_BUBBLE_VERTICAL_PADDING_DP =
                 FaceGeometry.Chat.CURRENT_BUBBLE_VERTICAL_PADDING_DP
-        private val CHAT_CURRENT_TO_VOICE_GAP_DP = FaceGeometry.Chat.CURRENT_TO_VOICE_GAP_DP
         private val CHAT_BUBBLE_CORNER_DP = FaceGeometry.Chat.BUBBLE_CORNER_DP
         private val CHAT_BUBBLE_TAIL_CORNER_DP = FaceGeometry.Chat.BUBBLE_TAIL_CORNER_DP
-        private val CHAT_VOICE_HEIGHT_DP = FaceGeometry.Chat.VOICE_BUBBLE_HEIGHT_DP
         private val CHAT_VOICE_HORIZONTAL_PADDING_DP =
                 FaceGeometry.Chat.VOICE_BUBBLE_HORIZONTAL_PADDING_DP
         private val CHAT_AVATAR_SIZE_DP = FaceGeometry.Chat.AVATAR_SIZE_DP
@@ -469,18 +465,14 @@ class WatchPreviewView @JvmOverloads constructor(
                 FaceGeometry.Chat.WAVE_PLAYHEAD_PULSE_HALF_CYCLE_MS
         private val CHAT_GLYPH_SIZE_DP = FaceGeometry.Chat.PLAY_GLYPH_SIZE_DP
         private val CHAT_GLYPH_ICON_DP = FaceGeometry.Chat.PLAY_GLYPH_ICON_DP
-        private val CHAT_TIME_TOP_PADDING_DP = FaceGeometry.Chat.TIME_TOP_PADDING_DP
         private val CHAT_TIME_END_PADDING_DP = FaceGeometry.Chat.TIME_END_PADDING_DP
         private val CHAT_TIME_TO_TICKS_GAP_DP = FaceGeometry.Chat.TIME_TO_TICKS_GAP_DP
         private val CHAT_TIME_SP = FaceGeometry.Chat.TIME_TEXT_SP
         private val CHAT_TICK_WIDTH_DP = FaceGeometry.Chat.TICK_WIDTH_DP
         private val CHAT_TICK_HEIGHT_DP = FaceGeometry.Chat.TICK_HEIGHT_DP
-        private val CHAT_VOICE_TO_ACTION_GAP_DP = FaceGeometry.Chat.VOICE_TO_ACTION_GAP_DP
         private val CHAT_ACTION_DIAMETER_FRACTION = FaceGeometry.Chat.ACTION_DIAMETER_FRACTION
         private val CHAT_ACTION_GAP_FRACTION = FaceGeometry.Chat.ACTION_GAP_FRACTION
         private val CHAT_ACTION_MIN_DIAMETER_DP = FaceGeometry.Chat.ACTION_MIN_DIAMETER_DP
-        /** What the watch keeps for a finger around each of them. */
-        private const val CHAT_TOUCH_DP = 48f
         private val CHAT_ACTION_MIN_DESIGNED_DIAMETER_DP =
                 FaceGeometry.Chat.ACTION_MIN_DESIGNED_DIAMETER_DP
         private val CHAT_ACTION_MAX_DESIGNED_DIAMETER_DP =
@@ -5988,16 +5980,12 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float,
             icons: List<PreviewActionIcon>, paint: MiniButtonPaint
     ) {
-        val screen = geometry.radius * 2f
-        val gap = screen * CHAT_ACTION_GAP_FRACTION
-        val diameter = chatActionDiameter(screen, icons.size, dp)
-        val designed = screen * (1f - CHAT_BOTTOM_PADDING_FRACTION) - maxOf(diameter, dp(CHAT_TOUCH_DP)) / 2f
-        val unit = dp(1f)
-        val centre = geometry.cy - geometry.radius + dp(AmbientGeometry.circleRowCentreDp(
-                screen / unit, diameter / unit, gap / unit, icons.size, designed / unit, geometry.round))
+        val circles = chatCircles(geometry, icons.size, dp)
+        val diameter = dp(circles.diameter)
         val iconSize = diameter * FaceGeometry.Chat.ACTION_GLYPH_FRACTION
         icons.forEachIndexed { index, icon ->
-            val x = geometry.cx + (index - (icons.size - 1) / 2f) * (diameter + gap)
+            val x = geometry.cx + dp(circles.offset(index))
+            val centre = geometry.cy - geometry.radius + dp(circles.centre(index))
             if (paint.strokeWidth > 0f) {
                 strokePaint.shader = null
                 strokePaint.pathEffect = null
@@ -13880,7 +13868,7 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas: Canvas,
             buttons: List<PreviewActionIcon>,
             centerX: (Int) -> Float,
-            centerY: Float,
+            centerY: (Int) -> Float,
             diameter: Float,
             faceAccent: Int,
             dp: (Float) -> Float
@@ -13893,8 +13881,9 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         val opacityLayer = if (buttonsOpacity < 100) {
             canvas.saveLayerAlpha(
-                    RectF(centerX(0) - diameter, centerY - diameter,
-                            centerX(buttons.lastIndex) + diameter, centerY + diameter),
+                    RectF(centerX(0) - diameter, centerY(0) - diameter,
+                            centerX(buttons.lastIndex) + diameter,
+                            centerY(buttons.size / 2) + diameter),
                     (buttonsOpacity * 255 / 100).coerceIn(0, 255))
         } else {
             null
@@ -13907,27 +13896,28 @@ class WatchPreviewView @JvmOverloads constructor(
         strokePaint.pathEffect = null
         buttons.forEachIndexed { index, button ->
             val bx = centerX(index)
+            val by = centerY(index)
             val fill = if (surface.followsFaceNeutral) faceAccent else surface.fillArgb
             if (glassStyle != null && behind != null) {
                 drawGlassButton(canvas, "button$index", glassStyle, behind,
                         GlassTint(fill, surface.iconTintArgb ?: Color.WHITE),
-                        RectF(bx - diameter / 2f, centerY - diameter / 2f,
-                                bx + diameter / 2f, centerY + diameter / 2f))
+                        RectF(bx - diameter / 2f, by - diameter / 2f,
+                                bx + diameter / 2f, by + diameter / 2f))
             } else if (Color.alpha(fill) > 0) {
                 fillPaint.color = fill
-                canvas.drawCircle(bx, centerY, diameter / 2f, fillPaint)
+                canvas.drawCircle(bx, by, diameter / 2f, fillPaint)
             }
             if (!surface.followsFaceNeutral && Color.alpha(surface.strokeArgb) > 0 &&
                     surface.strokeWidthDp > 0f) {
                 strokePaint.style = Paint.Style.STROKE
                 strokePaint.strokeWidth = dp(surface.strokeWidthDp)
                 strokePaint.color = surface.strokeArgb
-                canvas.drawCircle(bx, centerY, diameter / 2f - strokePaint.strokeWidth / 2f,
+                canvas.drawCircle(bx, by, diameter / 2f - strokePaint.strokeWidth / 2f,
                         strokePaint)
             }
             val tint = surface.iconColor(button.tintable, button.ink, onAccent, faceAccent)
-            iconDst.set(bx - iconSize / 2f, centerY - iconSize / 2f,
-                    bx + iconSize / 2f, centerY + iconSize / 2f)
+            iconDst.set(bx - iconSize / 2f, by - iconSize / 2f,
+                    bx + iconSize / 2f, by + iconSize / 2f)
             bitmapPaint.colorFilter = tint?.let {
                 android.graphics.PorterDuffColorFilter(it, android.graphics.PorterDuff.Mode.SRC_IN)
             }
@@ -13945,6 +13935,17 @@ class WatchPreviewView @JvmOverloads constructor(
             (screen * (1f - CHAT_SIDE_PADDING_FRACTION * 2f) -
                     screen * CHAT_ACTION_GAP_FRACTION * (count - 1)) / count
     ).coerceAtLeast(dp(CHAT_ACTION_MIN_DIAMETER_DP))
+
+    /** Chat's circles, where the watch has them on the player and the always-on screen alike. */
+    private fun chatCircles(
+            geometry: PreviewGeometry, count: Int, dp: (Float) -> Float
+    ): ChatThread.Circles {
+        val screen = geometry.radius * 2f
+        val unit = dp(1f)
+        return ChatThread.circles(
+                screen / unit, count, chatActionDiameter(screen, count, dp) / unit,
+                screen * CHAT_ACTION_GAP_FRACTION / unit, geometry.round)
+    }
 
     private data class MiniButtonSkin(
             val fill: Int,
@@ -15331,27 +15332,15 @@ class WatchPreviewView @JvmOverloads constructor(
         // against the space the row leaves.
         val chatButtons = activeMiniButtonIcons()
         val chatActionCount = if (chatButtons.isEmpty()) 2 else chatButtons.size
-        val actionGap = screen * CHAT_ACTION_GAP_FRACTION
-        val actionDiameter = chatActionDiameter(screen, chatActionCount, dp)
-        val actionCy = cy + radius - screen * CHAT_BOTTOM_PADDING_FRACTION - actionDiameter / 2f
+        val unit = dp(1f)
+        val circles = chatCircles(geometry, chatActionCount, dp)
+        val actionDiameter = dp(circles.diameter)
         val chatTimeVisible = trackTimeVisible()
         val chatTimeTypeface = trackTimeTypeface(trackTextFamily(title = false))
         textPaint.typeface = chatTimeTypeface
         textPaint.textSize = trackTimeTypographySpec.scaled(dp(CHAT_TIME_SP))
         val chatTimeLineHeight = textPaint.fontMetrics.descent - textPaint.fontMetrics.ascent
-        // VoiceBubble is a Column: the delivered time/ticks sit *after* its 58dp bubble and only
-        // then does the 5dp spacer lead into ChatActionRow. Reserving this row before anchoring the
-        // bubble prevents the preview's timestamp from landing underneath the buttons.
         val chatTimeRowHeight = maxOf(chatTimeLineHeight, dp(CHAT_TICK_HEIGHT_DP))
-        val chatTimestampHeight = if (chatTimeVisible) {
-            dp(CHAT_TIME_TOP_PADDING_DP) + chatTimeRowHeight
-        } else {
-            0f
-        }
-        val bubbleHeight = dp(CHAT_VOICE_HEIGHT_DP)
-        val bubbleBottom = actionCy - actionDiameter / 2f -
-                dp(CHAT_VOICE_TO_ACTION_GAP_DP) - chatTimestampHeight
-        val bubbleTop = bubbleBottom - bubbleHeight
         // Full width and right-aligned, as the reference has it.
         val bubbleLeft = left
 
@@ -15394,50 +15383,63 @@ class WatchPreviewView @JvmOverloads constructor(
         // sender, two messages. The preview kept drawing the removed composition.
         val namesTitle = showTrackTitle
         val namesArtist = showTrackArtist || !chatPlaying
-        // CurrentMessageBubble returns no layout when both metadata switches are off, but the
-        // following Spacer remains in ChatFace's Column. Start above that unconditional spacer so
-        // the day chip does not move four dp down only in the preview's metadata-hidden state.
-        var currentTop = bubbleTop - dp(CHAT_CURRENT_TO_VOICE_GAP_DP)
+        val bubblePadH = dp(CHAT_BUBBLE_HORIZONTAL_PADDING_DP)
+        val bubblePadV = dp(CHAT_BUBBLE_VERTICAL_PADDING_DP)
+        val titleSize = titleTypographySpec.scaled(dp(CHAT_TITLE_SP))
+        val artistSize = artistTypographySpec.scaled(dp(CHAT_ARTIST_SP))
+        val artistLabel = if (chatPlaying) {
+            displayArtist()
+        } else {
+            context.getString(R.string.preview_playback_stopped)
+        }
+        // ChatBubble is widthIn(max = 210.dp) inside the column's side padding. Its content
+        // width is therefore the smaller of the actual row and that cap, less its horizontal
+        // padding. The old .74f cap was narrower than the wrist on normal screens while the
+        // uncapped follow-up let the preview grow wider than the wrist on large ones.
+        val maxContent = (minOf(right - left, dp(CHAT_CURRENT_BUBBLE_MAX_WIDTH_DP)) -
+                bubblePadH * 2f).coerceAtLeast(1f)
+
+        textPaint.typeface = titleTypeface(bold = true)
+        textPaint.textSize = titleSize
+        // The case, as TitleLineText applies it in the watch's bubble.
+        val titleText = ellipsize(titleTypographySpec.case.apply(displayTitle()), maxContent)
+        val titleW = if (namesTitle) textPaint.measureText(titleText) else 0f
+        val titleLineH = textPaint.fontMetrics.let { it.descent - it.ascent }
+
+        textPaint.typeface = artistTypeface(bold = false)
+        textPaint.textSize = artistSize
+        val artistText = ellipsize(artistLabel, maxContent)
+        val artistW = if (namesArtist) textPaint.measureText(artistText) else 0f
+        val artistLineH = textPaint.fontMetrics.let { it.descent - it.ascent }
+
+        // Wraps its content rather than spanning the row: a bubble sized to the text is what
+        // makes the thread read as messages instead of as stacked bars.
+        val contentW = maxOf(titleW, artistW)
+        val contentH = (if (namesTitle) titleLineH else 0f) +
+                (if (namesArtist) artistLineH else 0f)
+        val bubbleW = contentW + bubblePadH * 2f
+        // CurrentMessageBubble has no layout when both metadata switches are off.
+        val bubbleH = if (namesTitle || namesArtist) contentH + bubblePadV * 2f else 0f
+
+        textPaint.typeface = watchUiTypeface(bold = false)
+        textPaint.textSize = dp(CHAT_DAY_TEXT_SP)
+        val chipLabel = context.getString(R.string.preview_chat_today)
+        val chipW = textPaint.measureText(chipLabel) + dp(CHAT_DAY_HORIZONTAL_PADDING_DP * 2f)
+        val chipH = (textPaint.fontMetrics.descent - textPaint.fontMetrics.ascent) +
+                dp(CHAT_DAY_VERTICAL_PADDING_DP * 2f)
+
+        // The thread has its places from where the watch's ChatFace has them.
+        val thread = ChatThread.of(
+                screen = screen / unit, circles = circles, day = chipH / unit,
+                message = bubbleH / unit,
+                time = if (chatTimeVisible) chatTimeRowHeight / unit else 0f,
+                clock = alwaysShowTime || clockPreviewForced(), position = textBlockPosition)
+        val currentTop = screenTop + dp(thread.message)
+        val bubbleTop = screenTop + dp(thread.voice)
+        val bubbleBottom = bubbleTop + dp(thread.voiceHeight)
+
         if (namesTitle || namesArtist) {
-            val bubblePadH = dp(CHAT_BUBBLE_HORIZONTAL_PADDING_DP)
-            val bubblePadV = dp(CHAT_BUBBLE_VERTICAL_PADDING_DP)
-            val titleSize = titleTypographySpec.scaled(dp(CHAT_TITLE_SP))
-            val artistSize = artistTypographySpec.scaled(dp(CHAT_ARTIST_SP))
-            val artistLabel = if (chatPlaying) {
-                displayArtist()
-            } else {
-                context.getString(R.string.preview_playback_stopped)
-            }
-            // ChatBubble is widthIn(max = 210.dp) inside the column's side padding. Its content
-            // width is therefore the smaller of the actual row and that cap, less its horizontal
-            // padding. The old .74f cap was narrower than the wrist on normal screens while the
-            // uncapped follow-up let the preview grow wider than the wrist on large ones.
-            val maxContent = (minOf(right - left, dp(CHAT_CURRENT_BUBBLE_MAX_WIDTH_DP)) -
-                    bubblePadH * 2f).coerceAtLeast(1f)
-
-            textPaint.typeface = titleTypeface(bold = true)
-            textPaint.textSize = titleSize
-            // The case, as TitleLineText applies it in the watch's bubble.
-            val titleText = ellipsize(titleTypographySpec.case.apply(displayTitle()), maxContent)
-            val titleW = if (namesTitle) textPaint.measureText(titleText) else 0f
-            val titleLineH = textPaint.fontMetrics.let { it.descent - it.ascent }
-
-            textPaint.typeface = artistTypeface(bold = false)
-            textPaint.textSize = artistSize
-            val artistText = ellipsize(artistLabel, maxContent)
-            val artistW = if (namesArtist) textPaint.measureText(artistText) else 0f
-            val artistLineH = textPaint.fontMetrics.let { it.descent - it.ascent }
-
-            // Wraps its content rather than spanning the row: a bubble sized to the text is what
-            // makes the thread read as messages instead of as stacked bars.
-            val contentW = maxOf(titleW, artistW)
-            val contentH = (if (namesTitle) titleLineH else 0f) +
-                    (if (namesArtist) artistLineH else 0f)
-            val bubbleW = contentW + bubblePadH * 2f
-            val bubbleH = contentH + bubblePadV * 2f
-            val currentBottom = bubbleTop - dp(CHAT_CURRENT_TO_VOICE_GAP_DP)
-            currentTop = currentBottom - bubbleH
-            bubble(right - bubbleW, currentTop, right, currentBottom, outgoing, tail = false)
+            bubble(right - bubbleW, currentTop, right, currentTop + bubbleH, outgoing, tail = false)
 
             var lineY = currentTop + bubblePadV
             val textLeft = right - bubbleW + bubblePadH
@@ -15468,14 +15470,10 @@ class WatchPreviewView @JvmOverloads constructor(
         }
 
         // --- day chip, above the thread ---
-        textPaint.typeface = watchUiTypeface(bold = false)
-        textPaint.textSize = dp(CHAT_DAY_TEXT_SP)
-        val chipLabel = context.getString(R.string.preview_chat_today)
-        val chipW = textPaint.measureText(chipLabel) + dp(CHAT_DAY_HORIZONTAL_PADDING_DP * 2f)
-        val chipH = (textPaint.fontMetrics.descent - textPaint.fontMetrics.ascent) +
-                dp(CHAT_DAY_VERTICAL_PADDING_DP * 2f)
-        val chipTop = currentTop - dp(CHAT_DAY_TO_MESSAGE_GAP_DP) - chipH
-        if (chipTop >= screenTop + screen * CHAT_TOP_PADDING_FRACTION) {
+        thread.day?.let { day ->
+            val chipTop = screenTop + dp(day)
+            textPaint.typeface = watchUiTypeface(bold = false)
+            textPaint.textSize = dp(CHAT_DAY_TEXT_SP)
             fillPaint.shader = null
             fillPaint.color = ColorUtils.setAlphaComponent(incoming, 0xD9)
             val chipRect = RectF(cx - chipW / 2f, chipTop, cx + chipW / 2f, chipTop + chipH)
@@ -15577,13 +15575,18 @@ class WatchPreviewView @JvmOverloads constructor(
         if (chatTimeVisible) {
             textPaint.typeface = chatTimeTypeface
             textPaint.textSize = trackTimeTypographySpec.scaled(dp(CHAT_TIME_SP))
-            val timeTop = bubbleBottom + dp(CHAT_TIME_TOP_PADDING_DP)
-            val tickEnd = right - dp(CHAT_TIME_END_PADDING_DP)
+            val timeTop = screenTop + dp(thread.time)
             val tickWidth = dp(CHAT_TICK_WIDTH_DP)
+            // With three circles it stands between the outer two, over the middle one.
+            val tickEnd = if (thread.timeInRow) {
+                cx + (textPaint.measureText(elapsedTimeText()) + dp(CHAT_TIME_TO_TICKS_GAP_DP) +
+                        tickWidth) / 2f
+            } else {
+                right - dp(CHAT_TIME_END_PADDING_DP)
+            }
             val timeRight = tickEnd - tickWidth - dp(CHAT_TIME_TO_TICKS_GAP_DP)
             val textTop = timeTop + (chatTimeRowHeight - chatTimeLineHeight) / 2f
-            // VoiceBubble's enclosing Column aligns this wrap-content Row to the end, so the
-            // timestamp's right edge sits immediately before the gap and receipt ticks. The day
+            // The timestamp's right edge sits immediately before the gap and receipt ticks. The day
             // chip above left Paint in centre alignment; set this explicitly rather than inherit
             // it or the preview shifts the time into the ticks.
             val previousTimeAlign = textPaint.textAlign
@@ -15607,13 +15610,11 @@ class WatchPreviewView @JvmOverloads constructor(
         }
 
         // --- the round actions ---
-        val chatRowWidth = actionDiameter * chatActionCount + actionGap * (chatActionCount - 1)
-        val chatRowLeft = cx - chatRowWidth / 2f
-        fun chatActionCx(index: Int) =
-                chatRowLeft + actionDiameter / 2f + index * (actionDiameter + actionGap)
+        fun chatActionCx(index: Int) = cx + dp(circles.offset(index))
+        fun chatActionCy(index: Int) = screenTop + dp(circles.centre(index) - thread.lift)
 
         if (chatButtons.isNotEmpty()) {
-            drawChatMiniButtons(canvas, chatButtons, ::chatActionCx, actionCy, actionDiameter,
+            drawChatMiniButtons(canvas, chatButtons, ::chatActionCx, ::chatActionCy, actionDiameter,
                     accent, dp)
             if (alwaysShowTime || clockPreviewForced()) {
                 drawFaceClock(canvas, cx, cy - radius, dp)
@@ -15621,6 +15622,7 @@ class WatchPreviewView @JvmOverloads constructor(
             return
         }
 
+        val actionCy = chatActionCy(0)
         val leftActionCx = chatActionCx(0)
         val rightActionCx = chatActionCx(1)
         fillPaint.color = accent

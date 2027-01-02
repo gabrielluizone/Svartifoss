@@ -171,6 +171,7 @@
 
 ### Fixed
 
+- **Chat keeps its buttons whole.** On a small watch the conversation had no room left for the circles under it and pressed them flat, and with three mini buttons the outer two ran past the edge of a round screen. The circles now keep their size and stay on the glass, the messages make the room, and with three of them the time goes between the outer two. The always-on screen and the phone's preview have them in the same place.
 - **The progress and volume screens are easier to hit.** A tap just beside the speed on the progress screen paused the music, and the five and thirty second skips and the volume buttons beside an upright bar answered to a small area. All of them now take a tap 48 dp wide, as Google asks of a watch, or as much as a small watch has room for. Nothing looks different.
 - **The artist on Material reads on every cover.** The line is drawn in seven tenths of its color, and on a dark cover of the same color that left too little of it. It now gives up that transparency where it has to. On Expressive and Material the colors are also measured where the text is, at the top, and not lower down, and over a cover that is pale all over, with no shading, the white title, time and buttons turn black.
 - **A rare freeze on the TicWatch is gone.** The watch app waited for the sensors when it started listening for the pinch, and once they kept it waiting until Wear OS offered to close it. It no longer waits.
