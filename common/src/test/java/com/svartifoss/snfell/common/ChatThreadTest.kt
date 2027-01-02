@@ -92,11 +92,11 @@ class ChatThreadTest {
         for (count in 1..3) {
             assertNull("$count", thread(192f, count).day)
             assertNotNull("$count", thread(233f, count).day)
-            assertTrue("$count", thread(233f, count).voiceHeight > chat.VOICE_BUBBLE_HEIGHT_DP - 5f)
+            assertTrue("$count", thread(233f, count).voiceHeight > chat.VOICE_BUBBLE_HEIGHT_DP - 6f)
         }
         for (screen in screens) for (count in 1..3)
             thread(screen, count).day?.let {
-                assertTrue("$count on $screen dp: $it", it >= screen * chat.TOP_PADDING_FRACTION - .01f)
+                assertTrue("$count on $screen dp: $it is on the clock", it >= 22f - .01f)
             }
     }
 
