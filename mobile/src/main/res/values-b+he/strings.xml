@@ -57,7 +57,6 @@
     <string name="controls_state_playing">מוזיקה מתנגנת</string>
     <string name="controls_state_stopped">אין ניגון</string>
 
-    <string name="watch_live_preview">תצוגה מקדימה חיה של השעון</string>
     <string name="watch_preview_description">תצוגה מקדימה חיה של משטח השעון שנבחר. השינויים מופיעים כאן לפני שתנסה אותם בשעון.</string>
     <string name="watch_section_style">נגן</string>
     <string name="watch_section_style_description">בחר את פריסת הנגן ואת אופן הצגת הכותרת, הזמן וההתקדמות.</string>
@@ -73,8 +72,6 @@
     <string name="watch_section_panels_description">עצב את עוצמת הקול, הדילוג, החלונית המהירה והתור; מיקוד בשורה פותח את המשטח הזה בתצוגה המקדימה.</string>
     <string name="watch_section_mini_buttons">כפתורים קטנים</string>
     <string name="watch_section_mini_buttons_description">עצב את שורת קיצורי הדרך האופציונלית. הקש על “כפתורים קטנים” למטה כדי להקצות את הפעולות שלהם בפקדים.</string>
-    <string name="watch_overview_description">בחר מה ברצונך להתאים. התצוגה המקדימה וערכת הנושא השמורה נשארות פעילות בכל האזורים.</string>
-    <string name="watch_back_to_overview">חזרה לאזורי השעון</string>
 
     <string name="settings_section_general">כללי</string>
     <string name="settings_section_general_description">ערכת נושא של האפליקציה, צבע הדגשה והעדפות עדכון.</string>
@@ -86,8 +83,6 @@
     <string name="settings_section_apps_description">מצא מילים ומטא-נתונים, קיצורי דרך לשירותי סטרימינג, עטיפות תור וגישה ל-Android.</string>
     <string name="settings_section_data">נתונים ותמיכה</string>
     <string name="settings_section_data_description">גבה את ההגדרות, בדוק את הגרסה והאבחון או קבל עזרה.</string>
-    <string name="settings_overview_description">בחר אזור. אפשרויות קשורות נשארות יחד, והחיפוש עדיין יכול להביא אותך ישירות לכל הגדרה.</string>
-    <string name="settings_back_to_overview">חזרה לאזורי ההגדרות</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">כיצד להשתמש ב-Svartifoss</string>
@@ -150,8 +145,6 @@
     <string name="action_volume_up">הגבר עוצמה</string>
     <string name="volume_down">הנמך עוצמה</string>
     <string name="group_volume_controls">פקדי עוצמת קול</string>
-    <string name="no_watch_detected">לא זוהה שעון</string>
-    <string name="connection_instructions">פתח את Svartifoss בשעון כדי להתחיל בחיבור</string>
     <string name="playing_controls">פקדים בזמן ניגון</string>
     <string name="stopped_controls">פקדים כשאין ניגון</string>
     <string name="actions_menu">תפריט פעולות</string>
@@ -236,7 +229,6 @@
     <string name="swap_action">החלף פעולה</string>
     <string name="open_actions_menu">פתח תפריט פעולות</string>
     <string name="open_playlist_menu">הצג רשימת השמעה נוכחית</string>
-    <string name="misc_settings">הגדרות שונות</string>
 
     <string name="category_backup">גיבוי</string>
     <string name="export_config">ייצא תצורה</string>
@@ -251,8 +243,6 @@
     <string name="action_restart_now">הפעל מחדש עכשיו</string>
 
     <string name="category_about">אודות</string>
-    <string name="category_music_screen">מסך מוזיקה</string>
-    <string name="category_watch_screen">מסך השעון</string>
     <string name="category_mini_buttons">כפתורים קטנים</string>
     <string name="category_screen_face">מראה הנגן</string>
     <string name="category_wf_screen_behavior">התנהגות המסך</string>
@@ -293,11 +283,9 @@
     <string name="preview_verse_current">השורה שמתנגנת עכשיו</string>
     <string name="preview_verse_next">וזו שאחריה</string>
     <string name="preview_chat_today">היום</string>
-    <string name="category_gestures">מחוות וקלט</string>
     <string name="category_watch_navigation">ניווט וקיצורים</string>
     <string name="category_rotary_input">קלט סיבובי וכיוון</string>
     <string name="category_watch_feedback">משוב והתנהגות יציאה</string>
-    <string name="category_watch_display">מסך השעון</string>
     <string name="setting_wear_keep_screen_on">השאר את המסך דולק</string>
     <string name="setting_wear_keep_screen_on_description">מונע ממסך השעון להיכבות בעקבות פסק זמן של חוסר פעילות כל עוד מסך Svartifoss פתוח. הורדת פרק היד עדיין מעמעמת את השעון — המחווה הזו שייכת למערכת. צורך יותר סוללה. מסך המילים נשאר תמיד דולק ללא קשר להגדרה הזו.</string>
     <string name="setting_lyrics_enabled">חפש מילים באינטרנט</string>
@@ -326,7 +314,6 @@
     <string name="setting_always_show_time_on_description">השעה הנוכחית תוצג תמיד. סמל הפעולה העליון לא ייראה (השעון יחליף אותו), אך הפעולה עצמה תמשיך לפעול כרגיל.</string>
     <string name="notification_action_stop">עצור</string>
     <string name="notification_action_force_stop">כפה עצירה</string>
-    <string name="notification_action_themes">ערכות נושא</string>
     <string name="notification_up_next">הרצועה הבאה: %1$s</string>
     <string name="error_notification_access">אין גישה להתראות. בדוק את הטלפון.</string>
     <string name="error_notifications">התראות שגיאה</string>
@@ -354,13 +341,10 @@
     <string name="no_watch_app_title">התקן את Svartifoss בשעון</string>
     <string name="no_watch_app_description">Svartifoss לא מצא את אפליקציית השעון שלו בשעון Wear OS המצומד. אפליקציות הטלפון והשעון פועלות יחד — בלי אפליקציית השעון, השליטה בניגון מפרק כף היד לא תעבוד.\n\nGoogle Play מתקין את אפליקציית השעון באופן אוטומטי — זה עשוי לקחת כמה דקות. אם היא לא הופיעה, הקש למטה כדי לפתוח את Svartifoss בחנות Play שבשעון שלך.</string>
     <string name="no_watch_app_button">פתח בשעון</string>
-    <string name="required_permission">הרשאה נדרשת</string>
     <string name="setting_pause_on_swipe_exit">השהה ניגון ביציאה בהחלקה</string>
     <string name="setting_pause_on_swipe_exit_description">השהה אוטומטית כל ניגון בעת יציאה מ-Svartifoss בשעון באמצעות החלקה שמאלה.\n\nיציאה באמצעות כפתור ההפעלה אינה מושפעת ולעולם לא תגרום להשהיה אוטומטית.</string>
     <string name="setting_rotating_crown_off_period">השהיית קלט סיבובי לאחר הדלקת המסך</string>
     <string name="setting_rotating_crown_off_period_description">קלטים סיבוביים (למשל כתרים מסתובבים) עלולים להיות רגישים מדי במכשירים מסוימים. כדי למנוע שינויי עוצמה מקריים, הקלט הסיבובי יושבת למשך <![CDATA[<b>%1$s אלפיות שנייה</b>]]> לאחר הדלקת המסך.</string>
-    <string name="setting_rotary_seek">דלג באמצעות הכתר</string>
-    <string name="setting_rotary_seek_description">כאשר מופעל, סיבוב הכתר מדלג בתוך הרצועה הנוכחית במקום לשנות עוצמת קול. עדיין אפשר לשנות עוצמה בעזרת כפתורים על המסך או כפתורים פיזיים.</string>
     <string name="setting_wear_rotary_action">כתר / מסגרת מסתובבים</string>
     <string name="wear_rotary_action_volume">שנה עוצמת קול</string>
     <string name="wear_rotary_action_seek">דלג בתוך הרצועה</string>
@@ -372,7 +356,6 @@
     <string name="setting_haptic_feedback">משוב הפטי</string>
     <string name="setting_haptic_feedback_description">רטוט השעון בעת לחיצה על כפתורים.</string>
     <string name="setting_auto_start">פתח את Svartifoss אוטומטית</string>
-    <string name="setting_auto_start_description">פתח את Svartifoss בשעון אוטומטית כשהפעלת מוזיקה מתחילה בטלפון.</string>
     <string name="setting_auto_start_apps_blacklist">אפליקציות להפעלה אוטומטית</string>
     <string name="setting_auto_start_apps_blacklist_description">רשימת אפליקציות מדיה שיכולות להפעיל את Svartifoss אוטומטית</string>
     <string name="setting_dim_album_art">הצללת הנגן</string>
@@ -381,8 +364,6 @@
     <string name="setting_album_art_style_description">בחר כיצד ייראה רקע \"מתנגן כעת\" בשעון.</string>
     <string name="setting_album_art_blur_radius">עוצמת הטשטוש</string>
     <string name="setting_album_art_blur_radius_description">עוצמת הטשטוש במסך מלא כאשר הרקע שנבחר משתמש בטשטוש. כרגע <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">עוצמת ההכהיה</string>
-    <string name="setting_album_art_dim_strength_description">מידת ההכהיה של עטיפת האלבום לשיפור קריאות הטקסט. כרגע <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">סגנון הצללה</string>
     <string name="setting_player_shading_intensity">עוצמת ההצללה</string>
     <string name="setting_player_shading_intensity_description">מידת ההכהיה של הרקע באמצעות ההצללה. 100%% היא עוצמה מלאה; ערך גבוה יותר מוסיף ניגודיות (עד 150%%). כרגע <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -393,11 +374,6 @@
     <string name="reset_appearance_confirm_message">הגדרות המראה של תצוגה זו יחזרו לברירות המחדל. הגדרות ההתנהגות ותצוגות אחרות לא יושפעו.</string>
     <string name="reset_appearance_confirm_button">אפס</string>
     <string name="reset_appearance_done">הפריסה אופסה לברירת המחדל</string>
-    <string name="setting_reset_all_faces">אפס את כל התצוגות לברירת המחדל</string>
-    <string name="setting_reset_all_faces_description">שחזר את המראה של כל התצוגות המובנות לברירות המחדל המקוריות</string>
-    <string name="reset_all_faces_confirm_title">לאפס את כל התצוגות?</string>
-    <string name="reset_all_faces_confirm_message">המראה של כל התצוגות המובנות יחזור לברירות המחדל המקוריות וכל ערכת נושא מותאמת אישית פעילה תכובה. ערכות נושא מותאמות אישית שמורות, הגדרות התנהגות והתצוגה שנבחרה יישמרו.</string>
-    <string name="reset_all_faces_confirm_button">אפס הכול</string>
     <string name="reset_all_faces_done">כל התצוגות אופסו לברירת המחדל</string>
     <string name="face_reset_migration_title">עדכן את מראה השעון</string>
     <string name="setting_player_shading_color">צבע הצללה</string>
@@ -447,15 +423,10 @@
     <string name="setting_rotary_deadzone">אזור מת לקלט סיבובי</string>
     <string name="setting_rotary_deadzone_description">תנועת הכתר המינימלית לפני ששינוי עוצמה או דילוג נכנס לתוקף. מסייע במניעת שינויים מקריים. כרגע <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">חוויית Wear</string>
     <string name="setting_swipe_gestures_hint">מחוות החלקה</string>
     <string name="setting_swipe_gestures_hint_description">החלקה למעלה/למטה/שמאלה יכולה לפתוח כל פעולה. הקש כאן כדי להגדיר אותן עבור \"מוזיקה מתנגנת\" או \"אין השמעה\". החלקה ימינה שמורה ליציאה מהאפליקציה.</string>
     <string name="setting_screen_buttons_hint">כפתורים קטנים</string>
     <string name="setting_screen_buttons_hint_description">עד שלושה כפתורים גלויים, לכל אחד פעולת הקשה ולחיצה ארוכה. הקש כאן כדי להגדיר אותם עבור \"מוזיקה מתנגנת\" או \"אין השמעה\".</string>
-    <string name="dev_screen_buttons_offset">מיקום הכפתורים הקטנים</string>
-    <string name="dev_screen_buttons_offset_description">המרחק המועדף ב-dp בין תחתית מסך השעון לכפתורים הקטנים (ברירת מחדל 42). השורה עדיין מתרחקת אוטומטית מכותרות ארוכות.</string>
-    <string name="setting_screen_buttons_tilt">הטיית הכפתורים</string>
-    <string name="setting_screen_buttons_tilt_description">מידת ההתאמה של הכפתורים הצדדיים לקימור המסך. 0 = שורה ישרה; 100 = קשת מלאה עם סמלים מוטים.</string>
     <string name="setting_screen_buttons_bg">רקע הכפתורים הקטנים</string>
     <string name="setting_screen_buttons_opacity">אטימות הכפתורים הקטנים</string>
     <string name="setting_screen_buttons_opacity_description">אטימות כל קבוצת הכפתורים הקטנים (0–100%%). כרגע <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -470,8 +441,6 @@
     <string name="quick_panel_default_shuffle">ערבוב</string>
     <string name="quick_panel_default_repeat">חזרה</string>
     <string name="quick_panel_default_up_next">הבא בתור</string>
-    <string name="setting_wear_center_long_press_queue">לחיצה ארוכה במרכז פותחת את התור</string>
-    <string name="setting_wear_center_long_press_queue_description">לחץ לחיצה ארוכה על מרכז מסך \"מתנגן כעת\" כדי לפתוח את תור ההשמעה.</string>
     <string name="setting_wear_center_long_press">לחיצה ארוכה במרכז</string>
     <string-array name="wear_center_long_press_entries">
         <item>החלף פני שעון</item>
@@ -514,16 +483,9 @@
     <string name="wear_screen_theme_minimal_description">משתמש בפקדים קטנים ושקטים יותר, תוך שמירה על כל הפעולות גלויות ושימושיות.</string>
     <string name="wear_screen_theme_compact">קומפקטי</string>
     <string name="wear_screen_theme_compact_description">משתמש במראה פקדים צפוף יותר בלי לשנות את הפעולות שלך.</string>
-    <string name="wear_screen_theme_cinema">קולנועי</string>
-    <string name="wear_screen_theme_cinema_description">מרכך את הפקדים בלי לשנות את העטיפה.</string>
-    <string name="wear_screen_theme_vivid">חי</string>
-    <string name="wear_screen_theme_vivid_description">משתמש בפקדים גדולים ובולטים יותר.</string>
     <string name="wear_screen_theme_contrast">ניגודיות גבוהה</string>
     <string name="wear_screen_theme_contrast_description">משתמש בפקדים גדולים יותר לקריאה קלה יותר.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">משתמש בפקדים קומפקטיים ומעט מעומעמים. הוא לא מחשיך את הרקע עצמו — לשם כך השתמש בהגדרות הרקע.</string>
     <string name="wear_screen_theme_hidden">מוסתר</string>
-    <string name="wear_screen_theme_hidden_description">מסתיר לחלוטין את כל סמלי הפקדים. אזורי המגע נשארים פעילים ומתפקדים במלואם.</string>
     <string name="setting_wear_font">גופן</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">גופן ברירת המחדל של האפליקציה.</string>
@@ -567,12 +529,9 @@
     <string name="wear_font_condensed_medium_description">משפחה צרה עם קווים חזקים יותר וקריאות מצוינת.</string>
     <string name="wear_font_cursive">כתב יד</string>
     <string name="wear_font_cursive_description">גופן כתב דקורטיבי.</string>
-    <string name="setting_wear_dynamic_accent">צבע הדגשה דינמי בשעון</string>
-    <string name="setting_wear_dynamic_accent_description">התאם צבעי שעון המבוססים על האלבום לעטיפה הנוכחית. כאשר כבוי, בחירות צבע האלבום משתמשות בצבע ההדגשה הסטטי של ערכת הנושא.</string>
     <string name="setting_wear_album_art_fade">מעבר עמעום של עטיפת האלבום</string>
     <string name="setting_wear_album_art_fade_description">עמעם בצורה חלקה את עטיפת האלבום כשהרצועה מתחלפת.</string>
     <string name="setting_wear_title_text_mode">התנהגות טקסט הכותרת</string>
-    <string name="setting_wear_title_text_mode_description">קובע כיצד כותרת ההשמעה מתנהגת כשהיא לא נכנסת: אוטומטי משלב הקטנה, גלישה וגלילה; האפשרויות האחרות משתמשות בהתנהגות אחת בלבד.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>אוטומטי (כווץ, אחר כך גלוש שורה, ואז גלול)</item>
         <item>גלילה (טקסט נע)</item>
@@ -597,14 +556,10 @@
     <string name="setting_wear_artist_color">צבע טקסט האמן</string>
     <string name="setting_wear_artist_custom_color">צבע אמן מותאם אישית</string>
     <string name="setting_wear_artist_custom_color_description">בחר את צבע האמן לשימוש בעיבוד רגיל</string>
-    <string name="setting_wear_artist_desaturated">צבע אמן מופחת רוויה</string>
-    <string name="setting_wear_artist_desaturated_description">רכך את צבע טקסט האמן המבוסס על האלבום — חל רק כאשר \"צבע טקסט האמן\" מוגדר לצבע אלבום</string>
 
     <string name="setting_wear_progress_color">צבע סרגל ההתקדמות</string>
     <string name="setting_wear_progress_custom_color">צבע מותאם אישית לסרגל ההתקדמות</string>
     <string name="setting_wear_progress_custom_color_description">בחר את צבע ההתקדמות והחיפוש לשימוש בעיבוד רגיל</string>
-    <string name="setting_wear_progress_desaturated">צבע סרגל התקדמות מופחת רוויה</string>
-    <string name="setting_wear_progress_desaturated_description">רכך את צבע סרגל ההתקדמות המבוסס על האלבום — חל רק כאשר \"צבע סרגל ההתקדמות\" מוגדר לצבע אלבום</string>
 
     <string name="setting_wear_volume_color">צבע סרגל עוצמת הקול</string>
     <string name="setting_wear_volume_custom_color">צבע עוצמת קול מותאם אישית</string>
@@ -620,16 +575,6 @@
     <string name="setting_wear_queue_custom_color_description">בחר את צבע התור לשימוש בעיבוד רגיל</string>
     <string name="setting_wear_shading_custom_color_description">בחר את הצבע שמגוון את מעבר ההצללה</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>ניטרלי (צבע ערכת נושא קבוע)</item>
-        <item>צבע אלבום</item>
-        <item>צבע מותאם אישית</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>קלאסי</item>
@@ -877,7 +822,6 @@
     <string name="setting_wear_aod_show_track_info">פרטי רצועה בתצוגה פעילה תמיד</string>
     <string name="setting_wear_aod_show_track_info_description">הצג את שם הרצועה והאמן במצב סביבה</string>
 
-    <string name="category_overlays_queue">שכבות ותור</string>
     <string name="category_wf_panel_shared">מראה לוחות משותף</string>
     <string name="category_wf_panel_volume">לוח עוצמת קול</string>
     <string name="category_wf_panel_seek">לוח התקדמות וחיפוש</string>
@@ -900,13 +844,10 @@
     <string name="setting_wear_quick_panel_source_description">בחר את הכפתורים שהגדרת, או פעולות שמספקת האפליקציה שמנגנת כעת.</string>
     <string name="quick_panel_open_note_title">פתיחת הלוח</string>
     <string name="quick_panel_open_note_description">הקש פעמיים במרכז מסך ההשמעה כדי לפתוח את לוח הפעולות המהירות בשעון.</string>
-    <string name="preview_current_app_action">פעולת האפליקציה הנוכחית</string>
-    <string name="preview_notification_controls">סמל מהתראת מדיה</string>
     <string name="setting_wear_queue_style">סגנון תור</string>
     <string name="setting_wear_quick_panel_shortcut_cover">השתמש בעטיפות קיצורי דרך כרקע</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">כאשר סגנון התור הוא גרסת עטיפה, שורת פעולה בלוח המהיר עם עטיפת קיצור דרך שנשלפה (רצועה, רשימת השמעה, אמן…) ממלאת גם את הקפסולה באותה תמונה, כמו הבא בתור. קיצורים ללא עטיפה שנשלפה (סמל אפליקציה רגיל) אינם מושפעים.</string>
     <string name="setting_wear_list_row_size">גודל קפסולת הרשימה</string>
-    <string name="setting_wear_list_row_size_description">גובה השורות ברוחב מלא בתור, בתפריטים ובלוח המהיר.</string>
     <string name="setting_wear_progress_gradient">מזג את הפלטה לתוך הטבעת</string>
     <string name="setting_wear_progress_gradient_description">בעיבוד צבע רב־גוני (משלים, משולש, אנלוגי, דו־גוני) הטבעת המלאה עוברת בהדרגה דרך כל שלושת הצבעים. כבה כדי לקבל טבעת בצבע יחיד תוך שמירת פלטת האלבום בכל מקום אחר.</string>
     <string name="setting_wear_progress_style">סגנון טבעת התקדמות</string>
@@ -973,7 +914,6 @@
     <string name="setting_wear_artist_color_modifier">גוון האמן</string>
     <string name="setting_wear_clock_color_modifier">גוון השעון</string>
     <string name="wear_color_modifier_follow">לפי גוון השעון</string>
-    <string name="setting_wear_color_modifier_description">התאם את כל הפלטה בלי לשנות את אופן יצירתה — עובד עם כל עיבוד צבע</string>
     <string name="setting_wear_color_hue_shift">הסטת צבע</string>
     <string name="setting_wear_color_hue_shift_description">מסובב את פלטת האלבום סביב גלגל הצבעים, במעלות (0–359). כל עיבוד שומר את הצבע הראשי על הגוון המקורי של האלבום, ולכן זה מה שמשנה אותו. 0 משתמש בצבע האלבום כפי שהוא; צבע רגיל קבוע לעולם אינו מוזז.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1325,12 +1265,10 @@
 
     <string name="setting_wear_idle_auto_open">פתח כששום דבר לא מתנגן</string>
     <string name="setting_wear_idle_auto_open_description">עובר ישר למסך הזה כשפותחים את אפליקציית השעון בלי מוזיקה שמתנגנת.</string>
-    <string name="wear_idle_action_resume">המשך את האפליקציה האחרונה</string>
     <string name="wear_idle_action_shortcuts">קיצורי רשימות השמעה</string>
     <string name="wear_idle_action_menu">תפריט פעולות</string>
     <string name="wear_idle_action_search">חיפוש</string>
     <string name="wear_idle_action_queue">הושמע לאחרונה</string>
-    <string name="wear_idle_action_none">ללא כפתור</string>
     <string name="wear_idle_auto_open_none">הישאר בנגן</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1807,9 +1745,7 @@
 
 
     <string name="setting_screen_buttons_curve">קימור כפתורים קטנים</string>
-    <string name="setting_screen_buttons_curve_description">בחר את סגנון הקימור לכפתורים קטנים: שטוח, קשת, רך, מעוקל.</string>
     <string name="setting_screen_buttons_shape">צורת כפתורים קטנים</string>
-    <string name="setting_screen_buttons_shape_description">בחר את הצורה ואת פורמט הפריסה של הכפתורים הקטנים.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>גלולה (ברירת מחדל)</item>
         <item>עיגול</item>
@@ -1911,16 +1847,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>ניטרלי</item>
-        <item>צבע אלבום</item>
-        <item>צבע מותאם אישית</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>עטיפה מלאה</item>
@@ -2096,9 +2022,6 @@
     <string name="setting_enable_notifications_description">תכונה זו דורשת אפליקציה נוספת לניהול התראות (Vibration Center for Wear).\n\nבכל פעם ש-Vibration Center מרעיד את השעון, Svartifoss יציג חלונית עם טקסט ההתראה, כך שתוכל להציץ בה במהירות בלי לצאת מ-Svartifoss.</string>
     <string name="setting_notification_timeout">פסק זמן לחלונית התראה</string>
     <string name="setting_notification_timeout_description">חלונית ההתראה תיסגר אוטומטית לאחר <![CDATA[<b>%1$s שניות</b>]]>. הזן 0 כדי לבטל סגירה אוטומטית.</string>
-    <string name="app_required">נדרשת אפליקציה</string>
-    <string name="vibration_center_required_description">כדי להשתמש בתכונה זו, יש להתקין אפליקציה נוספת (חינמית): Vibration Center for Wear.</string>
-    <string name="open_play_store">פתח את Play Store</string>
     <string name="error_no_notification_service_support">מצטערים, נראה שהמכשיר שלך אינו תומך בשירותי התראות</string>
     <string name="setting_always_select_center_action">בחר תמיד את הפעולה המרכזית</string>
     <string name="setting_always_select_center_action_description">כאשר מופעל, הקשה על רשימת הפעולות תמיד תבחר באפשרות המרכזית (המודגשת), בלי קשר לאפשרות שעליה הקשת.</string>
@@ -2131,7 +2054,6 @@
     <string name="color_picker_recent">בשימוש לאחרונה</string>
     <string name="color_picker_copied">קוד הצבע הועתק</string>
     <string name="color_picker_default">ברירת מחדל</string>
-    <string name="color_picker_invalid">קוד צבע לא תקין</string>
     <string name="color_picker_current">נוכחי: %s</string>
 
     <string name="drawer_version_format">גרסה %1$s</string>
@@ -2176,13 +2098,11 @@
         <item quantity="two">%1$d קיצורי דרך שמורים · זמינים בפעולות מהירות ובתפריט השעון</item>
         <item quantity="other">%1$d קיצורי דרך שמורים · זמינים בפעולות מהירות ובתפריט השעון</item>
     </plurals>
-    <string name="category_music_apps">אפליקציות ושירותי מוזיקה</string>
     <string name="category_apps_content">מילים ומטא-נתונים</string>
     <string name="category_streaming_services">קיצורי דרך לסטרימינג</string>
     <string name="category_queue_artwork">תמונות תור</string>
     <string name="category_system_access">גישה והרשאות Android</string>
     <string name="setting_apps_integrations">שירותי מוזיקה נתמכים</string>
-    <string name="setting_apps_integrations_description">הקישורים פועלים עם YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music ו-SoundCloud. אין צורך בגישה לחשבון.</string>
     <string name="setting_apps_integrations_none">לא זוהתה אפליקציה נתמכת. קיצורי הדרך עדיין יכולים להיפתח בדפדפן או באפליקציה תואמת אחרת.</string>
     <string name="setting_apps_integrations_installed">זוהו %1$d מתוך %2$d: %3$s</string>
     <string name="setting_streaming_open_mode">פתח קישורי סטרימינג באמצעות</string>
@@ -2604,7 +2524,6 @@
     <string name="background_editor_reset_layers">איפוס</string>
     <string name="background_editor_empty">אין שכבות. הגרפיקה מוצגת בפני עצמה.</string>
     <string name="background_editor_note">השכבה שבראש הרשימה הזו מצוירת מעל כל השאר; זו שבתחתית נמצאת הכי קרוב לגרפיקה.</string>
-    <string name="background_editor_full">אפשר לערום עד %1$d שכבות.</string>
     <string name="background_layer_kind_wash">רקע</string>
     <string name="background_layer_kind_shade">הצללה</string>
     <string name="background_layer_kind_floor">רצפת הדגשה</string>
@@ -2615,7 +2534,6 @@
     <string name="background_layer_style_title">שכבת %1$s</string>
     <string name="background_layer_opacity">עוצמה</string>
     <string name="background_layer_color">צבע</string>
-    <string name="background_layer_custom_color">בחירת צבע</string>
     <string name="background_layer_duplicate">שכפול</string>
     <string name="background_layer_remove">הסרה</string>
     <string name="background_layer_color_default">ברירת מחדל</string>
@@ -3034,7 +2952,6 @@
     <string name="user_font_error_too_large">גודל הקובץ הוא %1$s. גופן חייב להיות קטן מ־%2$s כדי להגיע במהירות לשעון.</string>
     <string name="user_font_error_not_a_font">הקובץ הזה אינו גופן שהטלפון יכול לקרוא. TrueType ו־OpenType (.ttf, .otf) נתמכים; גופני אינטרנט (.woff, .woff2) אינם נתמכים.</string>
     <string name="user_font_error_unreadable">לא ניתן לקרוא את הקובץ הזה. נסה לבחור אותו שוב, או העתק אותו קודם לטלפון הזה.</string>
-    <string name="user_font_not_shareable">ערכות נושא שמשתמשות בגופן האישי שלך נשארות בטלפון הזה</string>
     <string name="setting_custom_album_art_image">תמונה לשימוש</string>
     <string name="setting_custom_album_art_folder">תיקייה שממנה נלקחות תמונות</string>
     <string name="setting_custom_album_art_none">עדיין לא נבחר — הקש כדי לבחור</string>
@@ -3042,7 +2959,6 @@
     <string name="custom_album_art_image_set">התמונה הזו תופיע מעכשיו מאחורי הנגן.</string>
     <string name="custom_album_art_folder_set">תמונה מהתיקייה הזו תצויר עבור כל רצועה.</string>
     <string name="custom_album_art_error">לא ניתן לפתוח את זה. בחר שוב, או בחר משהו מהאחסון המקומי של הטלפון הזה.</string>
-    <string name="custom_album_art_not_shareable">ערכות נושא שמשתמשות בתמונות האישיות שלך נשארות בטלפון הזה</string>
     <string name="setting_wear_text_block_align">יישור טקסט</string>
     <string name="setting_wear_text_block_align_description">הקצה שאליו מיושר טקסט הרצועה. "לפי פני השעון" שומר את היישור שעבורו תוכננו כל פני שעון.</string>
     <string name="setting_wear_text_block_position">מיקום טקסט</string>
@@ -3143,7 +3059,6 @@
         <item quantity="one">שירות %1$d משתמש באפליקציה שנבחרה</item>
         <item quantity="other">שירותי %1$d משתמשים באפליקציות נבחרות</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">יוצגו אפליקציות שיכולות לפתוח את הקישור, בתוספת נגני מדיה מותקנים.</string>
     <string name="streaming_route_automatic">אוטומטי (אפליקציה שזוהתה)</string>
     <string name="action_symfonium_start">התחלת מדיה ב-Symfonium</string>
     <string name="action_symfonium_start_named">התחלה ב-Symfonium: %1$s</string>

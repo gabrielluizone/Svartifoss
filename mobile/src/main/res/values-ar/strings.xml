@@ -64,7 +64,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="controls_state_playing">الموسيقى قيد التشغيل</string>
     <string name="controls_state_stopped">لا يوجد تشغيل</string>
 
-    <string name="watch_live_preview">معاينة مباشرة للساعة</string>
     <string name="watch_preview_description">معاينة مباشرة لواجهة الساعة المحددة. تظهر التغييرات هنا قبل تجربتها على الساعة.</string>
     <string name="watch_section_style">المشغّل</string>
     <string name="watch_section_style_description">اختر تخطيط المشغّل وكيف يتصرف العنوان والوقت والتقدم.</string>
@@ -80,8 +79,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="watch_section_panels_description">خصّص مستوى الصوت والتنقل واللوحة السريعة وقائمة الانتظار؛ يؤدي التركيز على صف إلى فتح تلك الواجهة في المعاينة.</string>
     <string name="watch_section_mini_buttons">الأزرار المصغّرة</string>
     <string name="watch_section_mini_buttons_description">خصّص صف الاختصارات الاختياري. انقر على «الأزرار المصغّرة» أدناه لتعيين إجراءاته في «عناصر التحكم».</string>
-    <string name="watch_overview_description">اختر ما تريد تخصيصه. تظل المعاينة والسمة المحفوظة نشطتين في جميع الأقسام.</string>
-    <string name="watch_back_to_overview">العودة إلى أقسام الساعة</string>
 
     <string name="settings_section_general">عام</string>
     <string name="settings_section_general_description">سمة التطبيق ولون التمييز وتفضيلات التحديث.</string>
@@ -93,8 +90,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="settings_section_apps_description">البحث عن الكلمات والبيانات الوصفية، واختصارات البث، وصور قائمة الانتظار، وصلاحيات Android.</string>
     <string name="settings_section_data">البيانات والدعم</string>
     <string name="settings_section_data_description">انسخ إعداداتك احتياطيًا، وتحقق من الإصدار والتشخيصات أو احصل على المساعدة.</string>
-    <string name="settings_overview_description">اختر قسمًا. تبقى الخيارات ذات الصلة مجمّعة، بينما يتيح لك البحث الانتقال مباشرةً إلى أي إعداد.</string>
-    <string name="settings_back_to_overview">العودة إلى أقسام الإعدادات</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">كيفية استخدام Svartifoss</string>
@@ -157,8 +152,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="action_volume_up">رفع مستوى الصوت</string>
     <string name="volume_down">خفض مستوى الصوت</string>
     <string name="group_volume_controls">عناصر تحكم مستوى الصوت</string>
-    <string name="no_watch_detected">لم يتم اكتشاف ساعة</string>
-    <string name="connection_instructions">افتح Svartifoss على الساعة لبدء الاتصال</string>
     <string name="playing_controls">عناصر التحكم أثناء التشغيل</string>
     <string name="stopped_controls">عناصر التحكم دون تشغيل</string>
     <string name="actions_menu">قائمة الإجراءات</string>
@@ -252,7 +245,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="swap_action">تبديل الإجراء</string>
     <string name="open_actions_menu">فتح قائمة الإجراءات</string>
     <string name="open_playlist_menu">إظهار قائمة التشغيل الحالية</string>
-    <string name="misc_settings">إعدادات متنوعة</string>
 
     <string name="category_backup">نسخ احتياطي</string>
     <string name="export_config">تصدير الإعدادات</string>
@@ -267,8 +259,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="action_restart_now">إعادة التشغيل الآن</string>
 
     <string name="category_about">حول</string>
-    <string name="category_music_screen">شاشة الموسيقى</string>
-    <string name="category_watch_screen">شاشة الساعة</string>
     <string name="category_mini_buttons">الأزرار المصغّرة</string>
     <string name="category_screen_face">مظهر المشغّل</string>
     <string name="category_wf_screen_behavior">سلوك الشاشة</string>
@@ -309,11 +299,9 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="preview_verse_current">السطر الذي يُشغّل الآن</string>
     <string name="preview_verse_next">والسطر الذي يليه</string>
     <string name="preview_chat_today">اليوم</string>
-    <string name="category_gestures">الإيماءات والإدخال</string>
     <string name="category_watch_navigation">التنقل والاختصارات</string>
     <string name="category_rotary_input">الإدخال الدوّار والضبط</string>
     <string name="category_watch_feedback">الاستجابة وسلوك الخروج</string>
-    <string name="category_watch_display">شاشة الساعة</string>
     <string name="setting_wear_keep_screen_on">إبقاء الشاشة قيد التشغيل</string>
     <string name="setting_wear_keep_screen_on_description">منع شاشة الساعة من الإطفاء عند انتهاء مهلة الخمول أثناء فتح إحدى شاشات Svartifoss. سيظل خفض المعصم يعتّم الساعة — فهذه الإيماءة تابعة للنظام. يستهلك بطارية أكثر. تبقى شاشة الكلمات قيد التشغيل دائمًا بغض النظر عن هذا الإعداد.</string>
     <string name="setting_lyrics_enabled">البحث عن الكلمات عبر الإنترنت</string>
@@ -342,7 +330,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="setting_always_show_time_on_description">سيظهر الوقت الحالي دائمًا. لن تظهر أيقونة الإجراء العلوية (سيحل محلها الوقت)، لكن الإجراء سيظل يعمل بشكل طبيعي.</string>
     <string name="notification_action_stop">إيقاف</string>
     <string name="notification_action_force_stop">إيقاف إجباري</string>
-    <string name="notification_action_themes">سمات</string>
     <string name="notification_up_next">المسار التالي: %1$s</string>
     <string name="error_notification_access">لا يوجد إذن للوصول إلى الإشعارات. تحقّق من الهاتف.</string>
     <string name="error_notifications">إشعارات الأخطاء</string>
@@ -374,15 +361,12 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="no_watch_app_title">ثبّت Svartifoss على ساعتك</string>
     <string name="no_watch_app_description">تعذّر على Svartifoss العثور على تطبيق الساعة على ساعة Wear OS المقترنة. يعمل تطبيق الهاتف والساعة معًا — ومن دون تطبيق الساعة لن يعمل التحكم بالتشغيل من معصمك.\n\nيقوم Google Play بتثبيت تطبيق الساعة تلقائيًا، وقد يستغرق ذلك بضع دقائق. إذا لم يظهر، فانقر أدناه لفتح Svartifoss في متجر Play على ساعتك.</string>
     <string name="no_watch_app_button">فتح على الساعة</string>
-    <string name="required_permission">إذن مطلوب</string>
     <string name="setting_pause_on_swipe_exit">إيقاف التشغيل مؤقتًا عند الخروج بالسحب</string>
     <string name="setting_pause_on_swipe_exit_description">إيقاف أي تشغيل تلقائيًا عند الخروج من Svartifoss على الساعة عبر إيماءة السحب لليسار.
 
 الخروج عبر زر الطاقة لا يتأثر ولن يؤدي أبدًا إلى الإيقاف المؤقت تلقائيًا.</string>
     <string name="setting_rotating_crown_off_period">تأخير الإدخال الدوّار بعد تشغيل الشاشة</string>
     <string name="setting_rotating_crown_off_period_description">قد تكون المدخلات الدوّارة (مثل التيجان الدوّارة) شديدة الحساسية على بعض الأجهزة. لمنع تغييرات مستوى الصوت غير المقصودة، سيتم تعطيل الإدخال الدوّار لمدة <![CDATA[<b>%1$s milliseconds</b>]]> بعد تشغيل الشاشة.</string>
-    <string name="setting_rotary_seek">التنقل بالتاج الدوّار</string>
-    <string name="setting_rotary_seek_description">عند التفعيل، يؤدي تدوير التاج إلى التنقل داخل المقطع الحالي بدلًا من تغيير مستوى الصوت. ويمكن تغيير مستوى الصوت بأزرار الشاشة أو الأزرار الفعلية.</string>
     <string name="setting_wear_rotary_action">التاج الدوّار / الإطار</string>
     <string name="wear_rotary_action_volume">تغيير مستوى الصوت</string>
     <string name="wear_rotary_action_seek">التنقل داخل المقطع</string>
@@ -396,7 +380,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="setting_haptic_feedback">استجابة لمسية</string>
     <string name="setting_haptic_feedback_description">اهتزاز الساعة عند الضغط على الأزرار.</string>
     <string name="setting_auto_start">فتح Svartifoss تلقائيًا</string>
-    <string name="setting_auto_start_description">فتح Svartifoss تلقائيًا على الساعة عند بدء تشغيل الموسيقى على الهاتف.</string>
     <string name="setting_auto_start_apps_blacklist">تطبيقات التشغيل التلقائي</string>
     <string name="setting_auto_start_apps_blacklist_description">قائمة تطبيقات الوسائط التي يمكنها فتح Svartifoss تلقائيًا</string>
     <string name="setting_dim_album_art">تظليل المشغّل</string>
@@ -405,8 +388,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="setting_album_art_style_description">اختر مظهر خلفية «يتم التشغيل الآن» على الساعة.</string>
     <string name="setting_album_art_blur_radius">شدة التمويه</string>
     <string name="setting_album_art_blur_radius_description">قوة تمويه ملء الشاشة عندما تستخدم الخلفية المحددة التمويه. حاليًا <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">شدة التعتيم</string>
-    <string name="setting_album_art_dim_strength_description">مقدار تعتيم صورة الألبوم لتحسين قراءة النص. حاليًا <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">نمط التظليل</string>
     <string name="setting_player_shading_intensity">شدة التظليل</string>
     <string name="setting_player_shading_intensity_description">مدى تعتيم التظليل للخلفية. 100%% هي القوة الكاملة؛ زدها للحصول على تباين إضافي (حتى 150%%). حاليًا <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -417,11 +398,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="reset_appearance_confirm_message">ستعود إعدادات مظهر هذه الواجهة إلى القيم الافتراضية. لن تتأثر إعدادات السلوك أو الواجهات الأخرى.</string>
     <string name="reset_appearance_confirm_button">إعادة تعيين</string>
     <string name="reset_appearance_done">تمت إعادة التخطيط إلى الإعدادات الافتراضية</string>
-    <string name="setting_reset_all_faces">إعادة كل الواجهات إلى الافتراضي</string>
-    <string name="setting_reset_all_faces_description">استعادة مظهر كل واجهة مضمّنة إلى إعداداته الافتراضية الأصلية</string>
-    <string name="reset_all_faces_confirm_title">إعادة تعيين كل الواجهات؟</string>
-    <string name="reset_all_faces_confirm_message">سيعود مظهر كل واجهة مضمّنة إلى إعداداته الافتراضية الأصلية، وسيتم إيقاف أي سمة مخصّصة نشطة. ستظل السمات المخصّصة المحفوظة وإعدادات السلوك والواجهة المختارة محفوظة.</string>
-    <string name="reset_all_faces_confirm_button">إعادة تعيين الكل</string>
     <string name="reset_all_faces_done">تمت إعادة كل الواجهات إلى الإعدادات الافتراضية</string>
     <string name="face_reset_migration_title">حدّث مظهر ساعتك</string>
     <string name="setting_player_shading_color">لون التظليل</string>
@@ -471,15 +447,10 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="setting_rotary_deadzone">المنطقة الميتة للإدخال الدوّار</string>
     <string name="setting_rotary_deadzone_description">أدنى حركة للتاج قبل تطبيق تغييرات مستوى الصوت أو التنقل. تساعد على منع التعديلات غير المقصودة. حاليًا <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">تجربة Wear</string>
     <string name="setting_swipe_gestures_hint">إيماءات السحب</string>
     <string name="setting_swipe_gestures_hint_description">يمكن لكل من السحب لأعلى/لأسفل/لليسار فتح أي إجراء. انقر هنا لضبطها لحالة «الموسيقى قيد التشغيل» أو «لا يوجد تشغيل». يظل السحب لليمين مخصصًا للخروج من التطبيق.</string>
     <string name="setting_screen_buttons_hint">الأزرار المصغّرة</string>
     <string name="setting_screen_buttons_hint_description">حتى ثلاثة أزرار ظاهرة، لكل منها إجراء للنقرة والضغط المطوّل. انقر هنا لضبطها لحالة «الموسيقى قيد التشغيل» أو «لا يوجد تشغيل».</string>
-    <string name="dev_screen_buttons_offset">موضع الأزرار المصغّرة</string>
-    <string name="dev_screen_buttons_offset_description">المسافة المفضلة بوحدة dp بين أسفل شاشة الساعة والأزرار المصغّرة (الافتراضي 42). لا يزال الصف يبتعد تلقائيًا عن العناوين الطويلة عند الحاجة.</string>
-    <string name="setting_screen_buttons_tilt">ميل الأزرار</string>
-    <string name="setting_screen_buttons_tilt_description">مدى اتباع الأزرار الجانبية لانحناء الشاشة. 0 = صف مستقيم؛ 100 = ارتفاع قوسي كامل مع أيقونات مائلة.</string>
     <string name="setting_screen_buttons_bg">خلفية الأزرار المصغّرة</string>
     <string name="setting_screen_buttons_opacity">شفافية الأزرار المصغّرة</string>
     <string name="setting_screen_buttons_opacity_description">شفافية مجموعة الأزرار المصغّرة بالكامل (0–100%%). حاليًا <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -494,8 +465,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="quick_panel_default_shuffle">تشغيل عشوائي</string>
     <string name="quick_panel_default_repeat">تكرار</string>
     <string name="quick_panel_default_up_next">التالي</string>
-    <string name="setting_wear_center_long_press_queue">ضغط مطوّل على الوسط لفتح قائمة الانتظار</string>
-    <string name="setting_wear_center_long_press_queue_description">اضغط مطولًا على وسط شاشة «يتم التشغيل الآن» لفتح قائمة انتظار التشغيل.</string>
     <string name="setting_wear_center_long_press">ضغط مطوّل على الوسط</string>
     <string-array name="wear_center_long_press_entries">
         <item>تغيير واجهة الساعة</item>
@@ -538,16 +507,9 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="wear_screen_theme_minimal_description">يستخدم عناصر تحكم أصغر وأقل بروزًا مع إبقاء كل إجراء مرئيًا وقابلًا للاستخدام.</string>
     <string name="wear_screen_theme_compact">مضغوط</string>
     <string name="wear_screen_theme_compact_description">يستخدم معالجة أكثر إحكامًا لعناصر التحكم دون تغيير إجراءاتك.</string>
-    <string name="wear_screen_theme_cinema">سينمائي</string>
-    <string name="wear_screen_theme_cinema_description">يخفف بروز عناصر التحكم دون تغيير الصورة.</string>
-    <string name="wear_screen_theme_vivid">زاهٍ</string>
-    <string name="wear_screen_theme_vivid_description">يستخدم عناصر تحكم أكبر وأكثر بروزًا.</string>
     <string name="wear_screen_theme_contrast">تباين عالٍ</string>
     <string name="wear_screen_theme_contrast_description">يستخدم عناصر تحكم أكبر لتسهيل القراءة.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">يستخدم عناصر تحكم مضغوطة ومعتمة قليلًا. لا يعتّم الخلفية نفسها — استخدم إعدادات الخلفية لذلك.</string>
     <string name="wear_screen_theme_hidden">مخفي</string>
-    <string name="wear_screen_theme_hidden_description">يخفي كل أيقونات التحكم تمامًا. تظل مناطق اللمس نشطة وتعمل بالكامل.</string>
     <string name="setting_wear_font">نوع الخط</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">خط التطبيق الافتراضي.</string>
@@ -591,12 +553,9 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="wear_font_condensed_medium_description">عائلة ضيقة بضربات أقوى ووضوح قراءة ممتاز.</string>
     <string name="wear_font_cursive">متصل</string>
     <string name="wear_font_cursive_description">خط زخرفي متصل.</string>
-    <string name="setting_wear_dynamic_accent">تمييز ديناميكي على الساعة</string>
-    <string name="setting_wear_dynamic_accent_description">تكييف ألوان الساعة المستندة إلى الألبوم مع صورة الغلاف الحالية. عند الإيقاف، تستخدم خيارات «لون الألبوم» لون التمييز الثابت للسمة.</string>
     <string name="setting_wear_album_art_fade">انتقال تلاشي صورة الألبوم</string>
     <string name="setting_wear_album_art_fade_description">تلاشي صورة الألبوم بسلاسة عند تغيير المقطع.</string>
     <string name="setting_wear_title_text_mode">سلوك نص العنوان</string>
-    <string name="setting_wear_title_text_mode_description">كيفية تصرف عنوان «يتم التشغيل الآن» عندما لا يتسع: يمزج «تلقائي» بين التصغير والالتفاف والتمرير؛ أما الخيارات الأخرى فتفرض سلوكًا واحدًا فقط.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>تلقائي (تصغير، ثم التفاف، ثم تمرير)</item>
         <item>تمرير (شريط متحرك)</item>
@@ -621,14 +580,10 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="setting_wear_artist_color">لون نص الفنان</string>
     <string name="setting_wear_artist_custom_color">لون مخصّص للفنان</string>
     <string name="setting_wear_artist_custom_color_description">اختر لون الفنان المستخدم مع المعالجة العادية</string>
-    <string name="setting_wear_artist_desaturated">لون فنان منخفض التشبع</string>
-    <string name="setting_wear_artist_desaturated_description">تلطيف لون نص الفنان المستند إلى الألبوم — ينطبق فقط عندما يكون \"لون نص الفنان\" مضبوطًا على «لون الألبوم»</string>
 
     <string name="setting_wear_progress_color">لون شريط التقدم</string>
     <string name="setting_wear_progress_custom_color">لون مخصّص لشريط التقدم</string>
     <string name="setting_wear_progress_custom_color_description">اختر لون التقدم والتنقل المستخدم مع المعالجة العادية</string>
-    <string name="setting_wear_progress_desaturated">لون شريط تقدم منخفض التشبع</string>
-    <string name="setting_wear_progress_desaturated_description">تلطيف لون شريط التقدم المستند إلى الألبوم — ينطبق فقط عندما يكون \"لون شريط التقدم\" مضبوطًا على «لون الألبوم»</string>
 
     <string name="setting_wear_volume_color">لون شريط مستوى الصوت</string>
     <string name="setting_wear_volume_custom_color">لون مخصّص لمستوى الصوت</string>
@@ -644,16 +599,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="setting_wear_queue_custom_color_description">اختر لون قائمة الانتظار المستخدم مع المعالجة العادية</string>
     <string name="setting_wear_shading_custom_color_description">اختر اللون الذي يلوّن تدرج التظليل</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>محايد (لون سمة ثابت)</item>
-        <item>لون الألبوم</item>
-        <item>لون مخصّص</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>كلاسيكي</item>
@@ -901,7 +846,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="setting_wear_aod_show_track_info">معلومات المقطع على العرض الدائم</string>
     <string name="setting_wear_aod_show_track_info_description">إظهار عنوان المقطع والفنان في الوضع المحيطي</string>
 
-    <string name="category_overlays_queue">الطبقات وقائمة الانتظار</string>
     <string name="category_wf_panel_shared">مظهر اللوحات المشترك</string>
     <string name="category_wf_panel_volume">لوحة مستوى الصوت</string>
     <string name="category_wf_panel_seek">لوحة التقدم والتنقل</string>
@@ -924,13 +868,10 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="setting_wear_quick_panel_source_description">اختر أزرارك المضبوطة، أو الإجراءات التي يوفرها التطبيق الذي يشغّل حاليًا.</string>
     <string name="quick_panel_open_note_title">فتح اللوحة</string>
     <string name="quick_panel_open_note_description">انقر نقرًا مزدوجًا على وسط شاشة «يتم التشغيل الآن» لفتح لوحة الإجراءات السريعة على الساعة.</string>
-    <string name="preview_current_app_action">إجراء التطبيق الحالي</string>
-    <string name="preview_notification_controls">أيقونة من إشعار الوسائط</string>
     <string name="setting_wear_queue_style">نمط قائمة الانتظار</string>
     <string name="setting_wear_quick_panel_shortcut_cover">استخدام أغلفة الاختصارات كخلفية</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">عندما يكون «نمط قائمة الانتظار» أحد أنماط الغلاف، فإن صف إجراء في اللوحة السريعة لديه غلاف اختصار تم جلبه (مقطع، قائمة تشغيل، فنان…) يملأ شارته أيضًا بتلك الصورة، كما تفعل «التالي». لا تتأثر الاختصارات التي بلا غلاف تم جلبه (أيقونة تطبيق عادية).</string>
     <string name="setting_wear_list_row_size">حجم شارة القائمة</string>
-    <string name="setting_wear_list_row_size_description">ارتفاع الصفوف كاملة العرض في قائمة الانتظار والقوائم واللوحة السريعة.</string>
     <string name="setting_wear_progress_gradient">دمج لوحة الألوان في الحلقة</string>
     <string name="setting_wear_progress_gradient_description">مع معالجة ألوان متعددة الدرجات (مكمّل، ثلاثي، متجاور، ثنائي اللون)، تتدرج الحلقة المصمتة عبر الألوان الثلاثة. أوقف هذا للحصول على حلقة بلون واحد مع إبقاء لوحة ألوان الألبوم في بقية الأماكن.</string>
     <string name="setting_wear_progress_style">نمط حلقة التقدم</string>
@@ -997,7 +938,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="setting_wear_artist_color_modifier">الدرجة اللونية للفنان</string>
     <string name="setting_wear_clock_color_modifier">الدرجة اللونية للساعة</string>
     <string name="wear_color_modifier_follow">اتباع درجة الساعة</string>
-    <string name="setting_wear_color_modifier_description">اضبط لوحة الألوان كاملة من دون تغيير طريقة اشتقاقها — يعمل مع كل معالجات الألوان</string>
     <string name="setting_wear_color_hue_shift">إزاحة اللون</string>
     <string name="setting_wear_color_hue_shift_description">يدير لوحة ألوان الألبوم حول عجلة الألوان بالدرجات (0–359). تحتفظ كل معالجة بلونها الرئيسي على درجة لون الألبوم نفسه، لذا فهذا ما يغيّرها. القيمة 0 تستخدم لون الألبوم كما هو؛ ولا تتم إزاحة لون عادي ثابت أبدًا.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1349,12 +1289,10 @@ Svartifoss — أعمدة بازلت سوداء
 
     <string name="setting_wear_idle_auto_open">فتح عند عدم تشغيل شيء</string>
     <string name="setting_wear_idle_auto_open_description">الانتقال مباشرةً إلى هذه الشاشة عند فتح تطبيق الساعة من دون تشغيل موسيقى.</string>
-    <string name="wear_idle_action_resume">استئناف آخر تطبيق</string>
     <string name="wear_idle_action_shortcuts">اختصارات قوائم التشغيل</string>
     <string name="wear_idle_action_menu">قائمة الإجراءات</string>
     <string name="wear_idle_action_search">بحث</string>
     <string name="wear_idle_action_queue">تم تشغيله مؤخرًا</string>
-    <string name="wear_idle_action_none">لا زر</string>
     <string name="wear_idle_auto_open_none">البقاء على المشغّل</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1831,9 +1769,7 @@ Svartifoss — أعمدة بازلت سوداء
 
 
     <string name="setting_screen_buttons_curve">انحناء الأزرار المصغّرة</string>
-    <string name="setting_screen_buttons_curve_description">اختر نمط انحناء الأزرار المصغّرة: مسطح، قوس، ناعم، منحني.</string>
     <string name="setting_screen_buttons_shape">شكل الأزرار المصغّرة</string>
-    <string name="setting_screen_buttons_shape_description">اختر شكل وتنسيق تخطيط الأزرار المصغّرة.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>شارة (افتراضي)</item>
         <item>دائرة</item>
@@ -1935,16 +1871,6 @@ Svartifoss — أعمدة بازلت سوداء
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>محايد</item>
-        <item>لون الألبوم</item>
-        <item>لون مخصّص</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>الغلاف كاملًا</item>
@@ -2122,9 +2048,6 @@ Svartifoss — أعمدة بازلت سوداء
 كلما جعل Vibration Center الساعة تهتز، سيعرض Svartifoss نافذة منبثقة بنص الإشعار، ما يتيح لك إلقاء نظرة سريعة على الإشعار دون مغادرة Svartifoss.</string>
     <string name="setting_notification_timeout">مهلة نافذة الإشعار المنبثقة</string>
     <string name="setting_notification_timeout_description">ستغلق نافذة الإشعار المنبثقة تلقائيًا بعد <![CDATA[<b>%1$s seconds</b>]]>. أدخل 0 لتعطيل الإغلاق التلقائي.</string>
-    <string name="app_required">تطبيق مطلوب</string>
-    <string name="vibration_center_required_description">لاستخدام هذه الميزة، ستحتاج إلى تثبيت تطبيق آخر (مجاني): Vibration Center for Wear.</string>
-    <string name="open_play_store">فتح Play Store</string>
     <string name="error_no_notification_service_support">عذرًا، يبدو أن جهازك لا يدعم خدمات الإشعارات</string>
     <string name="setting_always_select_center_action">تحديد إجراء الوسط دائمًا</string>
     <string name="setting_always_select_center_action_description">عند التفعيل، يؤدي النقر على قائمة الإجراءات دائمًا إلى تحديد الخيار الأوسط (المميز)، بغض النظر عن الخيار الذي نقرت عليه.</string>
@@ -2157,7 +2080,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="color_picker_recent">المستخدمة مؤخرًا</string>
     <string name="color_picker_copied">تم نسخ رمز اللون</string>
     <string name="color_picker_default">افتراضي</string>
-    <string name="color_picker_invalid">رمز لون غير صالح</string>
     <string name="color_picker_current">الحالي: %s</string>
 
     <string name="drawer_version_format">الإصدار %1$s</string>
@@ -2205,13 +2127,11 @@ Svartifoss — أعمدة بازلت سوداء
         <item quantity="many">%1$d اختصارًا محفوظًا · متاحًا في الإجراءات السريعة وقائمة الساعة</item>
         <item quantity="other">%1$d اختصار محفوظ · متاح في الإجراءات السريعة وقائمة الساعة</item>
     </plurals>
-    <string name="category_music_apps">تطبيقات وخدمات الموسيقى</string>
     <string name="category_apps_content">الكلمات والبيانات الوصفية</string>
     <string name="category_streaming_services">اختصارات خدمات البث</string>
     <string name="category_queue_artwork">صور قائمة الانتظار</string>
     <string name="category_system_access">صلاحيات Android والإشعارات</string>
     <string name="setting_apps_integrations">خدمات الموسيقى المدعومة</string>
-    <string name="setting_apps_integrations_description">تعمل الروابط مع YouTube Music وSpotify وDeezer وTIDAL وApple Music وAmazon Music وSoundCloud. لا يلزم الوصول إلى أي حساب.</string>
     <string name="setting_apps_integrations_none">لم يتم اكتشاف تطبيق مدعوم. لا يزال بإمكان الاختصارات الفتح في متصفح أو تطبيق متوافق آخر.</string>
     <string name="setting_apps_integrations_installed">تم اكتشاف %1$d من %2$d: %3$s</string>
     <string name="setting_streaming_open_mode">فتح روابط البث باستخدام</string>
@@ -2639,7 +2559,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="background_editor_reset_layers">إعادة تعيين</string>
     <string name="background_editor_empty">لا توجد طبقات. يظهر العمل الفني بمفرده.</string>
     <string name="background_editor_note">تُرسم الطبقة الموجودة أعلى هذه القائمة فوق كل شيء آخر؛ أما الطبقة في الأسفل فتكون الأقرب إلى العمل الفني.</string>
-    <string name="background_editor_full">يمكنك تكديس ما يصل إلى %1$d طبقات.</string>
     <string name="background_layer_kind_wash">الخلفية</string>
     <string name="background_layer_kind_shade">التظليل</string>
     <string name="background_layer_kind_floor">أرضية التمييز</string>
@@ -2650,7 +2569,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="background_layer_style_title">طبقة %1$s</string>
     <string name="background_layer_opacity">القوة</string>
     <string name="background_layer_color">اللون</string>
-    <string name="background_layer_custom_color">اختيار لون</string>
     <string name="background_layer_duplicate">تكرار</string>
     <string name="background_layer_remove">إزالة</string>
     <string name="background_layer_color_default">افتراضي</string>
@@ -3069,7 +2987,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="user_font_error_too_large">حجم ذلك الملف %1$s. يجب أن يكون الخط أصغر من %2$s حتى يصل إلى الساعة بسرعة.</string>
     <string name="user_font_error_not_a_font">ذلك الملف ليس خطًا يمكن لهذا الهاتف قراءته. تعمل TrueType وOpenType (.ttf، .otf)؛ أما خطوط الويب (.woff، .woff2) فلا تعمل.</string>
     <string name="user_font_error_unreadable">تعذرت قراءة ذلك الملف. حاول اختياره مرة أخرى، أو انسخه إلى هذا الهاتف أولًا.</string>
-    <string name="user_font_not_shareable">المظاهر التي تستخدم خطك الخاص تبقى على هذا الهاتف</string>
     <string name="setting_custom_album_art_image">الصورة المراد استخدامها</string>
     <string name="setting_custom_album_art_folder">المجلد الذي تُؤخذ منه الصور</string>
     <string name="setting_custom_album_art_none">لم يتم الاختيار بعد — اضغط للاختيار</string>
@@ -3077,7 +2994,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="custom_album_art_image_set">ستظهر تلك الصورة الآن خلف المشغّل.</string>
     <string name="custom_album_art_folder_set">سيتم رسم صورة من ذلك المجلد لكل مقطع.</string>
     <string name="custom_album_art_error">تعذر فتح ذلك. اختره مرة أخرى، أو اختر شيئًا من مساحة التخزين الخاصة بهذا الهاتف.</string>
-    <string name="custom_album_art_not_shareable">المظاهر التي تستخدم صورك الخاصة تبقى على هذا الهاتف</string>
     <string name="setting_wear_text_block_align">محاذاة النص</string>
     <string name="setting_wear_text_block_align_description">الحافة التي يصطف معها نص المقطع. «اتباع الواجهة» يحافظ على المحاذاة التي صُممت بها كل واجهة.</string>
     <string name="setting_wear_text_block_position">موضع النص</string>
@@ -3178,7 +3094,6 @@ Svartifoss — أعمدة بازلت سوداء
         <item quantity="one">%1$d تطبيقًا محددًا</item>
         <item quantity="other">%1$d التطبيقات المحددة</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">يتم عرض التطبيقات التي يمكنها فتح الرابط، بالإضافة إلى مشغلات الوسائط المثبتة.</string>
     <string name="streaming_route_automatic">تلقائي (التطبيق المكتشف)</string>
     <string name="action_symfonium_start">تشغيل الوسائط في Symfonium</string>
     <string name="action_symfonium_start_named">التشغيل في Symfonium: %1$s</string>

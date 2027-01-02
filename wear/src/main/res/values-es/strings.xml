@@ -26,7 +26,6 @@
     <string name="back_button">Atrás</string>
     <string name="turn_bezel_cw">Gira el bisel en sentido horario</string>
     <string name="turn_bezel_ccw">Gira el bisel en sentido antihorario</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">Me gusta</string>
     <string name="quick_action_shuffle">Aleatorio</string>

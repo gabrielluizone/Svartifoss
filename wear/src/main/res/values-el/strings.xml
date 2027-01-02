@@ -31,7 +31,6 @@
     <string name="back_button">Πίσω</string>
     <string name="turn_bezel_cw">Γύρισε τη στεφάνη δεξιόστροφα</string>
     <string name="turn_bezel_ccw">Γύρισε τη στεφάνη αριστερόστροφα</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">Μου αρέσει</string>
     <string name="quick_action_shuffle">Τυχαία σειρά</string>

@@ -25,7 +25,6 @@
     <string name="back_button">Înapoi</string>
     <string name="turn_bezel_cw">Rotește ramela în sensul acelor de ceasornic</string>
     <string name="turn_bezel_ccw">Rotește ramela în sens invers acelor de ceasornic</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">Îmi place</string>
     <string name="quick_action_shuffle">Redare aleatorie</string>

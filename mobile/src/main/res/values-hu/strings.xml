@@ -64,7 +64,6 @@ mint a víz a köveken.
     <string name="controls_state_playing">Zene szól</string>
     <string name="controls_state_stopped">Nincs lejátszás</string>
 
-    <string name="watch_live_preview">Élő óraelőnézet</string>
     <string name="watch_preview_description">A kiválasztott órafelület élő előnézete. A módosítások itt jelennek meg, mielőtt kipróbálná őket az órán.</string>
     <string name="watch_section_style">Lejátszó</string>
     <string name="watch_section_style_description">Válassza ki a lejátszó elrendezését, valamint a cím, idő és előrehaladás viselkedését.</string>
@@ -80,8 +79,6 @@ mint a víz a köveken.
     <string name="watch_section_panels_description">Formázza a hangerőt, tekerést, gyorspanelt és lejátszási sort; egy sor fókuszálásakor az adott felület nyílik meg az előnézetben.</string>
     <string name="watch_section_mini_buttons">Minigombok</string>
     <string name="watch_section_mini_buttons_description">Formázza az opcionális parancsikonsort. A műveletek hozzárendeléséhez koppintson alább a „Minigombok” elemre a Vezérlők részben.</string>
-    <string name="watch_overview_description">Válassza ki, mit szeretne testreszabni. Az előnézet és a mentett téma minden területen aktív marad.</string>
-    <string name="watch_back_to_overview">Vissza az óraterületekhez</string>
 
     <string name="settings_section_general">Általános</string>
     <string name="settings_section_general_description">Alkalmazástéma, kiemelőszín és frissítési beállítások.</string>
@@ -93,8 +90,6 @@ mint a víz a köveken.
     <string name="settings_section_apps_description">Dalszövegek és metaadatok, streaming parancsikonok, lejátszásisor-borítók és Android-hozzáférés.</string>
     <string name="settings_section_data">Adatok &amp; támogatás</string>
     <string name="settings_section_data_description">Készítsen biztonsági mentést a beállításokról, ellenőrizze a verziót és a diagnosztikát, vagy kérjen segítséget.</string>
-    <string name="settings_overview_description">Válasszon területet. A kapcsolódó lehetőségek együtt maradnak, miközben a keresés továbbra is közvetlenül bármely beállításhoz viheti.</string>
-    <string name="settings_back_to_overview">Vissza a beállítási területekhez</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">A Svartifoss használata</string>
@@ -157,8 +152,6 @@ mint a víz a köveken.
     <string name="action_volume_up">Hangerő növelése</string>
     <string name="volume_down">Hangerő csökkentése</string>
     <string name="group_volume_controls">Hangerővezérlők</string>
-    <string name="no_watch_detected">Nem található óra</string>
-    <string name="connection_instructions">A kapcsolat létrehozásához nyissa meg a Svartifosst az órán</string>
     <string name="playing_controls">Vezérlők lejátszás közben</string>
     <string name="stopped_controls">Vezérlők lejátszás nélkül</string>
     <string name="actions_menu">Műveletmenü</string>
@@ -248,7 +241,6 @@ Egyes ikoncsomagok tárhelyengedélyt igényelnek az alkalmazásoktól. A funkci
     <string name="swap_action">Művelet cseréje</string>
     <string name="open_actions_menu">Műveletmenü megnyitása</string>
     <string name="open_playlist_menu">Jelenlegi lejátszási lista megjelenítése</string>
-    <string name="misc_settings">Egyéb beállítások</string>
 
     <string name="category_backup">Biztonsági mentés</string>
     <string name="export_config">Konfiguráció exportálása</string>
@@ -263,8 +255,6 @@ Egyes ikoncsomagok tárhelyengedélyt igényelnek az alkalmazásoktól. A funkci
     <string name="action_restart_now">Újraindítás most</string>
 
     <string name="category_about">Névjegy</string>
-    <string name="category_music_screen">Zenei képernyő</string>
-    <string name="category_watch_screen">Óraképernyő</string>
     <string name="category_mini_buttons">Minigombok</string>
     <string name="category_screen_face">Lejátszó megjelenése</string>
     <string name="category_wf_screen_behavior">Képernyő viselkedése</string>
@@ -305,11 +295,9 @@ Egyes ikoncsomagok tárhelyengedélyt igényelnek az alkalmazásoktól. A funkci
     <string name="preview_verse_current">a most játszott sor</string>
     <string name="preview_verse_next">és az utána következő</string>
     <string name="preview_chat_today">Ma</string>
-    <string name="category_gestures">Gesztusok &amp; bevitel</string>
     <string name="category_watch_navigation">Navigáció &amp; parancsikonok</string>
     <string name="category_rotary_input">Forgó bevitel &amp; finomhangolás</string>
     <string name="category_watch_feedback">Visszajelzés &amp; kilépési viselkedés</string>
-    <string name="category_watch_display">Óraképernyő</string>
     <string name="setting_wear_keep_screen_on">Képernyő bekapcsolva tartása</string>
     <string name="setting_wear_keep_screen_on_description">Megakadályozza, hogy az óra képernyője az inaktivitási időkorlát miatt elsötétüljön, amíg egy Svartifoss-képernyő nyitva van. A csukló leengedése továbbra is elhalványítja az órát — ezt a gesztust a rendszer kezeli. Több akkumulátort fogyaszt. A dalszöveg-képernyő ettől a beállítástól függetlenül mindig bekapcsolva marad.</string>
     <string name="setting_lyrics_enabled">Dalszövegek keresése online</string>
@@ -338,7 +326,6 @@ Egyes ikoncsomagok tárhelyengedélyt igényelnek az alkalmazásoktól. A funkci
     <string name="setting_always_show_time_on_description">A pontos idő mindig megjelenik. A felső művelet ikonja nem lesz látható (az óra váltja fel), de a művelet továbbra is normálisan működik.</string>
     <string name="notification_action_stop">Leállítás</string>
     <string name="notification_action_force_stop">Kényszerített leállítás</string>
-    <string name="notification_action_themes">Témák</string>
     <string name="notification_up_next">Következő szám: %1$s</string>
     <string name="error_notification_access">Nincs értesítés-hozzáférés. Ellenőrizze a telefont.</string>
     <string name="error_notifications">Hibaértesítések</string>
@@ -370,15 +357,12 @@ Koppintson a \"Beállítások megnyitása\" lehetőségre, majd kapcsolja be a S
     <string name="no_watch_app_title">Telepítse a Svartifosst az órára</string>
     <string name="no_watch_app_description">A Svartifoss nem találta az óraalkalmazását a párosított Wear OS-órán. A telefonos és óraalkalmazás együtt működik — az óraalkalmazás nélkül a csuklóról történő lejátszásvezérlés nem működik.\n\nA Google Play automatikusan telepíti az óraalkalmazást – ez néhány percet vehet igénybe. Ha nem jelent meg, koppintson alább a Svartifoss megnyitásához az óra Play Áruházában.</string>
     <string name="no_watch_app_button">Megnyitás az órán</string>
-    <string name="required_permission">Szükséges engedély</string>
     <string name="setting_pause_on_swipe_exit">Lejátszás szüneteltetése húzásos kilépéskor</string>
     <string name="setting_pause_on_swipe_exit_description">Automatikusan szünetelteti a lejátszást, amikor balra húzással kilép a Svartifossból az órán.
 
 A bekapcsológombbal történő kilépést ez nem érinti, és soha nem okoz automatikus szünetet.</string>
     <string name="setting_rotating_crown_off_period">Forgó bevitel képernyő-bekapcsolási késleltetése</string>
     <string name="setting_rotating_crown_off_period_description">A forgó beviteli eszközök (például forgatható koronák) egyes készülékeken túlérzékenyek lehetnek. A véletlen hangerőváltoztatás elkerülésére a forgó bevitel a képernyő bekapcsolása után <![CDATA[<b>%1$s ezredmásodpercig</b>]]> letiltva marad.</string>
-    <string name="setting_rotary_seek">Tekerés forgatható koronával</string>
-    <string name="setting_rotary_seek_description">Bekapcsolva a korona forgatása a hangerő módosítása helyett az aktuális számban teker. A hangerő továbbra is módosítható képernyőn lévő vagy fizikai gombokkal.</string>
     <string name="setting_wear_rotary_action">Forgatható korona / lünetta</string>
     <string name="wear_rotary_action_volume">Hangerő módosítása</string>
     <string name="wear_rotary_action_seek">Tekerés a számban</string>
@@ -392,7 +376,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="setting_haptic_feedback">Haptikus visszajelzés</string>
     <string name="setting_haptic_feedback_description">Az óra rezegjen gombnyomáskor.</string>
     <string name="setting_auto_start">Svartifoss automatikus megnyitása</string>
-    <string name="setting_auto_start_description">A Svartifoss automatikus megnyitása az órán, amikor a telefonon elindul a zenelejátszás.</string>
     <string name="setting_auto_start_apps_blacklist">Automatikusan indítható alkalmazások</string>
     <string name="setting_auto_start_apps_blacklist_description">Azon médiaalkalmazások listája, amelyek automatikusan elindíthatják a Svartifosst</string>
     <string name="setting_dim_album_art">Lejátszó árnyékolása</string>
@@ -401,8 +384,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="setting_album_art_style_description">Válassza ki, hogyan nézzen ki a Most játszott háttér az órán.</string>
     <string name="setting_album_art_blur_radius">Elmosás intenzitása</string>
     <string name="setting_album_art_blur_radius_description">A teljes képernyős elmosás erőssége, amikor a kiválasztott háttér elmosást használ. Jelenleg <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Sötétítés erőssége</string>
-    <string name="setting_album_art_dim_strength_description">Mennyire sötétüljön el az albumborító a szöveg olvashatósága érdekében. Jelenleg <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Árnyékolási stílus</string>
     <string name="setting_player_shading_intensity">Árnyékolás intenzitása</string>
     <string name="setting_player_shading_intensity_description">Mennyire sötétítse az árnyékolás a hátteret. A 100%% teljes erősség; nagyobb kontraszthoz növelje (legfeljebb 150%%). Jelenleg <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -413,11 +394,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="reset_appearance_confirm_message">Az óralap megjelenési beállításai visszaállnak alapértékre. A viselkedési beállítások és más óralapok nem változnak.</string>
     <string name="reset_appearance_confirm_button">Visszaállítás</string>
     <string name="reset_appearance_done">Elrendezés visszaállítva alapértékre</string>
-    <string name="setting_reset_all_faces">Minden óralap visszaállítása alapértelmezettre</string>
-    <string name="setting_reset_all_faces_description">Minden beépített óralap megjelenésének visszaállítása az eredeti alapértékekre</string>
-    <string name="reset_all_faces_confirm_title">Visszaállítja az összes óralapot?</string>
-    <string name="reset_all_faces_confirm_message">Minden beépített óralap megjelenése visszaáll az eredeti alapértékekre, és minden aktív egyéni téma kikapcsol. A mentett egyéni témák, viselkedési beállítások és a kiválasztott óralap megmaradnak.</string>
-    <string name="reset_all_faces_confirm_button">Összes visszaállítása</string>
     <string name="reset_all_faces_done">Minden óralap visszaállítva alapértékre</string>
     <string name="face_reset_migration_title">Frissítse az óra megjelenését</string>
     <string name="setting_player_shading_color">Árnyékolás színe</string>
@@ -467,15 +443,10 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="setting_rotary_deadzone">Forgó vezérlés holtzónája</string>
     <string name="setting_rotary_deadzone_description">A korona minimális mozgása, mielőtt a hangerő- vagy tekerésváltozás érvénybe lép. Segít megelőzni a véletlen módosításokat. Jelenleg <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Wear-élmény</string>
     <string name="setting_swipe_gestures_hint">Húzási gesztusok</string>
     <string name="setting_swipe_gestures_hint_description">A felfelé/lefelé/balra húzás mindegyike bármilyen műveletet megnyithat. Koppintson ide a Zene szól vagy Nincs lejátszás állapothoz való beállításhoz. A jobbra húzás továbbra is az alkalmazásból való kilépésre van fenntartva.</string>
     <string name="setting_screen_buttons_hint">Minigombok</string>
     <string name="setting_screen_buttons_hint_description">Legfeljebb három látható gomb, mindegyik koppintási és hosszú nyomási művelettel. Koppintson ide a Zene szól vagy Nincs lejátszás állapothoz való beállításhoz.</string>
-    <string name="dev_screen_buttons_offset">Minigombok helyzete</string>
-    <string name="dev_screen_buttons_offset_description">A kívánt távolság dp-ben az óraképernyő alja és a minigombok között (alapértelmezett: 42). A sor továbbra is automatikusan elmozdul a hosszú címektől.</string>
-    <string name="setting_screen_buttons_tilt">Gombok dőlése</string>
-    <string name="setting_screen_buttons_tilt_description">Mennyire kövessék az oldalsó gombok a képernyő ívét. 0 = egyenes sor; 100 = teljes ív, döntött ikonokkal.</string>
     <string name="setting_screen_buttons_bg">Minigombok háttere</string>
     <string name="setting_screen_buttons_opacity">Minigombok átlátszatlansága</string>
     <string name="setting_screen_buttons_opacity_description">A teljes minigombcsoport átlátszatlansága (0–100%%). Jelenleg <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -490,8 +461,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="quick_panel_default_shuffle">Véletlen sorrend</string>
     <string name="quick_panel_default_repeat">Ismétlés</string>
     <string name="quick_panel_default_up_next">Következik</string>
-    <string name="setting_wear_center_long_press_queue">Hosszú nyomás középen a lejátszási sorhoz</string>
-    <string name="setting_wear_center_long_press_queue_description">A Most játszott képernyő közepének hosszú nyomásával nyissa meg a lejátszási sort.</string>
     <string name="setting_wear_center_long_press">Hosszú nyomás középen</string>
     <string-array name="wear_center_long_press_entries">
         <item>Óralap váltása</item>
@@ -534,16 +503,9 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="wear_screen_theme_minimal_description">Kisebb, visszafogottabb vezérlőket használ úgy, hogy minden művelet látható és használható marad.</string>
     <string name="wear_screen_theme_compact">Kompakt</string>
     <string name="wear_screen_theme_compact_description">Szorosabb vezérlőmegjelenést használ a műveletek megváltoztatása nélkül.</string>
-    <string name="wear_screen_theme_cinema">Mozi</string>
-    <string name="wear_screen_theme_cinema_description">Lágyítja a vezérlőket a borító megváltoztatása nélkül.</string>
-    <string name="wear_screen_theme_vivid">Élénk</string>
-    <string name="wear_screen_theme_vivid_description">Nagyobb, hangsúlyosabb vezérlőket használ.</string>
     <string name="wear_screen_theme_contrast">Nagy kontraszt</string>
     <string name="wear_screen_theme_contrast_description">Nagyobb vezérlőket használ a könnyebb olvashatóságért.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Kompakt, kissé elhalványított vezérlőket használ. Magát a hátteret nem sötétíti — ehhez használja a háttérbeállításokat.</string>
     <string name="wear_screen_theme_hidden">Rejtett</string>
-    <string name="wear_screen_theme_hidden_description">Teljesen elrejti az összes vezérlőikont. Az érintési célterületek aktívak és teljesen működőképesek maradnak.</string>
     <string name="setting_wear_font">Betűtípus</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Az alkalmazás alapértelmezett betűtípusa.</string>
@@ -587,12 +549,9 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="wear_font_condensed_medium_description">Keskeny család erősebb vonásokkal és kiváló olvashatósággal.</string>
     <string name="wear_font_cursive">Kézírásos</string>
     <string name="wear_font_cursive_description">Dekoratív kézírásos betűtípus.</string>
-    <string name="setting_wear_dynamic_accent">Dinamikus kiemelés az órán</string>
-    <string name="setting_wear_dynamic_accent_description">Az albumalapú óraszínek igazítása az aktuális borítóhoz. Kikapcsolva az Album szín választások a téma statikus kiemelését használják.</string>
     <string name="setting_wear_album_art_fade">Albumborító áttűnés</string>
     <string name="setting_wear_album_art_fade_description">Az albumborító finom áttűnése számváltáskor.</string>
     <string name="setting_wear_title_text_mode">Címszöveg viselkedése</string>
-    <string name="setting_wear_title_text_mode_description">Hogyan viselkedik a Most játszott cím, ha nem fér el: az Automatikus a kicsinyítést, tördelést és görgetést vegyíti; a többi lehetőség kizárólag egy viselkedést használ.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Automatikus (kicsinyítés, majd tördelés, majd görgetés)</item>
         <item>Görgetés (marquee)</item>
@@ -617,14 +576,10 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="setting_wear_artist_color">Előadószöveg színe</string>
     <string name="setting_wear_artist_custom_color">Egyéni előadószín</string>
     <string name="setting_wear_artist_custom_color_description">Válassza ki a Normál kezelésnél használt előadószínt</string>
-    <string name="setting_wear_artist_desaturated">Telítetlen előadószín</string>
-    <string name="setting_wear_artist_desaturated_description">Az albumalapú előadószöveg színének lágyítása — csak akkor érvényes, ha az \"Előadószöveg színe\" Album színre van állítva</string>
 
     <string name="setting_wear_progress_color">Folyamatjelző színe</string>
     <string name="setting_wear_progress_custom_color">Egyéni folyamatjelző-szín</string>
     <string name="setting_wear_progress_custom_color_description">Válassza ki a Normál kezelésnél használt előrehaladási és tekerési színt</string>
-    <string name="setting_wear_progress_desaturated">Telítetlen folyamatjelző-szín</string>
-    <string name="setting_wear_progress_desaturated_description">Az albumalapú folyamatjelző-szín lágyítása — csak akkor érvényes, ha a \"Folyamatjelző színe\" Album színre van állítva</string>
 
     <string name="setting_wear_volume_color">Hangerősáv színe</string>
     <string name="setting_wear_volume_custom_color">Egyéni hangerőszín</string>
@@ -640,16 +595,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="setting_wear_queue_custom_color_description">Válassza ki a Normál kezelésnél használt lejátszásisor-színt</string>
     <string name="setting_wear_shading_custom_color_description">Válassza ki az árnyékolási színátmenetet színező színt</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Semleges (statikus témaszín)</item>
-        <item>Album színe</item>
-        <item>Egyéni szín</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Klasszikus</item>
@@ -897,7 +842,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="setting_wear_aod_show_track_info">Száminformáció a mindig bekapcsolt kijelzőn</string>
     <string name="setting_wear_aod_show_track_info_description">A szám címének és előadójának megjelenítése ambient módban</string>
 
-    <string name="category_overlays_queue">Átfedések &amp; lejátszási sor</string>
     <string name="category_wf_panel_shared">Megosztott panelmegjelenés</string>
     <string name="category_wf_panel_volume">Hangerőpanel</string>
     <string name="category_wf_panel_seek">Előrehaladás &amp; tekerés panel</string>
@@ -920,13 +864,10 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="setting_wear_quick_panel_source_description">Válassza a beállított gombjait vagy a jelenleg lejátszó alkalmazás által biztosított műveleteket.</string>
     <string name="quick_panel_open_note_title">Panel megnyitása</string>
     <string name="quick_panel_open_note_description">A gyorsműveletek panel megnyitásához az órán koppintson duplán a Most játszott képernyő közepére.</string>
-    <string name="preview_current_app_action">Jelenlegi alkalmazás művelete</string>
-    <string name="preview_notification_controls">Ikon a médiaértesítésből</string>
     <string name="setting_wear_queue_style">Lejátszásisor-stílus</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Parancsikon-borítók használata háttérként</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Ha a Lejátszásisor-stílus Borító változat, a letöltött parancsikon-borítóval (szám, lejátszási lista, előadó…) rendelkező gyorspanel műveletsora is ezzel a képpel tölti ki a kapszuláját, akárcsak a Következik. A letöltött borító nélküli parancsikonokat (egyszerű alkalmazásikonnal) ez nem érinti.</string>
     <string name="setting_wear_list_row_size">Lista kapszulamérete</string>
-    <string name="setting_wear_list_row_size_description">A teljes szélességű sorok magassága a lejátszási sorban, menükben és gyorspanelen.</string>
     <string name="setting_wear_progress_gradient">Paletta beleolvasztása a gyűrűbe</string>
     <string name="setting_wear_progress_gradient_description">Többárnyalatú színkezelésnél (Komplementer, Triádikus, Analóg, Duotone) a tömör gyűrű mindhárom színen végighalványul. Kapcsolja ki egyszínű gyűrűhöz úgy, hogy az albumpaletta mindenhol máshol megmaradjon.</string>
     <string name="setting_wear_progress_style">Előrehaladási gyűrű stílusa</string>
@@ -993,7 +934,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="setting_wear_artist_color_modifier">Előadó tónusa</string>
     <string name="setting_wear_clock_color_modifier">Óra tónusa</string>
     <string name="wear_color_modifier_follow">Az óra tónusát követi</string>
-    <string name="setting_wear_color_modifier_description">A teljes paletta módosítása a származtatási mód megváltoztatása nélkül — minden színkezeléssel működik</string>
     <string name="setting_wear_color_hue_shift">Színeltolás</string>
     <string name="setting_wear_color_hue_shift_description">Az albumpalettát a színkörön forgatja fokokban (0–359). Minden kezelés az album saját színárnyalatán tartja a főszínt, ezért ezzel változtatható. A 0 változatlanul használja az albumszínt; a rögzített Normál szín soha nem tolódik el.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1345,12 +1285,10 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
 
     <string name="setting_wear_idle_auto_open">Megnyitás, amikor semmi sem szól</string>
     <string name="setting_wear_idle_auto_open_description">Közvetlenül erre a képernyőre ugrik, amikor zenelejátszás nélkül nyitja meg az óraalkalmazást.</string>
-    <string name="wear_idle_action_resume">Utolsó alkalmazás folytatása</string>
     <string name="wear_idle_action_shortcuts">Lejátszásilista-parancsikonok</string>
     <string name="wear_idle_action_menu">Műveletmenü</string>
     <string name="wear_idle_action_search">Keresés</string>
     <string name="wear_idle_action_queue">Legutóbb lejátszott</string>
-    <string name="wear_idle_action_none">Nincs gomb</string>
     <string name="wear_idle_auto_open_none">Maradjon a lejátszóban</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1827,9 +1765,7 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
 
 
     <string name="setting_screen_buttons_curve">Minigombok íve</string>
-    <string name="setting_screen_buttons_curve_description">Válassza ki a minigombok görbületi stílusát: lapos, íves, lágy, hajlított.</string>
     <string name="setting_screen_buttons_shape">Minigombok alakja</string>
-    <string name="setting_screen_buttons_shape_description">Válassza ki a minigombok alakját és elrendezési formátumát.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Kapszula (alapértelmezett)</item>
         <item>Kör</item>
@@ -1931,16 +1867,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Semleges</item>
-        <item>Album színe</item>
-        <item>Egyéni szín</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Teljes borító</item>
@@ -2118,9 +2044,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
 Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban megjeleníti az értesítés szövegét, így gyorsan rápillanthat anélkül, hogy elhagyná a Svartifosst.</string>
     <string name="setting_notification_timeout">Értesítési felugró ablak időkorlátja</string>
     <string name="setting_notification_timeout_description">Az értesítési felugró ablak <![CDATA[<b>%1$s másodperc</b>]]> után automatikusan bezárul. Az automatikus bezárás kikapcsolásához adjon meg 0-t.</string>
-    <string name="app_required">Szükséges alkalmazás</string>
-    <string name="vibration_center_required_description">A funkció használatához telepítenie kell egy másik (ingyenes) alkalmazást: Vibration Center for Wear.</string>
-    <string name="open_play_store">Play Áruház megnyitása</string>
     <string name="error_no_notification_service_support">Sajnáljuk, az eszköze úgy tűnik, nem támogatja az értesítési szolgáltatásokat</string>
     <string name="setting_always_select_center_action">Mindig a középső művelet kiválasztása</string>
     <string name="setting_always_select_center_action_description">Bekapcsolva a műveletlistára koppintás mindig a középső (kiemelt) lehetőséget választja ki, függetlenül attól, melyikre koppintott.</string>
@@ -2153,7 +2076,6 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
     <string name="color_picker_recent">Nemrég használt</string>
     <string name="color_picker_copied">Színkód másolva</string>
     <string name="color_picker_default">Alapértelmezett</string>
-    <string name="color_picker_invalid">Érvénytelen színkód</string>
     <string name="color_picker_current">Jelenlegi: %s</string>
 
     <string name="drawer_version_format">Verzió: %1$s</string>
@@ -2197,13 +2119,11 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
         <item quantity="one">%1$d mentett parancsikon · Elérhető a Gyorsműveletekben és az óra menüjében</item>
         <item quantity="other">%1$d mentett parancsikon · Elérhető a Gyorsműveletekben és az óra menüjében</item>
     </plurals>
-    <string name="category_music_apps">Zenealkalmazások &amp; szolgáltatások</string>
     <string name="category_apps_content">Dalszövegek &amp; metaadatok</string>
     <string name="category_streaming_services">Streaming parancsikonok</string>
     <string name="category_queue_artwork">Lejátszásisor-képek</string>
     <string name="category_system_access">Android-hozzáférés &amp; értesítések</string>
     <string name="setting_apps_integrations">Támogatott zenei szolgáltatások</string>
-    <string name="setting_apps_integrations_description">A hivatkozások működnek a YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music és SoundCloud szolgáltatásokkal. Nincs szükség fiókhozzáférésre.</string>
     <string name="setting_apps_integrations_none">Nem található támogatott alkalmazás. A parancsikonok böngészőben vagy más kompatibilis alkalmazásban továbbra is megnyithatók.</string>
     <string name="setting_apps_integrations_installed">%1$d / %2$d észlelve: %3$s</string>
     <string name="setting_streaming_open_mode">Streaming hivatkozások megnyitása ezzel</string>
@@ -2623,7 +2543,6 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
     <string name="background_editor_reset_layers">Visszaállítás</string>
     <string name="background_editor_empty">Nincsenek rétegek. A borítókép önmagában jelenik meg.</string>
     <string name="background_editor_note">A lista tetején lévő réteg minden más fölé kerül; az alul lévő van a legközelebb a borítóképhez.</string>
-    <string name="background_editor_full">Legfeljebb %1$d réteg helyezhető egymásra.</string>
     <string name="background_layer_kind_wash">Háttér</string>
     <string name="background_layer_kind_shade">Árnyékolás</string>
     <string name="background_layer_kind_floor">Kiemelési alap</string>
@@ -2634,7 +2553,6 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
     <string name="background_layer_style_title">%1$s réteg</string>
     <string name="background_layer_opacity">Erősség</string>
     <string name="background_layer_color">Szín</string>
-    <string name="background_layer_custom_color">Szín kiválasztása</string>
     <string name="background_layer_duplicate">Másolat készítése</string>
     <string name="background_layer_remove">Eltávolítás</string>
     <string name="background_layer_color_default">Alapértelmezett</string>
@@ -3053,7 +2971,6 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
     <string name="user_font_error_too_large">A fájl mérete %1$s. A betűtípusnak %2$s alatt kell lennie, hogy gyorsan eljusson az órára.</string>
     <string name="user_font_error_not_a_font">Ez a fájl nem olyan betűtípus, amelyet ez a telefon olvasni tud. A TrueType és OpenType (.ttf, .otf) működik; a webes betűtípusok (.woff, .woff2) nem.</string>
     <string name="user_font_error_unreadable">A fájl nem olvasható. Próbáld meg újra kiválasztani, vagy előbb másold erre a telefonra.</string>
-    <string name="user_font_not_shareable">A saját betűtípusodat használó témák ezen a telefonon maradnak</string>
     <string name="setting_custom_album_art_image">Használandó kép</string>
     <string name="setting_custom_album_art_folder">Forrásmappa</string>
     <string name="setting_custom_album_art_none">Még nincs kiválasztva — koppints a kiválasztáshoz</string>
@@ -3061,7 +2978,6 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
     <string name="custom_album_art_image_set">Ez a kép mostantól a lejátszó mögött jelenik meg.</string>
     <string name="custom_album_art_folder_set">Minden számhoz egy kép lesz kiválasztva ebből a mappából.</string>
     <string name="custom_album_art_error">Nem sikerült megnyitni. Válaszd ki újra, vagy válassz valamit a telefon saját tárhelyéről.</string>
-    <string name="custom_album_art_not_shareable">A saját képeidet használó témák ezen a telefonon maradnak</string>
     <string name="setting_wear_text_block_align">Szöveg igazítása</string>
     <string name="setting_wear_text_block_align_description">Az a szél, amelyhez a szám szövege igazodik. A „Számlap követése” megtartja azt az igazítást, amelyre az adott számlapot tervezték.</string>
     <string name="setting_wear_text_block_position">Szöveg pozíciója</string>
@@ -3162,7 +3078,6 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
         <item quantity="one">A %1$d szolgáltatás egy kiválasztott alkalmazást használ</item>
         <item quantity="other">A %1$d szolgáltatások kiválasztott alkalmazásokat használnak</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Megjelennek azok az alkalmazások, amelyek képesek megnyitni a hivatkozást, valamint a telepített médialejátszók.</string>
     <string name="streaming_route_automatic">Automatikus (észlelt alkalmazás)</string>
     <string name="action_symfonium_start">Média indítása a Symfoniumban</string>
     <string name="action_symfonium_start_named">Indítás a Symfoniumban: %1$s</string>

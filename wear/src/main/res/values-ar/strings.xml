@@ -31,7 +31,6 @@
     <string name="back_button">رجوع</string>
     <string name="turn_bezel_cw">أدر الإطار باتجاه عقارب الساعة</string>
     <string name="turn_bezel_ccw">أدر الإطار عكس اتجاه عقارب الساعة</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">إعجاب</string>
     <string name="quick_action_shuffle">تشغيل عشوائي</string>

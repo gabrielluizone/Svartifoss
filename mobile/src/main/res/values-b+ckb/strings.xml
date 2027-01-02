@@ -81,7 +81,6 @@
     <string name="background_editor_reset_layers">گەڕاندنەوە بۆ بنەڕەت</string>
     <string name="background_editor_empty">هیچ چینێک نییە. وێنەی هونەری بە تەنها پیشان دەدرێت.</string>
     <string name="background_editor_note">چینی سەرەوەی ئەم لیستە لەسەر هەموو شتێکی تر دەکێشرێت؛ چینی خوارەوە نزیکترینە بە وێنەی هونەری.</string>
-    <string name="background_editor_full">دەتوانیت تا %1$d چین لەسەر یەک دابنێیت.</string>
     <string name="background_layer_kind_wash">پاشبنەما</string>
     <string name="background_layer_kind_shade">سێبەرکردن</string>
     <string name="background_layer_kind_floor">بنکەی Accent</string>
@@ -92,7 +91,6 @@
     <string name="background_layer_style_title">چینی %1$s</string>
     <string name="background_layer_opacity">هێز</string>
     <string name="background_layer_color">ڕەنگ</string>
-    <string name="background_layer_custom_color">ڕەنگێک هەڵبژێرە</string>
     <string name="background_layer_duplicate">کۆپی بکە</string>
     <string name="background_layer_remove">لابردن</string>
     <string name="background_layer_color_default">بنەڕەتی</string>
@@ -511,7 +509,6 @@
     <string name="user_font_error_too_large">ئەو فایلە %1$s ـە. فۆنت دەبێت لە %2$s بچووکتر بێت بۆ ئەوەی بە خێرایی بگاتە کاتژمێر.</string>
     <string name="user_font_error_not_a_font">ئەو فایلە فۆنتێک نییە کە ئەم مۆبایلە بتوانێت بیخوێنێتەوە. TrueType و OpenType (.ttf, .otf) کاردەکەن؛ web fonts (.woff, .woff2) کارناکەن.</string>
     <string name="user_font_error_unreadable">نەتوانرا ئەو فایلە بخوێندرێتەوە. دووبارە هەڵیبژێرە یان سەرەتا بیگوازەوە بۆ ئەم مۆبایلە.</string>
-    <string name="user_font_not_shareable">ڕووکارەکانی بەکارهێنەری فۆنتی خۆت تەنها لەم مۆبایلە دەمێننەوە</string>
     <string name="setting_custom_album_art_image">وێنەی بەکارهێنان</string>
     <string name="setting_custom_album_art_folder">بوخچەی وێنەکان</string>
     <string name="setting_custom_album_art_none">هێشتا هەڵنەبژێردراوە — بۆ هەڵبژاردن تاپ بکە</string>
@@ -519,7 +516,6 @@
     <string name="custom_album_art_image_set">ئەو وێنەیە لە ئێستاوە لە پشت پڵەیەر دەبێت.</string>
     <string name="custom_album_art_folder_set">لەو بوخچەیە وێنەیەک بۆ هەر تراکێک دەکێشرێت.</string>
     <string name="custom_album_art_error">نەتوانرا بکرێتەوە. دووبارە هەڵیبژێرە، یان شتێک لە بیرگەی خودی ئەم مۆبایلە هەڵبژێرە.</string>
-    <string name="custom_album_art_not_shareable">ڕووکارەکانی بەکارهێنەری وێنەکانی خۆت تەنها لەم مۆبایلە دەمێننەوە</string>
     <string name="setting_wear_text_block_align">ڕێکخستنی دەق</string>
     <string name="setting_wear_text_block_align_description">دەقی تراک لەگەڵ کام لێوار ڕێکدەخرێت. Follow face ڕێکخستنی هەر ڕووێک کە بۆی دیزاین کراوە دەپارێزێت.</string>
     <string name="setting_wear_text_block_position">شوێنی دەق</string>
@@ -576,7 +572,6 @@
     <string name="controls_header">کۆنترۆڵەکان</string>
     <string name="controls_state_playing">مۆسیقا پخش دەبێت</string>
     <string name="controls_state_stopped">پخش نییە</string>
-    <string name="watch_live_preview">پێشبینینی ڕاستەوخۆی کاتژمێر</string>
     <string name="watch_preview_description">پێشبینینی ڕاستەوخۆی ڕووکاری هەڵبژێردراوی کاتژمێر. گۆڕانکارییەکان پێش تاقیکردنەوەیان لەسەر کاتژمێر لێرە دەردەکەون.</string>
     <string name="watch_preview_expand">پێشبینینێکی گەورەتر بکەرەوە</string>
     <string name="watch_preview_fullscreen_dismiss">بۆ داخستن لە هەر شوێنێک بدە</string>
@@ -594,8 +589,6 @@
     <string name="watch_section_panels_description">شێوازی دەنگ، seek، quick panel و queue دابنێ؛ فوکەسکردن لەسەر ڕیزێک ئەو ڕووکارە لە پێشبینین دەکاتەوە.</string>
     <string name="watch_section_mini_buttons">دوگمە بچووکەکان</string>
     <string name="watch_section_mini_buttons_description">شێوازی ڕیزی shortcut ـی ئارەزوومەندانە دابنێ. بۆ دیاریکردنی کردارەکانی لە Controls، لە خوارەوە لە “دوگمە بچووکەکان” بدە.</string>
-    <string name="watch_overview_description">هەڵبژێرە چی دەتەوێت بەدڵی خۆت ڕێکی بخەیت. پێشبینین و ڕووکاری پاشەکەوتکراو لە هەموو بەشەکاندا چالاک دەمێننەوە.</string>
-    <string name="watch_back_to_overview">گەڕانەوە بۆ بەشەکانی کاتژمێر</string>
     <string name="settings_section_general">گشتی</string>
     <string name="settings_section_general_description">ڕووکاری ئەپ، ڕەنگی accent و هەڵبژاردەکانی نوێکردنەوە.</string>
     <string name="settings_section_watch">ڕەفتار</string>
@@ -606,8 +599,6 @@
     <string name="settings_section_apps_description">دەقی گۆرانی و metadata بدۆزەوە، shortcut ـەکانی streaming، وێنەی queue و دەستگەیشتنی Android.</string>
     <string name="settings_section_data">داتا و پشتگیری</string>
     <string name="settings_section_data_description">ڕێکخستنەکەت backup بکە، وەشان بپشکنە، پشکنین بکە یان یارمەتی وەربگرە.</string>
-    <string name="settings_overview_description">بەشێک هەڵبژێرە. هەڵبژاردە پەیوەندیدارەکان لەیەک شوێن دەمێننەوە، و گەڕان هەروا دەتوانێت ڕاستەوخۆ بباتت بۆ هەر ڕێکخستنێک.</string>
-    <string name="settings_back_to_overview">گەڕانەوە بۆ بەشەکانی ڕێکخستن</string>
     <string name="tutorial_header">چۆنیەتی بەکارهێنانی Svartifoss</string>
     <string name="tutorial_intro">Svartifoss کاتژمێرەکەت دەکاتە کۆنترۆڵێکی دوور بۆ ئەو مۆسیقایەی لە مۆبایلەکەت پخش دەبێت. ئەمانە هەموو ئەو شتانەن کە دەتوانیت لە مەچەکتەوە بیکەیت.</string>
     <string name="tutorial_taps_title">لە ناوچەکانی شاشە بدە</string>
@@ -658,8 +649,6 @@
     <string name="action_volume_up">دەنگ زیاد بکە</string>
     <string name="volume_down">دەنگ کەم بکە</string>
     <string name="group_volume_controls">کۆنترۆڵەکانی دەنگ</string>
-    <string name="no_watch_detected">کاتژمێر نەدۆزرایەوە</string>
-    <string name="connection_instructions">بۆ دەستپێکردنی پەیوەندی Svartifoss لەسەر کاتژمێر بکەرەوە</string>
     <string name="playing_controls">کۆنترۆڵەکان لە کاتی پخشدا</string>
     <string name="stopped_controls">کۆنترۆڵەکان لە دۆخی بێ پخشدا</string>
     <string name="actions_menu">مێنیوی کردارەکان</string>
@@ -740,7 +729,6 @@
     <string name="swap_action">کردار بگۆڕە</string>
     <string name="open_actions_menu">مێنیوی کردارەکان بکەرەوە</string>
     <string name="open_playlist_menu">playlist ـی ئێستا پیشان بدە</string>
-    <string name="misc_settings">ڕێکخستنە جۆراوجۆرەکان</string>
     <string name="category_backup">Backup</string>
     <string name="export_config">Backup هەناردە بکە</string>
     <string name="export_config_description">هەڵبژێرە چی تێدا بێت — دوگمەکان، shortcut ـەکان، ئایکۆنەکان، ڕەنگەکان، ڕووکارەکان و داتای تری ئەپ</string>
@@ -753,8 +741,6 @@
     <string name="import_config_failed">نەتوانرا backup هاوردە بکرێت — لەوانەیە فایلەکە نادروست بێت یان لە وەشانێکی ناگونجاو بێت</string>
     <string name="action_restart_now">ئێستا دووبارە دەستپێبکە</string>
     <string name="category_about">دەربارە</string>
-    <string name="category_music_screen">شاشەی مۆسیقا</string>
-    <string name="category_watch_screen">شاشەی کاتژمێر</string>
     <string name="category_mini_buttons">دوگمە بچووکەکان</string>
     <string name="category_screen_face">دەرکەوتنی player</string>
     <string name="category_wf_screen_behavior">ڕەفتاری شاشە</string>
@@ -792,11 +778,9 @@
     <string name="preview_verse_current">دێڕی ئێستا پخش دەبێت</string>
     <string name="preview_verse_next">و ئەوەی دوای ئەو</string>
     <string name="preview_chat_today">ئەمڕۆ</string>
-    <string name="category_gestures">Gesture و input</string>
     <string name="category_watch_navigation">گەڕان و shortcut ـەکان</string>
     <string name="category_rotary_input">Rotary input و ڕێکخستن</string>
     <string name="category_watch_feedback">Feedback و ڕەفتاری دەرچوون</string>
-    <string name="category_watch_display">شاشەی کاتژمێر</string>
     <string name="setting_wear_keep_screen_on">شاشە هەڵگیرساو بهێڵەوە</string>
     <string name="setting_wear_keep_screen_on_description">کاتێک شاشەی Svartifoss کراوەتەوە، ڕێگری لە تاریکبوونی شاشەی کاتژمێر دوای timeout ـی بێکاری دەکات. نزمکردنەوەی مەچەکەت هێشتا کاتژمێر کاڵ دەکات \u2014 ئەو gesture ـە هی سیستەمە. باتری زیاتر بەکاردەهێنێت. شاشەی دەقی گۆرانی بێگوێدان بەو ڕێکخستنە هەمیشە چالاک دەمێنێتەوە.</string>
     <string name="setting_lyrics_enabled">دەقی گۆرانی ئۆنلاین بدۆزەوە</string>
@@ -821,7 +805,6 @@
     <string name="setting_always_show_time_on_description">کاتی ئێستا هەمیشە پیشان دەدرێت. ئایکۆنی کردار لە سەرەوە دیار نابێت (کاتژمێر جێگای دەگرێتەوە)، بەڵام کردارەکە هەر ئاسایی کار دەکات.</string>
     <string name="notification_action_stop">بوەستێنە</string>
     <string name="notification_action_force_stop">بەزۆر بوەستێنە</string>
-    <string name="notification_action_themes">theme ـەکان</string>
     <string name="notification_up_next">تراکی داهاتوو: %1$s</string>
     <string name="error_notification_access">دەستگەیشتنی ئاگادارکردنەوە نییە. مۆبایل بپشکنە.</string>
     <string name="error_notifications">ئاگادارکردنەوەکانی هەڵە</string>
@@ -843,13 +826,10 @@
     <string name="no_watch_app_title">Svartifoss لەسەر کاتژمێرەکەت دابمەزرێنە</string>
     <string name="no_watch_app_description">Svartifoss نەیتوانی ئەپی کاتژمێری خۆی لەسەر کاتژمێری Wear OS ـی هاوتاکراو بدۆزێتەوە. ئەپی مۆبایل و کاتژمێر پێکەوە کار دەکەن — بێ ئەپی کاتژمێر، کۆنترۆڵکردنی پخش لە مەچەکەت کار ناکات.\n\nGoogle Play بە شێوەی خۆکار ئەپی کاتژمێر دادەمەزرێنێت — لەوانەیە چەند خولەکێک بخایەنێت. ئەگەر دەرنەکەوت، لە خوارەوە دەست لێبدە بۆ کردنەوەی Svartifoss لە Play Store لەسەر کاتژمێرەکەت.</string>
     <string name="no_watch_app_button">کردنەوە لەسەر کاتژمێر</string>
-    <string name="required_permission">مۆڵەتی پێویست</string>
     <string name="setting_pause_on_swipe_exit">لە دەرچوون بە swipe پخش pause بکە</string>
     <string name="setting_pause_on_swipe_exit_description">کاتێک بە swipe بۆ چەپ لە Svartifoss لە کاتژمێر دەردەچیت، هەر پخشێک بەخۆکار pause بکە.\n\nدەرچوون بە دوگمەی power کاریگەری لەسەر نییە و هەرگیز auto-pause ناکات.</string>
     <string name="setting_rotating_crown_off_period">دواکەوتنی rotary input دوای هەڵگیرسانی شاشە</string>
     <string name="setting_rotating_crown_off_period_description">لە هەندێک ئامێردا input ـی سووڕاو (وەک rotating crown) دەتوانێت زۆر هەستیار بێت. بۆ ڕێگریکردن لە گۆڕینی دەنگ بە هەڵە، rotary input بۆ &lt;b>%1$s milliseconds&lt;/b> دوای هەڵگیرسانی شاشە ناچالاک دەبێت.</string>
-    <string name="setting_rotary_seek">بە rotary crown seek بکە</string>
-    <string name="setting_rotary_seek_description">کاتێک چالاکە، سووڕاندنی crown لەبری گۆڕینی دەنگ لە ناو تراکی ئێستا scrub دەکات. دەنگ هەروا بە دوگمەکانی سەرشاشە یان فیزیکی دەگۆڕدرێت.</string>
     <string name="setting_wear_rotary_action">Rotary crown / bezel</string>
     <string name="wear_rotary_action_volume">دەنگ بگۆڕە</string>
     <string name="wear_rotary_action_seek">لە تراکدا seek بکە</string>
@@ -861,7 +841,6 @@
     <string name="setting_haptic_feedback">Haptic feedback</string>
     <string name="setting_haptic_feedback_description">کاتێک دوگمەکان دەدەیت کاتژمێر بلەرزێنە.</string>
     <string name="setting_auto_start">Svartifoss بەخۆکار بکەرەوە</string>
-    <string name="setting_auto_start_description">کاتێک پخشی مۆسیقا لە مۆبایل دەستپێدەکات، Svartifoss بەخۆکار لەسەر کاتژمێر بکەرەوە.</string>
     <string name="setting_auto_start_apps_blacklist">ئەپەکانی auto-start</string>
     <string name="setting_auto_start_apps_blacklist_description">لیستی ئەو ئەپە میدیاییانەی دەتوانن Svartifoss بەخۆکار دەستپێبکەن</string>
     <string name="setting_dim_album_art">Shading ـی player</string>
@@ -870,8 +849,6 @@
     <string name="setting_album_art_style_description">هەڵبژێرە پاشبنەمای ئێستا-پخش لەسەر کاتژمێر چۆن دیار بێت.</string>
     <string name="setting_album_art_blur_radius">هێزی blur</string>
     <string name="setting_album_art_blur_radius_description">هێزی blur ـی تەواوی شاشە کاتێک پاشبنەمای هەڵبژێردراو blur بەکاردەهێنێت. ئێستا &lt;b>%1$s px&lt;/b>.</string>
-    <string name="setting_album_art_dim_strength">هێزی تاریککردن</string>
-    <string name="setting_album_art_dim_strength_description">وێنەی ئەلبوم چەند تاریک بکرێت بۆ خوێندنەوەی دەق. ئێستا &lt;b>%1$s%%&lt;/b>.</string>
     <string name="setting_player_shading_style">شێوازی shading</string>
     <string name="setting_player_shading_intensity">هێزی shading</string>
     <string name="setting_player_shading_intensity_description">Shading پاشبنەما چەند تاریک دەکات. 100%% هێزی تەواوە؛ بۆ contrast ـی زیاتر تا 150%% زیاد بکە. ئێستا &lt;b>%1$s%%&lt;/b>.</string>
@@ -882,11 +859,6 @@
     <string name="reset_appearance_confirm_message">ڕێکخستنەکانی دەرکەوتنی ئەم face ـە دەگەڕێنەوە بۆ بنەڕەت. ڕێکخستنەکانی ڕەفتار و face ـەکانی ترت کاریگەریان لەسەر نابێت.</string>
     <string name="reset_appearance_confirm_button">Reset بکە</string>
     <string name="reset_appearance_done">Layout بۆ بنەڕەت reset کرا</string>
-    <string name="setting_reset_all_faces">هەموو face ـەکان بۆ بنەڕەت reset بکە</string>
-    <string name="setting_reset_all_faces_description">دەرکەوتنی هەر face ـێکی built-in بگەڕێنەوە بۆ بنەڕەتە ڕەسەنەکانی</string>
-    <string name="reset_all_faces_confirm_title">هەموو face ـەکان reset بکرێن؟</string>
-    <string name="reset_all_faces_confirm_message">دەرکەوتنی هەر face ـێکی built-in دەگەڕێتەوە بۆ بنەڕەتە ڕەسەنەکانی و custom theme ـی چالاک ناچالاک دەبێت. custom theme ـە پاشەکەوتکراوەکان، ڕێکخستنەکانی ڕەفتار و face ـی هەڵبژێردراو دەمێننەوە.</string>
-    <string name="reset_all_faces_confirm_button">هەمووی reset بکە</string>
     <string name="reset_all_faces_done">هەموو face ـەکان بۆ بنەڕەت reset کران</string>
     <string name="face_reset_migration_title">دەرکەوتنی کاتژمێرەکەت نوێ بکەرەوە</string>
     <string name="setting_player_shading_color">ڕەنگی shading</string>
@@ -916,15 +888,10 @@
     <string name="setting_volume_overlay_timeout_description">دوای ڕێکخستن overlay ـەکانی volume و seek چەند لەسەر شاشە دەمێننەوە. ئێستا &lt;b>%1$s ms&lt;/b>.</string>
     <string name="setting_rotary_deadzone">Dead zone ـی rotary</string>
     <string name="setting_rotary_deadzone_description">کەمترین جوڵەی crown پێش ئەوەی گۆڕانکاری volume یان seek جێبەجێ بێت. یارمەتی ڕێگریکردن لە ڕێکخستنی بە هەڵە دەدات. ئێستا &lt;b>%1$s&lt;/b>.</string>
-    <string name="category_wear_experience">ئەزموونی Wear</string>
     <string name="setting_swipe_gestures_hint">Gesture ـەکانی swipe</string>
     <string name="setting_swipe_gestures_hint_description">Swipe بۆ سەرەوە/خوارەوە/چەپ هەر یەک دەتوانێت هەر کردارێک بکاتەوە. لێرە بدە بۆ ڕێکخستنیان بۆ Music playing یان No playback. Swipe بۆ ڕاست هەر بۆ دەرچوون لە ئەپ پارێزراو دەمێنێت.</string>
     <string name="setting_screen_buttons_hint">دوگمە بچووکەکان</string>
     <string name="setting_screen_buttons_hint_description">تا سێ دوگمەی دیار، هەر یەک کردارەکانی tap و long-press هەیە. لێرە بدە بۆ ڕێکخستنیان بۆ Music playing یان No playback.</string>
-    <string name="dev_screen_buttons_offset">شوێنی دوگمە بچووکەکان</string>
-    <string name="dev_screen_buttons_offset_description">دووری پەسەندکراو بە dp لە خوارەوەی شاشەی کاتژمێر تا دوگمە بچووکەکان (بنەڕەت 42). ڕیزەکە هەروا بەخۆکار خۆی لە ناونیشانە درێژەکان دوور ڕێکدەخات.</string>
-    <string name="setting_screen_buttons_tilt">لاربوونی دوگمە</string>
-    <string name="setting_screen_buttons_tilt_description">دوگمە لاوەکییەکان چەند شوێن کەوانەی شاشە دەکەون. 0 = ڕیزی ڕاست؛ 100 = هەڵکشانەوەی تەواوی کەوان لەگەڵ ئایکۆنی لار.</string>
     <string name="setting_screen_buttons_bg">پاشبنەمای دوگمە بچووکەکان</string>
     <string name="setting_screen_buttons_opacity">Opacity ـی دوگمە بچووکەکان</string>
     <string name="setting_screen_buttons_opacity_description">Opacity ـی هەموو گروپی mini-button (0–100%%). ئێستا &lt;b>%1$s%%&lt;/b>.</string>
@@ -939,8 +906,6 @@
     <string name="quick_panel_default_shuffle">Shuffle</string>
     <string name="quick_panel_default_repeat">دووبارەکردنەوە</string>
     <string name="quick_panel_default_up_next">داهاتوو</string>
-    <string name="setting_wear_center_long_press_queue">درێژ دان لە ناوەڕاست بۆ queue</string>
-    <string name="setting_wear_center_long_press_queue_description">بۆ کردنەوەی queue ـی پخش، درێژ لە ناوەڕاستی شاشەی ئێستا-پخش بدە.</string>
     <string name="setting_wear_center_long_press">درێژ دان لە ناوەڕاست</string>
     <string-array name="wear_center_long_press_entries">
         <item>Face ـی کاتژمێر بگۆڕە</item>
@@ -975,16 +940,9 @@
     <string name="wear_screen_theme_minimal_description">کۆنترۆڵی بچووکتر و ئارامتر بەکاردەهێنێت لەگەڵ ئەوەی هەموو کردارێک دیار و بەکارهێنراو بێت.</string>
     <string name="wear_screen_theme_compact">کۆمپاکت</string>
     <string name="wear_screen_theme_compact_description">شێوازی کۆنترۆڵێکی چڕتر بەکاردەهێنێت بێ گۆڕینی کردارەکانت.</string>
-    <string name="wear_screen_theme_cinema">سینەما</string>
-    <string name="wear_screen_theme_cinema_description">کۆنترۆڵەکان نەرمتر دەکات بێ گۆڕینی artwork.</string>
-    <string name="wear_screen_theme_vivid">ڕوون</string>
-    <string name="wear_screen_theme_vivid_description">کۆنترۆڵی گەورەتر و دیارتر بەکاردەهێنێت.</string>
     <string name="wear_screen_theme_contrast">Contrast ـی بەرز</string>
     <string name="wear_screen_theme_contrast_description">کۆنترۆڵی گەورەتر بەکاردەهێنێت بۆ خوێندنەوەی ئاسانتر.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">کۆنترۆڵی کۆمپاکت و کەمێک تاریک بەکاردەهێنێت. خۆی پاشبنەما تاریک ناکات — بۆ ئەوە background settings بەکاربهێنە.</string>
     <string name="wear_screen_theme_hidden">شاراوە</string>
-    <string name="wear_screen_theme_hidden_description">ئایکۆنەکانی کۆنترۆڵ بە تەواوی دەشارێتەوە. Touch target ـەکان چالاک و بە تەواوی کارا دەمێننەوە.</string>
     <string name="setting_wear_font">Typeface</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Typeface ـی بنەڕەتی ئەپ.</string>
@@ -1028,12 +986,9 @@
     <string name="wear_font_condensed_medium_description">خێزانێکی باریک بە stroke ـی بەهێز و خوێندنەوەی زۆر باش.</string>
     <string name="wear_font_cursive">Cursive</string>
     <string name="wear_font_cursive_description">Typeface ـێکی script ـی ڕازاندنەوە.</string>
-    <string name="setting_wear_dynamic_accent">Dynamic accent لەسەر کاتژمێر</string>
-    <string name="setting_wear_dynamic_accent_description">ڕەنگەکانی کاتژمێر کە لە ئەلبوم وەرگیراون لەگەڵ cover art ـی ئێستا بگونجێنە. ئەگەر ناچالاک بێت، هەڵبژاردەکانی Album color accent ـی static theme بەکاردەهێنن.</string>
     <string name="setting_wear_album_art_fade">Transition ـی fade ـی وێنەی ئەلبوم</string>
     <string name="setting_wear_album_art_fade_description">کاتێک تراک دەگۆڕێت وێنەی ئەلبوم بە نەرمی fade بکە.</string>
     <string name="setting_wear_title_text_mode">ڕەفتاری دەقی ناونیشان</string>
-    <string name="setting_wear_title_text_mode_description">چۆنیەتی ڕەفتاری ناونیشانی ئێستا-پخش کاتێک جێ نابێتەوە: Automatic shrink، wrap و scroll تێکەڵ دەکات؛ هەڵبژاردەکانی تر تەنها یەک ڕەفتار بەکاردەهێنن.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>خۆکار (shrink، پاشان wrap، پاشان scroll)</item>
         <item>Scroll (marquee)</item>
@@ -1047,13 +1002,9 @@
     <string name="setting_wear_artist_color">ڕەنگی دەقی هونەرمەند</string>
     <string name="setting_wear_artist_custom_color">ڕەنگی تایبەتی هونەرمەند</string>
     <string name="setting_wear_artist_custom_color_description">ڕەنگی هونەرمەند هەڵبژێرە کە لەگەڵ Normal treatment بەکاردێت</string>
-    <string name="setting_wear_artist_desaturated">ڕەنگی کەمڕەنگی هونەرمەند</string>
-    <string name="setting_wear_artist_desaturated_description">ڕەنگی دەقی هونەرمەند کە لە ئەلبوم وەرگیراوە نەرمتر بکە — تەنها کاتێک \"Artist text color\" لەسەر Album color دانراوە جێبەجێ دەبێت</string>
     <string name="setting_wear_progress_color">ڕەنگی progress bar</string>
     <string name="setting_wear_progress_custom_color">ڕەنگی تایبەتی progress bar</string>
     <string name="setting_wear_progress_custom_color_description">ڕەنگی progress و seek هەڵبژێرە کە لەگەڵ Normal treatment بەکاردێت</string>
-    <string name="setting_wear_progress_desaturated">ڕەنگی کەمڕەنگی progress bar</string>
-    <string name="setting_wear_progress_desaturated_description">ڕەنگی progress bar کە لە ئەلبوم وەرگیراوە نەرمتر بکە — تەنها کاتێک \"Progress bar color\" لەسەر Album color دانراوە جێبەجێ دەبێت</string>
     <string name="setting_wear_volume_color">ڕەنگی volume bar</string>
     <string name="setting_wear_volume_custom_color">ڕەنگی تایبەتی volume</string>
     <string name="setting_wear_volume_custom_color_description">ڕەنگی volume هەڵبژێرە کە لەگەڵ Normal treatment بەکاردێت</string>
@@ -1067,11 +1018,6 @@
     <string name="setting_wear_queue_custom_color">ڕەنگی تایبەتی queue</string>
     <string name="setting_wear_queue_custom_color_description">ڕەنگی queue هەڵبژێرە کە لەگەڵ Normal treatment بەکاردێت</string>
     <string name="setting_wear_shading_custom_color_description">ڕەنگێک هەڵبژێرە کە tint بە gradient ـی shading دەدات</string>
-    <string-array name="wear_accent_color_entries">
-        <item>بێلایەن (ڕەنگی static theme)</item>
-        <item>ڕەنگی ئەلبوم</item>
-        <item>ڕەنگی تایبەت</item>
-    </string-array>
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
         <item>Expressive</item>
@@ -1211,7 +1157,6 @@
     <string name="setting_wear_aod_show_clock_description">کاتژمێر پیشان بدە کاتێک لە ambient mode ـە</string>
     <string name="setting_wear_aod_show_track_info">زانیاری تراک لە شاشەی هەمیشە چالاک</string>
     <string name="setting_wear_aod_show_track_info_description">ناونیشانی تراک و هونەرمەند لە ambient mode پیشان بدە</string>
-    <string name="category_overlays_queue">Overlay و queue</string>
     <string name="category_wf_panel_shared">دەرکەوتنی هاوبەشی panel</string>
     <string name="category_wf_panel_volume">Panel ـی volume</string>
     <string name="category_wf_panel_seek">Panel ـی progress و seek</string>
@@ -1234,13 +1179,10 @@
     <string name="setting_wear_quick_panel_source_description">دوگمە ڕێکخراوەکانت یان کردارە دابینکراوەکان لەلایەن ئەپی ئێستا پخشکار هەڵبژێرە.</string>
     <string name="quick_panel_open_note_title">کردنەوەی panel</string>
     <string name="quick_panel_open_note_description">بۆ کردنەوەی پانێڵی کردارە خێراکان لە کاتژمێر، دووجار لە ناوەڕاستی شاشەی now-playing بدە.</string>
-    <string name="preview_current_app_action">کرداری ئەپی ئێستا</string>
-    <string name="preview_notification_controls">ئایکۆن لە media notification</string>
     <string name="setting_wear_queue_style">شێوازی queue</string>
     <string name="setting_wear_quick_panel_shortcut_cover">کاڤەری shortcut وەک پاشبنەما بەکاربهێنە</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">کاتێک Queue style یەکێکە لە جۆرەکانی Cover، ڕیزی کرداری quick-panel کە کاڤەری shortcut ـی وەرگیراوی هەیە (track، playlist، artist…) کەپسول ـەکەشی بە هەمان art پڕ دەکات، وەک تراکی داهاتوو. Shortcut ـەکان بێ کاڤەری وەرگیراو (تەنها app icon ـێکی سادە) ناگۆڕێن.</string>
     <string name="setting_wear_list_row_size">قەبارەی کەپسولی لیست</string>
-    <string name="setting_wear_list_row_size_description">بەرزی ڕیزە full-width ـەکان لە queue.</string>
     <string name="setting_wear_progress_gradient">Palette تێکەڵ بە حلقە بکە</string>
     <string name="setting_wear_progress_gradient_description">لە color treatment ـی چەندڕەنگ (Complementary، Triadic، Analogous، Duotone) حلقەی solid لە هەر سێ ڕەنگدا fade دەبێت. بۆ حلقەی یەکڕەنگ ئەمە ناچالاک بکە و palette ـی ئەلبوم لە شوێنەکانی تر بهێڵەوە.</string>
     <string name="setting_wear_progress_style">شێوازی حلقەی پێشکەوتن</string>
@@ -1307,7 +1249,6 @@
     <string name="setting_wear_artist_color_modifier">تۆنی هونەرمەند</string>
     <string name="setting_wear_clock_color_modifier">تۆنی کاتژمێر</string>
     <string name="wear_color_modifier_follow">شوێن تۆنی کاتژمێر بکەوە</string>
-    <string name="setting_wear_color_modifier_description">هەموو palette ڕێکدەخات بێ گۆڕینی چۆنیەتی دروستبوونی — لەگەڵ هەموو color treatment کار دەکات</string>
     <string name="setting_wear_color_hue_shift">گۆڕینی ڕەنگ</string>
     <string name="setting_wear_color_hue_shift_description">Palette ـی ئەلبوم بە پلە (0–359) دەوری color wheel دەسووڕێنێت. هەر treatment ـێک ڕەنگی سەرەکی لە hue ـی خۆی ئەلبوم دەپارێزێت، بۆیە ئەمەیە کە دەیگۆڕێت. 0 ڕەنگی ئەلبوم وەک خۆی بەکاردەهێنێت؛ fixed Normal color هەرگیز shift ناکرێت.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1486,12 +1427,10 @@
     <string name="wear_paused_hold_always">تا پخش کۆتایی دێت</string>
     <string name="setting_wear_idle_auto_open">بکەرەوە کاتێک هیچ پخش نابێت</string>
     <string name="setting_wear_idle_auto_open_description">کاتێک هیچ مۆسیقا پخش نابێت و watch app دەکەیتەوە، ڕاستەوخۆ دەچێتە ئەم شاشەیە.</string>
-    <string name="wear_idle_action_resume">ئەپی کۆتایی resume بکە</string>
     <string name="wear_idle_action_shortcuts">Shortcut ـەکانی playlist</string>
     <string name="wear_idle_action_menu">مێنیوی کردار</string>
     <string name="wear_idle_action_search">گەڕان</string>
     <string name="wear_idle_action_queue">بەم دواییە پخشکراو</string>
-    <string name="wear_idle_action_none">بێ دوگمە</string>
     <string name="wear_idle_auto_open_none">لە player بمێنەوە</string>
     <string-array name="wear_paused_hold_entries">
         <item>@string/wear_paused_hold_off</item>
@@ -2025,9 +1964,7 @@
         <item>هەرگیز</item>
     </string-array>
     <string name="setting_screen_buttons_curve">چەماوەی دوگمە بچووکەکان</string>
-    <string name="setting_screen_buttons_curve_description">شێوازی چەماوەی دوگمە بچووکەکان هەڵبژێرە: flat، arc، soft، curved.</string>
     <string name="setting_screen_buttons_shape">شێوەی دوگمە بچووکەکان</string>
-    <string name="setting_screen_buttons_shape_description">شێوە و فۆرماتی layout ـی دوگمە بچووکەکان هەڵبژێرە.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Pill (بنەڕەت)</item>
         <item>بازنە</item>
@@ -2078,11 +2015,6 @@
         <item>تەنها ئایکۆن (ڕوون)</item>
         <item>Icon Exp</item>
     </string-array>
-    <string-array name="screen_buttons_color_entries">
-        <item>بێلایەن</item>
-        <item>ڕەنگی ئەلبوم</item>
-        <item>ڕەنگی تایبەت</item>
-    </string-array>
     <string-array name="album_art_style_entries">
         <item>بەرگی تەواو</item>
         <item>پاشبنەمای بلورکراو</item>
@@ -2128,9 +2060,6 @@
     <string name="setting_enable_notifications_description">ئەم تایبەتمەندییە پێویستی بە ئەپێکی تر هەیە بۆ بەڕێوەبردنی ئاگادارکردنەوەکان (Vibration Center for Wear).\n\nهەر کات Vibration Center کاتژمێر دەهەژێنێت، Svartifoss دەقی ئاگادارکردنەوەکە وەک popup پیشان دەدات تا بەخێرایی و بێ جێهێشتنی Svartifoss بیبینیت.</string>
     <string name="setting_notification_timeout">کاتی popup ـی ئاگادارکردنەوە</string>
     <string name="setting_notification_timeout_description">popup ـی ئاگادارکردنەوە دوای &lt;b>%1$s seconds&lt;/b> خۆکارانە دادەخرێت. بۆ ناچالاککردنی auto-close ژمارەی 0 بنووسە.</string>
-    <string name="app_required">ئەپ پێویستە</string>
-    <string name="vibration_center_required_description">بۆ بەکارهێنانی ئەم تایبەتمەندییە پێویستە ئەپێکی تری (بەخۆڕایی) دابمەزرێنیت: Vibration Center for Wear.</string>
-    <string name="open_play_store">Play Store بکەرەوە</string>
     <string name="error_no_notification_service_support">ببورە، وا دیارە ئامێرەکەت پشتگیری خزمەتگوزاری ئاگادارکردنەوە ناکات</string>
     <string name="setting_always_select_center_action">هەمیشە کرداری ناوەڕاست هەڵبژێرە</string>
     <string name="setting_always_select_center_action_description">کاتێک چالاک بێت، هەر شوێنێک لە action list بدەیت هەمیشە هەڵبژاردەی ناوەڕاست (highlight کراو) هەڵدەبژێردرێت، بێ گوێدان بەوەی کامت لێداوە.</string>
@@ -2157,7 +2086,6 @@
     <string name="color_picker_recent">بەکارهێنانی دوایی</string>
     <string name="color_picker_copied">کۆدی ڕەنگ کۆپی کرا</string>
     <string name="color_picker_default">بنەڕەت</string>
-    <string name="color_picker_invalid">کۆدی ڕەنگ نادروستە</string>
     <string name="color_picker_current">ئێستا: %s</string>
     <string name="drawer_version_format">وەشان %1$s</string>
     <string name="drawer_tagline">Companion App بۆ Wear OS</string>
@@ -2199,13 +2127,11 @@
         <item quantity="one">%1$d shortcut ـی پاشەکەوتکراو · لە Quick Actions و menu ـی کاتژمێر بەردەستە</item>
         <item quantity="other">%1$d shortcut ـی پاشەکەوتکراو · لە Quick Actions و menu ـی کاتژمێر بەردەستن</item>
     </plurals>
-    <string name="category_music_apps">ئەپ و خزمەتگوزارییەکانی مۆسیقا</string>
     <string name="category_apps_content">دەقی گۆرانی و metadata</string>
     <string name="category_streaming_services">Shortcut ـەکانی streaming</string>
     <string name="category_queue_artwork">Artwork ـی queue</string>
     <string name="category_system_access">دەستگەیشتنی Android و ئاگادارکردنەوەکان</string>
     <string name="setting_apps_integrations">خزمەتگوزاری مۆسیقای پشتگیریکراو</string>
-    <string name="setting_apps_integrations_description">Link ـەکان لەگەڵ YouTube Music و Spotify و Deezer و TIDAL و Apple Music و Amazon Music و SoundCloud کاردەکەن. هیچ account access ـێک پێویست نییە.</string>
     <string name="setting_apps_integrations_none">هیچ ئەپی پشتگیریکراوێک نەدۆزرایەوە. shortcut ـەکان هێشتا دەتوانن لە browser یان ئەپێکی گونجاوی تر بکرێنەوە.</string>
     <string name="setting_apps_integrations_installed">%1$d لە %2$d دۆزرایەوە: %3$s</string>
     <string name="setting_streaming_open_mode">streaming link ـەکان بە ئەمە بکەرەوە</string>
@@ -2502,7 +2428,6 @@
         <item quantity="one">خزمەتگوزاری %1$d ئەپێکی هەڵبژێردراو بەکاردەهێنێت</item>
         <item quantity="other">خزمەتگوزارییەکانی %1$d ئەپەکانی هەڵبژێردراو بەکاردەهێنن</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">ئەو ئەپانەی کە دەتوانن بەستەرەکە بکەنەوە، لەگەڵ میدیا پلەیەرەکانی دامەزراو، پیشان دەدرێن.</string>
     <string name="streaming_route_automatic">ئۆتۆماتیکی (ئەپی دۆزراوەتەوە)</string>
     <string name="action_symfonium_start">دەستپێکردنی میدیا لە Symfonium</string>
     <string name="action_symfonium_start_named">دەستپێکردن لە Symfonium: %1$s</string>

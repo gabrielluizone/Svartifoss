@@ -95,7 +95,6 @@
     <string name="controls_shared_on">These controls now work with and without music. Tap the icon again to get the others back.</string>
     <string name="controls_shared_off">Music playing and No playback have their own controls again.</string>
 
-    <string name="watch_live_preview">Live watch preview</string>
     <string name="watch_preview_description">Live preview of the selected watch surface. Changes appear here before you try them on the watch.</string>
     <string name="watch_preview_expand">Open a larger preview</string>
     <string name="watch_preview_fullscreen_dismiss">Tap anywhere to close</string>
@@ -113,8 +112,6 @@
     <string name="watch_section_panels_description">Style volume, seek, quick panel and queue; focusing a row opens that surface in the preview.</string>
     <string name="watch_section_mini_buttons">Mini buttons</string>
     <string name="watch_section_mini_buttons_description">Style the optional shortcut row. Tap “Mini buttons” below to assign its actions in Controls.</string>
-    <string name="watch_overview_description">Choose what you want to customize. The preview and saved theme stay active across every area.</string>
-    <string name="watch_back_to_overview">Back to Watch areas</string>
 
     <string name="settings_section_general">General</string>
     <string name="settings_section_general_description">App theme, accent color and update preferences.</string>
@@ -126,8 +123,6 @@
     <string name="settings_section_apps_description">Find lyrics and metadata, streaming shortcuts, queue artwork and Android access.</string>
     <string name="settings_section_data">Data &amp; support</string>
     <string name="settings_section_data_description">Back up your setup, check the version, diagnostics or get help.</string>
-    <string name="settings_overview_description">Choose an area. Related options stay together, while search can still take you directly to any setting.</string>
-    <string name="settings_back_to_overview">Back to settings areas</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">How to use Svartifoss</string>
@@ -226,8 +221,6 @@
     <string name="action_volume_up">Increase volume</string>
     <string name="volume_down">Decrease volume</string>
     <string name="group_volume_controls">Volume controls</string>
-    <string name="no_watch_detected">No watch detected</string>
-    <string name="connection_instructions">Open Svartifoss on the watch to initiate connection</string>
     <string name="playing_controls">Controls while playing</string>
     <string name="stopped_controls">Controls with no playback</string>
     <string name="actions_menu">Actions menu</string>
@@ -360,7 +353,6 @@
     <string name="open_playlist_menu">Show current playlist</string>
     <string name="open_volume_screen">Open volume screen</string>
     <string name="open_progress_screen">Open progress screen</string>
-    <string name="misc_settings">Misc settings</string>
 
     <string name="category_backup">Backup</string>
     <string name="export_config">Export backup</string>
@@ -402,8 +394,6 @@
     <string name="action_restart_now">Restart now</string>
 
     <string name="category_about">About</string>
-    <string name="category_music_screen">Music screen</string>
-    <string name="category_watch_screen">Watch screen</string>
     <string name="category_mini_buttons">Mini buttons</string>
     <string name="category_screen_face">Player appearance</string>
     <string name="category_wf_screen_behavior">Screen behavior</string>
@@ -420,7 +410,6 @@
     <string name="background_editor_reset_layers">Reset</string>
     <string name="background_editor_empty">No layers. The artwork is shown on its own.</string>
     <string name="background_editor_note">The layer at the top of this list is drawn over everything else; the one at the bottom sits closest to the artwork.</string>
-    <string name="background_editor_full">You can stack up to %1$d layers.</string>
     <string name="background_layer_kind_wash">Background</string>
     <string name="background_layer_kind_shade">Shading</string>
     <string name="background_layer_kind_floor">Accent floor</string>
@@ -431,7 +420,6 @@
     <string name="background_layer_style_title">%1$s layer</string>
     <string name="background_layer_opacity">Strength</string>
     <string name="background_layer_color">Color</string>
-    <string name="background_layer_custom_color">Pick a color</string>
     <string name="background_layer_duplicate">Duplicate</string>
     <string name="background_layer_remove">Remove</string>
     <string name="background_layer_color_default">Default</string>
@@ -502,11 +490,9 @@
     <string name="preview_verse_current">the one playing</string>
     <string name="preview_verse_next">and the one after</string>
     <string name="preview_chat_today">Today</string>
-    <string name="category_gestures">Gestures &amp; input</string>
     <string name="category_watch_navigation">Navigation &amp; shortcuts</string>
     <string name="category_rotary_input">Rotary input &amp; tuning</string>
     <string name="category_watch_feedback">Feedback &amp; exit behavior</string>
-    <string name="category_watch_display">Watch screen</string>
     <string name="setting_wear_keep_screen_on">Keep the screen on</string>
     <string name="setting_wear_keep_screen_on_description">Stop the watch screen blanking on its inactivity timeout while a Svartifoss screen is open. Lowering your wrist still dims the watch \u2014 that gesture belongs to the system. Uses more battery. The lyrics screen always stays on regardless of this setting.</string>
     <string name="setting_lyrics_enabled">Look up lyrics online</string>
@@ -536,7 +522,6 @@
     <string name="setting_always_show_time_on_description">Current time will always be displayed. Top action icon will not be visible (it will be replaced by clock), but action will still function normally.</string>
     <string name="notification_action_stop">Stop</string>
     <string name="notification_action_force_stop">Force stop</string>
-    <string name="notification_action_themes">Themes</string>
     <string name="notification_up_next">Up next: %1$s</string>
     <string name="error_notification_access">No notification access. Check phone.</string>
     <string name="error_notifications">Error notifications</string>
@@ -605,7 +590,6 @@
     <string name="no_watch_app_title">Install Svartifoss on your watch</string>
     <string name="no_watch_app_description">Svartifoss couldn\'t find its watch app on your paired Wear OS watch. The phone and watch apps work together — without the watch app, controlling playback from your wrist won\'t work.\n\nGoogle Play installs the watch app automatically — this can take a few minutes. If it hasn\'t appeared, tap below to open Svartifoss in the Play Store on your watch.</string>
     <string name="no_watch_app_button">Open on watch</string>
-    <string name="required_permission">Required permission</string>
     <string name="setting_pause_on_swipe_exit">Pause playback on swipe exit</string>
     <string name="setting_pause_on_swipe_exit_description">Pauses the music when you leave the watch app with a swipe. Leaving with the side button never pauses it.</string>
     <string name="setting_pause_off_wrist">Pause when you take the watch off</string>
@@ -626,8 +610,6 @@
     </string-array>
     <string name="setting_rotating_crown_off_period">Rotary input screen on delay</string>
     <string name="setting_rotating_crown_off_period_description">Ignores the crown for <![CDATA[<b>%1$s milliseconds</b>]]> after the screen turns on, so that the volume does not change by accident.</string>
-    <string name="setting_rotary_seek">Seek with rotary crown</string>
-    <string name="setting_rotary_seek_description">When enabled, rotating the crown scrubs through the current track instead of changing volume. Volume can still be changed with on-screen or physical buttons.</string>
     <string name="setting_wear_rotary_action">Rotary crown / bezel</string>
     <string name="setting_wear_album_color_fade">Album color transition</string>
     <string name="setting_wear_album_color_fade_description">Gradually change the watch player colors when the album artwork changes.</string>
@@ -645,7 +627,6 @@
     <string name="setting_haptic_feedback">Haptic feedback</string>
     <string name="setting_haptic_feedback_description">Vibrate the watch when pressing buttons.</string>
     <string name="setting_auto_start">Open Svartifoss automatically</string>
-    <string name="setting_auto_start_description">Automatically open Svartifoss on the watch when music playback is started on the phone.</string>
     <string name="setting_auto_start_apps_blacklist">Auto-start apps</string>
     <string name="setting_auto_start_apps_blacklist_description">List of media apps that can auto-start Svartifoss</string>
     <string name="setting_dim_album_art">Player shading</string>
@@ -656,8 +637,6 @@
     <string name="setting_album_art_filter_description">Apply an independent color treatment over any album art style.</string>
     <string name="setting_album_art_blur_radius">Blur intensity</string>
     <string name="setting_album_art_blur_radius_description">Strength of the full-screen blur whenever the selected background uses blur. Currently <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Dim strength</string>
-    <string name="setting_album_art_dim_strength_description">How strongly the album art is darkened for text readability. Currently <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Shading style</string>
     <string name="setting_player_shading_intensity">Shading intensity</string>
     <string name="setting_player_shading_intensity_description">How strongly the shading darkens the background. 100%% is full strength; go higher for extra contrast (up to 150%%). Currently <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -669,11 +648,6 @@
     <string name="reset_appearance_confirm_button">Reset</string>
     <string name="reset_appearance_done">Layout reset to defaults</string>
     <string name="reset_appearance_nothing">This layout already has its original look</string>
-    <string name="setting_reset_all_faces">Reset all faces to default</string>
-    <string name="setting_reset_all_faces_description">Restore every built-in face\'s appearance to its original defaults</string>
-    <string name="reset_all_faces_confirm_title">Reset all faces?</string>
-    <string name="reset_all_faces_confirm_message">Every built-in face\'s appearance goes back to its original defaults, and any active custom theme is switched off. Your saved custom themes, behavior settings and chosen face are kept.</string>
-    <string name="reset_all_faces_confirm_button">Reset all</string>
     <string name="reset_all_faces_done">All faces reset to defaults</string>
     <string name="face_reset_migration_title">Update your watch appearance</string>
     <string name="face_update_message">In older versions all layouts shared the same settings. Now each one has its own look, but %1$s still uses some of your old settings.</string>
@@ -730,15 +704,10 @@
     <string name="setting_rotary_deadzone">Rotary dead zone</string>
     <string name="setting_rotary_deadzone_description">Minimum crown movement before volume or seek changes apply. Helps prevent accidental adjustments. Currently <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Wear experience</string>
     <string name="setting_swipe_gestures_hint">Swipe gestures</string>
     <string name="setting_swipe_gestures_hint_description">Swipe up/down/left can each open any action. Tap here to configure them for Music playing or No playback. Swipe right stays reserved for exiting the app.</string>
     <string name="setting_screen_buttons_hint">Mini buttons</string>
     <string name="setting_screen_buttons_hint_description">Up to three visible buttons, each with tap and long-press actions. Tap here to configure them for Music playing or No playback.</string>
-    <string name="dev_screen_buttons_offset">Mini buttons position</string>
-    <string name="dev_screen_buttons_offset_description">Preferred distance in dp between the bottom of the watch screen and the mini buttons (default 42). The row still auto-adjusts away from long titles on its own.</string>
-    <string name="setting_screen_buttons_tilt">Button tilt</string>
-    <string name="setting_screen_buttons_tilt_description">How much the side buttons follow the screen\'s curve. 0 = straight row; 100 = full arc rise with tilted icons.</string>
     <string name="setting_screen_buttons_bg">Mini buttons background</string>
     <string name="setting_screen_buttons_opacity">Mini buttons opacity</string>
     <string name="setting_screen_buttons_opacity_description">Opacity of the entire mini-button group (0–100%%). Currently <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -845,8 +814,6 @@
     <string name="quick_tool_faces">Faces</string>
     <string name="quick_tool_search">Search</string>
     <string name="quick_tool_menu">Menu</string>
-    <string name="setting_wear_center_long_press_queue">Long-press center for queue</string>
-    <string name="setting_wear_center_long_press_queue_description">Long-press the center of the now-playing screen to open the playback queue.</string>
     <string name="setting_wear_center_long_press">Long-press center</string>
     <string-array name="wear_center_long_press_entries">
         <item>Change watch face</item>
@@ -895,16 +862,9 @@
     <string name="wear_screen_theme_minimal_description">Uses smaller, quieter controls while keeping every action visible and usable.</string>
     <string name="wear_screen_theme_compact">Compact</string>
     <string name="wear_screen_theme_compact_description">Uses a tighter control treatment without changing your actions.</string>
-    <string name="wear_screen_theme_cinema">Cinema</string>
-    <string name="wear_screen_theme_cinema_description">Softens the controls without changing the artwork.</string>
-    <string name="wear_screen_theme_vivid">Vivid</string>
-    <string name="wear_screen_theme_vivid_description">Uses larger, more prominent controls.</string>
     <string name="wear_screen_theme_contrast">High contrast</string>
     <string name="wear_screen_theme_contrast_description">Uses larger controls for easier reading.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Uses compact, slightly dimmed controls. It doesn\'t darken the background itself — use the background settings for that.</string>
     <string name="wear_screen_theme_hidden">Hidden</string>
-    <string name="wear_screen_theme_hidden_description">Hides all control icons completely. Touch targets remain active and fully functional.</string>
     <string name="setting_wear_font">Typeface</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">The app\'s default typeface.</string>
@@ -958,12 +918,9 @@
     <string name="wear_font_condensed_medium_description">A narrow family with stronger strokes and excellent readability.</string>
     <string name="wear_font_cursive">Cursive</string>
     <string name="wear_font_cursive_description">A decorative script typeface.</string>
-    <string name="setting_wear_dynamic_accent">Dynamic accent on watch</string>
-    <string name="setting_wear_dynamic_accent_description">Adapt album-based watch colors to the current cover art. When off, Album color choices use the static theme accent.</string>
     <string name="setting_wear_album_art_fade">Album art fade transition</string>
     <string name="setting_wear_album_art_fade_description">Smoothly fade album art when the track changes.</string>
     <string name="setting_wear_title_text_mode">Title text behavior</string>
-    <string name="setting_wear_title_text_mode_description">How the now-playing title behaves when it doesn\'t fit: Automatic mixes shrinking, wrapping and scrolling; the other options make one behavior exclusive.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Automatic (shrink, then wrap, then scroll)</item>
         <item>Scroll (marquee)</item>
@@ -988,14 +945,10 @@
     <string name="setting_wear_artist_color">Artist text color</string>
     <string name="setting_wear_artist_custom_color">Artist custom color</string>
     <string name="setting_wear_artist_custom_color_description">Choose the artist color used with Normal treatment</string>
-    <string name="setting_wear_artist_desaturated">Desaturated artist color</string>
-    <string name="setting_wear_artist_desaturated_description">Soften the album-based artist text color — only applies when \"Artist text color\" is set to Album color</string>
 
     <string name="setting_wear_progress_color">Progress bar color</string>
     <string name="setting_wear_progress_custom_color">Progress bar custom color</string>
     <string name="setting_wear_progress_custom_color_description">Choose the progress and seek color used with Normal treatment</string>
-    <string name="setting_wear_progress_desaturated">Desaturated progress bar color</string>
-    <string name="setting_wear_progress_desaturated_description">Soften the album-based progress bar color — only applies when \"Progress bar color\" is set to Album color</string>
 
     <string name="setting_wear_volume_color">Volume bar color</string>
     <string name="setting_wear_volume_custom_color">Volume custom color</string>
@@ -1011,16 +964,6 @@
     <string name="setting_wear_queue_custom_color_description">Choose the queue color used with Normal treatment</string>
     <string name="setting_wear_shading_custom_color_description">Choose the color that tints the shading gradient</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Neutral (static theme color)</item>
-        <item>Album color</item>
-        <item>Custom color</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
@@ -1271,7 +1214,6 @@
     <string name="setting_wear_aod_touch_description">A tap on the dimmed screen only wakes the watch. With this on, the same tap also does what that spot does on the player, such as pause or next track.</string>
     <string name="setting_wear_aod_touch_unsupported">Needs Wear OS 5 or newer. On your watch the system keeps the tap that wakes the screen.</string>
 
-    <string name="category_overlays_queue">Overlays &amp; queue</string>
     <string name="category_wf_panel_shared">Shared panel appearance</string>
     <string name="category_wf_panel_volume">Volume panel</string>
     <string name="category_wf_panel_seek">Progress &amp; seek panel</string>
@@ -1294,13 +1236,10 @@
     <string name="setting_wear_quick_panel_source_description">Choose your configured buttons, or actions provided by the app currently playing.</string>
     <string name="quick_panel_open_note_title">Opening the panel</string>
     <string name="quick_panel_open_note_description">Double-tap the center of the player on your watch.</string>
-    <string name="preview_current_app_action">Current app action</string>
-    <string name="preview_notification_controls">Icon from media notification</string>
     <string name="setting_wear_queue_style">Queue style</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Use shortcut covers as background</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">When Queue style is a Cover variant, a quick-panel action row with a fetched shortcut cover (track, playlist, artist…) also fills its pill with that art, like Up Next does. Shortcuts without a fetched cover (a plain app icon) are unaffected.</string>
     <string name="setting_wear_list_row_size">List pill size</string>
-    <string name="setting_wear_list_row_size_description">Height of the full-width rows in the queue.</string>
     <string name="setting_wear_progress_gradient">Blend palette into the ring</string>
     <string name="setting_wear_progress_gradient_description">With a multi-hue color treatment (Complementary, Triadic, Analogous, Duotone) the solid ring fades through all three colors. Turn this off for a single-color ring while keeping the album palette everywhere else.</string>
     <string name="setting_wear_progress_style">Progress ring style</string>
@@ -1442,7 +1381,6 @@
     <string name="setting_wear_artist_color_modifier">Artist tone</string>
     <string name="setting_wear_clock_color_modifier">Clock tone</string>
     <string name="wear_color_modifier_follow">Follow watch tone</string>
-    <string name="setting_wear_color_modifier_description">Adjust the whole palette without changing how it is derived — works with every color treatment</string>
     <string name="setting_wear_color_hue_shift">Color shift</string>
     <string name="setting_wear_color_hue_shift_description">Rotates the album palette around the color wheel, in degrees (0–359). Every treatment keeps its main color on the album\'s own hue, so this is what varies it. 0 uses the album color as-is; a fixed Normal color is never shifted.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1794,12 +1732,10 @@
 
     <string name="setting_wear_idle_auto_open">Open when nothing is playing</string>
     <string name="setting_wear_idle_auto_open_description">Jumps straight to this screen when you open the watch app with no music playing.</string>
-    <string name="wear_idle_action_resume">Resume last app</string>
     <string name="wear_idle_action_shortcuts">Playlist shortcuts</string>
     <string name="wear_idle_action_menu">Action menu</string>
     <string name="wear_idle_action_search">Search</string>
     <string name="wear_idle_action_queue">Recently played</string>
-    <string name="wear_idle_action_none">No button</string>
     <string name="wear_idle_auto_open_none">Stay on the player</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -2760,9 +2696,7 @@
 
 
     <string name="setting_screen_buttons_curve">Mini buttons curve</string>
-    <string name="setting_screen_buttons_curve_description">Select the curvature style for mini buttons: flat, arc, soft, curved.</string>
     <string name="setting_screen_buttons_shape">Mini buttons shape</string>
-    <string name="setting_screen_buttons_shape_description">Select the shape and layout format of mini buttons.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Pill (Default)</item>
         <item>Circle</item>
@@ -2864,16 +2798,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Neutral</item>
-        <item>Album color</item>
-        <item>Custom color</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Full cover</item>
@@ -3114,9 +3038,6 @@
     <string name="setting_enable_notifications_description">Shows a notification’s text over Svartifoss when your watch vibrates for it. Needs the separate app Vibration Center for Wear.</string>
     <string name="setting_notification_timeout">Notification popup timeout</string>
     <string name="setting_notification_timeout_description">Notification popup will automatically close itself after <![CDATA[<b>%1$s seconds</b>]]>. Enter 0 to disable auto-close.</string>
-    <string name="app_required">App required</string>
-    <string name="vibration_center_required_description">To use this feature, you will need to install another (free) app: Vibration Center for Wear.</string>
-    <string name="open_play_store">Open play store</string>
     <string name="error_no_notification_service_support">Sorry, your device does not appear to support notification services</string>
     <string name="setting_always_select_center_action">Always select center action</string>
     <string name="setting_always_select_center_action_description">When enabled, tapping on action list will always select center (highlighted) option, regardless of what option you tapped.</string>
@@ -3153,7 +3074,6 @@
     <string name="color_picker_recent">Recently used</string>
     <string name="color_picker_copied">Color code copied</string>
     <string name="color_picker_default">Default</string>
-    <string name="color_picker_invalid">Invalid color code</string>
     <string name="color_picker_current">Current: %s</string>
 
     <string name="drawer_version_format">Version %1$s</string>
@@ -3206,13 +3126,11 @@
         <item quantity="one">%1$d saved shortcut · Available in Quick Actions and the watch menu</item>
         <item quantity="other">%1$d saved shortcuts · Available in Quick Actions and the watch menu</item>
     </plurals>
-    <string name="category_music_apps">Music apps &amp; services</string>
     <string name="category_apps_content">Lyrics &amp; metadata</string>
     <string name="category_streaming_services">Streaming shortcuts</string>
     <string name="category_queue_artwork">Queue artwork</string>
     <string name="category_system_access">Android access &amp; notifications</string>
     <string name="setting_apps_integrations">Supported music services</string>
-    <string name="setting_apps_integrations_description">Links work with YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music and SoundCloud. No account access is required.</string>
     <string name="setting_apps_integrations_none">No supported app detected. Shortcuts can still open in a browser or another compatible app.</string>
     <string name="setting_apps_integrations_installed">%1$d of %2$d detected: %3$s</string>
     <string name="setting_streaming_open_mode">Open streaming links with</string>
@@ -3227,7 +3145,6 @@
         <item quantity="one">%1$d service uses a selected app</item>
         <item quantity="other">%1$d services use selected apps</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Apps that can open the link, plus installed media players, are shown.</string>
     <string name="streaming_route_automatic">Automatic (detected app)</string>
     <string name="setting_persistent_notification">Playback notification on phone</string>
     <string name="setting_persistent_notification_description">Tap to adjust sound and lock screen visibility in Android.</string>
@@ -3510,7 +3427,6 @@
     <string name="user_font_error_too_large">That file is %1$s. A font has to be under %2$s so it can reach the watch quickly.</string>
     <string name="user_font_error_not_a_font">That file isn’t a font this phone can read. TrueType and OpenType (.ttf, .otf) work; web fonts (.woff, .woff2) do not.</string>
     <string name="user_font_error_unreadable">That file couldn’t be read. Try choosing it again, or copy it to this phone first.</string>
-    <string name="user_font_not_shareable">Themes using your own font stay on this phone</string>
 
     <!-- Album art from the user's own storage -->
     <string name="setting_custom_album_art_image">Picture to use</string>
@@ -3520,7 +3436,6 @@
     <string name="custom_album_art_image_set">That picture will now sit behind the player.</string>
     <string name="custom_album_art_folder_set">A picture from that folder will be drawn for each track.</string>
     <string name="custom_album_art_error">That couldn’t be opened. Pick it again, or choose something in this phone’s own storage.</string>
-    <string name="custom_album_art_not_shareable">Themes using your own pictures stay on this phone</string>
     <string name="setting_wear_text_block_align">Text alignment</string>
     <string name="setting_wear_text_block_align_description">Which edge the track text lines up on. Follow face keeps the alignment each face was designed with.</string>
     <string name="setting_wear_text_block_position">Text position</string>

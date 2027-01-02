@@ -57,7 +57,6 @@
     <string name="controls_state_playing">Възпроизвежда се музика</string>
     <string name="controls_state_stopped">Няма възпроизвеждане</string>
 
-    <string name="watch_live_preview">Преглед на часовника на живо</string>
     <string name="watch_preview_description">Преглед на живо на избраната повърхност на часовника. Промените се показват тук, преди да ги изпробвате на часовника.</string>
     <string name="watch_section_style">Плейър</string>
     <string name="watch_section_style_description">Изберете оформлението на плейъра и как да се държат заглавието, времето и напредъкът.</string>
@@ -73,8 +72,6 @@
     <string name="watch_section_panels_description">Оформете силата на звука, превъртането, бързия панел и опашката; фокусирането върху ред отваря съответната повърхност в прегледа.</string>
     <string name="watch_section_mini_buttons">Мини бутони</string>
     <string name="watch_section_mini_buttons_description">Оформете незадължителния ред с преки пътища. Докоснете „Мини бутони“ по-долу, за да зададете действията им в Управление.</string>
-    <string name="watch_overview_description">Изберете какво искате да персонализирате. Прегледът и запазената тема остават активни във всички области.</string>
-    <string name="watch_back_to_overview">Назад към областите на часовника</string>
 
     <string name="settings_section_general">Общи</string>
     <string name="settings_section_general_description">Тема на приложението, акцентен цвят и предпочитания за актуализации.</string>
@@ -86,8 +83,6 @@
     <string name="settings_section_apps_description">Намирайте текстове и метаданни, преки пътища за стрийминг, изображения за опашката и достъп до Android.</string>
     <string name="settings_section_data">Данни и поддръжка</string>
     <string name="settings_section_data_description">Архивирайте настройките си, проверете версията и диагностиката или потърсете помощ.</string>
-    <string name="settings_overview_description">Изберете област. Свързаните опции остават заедно, а търсенето все пак може да ви отведе директно до всяка настройка.</string>
-    <string name="settings_back_to_overview">Назад към областите с настройки</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">Как да използвате Svartifoss</string>
@@ -150,8 +145,6 @@
     <string name="action_volume_up">Увеличаване на звука</string>
     <string name="volume_down">Намаляване на звука</string>
     <string name="group_volume_controls">Контроли за силата на звука</string>
-    <string name="no_watch_detected">Не е открит часовник</string>
-    <string name="connection_instructions">Отворете Svartifoss на часовника, за да започнете свързване</string>
     <string name="playing_controls">Управление при възпроизвеждане</string>
     <string name="stopped_controls">Управление без възпроизвеждане</string>
     <string name="actions_menu">Меню с действия</string>
@@ -235,7 +228,6 @@
     <string name="swap_action">Смяна на действие</string>
     <string name="open_actions_menu">Отваряне на менюто с действия</string>
     <string name="open_playlist_menu">Показване на текущия плейлист</string>
-    <string name="misc_settings">Други настройки</string>
 
     <string name="category_backup">Архивиране</string>
     <string name="export_config">Експортиране на конфигурацията</string>
@@ -250,8 +242,6 @@
     <string name="action_restart_now">Рестартиране сега</string>
 
     <string name="category_about">Относно</string>
-    <string name="category_music_screen">Екран за музика</string>
-    <string name="category_watch_screen">Екран на часовника</string>
     <string name="category_mini_buttons">Мини бутони</string>
     <string name="category_screen_face">Облик на плейъра</string>
     <string name="category_wf_screen_behavior">Поведение на екрана</string>
@@ -292,11 +282,9 @@
     <string name="preview_verse_current">редът, който се възпроизвежда сега</string>
     <string name="preview_verse_next">и следващият</string>
     <string name="preview_chat_today">Днес</string>
-    <string name="category_gestures">Жестове и вход</string>
     <string name="category_watch_navigation">Навигация и преки пътища</string>
     <string name="category_rotary_input">Въртящ се вход и настройка</string>
     <string name="category_watch_feedback">Обратна връзка и поведение при изход</string>
-    <string name="category_watch_display">Екран на часовника</string>
     <string name="setting_wear_keep_screen_on">Поддържане на екрана включен</string>
     <string name="setting_wear_keep_screen_on_description">Предотвратява изгасването на екрана на часовника поради неактивност, докато е отворен екран на Svartifoss. Свалянето на китката все пак затъмнява часовника — този жест се управлява от системата. Използва повече батерия. Екранът с текстове винаги остава включен независимо от тази настройка.</string>
     <string name="setting_lyrics_enabled">Търсене на текстове онлайн</string>
@@ -325,7 +313,6 @@
     <string name="setting_always_show_time_on_description">Текущият час ще се показва винаги. Горната икона за действие няма да се вижда (ще бъде заменена от часовника), но действието ще продължи да работи нормално.</string>
     <string name="notification_action_stop">Спиране</string>
     <string name="notification_action_force_stop">Принудително спиране</string>
-    <string name="notification_action_themes">Теми</string>
     <string name="notification_up_next">Следваща песен: %1$s</string>
     <string name="error_notification_access">Няма достъп до известия. Проверете телефона.</string>
     <string name="error_notifications">Известия за грешки</string>
@@ -353,13 +340,10 @@
     <string name="no_watch_app_title">Инсталирайте Svartifoss на часовника</string>
     <string name="no_watch_app_description">Svartifoss не намери приложението си за часовник на сдвоения ви Wear OS часовник. Приложенията на телефона и часовника работят заедно — без приложението на часовника управлението на възпроизвеждането от китката няма да работи.\n\nGoogle Play инсталира приложението за часовника автоматично — това може да отнеме няколко минути. Ако не се е появило, докоснете по-долу, за да отворите Svartifoss в Play Store на часовника си.</string>
     <string name="no_watch_app_button">Отваряне на часовника</string>
-    <string name="required_permission">Необходимо разрешение</string>
     <string name="setting_pause_on_swipe_exit">Пауза при изход с плъзгане</string>
     <string name="setting_pause_on_swipe_exit_description">Автоматично поставяйте на пауза всяко възпроизвеждане при изход от Svartifoss на часовника чрез плъзгане наляво.\n\nИзходът чрез бутона за захранване не се засяга и никога няма да поставя автоматично на пауза.</string>
     <string name="setting_rotating_crown_off_period">Забавяне на въртящия вход след включване на екрана</string>
     <string name="setting_rotating_crown_off_period_description">Въртящите входове (напр. коронки) могат да бъдат прекалено чувствителни на някои устройства. За да се предотвратят случайни промени на силата на звука, въртящият вход ще бъде изключен за <![CDATA[<b>%1$s милисекунди</b>]]> след включване на екрана.</string>
-    <string name="setting_rotary_seek">Превъртане с въртящата се коронка</string>
-    <string name="setting_rotary_seek_description">Когато е включено, въртенето на коронката превърта текущата песен, вместо да променя силата на звука. Силата на звука все още може да се променя с екранни или физически бутони.</string>
     <string name="setting_wear_rotary_action">Въртяща се коронка / безел</string>
     <string name="wear_rotary_action_volume">Промяна на силата на звука</string>
     <string name="wear_rotary_action_seek">Превъртане на песента</string>
@@ -371,7 +355,6 @@
     <string name="setting_haptic_feedback">Хаптична обратна връзка</string>
     <string name="setting_haptic_feedback_description">Вибриране на часовника при натискане на бутони.</string>
     <string name="setting_auto_start">Автоматично отваряне на Svartifoss</string>
-    <string name="setting_auto_start_description">Автоматично отваряне на Svartifoss на часовника, когато започне възпроизвеждане на музика на телефона.</string>
     <string name="setting_auto_start_apps_blacklist">Приложения за автоматично стартиране</string>
     <string name="setting_auto_start_apps_blacklist_description">Списък с медийни приложения, които могат автоматично да стартират Svartifoss</string>
     <string name="setting_dim_album_art">Засенчване на плейъра</string>
@@ -380,8 +363,6 @@
     <string name="setting_album_art_style_description">Изберете как да изглежда фонът „Сега се възпроизвежда“ на часовника.</string>
     <string name="setting_album_art_blur_radius">Сила на замъгляването</string>
     <string name="setting_album_art_blur_radius_description">Сила на замъгляването на целия екран, когато избраният фон използва замъгляване. В момента <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Сила на затъмняването</string>
-    <string name="setting_album_art_dim_strength_description">Колко силно се затъмнява обложката на албума за по-добра четливост на текста. В момента <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Стил на засенчване</string>
     <string name="setting_player_shading_intensity">Сила на засенчването</string>
     <string name="setting_player_shading_intensity_description">Колко силно засенчването затъмнява фона. 100%% е пълна сила; по-висока стойност дава допълнителен контраст (до 150%%). В момента <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -392,11 +373,6 @@
     <string name="reset_appearance_confirm_message">Настройките за изглед на този циферблат ще се върнат към стойностите по подразбиране. Настройките за поведение и другите циферблати няма да бъдат засегнати.</string>
     <string name="reset_appearance_confirm_button">Нулиране</string>
     <string name="reset_appearance_done">Оформлението е нулирано до стойностите по подразбиране</string>
-    <string name="setting_reset_all_faces">Нулиране на всички циферблати до стойностите по подразбиране</string>
-    <string name="setting_reset_all_faces_description">Възстановяване на изгледа на всички вградени циферблати до първоначалните настройки по подразбиране</string>
-    <string name="reset_all_faces_confirm_title">Да се нулират ли всички циферблати?</string>
-    <string name="reset_all_faces_confirm_message">Изгледът на всички вградени циферблати ще се върне към първоначалните настройки по подразбиране и всяка активна персонализирана тема ще бъде изключена. Запазените персонализирани теми, настройките за поведение и избраният циферблат ще се запазят.</string>
-    <string name="reset_all_faces_confirm_button">Нулиране на всичко</string>
     <string name="reset_all_faces_done">Всички циферблати са нулирани до стойностите по подразбиране</string>
     <string name="face_reset_migration_title">Актуализирайте изгледа на часовника си</string>
     <string name="setting_player_shading_color">Цвят на засенчването</string>
@@ -446,15 +422,10 @@
     <string name="setting_rotary_deadzone">Мъртва зона за въртене</string>
     <string name="setting_rotary_deadzone_description">Минимално движение на коронката, преди да се приложат промени в силата на звука или превъртането. Помага да се избегнат случайни корекции. В момента <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Изживяване с Wear</string>
     <string name="setting_swipe_gestures_hint">Жестове с плъзгане</string>
     <string name="setting_swipe_gestures_hint_description">Плъзгането нагоре/надолу/наляво може да отваря произволно действие. Докоснете тук, за да ги настроите за „Музиката се възпроизвежда“ или „Няма възпроизвеждане“. Плъзгането надясно остава запазено за изход от приложението.</string>
     <string name="setting_screen_buttons_hint">Мини бутони</string>
     <string name="setting_screen_buttons_hint_description">До три видими бутона, всеки с действие при докосване и продължително натискане. Докоснете тук, за да ги настроите за „Музиката се възпроизвежда“ или „Няма възпроизвеждане“.</string>
-    <string name="dev_screen_buttons_offset">Позиция на мини бутоните</string>
-    <string name="dev_screen_buttons_offset_description">Предпочитано разстояние в dp между долната част на екрана на часовника и мини бутоните (по подразбиране 42). Редът продължава автоматично да се измества от дълги заглавия.</string>
-    <string name="setting_screen_buttons_tilt">Наклон на бутоните</string>
-    <string name="setting_screen_buttons_tilt_description">Колко страничните бутони следват извивката на екрана. 0 = прав ред; 100 = пълна дъга с наклонени икони.</string>
     <string name="setting_screen_buttons_bg">Фон на мини бутоните</string>
     <string name="setting_screen_buttons_opacity">Непрозрачност на мини бутоните</string>
     <string name="setting_screen_buttons_opacity_description">Непрозрачност на цялата група мини бутони (0–100%%). В момента <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -469,8 +440,6 @@
     <string name="quick_panel_default_shuffle">Разбъркване</string>
     <string name="quick_panel_default_repeat">Повторение</string>
     <string name="quick_panel_default_up_next">Следва</string>
-    <string name="setting_wear_center_long_press_queue">Продължително натискане в центъра за отваряне на опашката</string>
-    <string name="setting_wear_center_long_press_queue_description">Задръжте центъра на екрана „Сега се възпроизвежда“, за да отворите опашката за възпроизвеждане.</string>
     <string name="setting_wear_center_long_press">Продължително натискане в центъра</string>
     <string-array name="wear_center_long_press_entries">
         <item>Смени циферблата</item>
@@ -513,16 +482,9 @@
     <string name="wear_screen_theme_minimal_description">Използва по-малки и ненатрапчиви контроли, като всички действия остават видими и използваеми.</string>
     <string name="wear_screen_theme_compact">Компактно</string>
     <string name="wear_screen_theme_compact_description">Използва по-компактно оформление на контролите, без да променя действията ви.</string>
-    <string name="wear_screen_theme_cinema">Кино</string>
-    <string name="wear_screen_theme_cinema_description">Омекотява контролите, без да променя обложката.</string>
-    <string name="wear_screen_theme_vivid">Ярко</string>
-    <string name="wear_screen_theme_vivid_description">Използва по-големи и по-изразени контроли.</string>
     <string name="wear_screen_theme_contrast">Висок контраст</string>
     <string name="wear_screen_theme_contrast_description">Използва по-големи контроли за по-лесно четене.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Използва компактни, леко затъмнени контроли. Не затъмнява самия фон — използвайте настройките за фон за това.</string>
     <string name="wear_screen_theme_hidden">Скрито</string>
-    <string name="wear_screen_theme_hidden_description">Скрива напълно всички икони за управление. Зоните за докосване остават активни и напълно функционални.</string>
     <string name="setting_wear_font">Шрифт</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Шрифтът по подразбиране на приложението.</string>
@@ -566,12 +528,9 @@
     <string name="wear_font_condensed_medium_description">Тясно семейство с по-силни щрихи и отлична четливост.</string>
     <string name="wear_font_cursive">Ръкописен</string>
     <string name="wear_font_cursive_description">Декоративен ръкописен шрифт.</string>
-    <string name="setting_wear_dynamic_accent">Динамичен акцент на часовника</string>
-    <string name="setting_wear_dynamic_accent_description">Адаптира базираните на албума цветове на часовника към текущата обложка. Когато е изключено, изборите за Цвят на албума използват статичния акцент на темата.</string>
     <string name="setting_wear_album_art_fade">Плавен преход на обложката</string>
     <string name="setting_wear_album_art_fade_description">Плавно прелива обложката при смяна на песента.</string>
     <string name="setting_wear_title_text_mode">Поведение на текста на заглавието</string>
-    <string name="setting_wear_title_text_mode_description">Определя как се държи заглавието на текущата песен, когато не се побира: Автоматично комбинира смаляване, пренасяне и превъртане; другите опции използват само едно поведение.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Автоматично (свиване, после пренасяне, после превъртане)</item>
         <item>Превъртане (marquee)</item>
@@ -596,14 +555,10 @@
     <string name="setting_wear_artist_color">Цвят на текста на изпълнителя</string>
     <string name="setting_wear_artist_custom_color">Персонализиран цвят на изпълнителя</string>
     <string name="setting_wear_artist_custom_color_description">Изберете цвета на изпълнителя, използван при Нормална обработка</string>
-    <string name="setting_wear_artist_desaturated">Ненаситен цвят на изпълнителя</string>
-    <string name="setting_wear_artist_desaturated_description">Омекотява базирания на албума цвят на текста на изпълнителя — важи само когато „Цвят на текста на изпълнителя“ е зададен на Цвят на албума</string>
 
     <string name="setting_wear_progress_color">Цвят на лентата за напредък</string>
     <string name="setting_wear_progress_custom_color">Персонализиран цвят на лентата за напредък</string>
     <string name="setting_wear_progress_custom_color_description">Изберете цвета за напредък и превъртане, използван при Нормална обработка</string>
-    <string name="setting_wear_progress_desaturated">Ненаситен цвят на лентата за напредък</string>
-    <string name="setting_wear_progress_desaturated_description">Омекотява базирания на албума цвят на лентата за напредък — важи само когато „Цвят на лентата за напредък“ е зададен на Цвят на албума</string>
 
     <string name="setting_wear_volume_color">Цвят на лентата за сила на звука</string>
     <string name="setting_wear_volume_custom_color">Персонализиран цвят на силата на звука</string>
@@ -619,16 +574,6 @@
     <string name="setting_wear_queue_custom_color_description">Изберете цвета на опашката, използван при Нормална обработка</string>
     <string name="setting_wear_shading_custom_color_description">Изберете цвета, който тонира градиента на засенчването</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Неутрално (статичен цвят на темата)</item>
-        <item>Цвят на албума</item>
-        <item>Персонализиран цвят</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Класически</item>
@@ -876,7 +821,6 @@
     <string name="setting_wear_aod_show_track_info">Информация за песента на винаги включения дисплей</string>
     <string name="setting_wear_aod_show_track_info_description">Показва заглавието на песента и изпълнителя в амбиентен режим</string>
 
-    <string name="category_overlays_queue">Наслагвания и опашка</string>
     <string name="category_wf_panel_shared">Общ вид на панелите</string>
     <string name="category_wf_panel_volume">Панел за сила на звука</string>
     <string name="category_wf_panel_seek">Панел за напредък и превъртане</string>
@@ -899,13 +843,10 @@
     <string name="setting_wear_quick_panel_source_description">Изберете конфигурираните бутони или действията, предоставяни от приложението, което в момента възпроизвежда.</string>
     <string name="quick_panel_open_note_title">Отваряне на панела</string>
     <string name="quick_panel_open_note_description">Докоснете двукратно центъра на екрана за възпроизвеждане, за да отворите панела с бързи действия на часовника.</string>
-    <string name="preview_current_app_action">Действие на текущото приложение</string>
-    <string name="preview_notification_controls">Икона от медийното известие</string>
     <string name="setting_wear_queue_style">Стил на опашката</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Използване на обложките на преките пътища като фон</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Когато Стил на опашката е вариант с обложка, редът за действие в бързия панел с изтеглена обложка на пряк път (песен, плейлист, изпълнител…) също запълва капсулата с тази графика, както Следва. Преките пътища без изтеглена обложка (обикновена икона на приложение) не се засягат.</string>
     <string name="setting_wear_list_row_size">Размер на капсулата в списъка</string>
-    <string name="setting_wear_list_row_size_description">Височината на редовете с пълна ширина в опашката, менютата и бързия панел.</string>
     <string name="setting_wear_progress_gradient">Смесване на палитрата в пръстена</string>
     <string name="setting_wear_progress_gradient_description">При многоцветна обработка (Допълваща, Триадична, Аналогична, Дуотон) плътният пръстен прелива през трите цвята. Изключете за едноцветен пръстен, като запазите палитрата на албума навсякъде другаде.</string>
     <string name="setting_wear_progress_style">Стил на пръстена за напредък</string>
@@ -972,7 +913,6 @@
     <string name="setting_wear_artist_color_modifier">Тон на изпълнителя</string>
     <string name="setting_wear_clock_color_modifier">Тон на часовника</string>
     <string name="wear_color_modifier_follow">Следване на тона на часовника</string>
-    <string name="setting_wear_color_modifier_description">Настройва цялата палитра, без да променя начина на извеждането ѝ — работи с всяка цветова обработка</string>
     <string name="setting_wear_color_hue_shift">Изместване на цвета</string>
     <string name="setting_wear_color_hue_shift_description">Завърта палитрата на албума по цветния кръг в градуси (0–359). Всяка обработка държи основния цвят върху собствения оттенък на албума, затова тази настройка го променя. 0 използва цвета на албума без промяна; фиксиран Нормален цвят никога не се измества.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1324,12 +1264,10 @@
 
     <string name="setting_wear_idle_auto_open">Отваряне, когато нищо не се възпроизвежда</string>
     <string name="setting_wear_idle_auto_open_description">Преминава направо към този екран, когато отворите приложението за часовник без възпроизвеждана музика.</string>
-    <string name="wear_idle_action_resume">Възобновяване на последното приложение</string>
     <string name="wear_idle_action_shortcuts">Преки пътища към плейлисти</string>
     <string name="wear_idle_action_menu">Меню за действия</string>
     <string name="wear_idle_action_search">Търсене</string>
     <string name="wear_idle_action_queue">Наскоро възпроизвеждани</string>
-    <string name="wear_idle_action_none">Без бутон</string>
     <string name="wear_idle_auto_open_none">Оставане в плейъра</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1806,9 +1744,7 @@
 
 
     <string name="setting_screen_buttons_curve">Извивка на минибутоните</string>
-    <string name="setting_screen_buttons_curve_description">Изберете стила на извивката за минибутоните: плоска, дъга, мека, извита.</string>
     <string name="setting_screen_buttons_shape">Форма на минибутоните</string>
-    <string name="setting_screen_buttons_shape_description">Изберете формата и оформлението на минибутоните.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Капсула (по подразбиране)</item>
         <item>Кръг</item>
@@ -1910,16 +1846,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Неутрален</item>
-        <item>Цвят на албума</item>
-        <item>Персонализиран цвят</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Пълна обложка</item>
@@ -2095,9 +2021,6 @@
     <string name="setting_enable_notifications_description">Тази функция изисква друго приложение за управление на известията (Vibration Center for Wear).\n\nВсеки път, когато Vibration Center вибрира часовника, Svartifoss ще показва изскачащ прозорец с текста на известието, за да можете бързо да го прегледате, без да напускате Svartifoss.</string>
     <string name="setting_notification_timeout">Време на изскачащото известие</string>
     <string name="setting_notification_timeout_description">Изскачащото известие ще се затвори автоматично след <![CDATA[<b>%1$s секунди</b>]]>. Въведете 0, за да изключите автоматичното затваряне.</string>
-    <string name="app_required">Изисква се приложение</string>
-    <string name="vibration_center_required_description">За да използвате тази функция, трябва да инсталирате друго безплатно приложение: Vibration Center for Wear.</string>
-    <string name="open_play_store">Отваряне на Play Store</string>
     <string name="error_no_notification_service_support">Съжаляваме, устройството ви изглежда не поддържа услуги за известия</string>
     <string name="setting_always_select_center_action">Винаги избирай централното действие</string>
     <string name="setting_always_select_center_action_description">Когато е включено, докосването на списъка с действия винаги избира централната (маркирана) опция, независимо коя опция сте докоснали.</string>
@@ -2130,7 +2053,6 @@
     <string name="color_picker_recent">Наскоро използвани</string>
     <string name="color_picker_copied">Кодът на цвета е копиран</string>
     <string name="color_picker_default">По подразбиране</string>
-    <string name="color_picker_invalid">Невалиден цветови код</string>
     <string name="color_picker_current">Текущо: %s</string>
 
     <string name="drawer_version_format">Версия %1$s</string>
@@ -2174,13 +2096,11 @@
         <item quantity="one">%1$d запазен пряк път · Наличен в бързите действия и менюто на часовника</item>
         <item quantity="other">%1$d запазени преки пъти · Налични в бързите действия и менюто на часовника</item>
     </plurals>
-    <string name="category_music_apps">Музикални приложения и услуги</string>
     <string name="category_apps_content">Текстове и метаданни</string>
     <string name="category_streaming_services">Преки пътища за стрийминг</string>
     <string name="category_queue_artwork">Изображения на опашката</string>
     <string name="category_system_access">Достъп в Android и известия</string>
     <string name="setting_apps_integrations">Поддържани музикални услуги</string>
-    <string name="setting_apps_integrations_description">Връзките работят с YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music и SoundCloud. Не се изисква достъп до акаунт.</string>
     <string name="setting_apps_integrations_none">Не е открито поддържано приложение. Преките пътища все още могат да се отварят в браузър или друго съвместимо приложение.</string>
     <string name="setting_apps_integrations_installed">Открити %1$d от %2$d: %3$s</string>
     <string name="setting_streaming_open_mode">Отваряне на стрийминг връзки с</string>
@@ -2600,7 +2520,6 @@
     <string name="background_editor_reset_layers">Нулиране</string>
     <string name="background_editor_empty">Няма слоеве. Обложката се показва самостоятелно.</string>
     <string name="background_editor_note">Слоят в горната част на този списък се рисува върху всичко останало; този в долната част е най-близо до обложката.</string>
-    <string name="background_editor_full">Можете да подредите до %1$d слоя.</string>
     <string name="background_layer_kind_wash">Фон</string>
     <string name="background_layer_kind_shade">Затъмняване</string>
     <string name="background_layer_kind_floor">Акцентна основа</string>
@@ -2611,7 +2530,6 @@
     <string name="background_layer_style_title">Слой %1$s</string>
     <string name="background_layer_opacity">Сила</string>
     <string name="background_layer_color">Цвят</string>
-    <string name="background_layer_custom_color">Избор на цвят</string>
     <string name="background_layer_duplicate">Дублиране</string>
     <string name="background_layer_remove">Премахване</string>
     <string name="background_layer_color_default">По подразбиране</string>
@@ -3030,7 +2948,6 @@
     <string name="user_font_error_too_large">Този файл е %1$s. Шрифтът трябва да е под %2$s, за да може бързо да достигне часовника.</string>
     <string name="user_font_error_not_a_font">Този файл не е шрифт, който този телефон може да прочете. TrueType и OpenType (.ttf, .otf) се поддържат; уеб шрифтовете (.woff, .woff2) не се поддържат.</string>
     <string name="user_font_error_unreadable">Този файл не можа да бъде прочетен. Опитайте да го изберете отново или първо го копирайте на този телефон.</string>
-    <string name="user_font_not_shareable">Темите, които използват ваш собствен шрифт, остават на този телефон</string>
     <string name="setting_custom_album_art_image">Изображение за използване</string>
     <string name="setting_custom_album_art_folder">Папка, от която да се вземат изображения</string>
     <string name="setting_custom_album_art_none">Все още не е избрано — докоснете, за да изберете</string>
@@ -3038,7 +2955,6 @@
     <string name="custom_album_art_image_set">Това изображение вече ще стои зад плейъра.</string>
     <string name="custom_album_art_folder_set">За всяка песен ще се показва изображение от тази папка.</string>
     <string name="custom_album_art_error">Това не можа да бъде отворено. Изберете го отново или изберете нещо от собственото хранилище на този телефон.</string>
-    <string name="custom_album_art_not_shareable">Темите, които използват ваши собствени изображения, остават на този телефон</string>
     <string name="setting_wear_text_block_align">Подравняване на текста</string>
     <string name="setting_wear_text_block_align_description">Към кой ръб се подравнява текстът на песента. „Следвай изгледа” запазва подравняването, за което е проектиран всеки изглед.</string>
     <string name="setting_wear_text_block_position">Позиция на текста</string>
@@ -3139,7 +3055,6 @@
         <item quantity="one">Услугата %1$d използва избрано приложение</item>
         <item quantity="other">%1$d услугите използват избрани приложения</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Показани са приложения, които могат да отварят връзката, плюс инсталирани медийни плейъри.</string>
     <string name="streaming_route_automatic">Автоматично (открито приложение)</string>
     <string name="action_symfonium_start">Стартиране на медия в Symfonium</string>
     <string name="action_symfonium_start_named">Стартиране в Symfonium: %1$s</string>

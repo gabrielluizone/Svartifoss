@@ -31,7 +31,6 @@
     <string name="back_button">Retour</string>
     <string name="turn_bezel_cw">Tournez la lunette dans le sens horaire</string>
     <string name="turn_bezel_ccw">Tournez la lunette dans le sens antihoraire</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">J’aime</string>
     <string name="quick_action_shuffle">Lecture aléatoire</string>

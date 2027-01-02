@@ -25,7 +25,6 @@
     <string name="back_button">Kembali</string>
     <string name="turn_bezel_cw">Putar bezel searah jarum jam</string>
     <string name="turn_bezel_ccw">Putar bezel berlawanan arah jarum jam</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">Suka</string>
     <string name="quick_action_shuffle">Acak</string>

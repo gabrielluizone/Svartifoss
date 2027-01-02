@@ -31,7 +31,6 @@
     <string name="back_button">ย้อนกลับ</string>
     <string name="turn_bezel_cw">หมุนขอบตามเข็มนาฬิกา</string>
     <string name="turn_bezel_ccw">หมุนขอบทวนเข็มนาฬิกา</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">ถูกใจ</string>
     <string name="quick_action_shuffle">สุ่ม</string>

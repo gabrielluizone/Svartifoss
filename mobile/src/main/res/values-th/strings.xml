@@ -57,7 +57,6 @@
     <string name="controls_state_playing">กำลังเล่นเพลง</string>
     <string name="controls_state_stopped">ไม่มีการเล่น</string>
 
-    <string name="watch_live_preview">ตัวอย่างนาฬิกาแบบสด</string>
     <string name="watch_preview_description">ดูตัวอย่างพื้นผิวนาฬิกาที่เลือกแบบสด การเปลี่ยนแปลงจะแสดงที่นี่ก่อนที่คุณจะลองบนหน้าจอนาฬิกา</string>
     <string name="watch_section_style">เครื่องเล่น</string>
     <string name="watch_section_style_description">เลือกเลย์เอาต์เครื่องเล่นและรูปแบบการแสดงชื่อ เวลา และความคืบหน้า</string>
@@ -73,8 +72,6 @@
     <string name="watch_section_panels_description">ปรับสไตล์ระดับเสียง การเลื่อนตำแหน่ง แผงด่วน และคิว เมื่อโฟกัสแถวจะเปิดหน้าจอนั้นในตัวอย่าง</string>
     <string name="watch_section_mini_buttons">ปุ่มขนาดเล็ก</string>
     <string name="watch_section_mini_buttons_description">ปรับสไตล์แถวทางลัดเสริม แตะ “ปุ่มขนาดเล็ก” ด้านล่างเพื่อกำหนดการทำงานในส่วนการควบคุม</string>
-    <string name="watch_overview_description">เลือกสิ่งที่ต้องการปรับแต่ง ตัวอย่างและธีมที่บันทึกไว้จะยังคงใช้งานในทุกส่วน</string>
-    <string name="watch_back_to_overview">กลับไปยังส่วนของนาฬิกา</string>
 
     <string name="settings_section_general">ทั่วไป</string>
     <string name="settings_section_general_description">ธีมแอป สีเน้น และการตั้งค่าการอัปเดต</string>
@@ -86,8 +83,6 @@
     <string name="settings_section_apps_description">ค้นหาเนื้อเพลงและข้อมูลเมตา ทางลัดสตรีมมิง ภาพคิว และสิทธิ์การเข้าถึง Android</string>
     <string name="settings_section_data">ข้อมูลและการสนับสนุน</string>
     <string name="settings_section_data_description">สำรองการตั้งค่า ตรวจสอบเวอร์ชันหรือการวินิจฉัย หรือขอความช่วยเหลือ</string>
-    <string name="settings_overview_description">เลือกส่วน ตัวเลือกที่เกี่ยวข้องจะอยู่รวมกัน และการค้นหายังพาคุณไปยังการตั้งค่าใด ๆ ได้โดยตรง</string>
-    <string name="settings_back_to_overview">กลับไปยังส่วนการตั้งค่า</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">วิธีใช้ Svartifoss</string>
@@ -150,8 +145,6 @@
     <string name="action_volume_up">เพิ่มระดับเสียง</string>
     <string name="volume_down">ลดระดับเสียง</string>
     <string name="group_volume_controls">การควบคุมระดับเสียง</string>
-    <string name="no_watch_detected">ไม่พบนาฬิกา</string>
-    <string name="connection_instructions">เปิด Svartifoss บนนาฬิกาเพื่อเริ่มการเชื่อมต่อ</string>
     <string name="playing_controls">การควบคุมขณะเล่น</string>
     <string name="stopped_controls">การควบคุมเมื่อไม่มีการเล่น</string>
     <string name="actions_menu">เมนูการทำงาน</string>
@@ -234,7 +227,6 @@
     <string name="swap_action">สลับการทำงาน</string>
     <string name="open_actions_menu">เปิดเมนูการทำงาน</string>
     <string name="open_playlist_menu">แสดงเพลย์ลิสต์ปัจจุบัน</string>
-    <string name="misc_settings">การตั้งค่าอื่น ๆ</string>
 
     <string name="category_backup">สำรองข้อมูล</string>
     <string name="export_config">ส่งออกการกำหนดค่า</string>
@@ -249,8 +241,6 @@
     <string name="action_restart_now">รีสตาร์ตตอนนี้</string>
 
     <string name="category_about">เกี่ยวกับ</string>
-    <string name="category_music_screen">หน้าจอเพลง</string>
-    <string name="category_watch_screen">หน้าจอนาฬิกา</string>
     <string name="category_mini_buttons">ปุ่มขนาดเล็ก</string>
     <string name="category_screen_face">รูปลักษณ์เครื่องเล่น</string>
     <string name="category_wf_screen_behavior">ลักษณะการทำงานของหน้าจอ</string>
@@ -291,11 +281,9 @@
     <string name="preview_verse_current">บรรทัดที่กำลังเล่นอยู่</string>
     <string name="preview_verse_next">และบรรทัดถัดไป</string>
     <string name="preview_chat_today">วันนี้</string>
-    <string name="category_gestures">ท่าทางและอินพุต</string>
     <string name="category_watch_navigation">การนำทางและทางลัด</string>
     <string name="category_rotary_input">อินพุตแบบหมุนและการปรับ</string>
     <string name="category_watch_feedback">การตอบสนองและการทำงานเมื่อออก</string>
-    <string name="category_watch_display">หน้าจอนาฬิกา</string>
     <string name="setting_wear_keep_screen_on">เปิดหน้าจอค้างไว้</string>
     <string name="setting_wear_keep_screen_on_description">ป้องกันหน้าจอนาฬิกาดับเมื่อหมดเวลาที่ไม่ได้ใช้งานขณะเปิดหน้าจอ Svartifoss การลดข้อมือลงยังคงทำให้นาฬิกาหรี่ลง — ท่าทางนี้เป็นของระบบ ใช้แบตเตอรี่มากขึ้น หน้าจอเนื้อเพลงจะเปิดค้างไว้เสมอไม่ว่าการตั้งค่านี้จะเป็นอย่างไร</string>
     <string name="setting_lyrics_enabled">ค้นหาเนื้อเพลงออนไลน์</string>
@@ -324,7 +312,6 @@
     <string name="setting_always_show_time_on_description">เวลาปัจจุบันจะแสดงเสมอ ไอคอนการทำงานด้านบนจะไม่ปรากฏ (ถูกแทนที่ด้วยนาฬิกา) แต่การทำงานยังทำงานตามปกติ</string>
     <string name="notification_action_stop">หยุด</string>
     <string name="notification_action_force_stop">บังคับหยุด</string>
-    <string name="notification_action_themes">ธีม</string>
     <string name="notification_up_next">แทร็กถัดไป: %1$s</string>
     <string name="error_notification_access">ไม่มีสิทธิ์เข้าถึงการแจ้งเตือน ตรวจสอบโทรศัพท์</string>
     <string name="error_notifications">การแจ้งเตือนข้อผิดพลาด</string>
@@ -352,13 +339,10 @@
     <string name="no_watch_app_title">ติดตั้ง Svartifoss บนนาฬิกา</string>
     <string name="no_watch_app_description">Svartifoss ไม่พบแอปสำหรับนาฬิกาบนนาฬิกา Wear OS ที่จับคู่ไว้ แอปบนโทรศัพท์และนาฬิกาทำงานร่วมกัน — หากไม่มีแอปบนหน้าจอนาฬิกา การควบคุมการเล่นจากข้อมือจะไม่ทำงาน\n\nGoogle Play จะติดตั้งแอปบนนาฬิกาโดยอัตโนมัติ ซึ่งอาจใช้เวลาสองสามนาที หากยังไม่ปรากฏ ให้แตะด้านล่างเพื่อเปิด Svartifoss ใน Play Store บนนาฬิกาของคุณ</string>
     <string name="no_watch_app_button">เปิดบนนาฬิกา</string>
-    <string name="required_permission">สิทธิ์ที่จำเป็น</string>
     <string name="setting_pause_on_swipe_exit">หยุดการเล่นชั่วคราวเมื่อปัดออก</string>
     <string name="setting_pause_on_swipe_exit_description">หยุดการเล่นใด ๆ โดยอัตโนมัติเมื่อออกจาก Svartifoss บนนาฬิกาด้วยการปัดซ้าย\n\nการออกด้วยปุ่มเปิด/ปิดจะไม่ได้รับผลและจะไม่หยุดอัตโนมัติ</string>
     <string name="setting_rotating_crown_off_period">หน่วงอินพุตแบบหมุนหลังเปิดหน้าจอ</string>
     <string name="setting_rotating_crown_off_period_description">อินพุตแบบหมุน (เช่น เม็ดมะยมแบบหมุน) อาจไวเกินไปในบางอุปกรณ์ เพื่อป้องกันการเปลี่ยนระดับเสียงโดยไม่ตั้งใจ อินพุตแบบหมุนจะถูกปิดเป็นเวลา <![CDATA[<b>%1$s มิลลิวินาที</b>]]> หลังจากเปิดหน้าจอ</string>
-    <string name="setting_rotary_seek">เลื่อนตำแหน่งด้วยเม็ดมะยม</string>
-    <string name="setting_rotary_seek_description">เมื่อเปิดใช้ การหมุนเม็ดมะยมจะเลื่อนตำแหน่งในเพลงปัจจุบันแทนการปรับระดับเสียง ยังปรับระดับเสียงได้ด้วยปุ่มบนหน้าจอหรือปุ่มจริง</string>
     <string name="setting_wear_rotary_action">เม็ดมะยม / ขอบหน้าปัดแบบหมุน</string>
     <string name="wear_rotary_action_volume">เปลี่ยนระดับเสียง</string>
     <string name="wear_rotary_action_seek">เลื่อนตำแหน่งในเพลง</string>
@@ -370,7 +354,6 @@
     <string name="setting_haptic_feedback">การสั่นตอบสนอง</string>
     <string name="setting_haptic_feedback_description">สั่นนาฬิกาเมื่อกดปุ่ม</string>
     <string name="setting_auto_start">เปิด Svartifoss โดยอัตโนมัติ</string>
-    <string name="setting_auto_start_description">เปิด Svartifoss บนนาฬิกาโดยอัตโนมัติเมื่อเริ่มเล่นเพลงบนโทรศัพท์</string>
     <string name="setting_auto_start_apps_blacklist">แอปเริ่มอัตโนมัติ</string>
     <string name="setting_auto_start_apps_blacklist_description">รายการแอปสื่อที่สามารถเริ่ม Svartifoss โดยอัตโนมัติ</string>
     <string name="setting_dim_album_art">การไล่เงาเครื่องเล่น</string>
@@ -379,8 +362,6 @@
     <string name="setting_album_art_style_description">เลือกรูปลักษณ์พื้นหลัง “กำลังเล่น” บนนาฬิกา</string>
     <string name="setting_album_art_blur_radius">ความเข้มของการเบลอ</string>
     <string name="setting_album_art_blur_radius_description">ความแรงของการเบลอเต็มหน้าจอเมื่อพื้นหลังที่เลือกใช้การเบลอ ปัจจุบัน <![CDATA[<b>%1$s px</b>]]></string>
-    <string name="setting_album_art_dim_strength">ความเข้มการทำให้มืด</string>
-    <string name="setting_album_art_dim_strength_description">ระดับการทำให้ภาพปกอัลบั้มมืดลงเพื่อให้อ่านข้อความได้ง่าย ปัจจุบัน <![CDATA[<b>%1$s%%</b>]]></string>
     <string name="setting_player_shading_style">สไตล์การไล่เงา</string>
     <string name="setting_player_shading_intensity">ความเข้มของการไล่เงา</string>
     <string name="setting_player_shading_intensity_description">ระดับที่การไล่เงาทำให้พื้นหลังมืดลง 100%% คือความเข้มเต็ม เพิ่มค่าสูงกว่านี้เพื่อเพิ่มคอนทราสต์ได้ (สูงสุด 150%%) ปัจจุบัน <![CDATA[<b>%1$s%%</b>]]></string>
@@ -391,11 +372,6 @@
     <string name="reset_appearance_confirm_message">การตั้งค่ารูปลักษณ์ของหน้าปัดนี้จะกลับเป็นค่าเริ่มต้น โดยไม่กระทบการตั้งค่าพฤติกรรมหรือหน้าปัดอื่น</string>
     <string name="reset_appearance_confirm_button">รีเซ็ต</string>
     <string name="reset_appearance_done">รีเซ็ตเค้าโครงเป็นค่าเริ่มต้นแล้ว</string>
-    <string name="setting_reset_all_faces">รีเซ็ตหน้าปัดทั้งหมดเป็นค่าเริ่มต้น</string>
-    <string name="setting_reset_all_faces_description">คืนค่ารูปลักษณ์ของหน้าปัดในตัวทุกแบบเป็นค่าเริ่มต้นดั้งเดิม</string>
-    <string name="reset_all_faces_confirm_title">รีเซ็ตหน้าปัดทั้งหมดหรือไม่</string>
-    <string name="reset_all_faces_confirm_message">รูปลักษณ์ของหน้าปัดในตัวทุกแบบจะกลับเป็นค่าเริ่มต้นดั้งเดิม และธีมกำหนดเองที่ใช้งานอยู่จะถูกปิด ธีมกำหนดเองที่บันทึกไว้ การตั้งค่าพฤติกรรม และหน้าปัดที่เลือกจะยังคงอยู่</string>
-    <string name="reset_all_faces_confirm_button">รีเซ็ตทั้งหมด</string>
     <string name="reset_all_faces_done">รีเซ็ตหน้าปัดทั้งหมดเป็นค่าเริ่มต้นแล้ว</string>
     <string name="face_reset_migration_title">อัปเดตรูปลักษณ์นาฬิกาของคุณ</string>
     <string name="setting_player_shading_color">สีการไล่เงา</string>
@@ -445,15 +421,10 @@
     <string name="setting_rotary_deadzone">เดดโซนการหมุน</string>
     <string name="setting_rotary_deadzone_description">การขยับเม็ดมะยมขั้นต่ำก่อนใช้การเปลี่ยนระดับเสียงหรือการเลื่อน ช่วยป้องกันการปรับโดยไม่ตั้งใจ ปัจจุบัน <![CDATA[<b>%1$s</b>]]></string>
 
-    <string name="category_wear_experience">ประสบการณ์ Wear</string>
     <string name="setting_swipe_gestures_hint">ท่าทางปัด</string>
     <string name="setting_swipe_gestures_hint_description">การปัดขึ้น/ลง/ซ้ายสามารถเปิดการทำงานใดก็ได้ แตะที่นี่เพื่อตั้งค่าสำหรับสถานะ กำลังเล่นเพลง หรือ ไม่มีการเล่น ส่วนการปัดขวาสงวนไว้สำหรับออกจากแอป</string>
     <string name="setting_screen_buttons_hint">ปุ่มขนาดเล็ก</string>
     <string name="setting_screen_buttons_hint_description">ปุ่มที่มองเห็นได้สูงสุดสามปุ่ม แต่ละปุ่มมีการทำงานเมื่อแตะและกดค้าง แตะที่นี่เพื่อตั้งค่าสำหรับสถานะ กำลังเล่นเพลง หรือ ไม่มีการเล่น</string>
-    <string name="dev_screen_buttons_offset">ตำแหน่งปุ่มขนาดเล็ก</string>
-    <string name="dev_screen_buttons_offset_description">ระยะที่ต้องการเป็น dp ระหว่างขอบล่างของหน้าจอนาฬิกากับปุ่มขนาดเล็ก (ค่าเริ่มต้น 42) แถวปุ่มจะยังปรับตำแหน่งอัตโนมัติเพื่อหลบชื่อเพลงที่ยาว</string>
-    <string name="setting_screen_buttons_tilt">ความเอียงของปุ่ม</string>
-    <string name="setting_screen_buttons_tilt_description">ระดับที่ปุ่มด้านข้างโค้งตามหน้าจอ 0 = แถวตรง; 100 = โค้งเต็มพร้อมไอคอนเอียง</string>
     <string name="setting_screen_buttons_bg">พื้นหลังปุ่มขนาดเล็ก</string>
     <string name="setting_screen_buttons_opacity">ความทึบของปุ่มขนาดเล็ก</string>
     <string name="setting_screen_buttons_opacity_description">ความทึบของกลุ่มปุ่มขนาดเล็กทั้งหมด (0–100%%) ปัจจุบัน <![CDATA[<b>%1$s%%</b>]]></string>
@@ -468,8 +439,6 @@
     <string name="quick_panel_default_shuffle">สุ่ม</string>
     <string name="quick_panel_default_repeat">เล่นซ้ำ</string>
     <string name="quick_panel_default_up_next">ถัดไป</string>
-    <string name="setting_wear_center_long_press_queue">กดตรงกลางค้างเพื่อเปิดคิว</string>
-    <string name="setting_wear_center_long_press_queue_description">กดตรงกลางหน้าจอ กำลังเล่น ค้างเพื่อเปิดคิวการเล่น</string>
     <string name="setting_wear_center_long_press">กดตรงกลางค้าง</string>
     <string-array name="wear_center_long_press_entries">
         <item>เปลี่ยนหน้าปัด</item>
@@ -512,16 +481,9 @@
     <string name="wear_screen_theme_minimal_description">ใช้ตัวควบคุมที่เล็กและเรียบขึ้น โดยยังคงให้ทุกการทำงานมองเห็นและใช้งานได้</string>
     <string name="wear_screen_theme_compact">กะทัดรัด</string>
     <string name="wear_screen_theme_compact_description">ใช้การจัดวางตัวควบคุมที่กระชับขึ้นโดยไม่เปลี่ยนการทำงานของคุณ</string>
-    <string name="wear_screen_theme_cinema">ภาพยนตร์</string>
-    <string name="wear_screen_theme_cinema_description">ทำให้ตัวควบคุมดูนุ่มนวลขึ้นโดยไม่เปลี่ยนอาร์ตเวิร์ก</string>
-    <string name="wear_screen_theme_vivid">สดใส</string>
-    <string name="wear_screen_theme_vivid_description">ใช้ตัวควบคุมที่ใหญ่และเด่นขึ้น</string>
     <string name="wear_screen_theme_contrast">คอนทราสต์สูง</string>
     <string name="wear_screen_theme_contrast_description">ใช้ตัวควบคุมที่ใหญ่ขึ้นเพื่อให้อ่านง่าย</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">ใช้ตัวควบคุมขนาดกะทัดรัดที่หรี่ลงเล็กน้อย โดยไม่ได้ทำให้พื้นหลังมืดลงเอง — ใช้การตั้งค่าพื้นหลังหากต้องการ</string>
     <string name="wear_screen_theme_hidden">ซ่อน</string>
-    <string name="wear_screen_theme_hidden_description">ซ่อนไอคอนตัวควบคุมทั้งหมดอย่างสมบูรณ์ พื้นที่สัมผัสยังคงทำงานและใช้งานได้เต็มรูปแบบ</string>
     <string name="setting_wear_font">แบบอักษร</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">แบบอักษรเริ่มต้นของแอป</string>
@@ -565,12 +527,9 @@
     <string name="wear_font_condensed_medium_description">ตระกูลแบบอักษรแคบที่มีเส้นหนักแน่นกว่าและอ่านง่ายยอดเยี่ยม</string>
     <string name="wear_font_cursive">ตัวเขียน</string>
     <string name="wear_font_cursive_description">แบบอักษรลายมือเชิงตกแต่ง</string>
-    <string name="setting_wear_dynamic_accent">สีเน้นแบบไดนามิกบนนาฬิกา</string>
-    <string name="setting_wear_dynamic_accent_description">ปรับสีบนนาฬิกาที่อิงจากอัลบั้มให้เข้ากับภาพปกปัจจุบัน เมื่อปิด ตัวเลือกสีอัลบั้มจะใช้สีเน้นของธีมแบบคงที่</string>
     <string name="setting_wear_album_art_fade">การเปลี่ยนภาพปกแบบเฟด</string>
     <string name="setting_wear_album_art_fade_description">เฟดภาพปกอย่างนุ่มนวลเมื่อเปลี่ยนเพลง</string>
     <string name="setting_wear_title_text_mode">การทำงานของข้อความชื่อเพลง</string>
-    <string name="setting_wear_title_text_mode_description">กำหนดการทำงานของชื่อเพลงที่กำลังเล่นเมื่อข้อความไม่พอดี: อัตโนมัติจะผสมการย่อ การตัดบรรทัด และการเลื่อน ส่วนตัวเลือกอื่นจะใช้พฤติกรรมเดียวเท่านั้น</string>
     <string-array name="wear_title_text_mode_entries">
         <item>อัตโนมัติ (ย่อ แล้วตัดบรรทัด แล้วเลื่อน)</item>
         <item>เลื่อน (ตัวอักษรวิ่ง)</item>
@@ -595,14 +554,10 @@
     <string name="setting_wear_artist_color">สีข้อความศิลปิน</string>
     <string name="setting_wear_artist_custom_color">สีศิลปินแบบกำหนดเอง</string>
     <string name="setting_wear_artist_custom_color_description">เลือกสีศิลปินที่ใช้กับการประมวลผลแบบปกติ</string>
-    <string name="setting_wear_artist_desaturated">สีศิลปินลดความอิ่มตัว</string>
-    <string name="setting_wear_artist_desaturated_description">ทำให้สีข้อความศิลปินที่อิงจากอัลบั้มนุ่มลง — ใช้เฉพาะเมื่อ \"สีข้อความศิลปิน\" ตั้งเป็นสีอัลบั้ม</string>
 
     <string name="setting_wear_progress_color">สีแถบความคืบหน้า</string>
     <string name="setting_wear_progress_custom_color">สีแถบความคืบหน้าแบบกำหนดเอง</string>
     <string name="setting_wear_progress_custom_color_description">เลือกสีความคืบหน้าและการเลื่อนตำแหน่งที่ใช้กับการประมวลผลแบบปกติ</string>
-    <string name="setting_wear_progress_desaturated">สีแถบความคืบหน้าลดความอิ่มตัว</string>
-    <string name="setting_wear_progress_desaturated_description">ทำให้สีแถบความคืบหน้าที่อิงจากอัลบั้มนุ่มลง — ใช้เฉพาะเมื่อ \"สีแถบความคืบหน้า\" ตั้งเป็นสีอัลบั้ม</string>
 
     <string name="setting_wear_volume_color">สีแถบระดับเสียง</string>
     <string name="setting_wear_volume_custom_color">สีระดับเสียงแบบกำหนดเอง</string>
@@ -618,16 +573,6 @@
     <string name="setting_wear_queue_custom_color_description">เลือกสีคิวที่ใช้กับการประมวลผลแบบปกติ</string>
     <string name="setting_wear_shading_custom_color_description">เลือกสีที่ใช้แต้มโทนให้กับการไล่เฉดเงา</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>เป็นกลาง (สีธีมคงที่)</item>
-        <item>สีอัลบั้ม</item>
-        <item>สีที่กำหนดเอง</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>คลาสสิก</item>
@@ -875,7 +820,6 @@
     <string name="setting_wear_aod_show_track_info">ข้อมูลเพลงบนจอเปิดตลอดเวลา</string>
     <string name="setting_wear_aod_show_track_info_description">แสดงชื่อเพลงและศิลปินในโหมดแอมเบียนต์</string>
 
-    <string name="category_overlays_queue">โอเวอร์เลย์และคิว</string>
     <string name="category_wf_panel_shared">ลักษณะแผงร่วม</string>
     <string name="category_wf_panel_volume">แผงระดับเสียง</string>
     <string name="category_wf_panel_seek">แผงความคืบหน้าและการเลื่อนตำแหน่ง</string>
@@ -898,13 +842,10 @@
     <string name="setting_wear_quick_panel_source_description">เลือกปุ่มที่คุณตั้งค่าไว้ หรือการทำงานที่แอปซึ่งกำลังเล่นอยู่มีให้</string>
     <string name="quick_panel_open_note_title">การเปิดแผง</string>
     <string name="quick_panel_open_note_description">แตะสองครั้งที่กึ่งกลางหน้าจอกำลังเล่นเพื่อเปิดแผงการทำงานด่วนบนนาฬิกา</string>
-    <string name="preview_current_app_action">การทำงานของแอปปัจจุบัน</string>
-    <string name="preview_notification_controls">ไอคอนจากการแจ้งเตือนสื่อ</string>
     <string name="setting_wear_queue_style">สไตล์คิว</string>
     <string name="setting_wear_quick_panel_shortcut_cover">ใช้ภาพปกทางลัดเป็นพื้นหลัง</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">เมื่อสไตล์คิวเป็นแบบภาพปก แถวการทำงานในแผงด่วนที่มีภาพปกทางลัดที่ดึงมาแล้ว (เพลง เพลย์ลิสต์ ศิลปิน…) จะเติมแคปซูลด้วยภาพนั้นเหมือนเพลงถัดไป ทางลัดที่ไม่มีภาพปกที่ดึงมา (มีเพียงไอคอนแอป) จะไม่เปลี่ยนแปลง</string>
     <string name="setting_wear_list_row_size">ขนาดแคปซูลรายการ</string>
-    <string name="setting_wear_list_row_size_description">ความสูงของแถวเต็มความกว้างในคิว เมนู และแผงด่วน</string>
     <string name="setting_wear_progress_gradient">ผสมพาเลตเข้ากับวงแหวน</string>
     <string name="setting_wear_progress_gradient_description">เมื่อใช้การจัดการสีหลายเฉด (คู่ตรงข้าม, ไตรแอด, สีใกล้เคียง, ดูโอโทน) วงแหวนสีทึบจะไล่ผ่านทั้งสามสี ปิดตัวเลือกนี้เพื่อใช้วงแหวนสีเดียวโดยยังคงพาเลตอัลบั้มไว้ในส่วนอื่น</string>
     <string name="setting_wear_progress_style">สไตล์วงแหวนความคืบหน้า</string>
@@ -971,7 +912,6 @@
     <string name="setting_wear_artist_color_modifier">โทนของศิลปิน</string>
     <string name="setting_wear_clock_color_modifier">โทนของนาฬิกา</string>
     <string name="wear_color_modifier_follow">ตามโทนของนาฬิกา</string>
-    <string name="setting_wear_color_modifier_description">ปรับพาเลตทั้งหมดโดยไม่เปลี่ยนวิธีที่สร้างพาเลต — ใช้ได้กับการจัดการสีทุกแบบ</string>
     <string name="setting_wear_color_hue_shift">การเลื่อนสี</string>
     <string name="setting_wear_color_hue_shift_description">หมุนพาเลตอัลบั้มไปรอบวงล้อสีเป็นองศา (0–359) การจัดการทุกแบบจะคงสีหลักไว้ที่เฉดเดิมของอัลบั้ม ดังนั้นค่านี้จึงใช้ปรับความแตกต่าง 0 ใช้สีอัลบั้มตามเดิม; สีปกติแบบคงที่จะไม่ถูกเลื่อน</string>
     <string-array name="wear_color_modifier_entries">
@@ -1323,12 +1263,10 @@
 
     <string name="setting_wear_idle_auto_open">เปิดเมื่อไม่มีอะไรเล่น</string>
     <string name="setting_wear_idle_auto_open_description">ไปยังหน้าจอนี้โดยตรงเมื่อเปิดแอปนาฬิกาขณะที่ไม่มีเพลงเล่น</string>
-    <string name="wear_idle_action_resume">เล่นต่อจากแอปล่าสุด</string>
     <string name="wear_idle_action_shortcuts">ทางลัดเพลย์ลิสต์</string>
     <string name="wear_idle_action_menu">เมนูการทำงาน</string>
     <string name="wear_idle_action_search">ค้นหา</string>
     <string name="wear_idle_action_queue">เล่นล่าสุด</string>
-    <string name="wear_idle_action_none">ไม่มีปุ่ม</string>
     <string name="wear_idle_auto_open_none">อยู่ในเครื่องเล่น</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1805,9 +1743,7 @@
 
 
     <string name="setting_screen_buttons_curve">ความโค้งของปุ่มขนาดเล็ก</string>
-    <string name="setting_screen_buttons_curve_description">เลือกรูปแบบความโค้งของปุ่มขนาดเล็ก: แบน, โค้ง, นุ่มนวล, โค้งมาก</string>
     <string name="setting_screen_buttons_shape">รูปร่างปุ่มขนาดเล็ก</string>
-    <string name="setting_screen_buttons_shape_description">เลือกรูปร่างและรูปแบบเค้าโครงของปุ่มขนาดเล็ก</string>
     <string-array name="screen_buttons_shape_entries">
         <item>แคปซูล (ค่าเริ่มต้น)</item>
         <item>วงกลม</item>
@@ -1909,16 +1845,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>กลาง</item>
-        <item>สีอัลบั้ม</item>
-        <item>สีที่กำหนดเอง</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>ปกเต็ม</item>
@@ -2094,9 +2020,6 @@
     <string name="setting_enable_notifications_description">ฟีเจอร์นี้ต้องใช้แอปอื่นเพื่อจัดการการแจ้งเตือน (Vibration Center for Wear)\n\nทุกครั้งที่ Vibration Center สั่นนาฬิกา Svartifoss จะแสดงป๊อปอัปข้อความแจ้งเตือน ให้คุณดูการแจ้งเตือนได้อย่างรวดเร็วโดยไม่ต้องออกจาก Svartifoss</string>
     <string name="setting_notification_timeout">หมดเวลาป๊อปอัปการแจ้งเตือน</string>
     <string name="setting_notification_timeout_description">ป๊อปอัปการแจ้งเตือนจะปิดอัตโนมัติหลัง <![CDATA[<b>%1$s วินาที</b>]]> ป้อน 0 เพื่อปิดการปิดอัตโนมัติ</string>
-    <string name="app_required">ต้องใช้แอป</string>
-    <string name="vibration_center_required_description">ในการใช้ฟีเจอร์นี้ คุณต้องติดตั้งแอปฟรีอีกตัว: Vibration Center for Wear</string>
-    <string name="open_play_store">เปิด Play Store</string>
     <string name="error_no_notification_service_support">ขออภัย อุปกรณ์ของคุณดูเหมือนจะไม่รองรับบริการการแจ้งเตือน</string>
     <string name="setting_always_select_center_action">เลือกการทำงานตรงกลางเสมอ</string>
     <string name="setting_always_select_center_action_description">เมื่อเปิด การแตะรายการการทำงานจะเลือกตัวเลือกตรงกลาง (ที่ไฮไลต์) เสมอ ไม่ว่าคุณจะแตะตัวเลือกใด</string>
@@ -2129,7 +2052,6 @@
     <string name="color_picker_recent">ใช้ล่าสุด</string>
     <string name="color_picker_copied">คัดลอกรหัสสีแล้ว</string>
     <string name="color_picker_default">ค่าเริ่มต้น</string>
-    <string name="color_picker_invalid">รหัสสีไม่ถูกต้อง</string>
     <string name="color_picker_current">ปัจจุบัน: %s</string>
 
     <string name="drawer_version_format">เวอร์ชัน %1$s</string>
@@ -2172,13 +2094,11 @@
     <plurals name="watch_streaming_shortcuts_summary">
         <item quantity="other">ทางลัดที่บันทึกไว้ %1$d รายการ · ใช้ได้ในการทำงานด่วนและเมนูนาฬิกา</item>
     </plurals>
-    <string name="category_music_apps">แอปและบริการเพลง</string>
     <string name="category_apps_content">เนื้อเพลงและข้อมูลเมตา</string>
     <string name="category_streaming_services">ทางลัดสตรีมมิง</string>
     <string name="category_queue_artwork">ภาพคิว</string>
     <string name="category_system_access">การเข้าถึง Android และการแจ้งเตือน</string>
     <string name="setting_apps_integrations">บริการเพลงที่รองรับ</string>
-    <string name="setting_apps_integrations_description">ลิงก์ใช้ได้กับ YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music และ SoundCloud ไม่ต้องเข้าถึงบัญชี</string>
     <string name="setting_apps_integrations_none">ไม่พบแอปที่รองรับ ทางลัดยังสามารถเปิดในเบราว์เซอร์หรือแอปอื่นที่เข้ากันได้</string>
     <string name="setting_apps_integrations_installed">ตรวจพบ %1$d จาก %2$d: %3$s</string>
     <string name="setting_streaming_open_mode">เปิดลิงก์สตรีมมิงด้วย</string>
@@ -2596,7 +2516,6 @@
     <string name="background_editor_reset_layers">รีเซ็ต</string>
     <string name="background_editor_empty">ไม่มีเลเยอร์ ภาพปกจะแสดงเพียงอย่างเดียว</string>
     <string name="background_editor_note">เลเยอร์ด้านบนของรายการนี้จะวาดทับทุกอย่าง ส่วนเลเยอร์ด้านล่างจะอยู่ใกล้ภาพปกที่สุด</string>
-    <string name="background_editor_full">ซ้อนเลเยอร์ได้สูงสุด %1$d เลเยอร์</string>
     <string name="background_layer_kind_wash">พื้นหลัง</string>
     <string name="background_layer_kind_shade">การบังเงา</string>
     <string name="background_layer_kind_floor">พื้นสีเน้น</string>
@@ -2607,7 +2526,6 @@
     <string name="background_layer_style_title">เลเยอร์ %1$s</string>
     <string name="background_layer_opacity">ความเข้ม</string>
     <string name="background_layer_color">สี</string>
-    <string name="background_layer_custom_color">เลือกสี</string>
     <string name="background_layer_duplicate">ทำสำเนา</string>
     <string name="background_layer_remove">นำออก</string>
     <string name="background_layer_color_default">ค่าเริ่มต้น</string>
@@ -3026,7 +2944,6 @@
     <string name="user_font_error_too_large">ไฟล์นั้นมีขนาด %1$s แบบอักษรต้องมีขนาดต่ำกว่า %2$s เพื่อให้ส่งไปยังนาฬิกาได้อย่างรวดเร็ว</string>
     <string name="user_font_error_not_a_font">ไฟล์นั้นไม่ใช่แบบอักษรที่โทรศัพท์นี้อ่านได้ รองรับ TrueType และ OpenType (.ttf, .otf) แต่ไม่รองรับแบบอักษรเว็บ (.woff, .woff2)</string>
     <string name="user_font_error_unreadable">ไม่สามารถอ่านไฟล์นั้นได้ ลองเลือกอีกครั้ง หรือคัดลอกมายังโทรศัพท์นี้ก่อน</string>
-    <string name="user_font_not_shareable">ธีมที่ใช้แบบอักษรของคุณเองจะอยู่บนโทรศัพท์นี้</string>
     <string name="setting_custom_album_art_image">รูปภาพที่จะใช้</string>
     <string name="setting_custom_album_art_folder">โฟลเดอร์สำหรับนำภาพมาใช้</string>
     <string name="setting_custom_album_art_none">ยังไม่ได้เลือก — แตะเพื่อเลือก</string>
@@ -3034,7 +2951,6 @@
     <string name="custom_album_art_image_set">รูปภาพนั้นจะอยู่ด้านหลังเครื่องเล่นแล้ว</string>
     <string name="custom_album_art_folder_set">รูปภาพจากโฟลเดอร์นั้นจะถูกวาดสำหรับแต่ละแทร็ก</string>
     <string name="custom_album_art_error">ไม่สามารถเปิดรายการนั้นได้ เลือกอีกครั้ง หรือเลือกสิ่งที่อยู่ในพื้นที่เก็บข้อมูลของโทรศัพท์นี้</string>
-    <string name="custom_album_art_not_shareable">ธีมที่ใช้รูปภาพของคุณเองจะอยู่บนโทรศัพท์นี้</string>
     <string name="setting_wear_text_block_align">การจัดแนวข้อความ</string>
     <string name="setting_wear_text_block_align_description">ขอบที่ข้อความแทร็กจัดแนวเข้าหา “ตามหน้าปัด” จะคงการจัดแนวที่ออกแบบไว้สำหรับแต่ละหน้าปัด</string>
     <string name="setting_wear_text_block_position">ตำแหน่งข้อความ</string>
@@ -3135,7 +3051,6 @@
         <item quantity="one">%1$d ใช้แอปที่เลือก</item>
         <item quantity="other">บริการ %1$d ใช้แอปที่เลือก</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">จะแสดงแอปที่สามารถเปิดลิงก์ได้พร้อมโปรแกรมเล่นสื่อที่ติดตั้งไว้</string>
     <string name="streaming_route_automatic">อัตโนมัติ (แอปที่ตรวจพบ)</string>
     <string name="action_symfonium_start">เริ่มสื่อใน Symfonium</string>
     <string name="action_symfonium_start_named">เริ่มใน Symfonium: %1$s</string>

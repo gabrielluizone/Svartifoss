@@ -57,7 +57,6 @@
     <string name="controls_state_playing">Glazba se reproducira</string>
     <string name="controls_state_stopped">Nema reprodukcije</string>
 
-    <string name="watch_live_preview">Pregled sata uživo</string>
     <string name="watch_preview_description">Pregled odabrane površine sata uživo. Promjene se ovdje prikazuju prije nego što ih isprobate na satu.</string>
     <string name="watch_section_style">Reproduktor</string>
     <string name="watch_section_style_description">Odaberite raspored reproduktora i način na koji se ponašaju naslov, vrijeme i napredak.</string>
@@ -73,8 +72,6 @@
     <string name="watch_section_panels_description">Stilizirajte glasnoću, premotavanje, brzi panel i red; fokusiranje retka otvara tu površinu u pregledu.</string>
     <string name="watch_section_mini_buttons">Mini gumbi</string>
     <string name="watch_section_mini_buttons_description">Stilizirajte opcionalni red prečaca. Dodirnite „Mini gumbi” u nastavku da biste im dodijelili radnje u Kontrolama.</string>
-    <string name="watch_overview_description">Odaberite što želite prilagoditi. Pregled i spremljena tema ostaju aktivni u svim područjima.</string>
-    <string name="watch_back_to_overview">Natrag na područja sata</string>
 
     <string name="settings_section_general">Općenito</string>
     <string name="settings_section_general_description">Tema aplikacije, naglasna boja i postavke ažuriranja.</string>
@@ -86,8 +83,6 @@
     <string name="settings_section_apps_description">Pronađite tekstove i metapodatke, prečace za streaming, slike reda i Android pristup.</string>
     <string name="settings_section_data">Podaci i podrška</string>
     <string name="settings_section_data_description">Sigurnosno kopirajte postavke, provjerite verziju i dijagnostiku ili zatražite pomoć.</string>
-    <string name="settings_overview_description">Odaberite područje. Povezane opcije ostaju zajedno, a pretraživanje vas i dalje može odvesti izravno do bilo koje postavke.</string>
-    <string name="settings_back_to_overview">Natrag na područja postavki</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">Kako koristiti Svartifoss</string>
@@ -150,8 +145,6 @@
     <string name="action_volume_up">Pojačaj zvuk</string>
     <string name="volume_down">Smanji zvuk</string>
     <string name="group_volume_controls">Kontrole glasnoće</string>
-    <string name="no_watch_detected">Sat nije otkriven</string>
-    <string name="connection_instructions">Otvorite Svartifoss na satu da biste započeli povezivanje</string>
     <string name="playing_controls">Kontrole tijekom reprodukcije</string>
     <string name="stopped_controls">Kontrole bez reprodukcije</string>
     <string name="actions_menu">Izbornik radnji</string>
@@ -236,7 +229,6 @@
     <string name="swap_action">Zamijeni radnju</string>
     <string name="open_actions_menu">Otvori izbornik radnji</string>
     <string name="open_playlist_menu">Prikaži trenutačni popis za reprodukciju</string>
-    <string name="misc_settings">Ostale postavke</string>
 
     <string name="category_backup">Sigurnosna kopija</string>
     <string name="export_config">Izvezi konfiguraciju</string>
@@ -251,8 +243,6 @@
     <string name="action_restart_now">Ponovno pokreni sada</string>
 
     <string name="category_about">O aplikaciji</string>
-    <string name="category_music_screen">Zaslon glazbe</string>
-    <string name="category_watch_screen">Zaslon sata</string>
     <string name="category_mini_buttons">Mini gumbi</string>
     <string name="category_screen_face">Izgled reproduktora</string>
     <string name="category_wf_screen_behavior">Ponašanje zaslona</string>
@@ -293,11 +283,9 @@
     <string name="preview_verse_current">redak koji se sada reproducira</string>
     <string name="preview_verse_next">i redak nakon njega</string>
     <string name="preview_chat_today">Danas</string>
-    <string name="category_gestures">Geste i unos</string>
     <string name="category_watch_navigation">Navigacija i prečaci</string>
     <string name="category_rotary_input">Rotacijski unos i podešavanje</string>
     <string name="category_watch_feedback">Povratne informacije i ponašanje pri izlasku</string>
-    <string name="category_watch_display">Zaslon sata</string>
     <string name="setting_wear_keep_screen_on">Drži zaslon uključenim</string>
     <string name="setting_wear_keep_screen_on_description">Sprječava da se zaslon sata ugasi zbog neaktivnosti dok je otvoren Svartifoss zaslon. Spuštanje zapešća i dalje zatamnjuje sat — tom gestom upravlja sustav. Troši više baterije. Zaslon teksta pjesme uvijek ostaje uključen bez obzira na ovu postavku.</string>
     <string name="setting_lyrics_enabled">Potraži tekst pjesme na mreži</string>
@@ -326,7 +314,6 @@
     <string name="setting_always_show_time_on_description">Trenutačno vrijeme uvijek će se prikazivati. Gornja ikona radnje neće biti vidljiva (zamijenit će je sat), ali će radnja i dalje normalno funkcionirati.</string>
     <string name="notification_action_stop">Zaustavi</string>
     <string name="notification_action_force_stop">Prisilno zaustavi</string>
-    <string name="notification_action_themes">Teme</string>
     <string name="notification_up_next">Sljedeća pjesma: %1$s</string>
     <string name="error_notification_access">Nema pristupa obavijestima. Provjerite telefon.</string>
     <string name="error_notifications">Obavijesti o pogreškama</string>
@@ -354,13 +341,10 @@
     <string name="no_watch_app_title">Instalirajte Svartifoss na sat</string>
     <string name="no_watch_app_description">Svartifoss nije pronašao svoju aplikaciju za sat na uparenom Wear OS satu. Aplikacije telefona i sata rade zajedno — bez aplikacije na satu upravljanje reprodukcijom sa zapešća neće raditi.\n\nGoogle Play automatski instalira aplikaciju za sat — to može potrajati nekoliko minuta. Ako se nije pojavila, dodirnite ispod da otvorite Svartifoss u Play Storeu na satu.</string>
     <string name="no_watch_app_button">Otvori na satu</string>
-    <string name="required_permission">Potrebna dozvola</string>
     <string name="setting_pause_on_swipe_exit">Pauziraj pri izlasku povlačenjem</string>
     <string name="setting_pause_on_swipe_exit_description">Automatski pauzirajte svaku reprodukciju pri izlasku iz Svartifossa na satu gestom povlačenja ulijevo.\n\nIzlazak putem gumba za napajanje nije obuhvaćen i nikada neće automatski pauzirati.</string>
     <string name="setting_rotating_crown_off_period">Kašnjenje rotacijskog unosa nakon uključivanja zaslona</string>
     <string name="setting_rotating_crown_off_period_description">Rotacijski unosi (npr. krunice) mogu biti preosjetljivi na nekim uređajima. Da bi se spriječile slučajne promjene glasnoće, rotacijski unos bit će onemogućen <![CDATA[<b>%1$s milisekundi</b>]]> nakon uključivanja zaslona.</string>
-    <string name="setting_rotary_seek">Premotavaj rotirajućom krunicom</string>
-    <string name="setting_rotary_seek_description">Kada je omogućeno, okretanje krunice premotava trenutačnu pjesmu umjesto promjene glasnoće. Glasnoća se i dalje može mijenjati zaslonskim ili fizičkim gumbima.</string>
     <string name="setting_wear_rotary_action">Rotirajuća krunica / okvir</string>
     <string name="wear_rotary_action_volume">Promijeni glasnoću</string>
     <string name="wear_rotary_action_seek">Premotavaj pjesmu</string>
@@ -372,7 +356,6 @@
     <string name="setting_haptic_feedback">Haptički odziv</string>
     <string name="setting_haptic_feedback_description">Vibriraj sat pri pritisku na gumbe.</string>
     <string name="setting_auto_start">Automatski otvori Svartifoss</string>
-    <string name="setting_auto_start_description">Automatski otvori Svartifoss na satu kada na telefonu započne reprodukcija glazbe.</string>
     <string name="setting_auto_start_apps_blacklist">Aplikacije za automatsko pokretanje</string>
     <string name="setting_auto_start_apps_blacklist_description">Popis medijskih aplikacija koje mogu automatski pokrenuti Svartifoss</string>
     <string name="setting_dim_album_art">Sjenčanje reproduktora</string>
@@ -381,8 +364,6 @@
     <string name="setting_album_art_style_description">Odaberite kako izgleda pozadina zaslona \"Trenutačno se reproducira\" na satu.</string>
     <string name="setting_album_art_blur_radius">Jačina zamućenja</string>
     <string name="setting_album_art_blur_radius_description">Jačina zamućenja cijelog zaslona kada odabrana pozadina koristi zamućenje. Trenutačno <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Jačina zatamnjenja</string>
-    <string name="setting_album_art_dim_strength_description">Koliko se omot albuma zatamnjuje radi bolje čitljivosti teksta. Trenutačno <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Stil sjenčanja</string>
     <string name="setting_player_shading_intensity">Jačina sjenčanja</string>
     <string name="setting_player_shading_intensity_description">Koliko jako sjenčanje zatamnjuje pozadinu. 100%% je puna jačina; povećajte vrijednost za dodatni kontrast (do 150%%). Trenutačno <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -393,11 +374,6 @@
     <string name="reset_appearance_confirm_message">Postavke izgleda ovog brojčanika vratit će se na zadane vrijednosti. Postavke ponašanja i drugi brojčanici neće biti pogođeni.</string>
     <string name="reset_appearance_confirm_button">Resetiraj</string>
     <string name="reset_appearance_done">Raspored je resetiran na zadane vrijednosti</string>
-    <string name="setting_reset_all_faces">Resetiraj sva brojčanika na zadane vrijednosti</string>
-    <string name="setting_reset_all_faces_description">Vrati izgled svih ugrađenih brojčanika na izvorne zadane vrijednosti</string>
-    <string name="reset_all_faces_confirm_title">Resetirati sva brojčanika?</string>
-    <string name="reset_all_faces_confirm_message">Izgled svih ugrađenih brojčanika vratit će se na izvorne zadane vrijednosti, a aktivna prilagođena tema bit će isključena. Spremljene prilagođene teme, postavke ponašanja i odabrani brojčanik ostat će sačuvani.</string>
-    <string name="reset_all_faces_confirm_button">Resetiraj sve</string>
     <string name="reset_all_faces_done">Svi brojčanici resetirani su na zadane vrijednosti</string>
     <string name="face_reset_migration_title">Ažurirajte izgled sata</string>
     <string name="setting_player_shading_color">Boja sjenčanja</string>
@@ -447,15 +423,10 @@
     <string name="setting_rotary_deadzone">Mrtva zona rotacije</string>
     <string name="setting_rotary_deadzone_description">Minimalni pomak krunice prije primjene promjene glasnoće ili premotavanja. Pomaže spriječiti slučajne prilagodbe. Trenutačno <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Wear iskustvo</string>
     <string name="setting_swipe_gestures_hint">Geste povlačenja</string>
     <string name="setting_swipe_gestures_hint_description">Povlačenje gore/dolje/ulijevo može otvoriti bilo koju radnju. Dodirnite ovdje da ih postavite za stanje „Glazba se reproducira“ ili „Nema reprodukcije“. Povlačenje udesno ostaje rezervirano za izlaz iz aplikacije.</string>
     <string name="setting_screen_buttons_hint">Mini gumbi</string>
     <string name="setting_screen_buttons_hint_description">Do tri vidljiva gumba, svaki s radnjom dodira i dugog pritiska. Dodirnite ovdje da ih postavite za „Glazba se reproducira“ ili „Nema reprodukcije“.</string>
-    <string name="dev_screen_buttons_offset">Položaj mini gumba</string>
-    <string name="dev_screen_buttons_offset_description">Željena udaljenost u dp između dna zaslona sata i mini gumba (zadano 42). Red se i dalje automatski pomiče kako bi izbjegao duge naslove.</string>
-    <string name="setting_screen_buttons_tilt">Nagib gumba</string>
-    <string name="setting_screen_buttons_tilt_description">Koliko bočni gumbi prate zakrivljenost zaslona. 0 = ravni red; 100 = puni luk s nagnutim ikonama.</string>
     <string name="setting_screen_buttons_bg">Pozadina mini gumba</string>
     <string name="setting_screen_buttons_opacity">Neprozirnost mini gumba</string>
     <string name="setting_screen_buttons_opacity_description">Neprozirnost cijele grupe mini gumba (0–100%%). Trenutačno <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -470,8 +441,6 @@
     <string name="quick_panel_default_shuffle">Nasumično</string>
     <string name="quick_panel_default_repeat">Ponavljaj</string>
     <string name="quick_panel_default_up_next">Sljedeće</string>
-    <string name="setting_wear_center_long_press_queue">Dugo pritisnite sredinu za otvaranje reda</string>
-    <string name="setting_wear_center_long_press_queue_description">Dugo pritisnite sredinu zaslona „Trenutačno se reproducira“ za otvaranje reda reprodukcije.</string>
     <string name="setting_wear_center_long_press">Dugi pritisak sredine</string>
     <string-array name="wear_center_long_press_entries">
         <item>Promijeni lice sata</item>
@@ -514,16 +483,9 @@
     <string name="wear_screen_theme_minimal_description">Koristi manje, nenametljivije kontrole, a sve radnje ostaju vidljive i upotrebljive.</string>
     <string name="wear_screen_theme_compact">Kompaktno</string>
     <string name="wear_screen_theme_compact_description">Koristi zbijeniji izgled kontrola bez promjene vaših radnji.</string>
-    <string name="wear_screen_theme_cinema">Kino</string>
-    <string name="wear_screen_theme_cinema_description">Ublažava izgled kontrola bez promjene omota.</string>
-    <string name="wear_screen_theme_vivid">Živopisno</string>
-    <string name="wear_screen_theme_vivid_description">Koristi veće i uočljivije kontrole.</string>
     <string name="wear_screen_theme_contrast">Visoki kontrast</string>
     <string name="wear_screen_theme_contrast_description">Koristi veće kontrole radi lakšeg čitanja.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Koristi kompaktne, blago zatamnjene kontrole. Ne zatamnjuje samu pozadinu — za to koristite postavke pozadine.</string>
     <string name="wear_screen_theme_hidden">Skriveno</string>
-    <string name="wear_screen_theme_hidden_description">Potpuno skriva sve ikone kontrola. Dodirne zone ostaju aktivne i potpuno funkcionalne.</string>
     <string name="setting_wear_font">Tipografija</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Zadani font aplikacije.</string>
@@ -567,12 +529,9 @@
     <string name="wear_font_condensed_medium_description">Uža obitelj sa snažnijim potezima i izvrsnom čitljivošću.</string>
     <string name="wear_font_cursive">Kurzivni</string>
     <string name="wear_font_cursive_description">Dekorativni rukopisni font.</string>
-    <string name="setting_wear_dynamic_accent">Dinamički naglasak na satu</string>
-    <string name="setting_wear_dynamic_accent_description">Prilagođava boje sata temeljene na albumu trenutačnoj naslovnici. Kada je isključeno, odabiri Boja albuma koriste statičnu akcentnu boju teme.</string>
     <string name="setting_wear_album_art_fade">Prijelaz naslovnice zatamnjenjem</string>
     <string name="setting_wear_album_art_fade_description">Glatko zatamnjuje naslovnicu albuma kada se pjesma promijeni.</string>
     <string name="setting_wear_title_text_mode">Ponašanje teksta naslova</string>
-    <string name="setting_wear_title_text_mode_description">Određuje kako se naslov trenutačne pjesme ponaša kada ne stane: Automatski kombinira smanjivanje, prelamanje i pomicanje; ostale opcije koriste samo jedno ponašanje.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Automatski (smanji, zatim prelamaj, zatim pomiči)</item>
         <item>Pomicanje (marquee)</item>
@@ -597,14 +556,10 @@
     <string name="setting_wear_artist_color">Boja teksta izvođača</string>
     <string name="setting_wear_artist_custom_color">Prilagođena boja izvođača</string>
     <string name="setting_wear_artist_custom_color_description">Odaberite boju izvođača koja se koristi uz Normalnu obradu</string>
-    <string name="setting_wear_artist_desaturated">Desaturirana boja izvođača</string>
-    <string name="setting_wear_artist_desaturated_description">Ublažava boju teksta izvođača temeljenu na albumu — primjenjuje se samo kada je „Boja teksta izvođača“ postavljena na Boju albuma</string>
 
     <string name="setting_wear_progress_color">Boja trake napretka</string>
     <string name="setting_wear_progress_custom_color">Prilagođena boja trake napretka</string>
     <string name="setting_wear_progress_custom_color_description">Odaberite boju napretka i premotavanja koja se koristi uz Normalnu obradu</string>
-    <string name="setting_wear_progress_desaturated">Desaturirana boja trake napretka</string>
-    <string name="setting_wear_progress_desaturated_description">Ublažava boju trake napretka temeljenu na albumu — primjenjuje se samo kada je „Boja trake napretka“ postavljena na Boju albuma</string>
 
     <string name="setting_wear_volume_color">Boja trake glasnoće</string>
     <string name="setting_wear_volume_custom_color">Prilagođena boja glasnoće</string>
@@ -620,16 +575,6 @@
     <string name="setting_wear_queue_custom_color_description">Odaberite boju reda čekanja koja se koristi uz Normalnu obradu</string>
     <string name="setting_wear_shading_custom_color_description">Odaberite boju koja nijansira gradijent sjenčanja</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Neutralno (statična boja teme)</item>
-        <item>Boja albuma</item>
-        <item>Prilagođena boja</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Klasično</item>
@@ -877,7 +822,6 @@
     <string name="setting_wear_aod_show_track_info">Informacije o pjesmi na uvijek uključenom zaslonu</string>
     <string name="setting_wear_aod_show_track_info_description">Prikaži naziv pjesme i izvođača u ambijentalnom načinu</string>
 
-    <string name="category_overlays_queue">Preklapanja i red čekanja</string>
     <string name="category_wf_panel_shared">Zajednički izgled ploča</string>
     <string name="category_wf_panel_volume">Ploča glasnoće</string>
     <string name="category_wf_panel_seek">Ploča napretka i premotavanja</string>
@@ -900,13 +844,10 @@
     <string name="setting_wear_quick_panel_source_description">Odaberite konfigurirane gumbe ili radnje koje nudi aplikacija koja trenutačno reproducira.</string>
     <string name="quick_panel_open_note_title">Otvaranje ploče</string>
     <string name="quick_panel_open_note_description">Dvaput dodirnite sredinu zaslona reprodukcije kako biste otvorili ploču brzih radnji na satu.</string>
-    <string name="preview_current_app_action">Radnja trenutačne aplikacije</string>
-    <string name="preview_notification_controls">Ikona iz medijske obavijesti</string>
     <string name="setting_wear_queue_style">Stil reda čekanja</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Koristi naslovnice prečaca kao pozadinu</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Kada je Stil reda čekanja varijanta s naslovnicom, redak radnje u brzoj ploči s dohvaćenom naslovnicom prečaca (pjesma, popis za reprodukciju, izvođač…) također ispunjava kapsulu tom slikom, poput Sljedeće. Prečaci bez dohvaćene naslovnice (obična ikona aplikacije) nisu zahvaćeni.</string>
     <string name="setting_wear_list_row_size">Veličina kapsule popisa</string>
-    <string name="setting_wear_list_row_size_description">Visina redaka pune širine u redu čekanja, izbornicima i brzoj ploči.</string>
     <string name="setting_wear_progress_gradient">Pomiješaj paletu u prsten</string>
     <string name="setting_wear_progress_gradient_description">Kod višebojne obrade (Komplementarna, Trijadna, Analogna, Duoton) puni prsten prelazi kroz sve tri boje. Isključite za jednobojni prsten, uz zadržavanje palete albuma svugdje drugdje.</string>
     <string name="setting_wear_progress_style">Stil prstena napretka</string>
@@ -973,7 +914,6 @@
     <string name="setting_wear_artist_color_modifier">Ton izvođača</string>
     <string name="setting_wear_clock_color_modifier">Ton sata</string>
     <string name="wear_color_modifier_follow">Prati ton sata</string>
-    <string name="setting_wear_color_modifier_description">Prilagodi cijelu paletu bez promjene načina na koji je izvedena — radi sa svakom obradom boja</string>
     <string name="setting_wear_color_hue_shift">Pomak boje</string>
     <string name="setting_wear_color_hue_shift_description">Rotira paletu albuma po krugu boja u stupnjevima (0–359). Svaka obrada zadržava glavnu boju na vlastitoj nijansi albuma, pa je ova postavka mijenja. 0 koristi boju albuma kakva jest; fiksna Normalna boja nikada se ne pomiče.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1325,12 +1265,10 @@
 
     <string name="setting_wear_idle_auto_open">Otvori kada se ništa ne reproducira</string>
     <string name="setting_wear_idle_auto_open_description">Odmah prelazi na ovaj zaslon kada otvorite aplikaciju na satu bez glazbe koja se reproducira.</string>
-    <string name="wear_idle_action_resume">Nastavi posljednju aplikaciju</string>
     <string name="wear_idle_action_shortcuts">Prečaci popisa za reprodukciju</string>
     <string name="wear_idle_action_menu">Izbornik radnji</string>
     <string name="wear_idle_action_search">Pretraži</string>
     <string name="wear_idle_action_queue">Nedavno reproducirano</string>
-    <string name="wear_idle_action_none">Bez gumba</string>
     <string name="wear_idle_auto_open_none">Ostani na reproduktoru</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1807,9 +1745,7 @@
 
 
     <string name="setting_screen_buttons_curve">Zakrivljenost mini gumba</string>
-    <string name="setting_screen_buttons_curve_description">Odaberite stil zakrivljenosti mini gumba: ravno, luk, mekano, zakrivljeno.</string>
     <string name="setting_screen_buttons_shape">Oblik mini gumba</string>
-    <string name="setting_screen_buttons_shape_description">Odaberite oblik i format rasporeda mini gumba.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Kapsula (zadano)</item>
         <item>Krug</item>
@@ -1911,16 +1847,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Neutralno</item>
-        <item>Boja albuma</item>
-        <item>Prilagođena boja</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Puna naslovnica</item>
@@ -2096,9 +2022,6 @@
     <string name="setting_enable_notifications_description">Ova funkcija zahtijeva drugu aplikaciju za upravljanje obavijestima (Vibration Center for Wear).\n\nKad god Vibration Center zavibrira sat, Svartifoss će prikazati skočni tekst obavijesti, tako da ga možete brzo pogledati bez napuštanja Svartifossa.</string>
     <string name="setting_notification_timeout">Vrijeme skočne obavijesti</string>
     <string name="setting_notification_timeout_description">Skočna obavijest automatski će se zatvoriti nakon <![CDATA[<b>%1$s sekundi</b>]]>. Unesite 0 za isključivanje automatskog zatvaranja.</string>
-    <string name="app_required">Potrebna aplikacija</string>
-    <string name="vibration_center_required_description">Za korištenje ove funkcije morate instalirati drugu besplatnu aplikaciju: Vibration Center for Wear.</string>
-    <string name="open_play_store">Otvori Play trgovinu</string>
     <string name="error_no_notification_service_support">Žao nam je, čini se da vaš uređaj ne podržava usluge obavijesti</string>
     <string name="setting_always_select_center_action">Uvijek odaberi središnju radnju</string>
     <string name="setting_always_select_center_action_description">Kada je uključeno, dodir popisa radnji uvijek odabire središnju (istaknutu) opciju, bez obzira koju ste opciju dodirnuli.</string>
@@ -2131,7 +2054,6 @@
     <string name="color_picker_recent">Nedavno korištene</string>
     <string name="color_picker_copied">Kôd boje kopiran</string>
     <string name="color_picker_default">Zadano</string>
-    <string name="color_picker_invalid">Nevažeći kod boje</string>
     <string name="color_picker_current">Trenutačno: %s</string>
 
     <string name="drawer_version_format">Verzija %1$s</string>
@@ -2176,13 +2098,11 @@
         <item quantity="few">%1$d spremljena prečaca · Dostupna u brzim radnjama i izborniku sata</item>
         <item quantity="other">%1$d spremljenih prečaca · Dostupni u brzim radnjama i izborniku sata</item>
     </plurals>
-    <string name="category_music_apps">Glazbene aplikacije i usluge</string>
     <string name="category_apps_content">Tekstovi i metapodaci</string>
     <string name="category_streaming_services">Prečaci za streaming</string>
     <string name="category_queue_artwork">Slike reda čekanja</string>
     <string name="category_system_access">Android pristup i obavijesti</string>
     <string name="setting_apps_integrations">Podržane glazbene usluge</string>
-    <string name="setting_apps_integrations_description">Poveznice rade s YouTube Musicom, Spotifyjem, Deezerom, TIDAL-om, Apple Musicom, Amazon Musicom i SoundCloudom. Pristup računu nije potreban.</string>
     <string name="setting_apps_integrations_none">Nije otkrivena podržana aplikacija. Prečaci se i dalje mogu otvoriti u pregledniku ili drugoj kompatibilnoj aplikaciji.</string>
     <string name="setting_apps_integrations_installed">Otkriveno %1$d od %2$d: %3$s</string>
     <string name="setting_streaming_open_mode">Otvaraj poveznice za streaming pomoću</string>
@@ -2604,7 +2524,6 @@
     <string name="background_editor_reset_layers">Vrati na zadano</string>
     <string name="background_editor_empty">Nema slojeva. Naslovnica se prikazuje samostalno.</string>
     <string name="background_editor_note">Sloj na vrhu ovog popisa crta se iznad svega ostalog; sloj na dnu najbliži je naslovnici.</string>
-    <string name="background_editor_full">Možete složiti do %1$d slojeva.</string>
     <string name="background_layer_kind_wash">Pozadina</string>
     <string name="background_layer_kind_shade">Sjenčanje</string>
     <string name="background_layer_kind_floor">Podloga naglaska</string>
@@ -2615,7 +2534,6 @@
     <string name="background_layer_style_title">Sloj %1$s</string>
     <string name="background_layer_opacity">Jačina</string>
     <string name="background_layer_color">Boja</string>
-    <string name="background_layer_custom_color">Odaberi boju</string>
     <string name="background_layer_duplicate">Dupliciraj</string>
     <string name="background_layer_remove">Ukloni</string>
     <string name="background_layer_color_default">Zadano</string>
@@ -3034,7 +2952,6 @@
     <string name="user_font_error_too_large">Ta datoteka ima %1$s. Font mora biti manji od %2$s kako bi brzo stigao na sat.</string>
     <string name="user_font_error_not_a_font">Ta datoteka nije font koji ovaj telefon može pročitati. TrueType i OpenType (.ttf, .otf) rade; web-fontovi (.woff, .woff2) ne rade.</string>
     <string name="user_font_error_unreadable">Ta se datoteka nije mogla pročitati. Pokušajte je ponovno odabrati ili je najprije kopirajte na ovaj telefon.</string>
-    <string name="user_font_not_shareable">Teme koje koriste vaš vlastiti font ostaju na ovom telefonu</string>
     <string name="setting_custom_album_art_image">Slika za upotrebu</string>
     <string name="setting_custom_album_art_folder">Mapa iz koje se uzimaju slike</string>
     <string name="setting_custom_album_art_none">Još nije odabrano — dodirnite za odabir</string>
@@ -3042,7 +2959,6 @@
     <string name="custom_album_art_image_set">Ta će se slika sada nalaziti iza reproduktora.</string>
     <string name="custom_album_art_folder_set">Za svaku će se pjesmu prikazati slika iz te mape.</string>
     <string name="custom_album_art_error">To se nije moglo otvoriti. Odaberite ponovno ili odaberite nešto iz vlastite pohrane ovog telefona.</string>
-    <string name="custom_album_art_not_shareable">Teme koje koriste vaše vlastite slike ostaju na ovom telefonu</string>
     <string name="setting_wear_text_block_align">Poravnanje teksta</string>
     <string name="setting_wear_text_block_align_description">Rub uz koji se poravnava tekst pjesme. „Prati lice” zadržava poravnanje za koje je svako lice dizajnirano.</string>
     <string name="setting_wear_text_block_position">Položaj teksta</string>
@@ -3143,7 +3059,6 @@
         <item quantity="one">Usluga %1$d koristi odabranu aplikaciju</item>
         <item quantity="other">%1$d usluge koriste odabrane aplikacije</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Prikazane su aplikacije koje mogu otvoriti poveznicu, plus instalirani media playeri.</string>
     <string name="streaming_route_automatic">Automatski (otkrivena aplikacija)</string>
     <string name="action_symfonium_start">Pokreni medij u aplikaciji Symfonium</string>
     <string name="action_symfonium_start_named">Pokreni u aplikaciji Symfonium: %1$s</string>

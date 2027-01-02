@@ -64,7 +64,6 @@ comme l’eau à travers la pierre.
     <string name="controls_state_playing">Musique en cours</string>
     <string name="controls_state_stopped">Aucune lecture</string>
 
-    <string name="watch_live_preview">Aperçu en direct de la montre</string>
     <string name="watch_preview_description">Aperçu en direct de l’interface de montre sélectionnée. Les modifications apparaissent ici avant que vous ne les essayiez sur la montre.</string>
     <string name="watch_section_style">Lecteur</string>
     <string name="watch_section_style_description">Choisissez la disposition du lecteur et le comportement de son titre, du temps et de la progression.</string>
@@ -80,8 +79,6 @@ comme l’eau à travers la pierre.
     <string name="watch_section_panels_description">Personnalisez le volume, la recherche dans le titre, le panneau rapide et la file d’attente ; sélectionner une ligne ouvre cette surface dans l’aperçu.</string>
     <string name="watch_section_mini_buttons">Mini-boutons</string>
     <string name="watch_section_mini_buttons_description">Personnalisez la rangée facultative de raccourcis. Touchez « Mini-boutons » ci-dessous pour attribuer ses actions dans Commandes.</string>
-    <string name="watch_overview_description">Choisissez ce que vous souhaitez personnaliser. L’aperçu et le thème enregistré restent actifs dans toutes les sections.</string>
-    <string name="watch_back_to_overview">Retour aux sections Montre</string>
 
     <string name="settings_section_general">Général</string>
     <string name="settings_section_general_description">Thème de l’application, couleur d’accentuation et préférences de mise à jour.</string>
@@ -93,8 +90,6 @@ comme l’eau à travers la pierre.
     <string name="settings_section_apps_description">Recherchez paroles et métadonnées, raccourcis de streaming, illustrations de file d’attente et accès Android.</string>
     <string name="settings_section_data">Données et assistance</string>
     <string name="settings_section_data_description">Sauvegardez votre configuration, vérifiez la version et les diagnostics, ou obtenez de l’aide.</string>
-    <string name="settings_overview_description">Choisissez une section. Les options associées restent regroupées, tandis que la recherche peut toujours vous mener directement à n’importe quel réglage.</string>
-    <string name="settings_back_to_overview">Retour aux sections des paramètres</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">Comment utiliser Svartifoss</string>
@@ -157,8 +152,6 @@ comme l’eau à travers la pierre.
     <string name="action_volume_up">Augmenter le volume</string>
     <string name="volume_down">Diminuer le volume</string>
     <string name="group_volume_controls">Commandes du volume</string>
-    <string name="no_watch_detected">Aucune montre détectée</string>
-    <string name="connection_instructions">Ouvrez Svartifoss sur la montre pour lancer la connexion</string>
     <string name="playing_controls">Commandes pendant la lecture</string>
     <string name="stopped_controls">Commandes sans lecture</string>
     <string name="actions_menu">Menu d’actions</string>
@@ -248,7 +241,6 @@ Certains packs d’icônes exigent que les applications disposent de l’autoris
     <string name="swap_action">Remplacer l’action</string>
     <string name="open_actions_menu">Ouvrir le menu d’actions</string>
     <string name="open_playlist_menu">Afficher la playlist actuelle</string>
-    <string name="misc_settings">Paramètres divers</string>
 
     <string name="category_backup">Sauvegarde</string>
     <string name="export_config">Exporter la configuration</string>
@@ -263,8 +255,6 @@ Certains packs d’icônes exigent que les applications disposent de l’autoris
     <string name="action_restart_now">Redémarrer maintenant</string>
 
     <string name="category_about">À propos</string>
-    <string name="category_music_screen">Écran de musique</string>
-    <string name="category_watch_screen">Écran de la montre</string>
     <string name="category_mini_buttons">Mini-boutons</string>
     <string name="category_screen_face">Apparence du lecteur</string>
     <string name="category_wf_screen_behavior">Comportement de l’écran</string>
@@ -305,11 +295,9 @@ Certains packs d’icônes exigent que les applications disposent de l’autoris
     <string name="preview_verse_current">la ligne en cours</string>
     <string name="preview_verse_next">et la suivante</string>
     <string name="preview_chat_today">Aujourd’hui</string>
-    <string name="category_gestures">Gestes et saisie</string>
     <string name="category_watch_navigation">Navigation et raccourcis</string>
     <string name="category_rotary_input">Entrée rotative et réglages</string>
     <string name="category_watch_feedback">Retours et comportement de sortie</string>
-    <string name="category_watch_display">Écran de la montre</string>
     <string name="setting_wear_keep_screen_on">Garder l’écran allumé</string>
     <string name="setting_wear_keep_screen_on_description">Empêche l’écran de la montre de s’éteindre à la fin de son délai d’inactivité lorsqu’un écran Svartifoss est ouvert. Abaisser le poignet atténue toujours l’écran — ce geste est géré par le système. Consomme davantage de batterie. L’écran des paroles reste toujours allumé, quel que soit ce réglage.</string>
     <string name="setting_lyrics_enabled">Rechercher les paroles en ligne</string>
@@ -338,7 +326,6 @@ Certains packs d’icônes exigent que les applications disposent de l’autoris
     <string name="setting_always_show_time_on_description">L’heure actuelle sera toujours affichée. L’icône d’action supérieure ne sera pas visible (elle sera remplacée par l’horloge), mais l’action continuera de fonctionner normalement.</string>
     <string name="notification_action_stop">Arrêter</string>
     <string name="notification_action_force_stop">Forcer l’arrêt</string>
-    <string name="notification_action_themes">Thèmes</string>
     <string name="notification_up_next">Piste suivante : %1$s</string>
     <string name="error_notification_access">Pas d’accès aux notifications. Vérifiez le téléphone.</string>
     <string name="error_notifications">Notifications d’erreur</string>
@@ -370,15 +357,12 @@ Touchez « Ouvrir les paramètres », puis activez Svartifoss dans l’accès au
     <string name="no_watch_app_title">Installer Svartifoss sur votre montre</string>
     <string name="no_watch_app_description">Svartifoss n’a pas trouvé son application pour montre sur votre montre Wear OS appairée. Les applications téléphone et montre fonctionnent ensemble — sans l’application de montre, vous ne pourrez pas contrôler la lecture depuis votre poignet.\n\nGoogle Play installe l\'application de la montre automatiquement — cela peut prendre quelques minutes. Si elle n\'est pas apparue, appuyez ci-dessous pour ouvrir Svartifoss dans le Play Store de votre montre.</string>
     <string name="no_watch_app_button">Ouvrir sur la montre</string>
-    <string name="required_permission">Autorisation requise</string>
     <string name="setting_pause_on_swipe_exit">Mettre la lecture en pause en quittant par balayage</string>
     <string name="setting_pause_on_swipe_exit_description">Mettre automatiquement en pause toute lecture lorsque vous quittez Svartifoss sur la montre avec un balayage vers la gauche.
 
 Quitter avec le bouton d’alimentation n’est pas concerné et ne déclenchera jamais de pause automatique.</string>
     <string name="setting_rotating_crown_off_period">Délai d’activation de l’entrée rotative</string>
     <string name="setting_rotating_crown_off_period_description">Les entrées rotatives (par exemple les couronnes rotatives) peuvent être trop sensibles sur certains appareils. Pour éviter des changements de volume accidentels, l’entrée rotative sera désactivée pendant <![CDATA[<b>%1$s millisecondes</b>]]> après l’allumage de l’écran.</string>
-    <string name="setting_rotary_seek">Rechercher avec la couronne rotative</string>
-    <string name="setting_rotary_seek_description">Lorsque cette option est activée, tourner la couronne permet de parcourir le titre actuel au lieu de modifier le volume. Le volume peut toujours être réglé avec les boutons à l’écran ou physiques.</string>
     <string name="setting_wear_rotary_action">Couronne rotative / lunette</string>
     <string name="wear_rotary_action_volume">Modifier le volume</string>
     <string name="wear_rotary_action_seek">Parcourir le titre</string>
@@ -392,7 +376,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="setting_haptic_feedback">Retour haptique</string>
     <string name="setting_haptic_feedback_description">Faire vibrer la montre lors de l’appui sur les boutons.</string>
     <string name="setting_auto_start">Ouvrir Svartifoss automatiquement</string>
-    <string name="setting_auto_start_description">Ouvrir automatiquement Svartifoss sur la montre lorsque la lecture de musique démarre sur le téléphone.</string>
     <string name="setting_auto_start_apps_blacklist">Applications au démarrage automatique</string>
     <string name="setting_auto_start_apps_blacklist_description">Liste des applications multimédias pouvant démarrer automatiquement Svartifoss</string>
     <string name="setting_dim_album_art">Ombrage du lecteur</string>
@@ -401,8 +384,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="setting_album_art_style_description">Choisissez l’apparence de l’arrière-plan de lecture sur la montre.</string>
     <string name="setting_album_art_blur_radius">Intensité du flou</string>
     <string name="setting_album_art_blur_radius_description">Intensité du flou plein écran lorsque l’arrière-plan sélectionné utilise du flou. Valeur actuelle : <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Intensité de l’assombrissement</string>
-    <string name="setting_album_art_dim_strength_description">Niveau d’assombrissement de la pochette d’album pour améliorer la lisibilité du texte. Valeur actuelle : <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Style d’ombrage</string>
     <string name="setting_player_shading_intensity">Intensité de l’ombrage</string>
     <string name="setting_player_shading_intensity_description">Niveau auquel l’ombrage assombrit l’arrière-plan. 100%% correspond à l’intensité maximale ; augmentez davantage pour plus de contraste (jusqu’à 150%%). Valeur actuelle : <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -413,11 +394,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="reset_appearance_confirm_message">Les réglages d’apparence de ce cadran reviennent à leurs valeurs par défaut. Vos réglages de comportement et les autres cadrans ne sont pas modifiés.</string>
     <string name="reset_appearance_confirm_button">Réinitialiser</string>
     <string name="reset_appearance_done">Disposition réinitialisée aux valeurs par défaut</string>
-    <string name="setting_reset_all_faces">Réinitialiser tous les cadrans par défaut</string>
-    <string name="setting_reset_all_faces_description">Rétablir l’apparence d’origine de tous les cadrans intégrés</string>
-    <string name="reset_all_faces_confirm_title">Réinitialiser tous les cadrans ?</string>
-    <string name="reset_all_faces_confirm_message">L’apparence de tous les cadrans intégrés revient à ses valeurs d’origine et tout thème personnalisé actif est désactivé. Vos thèmes personnalisés enregistrés, vos réglages de comportement et le cadran choisi sont conservés.</string>
-    <string name="reset_all_faces_confirm_button">Tout réinitialiser</string>
     <string name="reset_all_faces_done">Tous les cadrans ont été réinitialisés par défaut</string>
     <string name="face_reset_migration_title">Mettez à jour l’apparence de votre montre</string>
     <string name="setting_player_shading_color">Couleur d’ombrage</string>
@@ -467,15 +443,10 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="setting_rotary_deadzone">Zone morte de la couronne</string>
     <string name="setting_rotary_deadzone_description">Mouvement minimal de la couronne avant l’application des changements de volume ou de recherche. Aide à éviter les réglages accidentels. Valeur actuelle : <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Expérience Wear</string>
     <string name="setting_swipe_gestures_hint">Gestes de balayage</string>
     <string name="setting_swipe_gestures_hint_description">Les balayages vers le haut, le bas et la gauche peuvent chacun ouvrir n’importe quelle action. Touchez ici pour les configurer pour Musique en cours ou Aucune lecture. Le balayage vers la droite reste réservé à la sortie de l’application.</string>
     <string name="setting_screen_buttons_hint">Mini-boutons</string>
     <string name="setting_screen_buttons_hint_description">Jusqu’à trois boutons visibles, chacun avec des actions pour l’appui et l’appui long. Touchez ici pour les configurer pour Musique en cours ou Aucune lecture.</string>
-    <string name="dev_screen_buttons_offset">Position des mini-boutons</string>
-    <string name="dev_screen_buttons_offset_description">Distance souhaitée en dp entre le bas de l’écran de la montre et les mini-boutons (42 par défaut). La rangée s’écarte toujours automatiquement des titres longs si nécessaire.</string>
-    <string name="setting_screen_buttons_tilt">Inclinaison des boutons</string>
-    <string name="setting_screen_buttons_tilt_description">Degré auquel les boutons latéraux suivent la courbure de l’écran. 0 = rangée droite ; 100 = arc complet avec icônes inclinées.</string>
     <string name="setting_screen_buttons_bg">Arrière-plan des mini-boutons</string>
     <string name="setting_screen_buttons_opacity">Opacité des mini-boutons</string>
     <string name="setting_screen_buttons_opacity_description">Opacité de l’ensemble du groupe de mini-boutons (0–100%%). Valeur actuelle : <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -490,8 +461,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="quick_panel_default_shuffle">Lecture aléatoire</string>
     <string name="quick_panel_default_repeat">Répéter</string>
     <string name="quick_panel_default_up_next">À suivre</string>
-    <string name="setting_wear_center_long_press_queue">Appui long au centre pour la file d’attente</string>
-    <string name="setting_wear_center_long_press_queue_description">Appuyez longuement au centre de l’écran de lecture pour ouvrir la file d’attente.</string>
     <string name="setting_wear_center_long_press">Appui long au centre</string>
     <string-array name="wear_center_long_press_entries">
         <item>Changer de cadran</item>
@@ -534,16 +503,9 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="wear_screen_theme_minimal_description">Utilise des commandes plus petites et plus discrètes tout en gardant chaque action visible et utilisable.</string>
     <string name="wear_screen_theme_compact">Compact</string>
     <string name="wear_screen_theme_compact_description">Utilise des commandes plus resserrées sans modifier vos actions.</string>
-    <string name="wear_screen_theme_cinema">Cinéma</string>
-    <string name="wear_screen_theme_cinema_description">Adoucit les commandes sans modifier l’illustration.</string>
-    <string name="wear_screen_theme_vivid">Vif</string>
-    <string name="wear_screen_theme_vivid_description">Utilise des commandes plus grandes et plus visibles.</string>
     <string name="wear_screen_theme_contrast">Contraste élevé</string>
     <string name="wear_screen_theme_contrast_description">Utilise des commandes plus grandes pour faciliter la lecture.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Utilise des commandes compactes et légèrement atténuées. Cela n’assombrit pas l’arrière-plan lui-même — utilisez les réglages d’arrière-plan pour cela.</string>
     <string name="wear_screen_theme_hidden">Masqué</string>
-    <string name="wear_screen_theme_hidden_description">Masque complètement toutes les icônes de commande. Les zones tactiles restent actives et entièrement fonctionnelles.</string>
     <string name="setting_wear_font">Police de caractères</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Police par défaut de l’application.</string>
@@ -587,12 +549,9 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="wear_font_condensed_medium_description">Une famille étroite aux traits plus affirmés et à l’excellente lisibilité.</string>
     <string name="wear_font_cursive">Cursive</string>
     <string name="wear_font_cursive_description">Une police script décorative.</string>
-    <string name="setting_wear_dynamic_accent">Accent dynamique sur la montre</string>
-    <string name="setting_wear_dynamic_accent_description">Adapter les couleurs de la montre basées sur l’album à la pochette actuelle. Lorsque cette option est désactivée, les choix Couleur de l’album utilisent l’accent statique du thème.</string>
     <string name="setting_wear_album_art_fade">Transition en fondu de la pochette d’album</string>
     <string name="setting_wear_album_art_fade_description">Faire disparaître et apparaître progressivement la pochette lorsque le titre change.</string>
     <string name="setting_wear_title_text_mode">Comportement du texte du titre</string>
-    <string name="setting_wear_title_text_mode_description">Détermine le comportement du titre en cours de lecture lorsqu’il ne tient pas : Automatique combine réduction, retour à la ligne et défilement ; les autres options imposent un seul comportement.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Automatique (réduire, puis retourner à la ligne, puis faire défiler)</item>
         <item>Défilement (marquee)</item>
@@ -617,14 +576,10 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="setting_wear_artist_color">Couleur du texte de l’artiste</string>
     <string name="setting_wear_artist_custom_color">Couleur personnalisée de l’artiste</string>
     <string name="setting_wear_artist_custom_color_description">Choisissez la couleur de l’artiste utilisée avec le traitement Normal</string>
-    <string name="setting_wear_artist_desaturated">Couleur désaturée de l’artiste</string>
-    <string name="setting_wear_artist_desaturated_description">Adoucir la couleur du texte de l’artiste basée sur l’album — s’applique uniquement lorsque « Couleur du texte de l’artiste » est réglé sur Couleur de l’album</string>
 
     <string name="setting_wear_progress_color">Couleur de la barre de progression</string>
     <string name="setting_wear_progress_custom_color">Couleur personnalisée de la barre de progression</string>
     <string name="setting_wear_progress_custom_color_description">Choisissez la couleur de progression et de recherche utilisée avec le traitement Normal</string>
-    <string name="setting_wear_progress_desaturated">Couleur désaturée de la barre de progression</string>
-    <string name="setting_wear_progress_desaturated_description">Adoucir la couleur de la barre de progression basée sur l’album — s’applique uniquement lorsque « Couleur de la barre de progression » est réglé sur Couleur de l’album</string>
 
     <string name="setting_wear_volume_color">Couleur de la barre de volume</string>
     <string name="setting_wear_volume_custom_color">Couleur personnalisée du volume</string>
@@ -640,16 +595,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="setting_wear_queue_custom_color_description">Choisissez la couleur de la file d’attente utilisée avec le traitement Normal</string>
     <string name="setting_wear_shading_custom_color_description">Choisissez la couleur qui teinte le dégradé d’ombrage</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Neutre (couleur statique du thème)</item>
-        <item>Couleur de l’album</item>
-        <item>Couleur personnalisée</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Classique</item>
@@ -897,7 +842,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="setting_wear_aod_show_track_info">Informations du titre sur l’affichage permanent</string>
     <string name="setting_wear_aod_show_track_info_description">Afficher le titre et l’artiste en mode ambiant</string>
 
-    <string name="category_overlays_queue">Superpositions et file d’attente</string>
     <string name="category_wf_panel_shared">Apparence partagée des panneaux</string>
     <string name="category_wf_panel_volume">Panneau de volume</string>
     <string name="category_wf_panel_seek">Panneau de progression et de recherche</string>
@@ -920,13 +864,10 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="setting_wear_quick_panel_source_description">Choisissez vos boutons configurés ou les actions fournies par l’application actuellement en lecture.</string>
     <string name="quick_panel_open_note_title">Ouverture du panneau</string>
     <string name="quick_panel_open_note_description">Touchez deux fois le centre de l’écran de lecture pour ouvrir le panneau d’actions rapides sur la montre.</string>
-    <string name="preview_current_app_action">Action de l’application actuelle</string>
-    <string name="preview_notification_controls">Icône de la notification multimédia</string>
     <string name="setting_wear_queue_style">Style de la file d’attente</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Utiliser les pochettes des raccourcis comme arrière-plan</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Lorsque le style de file d’attente est une variante avec pochette, une ligne d’action du panneau rapide disposant d’une pochette de raccourci récupérée (titre, playlist, artiste…) remplit aussi sa pastille avec cette image, comme À suivre. Les raccourcis sans pochette récupérée (simple icône d’application) ne sont pas affectés.</string>
     <string name="setting_wear_list_row_size">Taille des pastilles de liste</string>
-    <string name="setting_wear_list_row_size_description">Hauteur des lignes pleine largeur dans la file d’attente, les menus et le panneau rapide.</string>
     <string name="setting_wear_progress_gradient">Fondre la palette dans l’anneau</string>
     <string name="setting_wear_progress_gradient_description">Avec un traitement multicolore (Complémentaire, Triadique, Analogue, Duotone), l’anneau uni passe progressivement par les trois couleurs. Désactivez cette option pour obtenir un anneau monochrome tout en conservant la palette de l’album partout ailleurs.</string>
     <string name="setting_wear_progress_style">Style de l’anneau de progression</string>
@@ -993,7 +934,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="setting_wear_artist_color_modifier">Tonalité de l’artiste</string>
     <string name="setting_wear_clock_color_modifier">Tonalité de l’horloge</string>
     <string name="wear_color_modifier_follow">Suivre la tonalité de la montre</string>
-    <string name="setting_wear_color_modifier_description">Ajuster toute la palette sans changer sa méthode de dérivation — fonctionne avec tous les traitements de couleur</string>
     <string name="setting_wear_color_hue_shift">Décalage de couleur</string>
     <string name="setting_wear_color_hue_shift_description">Fait tourner la palette de l’album sur le cercle chromatique, en degrés (0–359). Chaque traitement conserve sa couleur principale sur la teinte propre à l’album ; ce réglage permet donc de la faire varier. 0 utilise la couleur de l’album telle quelle ; une couleur Normal fixe n’est jamais décalée.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1345,12 +1285,10 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
 
     <string name="setting_wear_idle_auto_open">Ouvrir lorsqu’aucune musique n’est lue</string>
     <string name="setting_wear_idle_auto_open_description">Accède directement à cet écran lorsque vous ouvrez l’application de montre sans musique en cours.</string>
-    <string name="wear_idle_action_resume">Reprendre la dernière application</string>
     <string name="wear_idle_action_shortcuts">Raccourcis de playlists</string>
     <string name="wear_idle_action_menu">Menu d’actions</string>
     <string name="wear_idle_action_search">Rechercher</string>
     <string name="wear_idle_action_queue">Écoutés récemment</string>
-    <string name="wear_idle_action_none">Aucun bouton</string>
     <string name="wear_idle_auto_open_none">Rester sur le lecteur</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1827,9 +1765,7 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
 
 
     <string name="setting_screen_buttons_curve">Courbure des mini-boutons</string>
-    <string name="setting_screen_buttons_curve_description">Sélectionnez le style de courbure des mini-boutons : plat, arc, doux, courbé.</string>
     <string name="setting_screen_buttons_shape">Forme des mini-boutons</string>
-    <string name="setting_screen_buttons_shape_description">Sélectionnez la forme et le format de disposition des mini-boutons.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Pastille (par défaut)</item>
         <item>Cercle</item>
@@ -1931,16 +1867,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Neutre</item>
-        <item>Couleur de l’album</item>
-        <item>Couleur personnalisée</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Pochette plein écran</item>
@@ -2118,9 +2044,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
 Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une fenêtre avec le texte de la notification, ce qui permet de la consulter rapidement sans quitter Svartifoss.</string>
     <string name="setting_notification_timeout">Délai de la fenêtre de notification</string>
     <string name="setting_notification_timeout_description">La fenêtre de notification se fermera automatiquement après <![CDATA[<b>%1$s secondes</b>]]>. Saisissez 0 pour désactiver la fermeture automatique.</string>
-    <string name="app_required">Application requise</string>
-    <string name="vibration_center_required_description">Pour utiliser cette fonctionnalité, vous devez installer une autre application (gratuite) : Vibration Center for Wear.</string>
-    <string name="open_play_store">Ouvrir le Play Store</string>
     <string name="error_no_notification_service_support">Désolé, votre appareil ne semble pas prendre en charge les services de notification</string>
     <string name="setting_always_select_center_action">Toujours sélectionner l’action centrale</string>
     <string name="setting_always_select_center_action_description">Lorsque cette option est activée, toucher la liste d’actions sélectionne toujours l’option centrale (mise en évidence), quelle que soit l’option touchée.</string>
@@ -2153,7 +2076,6 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="color_picker_recent">Utilisées récemment</string>
     <string name="color_picker_copied">Code couleur copié</string>
     <string name="color_picker_default">Par défaut</string>
-    <string name="color_picker_invalid">Code couleur invalide</string>
     <string name="color_picker_current">Actuel : %s</string>
 
     <string name="drawer_version_format">Version %1$s</string>
@@ -2197,13 +2119,11 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
         <item quantity="one">%1$d raccourci enregistré · Disponible dans les Actions rapides et le menu de la montre</item>
         <item quantity="other">%1$d raccourcis enregistrés · Disponibles dans les Actions rapides et le menu de la montre</item>
     </plurals>
-    <string name="category_music_apps">Applications et services musicaux</string>
     <string name="category_apps_content">Paroles et métadonnées</string>
     <string name="category_streaming_services">Raccourcis de streaming</string>
     <string name="category_queue_artwork">Illustrations de la file d’attente</string>
     <string name="category_system_access">Accès Android et notifications</string>
     <string name="setting_apps_integrations">Services musicaux pris en charge</string>
-    <string name="setting_apps_integrations_description">Les liens fonctionnent avec YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music et SoundCloud. Aucun accès au compte n’est requis.</string>
     <string name="setting_apps_integrations_none">Aucune application compatible détectée. Les raccourcis peuvent tout de même s’ouvrir dans un navigateur ou une autre application compatible.</string>
     <string name="setting_apps_integrations_installed">%1$d sur %2$d détectés : %3$s</string>
     <string name="setting_streaming_open_mode">Ouvrir les liens de streaming avec</string>
@@ -2623,7 +2543,6 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="background_editor_reset_layers">Réinitialiser</string>
     <string name="background_editor_empty">Aucun calque. L’illustration est affichée seule.</string>
     <string name="background_editor_note">Le calque en haut de cette liste est dessiné par-dessus tout le reste ; celui du bas est le plus proche de l’illustration.</string>
-    <string name="background_editor_full">Vous pouvez empiler jusqu’à %1$d calques.</string>
     <string name="background_layer_kind_wash">Arrière-plan</string>
     <string name="background_layer_kind_shade">Ombrage</string>
     <string name="background_layer_kind_floor">Fond d’accentuation</string>
@@ -2634,7 +2553,6 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="background_layer_style_title">Calque %1$s</string>
     <string name="background_layer_opacity">Intensité</string>
     <string name="background_layer_color">Couleur</string>
-    <string name="background_layer_custom_color">Choisir une couleur</string>
     <string name="background_layer_duplicate">Dupliquer</string>
     <string name="background_layer_remove">Supprimer</string>
     <string name="background_layer_color_default">Par défaut</string>
@@ -3053,7 +2971,6 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="user_font_error_too_large">Ce fichier fait %1$s. Une police doit faire moins de %2$s pour pouvoir atteindre rapidement la montre.</string>
     <string name="user_font_error_not_a_font">Ce fichier n’est pas une police que ce téléphone peut lire. TrueType et OpenType (.ttf, .otf) fonctionnent ; les polices web (.woff, .woff2) ne fonctionnent pas.</string>
     <string name="user_font_error_unreadable">Impossible de lire ce fichier. Essayez de le sélectionner à nouveau ou copiez-le d’abord sur ce téléphone.</string>
-    <string name="user_font_not_shareable">Les thèmes qui utilisent votre propre police restent sur ce téléphone</string>
     <string name="setting_custom_album_art_image">Image à utiliser</string>
     <string name="setting_custom_album_art_folder">Dossier source</string>
     <string name="setting_custom_album_art_none">Pas encore choisi — appuyez pour sélectionner</string>
@@ -3061,7 +2978,6 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="custom_album_art_image_set">Cette image apparaîtra maintenant derrière le lecteur.</string>
     <string name="custom_album_art_folder_set">Une image de ce dossier sera choisie pour chaque morceau.</string>
     <string name="custom_album_art_error">Impossible d’ouvrir cet élément. Choisissez-le à nouveau ou sélectionnez quelque chose dans le stockage local de ce téléphone.</string>
-    <string name="custom_album_art_not_shareable">Les thèmes qui utilisent vos propres images restent sur ce téléphone</string>
     <string name="setting_wear_text_block_align">Alignement du texte</string>
     <string name="setting_wear_text_block_align_description">Bord sur lequel le texte du morceau s’aligne. Suivre le cadran conserve l’alignement pour lequel chaque cadran a été conçu.</string>
     <string name="setting_wear_text_block_position">Position du texte</string>
@@ -3162,7 +3078,6 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
         <item quantity="one">%1$d utilise une application sélectionnée</item>
         <item quantity="other">%1$d utilisent des applications sélectionnées</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Les applications pouvant ouvrir le lien, ainsi que les lecteurs multimédias installés, sont affichés.</string>
     <string name="streaming_route_automatic">Automatique (application détectée)</string>
     <string name="action_symfonium_start">Lancer un média dans Symfonium</string>
     <string name="action_symfonium_start_named">Lancer dans Symfonium : %1$s</string>

@@ -64,7 +64,6 @@ som vann over stein.
     <string name="controls_state_playing">Musikk spilles</string>
     <string name="controls_state_stopped">Ingen avspilling</string>
 
-    <string name="watch_live_preview">Direkte forhåndsvisning av klokken</string>
     <string name="watch_preview_description">Direkte forhåndsvisning av den valgte klokkeflaten. Endringer vises her før du prøver dem på klokken.</string>
     <string name="watch_section_style">Spiller</string>
     <string name="watch_section_style_description">Velg spilleroppsettet og hvordan tittel, tid og fremdrift skal oppføre seg.</string>
@@ -80,8 +79,6 @@ som vann over stein.
     <string name="watch_section_panels_description">Tilpass volum, søking, hurtigpanel og kø; når en rad fokuseres, åpnes den flaten i forhåndsvisningen.</string>
     <string name="watch_section_mini_buttons">Miniknapper</string>
     <string name="watch_section_mini_buttons_description">Tilpass den valgfrie snarveiraden. Trykk på «Miniknapper» nedenfor for å tilordne handlingene under Kontroller.</string>
-    <string name="watch_overview_description">Velg hva du vil tilpasse. Forhåndsvisningen og det lagrede temaet forblir aktive i alle områder.</string>
-    <string name="watch_back_to_overview">Tilbake til klokkeområder</string>
 
     <string name="settings_section_general">Generelt</string>
     <string name="settings_section_general_description">Apptema, aksentfarge og oppdateringsinnstillinger.</string>
@@ -93,8 +90,6 @@ som vann over stein.
     <string name="settings_section_apps_description">Finn sangtekster og metadata, strømmesnarveier, køomslag og Android-tilgang.</string>
     <string name="settings_section_data">Data &amp; støtte</string>
     <string name="settings_section_data_description">Sikkerhetskopier oppsettet, kontroller versjonen, diagnostikk eller få hjelp.</string>
-    <string name="settings_overview_description">Velg et område. Relaterte alternativer holdes samlet, mens søk fortsatt kan ta deg direkte til en hvilken som helst innstilling.</string>
-    <string name="settings_back_to_overview">Tilbake til innstillingsområder</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">Slik bruker du Svartifoss</string>
@@ -157,8 +152,6 @@ som vann over stein.
     <string name="action_volume_up">Øk volumet</string>
     <string name="volume_down">Senk volumet</string>
     <string name="group_volume_controls">Volumkontroller</string>
-    <string name="no_watch_detected">Ingen klokke oppdaget</string>
-    <string name="connection_instructions">Åpne Svartifoss på klokken for å opprette tilkoblingen</string>
     <string name="playing_controls">Kontroller under avspilling</string>
     <string name="stopped_controls">Kontroller uten avspilling</string>
     <string name="actions_menu">Handlingsmeny</string>
@@ -248,7 +241,6 @@ Noen ikonpakker krever at apper har lagringstillatelse. Du må tillate dette for
     <string name="swap_action">Bytt handling</string>
     <string name="open_actions_menu">Åpne handlingsmenyen</string>
     <string name="open_playlist_menu">Vis gjeldende spilleliste</string>
-    <string name="misc_settings">Diverse innstillinger</string>
 
     <string name="category_backup">Sikkerhetskopi</string>
     <string name="export_config">Eksporter konfigurasjon</string>
@@ -263,8 +255,6 @@ Noen ikonpakker krever at apper har lagringstillatelse. Du må tillate dette for
     <string name="action_restart_now">Start på nytt nå</string>
 
     <string name="category_about">Om</string>
-    <string name="category_music_screen">Musikkskjerm</string>
-    <string name="category_watch_screen">Klokkeskjerm</string>
     <string name="category_mini_buttons">Miniknapper</string>
     <string name="category_screen_face">Spillerutseende</string>
     <string name="category_wf_screen_behavior">Skjermatferd</string>
@@ -305,11 +295,9 @@ Noen ikonpakker krever at apper har lagringstillatelse. Du må tillate dette for
     <string name="preview_verse_current">linjen som spilles nå</string>
     <string name="preview_verse_next">og linjen etter</string>
     <string name="preview_chat_today">I dag</string>
-    <string name="category_gestures">Bevegelser &amp; inndata</string>
     <string name="category_watch_navigation">Navigasjon &amp; snarveier</string>
     <string name="category_rotary_input">Roterende inndata &amp; finjustering</string>
     <string name="category_watch_feedback">Tilbakemelding &amp; avslutningsatferd</string>
-    <string name="category_watch_display">Klokkeskjerm</string>
     <string name="setting_wear_keep_screen_on">Hold skjermen på</string>
     <string name="setting_wear_keep_screen_on_description">Forhindre at klokkeskjermen slås av når tidsavbruddet for inaktivitet utløper mens en Svartifoss-skjerm er åpen. Når du senker håndleddet, dimmes klokken fortsatt — denne bevegelsen styres av systemet. Bruker mer batteri. Sangtekstskjermen holdes alltid på uansett denne innstillingen.</string>
     <string name="setting_lyrics_enabled">Slå opp sangtekster på nettet</string>
@@ -338,7 +326,6 @@ Noen ikonpakker krever at apper har lagringstillatelse. Du må tillate dette for
     <string name="setting_always_show_time_on_description">Gjeldende tid vises alltid. Ikonet for den øvre handlingen vil ikke være synlig (det erstattes av klokken), men handlingen fungerer fortsatt normalt.</string>
     <string name="notification_action_stop">Stopp</string>
     <string name="notification_action_force_stop">Tving stopp</string>
-    <string name="notification_action_themes">Temaer</string>
     <string name="notification_up_next">Neste spor: %1$s</string>
     <string name="error_notification_access">Ingen tilgang til varsler. Sjekk telefonen.</string>
     <string name="error_notifications">Feilvarsler</string>
@@ -370,15 +357,12 @@ Trykk på \"Åpne innstillinger\", og slå deretter på Svartifoss under varslin
     <string name="no_watch_app_title">Installer Svartifoss på klokken</string>
     <string name="no_watch_app_description">Svartifoss fant ikke klokkeappen sin på den parede Wear OS-klokken. Telefon- og klokkeappen fungerer sammen — uten klokkeappen vil styring av avspilling fra håndleddet ikke fungere.\n\nGoogle Play installerer klokke-appen automatisk – det kan ta noen minutter. Hvis den ikke har dukket opp, trykk nedenfor for å åpne Svartifoss i Play Butikk på klokken.</string>
     <string name="no_watch_app_button">Åpne på klokken</string>
-    <string name="required_permission">Nødvendig tillatelse</string>
     <string name="setting_pause_on_swipe_exit">Pause avspilling ved avslutning med sveip</string>
     <string name="setting_pause_on_swipe_exit_description">Pause all avspilling automatisk når du avslutter Svartifoss på klokken med et sveip til venstre.
 
 Avslutning med strømknappen påvirkes ikke og vil aldri gi automatisk pause.</string>
     <string name="setting_rotating_crown_off_period">Forsinkelse for roterende inndata etter at skjermen slås på</string>
     <string name="setting_rotating_crown_off_period_description">Roterende inndata (for eksempel roterende kroner) kan være overfølsomme på noen enheter. For å unngå utilsiktede volumendringer deaktiveres roterende inndata i <![CDATA[<b>%1$s millisekunder</b>]]> etter at du slår på skjermen.</string>
-    <string name="setting_rotary_seek">Søk med roterende krone</string>
-    <string name="setting_rotary_seek_description">Når dette er aktivert, søker du i det gjeldende sporet ved å dreie kronen i stedet for å endre volumet. Volumet kan fortsatt endres med knapper på skjermen eller fysiske knapper.</string>
     <string name="setting_wear_rotary_action">Roterende krone / ramme</string>
     <string name="wear_rotary_action_volume">Endre volum</string>
     <string name="wear_rotary_action_seek">Søk i sporet</string>
@@ -392,7 +376,6 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="setting_haptic_feedback">Haptisk tilbakemelding</string>
     <string name="setting_haptic_feedback_description">La klokken vibrere når du trykker på knapper.</string>
     <string name="setting_auto_start">Åpne Svartifoss automatisk</string>
-    <string name="setting_auto_start_description">Åpne Svartifoss automatisk på klokken når musikkavspilling starter på telefonen.</string>
     <string name="setting_auto_start_apps_blacklist">Apper for automatisk start</string>
     <string name="setting_auto_start_apps_blacklist_description">Liste over medieapper som kan starte Svartifoss automatisk</string>
     <string name="setting_dim_album_art">Spillerskyggelegging</string>
@@ -401,8 +384,6 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="setting_album_art_style_description">Velg hvordan bakgrunnen for Spilles nå ser ut på klokken.</string>
     <string name="setting_album_art_blur_radius">Uskarphetsintensitet</string>
     <string name="setting_album_art_blur_radius_description">Styrken på uskarphet over hele skjermen når den valgte bakgrunnen bruker uskarphet. Nå <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Dimmestyrke</string>
-    <string name="setting_album_art_dim_strength_description">Hvor kraftig albumomslaget mørklegges for at teksten skal være lesbar. Nå <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Skyggeleggingstil</string>
     <string name="setting_player_shading_intensity">Skyggeleggingens intensitet</string>
     <string name="setting_player_shading_intensity_description">Hvor kraftig skyggeleggingen mørklegger bakgrunnen. 100%% er full styrke; gå høyere for ekstra kontrast (opptil 150%%). Nå <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -413,11 +394,6 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="reset_appearance_confirm_message">Utseendeinnstillingene for denne urskiven går tilbake til standardverdiene. Atferdsinnstillingene og andre urskiver påvirkes ikke.</string>
     <string name="reset_appearance_confirm_button">Tilbakestill</string>
     <string name="reset_appearance_done">Oppsettet er tilbakestilt til standard</string>
-    <string name="setting_reset_all_faces">Tilbakestill alle urskiver til standard</string>
-    <string name="setting_reset_all_faces_description">Gjenopprett utseendet til alle innebygde urskiver til de opprinnelige standardverdiene</string>
-    <string name="reset_all_faces_confirm_title">Tilbakestille alle urskiver?</string>
-    <string name="reset_all_faces_confirm_message">Utseendet til alle innebygde urskiver går tilbake til de opprinnelige standardverdiene, og eventuelle aktive egendefinerte temaer slås av. Lagrede egendefinerte temaer, atferdsinnstillinger og valgt urskive beholdes.</string>
-    <string name="reset_all_faces_confirm_button">Tilbakestill alle</string>
     <string name="reset_all_faces_done">Alle urskiver er tilbakestilt til standard</string>
     <string name="face_reset_migration_title">Oppdater klokkens utseende</string>
     <string name="setting_player_shading_color">Skyggefarge</string>
@@ -467,15 +443,10 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="setting_rotary_deadzone">Dødsone for roterende inndata</string>
     <string name="setting_rotary_deadzone_description">Minste bevegelse på kronen før endringer i volum eller søking trer i kraft. Bidrar til å hindre utilsiktede justeringer. Nå <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Wear-opplevelse</string>
     <string name="setting_swipe_gestures_hint">Sveipbevegelser</string>
     <string name="setting_swipe_gestures_hint_description">Sveip opp/ned/venstre kan hver åpne en hvilken som helst handling. Trykk her for å konfigurere dem for Musikk spilles eller Ingen avspilling. Sveip til høyre er fortsatt reservert for å avslutte appen.</string>
     <string name="setting_screen_buttons_hint">Miniknapper</string>
     <string name="setting_screen_buttons_hint_description">Opptil tre synlige knapper, hver med handlinger for trykk og langt trykk. Trykk her for å konfigurere dem for Musikk spilles eller Ingen avspilling.</string>
-    <string name="dev_screen_buttons_offset">Miniknappenes posisjon</string>
-    <string name="dev_screen_buttons_offset_description">Foretrukket avstand i dp mellom bunnen av klokkeskjermen og miniknappene (standard 42). Raden justerer seg fortsatt automatisk bort fra lange titler.</string>
-    <string name="setting_screen_buttons_tilt">Knappehelling</string>
-    <string name="setting_screen_buttons_tilt_description">Hvor mye sideknappene følger skjermens kurve. 0 = rett rad; 100 = full bue med skrå ikoner.</string>
     <string name="setting_screen_buttons_bg">Bakgrunn for miniknapper</string>
     <string name="setting_screen_buttons_opacity">Miniknappenes opasitet</string>
     <string name="setting_screen_buttons_opacity_description">Opasiteten til hele miniknappgruppen (0–100%%). Nå <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -490,8 +461,6 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="quick_panel_default_shuffle">Tilfeldig rekkefølge</string>
     <string name="quick_panel_default_repeat">Gjenta</string>
     <string name="quick_panel_default_up_next">Neste</string>
-    <string name="setting_wear_center_long_press_queue">Langt trykk i midten for kø</string>
-    <string name="setting_wear_center_long_press_queue_description">Langt trykk midt på Spilles nå-skjermen for å åpne avspillingskøen.</string>
     <string name="setting_wear_center_long_press">Langt trykk i midten</string>
     <string-array name="wear_center_long_press_entries">
         <item>Bytt urskive</item>
@@ -534,16 +503,9 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="wear_screen_theme_minimal_description">Bruker mindre og mer diskrete kontroller samtidig som alle handlinger forblir synlige og brukbare.</string>
     <string name="wear_screen_theme_compact">Kompakt</string>
     <string name="wear_screen_theme_compact_description">Bruker en tettere kontrollutforming uten å endre handlingene dine.</string>
-    <string name="wear_screen_theme_cinema">Kino</string>
-    <string name="wear_screen_theme_cinema_description">Mykner kontrollene uten å endre omslaget.</string>
-    <string name="wear_screen_theme_vivid">Livlig</string>
-    <string name="wear_screen_theme_vivid_description">Bruker større og mer fremtredende kontroller.</string>
     <string name="wear_screen_theme_contrast">Høy kontrast</string>
     <string name="wear_screen_theme_contrast_description">Bruker større kontroller for enklere lesing.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Bruker kompakte, litt nedtonede kontroller. Selve bakgrunnen mørklegges ikke — bruk bakgrunnsinnstillingene for det.</string>
     <string name="wear_screen_theme_hidden">Skjult</string>
-    <string name="wear_screen_theme_hidden_description">Skjuler alle kontrollikoner fullstendig. Berøringsområdene forblir aktive og fullt funksjonelle.</string>
     <string name="setting_wear_font">Skrifttype</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Appens standardskrifttype.</string>
@@ -587,12 +549,9 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="wear_font_condensed_medium_description">En smal familie med kraftigere streker og svært god lesbarhet.</string>
     <string name="wear_font_cursive">Kursiv</string>
     <string name="wear_font_cursive_description">En dekorativ skriftskrifttype.</string>
-    <string name="setting_wear_dynamic_accent">Dynamisk aksent på klokken</string>
-    <string name="setting_wear_dynamic_accent_description">Tilpass albumbaserte klokkefarger til gjeldende omslag. Når dette er av, bruker valg av albumfarge temaets statiske aksent.</string>
     <string name="setting_wear_album_art_fade">Overgang med toning av albumomslag</string>
     <string name="setting_wear_album_art_fade_description">Ton albumomslaget jevnt når sporet endres.</string>
     <string name="setting_wear_title_text_mode">Titteltekstens atferd</string>
-    <string name="setting_wear_title_text_mode_description">Hvordan tittelen på det som spilles nå oppfører seg når den ikke får plass: Automatisk kombinerer krymping, linjebryting og rulling; de andre alternativene bruker bare én atferd.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Automatisk (krymp, deretter bryt, deretter rull)</item>
         <item>Rull (marquee)</item>
@@ -617,14 +576,10 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="setting_wear_artist_color">Farge på artisttekst</string>
     <string name="setting_wear_artist_custom_color">Egendefinert artistfarge</string>
     <string name="setting_wear_artist_custom_color_description">Velg artistfargen som brukes med behandlingen Normal</string>
-    <string name="setting_wear_artist_desaturated">Dempet artistfarge</string>
-    <string name="setting_wear_artist_desaturated_description">Myk opp den albumbaserte fargen på artistteksten — gjelder bare når \"Farge på artisttekst\" er satt til Albumfarge</string>
 
     <string name="setting_wear_progress_color">Farge på fremdriftslinje</string>
     <string name="setting_wear_progress_custom_color">Egendefinert farge på fremdriftslinje</string>
     <string name="setting_wear_progress_custom_color_description">Velg fargen for fremdrift og søking som brukes med behandlingen Normal</string>
-    <string name="setting_wear_progress_desaturated">Dempet farge på fremdriftslinje</string>
-    <string name="setting_wear_progress_desaturated_description">Myk opp den albumbaserte fargen på fremdriftslinjen — gjelder bare når \"Farge på fremdriftslinje\" er satt til Albumfarge</string>
 
     <string name="setting_wear_volume_color">Farge på volumlinje</string>
     <string name="setting_wear_volume_custom_color">Egendefinert volumfarge</string>
@@ -640,16 +595,6 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="setting_wear_queue_custom_color_description">Velg køfargen som brukes med behandlingen Normal</string>
     <string name="setting_wear_shading_custom_color_description">Velg fargen som toner skyggegradienten</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Nøytral (statisk temafarge)</item>
-        <item>Albumfarge</item>
-        <item>Egendefinert farge</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Klassisk</item>
@@ -897,7 +842,6 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="setting_wear_aod_show_track_info">Sporinformasjon på alltid på-skjermen</string>
     <string name="setting_wear_aod_show_track_info_description">Vis sportittel og artist i omgivelsesmodus</string>
 
-    <string name="category_overlays_queue">Overlegg &amp; kø</string>
     <string name="category_wf_panel_shared">Felles panelutseende</string>
     <string name="category_wf_panel_volume">Volumpanel</string>
     <string name="category_wf_panel_seek">Fremdrift &amp; søkepanel</string>
@@ -920,13 +864,10 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="setting_wear_quick_panel_source_description">Velg de konfigurerte knappene dine, eller handlinger levert av appen som spiller nå.</string>
     <string name="quick_panel_open_note_title">Åpne panelet</string>
     <string name="quick_panel_open_note_description">Dobbelttrykk midt på Spilles nå-skjermen for å åpne hurtighandlingspanelet på klokken.</string>
-    <string name="preview_current_app_action">Handling fra gjeldende app</string>
-    <string name="preview_notification_controls">Ikon fra medievarsel</string>
     <string name="setting_wear_queue_style">Køstil</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Bruk snarveisomslag som bakgrunn</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Når Køstil er en omslagsvariant, fyller en handlingsrad i hurtigpanelet med et hentet snarveisomslag (spor, skapselliste, artist…) også kapseln sin med bildet, slik Neste gjør. Snarveier uten et hentet omslag (bare et vanlig appikon) påvirkes ikke.</string>
     <string name="setting_wear_list_row_size">Størrelse på listekapsel</string>
-    <string name="setting_wear_list_row_size_description">Høyden på rader i full bredde i køen, menyer og hurtigpanelet.</string>
     <string name="setting_wear_progress_gradient">Bland paletten inn i ringen</string>
     <string name="setting_wear_progress_gradient_description">Med en flerfarget behandling (Komplementær, Triadisk, Analog, Duotone) toner den fylte ringen gjennom alle tre fargene. Slå dette av for en ring med én farge samtidig som albumpaletten beholdes alle andre steder.</string>
     <string name="setting_wear_progress_style">Stil for fremdriftsring</string>
@@ -993,7 +934,6 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="setting_wear_artist_color_modifier">Artistens tone</string>
     <string name="setting_wear_clock_color_modifier">Klokkens tone</string>
     <string name="wear_color_modifier_follow">Følg klokkens tone</string>
-    <string name="setting_wear_color_modifier_description">Juster hele paletten uten å endre hvordan den utledes — fungerer med alle fargebehandlinger</string>
     <string name="setting_wear_color_hue_shift">Fargeforskyvning</string>
     <string name="setting_wear_color_hue_shift_description">Roterer albumpaletten rundt fargehjulet i grader (0–359). Hver behandling beholder hovedfargen på albumets egen fargetone, så dette er det som varierer den. 0 bruker albumfargen som den er; en fast Normal-farge forskyves aldri.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1345,12 +1285,10 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
 
     <string name="setting_wear_idle_auto_open">Åpne når ingenting spilles</string>
     <string name="setting_wear_idle_auto_open_description">Går rett til denne skjermen når du åpner klokkeappen uten at musikk spilles.</string>
-    <string name="wear_idle_action_resume">Fortsett i siste app</string>
     <string name="wear_idle_action_shortcuts">Spillelistesnarveier</string>
     <string name="wear_idle_action_menu">Handlingsmeny</string>
     <string name="wear_idle_action_search">Søk</string>
     <string name="wear_idle_action_queue">Nylig avspilt</string>
-    <string name="wear_idle_action_none">Ingen knapp</string>
     <string name="wear_idle_auto_open_none">Bli i spilleren</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1827,9 +1765,7 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
 
 
     <string name="setting_screen_buttons_curve">Miniknappenes kurve</string>
-    <string name="setting_screen_buttons_curve_description">Velg kurvestil for miniknapper: flat, bue, myk, buet.</string>
     <string name="setting_screen_buttons_shape">Miniknappenes form</string>
-    <string name="setting_screen_buttons_shape_description">Velg form og oppsettformat for miniknapper.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Pille (standard)</item>
         <item>Sirkel</item>
@@ -1931,16 +1867,6 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Nøytral</item>
-        <item>Albumfarge</item>
-        <item>Egendefinert farge</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Fullt omslag</item>
@@ -2118,9 +2044,6 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
 Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med varselteksten, slik at du raskt kan se varselet uten å forlate Svartifoss.</string>
     <string name="setting_notification_timeout">Tidsavbrudd for varselpopup</string>
     <string name="setting_notification_timeout_description">Varselpopupen lukkes automatisk etter <![CDATA[<b>%1$s sekunder</b>]]>. Skriv inn 0 for å deaktivere automatisk lukking.</string>
-    <string name="app_required">App kreves</string>
-    <string name="vibration_center_required_description">For å bruke denne funksjonen må du installere en annen (gratis) app: Vibration Center for Wear.</string>
-    <string name="open_play_store">Åpne Play Butikk</string>
     <string name="error_no_notification_service_support">Beklager, enheten din ser ikke ut til å støtte varslingstjenester</string>
     <string name="setting_always_select_center_action">Velg alltid midthandlingen</string>
     <string name="setting_always_select_center_action_description">Når dette er aktivert, vil et trykk på handlingslisten alltid velge det midtre (markerte) alternativet, uansett hvilket alternativ du trykket på.</string>
@@ -2153,7 +2076,6 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
     <string name="color_picker_recent">Nylig brukt</string>
     <string name="color_picker_copied">Fargekode kopiert</string>
     <string name="color_picker_default">Standard</string>
-    <string name="color_picker_invalid">Ugyldig fargekode</string>
     <string name="color_picker_current">Gjeldende: %s</string>
 
     <string name="drawer_version_format">Versjon %1$s</string>
@@ -2197,13 +2119,11 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
         <item quantity="one">%1$d lagret snarvei · Tilgjengelig i Hurtighandlinger og klokkemenyen</item>
         <item quantity="other">%1$d lagrede snarveier · Tilgjengelige i Hurtighandlinger og klokkemenyen</item>
     </plurals>
-    <string name="category_music_apps">Musikkapper &amp; tjenester</string>
     <string name="category_apps_content">Sangtekster &amp; metadata</string>
     <string name="category_streaming_services">Strømmesnarveier</string>
     <string name="category_queue_artwork">Købilder</string>
     <string name="category_system_access">Android-tilgang &amp; varsler</string>
     <string name="setting_apps_integrations">Støttede musikktjenester</string>
-    <string name="setting_apps_integrations_description">Lenker fungerer med YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music og SoundCloud. Ingen kontotilgang kreves.</string>
     <string name="setting_apps_integrations_none">Ingen støttet app oppdaget. Snarveier kan fortsatt åpnes i en nettleser eller en annen kompatibel app.</string>
     <string name="setting_apps_integrations_installed">%1$d av %2$d oppdaget: %3$s</string>
     <string name="setting_streaming_open_mode">Åpne strømmelenker med</string>
@@ -2623,7 +2543,6 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
     <string name="background_editor_reset_layers">Tilbakestill</string>
     <string name="background_editor_empty">Ingen lag. Omslaget vises alene.</string>
     <string name="background_editor_note">Laget øverst i denne listen tegnes over alt annet; laget nederst ligger nærmest omslaget.</string>
-    <string name="background_editor_full">Du kan stable opptil %1$d lag.</string>
     <string name="background_layer_kind_wash">Bakgrunn</string>
     <string name="background_layer_kind_shade">Skyggelegging</string>
     <string name="background_layer_kind_floor">Aksentbunn</string>
@@ -2634,7 +2553,6 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
     <string name="background_layer_style_title">%1$s-lag</string>
     <string name="background_layer_opacity">Styrke</string>
     <string name="background_layer_color">Farge</string>
-    <string name="background_layer_custom_color">Velg en farge</string>
     <string name="background_layer_duplicate">Dupliser</string>
     <string name="background_layer_remove">Fjern</string>
     <string name="background_layer_color_default">Standard</string>
@@ -3053,7 +2971,6 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
     <string name="user_font_error_too_large">Filen er %1$s. En skrifttype må være under %2$s for å kunne nå klokken raskt.</string>
     <string name="user_font_error_not_a_font">Filen er ikke en skrifttype denne telefonen kan lese. TrueType og OpenType (.ttf, .otf) fungerer; webskrifter (.woff, .woff2) gjør ikke det.</string>
     <string name="user_font_error_unreadable">Filen kunne ikke leses. Prøv å velge den på nytt, eller kopier den først til denne telefonen.</string>
-    <string name="user_font_not_shareable">Temaer som bruker din egen skrifttype, blir på denne telefonen</string>
     <string name="setting_custom_album_art_image">Bilde som skal brukes</string>
     <string name="setting_custom_album_art_folder">Kildemappe</string>
     <string name="setting_custom_album_art_none">Ikke valgt ennå — trykk for å velge</string>
@@ -3061,7 +2978,6 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
     <string name="custom_album_art_image_set">Det bildet vil nå ligge bak spilleren.</string>
     <string name="custom_album_art_folder_set">Et bilde fra den mappen velges for hvert spor.</string>
     <string name="custom_album_art_error">Det kunne ikke åpnes. Velg det på nytt, eller velg noe fra telefonens eget lagringsområde.</string>
-    <string name="custom_album_art_not_shareable">Temaer som bruker dine egne bilder, blir på denne telefonen</string>
     <string name="setting_wear_text_block_align">Tekstjustering</string>
     <string name="setting_wear_text_block_align_description">Hvilken kant sporets tekst justeres mot. Følg urskive beholder justeringen hver urskive er utformet for.</string>
     <string name="setting_wear_text_block_position">Tekstposisjon</string>
@@ -3162,7 +3078,6 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
         <item quantity="one">%1$d-tjenesten bruker en valgt app</item>
         <item quantity="other">%1$d-tjenester bruker valgte apper</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Apper som kan åpne koblingen, pluss installerte mediespillere, vises.</string>
     <string name="streaming_route_automatic">Automatisk (oppdaget app)</string>
     <string name="action_symfonium_start">Start medier i Symfonium</string>
     <string name="action_symfonium_start_named">Start i Symfonium: %1$s</string>

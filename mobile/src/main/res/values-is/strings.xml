@@ -57,7 +57,6 @@
     <string name="controls_state_playing">Tónlist í spilun</string>
     <string name="controls_state_stopped">Engin spilun</string>
 
-    <string name="watch_live_preview">Lifandi forskoðun úrs</string>
     <string name="watch_preview_description">Lifandi forskoðun á völdu yfirborði úrsins. Breytingar birtast hér áður en þú prófar þær á úrinu.</string>
     <string name="watch_section_style">Spilari</string>
     <string name="watch_section_style_description">Veldu útlit spilarans og hvernig titill, tími og framvinda hegða sér.</string>
@@ -144,8 +143,6 @@
     <string name="action_volume_up">Hækka hljóðstyrk</string>
     <string name="volume_down">Lækka hljóðstyrk</string>
     <string name="group_volume_controls">Hljóðstyrksstýringar</string>
-    <string name="no_watch_detected">Ekkert úr fannst</string>
-    <string name="connection_instructions">Opnaðu Svartifoss á úrinu til að hefja tengingu</string>
     <string name="playing_controls">Stýringar meðan á spilun stendur</string>
     <string name="stopped_controls">Stýringar án spilunar</string>
     <string name="actions_menu">Aðgerðavalmynd</string>
@@ -229,7 +226,6 @@
     <string name="swap_action">Skipta um aðgerð</string>
     <string name="open_actions_menu">Opna aðgerðavalmynd</string>
     <string name="open_playlist_menu">Sýna núverandi lagalista</string>
-    <string name="misc_settings">Ýmsar stillingar</string>
 
     <string name="category_backup">Öryggisafrit</string>
     <string name="export_config">Flytja út uppsetningu</string>
@@ -244,8 +240,6 @@
     <string name="action_restart_now">Endurræsa núna</string>
 
     <string name="category_about">Um</string>
-    <string name="category_music_screen">Tónlistarskjár</string>
-    <string name="category_watch_screen">Úrskjár</string>
     <string name="category_mini_buttons">Smáhnappar</string>
     <string name="category_screen_face">Útlit spilara</string>
     <string name="category_album_background">Plötubakgrunnur</string>
@@ -279,7 +273,6 @@
     <string name="preview_verse_current">línan sem er að spila núna</string>
     <string name="preview_verse_next">og sú næsta</string>
     <string name="preview_chat_today">Í dag</string>
-    <string name="category_gestures">Hreyfingar og inntak</string>
     <string name="setting_overlay_blur_radius">Óskýrleiki yfirlags</string>
     <string name="setting_overlay_blur_radius_description">Styrkur óskýrleika (px) á móðuðum bakgrunni á bak við hljóðstyrks-/spólunarhringi og flýtiaðgerðaspjaldið — óháð óskýrleika plötuumslagsbakgrunns</string>
     <string name="category_action_list">Aðgerðalisti</string>
@@ -304,7 +297,6 @@
     <string name="setting_always_show_time_on_description">Núverandi tími birtist alltaf. Táknmynd efstu aðgerðar sést ekki (henni er skipt út fyrir klukku), en aðgerðin virkar samt eðlilega.</string>
     <string name="notification_action_stop">Stöðva</string>
     <string name="notification_action_force_stop">Þvinga stöðvun</string>
-    <string name="notification_action_themes">Þemu</string>
     <string name="notification_up_next">Næsta lag: %1$s</string>
     <string name="error_notification_access">Enginn aðgangur að tilkynningum. Athugaðu símann.</string>
     <string name="error_notifications">Villutilkynningar</string>
@@ -324,13 +316,10 @@
     <string name="no_watch_app_title">Settu Svartifoss upp á úrið þitt</string>
     <string name="no_watch_app_description">Svartifoss fann ekki úraforritið sitt á parðaða Wear OS-úrinu þínu. Síma- og úraöppin vinna saman — án úraforritsins mun stýring spilunar frá úlnliðnum ekki virka.\n\nGoogle Play setur úrsforritið upp sjálfkrafa — það getur tekið nokkrar mínútur. Ef það hefur ekki birst skaltu ýta hér fyrir neðan til að opna Svartifoss í Play Store á úrinu þínu.</string>
     <string name="no_watch_app_button">Opna á úrinu</string>
-    <string name="required_permission">Nauðsynleg heimild</string>
     <string name="setting_pause_on_swipe_exit">Pása spilun þegar farið er út með stroki</string>
     <string name="setting_pause_on_swipe_exit_description">Pása sjálfkrafa alla spilun þegar Svartifoss er lokað á úrinu með stroki-til-vinstri.\n\nAð fara út með aflhnappi hefur ekki áhrif og pásar aldrei sjálfkrafa.</string>
     <string name="setting_rotating_crown_off_period">Töf snúningsinntaks við kveikingu skjás</string>
     <string name="setting_rotating_crown_off_period_description">Snúningsinntök (t.d. snúningskrónur) geta verið of viðkvæm á sumum tækjum. Til að koma í veg fyrir óviljandi breytingar á hljóðstyrk verður slökkt á snúningsinntaki í <![CDATA[<b>%1$s millisekúndur</b>]]> eftir að þú kveikir á skjánum.</string>
-    <string name="setting_rotary_seek">Spóla með snúningskrónu</string>
-    <string name="setting_rotary_seek_description">Þegar þetta er virkt spólar snúningur krónunnar í gegnum núverandi lag í stað þess að breyta hljóðstyrk. Enn er hægt að breyta hljóðstyrk með skjá- eða áþreifanlegum hnöppum.</string>
     <string name="setting_wear_rotary_action">Snúningskróna / umgjörð</string>
     <string name="wear_rotary_action_volume">Breyta hljóðstyrk</string>
     <string name="wear_rotary_action_seek">Spóla í gegnum lagið</string>
@@ -342,7 +331,6 @@
     <string name="setting_haptic_feedback">Titringsviðbrögð</string>
     <string name="setting_haptic_feedback_description">Láta úrið titra þegar ýtt er á hnappa.</string>
     <string name="setting_auto_start">Opna Svartifoss sjálfkrafa</string>
-    <string name="setting_auto_start_description">Opna Svartifoss sjálfkrafa á úrinu þegar tónlistarspilun hefst í símanum.</string>
     <string name="setting_auto_start_apps_blacklist">Sjálfvirknisöpp</string>
     <string name="setting_auto_start_apps_blacklist_description">Listi yfir miðlunaröpp sem geta ræst Svartifoss sjálfkrafa</string>
     <string name="setting_dim_album_art">Skygging spilara</string>
@@ -351,8 +339,6 @@
     <string name="setting_album_art_style_description">Veldu hvernig núspilunarbakgrunnurinn lítur út á úrinu.</string>
     <string name="setting_album_art_blur_radius">Styrkur óskýrleika</string>
     <string name="setting_album_art_blur_radius_description">Styrkur heilskjás-óskýrleika þegar valinn bakgrunnur notar óskýrleika. Núna <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Styrkur dofnunar</string>
-    <string name="setting_album_art_dim_strength_description">Hversu mikið plötuumslagið er dekkt til að auka læsileika texta. Núna <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Stíll skyggingar</string>
     <string name="setting_player_shading_intensity">Styrkur skyggingar</string>
     <string name="setting_player_shading_intensity_description">Hversu mikið skyggingin dekkir bakgrunninn. 100%% er fullur styrkur; farðu hærra fyrir aukin birtuskil (allt að 150%%). Núna <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -363,11 +349,6 @@
     <string name="reset_appearance_confirm_message">Útlitsstillingar þessarar skífu fara aftur í sjálfgefin gildi. Hegðunarstillingar þínar og aðrar skífur verða ekki fyrir áhrifum.</string>
     <string name="reset_appearance_confirm_button">Endurstilla</string>
     <string name="reset_appearance_done">Útlit endurstillt á sjálfgefin gildi</string>
-    <string name="setting_reset_all_faces">Endurstilla allar skífur á sjálfgefið</string>
-    <string name="setting_reset_all_faces_description">Endurheimta upprunalegt sjálfgefið útlit allra innbyggðra skífna</string>
-    <string name="reset_all_faces_confirm_title">Endurstilla allar skífur?</string>
-    <string name="reset_all_faces_confirm_message">Útlit allra innbyggðra skífna fer aftur í upprunaleg sjálfgefin gildi, og virku sérsniðnu þema er slökkt á. Vistuðu sérsniðnu þemun þín, hegðunarstillingar og valin skífa haldast óbreytt.</string>
-    <string name="reset_all_faces_confirm_button">Endurstilla allt</string>
     <string name="reset_all_faces_done">Allar skífur endurstilltar á sjálfgefið</string>
     <string name="face_reset_migration_title">Uppfærðu útlit úrsins þíns</string>
     <string name="setting_player_shading_color">Litur skyggingar</string>
@@ -417,15 +398,10 @@
     <string name="setting_rotary_deadzone">Dautt svæði snúnings</string>
     <string name="setting_rotary_deadzone_description">Lágmarkshreyfing krónu áður en hljóðstyrks- eða spólunarbreytingar eiga sér stað. Hjálpar til við að koma í veg fyrir óviljandi breytingar. Núna <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Upplifun á úri</string>
     <string name="setting_swipe_gestures_hint">Strokhreyfingar</string>
     <string name="setting_swipe_gestures_hint_description">Að strjúka upp/niður/til vinstri getur hvert um sig opnað hvaða aðgerð sem er. Ýttu hér til að stilla þau fyrir Tónlist í spilun eða Enga spilun. Að strjúka til hægri er áfram frátekið til að fara út úr appinu.</string>
     <string name="setting_screen_buttons_hint">Smáhnappar</string>
     <string name="setting_screen_buttons_hint_description">Allt að þrír sýnilegir hnappar, hver með ýti- og lengi-ýti-aðgerðum. Ýttu hér til að stilla þá fyrir Tónlist í spilun eða Enga spilun.</string>
-    <string name="dev_screen_buttons_offset">Staðsetning smáhnappa</string>
-    <string name="dev_screen_buttons_offset_description">Æskileg fjarlægð í dp milli neðri brúnar úraskjásins og smáhnappanna (sjálfgefið 42). Röðin lagar sig samt sjálfkrafa frá löngum titlum.</string>
-    <string name="setting_screen_buttons_tilt">Halli hnappa</string>
-    <string name="setting_screen_buttons_tilt_description">Hversu mikið hliðarhnapparnir fylgja sveigju skjásins. 0 = bein röð; 100 = fullur bogi með halla táknmynda.</string>
     <string name="setting_screen_buttons_bg">Bakgrunnur smáhnappa</string>
     <string name="setting_screen_buttons_opacity">Ógegnsæi smáhnappa</string>
     <string name="setting_screen_buttons_opacity_description">Ógegnsæi alls smáhnappahópsins (0–100%%). Núna <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -440,8 +416,6 @@
     <string name="quick_panel_default_shuffle">Stokka</string>
     <string name="quick_panel_default_repeat">Endurtaka</string>
     <string name="quick_panel_default_up_next">Næst</string>
-    <string name="setting_wear_center_long_press_queue">Langt ýti á miðju fyrir biðröð</string>
-    <string name="setting_wear_center_long_press_queue_description">Haltu inni miðju núspilunarskjásins til að opna spilunarbiðröðina.</string>
     <string name="setting_wear_center_long_press">Langt ýti á miðju</string>
     <string-array name="wear_center_long_press_entries">
         <item>Skipta um úraskífu</item>
@@ -483,16 +457,9 @@
     <string name="wear_screen_theme_minimal_description">Notar minni, hljóðlátari stýringar á meðan allar aðgerðir haldast sýnilegar og nothæfar.</string>
     <string name="wear_screen_theme_compact">Þjappað</string>
     <string name="wear_screen_theme_compact_description">Notar þéttari meðferð stýringa án þess að breyta aðgerðum þínum.</string>
-    <string name="wear_screen_theme_cinema">Bíó</string>
-    <string name="wear_screen_theme_cinema_description">Mýkir stýringarnar án þess að breyta myndverkinu.</string>
-    <string name="wear_screen_theme_vivid">Líflegt</string>
-    <string name="wear_screen_theme_vivid_description">Notar stærri, meira áberandi stýringar.</string>
     <string name="wear_screen_theme_contrast">Mikil birtuskil</string>
     <string name="wear_screen_theme_contrast_description">Notar stærri stýringar fyrir auðveldari lestur.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Notar þjappaðar, örlítið dekktar stýringar. Það dekkir ekki bakgrunninn sjálfan - notaðu bakgrunnsstillingarnar fyrir það.</string>
     <string name="wear_screen_theme_hidden">Falið</string>
-    <string name="wear_screen_theme_hidden_description">Felur allar táknmyndir stýringa alveg. Snertisvæði haldast virk og fullkomlega nothæf.</string>
     <string name="setting_wear_font">Leturgerð</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Sjálfgefin leturgerð appsins.</string>
@@ -536,12 +503,9 @@
     <string name="wear_font_condensed_medium_description">Þröng letursfjölskylda með sterkari strokum og framúrskarandi læsileika.</string>
     <string name="wear_font_cursive">Skrautskrift</string>
     <string name="wear_font_cursive_description">Skrautleg skriftarleturgerð.</string>
-    <string name="setting_wear_dynamic_accent">Breytilegur áherslulitur á úri</string>
-    <string name="setting_wear_dynamic_accent_description">Aðlaga plötuháða úrliti að núverandi umslagsmynd. Þegar slökkt er á þessu nota Plötulitur-valkostir fasta áherslulit þemans.</string>
     <string name="setting_wear_album_art_fade">Dofnunarumskipti plötuumslags</string>
     <string name="setting_wear_album_art_fade_description">Láta plötuumslag dofna mjúklega þegar lagið breytist.</string>
     <string name="setting_wear_title_text_mode">Hegðun titiltexta</string>
-    <string name="setting_wear_title_text_mode_description">Hvernig núspilunartitillinn hegðar sér þegar hann kemst ekki fyrir: Sjálfvirkt blandar saman minnkun, línuskiptingu og skrun; hinir valkostirnir gera eina hegðun einráða.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Sjálfvirkt (minnka, svo skipta í línur, svo skruna)</item>
         <item>Skruna (færiband)</item>
@@ -566,14 +530,10 @@
     <string name="setting_wear_artist_color">Litur flytjandatexta</string>
     <string name="setting_wear_artist_custom_color">Sérsniðinn litur flytjanda</string>
     <string name="setting_wear_artist_custom_color_description">Veldu litinn á flytjanda sem notaður er með Venjulegri meðferð</string>
-    <string name="setting_wear_artist_desaturated">Afmettaður litur flytjanda</string>
-    <string name="setting_wear_artist_desaturated_description">Mýkja plötuháðan lit flytjandatexta — á aðeins við þegar „Litur flytjandatexta“ er stillt á Plötulit</string>
 
     <string name="setting_wear_progress_color">Litur framvindustiku</string>
     <string name="setting_wear_progress_custom_color">Sérsniðinn litur framvindustiku</string>
     <string name="setting_wear_progress_custom_color_description">Veldu lit framvindu og spólunar sem notaður er með Venjulegri meðferð</string>
-    <string name="setting_wear_progress_desaturated">Afmettaður litur framvindustiku</string>
-    <string name="setting_wear_progress_desaturated_description">Mýkja plötuháðan lit framvindustiku — á aðeins við þegar „Litur framvindustiku“ er stillt á Plötulit</string>
 
     <string name="setting_wear_volume_color">Litur hljóðstyrksstiku</string>
     <string name="setting_wear_volume_custom_color">Sérsniðinn litur hljóðstyrks</string>
@@ -589,16 +549,6 @@
     <string name="setting_wear_queue_custom_color_description">Veldu biðraðarlitinn sem notaður er með Venjulegri meðferð</string>
     <string name="setting_wear_shading_custom_color_description">Veldu litinn sem litar skyggingarstigulinn</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Hlutlaust (fastur þemalitur)</item>
-        <item>Plötulitur</item>
-        <item>Sérsniðinn litur</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
@@ -846,7 +796,6 @@
     <string name="setting_wear_aod_show_track_info">Upplýsingar um lag á alltaf-virkum skjá</string>
     <string name="setting_wear_aod_show_track_info_description">Sýna titil lags og flytjanda í hvíldarham</string>
 
-    <string name="category_overlays_queue">Yfirlög og biðröð</string>
     <string name="setting_wear_overlay_backdrop_style">Bakgrunnur spjalds</string>
     <string name="wear_backdrop_shared">Fylgja sameiginlegum spjaldbakgrunni</string>
     <string name="setting_wear_volume_backdrop_style">Bakgrunnur hljóðstyrks</string>
@@ -862,13 +811,10 @@
     <string name="setting_wear_quick_panel_source_description">Veldu stilltu hnappana þína, eða aðgerðir sem appið sem er í spilun býður upp á.</string>
     <string name="quick_panel_open_note_title">Að opna spjaldið</string>
     <string name="quick_panel_open_note_description">Tvísmelltu á miðju núspilunarskjásins til að opna flýtiaðgerðaspjaldið á úrinu.</string>
-    <string name="preview_current_app_action">Aðgerð núverandi apps</string>
-    <string name="preview_notification_controls">Táknmynd úr miðlunartilkynningu</string>
     <string name="setting_wear_queue_style">Stíll biðraðar</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Nota flýtileiðaumslög sem bakgrunn</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Þegar Stíll biðraðar er Umslags-afbrigði, fyllir aðgerðarröð flýtispjalds með sóttu flýtileiðaumslagi (lag, lagalisti, flytjandi…) líka hylki sitt með þeirri mynd, líkt og Næst gerir. Flýtileiðir án sótts umslags (venjuleg appatáknmynd) verða ekki fyrir áhrifum.</string>
     <string name="setting_wear_list_row_size">Stærð listahylkja</string>
-    <string name="setting_wear_list_row_size_description">Hæð fullbreiðra raða í biðröð, valmyndum og flýtispjaldi.</string>
     <string name="setting_wear_progress_gradient">Blanda litatöflu inn í hringinn</string>
     <string name="setting_wear_progress_gradient_description">Með fjöllitblæjameðferð (Kompliment, Þríhliða, Áþekkt, Tvílit) rennur samfelldi hringurinn í gegnum alla þrjá litina. Slökktu á þessu fyrir einlitan hring á meðan plötulitatafla helst alls staðar annars staðar.</string>
     <string name="setting_wear_progress_style">Stíll framvinduhrings</string>
@@ -935,7 +881,6 @@
     <string name="setting_wear_artist_color_modifier">Tónn flytjanda</string>
     <string name="setting_wear_clock_color_modifier">Tónn klukku</string>
     <string name="wear_color_modifier_follow">Fylgja tón úrsins</string>
-    <string name="setting_wear_color_modifier_description">Stilltu alla litatöfluna án þess að breyta því hvernig hún er fengin — virkar með hverri litameðferð</string>
     <string name="setting_wear_color_hue_shift">Litvíxlun</string>
     <string name="setting_wear_color_hue_shift_description">Snýr litatöflu plötunnar í kringum litahjólið, í gráðum (0–359). Sérhver meðferð heldur aðallit sínum á eigin litblæ plötunnar, svo þetta er það sem breytist. 0 notar plötulitinn óbreyttan; fastur Venjulegur litur er aldrei víxlaður.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1287,12 +1232,10 @@
 
     <string name="setting_wear_idle_auto_open">Opna þegar ekkert er í spilun</string>
     <string name="setting_wear_idle_auto_open_description">Fer beint á þennan skjá þegar þú opnar úraforritið án þess að tónlist sé í spilun.</string>
-    <string name="wear_idle_action_resume">Halda áfram með síðasta app</string>
     <string name="wear_idle_action_shortcuts">Flýtileiðir lagalista</string>
     <string name="wear_idle_action_menu">Aðgerðavalmynd</string>
     <string name="wear_idle_action_search">Leita</string>
     <string name="wear_idle_action_queue">Nýlega spilað</string>
-    <string name="wear_idle_action_none">Enginn hnappur</string>
     <string name="wear_idle_auto_open_none">Vera áfram í spilaranum</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1768,9 +1711,7 @@
     </string-array>
 
     <string name="setting_screen_buttons_curve">Sveigja smáhnappa</string>
-    <string name="setting_screen_buttons_curve_description">Veldu sveigjustíl smáhnappa: flatt, bogadregið, mjúkt, sveigt.</string>
     <string name="setting_screen_buttons_shape">Lögun smáhnappa</string>
-    <string name="setting_screen_buttons_shape_description">Veldu lögun og útlitssnið smáhnappa.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Hylki (sjálfgefið)</item>
         <item>Hringur</item>
@@ -1872,16 +1813,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Hlutlaust</item>
-        <item>Plötulitur</item>
-        <item>Sérsniðinn litur</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Fullt umslag</item>
@@ -2055,9 +1986,6 @@
     <string name="setting_enable_notifications_description">Þessi eiginleiki krefst annars apps til að stýra tilkynningum (Vibration Center for Wear).\n\nÍ hvert sinn sem Vibration Center lætur úrið titra, birtir Svartifoss sprettiglugga með tilkynningatextanum, svo þú getir litið snöggt á tilkynninguna án þess að fara úr Svartifoss.</string>
     <string name="setting_notification_timeout">Tímamörk sprettiglugga tilkynningar</string>
     <string name="setting_notification_timeout_description">Sprettiglugginn lokast sjálfkrafa eftir <![CDATA[<b>%1$s sekúndur</b>]]>. Settu 0 til að slökkva á sjálfvirkri lokun.</string>
-    <string name="app_required">App vantar</string>
-    <string name="vibration_center_required_description">Til að nota þennan eiginleika þarftu að setja upp annað (ókeypis) app: Vibration Center for Wear.</string>
-    <string name="open_play_store">Opna Play Store</string>
     <string name="error_no_notification_service_support">Því miður virðist tækið þitt ekki styðja tilkynningaþjónustur</string>
     <string name="setting_always_select_center_action">Velja alltaf miðjuaðgerð</string>
     <string name="setting_always_select_center_action_description">Þegar þetta er virkt velur ýti á aðgerðalistann alltaf miðjuvalkostinn (upplýstan), óháð því á hvaða valkost var ýtt.</string>
@@ -2090,7 +2018,6 @@
     <string name="color_picker_recent">Nýlega notað</string>
     <string name="color_picker_copied">Litakóði afritaður</string>
     <string name="color_picker_default">Sjálfgefið</string>
-    <string name="color_picker_invalid">Ógildur litakóði</string>
     <string name="color_picker_current">Núverandi: %s</string>
 
     <string name="drawer_version_format">Útgáfa %1$s</string>
@@ -2134,9 +2061,7 @@
         <item quantity="one">%1$d vistuð flýtileið · Tiltæk í Flýtiaðgerðum og úravalmyndinni</item>
         <item quantity="other">%1$d vistaðar flýtileiðir · Tiltækar í Flýtiaðgerðum og úravalmyndinni</item>
     </plurals>
-    <string name="category_music_apps">Tónlistaröpp og -þjónustur</string>
     <string name="setting_apps_integrations">Studdar tónlistarþjónustur</string>
-    <string name="setting_apps_integrations_description">Tenglar virka með YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music og SoundCloud. Enginn reikningsaðgangur er nauðsynlegur.</string>
     <string name="setting_apps_integrations_none">Ekkert stutt app fannst. Flýtileiðir geta samt opnast í vafra eða öðru samhæfu appi.</string>
     <string name="setting_apps_integrations_installed">%1$d af %2$d fundust: %3$s</string>
     <string name="setting_streaming_open_mode">Opna streymistengla með</string>
@@ -2335,10 +2260,6 @@
     <string name="setting_metadata_lookup">Fletta upp lagaupplýsingum á netinu</string>
     <string name="setting_metadata_lookup_description">Fyllir inn það sem spilunarforritið birti ekki — ISRC, útgáfufyrirtæki, útgáfudag — frá MusicBrainz, frjálsum opinberum gagnagrunni. Óvirkt sjálfgefið. Metadata-útlitið virkar án þess; þetta bætir aðeins við línum. Ekkert er sent nema þú kveikir á þessu og velur það útlit, og þá aðeins lagatitill og flytjandi.</string>
     <!-- Information architecture and navigation -->
-    <string name="watch_overview_description">Veldu hvað þú vilt sérsníða. Forskoðunin og vistaða þemað haldast virk á öllum svæðum.</string>
-    <string name="watch_back_to_overview">Til baka í úrsvæði</string>
-    <string name="settings_overview_description">Veldu svæði. Tengdir valkostir haldast saman og leitin getur enn farið beint í hvaða stillingu sem er.</string>
-    <string name="settings_back_to_overview">Til baka í stillingasvæði</string>
     <string name="action_search_hint">Leita í þessum lista</string>
     <string name="action_search_empty">Engin aðgerð samsvarar leitinni.</string>
     <string name="control_assignment_tap">Ýta: %1$s</string>
@@ -2353,7 +2274,6 @@
     <string name="category_watch_navigation">Flakk &amp; flýtileiðir</string>
     <string name="category_rotary_input">Snúningsinntak &amp; fínstilling</string>
     <string name="category_watch_feedback">Viðbrögð &amp; lokunarhegðun</string>
-    <string name="category_watch_display">Skjár úrsins</string>
     <string name="setting_wear_keep_screen_on">Hafa skjáinn kveiktan</string>
     <string name="setting_wear_keep_screen_on_description">Kemur í veg fyrir að skjár úrsins slokkni vegna aðgerðaleysis á meðan Svartifoss-skjár er opinn. Að lækka úlnliðinn dimmir úrið samt sem áður — sú hreyfing tilheyrir kerfinu. Eyðir meiri rafhlöðu. Textaskjárinn er alltaf kveiktur, óháð þessari stillingu.</string>
     <string name="setting_lyrics_enabled">Fletta upp textum á netinu</string>
@@ -2594,7 +2514,6 @@
     <string name="background_editor_reset_layers">Endurstilla</string>
     <string name="background_editor_empty">Engin lög. Umslagið er sýnt eitt og sér.</string>
     <string name="background_editor_note">Lagið efst á þessum lista er teiknað yfir allt annað; lagið neðst liggur næst umslaginu.</string>
-    <string name="background_editor_full">Þú getur staflað allt að %1$d lögum.</string>
     <string name="background_layer_kind_wash">Bakgrunnur</string>
     <string name="background_layer_kind_shade">Skygging</string>
     <string name="background_layer_kind_floor">Hreimgrunnur</string>
@@ -2605,7 +2524,6 @@
     <string name="background_layer_style_title">%1$s-lag</string>
     <string name="background_layer_opacity">Styrkur</string>
     <string name="background_layer_color">Litur</string>
-    <string name="background_layer_custom_color">Velja lit</string>
     <string name="background_layer_duplicate">Afrita</string>
     <string name="background_layer_remove">Fjarlægja</string>
     <string name="background_layer_color_default">Sjálfgefið</string>
@@ -3024,7 +2942,6 @@
     <string name="user_font_error_too_large">Skráin er %1$s. Letur þarf að vera undir %2$s svo það komist hratt í úrið.</string>
     <string name="user_font_error_not_a_font">Skráin er ekki letur sem þessi sími getur lesið. TrueType og OpenType (.ttf, .otf) virka; vefletur (.woff, .woff2) virka ekki.</string>
     <string name="user_font_error_unreadable">Ekki tókst að lesa skrána. Reyndu að velja hana aftur eða afritaðu hana fyrst í þennan síma.</string>
-    <string name="user_font_not_shareable">Þemu sem nota þitt eigið letur verða áfram í þessum síma</string>
     <string name="setting_custom_album_art_image">Mynd sem á að nota</string>
     <string name="setting_custom_album_art_folder">Upprunamappa</string>
     <string name="setting_custom_album_art_none">Ekki valið enn — pikkaðu til að velja</string>
@@ -3032,7 +2949,6 @@
     <string name="custom_album_art_image_set">Þessi mynd mun nú birtast á bak við spilarann.</string>
     <string name="custom_album_art_folder_set">Mynd úr þeirri möppu verður valin fyrir hvert lag.</string>
     <string name="custom_album_art_error">Ekki tókst að opna þetta. Veldu það aftur eða veldu eitthvað úr eigin geymslu símans.</string>
-    <string name="custom_album_art_not_shareable">Þemu sem nota þínar eigin myndir verða áfram í þessum síma</string>
     <string name="setting_wear_text_block_align">Textajöfnun</string>
     <string name="setting_wear_text_block_align_description">Við hvaða brún lagatextinn jafnast. Fylgja úrskífu heldur þeirri jöfnun sem hver úrskífa var hönnuð fyrir.</string>
     <string name="setting_wear_text_block_position">Textastaðsetning</string>
@@ -3133,7 +3049,6 @@
         <item quantity="one">%1$d þjónusta notar valið forrit</item>
         <item quantity="other">%1$d þjónusta notar valin forrit</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Forrit sem geta opnað hlekkinn, auk uppsettra fjölmiðlaspilara, eru sýnd.</string>
     <string name="streaming_route_automatic">Sjálfvirkt (greint app)</string>
     <string name="action_symfonium_start">Ræsa efni í Symfonium</string>
     <string name="action_symfonium_start_named">Ræsa í Symfonium: %1$s</string>

@@ -64,7 +64,6 @@ như nước xuyên qua đá.
     <string name="controls_state_playing">Đang phát nhạc</string>
     <string name="controls_state_stopped">Không phát</string>
 
-    <string name="watch_live_preview">Xem trước đồng hồ trực tiếp</string>
     <string name="watch_preview_description">Xem trước trực tiếp giao diện đồng hồ đã chọn. Thay đổi sẽ xuất hiện ở đây trước khi bạn thử trên đồng hồ.</string>
     <string name="watch_section_style">Trình phát</string>
     <string name="watch_section_style_description">Chọn bố cục trình phát và cách tiêu đề, thời gian và tiến trình hoạt động.</string>
@@ -80,8 +79,6 @@ như nước xuyên qua đá.
     <string name="watch_section_panels_description">Tùy chỉnh âm lượng, tua, bảng nhanh và hàng đợi; chọn một hàng sẽ mở giao diện đó trong bản xem trước.</string>
     <string name="watch_section_mini_buttons">Nút mini</string>
     <string name="watch_section_mini_buttons_description">Tùy chỉnh hàng phím tắt tùy chọn. Nhấn “Nút mini” bên dưới để gán hành động trong Điều khiển.</string>
-    <string name="watch_overview_description">Chọn phần bạn muốn tùy chỉnh. Bản xem trước và chủ đề đã lưu vẫn hoạt động trên mọi khu vực.</string>
-    <string name="watch_back_to_overview">Quay lại các khu vực Đồng hồ</string>
 
     <string name="settings_section_general">Chung</string>
     <string name="settings_section_general_description">Chủ đề ứng dụng, màu nhấn và tùy chọn cập nhật.</string>
@@ -93,8 +90,6 @@ như nước xuyên qua đá.
     <string name="settings_section_apps_description">Tìm lời bài hát và siêu dữ liệu, phím tắt phát trực tuyến, ảnh hàng đợi và quyền truy cập Android.</string>
     <string name="settings_section_data">Dữ liệu &amp; hỗ trợ</string>
     <string name="settings_section_data_description">Sao lưu thiết lập, kiểm tra phiên bản, chẩn đoán hoặc nhận trợ giúp.</string>
-    <string name="settings_overview_description">Chọn một khu vực. Các tùy chọn liên quan được nhóm cùng nhau, còn tìm kiếm vẫn có thể đưa bạn thẳng tới bất kỳ cài đặt nào.</string>
-    <string name="settings_back_to_overview">Quay lại các khu vực cài đặt</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">Cách dùng Svartifoss</string>
@@ -157,8 +152,6 @@ như nước xuyên qua đá.
     <string name="action_volume_up">Tăng âm lượng</string>
     <string name="volume_down">Giảm âm lượng</string>
     <string name="group_volume_controls">Điều khiển âm lượng</string>
-    <string name="no_watch_detected">Không phát hiện đồng hồ</string>
-    <string name="connection_instructions">Mở Svartifoss trên đồng hồ để bắt đầu kết nối</string>
     <string name="playing_controls">Điều khiển khi đang phát</string>
     <string name="stopped_controls">Điều khiển khi không phát</string>
     <string name="actions_menu">Menu hành động</string>
@@ -247,7 +240,6 @@ Một số gói biểu tượng yêu cầu ứng dụng có quyền truy cập b
     <string name="swap_action">Đổi hành động</string>
     <string name="open_actions_menu">Mở menu hành động</string>
     <string name="open_playlist_menu">Hiển thị danh sách phát hiện tại</string>
-    <string name="misc_settings">Cài đặt khác</string>
 
     <string name="category_backup">Sao lưu</string>
     <string name="export_config">Xuất cấu hình</string>
@@ -262,8 +254,6 @@ Một số gói biểu tượng yêu cầu ứng dụng có quyền truy cập b
     <string name="action_restart_now">Khởi động lại ngay</string>
 
     <string name="category_about">Giới thiệu</string>
-    <string name="category_music_screen">Màn hình nhạc</string>
-    <string name="category_watch_screen">Màn hình đồng hồ</string>
     <string name="category_mini_buttons">Nút mini</string>
     <string name="category_screen_face">Giao diện trình phát</string>
     <string name="category_wf_screen_behavior">Hành vi màn hình</string>
@@ -304,11 +294,9 @@ Một số gói biểu tượng yêu cầu ứng dụng có quyền truy cập b
     <string name="preview_verse_current">dòng đang phát</string>
     <string name="preview_verse_next">và dòng sau</string>
     <string name="preview_chat_today">Hôm nay</string>
-    <string name="category_gestures">Cử chỉ &amp; đầu vào</string>
     <string name="category_watch_navigation">Điều hướng &amp; phím tắt</string>
     <string name="category_rotary_input">Đầu vào xoay &amp; tinh chỉnh</string>
     <string name="category_watch_feedback">Phản hồi &amp; hành vi thoát</string>
-    <string name="category_watch_display">Màn hình đồng hồ</string>
     <string name="setting_wear_keep_screen_on">Giữ màn hình luôn bật</string>
     <string name="setting_wear_keep_screen_on_description">Ngăn màn hình đồng hồ tắt theo thời gian chờ không hoạt động khi một màn hình Svartifoss đang mở. Hạ cổ tay vẫn làm mờ đồng hồ — cử chỉ đó do hệ thống quản lý. Tốn pin hơn. Màn hình lời bài hát luôn bật bất kể cài đặt này.</string>
     <string name="setting_lyrics_enabled">Tìm lời bài hát trực tuyến</string>
@@ -337,7 +325,6 @@ Một số gói biểu tượng yêu cầu ứng dụng có quyền truy cập b
     <string name="setting_always_show_time_on_description">Giờ hiện tại sẽ luôn được hiển thị. Biểu tượng hành động phía trên sẽ không hiện (được thay bằng đồng hồ), nhưng hành động vẫn hoạt động bình thường.</string>
     <string name="notification_action_stop">Dừng</string>
     <string name="notification_action_force_stop">Buộc dừng</string>
-    <string name="notification_action_themes">Chủ đề</string>
     <string name="notification_up_next">Bài hát tiếp theo: %1$s</string>
     <string name="error_notification_access">Không có quyền truy cập thông báo. Kiểm tra điện thoại.</string>
     <string name="error_notifications">Thông báo lỗi</string>
@@ -369,15 +356,12 @@ Nhấn \"Mở Cài đặt\", sau đó bật Svartifoss trong quyền truy cập 
     <string name="no_watch_app_title">Cài Svartifoss trên đồng hồ</string>
     <string name="no_watch_app_description">Svartifoss không tìm thấy ứng dụng dành cho đồng hồ trên đồng hồ Wear OS đã ghép nối. Ứng dụng điện thoại và đồng hồ hoạt động cùng nhau — nếu không có ứng dụng đồng hồ, bạn sẽ không thể điều khiển phát từ cổ tay.\n\nGoogle Play tự động cài đặt ứng dụng đồng hồ — quá trình này có thể mất vài phút. Nếu ứng dụng chưa xuất hiện, hãy nhấn bên dưới để mở Svartifoss trong Cửa hàng Play trên đồng hồ của bạn.</string>
     <string name="no_watch_app_button">Mở trên đồng hồ</string>
-    <string name="required_permission">Quyền bắt buộc</string>
     <string name="setting_pause_on_swipe_exit">Tạm dừng khi vuốt để thoát</string>
     <string name="setting_pause_on_swipe_exit_description">Tự động tạm dừng mọi nội dung đang phát khi thoát Svartifoss trên đồng hồ bằng cử chỉ vuốt trái.
 
 Thoát bằng nút nguồn không bị ảnh hưởng và sẽ không bao giờ tự động tạm dừng.</string>
     <string name="setting_rotating_crown_off_period">Độ trễ bật đầu vào xoay</string>
     <string name="setting_rotating_crown_off_period_description">Đầu vào xoay (ví dụ núm xoay) có thể quá nhạy trên một số thiết bị. Để tránh vô tình thay đổi âm lượng, đầu vào xoay sẽ bị vô hiệu hóa trong <![CDATA[<b>%1$s mili giây</b>]]> sau khi bạn bật màn hình.</string>
-    <string name="setting_rotary_seek">Tua bằng núm xoay</string>
-    <string name="setting_rotary_seek_description">Khi bật, xoay núm sẽ tua trong bài hiện tại thay vì thay đổi âm lượng. Vẫn có thể đổi âm lượng bằng nút trên màn hình hoặc nút vật lý.</string>
     <string name="setting_wear_rotary_action">Núm xoay / viền xoay</string>
     <string name="wear_rotary_action_volume">Thay đổi âm lượng</string>
     <string name="wear_rotary_action_seek">Tua trong bài hát</string>
@@ -391,7 +375,6 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="setting_haptic_feedback">Phản hồi rung</string>
     <string name="setting_haptic_feedback_description">Rung đồng hồ khi nhấn nút.</string>
     <string name="setting_auto_start">Tự động mở Svartifoss</string>
-    <string name="setting_auto_start_description">Tự động mở Svartifoss trên đồng hồ khi bắt đầu phát nhạc trên điện thoại.</string>
     <string name="setting_auto_start_apps_blacklist">Ứng dụng tự khởi động</string>
     <string name="setting_auto_start_apps_blacklist_description">Danh sách ứng dụng phương tiện có thể tự động khởi động Svartifoss</string>
     <string name="setting_dim_album_art">Đổ bóng trình phát</string>
@@ -400,8 +383,6 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="setting_album_art_style_description">Chọn cách nền đang phát hiển thị trên đồng hồ.</string>
     <string name="setting_album_art_blur_radius">Cường độ làm mờ</string>
     <string name="setting_album_art_blur_radius_description">Cường độ làm mờ toàn màn hình khi nền đã chọn dùng hiệu ứng mờ. Hiện tại <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Mức làm tối</string>
-    <string name="setting_album_art_dim_strength_description">Mức làm tối ảnh album để văn bản dễ đọc. Hiện tại <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Kiểu đổ bóng</string>
     <string name="setting_player_shading_intensity">Cường độ đổ bóng</string>
     <string name="setting_player_shading_intensity_description">Mức đổ bóng làm tối nền. 100%% là cường độ đầy đủ; tăng cao hơn để có thêm tương phản (tối đa 150%%). Hiện tại <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -412,11 +393,6 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="reset_appearance_confirm_message">Cài đặt giao diện của mặt này sẽ trở về mặc định. Cài đặt hành vi và các mặt khác không bị ảnh hưởng.</string>
     <string name="reset_appearance_confirm_button">Đặt lại</string>
     <string name="reset_appearance_done">Đã đặt lại bố cục về mặc định</string>
-    <string name="setting_reset_all_faces">Đặt lại mọi mặt về mặc định</string>
-    <string name="setting_reset_all_faces_description">Khôi phục giao diện của mọi mặt tích hợp về mặc định ban đầu</string>
-    <string name="reset_all_faces_confirm_title">Đặt lại mọi mặt?</string>
-    <string name="reset_all_faces_confirm_message">Giao diện của mọi mặt tích hợp sẽ trở về mặc định ban đầu và mọi chủ đề tùy chỉnh đang hoạt động sẽ bị tắt. Các chủ đề tùy chỉnh đã lưu, cài đặt hành vi và mặt đã chọn vẫn được giữ lại.</string>
-    <string name="reset_all_faces_confirm_button">Đặt lại tất cả</string>
     <string name="reset_all_faces_done">Đã đặt lại tất cả mặt về mặc định</string>
     <string name="face_reset_migration_title">Cập nhật giao diện đồng hồ</string>
     <string name="setting_player_shading_color">Màu đổ bóng</string>
@@ -466,15 +442,10 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="setting_rotary_deadzone">Vùng chết của núm xoay</string>
     <string name="setting_rotary_deadzone_description">Mức xoay núm tối thiểu trước khi thay đổi âm lượng hoặc tua được áp dụng. Giúp tránh điều chỉnh ngoài ý muốn. Hiện tại <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Trải nghiệm Wear</string>
     <string name="setting_swipe_gestures_hint">Cử chỉ vuốt</string>
     <string name="setting_swipe_gestures_hint_description">Vuốt lên/xuống/trái có thể mở bất kỳ hành động nào. Nhấn vào đây để cấu hình cho Đang phát nhạc hoặc Không phát. Vuốt phải vẫn được dành để thoát ứng dụng.</string>
     <string name="setting_screen_buttons_hint">Nút mini</string>
     <string name="setting_screen_buttons_hint_description">Tối đa ba nút hiển thị, mỗi nút có hành động chạm và nhấn giữ. Nhấn vào đây để cấu hình cho Đang phát nhạc hoặc Không phát.</string>
-    <string name="dev_screen_buttons_offset">Vị trí nút mini</string>
-    <string name="dev_screen_buttons_offset_description">Khoảng cách mong muốn tính bằng dp giữa đáy màn hình đồng hồ và các nút mini (mặc định 42). Hàng vẫn tự điều chỉnh tránh các tiêu đề dài.</string>
-    <string name="setting_screen_buttons_tilt">Độ nghiêng nút</string>
-    <string name="setting_screen_buttons_tilt_description">Mức các nút bên đi theo đường cong màn hình. 0 = hàng thẳng; 100 = cung đầy đủ với biểu tượng nghiêng.</string>
     <string name="setting_screen_buttons_bg">Nền nút mini</string>
     <string name="setting_screen_buttons_opacity">Độ mờ nút mini</string>
     <string name="setting_screen_buttons_opacity_description">Độ mờ của toàn bộ nhóm nút mini (0–100%%). Hiện tại <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -489,8 +460,6 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="quick_panel_default_shuffle">Phát ngẫu nhiên</string>
     <string name="quick_panel_default_repeat">Lặp lại</string>
     <string name="quick_panel_default_up_next">Tiếp theo</string>
-    <string name="setting_wear_center_long_press_queue">Nhấn giữ giữa để mở hàng đợi</string>
-    <string name="setting_wear_center_long_press_queue_description">Nhấn giữ giữa màn hình đang phát để mở hàng đợi phát.</string>
     <string name="setting_wear_center_long_press">Nhấn giữ giữa</string>
     <string-array name="wear_center_long_press_entries">
         <item>Đổi mặt đồng hồ</item>
@@ -533,16 +502,9 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="wear_screen_theme_minimal_description">Dùng điều khiển nhỏ và nhẹ nhàng hơn nhưng vẫn giữ mọi hành động hiển thị và sử dụng được.</string>
     <string name="wear_screen_theme_compact">Gọn</string>
     <string name="wear_screen_theme_compact_description">Dùng cách trình bày điều khiển chặt chẽ hơn mà không thay đổi hành động.</string>
-    <string name="wear_screen_theme_cinema">Điện ảnh</string>
-    <string name="wear_screen_theme_cinema_description">Làm dịu các điều khiển mà không thay đổi hình ảnh.</string>
-    <string name="wear_screen_theme_vivid">Rực rỡ</string>
-    <string name="wear_screen_theme_vivid_description">Dùng điều khiển lớn và nổi bật hơn.</string>
     <string name="wear_screen_theme_contrast">Tương phản cao</string>
     <string name="wear_screen_theme_contrast_description">Dùng điều khiển lớn hơn để dễ đọc.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Dùng điều khiển gọn và hơi mờ. Tùy chọn này không tự làm tối nền — hãy dùng cài đặt nền cho việc đó.</string>
     <string name="wear_screen_theme_hidden">Đã ẩn</string>
-    <string name="wear_screen_theme_hidden_description">Ẩn hoàn toàn mọi biểu tượng điều khiển. Vùng cảm ứng vẫn hoạt động đầy đủ.</string>
     <string name="setting_wear_font">Kiểu chữ</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Kiểu chữ mặc định của ứng dụng.</string>
@@ -586,12 +548,9 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="wear_font_condensed_medium_description">Họ chữ hẹp với nét mạnh hơn và khả năng đọc rất tốt.</string>
     <string name="wear_font_cursive">Chữ viết tay</string>
     <string name="wear_font_cursive_description">Kiểu chữ script trang trí.</string>
-    <string name="setting_wear_dynamic_accent">Màu nhấn động trên đồng hồ</string>
-    <string name="setting_wear_dynamic_accent_description">Điều chỉnh màu đồng hồ dựa trên album theo ảnh bìa hiện tại. Khi tắt, lựa chọn Màu album dùng màu nhấn tĩnh của chủ đề.</string>
     <string name="setting_wear_album_art_fade">Chuyển ảnh album bằng hiệu ứng mờ dần</string>
     <string name="setting_wear_album_art_fade_description">Làm mờ chuyển tiếp ảnh album khi bài hát thay đổi.</string>
     <string name="setting_wear_title_text_mode">Hành vi văn bản tiêu đề</string>
-    <string name="setting_wear_title_text_mode_description">Cách tiêu đề đang phát hoạt động khi không vừa: Tự động kết hợp thu nhỏ, xuống dòng và cuộn; các tùy chọn khác chỉ dùng một hành vi.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Tự động (thu nhỏ, rồi xuống dòng, rồi cuộn)</item>
         <item>Cuộn (marquee)</item>
@@ -616,14 +575,10 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="setting_wear_artist_color">Màu văn bản nghệ sĩ</string>
     <string name="setting_wear_artist_custom_color">Màu nghệ sĩ tùy chỉnh</string>
     <string name="setting_wear_artist_custom_color_description">Chọn màu nghệ sĩ dùng với xử lý Bình thường</string>
-    <string name="setting_wear_artist_desaturated">Màu nghệ sĩ giảm bão hòa</string>
-    <string name="setting_wear_artist_desaturated_description">Làm dịu màu văn bản nghệ sĩ lấy từ album — chỉ áp dụng khi “Màu văn bản nghệ sĩ” được đặt thành Màu album</string>
 
     <string name="setting_wear_progress_color">Màu thanh tiến trình</string>
     <string name="setting_wear_progress_custom_color">Màu thanh tiến trình tùy chỉnh</string>
     <string name="setting_wear_progress_custom_color_description">Chọn màu tiến trình và tua dùng với xử lý Bình thường</string>
-    <string name="setting_wear_progress_desaturated">Màu thanh tiến trình giảm bão hòa</string>
-    <string name="setting_wear_progress_desaturated_description">Làm dịu màu thanh tiến trình lấy từ album — chỉ áp dụng khi “Màu thanh tiến trình” được đặt thành Màu album</string>
 
     <string name="setting_wear_volume_color">Màu thanh âm lượng</string>
     <string name="setting_wear_volume_custom_color">Màu âm lượng tùy chỉnh</string>
@@ -639,16 +594,6 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="setting_wear_queue_custom_color_description">Chọn màu hàng đợi dùng với xử lý Bình thường</string>
     <string name="setting_wear_shading_custom_color_description">Chọn màu nhuộm dải chuyển đổ bóng</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Trung tính (màu chủ đề tĩnh)</item>
-        <item>Màu album</item>
-        <item>Màu tùy chỉnh</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Cổ điển</item>
@@ -896,7 +841,6 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="setting_wear_aod_show_track_info">Thông tin bài hát trên màn hình luôn bật</string>
     <string name="setting_wear_aod_show_track_info_description">Hiển thị tên bài và nghệ sĩ trong chế độ môi trường</string>
 
-    <string name="category_overlays_queue">Lớp phủ &amp; hàng đợi</string>
     <string name="category_wf_panel_shared">Giao diện bảng dùng chung</string>
     <string name="category_wf_panel_volume">Bảng âm lượng</string>
     <string name="category_wf_panel_seek">Bảng tiến trình &amp; tua</string>
@@ -919,13 +863,10 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="setting_wear_quick_panel_source_description">Chọn các nút đã cấu hình hoặc hành động do ứng dụng đang phát cung cấp.</string>
     <string name="quick_panel_open_note_title">Mở bảng</string>
     <string name="quick_panel_open_note_description">Nhấn đúp giữa màn hình đang phát để mở bảng hành động nhanh trên đồng hồ.</string>
-    <string name="preview_current_app_action">Hành động của ứng dụng hiện tại</string>
-    <string name="preview_notification_controls">Biểu tượng từ thông báo phương tiện</string>
     <string name="setting_wear_queue_style">Kiểu hàng đợi</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Dùng ảnh bìa phím tắt làm nền</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Khi Kiểu hàng đợi là biến thể Ảnh bìa, một hàng hành động bảng nhanh có ảnh bìa phím tắt đã tải (bài hát, danh sách phát, nghệ sĩ…) cũng tô thẻ bằng ảnh đó như Tiếp theo. Phím tắt không có ảnh bìa đã tải (chỉ có biểu tượng ứng dụng) không bị ảnh hưởng.</string>
     <string name="setting_wear_list_row_size">Kích thước thẻ danh sách</string>
-    <string name="setting_wear_list_row_size_description">Chiều cao của các hàng toàn chiều rộng trong hàng đợi, menu và bảng nhanh.</string>
     <string name="setting_wear_progress_gradient">Hòa bảng màu vào vòng</string>
     <string name="setting_wear_progress_gradient_description">Với xử lý màu nhiều sắc độ (Bổ sung, Bộ ba, Tương đồng, Duotone), vòng đặc chuyển dần qua cả ba màu. Tắt để dùng vòng một màu nhưng vẫn giữ bảng màu album ở mọi nơi khác.</string>
     <string name="setting_wear_progress_style">Kiểu vòng tiến trình</string>
@@ -992,7 +933,6 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="setting_wear_artist_color_modifier">Tông của nghệ sĩ</string>
     <string name="setting_wear_clock_color_modifier">Tông của đồng hồ</string>
     <string name="wear_color_modifier_follow">Theo tông của đồng hồ</string>
-    <string name="setting_wear_color_modifier_description">Điều chỉnh toàn bộ bảng màu mà không đổi cách tạo ra nó — hoạt động với mọi xử lý màu</string>
     <string name="setting_wear_color_hue_shift">Dịch màu</string>
     <string name="setting_wear_color_hue_shift_description">Xoay bảng màu album quanh bánh xe màu theo độ (0–359). Mỗi xử lý giữ màu chính ở sắc màu riêng của album, nên đây là cách thay đổi nó. 0 dùng màu album nguyên bản; màu Bình thường cố định không bao giờ bị dịch.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1344,12 +1284,10 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
 
     <string name="setting_wear_idle_auto_open">Mở khi không có gì đang phát</string>
     <string name="setting_wear_idle_auto_open_description">Đi thẳng tới màn hình này khi bạn mở ứng dụng đồng hồ mà không có nhạc đang phát.</string>
-    <string name="wear_idle_action_resume">Tiếp tục ứng dụng gần nhất</string>
     <string name="wear_idle_action_shortcuts">Phím tắt danh sách phát</string>
     <string name="wear_idle_action_menu">Menu hành động</string>
     <string name="wear_idle_action_search">Tìm kiếm</string>
     <string name="wear_idle_action_queue">Đã phát gần đây</string>
-    <string name="wear_idle_action_none">Không có nút</string>
     <string name="wear_idle_auto_open_none">Ở lại trình phát</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1826,9 +1764,7 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
 
 
     <string name="setting_screen_buttons_curve">Độ cong nút mini</string>
-    <string name="setting_screen_buttons_curve_description">Chọn kiểu cong của nút mini: phẳng, cung, mềm, cong.</string>
     <string name="setting_screen_buttons_shape">Hình dạng nút mini</string>
-    <string name="setting_screen_buttons_shape_description">Chọn hình dạng và định dạng bố cục của nút mini.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Viên thuốc (Mặc định)</item>
         <item>Tròn</item>
@@ -1930,16 +1866,6 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Trung tính</item>
-        <item>Màu album</item>
-        <item>Màu tùy chỉnh</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Ảnh bìa toàn màn hình</item>
@@ -2117,9 +2043,6 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
 Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị cửa sổ bật lên chứa nội dung thông báo, giúp bạn xem nhanh mà không rời Svartifoss.</string>
     <string name="setting_notification_timeout">Thời gian chờ cửa sổ thông báo</string>
     <string name="setting_notification_timeout_description">Cửa sổ thông báo sẽ tự động đóng sau <![CDATA[<b>%1$s giây</b>]]>. Nhập 0 để tắt tự đóng.</string>
-    <string name="app_required">Cần ứng dụng</string>
-    <string name="vibration_center_required_description">Để dùng tính năng này, bạn cần cài một ứng dụng khác (miễn phí): Vibration Center for Wear.</string>
-    <string name="open_play_store">Mở Play Store</string>
     <string name="error_no_notification_service_support">Rất tiếc, thiết bị của bạn dường như không hỗ trợ dịch vụ thông báo</string>
     <string name="setting_always_select_center_action">Luôn chọn hành động ở giữa</string>
     <string name="setting_always_select_center_action_description">Khi bật, chạm vào danh sách hành động sẽ luôn chọn tùy chọn ở giữa (được tô sáng), bất kể bạn chạm tùy chọn nào.</string>
@@ -2152,7 +2075,6 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="color_picker_recent">Vừa dùng gần đây</string>
     <string name="color_picker_copied">Đã sao chép mã màu</string>
     <string name="color_picker_default">Mặc định</string>
-    <string name="color_picker_invalid">Mã màu không hợp lệ</string>
     <string name="color_picker_current">Hiện tại: %s</string>
 
     <string name="drawer_version_format">Phiên bản %1$s</string>
@@ -2195,13 +2117,11 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <plurals name="watch_streaming_shortcuts_summary">
         <item quantity="other">%1$d phím tắt đã lưu · Có trong Hành động nhanh và menu đồng hồ</item>
     </plurals>
-    <string name="category_music_apps">Ứng dụng &amp; dịch vụ âm nhạc</string>
     <string name="category_apps_content">Lời bài hát &amp; siêu dữ liệu</string>
     <string name="category_streaming_services">Phím tắt phát trực tuyến</string>
     <string name="category_queue_artwork">Hình ảnh hàng đợi</string>
     <string name="category_system_access">Quyền Android &amp; thông báo</string>
     <string name="setting_apps_integrations">Dịch vụ âm nhạc được hỗ trợ</string>
-    <string name="setting_apps_integrations_description">Liên kết hoạt động với YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music và SoundCloud. Không cần quyền truy cập tài khoản.</string>
     <string name="setting_apps_integrations_none">Không phát hiện ứng dụng được hỗ trợ. Phím tắt vẫn có thể mở trong trình duyệt hoặc ứng dụng tương thích khác.</string>
     <string name="setting_apps_integrations_installed">Đã phát hiện %1$d trên %2$d: %3$s</string>
     <string name="setting_streaming_open_mode">Mở liên kết phát trực tuyến bằng</string>
@@ -2619,7 +2539,6 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="background_editor_reset_layers">Đặt lại</string>
     <string name="background_editor_empty">Không có lớp. Ảnh bìa được hiển thị riêng.</string>
     <string name="background_editor_note">Lớp ở đầu danh sách này được vẽ lên trên mọi thứ khác; lớp ở cuối nằm gần ảnh bìa nhất.</string>
-    <string name="background_editor_full">Bạn có thể xếp chồng tối đa %1$d lớp.</string>
     <string name="background_layer_kind_wash">Nền</string>
     <string name="background_layer_kind_shade">Lớp tối</string>
     <string name="background_layer_kind_floor">Nền nhấn</string>
@@ -2630,7 +2549,6 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="background_layer_style_title">Lớp %1$s</string>
     <string name="background_layer_opacity">Cường độ</string>
     <string name="background_layer_color">Màu</string>
-    <string name="background_layer_custom_color">Chọn màu</string>
     <string name="background_layer_duplicate">Nhân bản</string>
     <string name="background_layer_remove">Xóa</string>
     <string name="background_layer_color_default">Mặc định</string>
@@ -3049,7 +2967,6 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="user_font_error_too_large">Tệp đó có kích thước %1$s. Phông chữ phải nhỏ hơn %2$s để có thể chuyển nhanh đến đồng hồ.</string>
     <string name="user_font_error_not_a_font">Tệp đó không phải phông chữ mà điện thoại này có thể đọc. TrueType và OpenType (.ttf, .otf) dùng được; phông web (.woff, .woff2) thì không.</string>
     <string name="user_font_error_unreadable">Không thể đọc tệp đó. Hãy thử chọn lại hoặc sao chép tệp vào điện thoại này trước.</string>
-    <string name="user_font_not_shareable">Chủ đề dùng phông chữ riêng của bạn sẽ ở lại trên điện thoại này</string>
     <string name="setting_custom_album_art_image">Hình ảnh sẽ dùng</string>
     <string name="setting_custom_album_art_folder">Thư mục lấy hình</string>
     <string name="setting_custom_album_art_none">Chưa chọn — chạm để chọn</string>
@@ -3057,7 +2974,6 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="custom_album_art_image_set">Hình ảnh đó giờ sẽ nằm phía sau trình phát.</string>
     <string name="custom_album_art_folder_set">Một hình ảnh từ thư mục đó sẽ được vẽ cho mỗi bài hát.</string>
     <string name="custom_album_art_error">Không thể mở mục đó. Hãy chọn lại hoặc chọn thứ gì đó trong bộ nhớ riêng của điện thoại này.</string>
-    <string name="custom_album_art_not_shareable">Chủ đề dùng hình ảnh riêng của bạn sẽ ở lại trên điện thoại này</string>
     <string name="setting_wear_text_block_align">Căn chỉnh văn bản</string>
     <string name="setting_wear_text_block_align_description">Cạnh mà văn bản bài hát căn theo. Theo mặt đồng hồ sẽ giữ cách căn mà từng mặt được thiết kế sẵn.</string>
     <string name="setting_wear_text_block_position">Vị trí văn bản</string>
@@ -3158,7 +3074,6 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
         <item quantity="one">Dịch vụ %1$d sử dụng ứng dụng đã chọn</item>
         <item quantity="other">Dịch vụ %1$d sử dụng các ứng dụng đã chọn</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Các ứng dụng có thể mở liên kết, cùng với các trình phát phương tiện đã cài đặt, sẽ được hiển thị.</string>
     <string name="streaming_route_automatic">Tự động (ứng dụng được phát hiện)</string>
     <string name="action_symfonium_start">Bắt đầu phát trong Symfonium</string>
     <string name="action_symfonium_start_named">Bắt đầu trong Symfonium: %1$s</string>

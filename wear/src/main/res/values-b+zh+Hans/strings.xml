@@ -25,7 +25,6 @@
     <string name="back_button">返回</string>
     <string name="turn_bezel_cw">顺时针转动表圈</string>
     <string name="turn_bezel_ccw">逆时针转动表圈</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">喜欢</string>
     <string name="quick_action_shuffle">随机播放</string>

@@ -25,7 +25,6 @@
     <string name="back_button">Назад</string>
     <string name="turn_bezel_cw">Поверните безель по часовой стрелке</string>
     <string name="turn_bezel_ccw">Поверните безель против часовой стрелки</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">Нравится</string>
     <string name="quick_action_shuffle">Перемешать</string>

@@ -56,7 +56,6 @@
     <string name="controls_state_playing">موسیقی در حال پخش</string>
     <string name="controls_state_stopped">بدون پخش</string>
 
-    <string name="watch_live_preview">پیش‌نمایش زنده ساعت</string>
     <string name="watch_preview_description">پیش‌نمایش زنده رویه انتخاب‌شده ساعت. تغییرات پیش از امتحان روی ساعت اینجا نمایش داده می‌شوند.</string>
     <string name="watch_section_style">پخش‌کننده</string>
     <string name="watch_section_style_description">چیدمان پخش‌کننده و نحوه رفتار عنوان، زمان و پیشرفت را انتخاب کنید.</string>
@@ -137,8 +136,6 @@
     <string name="action_volume_up">افزایش صدا</string>
     <string name="volume_down">کاهش صدا</string>
     <string name="group_volume_controls">کنترل‌های صدا</string>
-    <string name="no_watch_detected">هیچ ساعتی شناسایی نشد</string>
-    <string name="connection_instructions">برای شروع اتصال، Svartifoss را روی ساعت باز کنید</string>
     <string name="playing_controls">کنترل‌ها هنگام پخش</string>
     <string name="stopped_controls">کنترل‌ها بدون پخش</string>
     <string name="actions_menu">منوی اقدامات</string>
@@ -221,7 +218,6 @@
     <string name="swap_action">جابه‌جایی اقدام</string>
     <string name="open_actions_menu">باز کردن منوی اقدامات</string>
     <string name="open_playlist_menu">نمایش لیست پخش فعلی</string>
-    <string name="misc_settings">تنظیمات متفرقه</string>
 
     <string name="category_backup">پشتیبان‌گیری</string>
     <string name="export_config">برون‌بری پیکربندی</string>
@@ -236,8 +232,6 @@
     <string name="action_restart_now">اکنون راه‌اندازی مجدد کنید</string>
 
     <string name="category_about">درباره</string>
-    <string name="category_music_screen">صفحه موسیقی</string>
-    <string name="category_watch_screen">صفحه ساعت</string>
     <string name="category_mini_buttons">دکمه‌های کوچک</string>
     <string name="category_screen_face">ظاهر پخش‌کننده</string>
     <string name="category_album_background">پس‌زمینه آلبوم</string>
@@ -255,7 +249,6 @@
     <string name="preview_verse_previous">خط قبلی</string>
     <string name="preview_verse_current">خطی که اکنون پخش می‌شود</string>
     <string name="preview_verse_next">و خط بعدی</string>
-    <string name="category_gestures">حرکات و ورودی</string>
     <string name="setting_overlay_blur_radius">تاری پوشش</string>
     <string name="setting_overlay_blur_radius_description">شدت تاری (پیکسل) پس‌زمینه مات پشت حلقه‌های صدا/جست‌وجو و پنل اقدامات سریع — مستقل از تاری پس‌زمینه جلد آلبوم</string>
     <string name="category_action_list">فهرست اقدامات</string>
@@ -279,7 +272,6 @@
     <string name="setting_always_show_time_on_description">زمان فعلی همیشه نمایش داده می‌شود. نماد اقدام بالا قابل‌مشاهده نخواهد بود (با ساعت جایگزین می‌شود)، اما اقدام همچنان به‌طور عادی کار می‌کند.</string>
     <string name="notification_action_stop">توقف</string>
     <string name="notification_action_force_stop">توقف اجباری</string>
-    <string name="notification_action_themes">تم‌ها</string>
     <string name="notification_up_next">آهنگ بعدی: %1$s</string>
     <string name="error_notification_access">دسترسی به اعلان‌ها وجود ندارد. گوشی را بررسی کنید.</string>
     <string name="error_notifications">اعلان‌های خطا</string>
@@ -293,13 +285,10 @@
     <string name="no_watch_app_title">Svartifoss را روی ساعت خود نصب کنید</string>
     <string name="no_watch_app_description">Svartifoss نتوانست برنامه ساعت خود را روی ساعت Wear OS جفت‌شده شما پیدا کند. برنامه‌های گوشی و ساعت با هم کار می‌کنند — بدون برنامه ساعت، کنترل پخش از مچ دست شما کار نخواهد کرد.\n\nGoogle Play برنامهٔ ساعت را به‌طور خودکار نصب می‌کند — این کار ممکن است چند دقیقه طول بکشد. اگر ظاهر نشده است، برای باز کردن Svartifoss در Play Store ساعتتان روی گزینهٔ زیر ضربه بزنید.</string>
     <string name="no_watch_app_button">باز کردن روی ساعت</string>
-    <string name="required_permission">مجوز مورد نیاز</string>
     <string name="setting_pause_on_swipe_exit">مکث پخش هنگام خروج با کشیدن</string>
     <string name="setting_pause_on_swipe_exit_description">هنگام خروج از Svartifoss روی ساعت با حرکت کشیدن به چپ، هر پخشی را به‌طور خودکار متوقف می‌کند.\n\nخروج از طریق دکمه روشن/خاموش تحت‌تأثیر قرار نمی‌گیرد و هرگز به‌طور خودکار مکث نمی‌کند.</string>
     <string name="setting_rotating_crown_off_period">تأخیر ورودی چرخشی پس از روشن شدن صفحه</string>
     <string name="setting_rotating_crown_off_period_description">ورودی‌های چرخشی (مانند تاج‌های چرخشی) ممکن است در برخی دستگاه‌ها بیش از حد حساس باشند. برای جلوگیری از تغییرات ناخواسته صدا، ورودی چرخشی پس از روشن کردن صفحه به مدت <![CDATA[<b>%1$s میلی‌ثانیه</b>]]> غیرفعال می‌شود.</string>
-    <string name="setting_rotary_seek">جست‌وجو با تاج چرخشی</string>
-    <string name="setting_rotary_seek_description">در صورت فعال بودن، چرخاندن تاج به‌جای تغییر صدا، آهنگ فعلی را پیمایش می‌کند. صدا همچنان با دکمه‌های صفحه یا فیزیکی قابل‌تغییر است.</string>
     <string name="setting_rotating_sensitivity">حساسیت ورودی چرخشی</string>
     <string name="setting_rotating_sensitivity_description">حساسیت ورودی چرخشی. عدد بالاتر یعنی حرکت تاج چرخشی به همان شکل، صدا را بیشتر افزایش می‌دهد. اکنون روی <![CDATA[<b>%1$s٪</b>]]> تنظیم شده است.</string>
     <string name="setting_disable_ambient_physical_double_click">غیرفعال کردن دوبار کلیک دکمه فیزیکی در حالت محیطی</string>
@@ -307,7 +296,6 @@
     <string name="setting_haptic_feedback">بازخورد لمسی</string>
     <string name="setting_haptic_feedback_description">هنگام فشردن دکمه‌ها، ساعت را لرزش دهید.</string>
     <string name="setting_auto_start">باز کردن خودکار Svartifoss</string>
-    <string name="setting_auto_start_description">هنگام شروع پخش موسیقی روی گوشی، Svartifoss را روی ساعت به‌طور خودکار باز کنید.</string>
     <string name="setting_auto_start_apps_blacklist">برنامه‌های شروع خودکار</string>
     <string name="setting_auto_start_apps_blacklist_description">فهرست برنامه‌های رسانه‌ای که می‌توانند Svartifoss را به‌طور خودکار راه‌اندازی کنند</string>
     <string name="setting_dim_album_art">سایه‌زنی پخش‌کننده</string>
@@ -316,8 +304,6 @@
     <string name="setting_album_art_style_description">انتخاب کنید پس‌زمینه در حال پخش روی ساعت چگونه به نظر برسد.</string>
     <string name="setting_album_art_blur_radius">شدت تاری</string>
     <string name="setting_album_art_blur_radius_description">شدت تاری تمام‌صفحه هر زمان که پس‌زمینه انتخاب‌شده از تاری استفاده کند. اکنون <![CDATA[<b>%1$s پیکسل</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">شدت تیرگی</string>
-    <string name="setting_album_art_dim_strength_description">جلد آلبوم چقدر برای خوانایی متن تیره می‌شود. اکنون <![CDATA[<b>%1$s٪</b>]]>.</string>
     <string name="setting_player_shading_style">سبک سایه‌زنی</string>
     <string name="setting_player_shading_intensity">شدت سایه‌زنی</string>
     <string name="setting_player_shading_intensity_description">سایه‌زنی چقدر پس‌زمینه را تیره می‌کند. ۱۰۰٪ شدت کامل است؛ برای کنتراست بیشتر (تا ۱۵۰٪) بالاتر بروید. اکنون <![CDATA[<b>%1$s٪</b>]]>.</string>
@@ -328,11 +314,6 @@
     <string name="reset_appearance_confirm_message">تنظیمات ظاهری این رویه به پیش‌فرض‌های خود بازمی‌گردد. تنظیمات رفتاری شما و رویه‌های دیگر تحت‌تأثیر قرار نمی‌گیرند.</string>
     <string name="reset_appearance_confirm_button">بازنشانی</string>
     <string name="reset_appearance_done">چیدمان به پیش‌فرض‌ها بازنشانی شد</string>
-    <string name="setting_reset_all_faces">بازنشانی همه رویه‌ها به پیش‌فرض</string>
-    <string name="setting_reset_all_faces_description">ظاهر هر رویه داخلی را به پیش‌فرض‌های اصلی بازگردانید</string>
-    <string name="reset_all_faces_confirm_title">همه رویه‌ها بازنشانی شوند؟</string>
-    <string name="reset_all_faces_confirm_message">ظاهر هر رویه داخلی به پیش‌فرض‌های اصلی خود بازمی‌گردد و هر پوسته سفارشی فعال خاموش می‌شود. پوسته‌های سفارشی ذخیره‌شده، تنظیمات رفتاری و رویه انتخاب‌شده شما حفظ می‌شوند.</string>
-    <string name="reset_all_faces_confirm_button">بازنشانی همه</string>
     <string name="reset_all_faces_done">همه رویه‌ها به پیش‌فرض‌ها بازنشانی شدند</string>
     <string name="setting_player_shading_color">رنگ سایه‌زنی</string>
     <string name="setting_wear_shading_custom_color">رنگ سایه‌زنی سفارشی</string>
@@ -381,15 +362,10 @@
     <string name="setting_rotary_deadzone">ناحیه مرده چرخشی</string>
     <string name="setting_rotary_deadzone_description">حداقل حرکت تاج قبل از اعمال تغییرات صدا یا جست‌وجو. کمک می‌کند از تنظیمات ناخواسته جلوگیری شود. اکنون <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">تجربه Wear</string>
     <string name="setting_swipe_gestures_hint">حرکات کشیدن</string>
     <string name="setting_swipe_gestures_hint_description">کشیدن به بالا/پایین/چپ می‌تواند هر کدام هر اقدامی را باز کند. برای پیکربندی آن‌ها برای موسیقی در حال پخش یا بدون پخش، اینجا ضربه بزنید. کشیدن به راست برای خروج از برنامه رزرو باقی می‌ماند.</string>
     <string name="setting_screen_buttons_hint">دکمه‌های کوچک</string>
     <string name="setting_screen_buttons_hint_description">حداکثر سه دکمه قابل‌مشاهده، هر کدام با اقدامات ضربه و فشار طولانی. برای پیکربندی آن‌ها برای موسیقی در حال پخش یا بدون پخش، اینجا ضربه بزنید.</string>
-    <string name="dev_screen_buttons_offset">موقعیت دکمه‌های کوچک</string>
-    <string name="dev_screen_buttons_offset_description">فاصله ترجیحی به dp بین پایین صفحه ساعت و دکمه‌های کوچک (پیش‌فرض ۴۲). ردیف همچنان خودش برای دوری از عنوان‌های طولانی تنظیم می‌شود.</string>
-    <string name="setting_screen_buttons_tilt">شیب دکمه‌ها</string>
-    <string name="setting_screen_buttons_tilt_description">دکمه‌های کناری چقدر از انحنای صفحه پیروی می‌کنند. ۰ = ردیف صاف؛ ۱۰۰ = قوس کامل با نمادهای مایل.</string>
     <string name="setting_screen_buttons_bg">پس‌زمینه دکمه‌های کوچک</string>
     <string name="setting_screen_buttons_opacity">شفافیت دکمه‌های کوچک</string>
     <string name="setting_screen_buttons_opacity_description">شفافیت کل گروه دکمه‌های کوچک (۰ تا ۱۰۰٪). اکنون <![CDATA[<b>%1$s٪</b>]]>.</string>
@@ -403,8 +379,6 @@
     <string name="quick_panel_default_shuffle">پخش تصادفی</string>
     <string name="quick_panel_default_repeat">تکرار</string>
     <string name="quick_panel_default_up_next">بعدی</string>
-    <string name="setting_wear_center_long_press_queue">فشار طولانی در مرکز برای صف</string>
-    <string name="setting_wear_center_long_press_queue_description">مرکز صفحه در حال پخش را نگه دارید تا صف پخش باز شود.</string>
     <string name="setting_wear_screen_face">چیدمان پایه</string>
     <string name="setting_wear_screen_face_description">ساختاری که این پوسته استفاده می‌کند را انتخاب کنید. پوسته‌های ذخیره‌شده می‌توانند این چیدمان را با فونت، رنگ‌ها، تاری، سایه‌زنی، AOD و پنل‌های خود ترکیب کنند.</string>
     <string name="setting_wear_show_track_title">نمایش عنوان آهنگ</string>
@@ -432,16 +406,9 @@
     <string name="wear_screen_theme_minimal_description">از کنترل‌های کوچک‌تر و ساکت‌تر استفاده می‌کند در حالی که هر اقدام قابل‌مشاهده و قابل‌استفاده باقی می‌ماند.</string>
     <string name="wear_screen_theme_compact">فشرده</string>
     <string name="wear_screen_theme_compact_description">بدون تغییر اقدامات شما، از پردازش کنترل فشرده‌تری استفاده می‌کند.</string>
-    <string name="wear_screen_theme_cinema">سینما</string>
-    <string name="wear_screen_theme_cinema_description">بدون تغییر جلد، کنترل‌ها را نرم می‌کند.</string>
-    <string name="wear_screen_theme_vivid">زنده</string>
-    <string name="wear_screen_theme_vivid_description">از کنترل‌های بزرگ‌تر و برجسته‌تر استفاده می‌کند.</string>
     <string name="wear_screen_theme_contrast">کنتراست بالا</string>
     <string name="wear_screen_theme_contrast_description">برای خواندن آسان‌تر، از کنترل‌های بزرگ‌تر استفاده می‌کند.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">از کنترل‌های فشرده و کمی تیره‌شده استفاده می‌کند. این خودِ پس‌زمینه را تیره نمی‌کند — برای آن از تنظیمات پس‌زمینه استفاده کنید.</string>
     <string name="wear_screen_theme_hidden">پنهان</string>
-    <string name="wear_screen_theme_hidden_description">همه نمادهای کنترل را کاملاً پنهان می‌کند. نواحی لمسی فعال و کاملاً کاربردی باقی می‌مانند.</string>
     <string name="setting_wear_font">قلم</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">قلم پیش‌فرض برنامه.</string>
@@ -483,12 +450,9 @@
     <string name="wear_font_condensed_medium_description">یک خانواده باریک با ضربه‌های قوی‌تر و خوانایی عالی.</string>
     <string name="wear_font_cursive">شکسته</string>
     <string name="wear_font_cursive_description">یک قلم دست‌نویس تزئینی.</string>
-    <string name="setting_wear_dynamic_accent">تأکید پویا روی ساعت</string>
-    <string name="setting_wear_dynamic_accent_description">رنگ‌های ساعت مبتنی بر آلبوم را با جلد فعلی تطبیق دهید. در صورت خاموش بودن، انتخاب‌های رنگ آلبوم از تأکید ثابت پوسته استفاده می‌کنند.</string>
     <string name="setting_wear_album_art_fade">انتقال محو شدن جلد آلبوم</string>
     <string name="setting_wear_album_art_fade_description">هنگام تغییر آهنگ، جلد آلبوم را به‌آرامی محو کن.</string>
     <string name="setting_wear_title_text_mode">رفتار متن عنوان</string>
-    <string name="setting_wear_title_text_mode_description">وقتی عنوان در حال پخش جا نمی‌شود چگونه رفتار می‌کند: خودکار ترکیبی از کوچک شدن، سطربندی و پیمایش است؛ گزینه‌های دیگر یک رفتار را انحصاری می‌کنند.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>خودکار (کوچک شدن، سپس سطربندی، سپس پیمایش)</item>
         <item>پیمایش (نوار متحرک)</item>
@@ -513,14 +477,10 @@
     <string name="setting_wear_artist_color">رنگ متن خواننده</string>
     <string name="setting_wear_artist_custom_color">رنگ سفارشی خواننده</string>
     <string name="setting_wear_artist_custom_color_description">رنگ خواننده استفاده‌شده با پردازش عادی را انتخاب کنید</string>
-    <string name="setting_wear_artist_desaturated">رنگ کم‌رنگ‌شده خواننده</string>
-    <string name="setting_wear_artist_desaturated_description">رنگ متن خواننده مبتنی بر آلبوم را نرم کن — فقط زمانی اعمال می‌شود که «رنگ متن خواننده» روی رنگ آلبوم تنظیم شده باشد</string>
 
     <string name="setting_wear_progress_color">رنگ نوار پیشرفت</string>
     <string name="setting_wear_progress_custom_color">رنگ سفارشی نوار پیشرفت</string>
     <string name="setting_wear_progress_custom_color_description">رنگ پیشرفت و جست‌وجو استفاده‌شده با پردازش عادی را انتخاب کنید</string>
-    <string name="setting_wear_progress_desaturated">رنگ کم‌رنگ‌شده نوار پیشرفت</string>
-    <string name="setting_wear_progress_desaturated_description">رنگ نوار پیشرفت مبتنی بر آلبوم را نرم کن — فقط زمانی اعمال می‌شود که «رنگ نوار پیشرفت» روی رنگ آلبوم تنظیم شده باشد</string>
 
     <string name="setting_wear_volume_color">رنگ نوار صدا</string>
     <string name="setting_wear_volume_custom_color">رنگ سفارشی صدا</string>
@@ -536,16 +496,6 @@
     <string name="setting_wear_queue_custom_color_description">رنگ صف استفاده‌شده با پردازش عادی را انتخاب کنید</string>
     <string name="setting_wear_shading_custom_color_description">رنگی که گرادیان سایه‌زنی را رنگ می‌کند انتخاب کنید</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>خنثی (رنگ ثابت پوسته)</item>
-        <item>رنگ آلبوم</item>
-        <item>رنگ سفارشی</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
@@ -793,7 +743,6 @@
     <string name="setting_wear_aod_show_track_info">اطلاعات آهنگ روی صفحه همیشه روشن</string>
     <string name="setting_wear_aod_show_track_info_description">عنوان آهنگ و خواننده را در حالت محیطی نشان بده</string>
 
-    <string name="category_overlays_queue">پوشش‌ها و صف</string>
     <string name="setting_wear_overlay_backdrop_style">پس‌زمینه پنل</string>
     <string name="wear_backdrop_shared">پیروی از پس‌زمینه مشترک پنل</string>
     <string name="setting_wear_volume_backdrop_style">پس‌زمینه صدا</string>
@@ -809,13 +758,10 @@
     <string name="setting_wear_quick_panel_source_description">دکمه‌های پیکربندی‌شده خود، یا اقدامات ارائه‌شده توسط برنامه در حال پخش فعلی را انتخاب کنید.</string>
     <string name="quick_panel_open_note_title">باز کردن پنل</string>
     <string name="quick_panel_open_note_description">برای باز کردن پنل اقدامات سریع روی ساعت، مرکز صفحه در حال پخش را دو بار ضربه بزنید.</string>
-    <string name="preview_current_app_action">اقدام برنامه فعلی</string>
-    <string name="preview_notification_controls">نماد از اعلان رسانه</string>
     <string name="setting_wear_queue_style">سبک صف</string>
     <string name="setting_wear_quick_panel_shortcut_cover">استفاده از جلد میان‌برها به‌عنوان پس‌زمینه</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">وقتی سبک صف یک نوع جلد باشد، یک ردیف اقدام پنل سریع با جلد میان‌بر بازیابی‌شده (آهنگ، لیست پخش، خواننده…) کپسول خود را نیز با آن تصویر پر می‌کند، همان‌طور که بعدی این کار را انجام می‌دهد. میان‌برهای بدون جلد بازیابی‌شده (فقط نماد برنامه) تحت‌تأثیر قرار نمی‌گیرند.</string>
     <string name="setting_wear_list_row_size">اندازه کپسول فهرست</string>
-    <string name="setting_wear_list_row_size_description">ارتفاع ردیف‌های تمام‌عرض در صف، منوها و پنل سریع.</string>
     <string name="setting_wear_progress_style">سبک حلقه پیشرفت</string>
     <string name="setting_wear_seek_style">سبک نمایش جست‌وجو و صدا</string>
     <string name="setting_wear_seek_layout">چیدمان پنل جست‌وجو</string>
@@ -1173,9 +1119,7 @@
     </string-array>
 
     <string name="setting_screen_buttons_curve">انحنای دکمه‌های کوچک</string>
-    <string name="setting_screen_buttons_curve_description">سبک انحنا برای دکمه‌های کوچک را انتخاب کنید: صاف، قوس، نرم، منحنی.</string>
     <string name="setting_screen_buttons_shape">شکل دکمه‌های کوچک</string>
-    <string name="setting_screen_buttons_shape_description">شکل و قالب چیدمان دکمه‌های کوچک را انتخاب کنید.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>قرص (پیش‌فرض)</item>
         <item>دایره</item>
@@ -1277,16 +1221,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>خنثی</item>
-        <item>رنگ آلبوم</item>
-        <item>رنگ سفارشی</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>جلد کامل</item>
@@ -1350,9 +1284,6 @@
     <string name="setting_enable_notifications_description">این ویژگی به یک برنامه دیگر برای مدیریت اعلان‌ها نیاز دارد (Vibration Center for Wear).\n\nهر زمان Vibration Center ساعت را لرزش دهد، Svartifoss پاپ‌آپی از متن اعلان نمایش می‌دهد و به شما امکان می‌دهد بدون ترک Svartifoss نگاهی سریع به اعلان بیندازید.</string>
     <string name="setting_notification_timeout">زمان انقضای پاپ‌آپ اعلان</string>
     <string name="setting_notification_timeout_description">پاپ‌آپ اعلان پس از <![CDATA[<b>%1$s ثانیه</b>]]> به‌طور خودکار بسته می‌شود. برای غیرفعال کردن بستن خودکار، ۰ وارد کنید.</string>
-    <string name="app_required">برنامه لازم است</string>
-    <string name="vibration_center_required_description">برای استفاده از این ویژگی، باید یک برنامه دیگر (رایگان) نصب کنید: Vibration Center for Wear.</string>
-    <string name="open_play_store">باز کردن فروشگاه Play</string>
     <string name="error_no_notification_service_support">متأسفانه، به نظر می‌رسد دستگاه شما از خدمات اعلان پشتیبانی نمی‌کند</string>
     <string name="setting_always_select_center_action">همیشه اقدام مرکزی را انتخاب کن</string>
     <string name="setting_always_select_center_action_description">در صورت فعال بودن، ضربه زدن روی فهرست اقدامات همیشه گزینه مرکزی (برجسته‌شده) را انتخاب می‌کند، صرف‌نظر از اینکه روی کدام گزینه ضربه زده‌اید.</string>
@@ -1385,7 +1316,6 @@
     <string name="color_picker_recent">استفاده‌شده اخیر</string>
     <string name="color_picker_copied">کد رنگ کپی شد</string>
     <string name="color_picker_default">پیش‌فرض</string>
-    <string name="color_picker_invalid">کد رنگ نامعتبر</string>
     <string name="color_picker_current">فعلی: %s</string>
 
     <string name="drawer_version_format">نسخه %1$s</string>
@@ -1422,9 +1352,7 @@
         <item quantity="one">%1$d میان‌بر ذخیره‌شده · در اقدامات سریع و منوی ساعت در دسترس است</item>
         <item quantity="other">%1$d میان‌بر ذخیره‌شده · در اقدامات سریع و منوی ساعت در دسترس‌اند</item>
     </plurals>
-    <string name="category_music_apps">برنامه‌ها و خدمات موسیقی</string>
     <string name="setting_apps_integrations">خدمات موسیقی پشتیبانی‌شده</string>
-    <string name="setting_apps_integrations_description">پیوندها با YouTube Music، Spotify، Deezer، TIDAL، Apple Music، Amazon Music و SoundCloud کار می‌کنند. نیازی به دسترسی به حساب نیست.</string>
     <string name="setting_apps_integrations_none">هیچ برنامه پشتیبانی‌شده‌ای شناسایی نشد. میان‌برها همچنان می‌توانند در مرورگر یا برنامه سازگار دیگری باز شوند.</string>
     <string name="setting_apps_integrations_installed">%1$d از %2$d شناسایی شد: %3$s</string>
     <string name="setting_streaming_open_mode">باز کردن پیوندهای پخش با</string>
@@ -1635,7 +1563,6 @@
     <string name="setting_wear_artist_color_modifier">تن رنگ هنرمند</string>
     <string name="setting_wear_clock_color_modifier">تن رنگ ساعت</string>
     <string name="wear_color_modifier_follow">پیروی از تن رنگ ساعت</string>
-    <string name="setting_wear_color_modifier_description">کل پالت را بدون تغییر روش استخراج آن تنظیم می‌کند — با هر روش رنگی کار می‌کند</string>
     <string name="setting_wear_color_hue_shift">چرخش رنگ</string>
     <string name="setting_wear_color_hue_shift_description">پالت آلبوم را روی چرخهٔ رنگ، برحسب درجه (۰ تا ۳۵۹) می‌چرخاند. هر روش رنگی رنگ اصلی‌اش را روی رنگ‌مایهٔ خودِ آلبوم نگه می‌دارد، پس این همان چیزی است که تغییر می‌کند. ۰ از رنگ آلبوم همان‌طور که هست استفاده می‌کند؛ یک رنگ عادی ثابت هرگز چرخانده نمی‌شود.</string>
     <string name="setting_wear_paused_hold">برنامه را پس از مکث فعال نگه دار</string>
@@ -1648,12 +1575,10 @@
     <string name="wear_paused_hold_always">تا پایان پخش</string>
     <string name="setting_wear_idle_auto_open">باز کردن وقتی چیزی پخش نمی‌شود</string>
     <string name="setting_wear_idle_auto_open_description">وقتی برنامهٔ ساعت را بدون پخش موسیقی باز می‌کنید، مستقیم به این صفحه می‌رود.</string>
-    <string name="wear_idle_action_resume">ادامهٔ آخرین برنامه</string>
     <string name="wear_idle_action_shortcuts">میان‌برهای پلی‌لیست</string>
     <string name="wear_idle_action_menu">منوی اقدامات</string>
     <string name="wear_idle_action_search">جستجو</string>
     <string name="wear_idle_action_queue">پخش‌شده‌های اخیر</string>
-    <string name="wear_idle_action_none">بدون دکمه</string>
     <string name="wear_idle_auto_open_none">در پخش‌کننده بمان</string>
     <string name="action_open_library">مرور کتابخانه</string>
     <string name="library_up">بازگشت</string>
@@ -2324,10 +2249,6 @@
     <string name="setting_metadata_lookup">جست‌وجوی جزئیات قطعه به‌صورت آنلاین</string>
     <string name="setting_metadata_lookup_description">آنچه را برنامه پخش‌کننده منتشر نکرده — ISRC، لیبل، تاریخ انتشار — از MusicBrainz، یک پایگاه‌داده عمومی و رایگان، تکمیل می‌کند. به‌طور پیش‌فرض خاموش. نمای Metadata بدون آن هم کار می‌کند؛ این فقط ردیف‌هایی اضافه می‌کند. هیچ‌چیز ارسال نمی‌شود مگر اینکه آن را فعال کرده و آن نما را انتخاب کنی، و در آن صورت فقط نام قطعه و هنرمند.</string>
     <!-- Information architecture and navigation -->
-    <string name="watch_overview_description">آنچه را می‌خواهید شخصی‌سازی کنید انتخاب کنید. پیش‌نمایش و طرح ذخیره‌شده در همهٔ بخش‌ها فعال می‌مانند.</string>
-    <string name="watch_back_to_overview">بازگشت به بخش‌های ساعت</string>
-    <string name="settings_overview_description">یک بخش را انتخاب کنید. گزینه‌های مرتبط کنار هم می‌مانند و جست‌وجو همچنان شما را مستقیماً به هر تنظیم می‌برد.</string>
-    <string name="settings_back_to_overview">بازگشت به بخش‌های تنظیمات</string>
     <string name="action_search_hint">جست‌وجو در این فهرست</string>
     <string name="action_search_empty">هیچ کنشی با این جست‌وجو مطابقت ندارد.</string>
     <string name="control_assignment_tap">ضربه: %1$s</string>
@@ -2342,7 +2263,6 @@
     <string name="category_watch_navigation">پیمایش و میان‌برها</string>
     <string name="category_rotary_input">ورودی چرخشی و تنظیم دقیق</string>
     <string name="category_watch_feedback">بازخورد و رفتار خروج</string>
-    <string name="category_watch_display">نمایشگر ساعت</string>
     <string name="setting_wear_keep_screen_on">روشن نگه‌داشتن صفحه</string>
     <string name="setting_wear_keep_screen_on_description">از خاموش شدن صفحه ساعت بر اثر عدم فعالیت جلوگیری می‌کند، تا زمانی که صفحه‌ای از Svartifoss باز باشد. پایین آوردن مچ دست همچنان ساعت را کم‌نور می‌کند — این حرکت متعلق به سیستم است. مصرف باتری را افزایش می‌دهد. صفحه متن ترانه صرف‌نظر از این تنظیم همیشه روشن می‌ماند.</string>
     <string name="setting_lyrics_enabled">جست‌وجوی متن ترانه به‌صورت آنلاین</string>
@@ -2583,7 +2503,6 @@
     <string name="background_editor_reset_layers">بازنشانی</string>
     <string name="background_editor_empty">لایه‌ای وجود ندارد. تصویر هنری به‌تنهایی نمایش داده می‌شود.</string>
     <string name="background_editor_note">لایهٔ بالای این فهرست روی همه‌چیز رسم می‌شود؛ لایهٔ پایین از همه به تصویر هنری نزدیک‌تر است.</string>
-    <string name="background_editor_full">می‌توانید تا %1$d لایه را روی هم قرار دهید.</string>
     <string name="background_layer_kind_wash">پس‌زمینه</string>
     <string name="background_layer_kind_shade">سایه‌پردازی</string>
     <string name="background_layer_kind_floor">کف رنگ تأکیدی</string>
@@ -2594,7 +2513,6 @@
     <string name="background_layer_style_title">لایهٔ %1$s</string>
     <string name="background_layer_opacity">شدت</string>
     <string name="background_layer_color">رنگ</string>
-    <string name="background_layer_custom_color">انتخاب رنگ</string>
     <string name="background_layer_duplicate">تکثیر</string>
     <string name="background_layer_remove">حذف</string>
     <string name="background_layer_color_default">پیش‌فرض</string>
@@ -3013,7 +2931,6 @@
     <string name="user_font_error_too_large">اندازه آن فایل %1$s است. فونت باید کوچک‌تر از %2$s باشد تا سریع به ساعت برسد.</string>
     <string name="user_font_error_not_a_font">آن فایل فونتی نیست که این تلفن بتواند بخواند. TrueType و OpenType (.ttf، .otf) کار می‌کنند؛ فونت‌های وب (.woff، .woff2) کار نمی‌کنند.</string>
     <string name="user_font_error_unreadable">آن فایل خوانده نشد. دوباره انتخابش کنید یا ابتدا آن را روی این تلفن کپی کنید.</string>
-    <string name="user_font_not_shareable">پوسته‌هایی که از فونت خودتان استفاده می‌کنند روی این تلفن می‌مانند</string>
     <string name="setting_custom_album_art_image">تصویر مورد استفاده</string>
     <string name="setting_custom_album_art_folder">پوشه منبع تصویر</string>
     <string name="setting_custom_album_art_none">هنوز انتخاب نشده — برای انتخاب ضربه بزنید</string>
@@ -3021,7 +2938,6 @@
     <string name="custom_album_art_image_set">آن تصویر اکنون پشت پخش‌کننده قرار می‌گیرد.</string>
     <string name="custom_album_art_folder_set">برای هر قطعه یک تصویر از آن پوشه رسم می‌شود.</string>
     <string name="custom_album_art_error">آن مورد باز نشد. دوباره انتخابش کنید یا چیزی از حافظه خود این تلفن انتخاب کنید.</string>
-    <string name="custom_album_art_not_shareable">پوسته‌هایی که از تصاویر خودتان استفاده می‌کنند روی این تلفن می‌مانند</string>
     <string name="setting_wear_text_block_align">تراز متن</string>
     <string name="setting_wear_text_block_align_description">لبه‌ای که متن قطعه با آن تراز می‌شود. «دنبال کردن صفحه» ترازی را که هر صفحه برای آن طراحی شده حفظ می‌کند.</string>
     <string name="setting_wear_text_block_position">موقعیت متن</string>
@@ -3122,7 +3038,6 @@
         <item quantity="one">سرویس %1$d از برنامه انتخابی</item>
         <item quantity="other">سرویس‌های %1$d از برنامه‌های انتخابی استفاده می‌کنند</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">برنامه‌هایی که می‌توانند پیوند را باز کنند، به‌علاوه پخش‌کننده‌های رسانه نصب شده، نشان داده می‌شوند.</string>
     <string name="streaming_route_automatic">خودکار (برنامه شناسایی شده)</string>
     <string name="action_symfonium_start">شروع رسانه در Symfonium</string>
     <string name="action_symfonium_start_named">شروع در Symfonium: %1$s</string>

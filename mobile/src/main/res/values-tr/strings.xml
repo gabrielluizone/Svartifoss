@@ -64,7 +64,6 @@ aktığını hatırlatır.
     <string name="controls_state_playing">Müzik çalıyor</string>
     <string name="controls_state_stopped">Oynatma yok</string>
 
-    <string name="watch_live_preview">Canlı saat önizlemesi</string>
     <string name="watch_preview_description">Seçilen saat yüzeyinin canlı önizlemesi. Değişiklikler, saatte denemeden önce burada görünür.</string>
     <string name="watch_section_style">Oynatıcı</string>
     <string name="watch_section_style_description">Oynatıcı düzenini ve başlığın, sürenin ve ilerlemenin nasıl davranacağını seçin.</string>
@@ -80,8 +79,6 @@ aktığını hatırlatır.
     <string name="watch_section_panels_description">Ses, arama, hızlı panel ve kuyruğu biçimlendirin; bir satıra odaklanmak önizlemede o yüzeyi açar.</string>
     <string name="watch_section_mini_buttons">Mini düğmeler</string>
     <string name="watch_section_mini_buttons_description">İsteğe bağlı kısayol satırını biçimlendirin. Eylemlerini Kontroller bölümünde atamak için aşağıdaki “Mini düğmeler”e dokunun.</string>
-    <string name="watch_overview_description">Neyi özelleştirmek istediğinizi seçin. Önizleme ve kaydedilmiş tema her alanda etkin kalır.</string>
-    <string name="watch_back_to_overview">Saat alanlarına dön</string>
 
     <string name="settings_section_general">Genel</string>
     <string name="settings_section_general_description">Uygulama teması, vurgu rengi ve güncelleme tercihleri.</string>
@@ -93,8 +90,6 @@ aktığını hatırlatır.
     <string name="settings_section_apps_description">Şarkı sözleri ve meta verileri bulun; yayın kısayollarını, kuyruk görsellerini ve Android erişimini yönetin.</string>
     <string name="settings_section_data">Veriler ve destek</string>
     <string name="settings_section_data_description">Yapılandırmanızı yedekleyin, sürümü veya tanılamaları kontrol edin ya da yardım alın.</string>
-    <string name="settings_overview_description">Bir alan seçin. İlgili seçenekler bir arada kalır; arama ise sizi doğrudan herhangi bir ayara götürebilir.</string>
-    <string name="settings_back_to_overview">Ayar alanlarına dön</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">Svartifoss nasıl kullanılır</string>
@@ -157,8 +152,6 @@ aktığını hatırlatır.
     <string name="action_volume_up">Sesi artır</string>
     <string name="volume_down">Sesi azalt</string>
     <string name="group_volume_controls">Ses kontrolleri</string>
-    <string name="no_watch_detected">Saat algılanmadı</string>
-    <string name="connection_instructions">Bağlantıyı başlatmak için saatte Svartifoss’u açın</string>
     <string name="playing_controls">Çalarken kullanılan kontroller</string>
     <string name="stopped_controls">Oynatma yokken kullanılan kontroller</string>
     <string name="actions_menu">Eylemler menüsü</string>
@@ -247,7 +240,6 @@ Bazı simge paketleri uygulamaların depolama iznine sahip olmasını gerektirir
     <string name="swap_action">Eylemi değiştir</string>
     <string name="open_actions_menu">Eylemler menüsünü aç</string>
     <string name="open_playlist_menu">Geçerli çalma listesini göster</string>
-    <string name="misc_settings">Çeşitli ayarlar</string>
 
     <string name="category_backup">Yedekleme</string>
     <string name="export_config">Yapılandırmayı dışa aktar</string>
@@ -262,8 +254,6 @@ Bazı simge paketleri uygulamaların depolama iznine sahip olmasını gerektirir
     <string name="action_restart_now">Şimdi yeniden başlat</string>
 
     <string name="category_about">Hakkında</string>
-    <string name="category_music_screen">Müzik ekranı</string>
-    <string name="category_watch_screen">Saat ekranı</string>
     <string name="category_mini_buttons">Mini düğmeler</string>
     <string name="category_screen_face">Oynatıcı görünümü</string>
     <string name="category_wf_screen_behavior">Ekran davranışı</string>
@@ -304,11 +294,9 @@ Bazı simge paketleri uygulamaların depolama iznine sahip olmasını gerektirir
     <string name="preview_verse_current">şu anda çalan satır</string>
     <string name="preview_verse_next">ve sonraki</string>
     <string name="preview_chat_today">Bugün</string>
-    <string name="category_gestures">Hareketler ve giriş</string>
     <string name="category_watch_navigation">Gezinme ve kısayollar</string>
     <string name="category_rotary_input">Döner giriş ve ince ayar</string>
     <string name="category_watch_feedback">Geri bildirim ve çıkış davranışı</string>
-    <string name="category_watch_display">Saat ekranı</string>
     <string name="setting_wear_keep_screen_on">Ekranı açık tut</string>
     <string name="setting_wear_keep_screen_on_description">Bir Svartifoss ekranı açıkken, etkinlik zaman aşımı dolduğunda saat ekranının kapanmasını engeller. Bileğinizi indirmek yine saati karartır — bu hareket sisteme aittir. Daha fazla pil kullanır. Şarkı sözleri ekranı bu ayardan bağımsız olarak her zaman açık kalır.</string>
     <string name="setting_lyrics_enabled">Şarkı sözlerini çevrimiçi ara</string>
@@ -337,7 +325,6 @@ Bazı simge paketleri uygulamaların depolama iznine sahip olmasını gerektirir
     <string name="setting_always_show_time_on_description">Geçerli saat her zaman gösterilir. Üst eylem simgesi görünmez (yerine saat gelir), ancak eylem normal biçimde çalışmaya devam eder.</string>
     <string name="notification_action_stop">Durdur</string>
     <string name="notification_action_force_stop">Zorla durdur</string>
-    <string name="notification_action_themes">Temalar</string>
     <string name="notification_up_next">Sonraki parça: %1$s</string>
     <string name="error_notification_access">Bildirim erişimi yok. Telefonu kontrol edin.</string>
     <string name="error_notifications">Hata bildirimleri</string>
@@ -369,15 +356,12 @@ Svartifoss bildirimlerinizin içeriğini asla okumaz. Bu izni yalnızca etkin me
     <string name="no_watch_app_title">Svartifoss’u saatinize yükleyin</string>
     <string name="no_watch_app_description">Svartifoss, eşleştirilmiş Wear OS saatinizde saat uygulamasını bulamadı. Telefon ve saat uygulamaları birlikte çalışır — saat uygulaması olmadan oynatmayı bileğinizden kontrol edemezsiniz.\n\nGoogle Play, saat uygulamasını otomatik olarak yükler — bu birkaç dakika sürebilir. Görünmediyse, saatinizdeki Play Store\'da Svartifoss\'u açmak için aşağıya dokunun.</string>
     <string name="no_watch_app_button">Saatte aç</string>
-    <string name="required_permission">Gerekli izin</string>
     <string name="setting_pause_on_swipe_exit">Kaydırarak çıkarken oynatmayı duraklat</string>
     <string name="setting_pause_on_swipe_exit_description">Saatte sola kaydırma hareketiyle Svartifoss’tan çıkarken tüm oynatmayı otomatik olarak duraklatır.
 
 Güç düğmesiyle çıkış bundan etkilenmez ve hiçbir zaman otomatik duraklatma yapmaz.</string>
     <string name="setting_rotating_crown_off_period">Döner giriş ekran açılma gecikmesi</string>
     <string name="setting_rotating_crown_off_period_description">Döner girişler (örneğin döner tepe düğmeleri) bazı cihazlarda aşırı hassas olabilir. Yanlışlıkla ses değişmesini önlemek için ekranı açtıktan sonra <![CDATA[<b>%1$s milisaniye</b>]]> boyunca döner giriş devre dışı bırakılır.</string>
-    <string name="setting_rotary_seek">Döner tepe düğmesiyle ara</string>
-    <string name="setting_rotary_seek_description">Etkinleştirildiğinde tepe düğmesini döndürmek sesi değiştirmek yerine geçerli parça içinde gezinir. Ses, ekrandaki veya fiziksel düğmelerle değiştirilmeye devam edebilir.</string>
     <string name="setting_wear_rotary_action">Döner tepe düğmesi / çerçeve</string>
     <string name="wear_rotary_action_volume">Sesi değiştir</string>
     <string name="wear_rotary_action_seek">Parça içinde ara</string>
@@ -391,7 +375,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="setting_haptic_feedback">Dokunsal geri bildirim</string>
     <string name="setting_haptic_feedback_description">Düğmelere basarken saati titreştir.</string>
     <string name="setting_auto_start">Svartifoss’u otomatik aç</string>
-    <string name="setting_auto_start_description">Telefonda müzik çalmaya başladığında saatte Svartifoss’u otomatik olarak aç.</string>
     <string name="setting_auto_start_apps_blacklist">Otomatik başlatılan uygulamalar</string>
     <string name="setting_auto_start_apps_blacklist_description">Svartifoss’u otomatik başlatabilen medya uygulamalarının listesi</string>
     <string name="setting_dim_album_art">Oynatıcı gölgelendirmesi</string>
@@ -400,8 +383,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="setting_album_art_style_description">Saatte şu anda çalan arka planın nasıl görüneceğini seçin.</string>
     <string name="setting_album_art_blur_radius">Bulanıklık yoğunluğu</string>
     <string name="setting_album_art_blur_radius_description">Seçilen arka plan bulanıklık kullandığında tam ekran bulanıklığın gücü. Geçerli değer: <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Karartma gücü</string>
-    <string name="setting_album_art_dim_strength_description">Metin okunabilirliği için albüm görselinin ne kadar karartılacağı. Geçerli değer: <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Gölgelendirme stili</string>
     <string name="setting_player_shading_intensity">Gölgelendirme yoğunluğu</string>
     <string name="setting_player_shading_intensity_description">Gölgelendirmenin arka planı ne kadar karartacağı. 100%% tam güçtür; ek kontrast için daha yükseğe çıkın (150%%’ye kadar). Geçerli değer: <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -412,11 +393,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="reset_appearance_confirm_message">Bu yüzün görünüm ayarları varsayılanlarına döner. Davranış ayarlarınız ve diğer yüzler etkilenmez.</string>
     <string name="reset_appearance_confirm_button">Sıfırla</string>
     <string name="reset_appearance_done">Düzen varsayılanlara sıfırlandı</string>
-    <string name="setting_reset_all_faces">Tüm yüzleri varsayılana sıfırla</string>
-    <string name="setting_reset_all_faces_description">Her yerleşik yüzün görünümünü özgün varsayılanlarına geri döndür</string>
-    <string name="reset_all_faces_confirm_title">Tüm yüzler sıfırlansın mı?</string>
-    <string name="reset_all_faces_confirm_message">Her yerleşik yüzün görünümü özgün varsayılanlarına döner ve etkin özel tema kapatılır. Kaydedilmiş özel temalarınız, davranış ayarlarınız ve seçtiğiniz yüz korunur.</string>
-    <string name="reset_all_faces_confirm_button">Tümünü sıfırla</string>
     <string name="reset_all_faces_done">Tüm yüzler varsayılanlara sıfırlandı</string>
     <string name="face_reset_migration_title">Saat görünümünüzü güncelleyin</string>
     <string name="setting_player_shading_color">Gölgelendirme rengi</string>
@@ -466,15 +442,10 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="setting_rotary_deadzone">Döner tepe ölü bölgesi</string>
     <string name="setting_rotary_deadzone_description">Ses veya arama değişiklikleri uygulanmadan önce gereken en az tepe hareketi. Yanlışlıkla ayarlamaları önlemeye yardımcı olur. Geçerli değer: <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Wear deneyimi</string>
     <string name="setting_swipe_gestures_hint">Kaydırma hareketleri</string>
     <string name="setting_swipe_gestures_hint_description">Yukarı/aşağı/sola kaydırmaların her biri herhangi bir eylemi açabilir. Bunları Müzik çalıyor veya Oynatma yok için yapılandırmak üzere buraya dokunun. Sağa kaydırma uygulamadan çıkmak için ayrılmış olarak kalır.</string>
     <string name="setting_screen_buttons_hint">Mini düğmeler</string>
     <string name="setting_screen_buttons_hint_description">Her birinde dokunma ve uzun basma eylemleri bulunan en fazla üç görünür düğme. Bunları Müzik çalıyor veya Oynatma yok için yapılandırmak üzere buraya dokunun.</string>
-    <string name="dev_screen_buttons_offset">Mini düğmelerin konumu</string>
-    <string name="dev_screen_buttons_offset_description">Saat ekranının altı ile mini düğmeler arasındaki tercih edilen dp uzaklığı (varsayılan 42). Satır, uzun başlıklardan kendi kendine uzaklaşmaya devam eder.</string>
-    <string name="setting_screen_buttons_tilt">Düğme eğimi</string>
-    <string name="setting_screen_buttons_tilt_description">Yan düğmelerin ekran eğrisini ne kadar takip edeceği. 0 = düz satır; 100 = eğik simgelerle tam yay yükselişi.</string>
     <string name="setting_screen_buttons_bg">Mini düğmelerin arka planı</string>
     <string name="setting_screen_buttons_opacity">Mini düğmelerin opaklığı</string>
     <string name="setting_screen_buttons_opacity_description">Tüm mini düğme grubunun opaklığı (0–100%%). Geçerli değer: <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -489,8 +460,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="quick_panel_default_shuffle">Karıştır</string>
     <string name="quick_panel_default_repeat">Tekrarla</string>
     <string name="quick_panel_default_up_next">Sıradaki</string>
-    <string name="setting_wear_center_long_press_queue">Kuyruk için merkeze uzun bas</string>
-    <string name="setting_wear_center_long_press_queue_description">Oynatma kuyruğunu açmak için şu anda çalan ekranın ortasına uzun basın.</string>
     <string name="setting_wear_center_long_press">Merkeze uzun basma</string>
     <string-array name="wear_center_long_press_entries">
         <item>Saat yüzünü değiştir</item>
@@ -533,16 +502,9 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="wear_screen_theme_minimal_description">Her eylemi görünür ve kullanılabilir tutarken daha küçük, daha sakin kontroller kullanır.</string>
     <string name="wear_screen_theme_compact">Kompakt</string>
     <string name="wear_screen_theme_compact_description">Eylemlerinizi değiştirmeden daha sıkı bir kontrol görünümü kullanır.</string>
-    <string name="wear_screen_theme_cinema">Sinema</string>
-    <string name="wear_screen_theme_cinema_description">Görseli değiştirmeden kontrolleri yumuşatır.</string>
-    <string name="wear_screen_theme_vivid">Canlı</string>
-    <string name="wear_screen_theme_vivid_description">Daha büyük ve daha belirgin kontroller kullanır.</string>
     <string name="wear_screen_theme_contrast">Yüksek kontrast</string>
     <string name="wear_screen_theme_contrast_description">Daha kolay okunması için daha büyük kontroller kullanır.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Kompakt ve biraz karartılmış kontroller kullanır. Arka planı kendisi karartmaz — bunun için arka plan ayarlarını kullanın.</string>
     <string name="wear_screen_theme_hidden">Gizli</string>
-    <string name="wear_screen_theme_hidden_description">Tüm kontrol simgelerini tamamen gizler. Dokunma hedefleri etkin ve tam işlevsel kalır.</string>
     <string name="setting_wear_font">Yazı tipi</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Uygulamanın varsayılan yazı tipi.</string>
@@ -586,12 +548,9 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="wear_font_condensed_medium_description">Daha güçlü çizgilere ve mükemmel okunabilirliğe sahip dar bir aile.</string>
     <string name="wear_font_cursive">El yazısı</string>
     <string name="wear_font_cursive_description">Dekoratif bir yazı tipi.</string>
-    <string name="setting_wear_dynamic_accent">Saatte dinamik vurgu</string>
-    <string name="setting_wear_dynamic_accent_description">Albüm tabanlı saat renklerini geçerli kapak görseline uyarlar. Kapalıyken Albüm rengi seçimleri temanın sabit vurgu rengini kullanır.</string>
     <string name="setting_wear_album_art_fade">Albüm görseli solma geçişi</string>
     <string name="setting_wear_album_art_fade_description">Parça değiştiğinde albüm görselini yumuşakça soldur.</string>
     <string name="setting_wear_title_text_mode">Başlık metni davranışı</string>
-    <string name="setting_wear_title_text_mode_description">Şu anda çalan başlık sığmadığında nasıl davranacağını belirler: Otomatik; küçültme, satır kaydırma ve kaydırmayı birleştirir; diğer seçenekler tek bir davranışı zorunlu kılar.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Otomatik (küçült, sonra satıra kaydır, sonra kaydır)</item>
         <item>Kaydır (marquee)</item>
@@ -616,14 +575,10 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="setting_wear_artist_color">Sanatçı metni rengi</string>
     <string name="setting_wear_artist_custom_color">Özel sanatçı rengi</string>
     <string name="setting_wear_artist_custom_color_description">Normal işlemeyle kullanılan sanatçı rengini seçin</string>
-    <string name="setting_wear_artist_desaturated">Doygunluğu azaltılmış sanatçı rengi</string>
-    <string name="setting_wear_artist_desaturated_description">Albüm tabanlı sanatçı metni rengini yumuşatır — yalnızca “Sanatçı metni rengi” Albüm rengi olarak ayarlandığında geçerlidir</string>
 
     <string name="setting_wear_progress_color">İlerleme çubuğu rengi</string>
     <string name="setting_wear_progress_custom_color">Özel ilerleme çubuğu rengi</string>
     <string name="setting_wear_progress_custom_color_description">Normal işlemeyle kullanılan ilerleme ve arama rengini seçin</string>
-    <string name="setting_wear_progress_desaturated">Doygunluğu azaltılmış ilerleme çubuğu rengi</string>
-    <string name="setting_wear_progress_desaturated_description">Albüm tabanlı ilerleme çubuğu rengini yumuşatır — yalnızca “İlerleme çubuğu rengi” Albüm rengi olarak ayarlandığında geçerlidir</string>
 
     <string name="setting_wear_volume_color">Ses çubuğu rengi</string>
     <string name="setting_wear_volume_custom_color">Özel ses rengi</string>
@@ -639,16 +594,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="setting_wear_queue_custom_color_description">Normal işlemeyle kullanılan kuyruk rengini seçin</string>
     <string name="setting_wear_shading_custom_color_description">Gölgelendirme gradyanını renklendiren rengi seçin</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Nötr (sabit tema rengi)</item>
-        <item>Albüm rengi</item>
-        <item>Özel renk</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Klasik</item>
@@ -896,7 +841,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="setting_wear_aod_show_track_info">Her zaman açık ekranda parça bilgisi</string>
     <string name="setting_wear_aod_show_track_info_description">Ortam modunda parça başlığını ve sanatçıyı göster</string>
 
-    <string name="category_overlays_queue">Katmanlar ve kuyruk</string>
     <string name="category_wf_panel_shared">Paylaşılan panel görünümü</string>
     <string name="category_wf_panel_volume">Ses paneli</string>
     <string name="category_wf_panel_seek">İlerleme ve arama paneli</string>
@@ -919,13 +863,10 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="setting_wear_quick_panel_source_description">Yapılandırılmış düğmelerinizi veya o anda çalan uygulamanın sağladığı eylemleri seçin.</string>
     <string name="quick_panel_open_note_title">Paneli açma</string>
     <string name="quick_panel_open_note_description">Saatte hızlı eylemler panelini açmak için şu anda çalan ekranın ortasına çift dokunun.</string>
-    <string name="preview_current_app_action">Geçerli uygulama eylemi</string>
-    <string name="preview_notification_controls">Medya bildiriminden simge</string>
     <string name="setting_wear_queue_style">Kuyruk stili</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Kısayol kapaklarını arka plan olarak kullan</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Kuyruk stili bir Kapak çeşidiyken, getirilmiş kısayol kapağına (parça, çalma listesi, sanatçı…) sahip hızlı panel eylem satırı da Sıradaki gibi kapsülünü bu görselle doldurur. Getirilmiş kapağı olmayan kısayollar (yalnızca uygulama simgesi) etkilenmez.</string>
     <string name="setting_wear_list_row_size">Liste kapsülü boyutu</string>
-    <string name="setting_wear_list_row_size_description">Kuyruk, menüler ve hızlı paneldeki tam genişlikli satırların yüksekliği.</string>
     <string name="setting_wear_progress_gradient">Paleti halkaya karıştır</string>
     <string name="setting_wear_progress_gradient_description">Çok tonlu renk işlemesinde (Tamamlayıcı, Üçlü, Benzer, Duotone) düz halka üç rengin tümü arasında geçiş yapar. Albüm paletini diğer her yerde korurken tek renkli halka için bunu kapatın.</string>
     <string name="setting_wear_progress_style">İlerleme halkası stili</string>
@@ -992,7 +933,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="setting_wear_artist_color_modifier">Sanatçı tonu</string>
     <string name="setting_wear_clock_color_modifier">Saat tonu</string>
     <string name="wear_color_modifier_follow">Saatin tonunu izle</string>
-    <string name="setting_wear_color_modifier_description">Nasıl türetildiğini değiştirmeden tüm paleti ayarlar — her renk işlemesiyle çalışır</string>
     <string name="setting_wear_color_hue_shift">Renk kaydırma</string>
     <string name="setting_wear_color_hue_shift_description">Albüm paletini renk çemberinde derece cinsinden döndürür (0–359). Her işleme ana rengini albümün kendi tonunda tuttuğundan, onu değiştiren ayar budur. 0 albüm rengini olduğu gibi kullanır; sabit Normal renk hiçbir zaman kaydırılmaz.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1344,12 +1284,10 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
 
     <string name="setting_wear_idle_auto_open">Hiçbir şey çalmıyorken aç</string>
     <string name="setting_wear_idle_auto_open_description">Müzik çalmıyorken saat uygulamasını açtığınızda doğrudan bu ekrana gider.</string>
-    <string name="wear_idle_action_resume">Son uygulamaya devam et</string>
     <string name="wear_idle_action_shortcuts">Çalma listesi kısayolları</string>
     <string name="wear_idle_action_menu">Eylem menüsü</string>
     <string name="wear_idle_action_search">Ara</string>
     <string name="wear_idle_action_queue">Son çalınanlar</string>
-    <string name="wear_idle_action_none">Düğme yok</string>
     <string name="wear_idle_auto_open_none">Oynatıcıda kal</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1826,9 +1764,7 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
 
 
     <string name="setting_screen_buttons_curve">Mini düğme eğrisi</string>
-    <string name="setting_screen_buttons_curve_description">Mini düğmeler için eğrilik stilini seçin: düz, yay, yumuşak, kavisli.</string>
     <string name="setting_screen_buttons_shape">Mini düğme şekli</string>
-    <string name="setting_screen_buttons_shape_description">Mini düğmelerin şekil ve düzen biçimini seçin.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Kapsül (Varsayılan)</item>
         <item>Daire</item>
@@ -1930,16 +1866,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Nötr</item>
-        <item>Albüm rengi</item>
-        <item>Özel renk</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Tam kapak</item>
@@ -2117,9 +2043,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
 Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır pencerede gösterir; böylece Svartifoss’tan ayrılmadan bildirime hızlıca bakabilirsiniz.</string>
     <string name="setting_notification_timeout">Bildirim açılır penceresi zaman aşımı</string>
     <string name="setting_notification_timeout_description">Bildirim açılır penceresi <![CDATA[<b>%1$s saniye</b>]]> sonra otomatik kapanır. Otomatik kapanmayı devre dışı bırakmak için 0 girin.</string>
-    <string name="app_required">Uygulama gerekli</string>
-    <string name="vibration_center_required_description">Bu özelliği kullanmak için başka bir (ücretsiz) uygulama yüklemeniz gerekir: Vibration Center for Wear.</string>
-    <string name="open_play_store">Play Store’u aç</string>
     <string name="error_no_notification_service_support">Üzgünüz, cihazınız bildirim hizmetlerini desteklemiyor gibi görünüyor</string>
     <string name="setting_always_select_center_action">Her zaman merkez eylemi seç</string>
     <string name="setting_always_select_center_action_description">Etkinleştirildiğinde eylem listesine dokunmak, hangi seçeneğe dokunduğunuza bakılmaksızın her zaman merkezdeki (vurgulanmış) seçeneği seçer.</string>
@@ -2152,7 +2075,6 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="color_picker_recent">Son kullanılanlar</string>
     <string name="color_picker_copied">Renk kodu kopyalandı</string>
     <string name="color_picker_default">Varsayılan</string>
-    <string name="color_picker_invalid">Geçersiz renk kodu</string>
     <string name="color_picker_current">Geçerli: %s</string>
 
     <string name="drawer_version_format">Sürüm %1$s</string>
@@ -2195,13 +2117,11 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <plurals name="watch_streaming_shortcuts_summary">
         <item quantity="other">%1$d kaydedilmiş kısayol · Hızlı Eylemler’de ve saat menüsünde kullanılabilir</item>
     </plurals>
-    <string name="category_music_apps">Müzik uygulamaları ve hizmetleri</string>
     <string name="category_apps_content">Şarkı sözleri ve meta veriler</string>
     <string name="category_streaming_services">Yayın kısayolları</string>
     <string name="category_queue_artwork">Kuyruk görselleri</string>
     <string name="category_system_access">Android erişimi ve bildirimler</string>
     <string name="setting_apps_integrations">Desteklenen müzik hizmetleri</string>
-    <string name="setting_apps_integrations_description">Bağlantılar YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music ve SoundCloud ile çalışır. Hesap erişimi gerekmez.</string>
     <string name="setting_apps_integrations_none">Desteklenen uygulama algılanmadı. Kısayollar yine de tarayıcıda veya başka uyumlu bir uygulamada açılabilir.</string>
     <string name="setting_apps_integrations_installed">%2$d içinden %1$d algılandı: %3$s</string>
     <string name="setting_streaming_open_mode">Yayın bağlantılarını şununla aç</string>
@@ -2619,7 +2539,6 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="background_editor_reset_layers">Sıfırla</string>
     <string name="background_editor_empty">Katman yok. Albüm görseli tek başına gösterilir.</string>
     <string name="background_editor_note">Bu listenin en üstündeki katman diğer her şeyin üzerine çizilir; en alttaki katman albüm görseline en yakın konumdadır.</string>
-    <string name="background_editor_full">En fazla %1$d katmanı üst üste koyabilirsiniz.</string>
     <string name="background_layer_kind_wash">Arka plan</string>
     <string name="background_layer_kind_shade">Gölgelendirme</string>
     <string name="background_layer_kind_floor">Vurgu tabanı</string>
@@ -2630,7 +2549,6 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="background_layer_style_title">%1$s katmanı</string>
     <string name="background_layer_opacity">Güç</string>
     <string name="background_layer_color">Renk</string>
-    <string name="background_layer_custom_color">Renk seç</string>
     <string name="background_layer_duplicate">Çoğalt</string>
     <string name="background_layer_remove">Kaldır</string>
     <string name="background_layer_color_default">Varsayılan</string>
@@ -3049,7 +2967,6 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="user_font_error_too_large">Bu dosya %1$s. Saatin hızlıca alabilmesi için bir yazı tipi %2$s değerinden küçük olmalıdır.</string>
     <string name="user_font_error_not_a_font">Bu dosya telefonun okuyabildiği bir yazı tipi değil. TrueType ve OpenType (.ttf, .otf) çalışır; web yazı tipleri (.woff, .woff2) çalışmaz.</string>
     <string name="user_font_error_unreadable">Dosya okunamadı. Tekrar seçmeyi deneyin veya önce bu telefona kopyalayın.</string>
-    <string name="user_font_not_shareable">Kendi yazı tipinizi kullanan temalar bu telefonda kalır</string>
     <string name="setting_custom_album_art_image">Kullanılacak resim</string>
     <string name="setting_custom_album_art_folder">Kaynak klasör</string>
     <string name="setting_custom_album_art_none">Henüz seçilmedi — seçmek için dokunun</string>
@@ -3057,7 +2974,6 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="custom_album_art_image_set">Bu resim artık oynatıcının arkasında yer alacak.</string>
     <string name="custom_album_art_folder_set">Her parça için o klasörden bir resim seçilir.</string>
     <string name="custom_album_art_error">Açılamadı. Tekrar seçin veya bu telefonun kendi depolamasından bir şey seçin.</string>
-    <string name="custom_album_art_not_shareable">Kendi resimlerinizi kullanan temalar bu telefonda kalır</string>
     <string name="setting_wear_text_block_align">Metin hizalama</string>
     <string name="setting_wear_text_block_align_description">Parça metninin hangi kenara hizalandığı. Kadranı izle, her kadranın tasarlandığı hizalamayı korur.</string>
     <string name="setting_wear_text_block_position">Metin konumu</string>
@@ -3158,7 +3074,6 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
         <item quantity="one">%1$d hizmeti seçilen bir</item>
         <item quantity="other">%1$d hizmetleri seçilen uygulamaları kullanır</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Bağlantıyı açabilen uygulamalar ve yüklü medya oynatıcılar gösterilir.</string>
     <string name="streaming_route_automatic">Otomatik (algılanan uygulama)</string>
     <string name="action_symfonium_start">Symfonium\'da medyayı başlat</string>
     <string name="action_symfonium_start_named">Symfonium\'da başlat: %1$s</string>

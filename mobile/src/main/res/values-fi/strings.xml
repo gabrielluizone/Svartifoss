@@ -57,7 +57,6 @@
     <string name="controls_state_playing">Musiikki soi</string>
     <string name="controls_state_stopped">Ei toistoa</string>
 
-    <string name="watch_live_preview">Kellon reaaliaikainen esikatselu</string>
     <string name="watch_preview_description">Valitun kellonäkymän reaaliaikainen esikatselu. Muutokset näkyvät täällä ennen kuin kokeilet niitä kellossa.</string>
     <string name="watch_section_style">Soitin</string>
     <string name="watch_section_style_description">Valitse soittimen asettelu sekä otsikon, ajan ja edistymisen toiminta.</string>
@@ -73,8 +72,6 @@
     <string name="watch_section_panels_description">Muotoile äänenvoimakkuus, haku, pikapaneeli ja jono; rivin kohdistaminen avaa kyseisen näkymän esikatselussa.</string>
     <string name="watch_section_mini_buttons">Minipainikkeet</string>
     <string name="watch_section_mini_buttons_description">Muotoile valinnainen pikavalintarivi. Napauta alla “Minipainikkeet” ja määritä niiden toiminnot Ohjaimet-osiossa.</string>
-    <string name="watch_overview_description">Valitse, mitä haluat mukauttaa. Esikatselu ja tallennettu teema pysyvät käytössä kaikilla alueilla.</string>
-    <string name="watch_back_to_overview">Takaisin kellon alueisiin</string>
 
     <string name="settings_section_general">Yleiset</string>
     <string name="settings_section_general_description">Sovelluksen teema, korostusväri ja päivitysasetukset.</string>
@@ -86,8 +83,6 @@
     <string name="settings_section_apps_description">Etsi sanoituksia ja metatietoja, suoratoiston pikavalintoja, jonon kuvitusta ja Android-käyttöoikeuksia.</string>
     <string name="settings_section_data">Tiedot ja tuki</string>
     <string name="settings_section_data_description">Varmuuskopioi määrityksesi, tarkista versio ja diagnostiikka tai hae apua.</string>
-    <string name="settings_overview_description">Valitse alue. Aiheeseen liittyvät asetukset pysyvät yhdessä, mutta haku voi silti viedä sinut suoraan mihin tahansa asetukseen.</string>
-    <string name="settings_back_to_overview">Takaisin asetusalueisiin</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">Svartifossin käyttö</string>
@@ -150,8 +145,6 @@
     <string name="action_volume_up">Lisää äänenvoimakkuutta</string>
     <string name="volume_down">Vähennä äänenvoimakkuutta</string>
     <string name="group_volume_controls">Äänenvoimakkuuden ohjaimet</string>
-    <string name="no_watch_detected">Kelloa ei havaittu</string>
-    <string name="connection_instructions">Avaa Svartifoss kellossa yhteyden aloittamiseksi</string>
     <string name="playing_controls">Ohjaimet toiston aikana</string>
     <string name="stopped_controls">Ohjaimet ilman toistoa</string>
     <string name="actions_menu">Toimintovalikko</string>
@@ -235,7 +228,6 @@
     <string name="swap_action">Vaihda toiminto</string>
     <string name="open_actions_menu">Avaa toimintovalikko</string>
     <string name="open_playlist_menu">Näytä nykyinen soittolista</string>
-    <string name="misc_settings">Muut asetukset</string>
 
     <string name="category_backup">Varmuuskopio</string>
     <string name="export_config">Vie määritykset</string>
@@ -250,8 +242,6 @@
     <string name="action_restart_now">Käynnistä uudelleen nyt</string>
 
     <string name="category_about">Tietoja</string>
-    <string name="category_music_screen">Musiikkinäyttö</string>
-    <string name="category_watch_screen">Kellon näyttö</string>
     <string name="category_mini_buttons">Minipainikkeet</string>
     <string name="category_screen_face">Soittimen ulkoasu</string>
     <string name="category_wf_screen_behavior">Näytön toiminta</string>
@@ -292,11 +282,9 @@
     <string name="preview_verse_current">nyt soiva rivi</string>
     <string name="preview_verse_next">ja sitä seuraava</string>
     <string name="preview_chat_today">Tänään</string>
-    <string name="category_gestures">Eleet &amp; syöte</string>
     <string name="category_watch_navigation">Navigointi &amp; pikavalinnat</string>
     <string name="category_rotary_input">Pyörivä syöte &amp; säätö</string>
     <string name="category_watch_feedback">Palaute &amp; poistumistoiminta</string>
-    <string name="category_watch_display">Kellon näyttö</string>
     <string name="setting_wear_keep_screen_on">Pidä näyttö päällä</string>
     <string name="setting_wear_keep_screen_on_description">Estää kellon näyttöä sammumasta käyttämättömyyden aikakatkaisulla, kun Svartifoss-näyttö on auki. Ranteen laskeminen himmentää kellon edelleen — se ele kuuluu järjestelmälle. Kuluttaa enemmän akkua. Sanoitusnäyttö pysyy aina päällä tästä asetuksesta riippumatta.</string>
     <string name="setting_lyrics_enabled">Hae sanoituksia verkosta</string>
@@ -325,7 +313,6 @@
     <string name="setting_always_show_time_on_description">Nykyinen aika näytetään aina. Ylätoiminnon kuvake ei näy (kello korvaa sen), mutta toiminto toimii edelleen normaalisti.</string>
     <string name="notification_action_stop">Pysäytä</string>
     <string name="notification_action_force_stop">Pakota pysäytys</string>
-    <string name="notification_action_themes">Teemat</string>
     <string name="notification_up_next">Seuraava kappale: %1$s</string>
     <string name="error_notification_access">Ei ilmoitusten käyttöoikeutta. Tarkista puhelin.</string>
     <string name="error_notifications">Virheilmoitukset</string>
@@ -353,13 +340,10 @@
     <string name="no_watch_app_title">Asenna Svartifoss kelloon</string>
     <string name="no_watch_app_description">Svartifoss ei löytänyt kellosovellustaan paritetusta Wear OS -kellosta. Puhelin- ja kellosovellukset toimivat yhdessä — ilman kellosovellusta toistoa ei voi hallita ranteesta.\n\nGoogle Play asentaa kellosovelluksen automaattisesti – siinä voi kestää muutaman minuutin. Jos se ei ole ilmestynyt, avaa Svartifoss kellosi Play Kaupassa napauttamalla alta.</string>
     <string name="no_watch_app_button">Avaa kellossa</string>
-    <string name="required_permission">Vaadittu lupa</string>
     <string name="setting_pause_on_swipe_exit">Keskeytä toisto pyyhkäisypoistumisessa</string>
     <string name="setting_pause_on_swipe_exit_description">Keskeytä automaattisesti kaikki toisto, kun poistut Svartifossista kellossa pyyhkäisemällä vasemmalle.\n\nVirtapainikkeella poistuminen ei vaikuta tähän eikä koskaan keskeytä automaattisesti.</string>
     <string name="setting_rotating_crown_off_period">Pyörivän syötteen viive näytön käynnistyessä</string>
     <string name="setting_rotating_crown_off_period_description">Pyörivä syöte (esim. pyörivät kruunut) voi olla joissakin laitteissa liian herkkä. Tahattomien äänenvoimakkuusmuutosten estämiseksi pyörivä syöte poistetaan käytöstä <![CDATA[<b>%1$s millisekunniksi</b>]]> näytön käynnistämisen jälkeen.</string>
-    <string name="setting_rotary_seek">Hae pyörivällä kruunulla</string>
-    <string name="setting_rotary_seek_description">Kun käytössä, kruunun pyörittäminen siirtyy nykyisessä kappaleessa äänenvoimakkuuden muuttamisen sijaan. Äänenvoimakkuutta voi edelleen muuttaa näytön tai fyysisillä painikkeilla.</string>
     <string name="setting_wear_rotary_action">Pyörivä kruunu / kehys</string>
     <string name="wear_rotary_action_volume">Muuta äänenvoimakkuutta</string>
     <string name="wear_rotary_action_seek">Siirry kappaleessa</string>
@@ -371,7 +355,6 @@
     <string name="setting_haptic_feedback">Haptinen palaute</string>
     <string name="setting_haptic_feedback_description">Värisytä kelloa painikkeita painettaessa.</string>
     <string name="setting_auto_start">Avaa Svartifoss automaattisesti</string>
-    <string name="setting_auto_start_description">Avaa Svartifoss kellossa automaattisesti, kun musiikin toisto alkaa puhelimessa.</string>
     <string name="setting_auto_start_apps_blacklist">Automaattisesti käynnistyvät sovellukset</string>
     <string name="setting_auto_start_apps_blacklist_description">Luettelo mediasovelluksista, jotka voivat käynnistää Svartifossin automaattisesti</string>
     <string name="setting_dim_album_art">Soittimen varjostus</string>
@@ -380,8 +363,6 @@
     <string name="setting_album_art_style_description">Valitse, miltä Nyt soi -näkymän tausta näyttää kellossa.</string>
     <string name="setting_album_art_blur_radius">Sumennuksen voimakkuus</string>
     <string name="setting_album_art_blur_radius_description">Koko näytön sumennuksen voimakkuus, kun valittu tausta käyttää sumennusta. Tällä hetkellä <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Tummennuksen voimakkuus</string>
-    <string name="setting_album_art_dim_strength_description">Kuinka paljon albumikuvaa tummennetaan tekstin luettavuuden parantamiseksi. Tällä hetkellä <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Varjostustyyli</string>
     <string name="setting_player_shading_intensity">Varjostuksen voimakkuus</string>
     <string name="setting_player_shading_intensity_description">Kuinka voimakkaasti varjostus tummentaa taustaa. 100%% on täysi voimakkuus; suurempi arvo lisää kontrastia (enintään 150%%). Tällä hetkellä <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -392,11 +373,6 @@
     <string name="reset_appearance_confirm_message">Tämän kellotaulun ulkoasuasetukset palautuvat oletuksiin. Toiminta-asetuksiin tai muihin kellotauluihin ei vaikuteta.</string>
     <string name="reset_appearance_confirm_button">Palauta</string>
     <string name="reset_appearance_done">Asettelu palautettu oletuksiin</string>
-    <string name="setting_reset_all_faces">Palauta kaikki kellotaulut oletuksiin</string>
-    <string name="setting_reset_all_faces_description">Palauta kaikkien sisäänrakennettujen kellotaulujen ulkoasu alkuperäisiin oletuksiin</string>
-    <string name="reset_all_faces_confirm_title">Palautetaanko kaikki kellotaulut?</string>
-    <string name="reset_all_faces_confirm_message">Kaikkien sisäänrakennettujen kellotaulujen ulkoasu palautuu alkuperäisiin oletuksiin ja aktiivinen mukautettu teema poistetaan käytöstä. Tallennetut mukautetut teemat, toiminta-asetukset ja valittu kellotaulu säilyvät.</string>
-    <string name="reset_all_faces_confirm_button">Palauta kaikki</string>
     <string name="reset_all_faces_done">Kaikki kellotaulut palautettu oletuksiin</string>
     <string name="face_reset_migration_title">Päivitä kellosi ulkoasu</string>
     <string name="setting_player_shading_color">Varjostuksen väri</string>
@@ -446,15 +422,10 @@
     <string name="setting_rotary_deadzone">Pyörityksen kuollut alue</string>
     <string name="setting_rotary_deadzone_description">Kruunun vähimmäisliike ennen äänenvoimakkuuden tai siirron muutoksen käyttöönottoa. Auttaa estämään tahattomia säätöjä. Tällä hetkellä <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Wear-käyttökokemus</string>
     <string name="setting_swipe_gestures_hint">Pyyhkäisyeleet</string>
     <string name="setting_swipe_gestures_hint_description">Pyyhkäisy ylös/alas/vasemmalle voi kukin avata minkä tahansa toiminnon. Napauta tästä määrittääksesi ne tiloille Musiikki soi tai Ei toistoa. Pyyhkäisy oikealle on varattu sovelluksesta poistumiseen.</string>
     <string name="setting_screen_buttons_hint">Minipainikkeet</string>
     <string name="setting_screen_buttons_hint_description">Enintään kolme näkyvää painiketta, joista jokaiselle voi määrittää napautus- ja pitkä painallus -toiminnot. Napauta tästä määrittääksesi ne tiloille Musiikki soi tai Ei toistoa.</string>
-    <string name="dev_screen_buttons_offset">Minipainikkeiden sijainti</string>
-    <string name="dev_screen_buttons_offset_description">Haluttu etäisyys dp-yksikköinä kellon näytön alareunan ja minipainikkeiden välillä (oletus 42). Rivi siirtyy silti automaattisesti pois pitkien nimien tieltä.</string>
-    <string name="setting_screen_buttons_tilt">Painikkeiden kallistus</string>
-    <string name="setting_screen_buttons_tilt_description">Kuinka paljon sivupainikkeet seuraavat näytön kaarta. 0 = suora rivi; 100 = täysi kaari kallistetuilla kuvakkeilla.</string>
     <string name="setting_screen_buttons_bg">Minipainikkeiden tausta</string>
     <string name="setting_screen_buttons_opacity">Minipainikkeiden peittävyys</string>
     <string name="setting_screen_buttons_opacity_description">Koko minipainikeryhmän peittävyys (0–100%%). Tällä hetkellä <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -469,8 +440,6 @@
     <string name="quick_panel_default_shuffle">Sekoita</string>
     <string name="quick_panel_default_repeat">Toista uudelleen</string>
     <string name="quick_panel_default_up_next">Seuraavaksi</string>
-    <string name="setting_wear_center_long_press_queue">Avaa jono painamalla keskikohtaa pitkään</string>
-    <string name="setting_wear_center_long_press_queue_description">Avaa toistojono painamalla Nyt soi -näytön keskikohtaa pitkään.</string>
     <string name="setting_wear_center_long_press">Keskikohdan pitkä painallus</string>
     <string-array name="wear_center_long_press_entries">
         <item>Vaihda kellotaulua</item>
@@ -513,16 +482,9 @@
     <string name="wear_screen_theme_minimal_description">Käyttää pienempiä ja hillitympiä ohjaimia pitäen kaikki toiminnot näkyvissä ja käytettävissä.</string>
     <string name="wear_screen_theme_compact">Kompakti</string>
     <string name="wear_screen_theme_compact_description">Käyttää tiiviimpää ohjaintyyliä muuttamatta toimintojasi.</string>
-    <string name="wear_screen_theme_cinema">Elokuvamainen</string>
-    <string name="wear_screen_theme_cinema_description">Pehmentää ohjainten ilmettä muuttamatta kuvitusta.</string>
-    <string name="wear_screen_theme_vivid">Värikäs</string>
-    <string name="wear_screen_theme_vivid_description">Käyttää suurempia ja näkyvämpiä ohjaimia.</string>
     <string name="wear_screen_theme_contrast">Suuri kontrasti</string>
     <string name="wear_screen_theme_contrast_description">Käyttää suurempia ohjaimia helpompaa luettavuutta varten.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Käyttää kompakteja, hieman himmennettyjä ohjaimia. Se ei tummenna itse taustaa — käytä siihen tausta-asetuksia.</string>
     <string name="wear_screen_theme_hidden">Piilotettu</string>
-    <string name="wear_screen_theme_hidden_description">Piilottaa kaikki ohjainkuvakkeet kokonaan. Kosketusalueet pysyvät aktiivisina ja täysin toimivina.</string>
     <string name="setting_wear_font">Kirjasintyyppi</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Sovelluksen oletuskirjasin.</string>
@@ -566,12 +528,9 @@
     <string name="wear_font_condensed_medium_description">Kapea fonttiperhe vahvemmilla viivoilla ja erinomaisella luettavuudella.</string>
     <string name="wear_font_cursive">Kursiivi</string>
     <string name="wear_font_cursive_description">Koristeellinen kaunokirjoitustyyppi.</string>
-    <string name="setting_wear_dynamic_accent">Dynaaminen korostusväri kellossa</string>
-    <string name="setting_wear_dynamic_accent_description">Sovita albumiin perustuvat kellon värit nykyiseen kansikuvaan. Kun asetus on pois päältä, Albumin väri -valinnat käyttävät teeman staattista korostusväriä.</string>
     <string name="setting_wear_album_art_fade">Albumikuvan häivytyssiirtymä</string>
     <string name="setting_wear_album_art_fade_description">Häivytä albumikuva pehmeästi kappaleen vaihtuessa.</string>
     <string name="setting_wear_title_text_mode">Otsikkotekstin toiminta</string>
-    <string name="setting_wear_title_text_mode_description">Määrittää, miten toistettavan kappaleen nimi toimii, kun se ei mahdu: Automaattinen yhdistää pienennyksen, rivityksen ja vierityksen; muut vaihtoehdot käyttävät vain yhtä toimintatapaa.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Automaattinen (pienennä, rivitä, vieritä)</item>
         <item>Vieritä (marquee)</item>
@@ -596,14 +555,10 @@
     <string name="setting_wear_artist_color">Esittäjän tekstin väri</string>
     <string name="setting_wear_artist_custom_color">Esittäjän mukautettu väri</string>
     <string name="setting_wear_artist_custom_color_description">Valitse Normaali-käsittelyssä käytettävä esittäjän väri</string>
-    <string name="setting_wear_artist_desaturated">Vähäkylläinen esittäjän väri</string>
-    <string name="setting_wear_artist_desaturated_description">Pehmennä albumiin perustuvaa esittäjän tekstiväriä — koskee vain, kun \"Esittäjän tekstin väri\" on asetettu Albumin väriksi</string>
 
     <string name="setting_wear_progress_color">Edistymispalkin väri</string>
     <string name="setting_wear_progress_custom_color">Edistymispalkin mukautettu väri</string>
     <string name="setting_wear_progress_custom_color_description">Valitse Normaali-käsittelyssä käytettävä edistymisen ja haun väri</string>
-    <string name="setting_wear_progress_desaturated">Vähäkylläinen edistymispalkin väri</string>
-    <string name="setting_wear_progress_desaturated_description">Pehmennä albumiin perustuvaa edistymispalkin väriä — koskee vain, kun \"Edistymispalkin väri\" on asetettu Albumin väriksi</string>
 
     <string name="setting_wear_volume_color">Äänenvoimakkuuspalkin väri</string>
     <string name="setting_wear_volume_custom_color">Äänenvoimakkuuden mukautettu väri</string>
@@ -619,16 +574,6 @@
     <string name="setting_wear_queue_custom_color_description">Valitse Normaali-käsittelyssä käytettävä jonon väri</string>
     <string name="setting_wear_shading_custom_color_description">Valitse väri, jolla varjostuksen liukuväri sävytetään</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Neutraali (kiinteä teemaväri)</item>
-        <item>Albumin väri</item>
-        <item>Mukautettu väri</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Klassinen</item>
@@ -876,7 +821,6 @@
     <string name="setting_wear_aod_show_track_info">Kappaletiedot aina päällä -näytössä</string>
     <string name="setting_wear_aod_show_track_info_description">Näytä kappaleen nimi ja esittäjä ympäristötilassa</string>
 
-    <string name="category_overlays_queue">Peittokuvat ja jono</string>
     <string name="category_wf_panel_shared">Jaettujen paneelien ulkoasu</string>
     <string name="category_wf_panel_volume">Äänenvoimakkuuspaneeli</string>
     <string name="category_wf_panel_seek">Edistymis- ja hakupaneeli</string>
@@ -899,13 +843,10 @@
     <string name="setting_wear_quick_panel_source_description">Valitse määrittämäsi painikkeet tai parhaillaan toistavan sovelluksen tarjoamat toiminnot.</string>
     <string name="quick_panel_open_note_title">Paneelin avaaminen</string>
     <string name="quick_panel_open_note_description">Kaksoisnapauta toistonäkymän keskiosaa avataksesi kellon pikatoimintopaneelin.</string>
-    <string name="preview_current_app_action">Nykyisen sovelluksen toiminto</string>
-    <string name="preview_notification_controls">Kuvake mediailmoituksesta</string>
     <string name="setting_wear_queue_style">Jonon tyyli</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Käytä pikavalintojen kansia taustana</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Kun Jonon tyyli on kansiversio, pikapaneelin toimintorivi, jolla on haettu pikavalinnan kansi (kappale, soittolista, esittäjä…), täyttää myös kapselinsä kyseisellä kuvalla Seuraavaksi-toiminnon tavoin. Pikavalintoihin ilman haettua kantta (tavallinen sovelluskuvake) tämä ei vaikuta.</string>
     <string name="setting_wear_list_row_size">Luettelokapselin koko</string>
-    <string name="setting_wear_list_row_size_description">Jonon, valikoiden ja pikapaneelin täysleveiden rivien korkeus.</string>
     <string name="setting_wear_progress_gradient">Sekoita paletti renkaaseen</string>
     <string name="setting_wear_progress_gradient_description">Monisävyisessä värikäsittelyssä (Täydentävä, Triadinen, Analoginen, Duotone) yhtenäinen rengas liukuu kaikkien kolmen värin läpi. Poista käytöstä, jos haluat yksivärisen renkaan mutta säilyttää albumipaletin muualla.</string>
     <string name="setting_wear_progress_style">Edistymisrenkaan tyyli</string>
@@ -972,7 +913,6 @@
     <string name="setting_wear_artist_color_modifier">Esittäjän sävy</string>
     <string name="setting_wear_clock_color_modifier">Kellon sävy</string>
     <string name="wear_color_modifier_follow">Seuraa kellon sävyä</string>
-    <string name="setting_wear_color_modifier_description">Säädä koko palettia muuttamatta sen muodostamistapaa — toimii kaikilla värikäsittelyillä</string>
     <string name="setting_wear_color_hue_shift">Värisiirto</string>
     <string name="setting_wear_color_hue_shift_description">Kiertää albumipalettia väripyörällä asteina (0–359). Jokainen käsittely pitää päävärin albumin omassa sävyssä, joten tämä asetus muuttaa sitä. 0 käyttää albumiväriä sellaisenaan; kiinteää Normaali-väriä ei koskaan siirretä.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1324,12 +1264,10 @@
 
     <string name="setting_wear_idle_auto_open">Avaa, kun mitään ei toisteta</string>
     <string name="setting_wear_idle_auto_open_description">Siirtyy suoraan tähän näkymään, kun avaat kellosovelluksen eikä musiikkia toisteta.</string>
-    <string name="wear_idle_action_resume">Jatka viimeistä sovellusta</string>
     <string name="wear_idle_action_shortcuts">Soittolistojen pikavalinnat</string>
     <string name="wear_idle_action_menu">Toimintovalikko</string>
     <string name="wear_idle_action_search">Haku</string>
     <string name="wear_idle_action_queue">Viimeksi toistetut</string>
-    <string name="wear_idle_action_none">Ei painiketta</string>
     <string name="wear_idle_auto_open_none">Pysy soittimessa</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1806,9 +1744,7 @@
 
 
     <string name="setting_screen_buttons_curve">Minipainikkeiden kaarevuus</string>
-    <string name="setting_screen_buttons_curve_description">Valitse minipainikkeiden kaarevuustyyli: tasainen, kaari, pehmeä, kaareva.</string>
     <string name="setting_screen_buttons_shape">Minipainikkeiden muoto</string>
-    <string name="setting_screen_buttons_shape_description">Valitse minipainikkeiden muoto ja asettelumuoto.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Pilleri (oletus)</item>
         <item>Ympyrä</item>
@@ -1910,16 +1846,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Neutraali</item>
-        <item>Albumin väri</item>
-        <item>Mukautettu väri</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Täysi kansi</item>
@@ -2095,9 +2021,6 @@
     <string name="setting_enable_notifications_description">Tämä toiminto vaatii toisen sovelluksen ilmoitusten hallintaan (Vibration Center for Wear).\n\nAina kun Vibration Center värisyttää kelloa, Svartifoss näyttää ilmoitustekstin ponnahdusikkunassa, joten voit vilkaista ilmoitusta nopeasti poistumatta Svartifossista.</string>
     <string name="setting_notification_timeout">Ilmoitusponnahduksen aikakatkaisu</string>
     <string name="setting_notification_timeout_description">Ilmoitusponnahdus sulkeutuu automaattisesti <![CDATA[<b>%1$s sekunnin</b>]]> kuluttua. Syötä 0 poistaaksesi automaattisen sulkemisen käytöstä.</string>
-    <string name="app_required">Sovellus vaaditaan</string>
-    <string name="vibration_center_required_description">Tämän toiminnon käyttöön tarvitaan toinen (ilmainen) sovellus: Vibration Center for Wear.</string>
-    <string name="open_play_store">Avaa Play Kauppa</string>
     <string name="error_no_notification_service_support">Valitettavasti laitteesi ei näytä tukevan ilmoituspalveluja</string>
     <string name="setting_always_select_center_action">Valitse aina keskimmäinen toiminto</string>
     <string name="setting_always_select_center_action_description">Kun käytössä, toimintoluettelon napautus valitsee aina keskimmäisen (korostetun) vaihtoehdon riippumatta siitä, mitä vaihtoehtoa napautit.</string>
@@ -2130,7 +2053,6 @@
     <string name="color_picker_recent">Viimeksi käytetyt</string>
     <string name="color_picker_copied">Värikoodi kopioitu</string>
     <string name="color_picker_default">Oletus</string>
-    <string name="color_picker_invalid">Virheellinen värikoodi</string>
     <string name="color_picker_current">Nykyinen: %s</string>
 
     <string name="drawer_version_format">Versio %1$s</string>
@@ -2174,13 +2096,11 @@
         <item quantity="one">%1$d tallennettu pikakuvake · Käytettävissä pikatoiminnoissa ja kellovalikossa</item>
         <item quantity="other">%1$d tallennettua pikakuvaketta · Käytettävissä pikatoiminnoissa ja kellovalikossa</item>
     </plurals>
-    <string name="category_music_apps">Musiikkisovellukset ja -palvelut</string>
     <string name="category_apps_content">Sanoitukset ja metatiedot</string>
     <string name="category_streaming_services">Suoratoiston pikavalinnat</string>
     <string name="category_queue_artwork">Jonon kuvitus</string>
     <string name="category_system_access">Android-käyttöoikeudet ja ilmoitukset</string>
     <string name="setting_apps_integrations">Tuetut musiikkipalvelut</string>
-    <string name="setting_apps_integrations_description">Linkit toimivat YouTube Musicissa, Spotifyssa, Deezerissä, TIDALissa, Apple Musicissa, Amazon Musicissa ja SoundCloudissa. Tilin käyttöoikeutta ei tarvita.</string>
     <string name="setting_apps_integrations_none">Tuettua sovellusta ei havaittu. Pikavalinnat voidaan silti avata selaimessa tai toisessa yhteensopivassa sovelluksessa.</string>
     <string name="setting_apps_integrations_installed">Havaittu %1$d / %2$d: %3$s</string>
     <string name="setting_streaming_open_mode">Avaa suoratoistolinkit sovelluksella</string>
@@ -2600,7 +2520,6 @@
     <string name="background_editor_reset_layers">Palauta</string>
     <string name="background_editor_empty">Ei tasoja. Kansikuva näytetään sellaisenaan.</string>
     <string name="background_editor_note">Luettelon ylin taso piirretään kaiken muun päälle; alin taso on lähimpänä kansikuvaa.</string>
-    <string name="background_editor_full">Voit pinota enintään %1$d tasoa.</string>
     <string name="background_layer_kind_wash">Tausta</string>
     <string name="background_layer_kind_shade">Varjostus</string>
     <string name="background_layer_kind_floor">Korostuspohja</string>
@@ -2611,7 +2530,6 @@
     <string name="background_layer_style_title">%1$s-taso</string>
     <string name="background_layer_opacity">Voimakkuus</string>
     <string name="background_layer_color">Väri</string>
-    <string name="background_layer_custom_color">Valitse väri</string>
     <string name="background_layer_duplicate">Kopioi</string>
     <string name="background_layer_remove">Poista</string>
     <string name="background_layer_color_default">Oletus</string>
@@ -3030,7 +2948,6 @@
     <string name="user_font_error_too_large">Tiedoston koko on %1$s. Fontin on oltava alle %2$s, jotta se voidaan siirtää nopeasti kelloon.</string>
     <string name="user_font_error_not_a_font">Tiedosto ei ole fontti, jota tämä puhelin osaa lukea. TrueType ja OpenType (.ttf, .otf) toimivat; verkkofontit (.woff, .woff2) eivät.</string>
     <string name="user_font_error_unreadable">Tiedostoa ei voitu lukea. Yritä valita se uudelleen tai kopioi se ensin tähän puhelimeen.</string>
-    <string name="user_font_not_shareable">Omaa fonttiasi käyttävät teemat pysyvät tässä puhelimessa</string>
     <string name="setting_custom_album_art_image">Käytettävä kuva</string>
     <string name="setting_custom_album_art_folder">Lähdekansio</string>
     <string name="setting_custom_album_art_none">Ei vielä valittu — valitse napauttamalla</string>
@@ -3038,7 +2955,6 @@
     <string name="custom_album_art_image_set">Tämä kuva näkyy nyt soittimen taustalla.</string>
     <string name="custom_album_art_folder_set">Jokaiselle kappaleelle valitaan kuva kyseisestä kansiosta.</string>
     <string name="custom_album_art_error">Sitä ei voitu avata. Valitse se uudelleen tai valitse jotakin tämän puhelimen omasta tallennustilasta.</string>
-    <string name="custom_album_art_not_shareable">Omia kuviasi käyttävät teemat pysyvät tässä puhelimessa</string>
     <string name="setting_wear_text_block_align">Tekstin tasaus</string>
     <string name="setting_wear_text_block_align_description">Mihin reunaan kappaleen teksti tasataan. Seuraa kellotaulua säilyttää tasauksen, jota varten kukin kellotaulu on suunniteltu.</string>
     <string name="setting_wear_text_block_position">Tekstin sijainti</string>
@@ -3139,7 +3055,6 @@
         <item quantity="one">%1$d-palvelu käyttää valittua sovellusta</item>
         <item quantity="other">%1$d-palvelut käyttävät valittuja sovelluksia</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Sovellukset, jotka voivat avata linkin, sekä asennetut mediasoittimet näytetään.</string>
     <string name="streaming_route_automatic">Automaattinen (havaittu sovellus)</string>
     <string name="action_symfonium_start">Käynnistä media Symfoniumissa</string>
     <string name="action_symfonium_start_named">Käynnistä Symfoniumissa: %1$s</string>

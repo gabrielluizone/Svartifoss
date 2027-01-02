@@ -64,7 +64,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="controls_state_playing">Музыка ойнатылуда</string>
     <string name="controls_state_stopped">Ойнату жоқ</string>
 
-    <string name="watch_live_preview">Сағаттың тікелей алдын ала көрінісі</string>
     <string name="watch_preview_description">Таңдалған сағат бетінің тікелей алдын ала көрінісі. Өзгерістерді сағатта сынамас бұрын осы жерден көресіз.</string>
     <string name="watch_section_style">Ойнатқыш</string>
     <string name="watch_section_style_description">Ойнатқыш орналасуын және атау, уақыт пен прогрестің әрекетін таңдаңыз.</string>
@@ -80,8 +79,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="watch_section_panels_description">Дыбыс, іздеу, жылдам панель және кезек стилін реттеңіз; жолға фокус түскенде сол бет алдын ала қарауда ашылады.</string>
     <string name="watch_section_mini_buttons">Шағын түймелер</string>
     <string name="watch_section_mini_buttons_description">Қосымша жарлық жолының стилін реттеңіз. Оның әрекеттерін Controls бөлімінде тағайындау үшін төмендегі «Шағын түймелер» тармағын түртіңіз.</string>
-    <string name="watch_overview_description">Нені баптағыңыз келетінін таңдаңыз. Алдын ала көрініс пен сақталған тақырып барлық аймақта белсенді болып қалады.</string>
-    <string name="watch_back_to_overview">Сағат аймақтарына оралу</string>
 
     <string name="settings_section_general">Жалпы</string>
     <string name="settings_section_general_description">Қолданба тақырыбы, екпін түсі және жаңарту параметрлері.</string>
@@ -93,8 +90,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="settings_section_apps_description">Ән мәтіні мен метадеректерді іздеу, стриминг жарлықтары, кезек суреттері және Android рұқсаты.</string>
     <string name="settings_section_data">Деректер және қолдау</string>
     <string name="settings_section_data_description">Баптауды сақтық көшірмеге сақтаңыз, нұсқа мен диагностиканы тексеріңіз немесе көмек алыңыз.</string>
-    <string name="settings_overview_description">Аймақты таңдаңыз. Өзара байланысты параметрлер бірге сақталады, ал іздеу кез келген баптауға тікелей апара алады.</string>
-    <string name="settings_back_to_overview">Баптау аймақтарына оралу</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">Svartifoss қолдану жолы</string>
@@ -157,8 +152,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="action_volume_up">Дыбысты күшейту</string>
     <string name="volume_down">Дыбысты азайту</string>
     <string name="group_volume_controls">Дыбысты басқару</string>
-    <string name="no_watch_detected">Сағат табылмады</string>
-    <string name="connection_instructions">Қосылымды бастау үшін сағатта Svartifoss қолданбасын ашыңыз</string>
     <string name="playing_controls">Ойнату кезіндегі басқарулар</string>
     <string name="stopped_controls">Ойнату жоқ кездегі басқарулар</string>
     <string name="actions_menu">Әрекеттер мәзірі</string>
@@ -247,7 +240,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="swap_action">Әрекетті ауыстыру</string>
     <string name="open_actions_menu">Әрекеттер мәзірін ашу</string>
     <string name="open_playlist_menu">Ағымдағы ойнату тізімін көрсету</string>
-    <string name="misc_settings">Басқа баптаулар</string>
 
     <string name="category_backup">Сақтық көшірме</string>
     <string name="export_config">Конфигурацияны экспорттау</string>
@@ -262,8 +254,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="action_restart_now">Қазір қайта іске қосу</string>
 
     <string name="category_about">Ақпарат</string>
-    <string name="category_music_screen">Музыка экраны</string>
-    <string name="category_watch_screen">Сағат экраны</string>
     <string name="category_mini_buttons">Шағын түймелер</string>
     <string name="category_screen_face">Ойнатқыш көрінісі</string>
     <string name="category_wf_screen_behavior">Экран әрекеті</string>
@@ -304,11 +294,9 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="preview_verse_current">қазір ойналып жатқан жол</string>
     <string name="preview_verse_next">және одан кейінгісі</string>
     <string name="preview_chat_today">Бүгін</string>
-    <string name="category_gestures">Қимылдар және енгізу</string>
     <string name="category_watch_navigation">Навигация және жарлықтар</string>
     <string name="category_rotary_input">Айналмалы енгізу және реттеу</string>
     <string name="category_watch_feedback">Кері байланыс және шығу әрекеті</string>
-    <string name="category_watch_display">Сағат экраны</string>
     <string name="setting_wear_keep_screen_on">Экранды қосулы ұстау</string>
     <string name="setting_wear_keep_screen_on_description">Svartifoss экраны ашық кезде әрекетсіздік тайм-аутынан сағат экранының өшуіне жол бермейді. Білекті түсіргенде сағат бәрібір күңгірттенеді — бұл жүйелік қимыл. Батареяны көбірек жұмсайды. Бұл баптауға қарамастан ән мәтіні экраны әрдайым қосулы қалады.</string>
     <string name="setting_lyrics_enabled">Ән мәтінін интернеттен іздеу</string>
@@ -337,7 +325,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="setting_always_show_time_on_description">Ағымдағы уақыт әрдайым көрсетіледі. Жоғарғы әрекет белгішесі көрінбейді (оның орнына сағат тұрады), бірақ әрекет қалыпты жұмысын жалғастырады.</string>
     <string name="notification_action_stop">Тоқтату</string>
     <string name="notification_action_force_stop">Мәжбүрлі тоқтату</string>
-    <string name="notification_action_themes">Тақырыптар</string>
     <string name="notification_up_next">Келесі трек: %1$s</string>
     <string name="error_notification_access">Хабарландыруларға рұқсат жоқ. Телефонды тексеріңіз.</string>
     <string name="error_notifications">Қате хабарландырулары</string>
@@ -369,15 +356,12 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="no_watch_app_title">Сағатыңызға Svartifoss орнатыңыз</string>
     <string name="no_watch_app_description">Svartifoss жұпталған Wear OS сағатыңыздан өзінің сағат қолданбасын таба алмады. Телефон мен сағат қолданбалары бірге жұмыс істейді — сағат қолданбасынсыз білектен ойнатуды басқару жұмыс істемейді.\n\nGoogle Play сағат қолданбасын автоматты түрде орнатады — бұл бірнеше минут алуы мүмкін. Егер ол пайда болмаса, сағатыңыздағы Play Store дүкенінде Svartifoss ашу үшін төменде түртіңіз.</string>
     <string name="no_watch_app_button">Сағатта ашу</string>
-    <string name="required_permission">Қажетті рұқсат</string>
     <string name="setting_pause_on_swipe_exit">Сырғытып шыққанда ойнатуды кідірту</string>
     <string name="setting_pause_on_swipe_exit_description">Сағаттағы Svartifoss қолданбасынан солға сырғыту арқылы шыққанда кез келген ойнатуды автоматты түрде кідірту.
 
 Қуат түймесі арқылы шығуға әсер етпейді және ол ешқашан автоматты кідіртпейді.</string>
     <string name="setting_rotating_crown_off_period">Экран қосылғаннан кейінгі айналмалы енгізу кідірісі</string>
     <string name="setting_rotating_crown_off_period_description">Кейбір құрылғыларда айналмалы енгізу (мысалы, айналмалы тәж) тым сезімтал болуы мүмкін. Кездейсоқ дыбыс өзгерістерінің алдын алу үшін экранды қосқаннан кейін <![CDATA[<b>%1$s milliseconds</b>]]> бойы айналмалы енгізу өшіріледі.</string>
-    <string name="setting_rotary_seek">Айналмалы тәжбен трек бойынша жылжу</string>
-    <string name="setting_rotary_seek_description">Қосылғанда тәжді айналдыру дыбыс деңгейін өзгертудің орнына ағымдағы трек бойынша жылжытады. Дыбысты экрандағы немесе физикалық түймелермен өзгертуге болады.</string>
     <string name="setting_wear_rotary_action">Айналмалы тәж / жиек</string>
     <string name="wear_rotary_action_volume">Дыбыс деңгейін өзгерту</string>
     <string name="wear_rotary_action_seek">Трек бойынша жылжу</string>
@@ -391,7 +375,6 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="setting_haptic_feedback">Діріл кері байланысы</string>
     <string name="setting_haptic_feedback_description">Түймелерді басқанда сағатты дірілдету.</string>
     <string name="setting_auto_start">Svartifoss-ты автоматты түрде ашу</string>
-    <string name="setting_auto_start_description">Телефонда музыка ойнату басталғанда сағатта Svartifoss-ты автоматты түрде ашу.</string>
     <string name="setting_auto_start_apps_blacklist">Автоматты іске қосылатын қолданбалар</string>
     <string name="setting_auto_start_apps_blacklist_description">Svartifoss-ты автоматты түрде іске қоса алатын медиа қолданбалар тізімі</string>
     <string name="setting_dim_album_art">Ойнатқыш көлеңкесі</string>
@@ -400,8 +383,6 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="setting_album_art_style_description">Сағаттағы қазір ойнатылып жатқан фонның көрінісін таңдаңыз.</string>
     <string name="setting_album_art_blur_radius">Бұлыңғырлау қарқындылығы</string>
     <string name="setting_album_art_blur_radius_description">Таңдалған фон бұлыңғырлауды қолданғанда толық экран бұлыңғырлығының күші. Қазір <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Күңгірттеу күші</string>
-    <string name="setting_album_art_dim_strength_description">Мәтінді жақсы оқу үшін альбом суреті қаншалықты күңгірттеледі. Қазір <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Көлеңке стилі</string>
     <string name="setting_player_shading_intensity">Көлеңке қарқындылығы</string>
     <string name="setting_player_shading_intensity_description">Көлеңке фонды қаншалықты күңгірттейді. 100%% — толық күш; қосымша контраст үшін жоғарырақ қойыңыз (150%% дейін). Қазір <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -412,11 +393,6 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="reset_appearance_confirm_message">Осы циферблаттың көрініс баптаулары әдепкіге қайтады. Әрекет баптаулары мен басқа циферблаттар әсер етпейді.</string>
     <string name="reset_appearance_confirm_button">Қалпына келтіру</string>
     <string name="reset_appearance_done">Орналасу әдепкіге қайтарылды</string>
-    <string name="setting_reset_all_faces">Барлық циферблатты әдепкіге қайтару</string>
-    <string name="setting_reset_all_faces_description">Әр кірістірілген циферблаттың көрінісін бастапқы әдепкі мәндеріне қайтару</string>
-    <string name="reset_all_faces_confirm_title">Барлық циферблат қалпына келтірілсін бе?</string>
-    <string name="reset_all_faces_confirm_message">Әр кірістірілген циферблаттың көрінісі бастапқы әдепкіге оралады және белсенді арнаулы тақырып өшіріледі. Сақталған арнаулы тақырыптарыңыз, әрекет баптаулары және таңдалған циферблат сақталады.</string>
-    <string name="reset_all_faces_confirm_button">Барлығын қалпына келтіру</string>
     <string name="reset_all_faces_done">Барлық циферблат әдепкіге қайтарылды</string>
     <string name="face_reset_migration_title">Сағат көрінісін жаңарту</string>
     <string name="setting_player_shading_color">Көлеңке түсі</string>
@@ -466,15 +442,10 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="setting_rotary_deadzone">Айналмалы өлі аймақ</string>
     <string name="setting_rotary_deadzone_description">Дыбыс немесе іздеу өзгерістері қолданылғанға дейінгі тәждің ең аз қозғалысы. Кездейсоқ өзгерістердің алдын алады. Қазір <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Wear тәжірибесі</string>
     <string name="setting_swipe_gestures_hint">Сырғыту қимылдары</string>
     <string name="setting_swipe_gestures_hint_description">Жоғары/төмен/солға сырғытудың әрқайсысы кез келген әрекетті аша алады. Music playing немесе No playback үшін баптау үшін осы жерді түртіңіз. Оңға сырғыту қолданбадан шығуға арналған болып қалады.</string>
     <string name="setting_screen_buttons_hint">Шағын түймелер</string>
     <string name="setting_screen_buttons_hint_description">Үшке дейін көрінетін түйме, әрқайсысында түрту және ұзақ басу әрекеттері бар. Music playing немесе No playback үшін баптау үшін осы жерді түртіңіз.</string>
-    <string name="dev_screen_buttons_offset">Шағын түймелер орны</string>
-    <string name="dev_screen_buttons_offset_description">Сағат экранының төменгі жағы мен шағын түймелер арасындағы dp бірлігіндегі қалаулы қашықтық (әдепкі 42). Ұзын атаулар болса, жол өздігінен ығысады.</string>
-    <string name="setting_screen_buttons_tilt">Түйме көлбеулігі</string>
-    <string name="setting_screen_buttons_tilt_description">Бүйірлік түймелер экран иілуін қаншалықты қайталайды. 0 = түзу жол; 100 = көлбеу белгішелері бар толық доға.</string>
     <string name="setting_screen_buttons_bg">Шағын түймелер фоны</string>
     <string name="setting_screen_buttons_opacity">Шағын түймелер мөлдірлігі</string>
     <string name="setting_screen_buttons_opacity_description">Бүкіл шағын түймелер тобының мөлдірлігі (0–100%%). Қазір <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -489,8 +460,6 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="quick_panel_default_shuffle">Араластырып ойнату</string>
     <string name="quick_panel_default_repeat">Қайталау</string>
     <string name="quick_panel_default_up_next">Келесі</string>
-    <string name="setting_wear_center_long_press_queue">Кезек үшін ортаны ұзақ басу</string>
-    <string name="setting_wear_center_long_press_queue_description">Ойнату кезегін ашу үшін қазір ойнатылып жатқан экранның ортасын ұзақ басыңыз.</string>
     <string name="setting_wear_center_long_press">Ортаны ұзақ басу</string>
     <string-array name="wear_center_long_press_entries">
         <item>Сағат циферблатын өзгерту</item>
@@ -533,16 +502,9 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="wear_screen_theme_minimal_description">Барлық әрекетті көрінетін және қолдануға жарамды күйде сақтай отырып, кішірек әрі бәсең басқаруларды қолданады.</string>
     <string name="wear_screen_theme_compact">Ықшам</string>
     <string name="wear_screen_theme_compact_description">Әрекеттеріңізді өзгертпей, тығыз басқару стилін қолданады.</string>
-    <string name="wear_screen_theme_cinema">Кино</string>
-    <string name="wear_screen_theme_cinema_description">Суретті өзгертпей басқаруларды жұмсартады.</string>
-    <string name="wear_screen_theme_vivid">Жарқын</string>
-    <string name="wear_screen_theme_vivid_description">Үлкенірек әрі айқын басқаруларды қолданады.</string>
     <string name="wear_screen_theme_contrast">Жоғары контраст</string>
     <string name="wear_screen_theme_contrast_description">Оңай оқу үшін үлкенірек басқаруларды қолданады.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Ықшам, сәл күңгірт басқаруларды қолданады. Фонның өзін күңгірттемейді — ол үшін фон баптауларын пайдаланыңыз.</string>
     <string name="wear_screen_theme_hidden">Жасырын</string>
-    <string name="wear_screen_theme_hidden_description">Барлық басқару белгішесін толығымен жасырады. Түрту аймақтары белсенді және толық жұмыс істейді.</string>
     <string name="setting_wear_font">Қаріп гарнитурасы</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Қолданбаның әдепкі қаріп гарнитурасы.</string>
@@ -586,12 +548,9 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="wear_font_condensed_medium_description">Күштірек штрихтары және тамаша оқылымдылығы бар тар қаріп.</string>
     <string name="wear_font_cursive">Курсив</string>
     <string name="wear_font_cursive_description">Сәндік жазба қаріп.</string>
-    <string name="setting_wear_dynamic_accent">Сағаттағы динамикалық екпін</string>
-    <string name="setting_wear_dynamic_accent_description">Альбомға негізделген сағат түстерін ағымдағы мұқаба суретіне бейімдеу. Өшірілсе, Album color таңдаулары тақырыптың тұрақты екпін түсін пайдаланады.</string>
     <string name="setting_wear_album_art_fade">Альбом суретінің біртіндеп ауысуы</string>
     <string name="setting_wear_album_art_fade_description">Трек өзгергенде альбом суретін бірқалыпты өшіру арқылы ауыстыру.</string>
     <string name="setting_wear_title_text_mode">Атау мәтінінің әрекеті</string>
-    <string name="setting_wear_title_text_mode_description">Қазір ойнатылып жатқан атау сыймай қалғанда қалай әрекет етеді: Automatic кішірейту, жолға бөлу және айналдыруды біріктіреді; басқа параметрлер бір ғана әрекетті қолданады.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Автоматты (кішірейту, кейін жолға бөлу, кейін айналдыру)</item>
         <item>Айналдыру (marquee)</item>
@@ -616,14 +575,10 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="setting_wear_artist_color">Орындаушы мәтінінің түсі</string>
     <string name="setting_wear_artist_custom_color">Орындаушының арнаулы түсі</string>
     <string name="setting_wear_artist_custom_color_description">Normal өңдеуінде қолданылатын орындаушы түсін таңдаңыз</string>
-    <string name="setting_wear_artist_desaturated">Қанықтығы төмен орындаушы түсі</string>
-    <string name="setting_wear_artist_desaturated_description">Альбомға негізделген орындаушы мәтінінің түсін жұмсарту — тек \"Орындаушы мәтінінің түсі\" Album color мәніне қойылғанда қолданылады</string>
 
     <string name="setting_wear_progress_color">Прогресс жолағының түсі</string>
     <string name="setting_wear_progress_custom_color">Прогресс жолағының арнаулы түсі</string>
     <string name="setting_wear_progress_custom_color_description">Normal өңдеуінде қолданылатын прогресс және іздеу түсін таңдаңыз</string>
-    <string name="setting_wear_progress_desaturated">Қанықтығы төмен прогресс түсі</string>
-    <string name="setting_wear_progress_desaturated_description">Альбомға негізделген прогресс жолағының түсін жұмсарту — тек \"Прогресс жолағының түсі\" Album color мәніне қойылғанда қолданылады</string>
 
     <string name="setting_wear_volume_color">Дыбыс жолағының түсі</string>
     <string name="setting_wear_volume_custom_color">Дыбыстың арнаулы түсі</string>
@@ -639,16 +594,6 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="setting_wear_queue_custom_color_description">Normal өңдеуінде қолданылатын кезек түсін таңдаңыз</string>
     <string name="setting_wear_shading_custom_color_description">Көлеңке градиентін бояйтын түсті таңдаңыз</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Бейтарап (тұрақты тақырып түсі)</item>
-        <item>Альбом түсі</item>
-        <item>Арнаулы түс</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Классикалық</item>
@@ -896,7 +841,6 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="setting_wear_aod_show_track_info">Әрдайым қосулы дисплейдегі трек ақпараты</string>
     <string name="setting_wear_aod_show_track_info_description">Қоршаған режимде трек атауы мен орындаушыны көрсету</string>
 
-    <string name="category_overlays_queue">Қабаттар және кезек</string>
     <string name="category_wf_panel_shared">Ортақ панель көрінісі</string>
     <string name="category_wf_panel_volume">Дыбыс панелі</string>
     <string name="category_wf_panel_seek">Прогресс және іздеу панелі</string>
@@ -919,13 +863,10 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="setting_wear_quick_panel_source_description">Бапталған түймелеріңізді немесе қазір ойнатып жатқан қолданба ұсынған әрекеттерді таңдаңыз.</string>
     <string name="quick_panel_open_note_title">Панельді ашу</string>
     <string name="quick_panel_open_note_description">Сағаттағы жылдам әрекеттер панелін ашу үшін қазір ойнатылып жатқан экранның ортасын екі рет түртіңіз.</string>
-    <string name="preview_current_app_action">Ағымдағы қолданба әрекеті</string>
-    <string name="preview_notification_controls">Медиа хабарландыру белгішесі</string>
     <string name="setting_wear_queue_style">Кезек стилі</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Жарлық мұқабаларын фон ретінде пайдалану</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Queue style Cover нұсқасы болғанда, алынған жарлық мұқабасы (трек, ойнату тізімі, орындаушы…) бар жылдам панель әрекет жолы да Up Next сияқты жапсырмасын сол суретпен толтырады. Мұқабасы алынбаған жарлықтар (жай қолданба белгішесі) әсер етпейді.</string>
     <string name="setting_wear_list_row_size">Тізім жапсырмасының өлшемі</string>
-    <string name="setting_wear_list_row_size_description">Кезек, мәзірлер және жылдам панельдегі толық ені бар жолдардың биіктігі.</string>
     <string name="setting_wear_progress_gradient">Палитраны сақинаға араластыру</string>
     <string name="setting_wear_progress_gradient_description">Көп реңкті түс өңдеуінде (Complementary, Triadic, Analogous, Duotone) тұтас сақина үш түстің барлығына біртіндеп ауысады. Альбом палитрасын басқа жерде сақтай отырып, бір түсті сақина үшін мұны өшіріңіз.</string>
     <string name="setting_wear_progress_style">Прогресс сақинасының стилі</string>
@@ -992,7 +933,6 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="setting_wear_artist_color_modifier">Орындаушы реңкі</string>
     <string name="setting_wear_clock_color_modifier">Сағат реңкі</string>
     <string name="wear_color_modifier_follow">Сағат реңкін қадағалау</string>
-    <string name="setting_wear_color_modifier_description">Палитраның қалай алынатынын өзгертпей түгел реттеңіз — барлық түс өңдеуімен жұмыс істейді</string>
     <string name="setting_wear_color_hue_shift">Түс ығысуы</string>
     <string name="setting_wear_color_hue_shift_description">Альбом палитрасын түс шеңбері бойымен градуспен (0–359) бұрады. Әр өңдеу негізгі түсін альбомның өз реңкінде ұстайды, сондықтан оны осы параметр өзгертеді. 0 альбом түсін сол күйінде пайдаланады; тұрақты Normal түс ешқашан ығыспайды.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1344,12 +1284,10 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
 
     <string name="setting_wear_idle_auto_open">Ештеңе ойнатылмағанда ашу</string>
     <string name="setting_wear_idle_auto_open_description">Музыка ойнатылмай тұрғанда сағат қолданбасын ашсаңыз, бірден осы экранға өтеді.</string>
-    <string name="wear_idle_action_resume">Соңғы қолданбаны жалғастыру</string>
     <string name="wear_idle_action_shortcuts">Ойнату тізімі жарлықтары</string>
     <string name="wear_idle_action_menu">Әрекеттер мәзірі</string>
     <string name="wear_idle_action_search">Іздеу</string>
     <string name="wear_idle_action_queue">Жуырда ойнатылған</string>
-    <string name="wear_idle_action_none">Түйме жоқ</string>
     <string name="wear_idle_auto_open_none">Ойнатқышта қалу</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1826,9 +1764,7 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
 
 
     <string name="setting_screen_buttons_curve">Шағын түймелер иілімі</string>
-    <string name="setting_screen_buttons_curve_description">Шағын түймелер иілу стилін таңдаңыз: жазық, доға, жұмсақ, иілген.</string>
     <string name="setting_screen_buttons_shape">Шағын түймелер пішіні</string>
-    <string name="setting_screen_buttons_shape_description">Шағын түймелердің пішіні мен орналасу форматын таңдаңыз.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Жапсырма (Әдепкі)</item>
         <item>Шеңбер</item>
@@ -1930,16 +1866,6 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Бейтарап</item>
-        <item>Альбом түсі</item>
-        <item>Арнаулы түс</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Толық мұқаба</item>
@@ -2117,9 +2043,6 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
 Vibration Center сағатты дірілдеткен сайын, Svartifoss хабарландыру мәтінінің қалқымасын көрсетеді, сондықтан Svartifoss-тан шықпай-ақ хабарландыруды тез қарай аласыз.</string>
     <string name="setting_notification_timeout">Хабарландыру қалқымасының тайм-ауты</string>
     <string name="setting_notification_timeout_description">Хабарландыру қалқымасы <![CDATA[<b>%1$s seconds</b>]]> кейін автоматты түрде жабылады. Автоматты жабуды өшіру үшін 0 енгізіңіз.</string>
-    <string name="app_required">Қолданба қажет</string>
-    <string name="vibration_center_required_description">Бұл мүмкіндікті пайдалану үшін басқа (тегін) қолданбаны орнату керек: Vibration Center for Wear.</string>
-    <string name="open_play_store">Play Store ашу</string>
     <string name="error_no_notification_service_support">Кешіріңіз, құрылғыңыз хабарландыру қызметтерін қолдамайтын сияқты</string>
     <string name="setting_always_select_center_action">Әрдайым ортаңғы әрекетті таңдау</string>
     <string name="setting_always_select_center_action_description">Қосылғанда әрекеттер тізімін түрту әрдайым ортаңғы (белгіленген) параметрді таңдайды, қай параметрді түрткеніңізге қарамастан.</string>
@@ -2152,7 +2075,6 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string name="color_picker_recent">Жақында пайдаланылған</string>
     <string name="color_picker_copied">Түс коды көшірілді</string>
     <string name="color_picker_default">Әдепкі</string>
-    <string name="color_picker_invalid">Жарамсыз түс коды</string>
     <string name="color_picker_current">Ағымдағы: %s</string>
 
     <string name="drawer_version_format">Нұсқа %1$s</string>
@@ -2195,13 +2117,11 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <plurals name="watch_streaming_shortcuts_summary">
         <item quantity="other">%1$d сақталған жарлық · Quick Actions және сағат мәзірінде қолжетімді</item>
     </plurals>
-    <string name="category_music_apps">Музыка қолданбалары және қызметтер</string>
     <string name="category_apps_content">Ән мәтіні және метадеректер</string>
     <string name="category_streaming_services">Стриминг жарлықтары</string>
     <string name="category_queue_artwork">Кезек суреттері</string>
     <string name="category_system_access">Android рұқсаттары және хабарландырулар</string>
     <string name="setting_apps_integrations">Қолдау көрсетілетін музыка қызметтері</string>
-    <string name="setting_apps_integrations_description">Сілтемелер YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music және SoundCloud-пен жұмыс істейді. Тіркелгіге рұқсат қажет емес.</string>
     <string name="setting_apps_integrations_none">Қолдау көрсетілетін қолданба табылмады. Жарлықтар браузерде немесе басқа үйлесімді қолданбада ашыла алады.</string>
     <string name="setting_apps_integrations_installed">%2$d ішінен %1$d табылды: %3$s</string>
     <string name="setting_streaming_open_mode">Стриминг сілтемелерін мынамен ашу</string>
@@ -2619,7 +2539,6 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string name="background_editor_reset_layers">Қалпына келтіру</string>
     <string name="background_editor_empty">Қабаттар жоқ. Көркем сурет өздігінен көрсетіледі.</string>
     <string name="background_editor_note">Бұл тізімнің жоғарғы жағындағы қабат барлығының үстіне салынады; төменгі қабат көркем суретке ең жақын орналасады.</string>
-    <string name="background_editor_full">%1$d қабатқа дейін қабаттастыруға болады.</string>
     <string name="background_layer_kind_wash">Фон</string>
     <string name="background_layer_kind_shade">Көлеңкелеу</string>
     <string name="background_layer_kind_floor">Акцент негізі</string>
@@ -2630,7 +2549,6 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string name="background_layer_style_title">%1$s қабаты</string>
     <string name="background_layer_opacity">Күші</string>
     <string name="background_layer_color">Түс</string>
-    <string name="background_layer_custom_color">Түсті таңдау</string>
     <string name="background_layer_duplicate">Көшірмелеу</string>
     <string name="background_layer_remove">Жою</string>
     <string name="background_layer_color_default">Әдепкі</string>
@@ -3049,7 +2967,6 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string name="user_font_error_too_large">Бұл файлдың өлшемі %1$s. Сағатқа жылдам жетуі үшін қаріп %2$s шамасынан кіші болуы керек.</string>
     <string name="user_font_error_not_a_font">Бұл файл осы телефон оқи алатын қаріп емес. TrueType және OpenType (.ttf, .otf) жұмыс істейді; веб-қаріптер (.woff, .woff2) жұмыс істемейді.</string>
     <string name="user_font_error_unreadable">Бұл файлды оқу мүмкін болмады. Оны қайта таңдап көріңіз немесе алдымен осы телефонға көшіріңіз.</string>
-    <string name="user_font_not_shareable">Өз қарпіңізді пайдаланатын тақырыптар осы телефонда қалады</string>
     <string name="setting_custom_album_art_image">Пайдаланылатын сурет</string>
     <string name="setting_custom_album_art_folder">Суреттер алынатын қалта</string>
     <string name="setting_custom_album_art_none">Әлі таңдалмаған — таңдау үшін түртіңіз</string>
@@ -3057,7 +2974,6 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string name="custom_album_art_image_set">Бұл сурет енді ойнатқыштың артында орналасады.</string>
     <string name="custom_album_art_folder_set">Әр трек үшін сол қалтадан бір сурет көрсетіледі.</string>
     <string name="custom_album_art_error">Мұны ашу мүмкін болмады. Қайта таңдаңыз немесе осы телефонның өз жадынан бір нәрсе таңдаңыз.</string>
-    <string name="custom_album_art_not_shareable">Өз суреттеріңізді пайдаланатын тақырыптар осы телефонда қалады</string>
     <string name="setting_wear_text_block_align">Мәтінді туралау</string>
     <string name="setting_wear_text_block_align_description">Трек мәтіні тураланатын жиек. «Бетке сай» параметрі әр бет үшін жобаланған туралауды сақтайды.</string>
     <string name="setting_wear_text_block_position">Мәтін орны</string>
@@ -3158,7 +3074,6 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
         <item quantity="one">%1$d қызметі таңдалған қолданбаны пайдаланады</item>
         <item quantity="other">%1$d қызметтері таңдалған қолданбаларды пайдаланады</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Сілтемені аша алатын қолданбалар және орнатылған медиа ойнатқыштар көрсетіледі.</string>
     <string name="streaming_route_automatic">Автоматты (анықталған қолданба)</string>
     <string name="action_symfonium_start">Symfonium қолданбасында медианы бастау</string>
     <string name="action_symfonium_start_named">Symfonium қолданбасында бастау: %1$s</string>

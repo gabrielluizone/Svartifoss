@@ -57,7 +57,6 @@
     <string name="controls_state_playing">Hudba sa prehráva</string>
     <string name="controls_state_stopped">Žiadne prehrávanie</string>
 
-    <string name="watch_live_preview">Živá ukážka hodiniek</string>
     <string name="watch_preview_description">Živá ukážka vybranej plochy hodiniek. Zmeny sa tu zobrazia skôr, ako ich vyskúšate na hodinkách.</string>
     <string name="watch_section_style">Prehrávač</string>
     <string name="watch_section_style_description">Vyberte rozloženie prehrávača a správanie názvu, času a priebehu.</string>
@@ -73,8 +72,6 @@
     <string name="watch_section_panels_description">Nastavte štýl hlasitosti, posúvania, rýchleho panela a poradia; zameranie riadka otvorí danú plochu v ukážke.</string>
     <string name="watch_section_mini_buttons">Mini tlačidlá</string>
     <string name="watch_section_mini_buttons_description">Nastavte štýl voliteľného riadka skratiek. Ťuknutím na „Mini tlačidlá“ nižšie priraďte ich akcie v Ovládaní.</string>
-    <string name="watch_overview_description">Vyberte, čo chcete prispôsobiť. Ukážka a uložený motív zostávajú aktívne vo všetkých oblastiach.</string>
-    <string name="watch_back_to_overview">Späť na oblasti hodiniek</string>
 
     <string name="settings_section_general">Všeobecné</string>
     <string name="settings_section_general_description">Motív aplikácie, farba akcentu a nastavenia aktualizácií.</string>
@@ -86,8 +83,6 @@
     <string name="settings_section_apps_description">Nájdite texty a metadáta, skratky streamovania, obrázky poradia a prístup Androidu.</string>
     <string name="settings_section_data">Dáta a podpora</string>
     <string name="settings_section_data_description">Zálohujte svoje nastavenie, skontrolujte verziu a diagnostiku alebo získajte pomoc.</string>
-    <string name="settings_overview_description">Vyberte oblasť. Súvisiace možnosti zostávajú spolu, pričom vyhľadávanie vás stále môže preniesť priamo na ľubovoľné nastavenie.</string>
-    <string name="settings_back_to_overview">Späť na oblasti nastavení</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">Ako používať Svartifoss</string>
@@ -150,8 +145,6 @@
     <string name="action_volume_up">Zvýšiť hlasitosť</string>
     <string name="volume_down">Znížiť hlasitosť</string>
     <string name="group_volume_controls">Ovládanie hlasitosti</string>
-    <string name="no_watch_detected">Hodinky neboli zistené</string>
-    <string name="connection_instructions">Otvorte Svartifoss na hodinkách a spustite pripojenie</string>
     <string name="playing_controls">Ovládanie počas prehrávania</string>
     <string name="stopped_controls">Ovládanie bez prehrávania</string>
     <string name="actions_menu">Ponuka akcií</string>
@@ -237,7 +230,6 @@
     <string name="swap_action">Vymeniť akciu</string>
     <string name="open_actions_menu">Otvoriť ponuku akcií</string>
     <string name="open_playlist_menu">Zobraziť aktuálny zoznam skladieb</string>
-    <string name="misc_settings">Rôzne nastavenia</string>
 
     <string name="category_backup">Záloha</string>
     <string name="export_config">Exportovať konfiguráciu</string>
@@ -252,8 +244,6 @@
     <string name="action_restart_now">Reštartovať teraz</string>
 
     <string name="category_about">O aplikácii</string>
-    <string name="category_music_screen">Obrazovka hudby</string>
-    <string name="category_watch_screen">Obrazovka hodiniek</string>
     <string name="category_mini_buttons">Mini tlačidlá</string>
     <string name="category_screen_face">Vzhľad prehrávača</string>
     <string name="category_wf_screen_behavior">Správanie obrazovky</string>
@@ -294,11 +284,9 @@
     <string name="preview_verse_current">riadok prehrávaný teraz</string>
     <string name="preview_verse_next">a nasledujúci</string>
     <string name="preview_chat_today">Dnes</string>
-    <string name="category_gestures">Gestá a vstup</string>
     <string name="category_watch_navigation">Navigácia a skratky</string>
     <string name="category_rotary_input">Otočný vstup a ladenie</string>
     <string name="category_watch_feedback">Spätná väzba a správanie pri ukončení</string>
-    <string name="category_watch_display">Obrazovka hodiniek</string>
     <string name="setting_wear_keep_screen_on">Nechať obrazovku zapnutú</string>
     <string name="setting_wear_keep_screen_on_description">Zabráni zhasnutiu obrazovky hodiniek po uplynutí času nečinnosti, kým je otvorená obrazovka Svartifoss. Spustenie zápästia stále stlmí hodinky — toto gesto patrí systému. Spotrebuje viac batérie. Obrazovka textu piesne zostáva vždy zapnutá bez ohľadu na toto nastavenie.</string>
     <string name="setting_lyrics_enabled">Vyhľadávať texty online</string>
@@ -327,7 +315,6 @@
     <string name="setting_always_show_time_on_description">Aktuálny čas sa bude zobrazovať vždy. Horná ikona akcie nebude viditeľná (nahradia ju hodiny), ale akcia bude naďalej fungovať normálne.</string>
     <string name="notification_action_stop">Zastaviť</string>
     <string name="notification_action_force_stop">Vynútiť zastavenie</string>
-    <string name="notification_action_themes">Témy</string>
     <string name="notification_up_next">Ďalšia skladba: %1$s</string>
     <string name="error_notification_access">Žiadny prístup k oznámeniam. Skontrolujte telefón.</string>
     <string name="error_notifications">Oznámenia o chybách</string>
@@ -355,13 +342,10 @@
     <string name="no_watch_app_title">Nainštalujte Svartifoss do hodiniek</string>
     <string name="no_watch_app_description">Svartifoss nenašiel svoju aplikáciu pre hodinky na spárovaných hodinkách Wear OS. Aplikácie telefónu a hodiniek fungujú spolu — bez aplikácie v hodinkách nebude ovládanie prehrávania zo zápästia fungovať.\n\nGoogle Play nainštaluje aplikáciu pre hodinky automaticky — môže to trvať niekoľko minút. Ak sa neobjavila, klepnutím nižšie otvorte Svartifoss v Obchode Play na hodinkách.</string>
     <string name="no_watch_app_button">Otvoriť na hodinkách</string>
-    <string name="required_permission">Požadované povolenie</string>
     <string name="setting_pause_on_swipe_exit">Pozastaviť prehrávanie pri ukončení potiahnutím</string>
     <string name="setting_pause_on_swipe_exit_description">Automaticky pozastaviť akékoľvek prehrávanie pri ukončení Svartifoss na hodinkách gestom potiahnutia doľava.\n\nUkončenie tlačidlom napájania nie je ovplyvnené a nikdy automaticky nepozastaví prehrávanie.</string>
     <string name="setting_rotating_crown_off_period">Oneskorenie otočného vstupu po zapnutí obrazovky</string>
     <string name="setting_rotating_crown_off_period_description">Otočné vstupy (napr. korunky) môžu byť na niektorých zariadeniach príliš citlivé. Aby sa zabránilo náhodným zmenám hlasitosti, otočný vstup bude vypnutý na <![CDATA[<b>%1$s milisekúnd</b>]]> po zapnutí obrazovky.</string>
-    <string name="setting_rotary_seek">Posúvať otočnou korunkou</string>
-    <string name="setting_rotary_seek_description">Keď je zapnuté, otáčanie korunky posúva aktuálnu skladbu namiesto zmeny hlasitosti. Hlasitosť možno naďalej meniť tlačidlami na obrazovke alebo fyzickými tlačidlami.</string>
     <string name="setting_wear_rotary_action">Otočná korunka / luneta</string>
     <string name="wear_rotary_action_volume">Zmeniť hlasitosť</string>
     <string name="wear_rotary_action_seek">Posúvať skladbu</string>
@@ -373,7 +357,6 @@
     <string name="setting_haptic_feedback">Haptická odozva</string>
     <string name="setting_haptic_feedback_description">Vibrovať hodinky pri stlačení tlačidiel.</string>
     <string name="setting_auto_start">Automaticky otvárať Svartifoss</string>
-    <string name="setting_auto_start_description">Automaticky otvoriť Svartifoss na hodinkách, keď sa v telefóne začne prehrávať hudba.</string>
     <string name="setting_auto_start_apps_blacklist">Aplikácie s automatickým spustením</string>
     <string name="setting_auto_start_apps_blacklist_description">Zoznam mediálnych aplikácií, ktoré môžu automaticky spustiť Svartifoss</string>
     <string name="setting_dim_album_art">Tieňovanie prehrávača</string>
@@ -382,8 +365,6 @@
     <string name="setting_album_art_style_description">Vyberte vzhľad pozadia „Práve sa prehráva“ na hodinkách.</string>
     <string name="setting_album_art_blur_radius">Intenzita rozmazania</string>
     <string name="setting_album_art_blur_radius_description">Sila rozmazania celej obrazovky, keď vybrané pozadie používa rozmazanie. Aktuálne <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Intenzita stmavenia</string>
-    <string name="setting_album_art_dim_strength_description">Ako silno sa obal albumu stmaví pre lepšiu čitateľnosť textu. Aktuálne <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Štýl tieňovania</string>
     <string name="setting_player_shading_intensity">Intenzita tieňovania</string>
     <string name="setting_player_shading_intensity_description">Ako silno tieňovanie stmaví pozadie. 100%% je plná intenzita; vyššia hodnota pridá kontrast (až 150%%). Aktuálne <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -394,11 +375,6 @@
     <string name="reset_appearance_confirm_message">Nastavenia vzhľadu tohto ciferníka sa vrátia na predvolené hodnoty. Nastavenia správania ani ostatné ciferníky nebudú ovplyvnené.</string>
     <string name="reset_appearance_confirm_button">Obnoviť</string>
     <string name="reset_appearance_done">Rozloženie obnovené na predvolené hodnoty</string>
-    <string name="setting_reset_all_faces">Obnoviť všetky ciferníky na predvolené hodnoty</string>
-    <string name="setting_reset_all_faces_description">Obnoviť vzhľad všetkých vstavaných ciferníkov na pôvodné predvolené hodnoty</string>
-    <string name="reset_all_faces_confirm_title">Obnoviť všetky ciferníky?</string>
-    <string name="reset_all_faces_confirm_message">Vzhľad všetkých vstavaných ciferníkov sa vráti na pôvodné predvolené hodnoty a aktívna vlastná téma sa vypne. Uložené vlastné témy, nastavenia správania a vybraný ciferník zostanú zachované.</string>
-    <string name="reset_all_faces_confirm_button">Obnoviť všetko</string>
     <string name="reset_all_faces_done">Všetky ciferníky obnovené na predvolené hodnoty</string>
     <string name="face_reset_migration_title">Aktualizujte vzhľad hodiniek</string>
     <string name="setting_player_shading_color">Farba tieňovania</string>
@@ -448,15 +424,10 @@
     <string name="setting_rotary_deadzone">Mŕtva zóna otočného vstupu</string>
     <string name="setting_rotary_deadzone_description">Minimálny pohyb korunky pred použitím zmeny hlasitosti alebo posunu. Pomáha zabrániť náhodným úpravám. Aktuálne <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Prostredie Wear</string>
     <string name="setting_swipe_gestures_hint">Gestá potiahnutia</string>
     <string name="setting_swipe_gestures_hint_description">Potiahnutie nahor/nadol/doľava môže otvoriť ľubovoľnú akciu. Klepnutím sem ich nastavíte pre stav Prehráva sa hudba alebo Bez prehrávania. Potiahnutie doprava zostáva vyhradené na ukončenie aplikácie.</string>
     <string name="setting_screen_buttons_hint">Mini tlačidlá</string>
     <string name="setting_screen_buttons_hint_description">Až tri viditeľné tlačidlá, každé s akciou klepnutia a dlhého stlačenia. Klepnutím sem ich nastavíte pre stav Prehráva sa hudba alebo Bez prehrávania.</string>
-    <string name="dev_screen_buttons_offset">Poloha mini tlačidiel</string>
-    <string name="dev_screen_buttons_offset_description">Uprednostnená vzdialenosť v dp medzi spodnou časťou obrazovky hodiniek a mini tlačidlami (predvolene 42). Riadok sa stále automaticky prispôsobí, aby neprekážal dlhým názvom.</string>
-    <string name="setting_screen_buttons_tilt">Naklonenie tlačidiel</string>
-    <string name="setting_screen_buttons_tilt_description">Ako veľmi bočné tlačidlá kopírujú zakrivenie obrazovky. 0 = rovný riadok; 100 = plný oblúk s naklonenými ikonami.</string>
     <string name="setting_screen_buttons_bg">Pozadie mini tlačidiel</string>
     <string name="setting_screen_buttons_opacity">Nepriehľadnosť mini tlačidiel</string>
     <string name="setting_screen_buttons_opacity_description">Nepriehľadnosť celej skupiny mini tlačidiel (0–100%%). Aktuálne <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -471,8 +442,6 @@
     <string name="quick_panel_default_shuffle">Náhodne</string>
     <string name="quick_panel_default_repeat">Opakovať</string>
     <string name="quick_panel_default_up_next">Nasleduje</string>
-    <string name="setting_wear_center_long_press_queue">Dlhým stlačením stredu otvoríte rad</string>
-    <string name="setting_wear_center_long_press_queue_description">Dlhým stlačením stredu obrazovky „Práve sa prehráva“ otvoríte rad prehrávania.</string>
     <string name="setting_wear_center_long_press">Dlhé stlačenie stredu</string>
     <string-array name="wear_center_long_press_entries">
         <item>Zmeniť ciferník</item>
@@ -515,16 +484,9 @@
     <string name="wear_screen_theme_minimal_description">Používa menšie a nenápadnejšie ovládacie prvky, pričom všetky akcie zostávajú viditeľné a použiteľné.</string>
     <string name="wear_screen_theme_compact">Kompaktné</string>
     <string name="wear_screen_theme_compact_description">Používa kompaktnejšie ovládanie bez zmeny vašich akcií.</string>
-    <string name="wear_screen_theme_cinema">Kino</string>
-    <string name="wear_screen_theme_cinema_description">Zjemňuje ovládacie prvky bez zmeny obalu.</string>
-    <string name="wear_screen_theme_vivid">Živé</string>
-    <string name="wear_screen_theme_vivid_description">Používa väčšie a výraznejšie ovládacie prvky.</string>
     <string name="wear_screen_theme_contrast">Vysoký kontrast</string>
     <string name="wear_screen_theme_contrast_description">Používa väčšie ovládacie prvky pre jednoduchšie čítanie.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Používa kompaktné, mierne stlmené ovládacie prvky. Samotné pozadie nestmaví — na to použite nastavenia pozadia.</string>
     <string name="wear_screen_theme_hidden">Skryté</string>
-    <string name="wear_screen_theme_hidden_description">Úplne skryje všetky ikony ovládacích prvkov. Dotykové oblasti zostanú aktívne a plne funkčné.</string>
     <string name="setting_wear_font">Písmo</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Predvolené písmo aplikácie.</string>
@@ -568,12 +530,9 @@
     <string name="wear_font_condensed_medium_description">Úzka rodina so silnejšími ťahmi a výbornou čitateľnosťou.</string>
     <string name="wear_font_cursive">Písané</string>
     <string name="wear_font_cursive_description">Dekoratívne písané písmo.</string>
-    <string name="setting_wear_dynamic_accent">Dynamický akcent na hodinkách</string>
-    <string name="setting_wear_dynamic_accent_description">Prispôsobí farby hodiniek založené na albume aktuálnemu obalu. Keď je vypnuté, možnosti Farba albumu používajú statický akcent témy.</string>
     <string name="setting_wear_album_art_fade">Prechod albumového obalu prelínaním</string>
     <string name="setting_wear_album_art_fade_description">Plynulo prelínať obal albumu pri zmene skladby.</string>
     <string name="setting_wear_title_text_mode">Správanie textu názvu</string>
-    <string name="setting_wear_title_text_mode_description">Určuje, ako sa správa názov prehrávanej skladby, keď sa nezmestí: Automaticky kombinuje zmenšenie, zalomenie a posúvanie; ostatné možnosti používajú iba jeden spôsob.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Automaticky (zmenšiť, potom zalomiť, potom posúvať)</item>
         <item>Posúvať (marquee)</item>
@@ -598,14 +557,10 @@
     <string name="setting_wear_artist_color">Farba textu interpreta</string>
     <string name="setting_wear_artist_custom_color">Vlastná farba interpreta</string>
     <string name="setting_wear_artist_custom_color_description">Vyberte farbu interpreta použitú pri normálnom spracovaní</string>
-    <string name="setting_wear_artist_desaturated">Odsýtená farba interpreta</string>
-    <string name="setting_wear_artist_desaturated_description">Zjemní farbu textu interpreta podľa albumu — platí len vtedy, keď je „Farba textu interpreta“ nastavená na Farbu albumu</string>
 
     <string name="setting_wear_progress_color">Farba panela priebehu</string>
     <string name="setting_wear_progress_custom_color">Vlastná farba panela priebehu</string>
     <string name="setting_wear_progress_custom_color_description">Vyberte farbu priebehu a posúvania použitú pri normálnom spracovaní</string>
-    <string name="setting_wear_progress_desaturated">Odsýtená farba panela priebehu</string>
-    <string name="setting_wear_progress_desaturated_description">Zjemní farbu panela priebehu podľa albumu — platí len vtedy, keď je „Farba panela priebehu“ nastavená na Farbu albumu</string>
 
     <string name="setting_wear_volume_color">Farba panela hlasitosti</string>
     <string name="setting_wear_volume_custom_color">Vlastná farba hlasitosti</string>
@@ -621,16 +576,6 @@
     <string name="setting_wear_queue_custom_color_description">Vyberte farbu poradia použitú pri normálnom spracovaní</string>
     <string name="setting_wear_shading_custom_color_description">Vyberte farbu, ktorá tónuje prechod tieňovania</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Neutrálne (statická farba motívu)</item>
-        <item>Farba albumu</item>
-        <item>Vlastná farba</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Klasický</item>
@@ -878,7 +823,6 @@
     <string name="setting_wear_aod_show_track_info">Informácie o skladbe na vždy zapnutom displeji</string>
     <string name="setting_wear_aod_show_track_info_description">Zobraziť názov skladby a interpreta v ambientnom režime</string>
 
-    <string name="category_overlays_queue">Prekrytia a poradie</string>
     <string name="category_wf_panel_shared">Vzhľad spoločných panelov</string>
     <string name="category_wf_panel_volume">Panel hlasitosti</string>
     <string name="category_wf_panel_seek">Panel priebehu a posúvania</string>
@@ -901,13 +845,10 @@
     <string name="setting_wear_quick_panel_source_description">Vyberte nakonfigurované tlačidlá alebo akcie poskytované práve prehrávajúcou aplikáciou.</string>
     <string name="quick_panel_open_note_title">Otvorenie panela</string>
     <string name="quick_panel_open_note_description">Dvojitým klepnutím na stred obrazovky prehrávania otvoríte panel rýchlych akcií na hodinkách.</string>
-    <string name="preview_current_app_action">Akcia aktuálnej aplikácie</string>
-    <string name="preview_notification_controls">Ikona z mediálneho upozornenia</string>
     <string name="setting_wear_queue_style">Štýl poradia</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Použiť obaly skratiek ako pozadie</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Keď je Štýl poradia variantom Obal, riadok akcie rýchleho panela s načítaným obalom skratky (skladba, playlist, interpret…) tiež vyplní svoju kapsulku týmto obrázkom, podobne ako Ďalej. Skratky bez načítaného obalu (obyčajná ikona aplikácie) nie sú ovplyvnené.</string>
     <string name="setting_wear_list_row_size">Veľkosť kapsulky zoznamu</string>
-    <string name="setting_wear_list_row_size_description">Výška riadkov na celú šírku v poradí, ponukách a rýchlom paneli.</string>
     <string name="setting_wear_progress_gradient">Prelínať paletu do kruhu</string>
     <string name="setting_wear_progress_gradient_description">Pri viacfarebnom spracovaní (Doplnkové, Triadické, Analogické, Duotón) plný kruh plynulo prechádza všetkými tromi farbami. Vypnite, ak chcete jednofarebný kruh a zároveň zachovať paletu albumu všade inde.</string>
     <string name="setting_wear_progress_style">Štýl kruhu priebehu</string>
@@ -974,7 +915,6 @@
     <string name="setting_wear_artist_color_modifier">Tón interpreta</string>
     <string name="setting_wear_clock_color_modifier">Tón hodín</string>
     <string name="wear_color_modifier_follow">Podľa tónu hodiniek</string>
-    <string name="setting_wear_color_modifier_description">Upraví celú paletu bez zmeny spôsobu jej odvodenia — funguje pri každom spracovaní farieb</string>
     <string name="setting_wear_color_hue_shift">Posun farby</string>
     <string name="setting_wear_color_hue_shift_description">Otáča paletu albumu po farebnom kruhu v stupňoch (0–359). Každé spracovanie ponecháva hlavnú farbu na vlastnom odtieni albumu, takže toto nastavenie ju mení. 0 používa farbu albumu bez zmeny; pevná Normálna farba sa nikdy neposúva.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1326,12 +1266,10 @@
 
     <string name="setting_wear_idle_auto_open">Otvoriť, keď sa nič neprehráva</string>
     <string name="setting_wear_idle_auto_open_description">Prejde priamo na túto obrazovku, keď otvoríte aplikáciu hodiniek bez prehrávanej hudby.</string>
-    <string name="wear_idle_action_resume">Pokračovať v poslednej aplikácii</string>
     <string name="wear_idle_action_shortcuts">Skratky playlistov</string>
     <string name="wear_idle_action_menu">Ponuka akcií</string>
     <string name="wear_idle_action_search">Hľadať</string>
     <string name="wear_idle_action_queue">Nedávno prehrané</string>
-    <string name="wear_idle_action_none">Bez tlačidla</string>
     <string name="wear_idle_auto_open_none">Zostať v prehrávači</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1808,9 +1746,7 @@
 
 
     <string name="setting_screen_buttons_curve">Zakrivenie minitlačidiel</string>
-    <string name="setting_screen_buttons_curve_description">Vyberte štýl zakrivenia minitlačidiel: ploché, oblúk, jemné, zakrivené.</string>
     <string name="setting_screen_buttons_shape">Tvar minitlačidiel</string>
-    <string name="setting_screen_buttons_shape_description">Vyberte tvar a formát rozloženia minitlačidiel.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Kapsula (predvolené)</item>
         <item>Kruh</item>
@@ -1912,16 +1848,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Neutrálne</item>
-        <item>Farba albumu</item>
-        <item>Vlastná farba</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Celý obal</item>
@@ -2097,9 +2023,6 @@
     <string name="setting_enable_notifications_description">Táto funkcia vyžaduje inú aplikáciu na správu upozornení (Vibration Center for Wear).\n\nVždy, keď Vibration Center zavibruje hodinkami, Svartifoss zobrazí vyskakovacie okno s textom upozornenia, takže ho môžete rýchlo pozrieť bez opustenia Svartifossu.</string>
     <string name="setting_notification_timeout">Časový limit vyskakovacieho upozornenia</string>
     <string name="setting_notification_timeout_description">Vyskakovacie upozornenie sa automaticky zatvorí po <![CDATA[<b>%1$s sekundách</b>]]>. Zadajte 0 na vypnutie automatického zatvárania.</string>
-    <string name="app_required">Vyžaduje sa aplikácia</string>
-    <string name="vibration_center_required_description">Na používanie tejto funkcie musíte nainštalovať inú (bezplatnú) aplikáciu: Vibration Center for Wear.</string>
-    <string name="open_play_store">Otvoriť Obchod Play</string>
     <string name="error_no_notification_service_support">Ľutujeme, vaše zariadenie zrejme nepodporuje služby upozornení</string>
     <string name="setting_always_select_center_action">Vždy vybrať strednú akciu</string>
     <string name="setting_always_select_center_action_description">Keď je zapnuté, klepnutie na zoznam akcií vždy vyberie strednú (zvýraznenú) možnosť bez ohľadu na to, na ktorú možnosť ste klepli.</string>
@@ -2132,7 +2055,6 @@
     <string name="color_picker_recent">Naposledy použité</string>
     <string name="color_picker_copied">Kód farby skopírovaný</string>
     <string name="color_picker_default">Predvolené</string>
-    <string name="color_picker_invalid">Neplatný kód farby</string>
     <string name="color_picker_current">Aktuálne: %s</string>
 
     <string name="drawer_version_format">Verzia %1$s</string>
@@ -2178,13 +2100,11 @@
         <item quantity="many">%1$d uloženej skratky · Dostupné v rýchlych akciách a ponuke hodiniek</item>
         <item quantity="other">%1$d uložených skratiek · Dostupné v rýchlych akciách a ponuke hodiniek</item>
     </plurals>
-    <string name="category_music_apps">Hudobné aplikácie a služby</string>
     <string name="category_apps_content">Texty a metadáta</string>
     <string name="category_streaming_services">Skratky streamovania</string>
     <string name="category_queue_artwork">Obrázky poradia</string>
     <string name="category_system_access">Prístup Androidu a upozornenia</string>
     <string name="setting_apps_integrations">Podporované hudobné služby</string>
-    <string name="setting_apps_integrations_description">Odkazy fungujú s YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music a SoundCloud. Prístup k účtu nie je potrebný.</string>
     <string name="setting_apps_integrations_none">Nebola zistená žiadna podporovaná aplikácia. Skratky sa stále môžu otvoriť v prehliadači alebo inej kompatibilnej aplikácii.</string>
     <string name="setting_apps_integrations_installed">Zistené %1$d z %2$d: %3$s</string>
     <string name="setting_streaming_open_mode">Otvárať streamovacie odkazy pomocou</string>
@@ -2608,7 +2528,6 @@
     <string name="background_editor_reset_layers">Obnoviť</string>
     <string name="background_editor_empty">Žiadne vrstvy. Obal sa zobrazuje samostatne.</string>
     <string name="background_editor_note">Vrstva navrchu tohto zoznamu sa vykresľuje nad všetkým ostatným; spodná vrstva leží najbližšie k obalu.</string>
-    <string name="background_editor_full">Môžete navrstviť až %1$d vrstiev.</string>
     <string name="background_layer_kind_wash">Pozadie</string>
     <string name="background_layer_kind_shade">Tieňovanie</string>
     <string name="background_layer_kind_floor">Základ akcentu</string>
@@ -2619,7 +2538,6 @@
     <string name="background_layer_style_title">Vrstva %1$s</string>
     <string name="background_layer_opacity">Intenzita</string>
     <string name="background_layer_color">Farba</string>
-    <string name="background_layer_custom_color">Vybrať farbu</string>
     <string name="background_layer_duplicate">Duplikovať</string>
     <string name="background_layer_remove">Odstrániť</string>
     <string name="background_layer_color_default">Predvolené</string>
@@ -3038,7 +2956,6 @@
     <string name="user_font_error_too_large">Veľkosť súboru je %1$s. Font musí mať menej než %2$s, aby sa mohol rýchlo dostať do hodiniek.</string>
     <string name="user_font_error_not_a_font">Tento súbor nie je font, ktorý by telefón dokázal prečítať. TrueType a OpenType (.ttf, .otf) fungujú; webové fonty (.woff, .woff2) nie.</string>
     <string name="user_font_error_unreadable">Tento súbor sa nepodarilo prečítať. Skúste ho vybrať znova alebo ho najprv skopírujte do tohto telefónu.</string>
-    <string name="user_font_not_shareable">Motívy používajúce váš vlastný font zostávajú v tomto telefóne</string>
     <string name="setting_custom_album_art_image">Obrázok k použitie</string>
     <string name="setting_custom_album_art_folder">Priečinok, z ktorého sa berú obrázky</string>
     <string name="setting_custom_album_art_none">Zatiaľ nevybrané — ťuknutím vybrať</string>
@@ -3046,7 +2963,6 @@
     <string name="custom_album_art_image_set">Tento obrázok sa teraz zobrazí za prehrávačom.</string>
     <string name="custom_album_art_folder_set">Pre každú skladbu sa vykreslí obrázok z tohto priečinka.</string>
     <string name="custom_album_art_error">To sa nepodarilo otvoriť. Vyberte to znova alebo zvoľte niečo z vlastného úložiska tohto telefónu.</string>
-    <string name="custom_album_art_not_shareable">Motívy používajúce vaše vlastné obrázky zostávajú v tomto telefóne</string>
     <string name="setting_wear_text_block_align">Zarovnanie textu</string>
     <string name="setting_wear_text_block_align_description">Ku ktorému okraju sa text skladby zarovnáva. Voľba Podľa ciferníka zachová zarovnanie, pre ktoré bol každý ciferník navrhnutý.</string>
     <string name="setting_wear_text_block_position">Poloha textu</string>
@@ -3147,7 +3063,6 @@
         <item quantity="one">Služba %1$d používa vybranú aplikáciu</item>
         <item quantity="other">Služby %1$d používajú vybrané aplikácie</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">, ktoré dokážu otvoriť odkaz, plus nainštalované prehrávače médií.</string>
     <string name="streaming_route_automatic">Automaticky (zistená aplikácia)</string>
     <string name="action_symfonium_start">Spustiť médium v Symfonium</string>
     <string name="action_symfonium_start_named">Spustiť v Symfonium: %1$s</string>

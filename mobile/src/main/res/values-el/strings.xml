@@ -56,7 +56,6 @@
     <string name="controls_state_playing">Μουσική παίζει</string>
     <string name="controls_state_stopped">Καμία αναπαραγωγή</string>
 
-    <string name="watch_live_preview">Ζωντανή προεπισκόπηση ρολογιού</string>
     <string name="watch_preview_description">Ζωντανή προεπισκόπηση της επιλεγμένης επιφάνειας ρολογιού. Οι αλλαγές εμφανίζονται εδώ πριν τις δοκιμάσετε στο ρολόι.</string>
     <string name="watch_section_style">Player</string>
     <string name="watch_section_style_description">Επιλέξτε τη διάταξη του player και πώς συμπεριφέρονται ο τίτλος, ο χρόνος και η πρόοδος.</string>
@@ -137,8 +136,6 @@
     <string name="action_volume_up">Αύξηση έντασης</string>
     <string name="volume_down">Μείωση έντασης</string>
     <string name="group_volume_controls">Χειριστήρια έντασης</string>
-    <string name="no_watch_detected">Δεν εντοπίστηκε ρολόι</string>
-    <string name="connection_instructions">Ανοίξτε το Svartifoss στο ρολόι για να ξεκινήσει η σύνδεση</string>
     <string name="playing_controls">Χειριστήρια κατά την αναπαραγωγή</string>
     <string name="stopped_controls">Χειριστήρια χωρίς αναπαραγωγή</string>
     <string name="actions_menu">Μενού ενεργειών</string>
@@ -221,7 +218,6 @@
     <string name="swap_action">Ανταλλαγή ενέργειας</string>
     <string name="open_actions_menu">Άνοιγμα μενού ενεργειών</string>
     <string name="open_playlist_menu">Εμφάνιση τρέχουσας λίστας αναπαραγωγής</string>
-    <string name="misc_settings">Διάφορες ρυθμίσεις</string>
 
     <string name="category_backup">Αντίγραφο ασφαλείας</string>
     <string name="export_config">Εξαγωγή ρύθμισης</string>
@@ -236,8 +232,6 @@
     <string name="action_restart_now">Επανεκκίνηση τώρα</string>
 
     <string name="category_about">Σχετικά</string>
-    <string name="category_music_screen">Οθόνη μουσικής</string>
-    <string name="category_watch_screen">Οθόνη ρολογιού</string>
     <string name="category_mini_buttons">Μίνι κουμπιά</string>
     <string name="category_screen_face">Εμφάνιση player</string>
     <string name="category_album_background">Φόντο άλμπουμ</string>
@@ -255,7 +249,6 @@
     <string name="preview_verse_previous">η προηγούμενη γραμμή</string>
     <string name="preview_verse_current">η γραμμή που παίζει τώρα</string>
     <string name="preview_verse_next">και η επόμενη</string>
-    <string name="category_gestures">Χειρονομίες &amp; είσοδος</string>
     <string name="setting_overlay_blur_radius">Θόλωση επικάλυψης</string>
     <string name="setting_overlay_blur_radius_description">Ένταση θόλωσης (px) του θαμπού φόντου πίσω από τους δακτυλίους έντασης/αναζήτησης και το πάνελ γρήγορων ενεργειών — ανεξάρτητη από τη θόλωση φόντου εξωφύλλου άλμπουμ</string>
     <string name="category_action_list">Λίστα ενεργειών</string>
@@ -279,7 +272,6 @@
     <string name="setting_always_show_time_on_description">Η τρέχουσα ώρα θα εμφανίζεται πάντα. Το πάνω εικονίδιο ενέργειας δεν θα είναι ορατό (θα αντικατασταθεί από το ρολόι), αλλά η ενέργεια θα εξακολουθεί να λειτουργεί κανονικά.</string>
     <string name="notification_action_stop">Διακοπή</string>
     <string name="notification_action_force_stop">Εξαναγκασμένη διακοπή</string>
-    <string name="notification_action_themes">Θέματα</string>
     <string name="notification_up_next">Επόμενο κομμάτι: %1$s</string>
     <string name="error_notification_access">Δεν υπάρχει πρόσβαση σε ειδοποιήσεις. Ελέγξτε το τηλέφωνο.</string>
     <string name="error_notifications">Ειδοποιήσεις σφαλμάτων</string>
@@ -293,13 +285,10 @@
     <string name="no_watch_app_title">Εγκαταστήστε το Svartifoss στο ρολόι σας</string>
     <string name="no_watch_app_description">Το Svartifoss δεν κατάφερε να βρει την εφαρμογή ρολογιού του στο συζευγμένο ρολόι Wear OS σας. Οι εφαρμογές τηλεφώνου και ρολογιού λειτουργούν μαζί — χωρίς την εφαρμογή ρολογιού, ο έλεγχος της αναπαραγωγής από τον καρπό σας δεν θα λειτουργήσει.\n\nΤο Google Play εγκαθιστά την εφαρμογή του ρολογιού αυτόματα — αυτό μπορεί να διαρκέσει μερικά λεπτά. Αν δεν εμφανίστηκε, πατήστε παρακάτω για να ανοίξετε το Svartifoss στο Play Store του ρολογιού σας.</string>
     <string name="no_watch_app_button">Άνοιγμα στο ρολόι</string>
-    <string name="required_permission">Απαιτούμενη άδεια</string>
     <string name="setting_pause_on_swipe_exit">Παύση αναπαραγωγής κατά την έξοδο με σύρσιμο</string>
     <string name="setting_pause_on_swipe_exit_description">Θέτει αυτόματα σε παύση οποιαδήποτε αναπαραγωγή κατά την έξοδο από το Svartifoss στο ρολόι μέσω της χειρονομίας σύρσιμο-αριστερά.\n\nΗ έξοδος μέσω κουμπιού λειτουργίας δεν επηρεάζεται και δεν θα θέσει ποτέ αυτόματα σε παύση.</string>
     <string name="setting_rotating_crown_off_period">Καθυστέρηση περιστροφικής εισόδου μετά το άναμμα της οθόνης</string>
     <string name="setting_rotating_crown_off_period_description">Οι περιστροφικές είσοδοι (π.χ. περιστρεφόμενες κορώνες) μπορεί να είναι υπερβολικά ευαίσθητες σε ορισμένες συσκευές. Για να αποτραπούν τυχαίες αλλαγές έντασης, η περιστροφική είσοδος θα απενεργοποιηθεί για <![CDATA[<b>%1$s χιλιοστά του δευτερολέπτου</b>]]> αφού ανάψετε την οθόνη.</string>
-    <string name="setting_rotary_seek">Αναζήτηση με περιστροφική κορώνα</string>
-    <string name="setting_rotary_seek_description">Όταν είναι ενεργοποιημένο, η περιστροφή της κορώνας προωθεί το τρέχον κομμάτι αντί να αλλάζει την ένταση. Η ένταση μπορεί ακόμη να αλλάξει με κουμπιά στην οθόνη ή φυσικά κουμπιά.</string>
     <string name="setting_rotating_sensitivity">Ευαισθησία περιστροφικής εισόδου</string>
     <string name="setting_rotating_sensitivity_description">Ευαισθησία της περιστροφικής εισόδου. Μεγαλύτερος αριθμός σημαίνει ότι η κίνηση της κορώνας με τον ίδιο τρόπο θα αυξήσει περισσότερο την ένταση. Αυτή τη στιγμή ορισμένο σε <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_disable_ambient_physical_double_click">Απενεργοποίηση διπλού κλικ φυσικού κουμπιού σε αδράνεια</string>
@@ -307,7 +296,6 @@
     <string name="setting_haptic_feedback">Απτική ανάδραση</string>
     <string name="setting_haptic_feedback_description">Δόνηση του ρολογιού κατά το πάτημα κουμπιών.</string>
     <string name="setting_auto_start">Αυτόματο άνοιγμα του Svartifoss</string>
-    <string name="setting_auto_start_description">Αυτόματο άνοιγμα του Svartifoss στο ρολόι όταν ξεκινά η αναπαραγωγή μουσικής στο τηλέφωνο.</string>
     <string name="setting_auto_start_apps_blacklist">Εφαρμογές αυτόματης εκκίνησης</string>
     <string name="setting_auto_start_apps_blacklist_description">Λίστα εφαρμογών πολυμέσων που μπορούν να ξεκινήσουν αυτόματα το Svartifoss</string>
     <string name="setting_dim_album_art">Σκίαση player</string>
@@ -316,8 +304,6 @@
     <string name="setting_album_art_style_description">Επιλέξτε πώς φαίνεται το φόντο αναπαραγωγής στο ρολόι.</string>
     <string name="setting_album_art_blur_radius">Ένταση θόλωσης</string>
     <string name="setting_album_art_blur_radius_description">Ένταση της θόλωσης πλήρους οθόνης όποτε το επιλεγμένο φόντο χρησιμοποιεί θόλωση. Αυτή τη στιγμή <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Ένταση σκοτεινιάσματος</string>
-    <string name="setting_album_art_dim_strength_description">Πόσο έντονα σκοτεινιάζει το εξώφυλλο άλμπουμ για την αναγνωσιμότητα του κειμένου. Αυτή τη στιγμή <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Στυλ σκίασης</string>
     <string name="setting_player_shading_intensity">Ένταση σκίασης</string>
     <string name="setting_player_shading_intensity_description">Πόσο έντονα η σκίαση σκοτεινιάζει το φόντο. Το 100%% είναι η πλήρης ένταση· ανεβάστε παραπάνω για επιπλέον αντίθεση (έως 150%%). Αυτή τη στιγμή <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -328,11 +314,6 @@
     <string name="reset_appearance_confirm_message">Οι ρυθμίσεις εμφάνισης αυτής της όψης επιστρέφουν στις προεπιλογές τους. Οι ρυθμίσεις συμπεριφοράς σας και οι άλλες όψεις δεν επηρεάζονται.</string>
     <string name="reset_appearance_confirm_button">Επαναφορά</string>
     <string name="reset_appearance_done">Η διάταξη επαναφέρθηκε στις προεπιλογές</string>
-    <string name="setting_reset_all_faces">Επαναφορά όλων των όψεων στην προεπιλογή</string>
-    <string name="setting_reset_all_faces_description">Επαναφορά της εμφάνισης κάθε ενσωματωμένης όψης στις αρχικές προεπιλογές</string>
-    <string name="reset_all_faces_confirm_title">Επαναφορά όλων των όψεων;</string>
-    <string name="reset_all_faces_confirm_message">Η εμφάνιση κάθε ενσωματωμένης όψης επιστρέφει στις αρχικές προεπιλογές, και οποιοδήποτε ενεργό προσαρμοσμένο θέμα απενεργοποιείται. Τα αποθηκευμένα προσαρμοσμένα θέματά σας, οι ρυθμίσεις συμπεριφοράς και η επιλεγμένη όψη διατηρούνται.</string>
-    <string name="reset_all_faces_confirm_button">Επαναφορά όλων</string>
     <string name="reset_all_faces_done">Όλες οι όψεις επαναφέρθηκαν στις προεπιλογές</string>
     <string name="setting_player_shading_color">Χρώμα σκίασης</string>
     <string name="setting_wear_shading_custom_color">Προσαρμοσμένο χρώμα σκίασης</string>
@@ -381,15 +362,10 @@
     <string name="setting_rotary_deadzone">Νεκρή ζώνη περιστροφής</string>
     <string name="setting_rotary_deadzone_description">Ελάχιστη κίνηση κορώνας πριν εφαρμοστούν αλλαγές έντασης ή αναζήτησης. Βοηθά στην αποτροπή τυχαίων προσαρμογών. Αυτή τη στιγμή <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Εμπειρία Wear</string>
     <string name="setting_swipe_gestures_hint">Χειρονομίες σύρσιματος</string>
     <string name="setting_swipe_gestures_hint_description">Το σύρσιμο πάνω/κάτω/αριστερά μπορεί καθένα να ανοίγει οποιαδήποτε ενέργεια. Πατήστε εδώ για να τα διαμορφώσετε για Μουσική παίζει ή Καμία αναπαραγωγή. Το σύρσιμο δεξιά παραμένει δεσμευμένο για έξοδο από την εφαρμογή.</string>
     <string name="setting_screen_buttons_hint">Μίνι κουμπιά</string>
     <string name="setting_screen_buttons_hint_description">Έως τρία ορατά κουμπιά, καθένα με ενέργειες πατήματος και παρατεταμένου πατήματος. Πατήστε εδώ για να τα διαμορφώσετε για Μουσική παίζει ή Καμία αναπαραγωγή.</string>
-    <string name="dev_screen_buttons_offset">Θέση μίνι κουμπιών</string>
-    <string name="dev_screen_buttons_offset_description">Προτιμώμενη απόσταση σε dp μεταξύ του κάτω μέρους της οθόνης του ρολογιού και των μίνι κουμπιών (προεπιλογή 42). Η γραμμή εξακολουθεί να προσαρμόζεται αυτόματα μακριά από μεγάλους τίτλους.</string>
-    <string name="setting_screen_buttons_tilt">Κλίση κουμπιών</string>
-    <string name="setting_screen_buttons_tilt_description">Πόσο τα πλαϊνά κουμπιά ακολουθούν την καμπύλη της οθόνης. 0 = ευθεία γραμμή· 100 = πλήρες τόξο με κεκλιμένα εικονίδια.</string>
     <string name="setting_screen_buttons_bg">Φόντο μίνι κουμπιών</string>
     <string name="setting_screen_buttons_opacity">Αδιαφάνεια μίνι κουμπιών</string>
     <string name="setting_screen_buttons_opacity_description">Αδιαφάνεια ολόκληρης της ομάδας μίνι κουμπιών (0–100%%). Αυτή τη στιγμή <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -403,8 +379,6 @@
     <string name="quick_panel_default_shuffle">Τυχαία σειρά</string>
     <string name="quick_panel_default_repeat">Επανάληψη</string>
     <string name="quick_panel_default_up_next">Ακολουθεί</string>
-    <string name="setting_wear_center_long_press_queue">Παρατεταμένο πάτημα κέντρου για την ουρά</string>
-    <string name="setting_wear_center_long_press_queue_description">Κρατήστε πατημένο το κέντρο της οθόνης αναπαραγωγής για να ανοίξει η ουρά αναπαραγωγής.</string>
     <string name="setting_wear_screen_face">Βασική διάταξη</string>
     <string name="setting_wear_screen_face_description">Επιλέξτε τη δομή που χρησιμοποιεί αυτό το θέμα. Τα αποθηκευμένα θέματα μπορούν να συνδυάσουν αυτή τη διάταξη με τη δική τους γραμματοσειρά, χρώματα, θόλωση, σκίαση, AOD και πάνελ.</string>
     <string name="setting_wear_show_track_title">Εμφάνιση τίτλου τραγουδιού</string>
@@ -432,16 +406,9 @@
     <string name="wear_screen_theme_minimal_description">Χρησιμοποιεί μικρότερα, πιο διακριτικά χειριστήρια διατηρώντας κάθε ενέργεια ορατή και χρησιμοποιήσιμη.</string>
     <string name="wear_screen_theme_compact">Συμπαγές</string>
     <string name="wear_screen_theme_compact_description">Χρησιμοποιεί πιο σφιχτή επεξεργασία χειριστηρίων χωρίς αλλαγή των ενεργειών σας.</string>
-    <string name="wear_screen_theme_cinema">Κινηματογράφος</string>
-    <string name="wear_screen_theme_cinema_description">Απαλύνει τα χειριστήρια χωρίς αλλαγή του εξωφύλλου.</string>
-    <string name="wear_screen_theme_vivid">Ζωηρό</string>
-    <string name="wear_screen_theme_vivid_description">Χρησιμοποιεί μεγαλύτερα, πιο εμφανή χειριστήρια.</string>
     <string name="wear_screen_theme_contrast">Υψηλή αντίθεση</string>
     <string name="wear_screen_theme_contrast_description">Χρησιμοποιεί μεγαλύτερα χειριστήρια για ευκολότερη ανάγνωση.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Χρησιμοποιεί συμπαγή, ελαφρώς σκοτεινιασμένα χειριστήρια. Δεν σκοτεινιάζει το ίδιο το φόντο — χρησιμοποιήστε τις ρυθμίσεις φόντου γι\' αυτό.</string>
     <string name="wear_screen_theme_hidden">Κρυφό</string>
-    <string name="wear_screen_theme_hidden_description">Αποκρύπτει εντελώς όλα τα εικονίδια ελέγχου. Οι περιοχές αφής παραμένουν ενεργές και πλήρως λειτουργικές.</string>
     <string name="setting_wear_font">Γραμματοσειρά</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Η προεπιλεγμένη γραμματοσειρά της εφαρμογής.</string>
@@ -483,12 +450,9 @@
     <string name="wear_font_condensed_medium_description">Μια στενή οικογένεια με πιο έντονες γραμμές και εξαιρετική αναγνωσιμότητα.</string>
     <string name="wear_font_cursive">Καλλιγραφική</string>
     <string name="wear_font_cursive_description">Μια διακοσμητική χειρόγραφη γραμματοσειρά.</string>
-    <string name="setting_wear_dynamic_accent">Δυναμικός τόνος στο ρολόι</string>
-    <string name="setting_wear_dynamic_accent_description">Προσαρμόστε τα χρώματα ρολογιού βάσει άλμπουμ στο τρέχον εξώφυλλο. Όταν είναι απενεργοποιημένο, οι επιλογές χρώματος Άλμπουμ χρησιμοποιούν τον στατικό τόνο θέματος.</string>
     <string name="setting_wear_album_art_fade">Μετάβαση ξεθωριάσματος εξωφύλλου</string>
     <string name="setting_wear_album_art_fade_description">Ομαλό ξεθώριασμα του εξωφύλλου άλμπουμ όταν αλλάζει το κομμάτι.</string>
     <string name="setting_wear_title_text_mode">Συμπεριφορά κειμένου τίτλου</string>
-    <string name="setting_wear_title_text_mode_description">Πώς συμπεριφέρεται ο τίτλος αναπαραγωγής όταν δεν χωράει: Αυτόματο συνδυάζει συρρίκνωση, αναδίπλωση και κύλιση· οι άλλες επιλογές κάνουν μία συμπεριφορά αποκλειστική.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Αυτόματο (συρρίκνωση, μετά αναδίπλωση, μετά κύλιση)</item>
         <item>Κύλιση (μαρκίζα)</item>
@@ -513,14 +477,10 @@
     <string name="setting_wear_artist_color">Χρώμα κειμένου καλλιτέχνη</string>
     <string name="setting_wear_artist_custom_color">Προσαρμοσμένο χρώμα καλλιτέχνη</string>
     <string name="setting_wear_artist_custom_color_description">Επιλέξτε το χρώμα καλλιτέχνη που χρησιμοποιείται με την Κανονική επεξεργασία</string>
-    <string name="setting_wear_artist_desaturated">Αποκορεσμένο χρώμα καλλιτέχνη</string>
-    <string name="setting_wear_artist_desaturated_description">Απαλύνει το χρώμα κειμένου καλλιτέχνη βάσει άλμπουμ — ισχύει μόνο όταν το \"Χρώμα κειμένου καλλιτέχνη\" είναι ορισμένο σε Χρώμα άλμπουμ</string>
 
     <string name="setting_wear_progress_color">Χρώμα μπάρας προόδου</string>
     <string name="setting_wear_progress_custom_color">Προσαρμοσμένο χρώμα μπάρας προόδου</string>
     <string name="setting_wear_progress_custom_color_description">Επιλέξτε το χρώμα προόδου και αναζήτησης που χρησιμοποιείται με την Κανονική επεξεργασία</string>
-    <string name="setting_wear_progress_desaturated">Αποκορεσμένο χρώμα μπάρας προόδου</string>
-    <string name="setting_wear_progress_desaturated_description">Απαλύνει το χρώμα μπάρας προόδου βάσει άλμπουμ — ισχύει μόνο όταν το \"Χρώμα μπάρας προόδου\" είναι ορισμένο σε Χρώμα άλμπουμ</string>
 
     <string name="setting_wear_volume_color">Χρώμα μπάρας έντασης</string>
     <string name="setting_wear_volume_custom_color">Προσαρμοσμένο χρώμα έντασης</string>
@@ -536,16 +496,6 @@
     <string name="setting_wear_queue_custom_color_description">Επιλέξτε το χρώμα ουράς που χρησιμοποιείται με την Κανονική επεξεργασία</string>
     <string name="setting_wear_shading_custom_color_description">Επιλέξτε το χρώμα που χρωματίζει τη διαβάθμιση σκίασης</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Ουδέτερο (στατικό χρώμα θέματος)</item>
-        <item>Χρώμα άλμπουμ</item>
-        <item>Προσαρμοσμένο χρώμα</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
@@ -793,7 +743,6 @@
     <string name="setting_wear_aod_show_track_info">Πληροφορίες κομματιού στην οθόνη πάντα ενεργή</string>
     <string name="setting_wear_aod_show_track_info_description">Εμφάνιση του τίτλου και του καλλιτέχνη του κομματιού σε λειτουργία αδράνειας</string>
 
-    <string name="category_overlays_queue">Επικαλύψεις &amp; ουρά</string>
     <string name="setting_wear_overlay_backdrop_style">Φόντο πάνελ</string>
     <string name="wear_backdrop_shared">Χρήση κοινού φόντου πάνελ</string>
     <string name="setting_wear_volume_backdrop_style">Φόντο έντασης</string>
@@ -809,13 +758,10 @@
     <string name="setting_wear_quick_panel_source_description">Επιλέξτε τα ρυθμισμένα κουμπιά σας, ή ενέργειες που παρέχονται από την τρέχουσα εφαρμογή αναπαραγωγής.</string>
     <string name="quick_panel_open_note_title">Άνοιγμα του πάνελ</string>
     <string name="quick_panel_open_note_description">Διπλό πάτημα στο κέντρο της οθόνης αναπαραγωγής για να ανοίξει το πάνελ γρήγορων ενεργειών στο ρολόι.</string>
-    <string name="preview_current_app_action">Ενέργεια τρέχουσας εφαρμογής</string>
-    <string name="preview_notification_controls">Εικονίδιο από ειδοποίηση πολυμέσων</string>
     <string name="setting_wear_queue_style">Στυλ ουράς</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Χρήση εξωφύλλων συντόμευσης ως φόντο</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Όταν το Στυλ ουράς είναι μια παραλλαγή Εξωφύλλου, μια γραμμή ενέργειας του γρήγορου πάνελ με ένα ανακτημένο εξώφυλλο συντόμευσης (κομμάτι, λίστα αναπαραγωγής, καλλιτέχνης…) γεμίζει επίσης το κάψουλα της με αυτό το εξώφυλλο, όπως κάνει το Ακολουθεί. Συντομεύσεις χωρίς ανακτημένο εξώφυλλο (απλό εικονίδιο εφαρμογής) δεν επηρεάζονται.</string>
     <string name="setting_wear_list_row_size">Μέγεθος κάψουλας λίστας</string>
-    <string name="setting_wear_list_row_size_description">Ύψος των γραμμών πλήρους πλάτους στην ουρά, τα μενού και το γρήγορο πάνελ.</string>
     <string name="setting_wear_progress_style">Στυλ δακτυλίου προόδου</string>
     <string name="setting_wear_seek_style">Στυλ ένδειξης αναζήτησης &amp; έντασης</string>
     <string name="setting_wear_seek_layout">Διάταξη πάνελ αναζήτησης</string>
@@ -1173,9 +1119,7 @@
     </string-array>
 
     <string name="setting_screen_buttons_curve">Καμπυλότητα μίνι κουμπιών</string>
-    <string name="setting_screen_buttons_curve_description">Επιλέξτε το στυλ καμπυλότητας για τα μίνι κουμπιά: επίπεδο, τόξο, απαλό, καμπύλο.</string>
     <string name="setting_screen_buttons_shape">Σχήμα μίνι κουμπιών</string>
-    <string name="setting_screen_buttons_shape_description">Επιλέξτε το σχήμα και τη μορφή διάταξης των μίνι κουμπιών.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Χάπι (Προεπιλογή)</item>
         <item>Κύκλος</item>
@@ -1277,16 +1221,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Ουδέτερο</item>
-        <item>Χρώμα άλμπουμ</item>
-        <item>Προσαρμοσμένο χρώμα</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Πλήρες εξώφυλλο</item>
@@ -1350,9 +1284,6 @@
     <string name="setting_enable_notifications_description">Αυτή η λειτουργία απαιτεί μια άλλη εφαρμογή για τη διαχείριση ειδοποιήσεων (Vibration Center for Wear).\n\nΟποτεδήποτε το Vibration Center δονεί το ρολόι, το Svartifoss θα εμφανίζει αναδυόμενο παράθυρο με το κείμενο της ειδοποίησης, επιτρέποντάς σας να ρίξετε μια γρήγορη ματιά χωρίς να βγείτε από το Svartifoss.</string>
     <string name="setting_notification_timeout">Χρονικό όριο αναδυόμενης ειδοποίησης</string>
     <string name="setting_notification_timeout_description">Η αναδυόμενη ειδοποίηση θα κλείσει αυτόματα μετά από <![CDATA[<b>%1$s δευτερόλεπτα</b>]]>. Εισάγετε 0 για απενεργοποίηση αυτόματου κλεισίματος.</string>
-    <string name="app_required">Απαιτείται εφαρμογή</string>
-    <string name="vibration_center_required_description">Για να χρησιμοποιήσετε αυτή τη λειτουργία, θα χρειαστεί να εγκαταστήσετε μια άλλη (δωρεάν) εφαρμογή: Vibration Center for Wear.</string>
-    <string name="open_play_store">Άνοιγμα Play Store</string>
     <string name="error_no_notification_service_support">Λυπούμαστε, η συσκευή σας δεν φαίνεται να υποστηρίζει υπηρεσίες ειδοποιήσεων</string>
     <string name="setting_always_select_center_action">Πάντα επιλογή κεντρικής ενέργειας</string>
     <string name="setting_always_select_center_action_description">Όταν είναι ενεργοποιημένο, το πάτημα στη λίστα ενεργειών θα επιλέγει πάντα την κεντρική (τονισμένη) επιλογή, ανεξάρτητα από την επιλογή που πατήσατε.</string>
@@ -1385,7 +1316,6 @@
     <string name="color_picker_recent">Πρόσφατα χρησιμοποιημένα</string>
     <string name="color_picker_copied">Ο κωδικός χρώματος αντιγράφηκε</string>
     <string name="color_picker_default">Προεπιλογή</string>
-    <string name="color_picker_invalid">Μη έγκυρος κωδικός χρώματος</string>
     <string name="color_picker_current">Τρέχον: %s</string>
 
     <string name="drawer_version_format">Έκδοση %1$s</string>
@@ -1422,9 +1352,7 @@
         <item quantity="one">%1$d αποθηκευμένη συντόμευση · Διαθέσιμη στις Γρήγορες Ενέργειες και το μενού ρολογιού</item>
         <item quantity="other">%1$d αποθηκευμένες συντομεύσεις · Διαθέσιμες στις Γρήγορες Ενέργειες και το μενού ρολογιού</item>
     </plurals>
-    <string name="category_music_apps">Εφαρμογές &amp; υπηρεσίες μουσικής</string>
     <string name="setting_apps_integrations">Υποστηριζόμενες υπηρεσίες μουσικής</string>
-    <string name="setting_apps_integrations_description">Οι σύνδεσμοι λειτουργούν με YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music και SoundCloud. Δεν απαιτείται πρόσβαση σε λογαριασμό.</string>
     <string name="setting_apps_integrations_none">Δεν εντοπίστηκε υποστηριζόμενη εφαρμογή. Οι συντομεύσεις μπορούν ακόμη να ανοίξουν σε πρόγραμμα περιήγησης ή άλλη συμβατή εφαρμογή.</string>
     <string name="setting_apps_integrations_installed">%1$d από %2$d εντοπίστηκαν: %3$s</string>
     <string name="setting_streaming_open_mode">Άνοιγμα συνδέσμων streaming με</string>
@@ -1635,7 +1563,6 @@
     <string name="setting_wear_artist_color_modifier">Απόχρωση καλλιτέχνη</string>
     <string name="setting_wear_clock_color_modifier">Απόχρωση ρολογιού</string>
     <string name="wear_color_modifier_follow">Να ακολουθεί την απόχρωση του ρολογιού</string>
-    <string name="setting_wear_color_modifier_description">Ρυθμίζει ολόκληρη την παλέτα χωρίς να αλλάζει τον τρόπο εξαγωγής της — λειτουργεί με κάθε μεταχείριση χρώματος</string>
     <string name="setting_wear_color_hue_shift">Μετατόπιση χρώματος</string>
     <string name="setting_wear_color_hue_shift_description">Περιστρέφει την παλέτα του άλμπουμ στον κύκλο χρωμάτων, σε μοίρες (0–359). Κάθε μεταχείριση διατηρεί το κύριο χρώμα της στην απόχρωση του ίδιου του άλμπουμ, οπότε αυτό είναι που μεταβάλλεται. Το 0 χρησιμοποιεί το χρώμα του άλμπουμ ως έχει· ένα σταθερό κανονικό χρώμα δεν περιστρέφεται ποτέ.</string>
     <string name="setting_wear_paused_hold">Διατήρηση εφαρμογής ενεργής μετά την παύση</string>
@@ -1648,12 +1575,10 @@
     <string name="wear_paused_hold_always">Μέχρι να τελειώσει η αναπαραγωγή</string>
     <string name="setting_wear_idle_auto_open">Άνοιγμα όταν δεν παίζει τίποτα</string>
     <string name="setting_wear_idle_auto_open_description">Μεταβαίνει απευθείας σε αυτή την οθόνη όταν ανοίγετε την εφαρμογή ρολογιού χωρίς μουσική να παίζει.</string>
-    <string name="wear_idle_action_resume">Συνέχιση τελευταίας εφαρμογής</string>
     <string name="wear_idle_action_shortcuts">Συντομεύσεις λιστών αναπαραγωγής</string>
     <string name="wear_idle_action_menu">Μενού ενεργειών</string>
     <string name="wear_idle_action_search">Αναζήτηση</string>
     <string name="wear_idle_action_queue">Πρόσφατη αναπαραγωγή</string>
-    <string name="wear_idle_action_none">Κανένα κουμπί</string>
     <string name="wear_idle_auto_open_none">Παραμονή στην αναπαραγωγή</string>
     <string name="action_open_library">Περιήγηση βιβλιοθήκης</string>
     <string name="library_up">Πίσω</string>
@@ -2324,10 +2249,6 @@
     <string name="setting_metadata_lookup">Αναζήτηση στοιχείων κομματιού online</string>
     <string name="setting_metadata_lookup_description">Συμπληρώνει ό,τι δεν δημοσίευσε η εφαρμογή αναπαραγωγής — ISRC, δισκογραφική, ημερομηνία κυκλοφορίας — από το MusicBrainz, μια δωρεάν δημόσια βάση δεδομένων. Απενεργοποιημένο από προεπιλογή. Η όψη Metadata λειτουργεί και χωρίς αυτό· απλώς προσθέτει γραμμές. Δεν αποστέλλεται τίποτα εκτός αν το ενεργοποιήσεις και επιλέξεις αυτή την όψη, και τότε μόνο ο τίτλος και ο καλλιτέχνης.</string>
     <!-- Information architecture and navigation -->
-    <string name="watch_overview_description">Επιλέξτε τι θέλετε να προσαρμόσετε. Η προεπισκόπηση και το αποθηκευμένο θέμα παραμένουν ενεργά σε κάθε περιοχή.</string>
-    <string name="watch_back_to_overview">Πίσω στις περιοχές Ρολογιού</string>
-    <string name="settings_overview_description">Επιλέξτε μια περιοχή. Οι σχετικές επιλογές παραμένουν μαζί, ενώ η αναζήτηση εξακολουθεί να σας οδηγεί απευθείας σε οποιαδήποτε ρύθμιση.</string>
-    <string name="settings_back_to_overview">Πίσω στις περιοχές ρυθμίσεων</string>
     <string name="action_search_hint">Αναζήτηση σε αυτή τη λίστα</string>
     <string name="action_search_empty">Καμία ενέργεια δεν ταιριάζει με αυτή την αναζήτηση.</string>
     <string name="control_assignment_tap">Πάτημα: %1$s</string>
@@ -2342,7 +2263,6 @@
     <string name="category_watch_navigation">Πλοήγηση &amp; συντομεύσεις</string>
     <string name="category_rotary_input">Περιστροφική είσοδος &amp; ρύθμιση</string>
     <string name="category_watch_feedback">Ανάδραση &amp; συμπεριφορά εξόδου</string>
-    <string name="category_watch_display">Οθόνη ρολογιού</string>
     <string name="setting_wear_keep_screen_on">Διατήρηση οθόνης ενεργής</string>
     <string name="setting_wear_keep_screen_on_description">Αποτρέπει το σβήσιμο της οθόνης του ρολογιού λόγω αδράνειας όσο είναι ανοιχτή μια οθόνη του Svartifoss. Το χαμήλωμα του καρπού συνεχίζει να τη σκοτεινιάζει — αυτή η κίνηση ανήκει στο σύστημα. Καταναλώνει περισσότερη μπαταρία. Η οθόνη στίχων παραμένει πάντα ενεργή, ανεξάρτητα από αυτή τη ρύθμιση.</string>
     <string name="setting_lyrics_enabled">Αναζήτηση στίχων online</string>
@@ -2583,7 +2503,6 @@
     <string name="background_editor_reset_layers">Επαναφορά</string>
     <string name="background_editor_empty">Δεν υπάρχουν επίπεδα. Η εικόνα εμφανίζεται μόνη της.</string>
     <string name="background_editor_note">Το επίπεδο στην κορυφή αυτής της λίστας σχεδιάζεται πάνω από όλα τα άλλα· το κάτω επίπεδο βρίσκεται πιο κοντά στην εικόνα εξωφύλλου.</string>
-    <string name="background_editor_full">Μπορείτε να στοιβάξετε έως %1$d επίπεδα.</string>
     <string name="background_layer_kind_wash">Φόντο</string>
     <string name="background_layer_kind_shade">Σκίαση</string>
     <string name="background_layer_kind_floor">Βάση έμφασης</string>
@@ -2594,7 +2513,6 @@
     <string name="background_layer_style_title">Επίπεδο %1$s</string>
     <string name="background_layer_opacity">Ένταση</string>
     <string name="background_layer_color">Χρώμα</string>
-    <string name="background_layer_custom_color">Επιλογή χρώματος</string>
     <string name="background_layer_duplicate">Δημιουργία αντιγράφου</string>
     <string name="background_layer_remove">Κατάργηση</string>
     <string name="background_layer_color_default">Προεπιλογή</string>
@@ -3013,7 +2931,6 @@
     <string name="user_font_error_too_large">Αυτό το αρχείο είναι %1$s. Μια γραμματοσειρά πρέπει να είναι μικρότερη από %2$s για να φτάσει γρήγορα στο ρολόι.</string>
     <string name="user_font_error_not_a_font">Αυτό το αρχείο δεν είναι γραμματοσειρά που μπορεί να διαβάσει αυτό το τηλέφωνο. Τα TrueType και OpenType (.ttf, .otf) λειτουργούν· οι γραμματοσειρές web (.woff, .woff2) όχι.</string>
     <string name="user_font_error_unreadable">Δεν ήταν δυνατή η ανάγνωση αυτού του αρχείου. Δοκιμάστε να το επιλέξετε ξανά ή αντιγράψτε το πρώτα σε αυτό το τηλέφωνο.</string>
-    <string name="user_font_not_shareable">Τα θέματα που χρησιμοποιούν τη δική σας γραμματοσειρά παραμένουν σε αυτό το τηλέφωνο</string>
     <string name="setting_custom_album_art_image">Εικόνα προς χρήση</string>
     <string name="setting_custom_album_art_folder">Φάκελος προέλευσης</string>
     <string name="setting_custom_album_art_none">Δεν έχει επιλεγεί ακόμη — πατήστε για επιλογή</string>
@@ -3021,7 +2938,6 @@
     <string name="custom_album_art_image_set">Αυτή η εικόνα θα εμφανίζεται πλέον πίσω από τον player.</string>
     <string name="custom_album_art_folder_set">Για κάθε κομμάτι θα επιλέγεται μια εικόνα από αυτόν τον φάκελο.</string>
     <string name="custom_album_art_error">Δεν ήταν δυνατό να ανοίξει. Επιλέξτε το ξανά ή διαλέξτε κάτι από τον εσωτερικό χώρο αποθήκευσης αυτού του τηλεφώνου.</string>
-    <string name="custom_album_art_not_shareable">Τα θέματα που χρησιμοποιούν τις δικές σας εικόνες παραμένουν σε αυτό το τηλέφωνο</string>
     <string name="setting_wear_text_block_align">Στοίχιση κειμένου</string>
     <string name="setting_wear_text_block_align_description">Σε ποια άκρη στοιχίζεται το κείμενο κομματιού. Η επιλογή «Ακολούθηση πρόσοψης» διατηρεί τη στοίχιση για την οποία σχεδιάστηκε κάθε πρόσοψη.</string>
     <string name="setting_wear_text_block_position">Θέση κειμένου</string>
@@ -3122,7 +3038,6 @@
         <item quantity="one">Η υπηρεσία %1$d χρησιμοποιεί μια επιλεγμένη εφαρμογή</item>
         <item quantity="other">Οι υπηρεσίες %1$d χρησιμοποιούν επιλεγμένες εφαρμογές</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Οι εφαρμογές που μπορούν να ανοίξουν τον σύνδεσμο, καθώς και οι εγκατεστημένες συσκευές αναπαραγωγής πολυμέσων, εμφανίζονται.</string>
     <string name="streaming_route_automatic">Αυτόματη (ανιχνευμένη εφαρμογή)</string>
     <string name="action_symfonium_start">Έναρξη πολυμέσων στο Symfonium</string>
     <string name="action_symfonium_start_named">Έναρξη στο Symfonium: %1$s</string>

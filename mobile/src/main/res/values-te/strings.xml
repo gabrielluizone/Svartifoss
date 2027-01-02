@@ -81,7 +81,6 @@
     <string name="background_editor_reset_layers">రీసెట్</string>
     <string name="background_editor_empty">లేయర్లు లేవు. ఆర్ట్‌వర్క్ ఒంటరిగానే చూపబడుతుంది.</string>
     <string name="background_editor_note">ఈ జాబితాలో పైభాగంలోని లేయర్ మిగతా అన్నింటిపై గీయబడుతుంది; దిగువ లేయర్ ఆర్ట్‌వర్క్‌కు అత్యంత దగ్గరగా ఉంటుంది.</string>
-    <string name="background_editor_full">మీరు గరిష్టంగా %1$d లేయర్లను స్టాక్ చేయవచ్చు.</string>
     <string name="background_layer_kind_wash">బ్యాక్‌గ్రౌండ్</string>
     <string name="background_layer_kind_shade">షేడింగ్</string>
     <string name="background_layer_kind_floor">యాక్సెంట్ ఫ్లోర్</string>
@@ -92,7 +91,6 @@
     <string name="background_layer_style_title">%1$s లేయర్</string>
     <string name="background_layer_opacity">బలం</string>
     <string name="background_layer_color">రంగు</string>
-    <string name="background_layer_custom_color">ఒక రంగును ఎంచుకోండి</string>
     <string name="background_layer_duplicate">నకలు చేయి</string>
     <string name="background_layer_remove">తొలగించు</string>
     <string name="background_layer_color_default">డిఫాల్ట్</string>
@@ -511,7 +509,6 @@
     <string name="user_font_error_too_large">ఆ ఫైల్ %1$s. వాచ్‌కు త్వరగా చేరాలంటే ఫాంట్ %2$s కన్నా చిన్నదిగా ఉండాలి.</string>
     <string name="user_font_error_not_a_font">ఆ ఫైల్ ఈ ఫోన్ చదవగల ఫాంట్ కాదు. TrueType మరియు OpenType (.ttf, .otf) పనిచేస్తాయి; web fonts (.woff, .woff2) పనిచేయవు.</string>
     <string name="user_font_error_unreadable">ఆ ఫైల్‌ను చదవలేకపోయాం. మళ్లీ ఎంచుకోవడానికి ప్రయత్నించండి లేదా ముందుగా ఈ ఫోన్‌కు కాపీ చేయండి.</string>
-    <string name="user_font_not_shareable">మీ స్వంత ఫాంట్ ఉపయోగించే థీమ్‌లు ఈ ఫోన్‌లోనే ఉంటాయి</string>
     <string name="setting_custom_album_art_image">ఉపయోగించాల్సిన చిత్రం</string>
     <string name="setting_custom_album_art_folder">చిత్రం తీసుకునే ఫోల్డర్</string>
     <string name="setting_custom_album_art_none">ఇంకా ఎంచుకోలేదు — ఎంచుకోవడానికి ట్యాప్ చేయండి</string>
@@ -519,7 +516,6 @@
     <string name="custom_album_art_image_set">ఆ చిత్రం ఇప్పుడు ప్లేయర్ వెనుక ఉంటుంది.</string>
     <string name="custom_album_art_folder_set">ఆ ఫోల్డర్‌లోని ఒక చిత్రం ప్రతి ట్రాక్‌కు గీయబడుతుంది.</string>
     <string name="custom_album_art_error">దాన్ని తెరవలేకపోయాం. మళ్లీ ఎంచుకోండి లేదా ఈ ఫోన్ స్వంత స్టోరేజ్‌లోని ఏదైనా ఎంచుకోండి.</string>
-    <string name="custom_album_art_not_shareable">మీ స్వంత చిత్రాలు ఉపయోగించే థీమ్‌లు ఈ ఫోన్‌లోనే ఉంటాయి</string>
     <string name="setting_wear_text_block_align">టెక్స్ట్ అలైన్‌మెంట్</string>
     <string name="setting_wear_text_block_align_description">ట్రాక్ టెక్స్ట్ ఏ అంచుకు అలైన్ అవుతుంది. Follow face ప్రతి ఫేస్ కోసం రూపొందించిన అలైన్‌మెంట్‌ను అలాగే ఉంచుతుంది.</string>
     <string name="setting_wear_text_block_position">టెక్స్ట్ స్థానం</string>
@@ -576,7 +572,6 @@
     <string name="controls_header">నియంత్రణలు</string>
     <string name="controls_state_playing">సంగీతం ప్లే అవుతోంది</string>
     <string name="controls_state_stopped">ప్లేబ్యాక్ లేదు</string>
-    <string name="watch_live_preview">గడియారం ప్రత్యక్ష ప్రివ్యూ</string>
     <string name="watch_preview_description">ఎంచుకున్న గడియారం ఉపరితలానికి ప్రత్యక్ష ప్రివ్యూ. మార్పులు గడియారంపై ప్రయత్నించే ముందు ఇక్కడ కనిపిస్తాయి.</string>
     <string name="watch_preview_expand">పెద్ద ప్రివ్యూను తెరువు</string>
     <string name="watch_preview_fullscreen_dismiss">మూసేందుకు ఎక్కడైనా ట్యాప్ చేయండి</string>
@@ -594,8 +589,6 @@
     <string name="watch_section_panels_description">వాల్యూమ్, seek, క్విక్ ప్యానెల్ మరియు క్యూ శైలిని సెట్ చేయండి; ఒక వరుసపై ఫోకస్ చేస్తే ఆ ఉపరితలం ప్రివ్యూలో తెరుచుకుంటుంది.</string>
     <string name="watch_section_mini_buttons">మినీ బటన్‌లు</string>
     <string name="watch_section_mini_buttons_description">ఐచ్ఛిక షార్ట్‌కట్ వరుస శైలిని సెట్ చేయండి. దాని చర్యలను Controls లో కేటాయించడానికి క్రింద “మినీ బటన్‌లు” ను ట్యాప్ చేయండి.</string>
-    <string name="watch_overview_description">మీరు ఏది అనుకూలీకరించాలనుకుంటున్నారో ఎంచుకోండి. ప్రివ్యూ మరియు సేవ్ చేసిన థీమ్ ప్రతి విభాగంలో సక్రియంగా ఉంటాయి.</string>
-    <string name="watch_back_to_overview">గడియారం విభాగాలకు తిరుగు</string>
     <string name="settings_section_general">సాధారణ</string>
     <string name="settings_section_general_description">యాప్ థీమ్, యాక్సెంట్ రంగు మరియు అప్‌డేట్ ప్రాధాన్యతలు.</string>
     <string name="settings_section_watch">ప్రవర్తన</string>
@@ -606,8 +599,6 @@
     <string name="settings_section_apps_description">లిరిక్స్ మరియు మెటాడేటాను కనుగొనండి, స్ట్రీమింగ్ షార్ట్‌కట్‌లు, క్యూ ఆర్ట్‌వర్క్ మరియు Android యాక్సెస్.</string>
     <string name="settings_section_data">డేటా &amp; మద్దతు</string>
     <string name="settings_section_data_description">మీ అమరికను బ్యాకప్ చేయండి, వెర్షన్‌ను తనిఖీ చేయండి, డయాగ్నస్టిక్స్ చేయండి లేదా సహాయం పొందండి.</string>
-    <string name="settings_overview_description">ఒక విభాగాన్ని ఎంచుకోండి. సంబంధిత ఎంపికలు కలిసి ఉంటాయి; శోధన ఇంకా మిమ్మల్ని నేరుగా ఏ సెట్టింగ్‌కైనా తీసుకెళ్తుంది.</string>
-    <string name="settings_back_to_overview">సెట్టింగ్ విభాగాలకు తిరుగు</string>
     <string name="tutorial_header">Svartifoss ను ఎలా ఉపయోగించాలి</string>
     <string name="tutorial_intro">Svartifoss మీ గడియారాన్ని ఫోన్‌లో ప్లే అవుతున్న సంగీతానికి రిమోట్‌గా మారుస్తుంది. మీ మణికట్టు నుంచే మీరు చేయగల ప్రతిదీ ఇక్కడ ఉంది.</string>
     <string name="tutorial_taps_title">స్క్రీన్ జోన్‌లను ట్యాప్ చేయండి</string>
@@ -658,8 +649,6 @@
     <string name="action_volume_up">వాల్యూమ్ పెంచు</string>
     <string name="volume_down">వాల్యూమ్ తగ్గించు</string>
     <string name="group_volume_controls">వాల్యూమ్ నియంత్రణలు</string>
-    <string name="no_watch_detected">గడియారం కనుగొనబడలేదు</string>
-    <string name="connection_instructions">కనెక్షన్ ప్రారంభించడానికి గడియారంపై Svartifoss ను తెరవండి</string>
     <string name="playing_controls">ప్లే అవుతున్నప్పుడు నియంత్రణలు</string>
     <string name="stopped_controls">ప్లేబ్యాక్ లేనప్పుడు నియంత్రణలు</string>
     <string name="actions_menu">చర్యల మెనూ</string>
@@ -740,7 +729,6 @@
     <string name="swap_action">చర్యను మార్చు</string>
     <string name="open_actions_menu">చర్యల మెనూను తెరువు</string>
     <string name="open_playlist_menu">ప్రస్తుత playlist ను చూపు</string>
-    <string name="misc_settings">ఇతర సెట్టింగ్‌లు</string>
     <string name="category_backup">బ్యాకప్</string>
     <string name="export_config">బ్యాకప్‌ను ఎగుమతి చేయి</string>
     <string name="export_config_description">ఏవి చేర్చాలో ఎంచుకోండి — బటన్‌లు, షార్ట్‌కట్‌లు, ఐకాన్‌లు, రంగులు, థీమ్‌లు మరియు ఇతర యాప్ డేటా</string>
@@ -753,8 +741,6 @@
     <string name="import_config_failed">బ్యాకప్‌ను దిగుమతి చేయలేకపోయాం — ఫైల్ చెల్లనిదిగా ఉండవచ్చు లేదా అనుకూలం కాని వెర్షన్‌ది కావచ్చు</string>
     <string name="action_restart_now">ఇప్పుడే మళ్లీ ప్రారంభించు</string>
     <string name="category_about">గురించి</string>
-    <string name="category_music_screen">సంగీత స్క్రీన్</string>
-    <string name="category_watch_screen">గడియారం స్క్రీన్</string>
     <string name="category_mini_buttons">మినీ బటన్‌లు</string>
     <string name="category_screen_face">ప్లేయర్ రూపం</string>
     <string name="category_wf_screen_behavior">స్క్రీన్ ప్రవర్తన</string>
@@ -792,11 +778,9 @@
     <string name="preview_verse_current">ఇప్పుడు ప్లే అవుతున్న పంక్తి</string>
     <string name="preview_verse_next">మరియు దాని తర్వాతది</string>
     <string name="preview_chat_today">ఈ రోజు</string>
-    <string name="category_gestures">జెస్చర్‌లు &amp; ఇన్‌పుట్</string>
     <string name="category_watch_navigation">నావిగేషన్ &amp; షార్ట్‌కట్‌లు</string>
     <string name="category_rotary_input">రోటరీ ఇన్‌పుట్ &amp; ట్యూనింగ్</string>
     <string name="category_watch_feedback">ఫీడ్‌బ్యాక్ &amp; బయటకు వెళ్లే ప్రవర్తన</string>
-    <string name="category_watch_display">గడియారం స్క్రీన్</string>
     <string name="setting_wear_keep_screen_on">స్క్రీన్‌ను ఆన్‌లో ఉంచు</string>
     <string name="setting_wear_keep_screen_on_description">Svartifoss స్క్రీన్ తెరిచి ఉన్నప్పుడు inactivity timeout వల్ల గడియారం స్క్రీన్ ఆఫ్ కాకుండా నిరోధిస్తుంది. మణికట్టును కిందికి దించినప్పుడు గడియారం ఇంకా మసకబారుతుంది \u2014 ఆ gesture సిస్టమ్‌ది. ఎక్కువ బ్యాటరీ ఉపయోగిస్తుంది. ఈ సెట్టింగ్‌తో సంబంధం లేకుండా lyrics స్క్రీన్ ఎల్లప్పుడూ ఆన్‌లో ఉంటుంది.</string>
     <string name="setting_lyrics_enabled">లిరిక్స్‌ను ఆన్‌లైన్‌లో వెతుకు</string>
@@ -821,7 +805,6 @@
     <string name="setting_always_show_time_on_description">ప్రస్తుత సమయం ఎల్లప్పుడూ చూపబడుతుంది. పై చర్య ఐకాన్ కనిపించదు (దాని స్థానంలో గడియారం ఉంటుంది), కానీ చర్య సాధారణంగానే పనిచేస్తుంది.</string>
     <string name="notification_action_stop">ఆపు</string>
     <string name="notification_action_force_stop">బలవంతంగా ఆపు</string>
-    <string name="notification_action_themes">థీమ్‌లు</string>
     <string name="notification_up_next">తదుపరి ట్రాక్: %1$s</string>
     <string name="error_notification_access">నోటిఫికేషన్ యాక్సెస్ లేదు. ఫోన్‌ను తనిఖీ చేయండి.</string>
     <string name="error_notifications">లోప నోటిఫికేషన్‌లు</string>
@@ -843,13 +826,10 @@
     <string name="no_watch_app_title">మీ గడియారంలో Svartifoss ను ఇన్‌స్టాల్ చేయండి</string>
     <string name="no_watch_app_description">పెయిర్ చేసిన Wear OS గడియారంలో Svartifoss తన watch app ను కనుగొనలేకపోయింది. ఫోన్ మరియు గడియారం apps కలిసి పనిచేస్తాయి — watch app లేకుండా మణికట్టు నుంచి playback నియంత్రణ పని చేయదు.\n\nGoogle Play వాచ్ యాప్‌ను ఆటోమేటిక్‌గా ఇన్‌స్టాల్ చేస్తుంది — దీనికి కొన్ని నిమిషాలు పట్టవచ్చు. అది కనిపించకపోతే, మీ వాచ్‌లోని Play Storeలో Svartifossను తెరవడానికి కింద ట్యాప్ చేయండి.</string>
     <string name="no_watch_app_button">వాచ్‌లో తెరవండి</string>
-    <string name="required_permission">అవసరమైన అనుమతి</string>
     <string name="setting_pause_on_swipe_exit">స్వైప్ చేసి బయటకు వెళ్లేటప్పుడు playback ను pause చేయి</string>
     <string name="setting_pause_on_swipe_exit_description">గడియారంలో ఎడమకు స్వైప్ చేసి Svartifoss నుంచి బయటకు వచ్చినప్పుడు ఏ playback అయినా స్వయంచాలకంగా pause చేయండి.\n\nPower button ద్వారా బయటకు రావడం దీనిపై ప్రభావం చూపదు; అప్పుడు auto-pause ఎప్పుడూ జరగదు.</string>
     <string name="setting_rotating_crown_off_period">స్క్రీన్ ఆన్ రోటరీ ఇన్‌పుట్ ఆలస్యం</string>
     <string name="setting_rotating_crown_off_period_description">కొన్ని పరికరాల్లో rotating input (ఉదా. rotating crown) అధిక సున్నితంగా ఉండవచ్చు. అనుకోకుండా volume మార్పులను నివారించేందుకు స్క్రీన్ ఆన్ చేసిన తర్వాత &lt;b>%1$s milliseconds&lt;/b> వరకు rotary input నిలిపివేయబడుతుంది.</string>
-    <string name="setting_rotary_seek">రోటరీ క్రౌన్‌తో seek చేయి</string>
-    <string name="setting_rotary_seek_description">ప్రారంభించినప్పుడు crown తిప్పడం volume మార్చడం బదులు ప్రస్తుత ట్రాక్‌లో scrub చేస్తుంది. Volume ను స్క్రీన్ లేదా భౌతిక బటన్‌లతో ఇంకా మార్చవచ్చు.</string>
     <string name="setting_wear_rotary_action">రోటరీ క్రౌన్ / bezel</string>
     <string name="wear_rotary_action_volume">వాల్యూమ్ మార్చు</string>
     <string name="wear_rotary_action_seek">ట్రాక్‌లో seek చేయి</string>
@@ -861,7 +841,6 @@
     <string name="setting_haptic_feedback">హాప్టిక్ ఫీడ్‌బ్యాక్</string>
     <string name="setting_haptic_feedback_description">బటన్‌లు నొక్కినప్పుడు గడియారాన్ని వైబ్రేట్ చేయండి.</string>
     <string name="setting_auto_start">Svartifoss ను స్వయంచాలకంగా తెరువు</string>
-    <string name="setting_auto_start_description">ఫోన్‌లో సంగీత playback ప్రారంభమైనప్పుడు గడియారంలో Svartifoss ను స్వయంచాలకంగా తెరవండి.</string>
     <string name="setting_auto_start_apps_blacklist">ఆటో-స్టార్ట్ యాప్‌లు</string>
     <string name="setting_auto_start_apps_blacklist_description">Svartifoss ను ఆటో-స్టార్ట్ చేయగల మీడియా యాప్‌ల జాబితా</string>
     <string name="setting_dim_album_art">ప్లేయర్ షేడింగ్</string>
@@ -870,8 +849,6 @@
     <string name="setting_album_art_style_description">ఇప్పుడు ప్లే అవుతున్న నేపథ్యం గడియారంలో ఎలా కనిపించాలో ఎంచుకోండి.</string>
     <string name="setting_album_art_blur_radius">బ్లర్ తీవ్రత</string>
     <string name="setting_album_art_blur_radius_description">ఎంచుకున్న నేపథ్యం blur ఉపయోగించినప్పుడు పూర్తి-స్క్రీన్ blur బలం. ప్రస్తుతం &lt;b>%1$s px&lt;/b>.</string>
-    <string name="setting_album_art_dim_strength">డిమ్ బలం</string>
-    <string name="setting_album_art_dim_strength_description">పాఠ్యం చదవడానికి album art ఎంతగా చీకటిచేయాలో. ప్రస్తుతం &lt;b>%1$s%%&lt;/b>.</string>
     <string name="setting_player_shading_style">షేడింగ్ శైలి</string>
     <string name="setting_player_shading_intensity">షేడింగ్ తీవ్రత</string>
     <string name="setting_player_shading_intensity_description">Shading నేపథ్యాన్ని ఎంతగా చీకటిచేస్తుందో. 100%% పూర్తి బలం; అదనపు contrast కోసం 150%% వరకు పెంచవచ్చు. ప్రస్తుతం &lt;b>%1$s%%&lt;/b>.</string>
@@ -882,11 +859,6 @@
     <string name="reset_appearance_confirm_message">ఈ ఫేస్ రూప సెట్టింగ్‌లు డిఫాల్ట్‌లకు తిరుగుతాయి. మీ ప్రవర్తన సెట్టింగ్‌లు మరియు ఇతర ఫేస్‌లు ప్రభావితం కావు.</string>
     <string name="reset_appearance_confirm_button">రీసెట్ చేయి</string>
     <string name="reset_appearance_done">లేఅవుట్ డిఫాల్ట్‌లకు రీసెట్ అయింది</string>
-    <string name="setting_reset_all_faces">అన్ని ఫేస్‌లను డిఫాల్ట్‌కు రీసెట్ చేయి</string>
-    <string name="setting_reset_all_faces_description">ప్రతి built-in ఫేస్ రూపాన్ని దాని అసలు డిఫాల్ట్‌లకు పునరుద్ధరించండి</string>
-    <string name="reset_all_faces_confirm_title">అన్ని ఫేస్‌లను రీసెట్ చేయాలా?</string>
-    <string name="reset_all_faces_confirm_message">ప్రతి built-in ఫేస్ రూపం అసలు డిఫాల్ట్‌లకు తిరుగుతుంది మరియు సక్రియ custom theme ఆఫ్ అవుతుంది. మీ సేవ్ చేసిన custom themes, ప్రవర్తన సెట్టింగ్‌లు మరియు ఎంచుకున్న ఫేస్ అలాగే ఉంటాయి.</string>
-    <string name="reset_all_faces_confirm_button">అన్నింటిని రీసెట్ చేయి</string>
     <string name="reset_all_faces_done">అన్ని ఫేస్‌లు డిఫాల్ట్‌లకు రీసెట్ అయ్యాయి</string>
     <string name="face_reset_migration_title">మీ గడియారం రూపాన్ని నవీకరించండి</string>
     <string name="setting_player_shading_color">షేడింగ్ రంగు</string>
@@ -916,15 +888,10 @@
     <string name="setting_volume_overlay_timeout_description">సర్దుబాటు తర్వాత volume మరియు seek overlays స్క్రీన్‌పై ఎంతసేపు ఉంటాయి. ప్రస్తుతం &lt;b>%1$s ms&lt;/b>.</string>
     <string name="setting_rotary_deadzone">రోటరీ డెడ్ జోన్</string>
     <string name="setting_rotary_deadzone_description">Volume లేదా seek మార్పులు వర్తించడానికి ముందు అవసరమైన కనిష్ఠ crown కదలిక. అనుకోని సర్దుబాట్లను నివారించడంలో సహాయపడుతుంది. ప్రస్తుతం &lt;b>%1$s&lt;/b>.</string>
-    <string name="category_wear_experience">Wear అనుభవం</string>
     <string name="setting_swipe_gestures_hint">స్వైప్ జెస్చర్‌లు</string>
     <string name="setting_swipe_gestures_hint_description">పై/కింద/ఎడమ swipe ప్రతి ఒక్కటి ఏ చర్యనైనా తెరవగలదు. Music playing లేదా No playback కోసం కాన్ఫిగర్ చేయడానికి ఇక్కడ ట్యాప్ చేయండి. కుడి swipe యాప్ నుంచి బయటకు రావడానికి రిజర్వ్‌గా ఉంటుంది.</string>
     <string name="setting_screen_buttons_hint">మినీ బటన్‌లు</string>
     <string name="setting_screen_buttons_hint_description">గరిష్ఠంగా మూడు కనిపించే బటన్‌లు; ప్రతి దానికి tap మరియు long-press చర్యలు. Music playing లేదా No playback కోసం కాన్ఫిగర్ చేయడానికి ఇక్కడ ట్యాప్ చేయండి.</string>
-    <string name="dev_screen_buttons_offset">మినీ బటన్‌ల స్థానం</string>
-    <string name="dev_screen_buttons_offset_description">గడియారం స్క్రీన్ దిగువ నుంచి మినీ బటన్‌ల వరకు ఇష్టమైన దూరం dp లో (డిఫాల్ట్ 42). పొడవైన శీర్షికల నుంచి దూరంగా ఉండటానికి వరుస ఇంకా స్వయంచాలకంగా సర్దుతుంది.</string>
-    <string name="setting_screen_buttons_tilt">బటన్ వంపు</string>
-    <string name="setting_screen_buttons_tilt_description">పక్క బటన్‌లు స్క్రీన్ వంపును ఎంతగా అనుసరిస్తాయి. 0 = నేరుగా వరుస; 100 = వంగిన ఐకాన్‌లతో పూర్తి ఆర్క్ ఎత్తు.</string>
     <string name="setting_screen_buttons_bg">మినీ బటన్‌ల నేపథ్యం</string>
     <string name="setting_screen_buttons_opacity">మినీ బటన్‌ల అపారదర్శకత</string>
     <string name="setting_screen_buttons_opacity_description">మొత్తం mini-button గుంపు opacity (0–100%%). ప్రస్తుతం &lt;b>%1$s%%&lt;/b>.</string>
@@ -939,8 +906,6 @@
     <string name="quick_panel_default_shuffle">షఫుల్</string>
     <string name="quick_panel_default_repeat">రిపీట్</string>
     <string name="quick_panel_default_up_next">తదుపరి</string>
-    <string name="setting_wear_center_long_press_queue">Queue కోసం మధ్యలో long-press</string>
-    <string name="setting_wear_center_long_press_queue_description">Playback queue ను తెరవడానికి ఇప్పుడు ప్లే అవుతున్న స్క్రీన్ మధ్యలో long-press చేయండి.</string>
     <string name="setting_wear_center_long_press">మధ్యలో long-press</string>
     <string-array name="wear_center_long_press_entries">
         <item>వాచ్ ఫేస్ మార్చు</item>
@@ -975,16 +940,9 @@
     <string name="wear_screen_theme_minimal_description">ప్రతి చర్య కనిపించేలా, ఉపయోగించగలిగేలా ఉంచుతూ చిన్న, మృదువైన నియంత్రణలను ఉపయోగిస్తుంది.</string>
     <string name="wear_screen_theme_compact">కాంపాక్ట్</string>
     <string name="wear_screen_theme_compact_description">మీ చర్యలను మార్చకుండా మరింత బిగువైన నియంత్రణ రూపాన్ని ఉపయోగిస్తుంది.</string>
-    <string name="wear_screen_theme_cinema">సినిమా</string>
-    <string name="wear_screen_theme_cinema_description">Artwork ను మార్చకుండా నియంత్రణలను మృదువుగా చేస్తుంది.</string>
-    <string name="wear_screen_theme_vivid">వైవిడ్</string>
-    <string name="wear_screen_theme_vivid_description">పెద్ద, మరింత స్పష్టమైన నియంత్రణలను ఉపయోగిస్తుంది.</string>
     <string name="wear_screen_theme_contrast">అధిక కాంట్రాస్ట్</string>
     <string name="wear_screen_theme_contrast_description">సులభంగా చదవడానికి పెద్ద నియంత్రణలను ఉపయోగిస్తుంది.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">కాంపాక్ట్, కొద్దిగా మసక నియంత్రణలను ఉపయోగిస్తుంది. నేపథ్యాన్ని స్వయంగా చీకటి చేయదు — దానికి background settings ఉపయోగించండి.</string>
     <string name="wear_screen_theme_hidden">దాచబడింది</string>
-    <string name="wear_screen_theme_hidden_description">నియంత్రణ ఐకాన్‌లను పూర్తిగా దాచుతుంది. Touch targets సక్రియంగా, పూర్తిగా పనిచేస్తాయి.</string>
     <string name="setting_wear_font">టైప్‌ఫేస్</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">యాప్ డిఫాల్ట్ టైప్‌ఫేస్.</string>
@@ -1028,12 +986,9 @@
     <string name="wear_font_condensed_medium_description">బలమైన strokes మరియు అద్భుతమైన చదవగలిగే స్పష్టత ఉన్న సన్నని family.</string>
     <string name="wear_font_cursive">Cursive</string>
     <string name="wear_font_cursive_description">అలంకార script టైప్‌ఫేస్.</string>
-    <string name="setting_wear_dynamic_accent">గడియారంలో dynamic accent</string>
-    <string name="setting_wear_dynamic_accent_description">Album ఆధారిత గడియారం రంగులను ప్రస్తుత cover art కు సరిపోల్చండి. ఆఫ్‌లో ఉంటే Album color ఎంపికలు static theme accent ను ఉపయోగిస్తాయి.</string>
     <string name="setting_wear_album_art_fade">ఆల్బమ్ ఆర్ట్ ఫేడ్ ట్రాన్సిషన్</string>
     <string name="setting_wear_album_art_fade_description">ట్రాక్ మారినప్పుడు album art ను సున్నితంగా fade చేయండి.</string>
     <string name="setting_wear_title_text_mode">శీర్షిక పాఠ్య ప్రవర్తన</string>
-    <string name="setting_wear_title_text_mode_description">ఇప్పుడు ప్లే అవుతున్న శీర్షిక సరిపోనప్పుడు ఎలా ప్రవర్తించాలి: Automatic shrink, wrap, scroll ను కలుపుతుంది; ఇతర ఎంపికలు ఒక్క ప్రవర్తనను మాత్రమే ఉపయోగిస్తాయి.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>స్వయంచాలక (చిన్నది చేయి, తర్వాత wrap, తర్వాత scroll)</item>
         <item>స్క్రోల్ (marquee)</item>
@@ -1047,13 +1002,9 @@
     <string name="setting_wear_artist_color">కళాకారుడి పాఠ్య రంగు</string>
     <string name="setting_wear_artist_custom_color">కళాకారుడి కస్టమ్ రంగు</string>
     <string name="setting_wear_artist_custom_color_description">Normal treatment తో ఉపయోగించే కళాకారుడి రంగును ఎంచుకోండి</string>
-    <string name="setting_wear_artist_desaturated">డీసాచ్యురేటెడ్ కళాకారుడి రంగు</string>
-    <string name="setting_wear_artist_desaturated_description">Album ఆధారిత కళాకారుడి పాఠ్య రంగును మృదువుగా చేయండి — \"Artist text color\" Album color గా ఉన్నప్పుడు మాత్రమే వర్తిస్తుంది</string>
     <string name="setting_wear_progress_color">ప్రగతి బార్ రంగు</string>
     <string name="setting_wear_progress_custom_color">ప్రగతి బార్ కస్టమ్ రంగు</string>
     <string name="setting_wear_progress_custom_color_description">Normal treatment తో ఉపయోగించే progress మరియు seek రంగును ఎంచుకోండి</string>
-    <string name="setting_wear_progress_desaturated">డీసాచ్యురేటెడ్ ప్రగతి బార్ రంగు</string>
-    <string name="setting_wear_progress_desaturated_description">Album ఆధారిత progress bar రంగును మృదువుగా చేయండి — \"Progress bar color\" Album color గా ఉన్నప్పుడు మాత్రమే వర్తిస్తుంది</string>
     <string name="setting_wear_volume_color">వాల్యూమ్ బార్ రంగు</string>
     <string name="setting_wear_volume_custom_color">వాల్యూమ్ కస్టమ్ రంగు</string>
     <string name="setting_wear_volume_custom_color_description">Normal treatment తో ఉపయోగించే volume రంగును ఎంచుకోండి</string>
@@ -1067,11 +1018,6 @@
     <string name="setting_wear_queue_custom_color">Queue కస్టమ్ రంగు</string>
     <string name="setting_wear_queue_custom_color_description">Normal treatment తో ఉపయోగించే queue రంగును ఎంచుకోండి</string>
     <string name="setting_wear_shading_custom_color_description">Shading gradient కు tint ఇచ్చే రంగును ఎంచుకోండి</string>
-    <string-array name="wear_accent_color_entries">
-        <item>న్యూట్రల్ (స్థిర థీమ్ రంగు)</item>
-        <item>ఆల్బమ్ రంగు</item>
-        <item>కస్టమ్ రంగు</item>
-    </string-array>
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
         <item>Expressive</item>
@@ -1211,7 +1157,6 @@
     <string name="setting_wear_aod_show_clock_description">గడియారం ambient mode లో ఉన్నప్పుడు గడియారాన్ని చూపు</string>
     <string name="setting_wear_aod_show_track_info">ఎల్లప్పుడూ-ఆన్ డిస్ప్లేపై ట్రాక్ సమాచారం</string>
     <string name="setting_wear_aod_show_track_info_description">ambient mode లో ట్రాక్ శీర్షిక మరియు కళాకారుడిని చూపు</string>
-    <string name="category_overlays_queue">ఓవర్లేలు &amp; queue</string>
     <string name="category_wf_panel_shared">పంచుకున్న ప్యానెల్ రూపం</string>
     <string name="category_wf_panel_volume">వాల్యూమ్ ప్యానెల్</string>
     <string name="category_wf_panel_seek">ప్రగతి &amp; seek ప్యానెల్</string>
@@ -1234,13 +1179,10 @@
     <string name="setting_wear_quick_panel_source_description">మీరు కాన్ఫిగర్ చేసిన బటన్‌లు లేదా ప్రస్తుతం ప్లే చేస్తున్న యాప్ ఇచ్చే చర్యలను ఎంచుకోండి.</string>
     <string name="quick_panel_open_note_title">ప్యానెల్‌ను తెరవడం</string>
     <string name="quick_panel_open_note_description">గడియారంలో క్విక్ actions ప్యానెల్‌ను తెరవడానికి now-playing స్క్రీన్ మధ్యలో double-tap చేయండి.</string>
-    <string name="preview_current_app_action">ప్రస్తుత యాప్ చర్య</string>
-    <string name="preview_notification_controls">media notification నుంచి ఐకాన్</string>
     <string name="setting_wear_queue_style">Queue శైలి</string>
     <string name="setting_wear_quick_panel_shortcut_cover">షార్ట్‌కట్ కవర్‌లను నేపథ్యంగా ఉపయోగించు</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Queue style Cover వేరియంట్‌గా ఉన్నప్పుడు, తెచ్చుకున్న shortcut cover (track, playlist, artist…) ఉన్న quick-panel action row తన క్యాప్సూల్ ను కూడా ఆ art తో నింపుతుంది, తదుపరి ట్రాక్ లాగా. తెచ్చుకున్న cover లేని shortcuts (సాధారణ app icon మాత్రమే) మారవు.</string>
     <string name="setting_wear_list_row_size">జాబితా క్యాప్సూల్ పరిమాణం</string>
-    <string name="setting_wear_list_row_size_description">Queue లో పూర్తి వెడల్పు rows ఎత్తు.</string>
     <string name="setting_wear_progress_gradient">palette ను రింగ్‌లో కలపు</string>
     <string name="setting_wear_progress_gradient_description">బహుళ-రంగు color treatment (Complementary, Triadic, Analogous, Duotone) ఉన్నప్పుడు solid ring మూడు రంగుల గుండా fade అవుతుంది. మిగతా చోట్ల album palette ఉంచుతూ single-color ring కోసం దీన్ని ఆఫ్ చేయండి.</string>
     <string name="setting_wear_progress_style">ప్రగతి రింగ్ శైలి</string>
@@ -1307,7 +1249,6 @@
     <string name="setting_wear_artist_color_modifier">కళాకారుడి టోన్</string>
     <string name="setting_wear_clock_color_modifier">గడియారం టోన్</string>
     <string name="wear_color_modifier_follow">గడియారం టోన్‌ను అనుసరించు</string>
-    <string name="setting_wear_color_modifier_description">Palette ఎలా ఉత్పన్నమవుతుందో మార్చకుండా మొత్తం palette ను సర్దుతుంది — ప్రతి color treatment తో పని చేస్తుంది</string>
     <string name="setting_wear_color_hue_shift">రంగు షిఫ్ట్</string>
     <string name="setting_wear_color_hue_shift_description">Album palette ను color wheel చుట్టూ డిగ్రీల్లో (0–359) తిప్పుతుంది. ప్రతి treatment తన ప్రధాన రంగును album యొక్క hue పై ఉంచుతుంది, కాబట్టి దీనివల్లే అది మారుతుంది. 0 album రంగును అలాగే ఉపయోగిస్తుంది; fixed Normal color ఎప్పుడూ shift కాదు.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1486,12 +1427,10 @@
     <string name="wear_paused_hold_always">Playback ముగిసే వరకు</string>
     <string name="setting_wear_idle_auto_open">ఏదీ ప్లే కానప్పుడు తెరువు</string>
     <string name="setting_wear_idle_auto_open_description">సంగీతం ప్లే కానప్పుడు watch app తెరిస్తే నేరుగా ఈ స్క్రీన్‌కు వెళ్తుంది.</string>
-    <string name="wear_idle_action_resume">చివరి యాప్‌ను resume చేయి</string>
     <string name="wear_idle_action_shortcuts">Playlist షార్ట్‌కట్‌లు</string>
     <string name="wear_idle_action_menu">చర్యల మెనూ</string>
     <string name="wear_idle_action_search">శోధన</string>
     <string name="wear_idle_action_queue">ఇటీవల ప్లే చేసినవి</string>
-    <string name="wear_idle_action_none">బటన్ లేదు</string>
     <string name="wear_idle_auto_open_none">ప్లేయర్‌పైనే ఉండు</string>
     <string-array name="wear_paused_hold_entries">
         <item>@string/wear_paused_hold_off</item>
@@ -2025,9 +1964,7 @@
         <item>ఎప్పుడూ కాదు</item>
     </string-array>
     <string name="setting_screen_buttons_curve">మినీ బటన్‌ల వక్రత</string>
-    <string name="setting_screen_buttons_curve_description">మినీ బటన్‌ల వక్రత శైలిని ఎంచుకోండి: ఫ్లాట్, ఆర్క్, సాఫ్ట్, కర్వ్డ్.</string>
     <string name="setting_screen_buttons_shape">మినీ బటన్‌ల ఆకారం</string>
-    <string name="setting_screen_buttons_shape_description">మినీ బటన్‌ల ఆకారం మరియు layout ఫార్మాట్‌ను ఎంచుకోండి.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>పిల్ (డిఫాల్ట్)</item>
         <item>వృత్తం</item>
@@ -2078,11 +2015,6 @@
         <item>ఐకాన్ మాత్రమే (పారదర్శక)</item>
         <item>ఐకాన్ Exp</item>
     </string-array>
-    <string-array name="screen_buttons_color_entries">
-        <item>తటస్థ</item>
-        <item>ఆల్బమ్ రంగు</item>
-        <item>కస్టమ్ రంగు</item>
-    </string-array>
     <string-array name="album_art_style_entries">
         <item>పూర్తి కవర్</item>
         <item>బ్లర్ చేసిన నేపథ్యం</item>
@@ -2128,9 +2060,6 @@
     <string name="setting_enable_notifications_description">ఈ ఫీచర్‌కు నోటిఫికేషన్లను నిర్వహించడానికి మరో యాప్ (Vibration Center for Wear) అవసరం.\n\nVibration Center వాచ్‌ను వైబ్రేట్ చేసిన ప్రతిసారి Svartifoss నోటిఫికేషన్ టెక్స్ట్‌ను పాప్‌అప్‌గా చూపిస్తుంది, Svartifoss‌ను విడిచిపెట్టకుండా త్వరగా చూడవచ్చు.</string>
     <string name="setting_notification_timeout">నోటిఫికేషన్ పాప్‌అప్ టైమ్‌అవుట్</string>
     <string name="setting_notification_timeout_description">నోటిఫికేషన్ పాప్‌అప్ &lt;b>%1$s seconds&lt;/b> తర్వాత స్వయంచాలకంగా మూసివేయబడుతుంది. ఆటో-క్లోజ్‌ను నిలిపివేయడానికి 0 ఇవ్వండి.</string>
-    <string name="app_required">యాప్ అవసరం</string>
-    <string name="vibration_center_required_description">ఈ ఫీచర్‌ను ఉపయోగించడానికి మరో (ఉచిత) యాప్‌ను ఇన్‌స్టాల్ చేయాలి: Vibration Center for Wear.</string>
-    <string name="open_play_store">Play Store తెరవండి</string>
     <string name="error_no_notification_service_support">క్షమించండి, మీ పరికరం నోటిఫికేషన్ సేవలకు మద్దతు ఇవ్వడం లేదు</string>
     <string name="setting_always_select_center_action">ఎల్లప్పుడూ మధ్య చర్యను ఎంచుకోండి</string>
     <string name="setting_always_select_center_action_description">ఎనేబుల్ చేసినప్పుడు action list‌లో ఎక్కడ ట్యాప్ చేసినా, మీరు ట్యాప్ చేసిన ఎంపికతో సంబంధం లేకుండా మధ్య (హైలైట్ చేసిన) ఎంపికే ఎంచుకోబడుతుంది.</string>
@@ -2157,7 +2086,6 @@
     <string name="color_picker_recent">ఇటీవల ఉపయోగించినవి</string>
     <string name="color_picker_copied">రంగు కోడ్ కాపీ అయింది</string>
     <string name="color_picker_default">డిఫాల్ట్</string>
-    <string name="color_picker_invalid">చెల్లని రంగు కోడ్</string>
     <string name="color_picker_current">ప్రస్తుతం: %s</string>
     <string name="drawer_version_format">వెర్షన్ %1$s</string>
     <string name="drawer_tagline">Wear OS కోసం Companion App</string>
@@ -2199,13 +2127,11 @@
         <item quantity="one">%1$d సేవ్ చేసిన షార్ట్‌కట్ · Quick Actions మరియు వాచ్ మెనులో అందుబాటులో ఉంది</item>
         <item quantity="other">%1$d సేవ్ చేసిన షార్ట్‌కట్‌లు · Quick Actions మరియు వాచ్ మెనులో అందుబాటులో ఉన్నాయి</item>
     </plurals>
-    <string name="category_music_apps">మ్యూజిక్ యాప్స్ &amp; సేవలు</string>
     <string name="category_apps_content">లిరిక్స్ &amp; మెటాడేటా</string>
     <string name="category_streaming_services">స్ట్రీమింగ్ షార్ట్‌కట్‌లు</string>
     <string name="category_queue_artwork">Queue artwork</string>
     <string name="category_system_access">Android యాక్సెస్ &amp; నోటిఫికేషన్లు</string>
     <string name="setting_apps_integrations">మద్దతు ఉన్న సంగీత సేవలు</string>
-    <string name="setting_apps_integrations_description">Links YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music మరియు SoundCloud‌తో పని చేస్తాయి. Account access అవసరం లేదు.</string>
     <string name="setting_apps_integrations_none">మద్దతు ఉన్న యాప్ కనబడలేదు. షార్ట్‌కట్‌లు ఇంకా బ్రౌజర్ లేదా మరో compatible app‌లో తెరవవచ్చు.</string>
     <string name="setting_apps_integrations_installed">%2$d లో %1$d గుర్తించబడ్డాయి: %3$s</string>
     <string name="setting_streaming_open_mode">స్ట్రీమింగ్ links‌ను దీనితో తెరవండి</string>
@@ -2502,7 +2428,6 @@
         <item quantity="one">%1$d సేవ ఎంచుకున్న యాప్</item>
         <item quantity="other">%1$d సేవలు ఎంచుకున్న యాప్‌లను ఉపయోగిస్తాయి</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">లింక్‌ని తెరవగల యాప్‌లు, అలాగే ఇన్‌స్టాల్ చేయబడిన మీడియా ప్లేయర్‌లు చూపబడతాయి.</string>
     <string name="streaming_route_automatic">ఆటోమేటిక్ (గుర్తించబడిన యాప్)</string>
     <string name="action_symfonium_start">Symfoniumలో మీడియాను ప్రారంభించండి</string>
     <string name="action_symfonium_start_named">Symfoniumలో ప్రారంభించండి: %1$s</string>

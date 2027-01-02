@@ -31,7 +31,6 @@
     <string name="back_button">वापस</string>
     <string name="turn_bezel_cw">बेज़ल को घड़ी की दिशा में घुमाएँ</string>
     <string name="turn_bezel_ccw">बेज़ल को घड़ी की विपरीत दिशा में घुमाएँ</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">पसंद</string>
     <string name="quick_action_shuffle">शफ़ल</string>

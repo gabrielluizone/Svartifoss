@@ -54,7 +54,6 @@
     <string name="controls_state_playing">Música reproduciéndose</string>
     <string name="controls_state_stopped">Sin reproducción</string>
 
-    <string name="watch_live_preview">Vista previa en vivo del reloj</string>
     <string name="watch_preview_description">Vista previa en vivo de la superficie del reloj seleccionada. Los cambios aparecen aquí antes de probarlos en el reloj.</string>
     <string name="watch_section_style">Reproductor</string>
     <string name="watch_section_style_description">Elige el diseño del reproductor y cómo se comportan el título, el tiempo y el progreso.</string>
@@ -135,8 +134,6 @@
     <string name="action_volume_up">Subir volumen</string>
     <string name="volume_down">Bajar volumen</string>
     <string name="group_volume_controls">Controles de volumen</string>
-    <string name="no_watch_detected">Ningún reloj detectado</string>
-    <string name="connection_instructions">Abre Svartifoss en el reloj para iniciar la conexión</string>
     <string name="playing_controls">Controles durante la reproducción</string>
     <string name="stopped_controls">Controles sin reproducción</string>
     <string name="actions_menu">Menú de acciones</string>
@@ -219,7 +216,6 @@
     <string name="swap_action">Intercambiar acción</string>
     <string name="open_actions_menu">Abrir menú de acciones</string>
     <string name="open_playlist_menu">Mostrar lista actual</string>
-    <string name="misc_settings">Ajustes varios</string>
 
     <string name="category_backup">Copia de seguridad</string>
     <string name="export_config">Exportar configuración</string>
@@ -234,8 +230,6 @@
     <string name="action_restart_now">Reiniciar ahora</string>
 
     <string name="category_about">Acerca de</string>
-    <string name="category_music_screen">Pantalla de música</string>
-    <string name="category_watch_screen">Pantalla del reloj</string>
     <string name="category_mini_buttons">Mini botones</string>
     <string name="category_screen_face">Apariencia del reproductor</string>
     <string name="category_album_background">Fondo del álbum</string>
@@ -247,7 +241,6 @@
     <string name="preview_sample_lyric_next">La línea siguiente</string>
     <string name="preview_sample_next_title">Siguiente canción</string>
     <string name="preview_playback_stopped">En pausa</string>
-    <string name="category_gestures">Gestos y entrada</string>
     <string name="setting_overlay_blur_radius">Desenfoque de superposición</string>
     <string name="setting_overlay_blur_radius_description">Intensidad del desenfoque (px) del fondo esmerilado detrás de los anillos de volumen/búsqueda y el panel de acciones rápidas — independiente del desenfoque del fondo de carátula</string>
     <string name="category_action_list">Lista de acciones</string>
@@ -271,7 +264,6 @@
     <string name="setting_always_show_time_on_description">La hora actual se mostrará siempre. El icono de acción superior no será visible (se sustituirá por el reloj), pero la acción seguirá funcionando con normalidad.</string>
     <string name="notification_action_stop">Detener</string>
     <string name="notification_action_force_stop">Forzar detención</string>
-    <string name="notification_action_themes">Temas</string>
     <string name="notification_up_next">Siguiente pista: %1$s</string>
     <string name="error_notification_access">Sin acceso a notificaciones. Revisa el teléfono.</string>
     <string name="error_notifications">Notificaciones de error</string>
@@ -285,13 +277,10 @@
     <string name="no_watch_app_title">Instala Svartifoss en tu reloj</string>
     <string name="no_watch_app_description">Svartifoss no pudo encontrar su app de reloj en tu reloj Wear OS vinculado. Las apps del teléfono y del reloj trabajan juntas — sin la app del reloj, controlar la reproducción desde tu muñeca no funcionará.\n\nGoogle Play instala la aplicación del reloj automáticamente; esto puede tardar unos minutos. Si no ha aparecido, toca abajo para abrir Svartifoss en la Play Store de tu reloj.</string>
     <string name="no_watch_app_button">Abrir en el reloj</string>
-    <string name="required_permission">Permiso necesario</string>
     <string name="setting_pause_on_swipe_exit">Pausar reproducción al salir con deslizamiento</string>
     <string name="setting_pause_on_swipe_exit_description">Pausa automáticamente cualquier reproducción al salir de Svartifoss en el reloj mediante el gesto de deslizar a la izquierda.\n\nSalir con el botón de encendido no se ve afectado y nunca pausará automáticamente.</string>
     <string name="setting_rotating_crown_off_period">Retraso de entrada giratoria tras encender pantalla</string>
     <string name="setting_rotating_crown_off_period_description">Las entradas giratorias (por ejemplo, coronas giratorias) pueden ser demasiado sensibles en algunos dispositivos. Para evitar cambios de volumen accidentales, la entrada giratoria se desactivará durante <![CDATA[<b>%1$s milisegundos</b>]]> después de encender la pantalla.</string>
-    <string name="setting_rotary_seek">Buscar con corona giratoria</string>
-    <string name="setting_rotary_seek_description">Cuando está activado, girar la corona avanza por la pista actual en lugar de cambiar el volumen. El volumen se puede seguir cambiando con botones en pantalla o físicos.</string>
     <string name="setting_rotating_sensitivity">Sensibilidad de entrada giratoria</string>
     <string name="setting_rotating_sensitivity_description">Sensibilidad de la entrada giratoria. Un número mayor significa que mover la corona del mismo modo aumentará más el volumen. Actualmente en <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_disable_ambient_physical_double_click">Desactivar doble clic de botón físico en ambiente</string>
@@ -299,7 +288,6 @@
     <string name="setting_haptic_feedback">Vibración táctil</string>
     <string name="setting_haptic_feedback_description">Vibrar el reloj al pulsar botones.</string>
     <string name="setting_auto_start">Abrir Svartifoss automáticamente</string>
-    <string name="setting_auto_start_description">Abrir Svartifoss automáticamente en el reloj cuando empiece la reproducción de música en el teléfono.</string>
     <string name="setting_auto_start_apps_blacklist">Apps de inicio automático</string>
     <string name="setting_auto_start_apps_blacklist_description">Lista de apps multimedia que pueden iniciar Svartifoss automáticamente</string>
     <string name="setting_dim_album_art">Sombreado del reproductor</string>
@@ -308,8 +296,6 @@
     <string name="setting_album_art_style_description">Elige cómo se ve el fondo de reproducción en el reloj.</string>
     <string name="setting_album_art_blur_radius">Intensidad de desenfoque</string>
     <string name="setting_album_art_blur_radius_description">Intensidad del desenfoque de pantalla completa cuando el fondo elegido use desenfoque. Actualmente <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Intensidad de oscurecimiento</string>
-    <string name="setting_album_art_dim_strength_description">Cuánto se oscurece la carátula para la legibilidad del texto. Actualmente <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Estilo de sombreado</string>
     <string name="setting_player_shading_intensity">Intensidad de sombreado</string>
     <string name="setting_player_shading_intensity_description">Cuánto oscurece el sombreado el fondo. 100%% es la intensidad total; sube más para contraste extra (hasta 150%%). Actualmente <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -320,11 +306,6 @@
     <string name="reset_appearance_confirm_message">Los ajustes de apariencia de esta cara volverán a sus valores predeterminados. Tus ajustes de comportamiento y otras caras no se ven afectados.</string>
     <string name="reset_appearance_confirm_button">Restablecer</string>
     <string name="reset_appearance_done">Diseño restablecido a valores predeterminados</string>
-    <string name="setting_reset_all_faces">Restablecer todas las caras</string>
-    <string name="setting_reset_all_faces_description">Restaurar la apariencia de todas las caras integradas a sus valores predeterminados originales</string>
-    <string name="reset_all_faces_confirm_title">¿Restablecer todas las caras?</string>
-    <string name="reset_all_faces_confirm_message">La apariencia de todas las caras integradas volverá a sus valores predeterminados originales, y cualquier tema personalizado activo se desactivará. Tus temas personalizados guardados, ajustes de comportamiento y cara elegida se conservan.</string>
-    <string name="reset_all_faces_confirm_button">Restablecer todo</string>
     <string name="reset_all_faces_done">Todas las caras restablecidas a valores predeterminados</string>
     <string name="setting_player_shading_color">Color de sombreado</string>
     <string name="setting_wear_shading_custom_color">Color de sombreado personalizado</string>
@@ -373,15 +354,10 @@
     <string name="setting_rotary_deadzone">Zona muerta giratoria</string>
     <string name="setting_rotary_deadzone_description">Movimiento mínimo de la corona antes de que se apliquen cambios de volumen o búsqueda. Ayuda a evitar ajustes accidentales. Actualmente <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Experiencia Wear</string>
     <string name="setting_swipe_gestures_hint">Gestos de deslizamiento</string>
     <string name="setting_swipe_gestures_hint_description">Deslizar arriba/abajo/izquierda puede abrir cualquier acción. Toca aquí para configurarlos para Música reproduciéndose o Sin reproducción. Deslizar a la derecha permanece reservado para salir de la app.</string>
     <string name="setting_screen_buttons_hint">Mini botones</string>
     <string name="setting_screen_buttons_hint_description">Hasta tres botones visibles, cada uno con acciones de toque y pulsación larga. Toca aquí para configurarlos para Música reproduciéndose o Sin reproducción.</string>
-    <string name="dev_screen_buttons_offset">Posición de mini botones</string>
-    <string name="dev_screen_buttons_offset_description">Distancia preferida en dp entre la parte inferior de la pantalla del reloj y los mini botones (predeterminado 42). La fila sigue ajustándose sola para alejarse de títulos largos.</string>
-    <string name="setting_screen_buttons_tilt">Inclinación de botones</string>
-    <string name="setting_screen_buttons_tilt_description">Cuánto siguen los botones laterales la curva de la pantalla. 0 = fila recta; 100 = arco completo con iconos inclinados.</string>
     <string name="setting_screen_buttons_bg">Fondo de mini botones</string>
     <string name="setting_screen_buttons_opacity">Opacidad de mini botones</string>
     <string name="setting_screen_buttons_opacity_description">Opacidad de todo el grupo de mini botones (0–100%%). Actualmente <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -395,8 +371,6 @@
     <string name="quick_panel_default_shuffle">Aleatorio</string>
     <string name="quick_panel_default_repeat">Repetir</string>
     <string name="quick_panel_default_up_next">A continuación</string>
-    <string name="setting_wear_center_long_press_queue">Pulsación larga en centro para cola</string>
-    <string name="setting_wear_center_long_press_queue_description">Mantén pulsado el centro de la pantalla de reproducción para abrir la cola de reproducción.</string>
     <string name="setting_wear_screen_face">Diseño base</string>
     <string name="setting_wear_screen_face_description">Elige la estructura usada por este tema. Los temas guardados pueden combinar este diseño con su propia fuente, colores, desenfoque, sombreado, AOD y paneles.</string>
     <string name="setting_wear_show_track_title">Mostrar título de canción</string>
@@ -424,16 +398,9 @@
     <string name="wear_screen_theme_minimal_description">Usa controles más pequeños y discretos manteniendo cada acción visible y usable.</string>
     <string name="wear_screen_theme_compact">Compacto</string>
     <string name="wear_screen_theme_compact_description">Usa un tratamiento de control más ajustado sin cambiar tus acciones.</string>
-    <string name="wear_screen_theme_cinema">Cine</string>
-    <string name="wear_screen_theme_cinema_description">Suaviza los controles sin cambiar la carátula.</string>
-    <string name="wear_screen_theme_vivid">Vívido</string>
-    <string name="wear_screen_theme_vivid_description">Usa controles más grandes y prominentes.</string>
     <string name="wear_screen_theme_contrast">Alto contraste</string>
     <string name="wear_screen_theme_contrast_description">Usa controles más grandes para leer más fácil.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Usa controles compactos y ligeramente atenuados. No oscurece el fondo en sí — usa los ajustes de fondo para eso.</string>
     <string name="wear_screen_theme_hidden">Oculto</string>
-    <string name="wear_screen_theme_hidden_description">Oculta por completo todos los iconos de control. Las zonas táctiles permanecen activas y totalmente funcionales.</string>
     <string name="setting_wear_font">Tipografía</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">La tipografía predeterminada de la app.</string>
@@ -475,12 +442,9 @@
     <string name="wear_font_condensed_medium_description">Una familia estrecha con trazos más fuertes y excelente legibilidad.</string>
     <string name="wear_font_cursive">Cursiva</string>
     <string name="wear_font_cursive_description">Una tipografía manuscrita decorativa.</string>
-    <string name="setting_wear_dynamic_accent">Acento dinámico en el reloj</string>
-    <string name="setting_wear_dynamic_accent_description">Adapta los colores del reloj basados en el álbum a la carátula actual. Si está desactivado, las opciones de color de Álbum usan el acento estático del tema.</string>
     <string name="setting_wear_album_art_fade">Transición de desvanecido de carátula</string>
     <string name="setting_wear_album_art_fade_description">Desvanecer suavemente la carátula cuando cambia la pista.</string>
     <string name="setting_wear_title_text_mode">Comportamiento del texto del título</string>
-    <string name="setting_wear_title_text_mode_description">Cómo se comporta el título en reproducción cuando no cabe: Automático combina reducción, ajuste y desplazamiento; las demás opciones hacen exclusivo un comportamiento.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Automático (reducir, luego ajustar, luego desplazar)</item>
         <item>Desplazar (marquesina)</item>
@@ -505,14 +469,10 @@
     <string name="setting_wear_artist_color">Color de texto del artista</string>
     <string name="setting_wear_artist_custom_color">Color personalizado del artista</string>
     <string name="setting_wear_artist_custom_color_description">Elige el color de artista usado con el tratamiento Normal</string>
-    <string name="setting_wear_artist_desaturated">Color de artista desaturado</string>
-    <string name="setting_wear_artist_desaturated_description">Suaviza el color de texto del artista basado en el álbum — solo aplica cuando \"Color de texto del artista\" está en Color de álbum</string>
 
     <string name="setting_wear_progress_color">Color de barra de progreso</string>
     <string name="setting_wear_progress_custom_color">Color personalizado de barra de progreso</string>
     <string name="setting_wear_progress_custom_color_description">Elige el color de progreso y búsqueda usado con el tratamiento Normal</string>
-    <string name="setting_wear_progress_desaturated">Color de barra de progreso desaturado</string>
-    <string name="setting_wear_progress_desaturated_description">Suaviza el color de barra de progreso basado en el álbum — solo aplica cuando \"Color de barra de progreso\" está en Color de álbum</string>
 
     <string name="setting_wear_volume_color">Color de barra de volumen</string>
     <string name="setting_wear_volume_custom_color">Color personalizado de volumen</string>
@@ -528,16 +488,6 @@
     <string name="setting_wear_queue_custom_color_description">Elige el color de la cola usado con el tratamiento Normal</string>
     <string name="setting_wear_shading_custom_color_description">Elige el color que tiñe el degradado de sombreado</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Neutro (color estático del tema)</item>
-        <item>Color de álbum</item>
-        <item>Color personalizado</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
@@ -785,7 +735,6 @@
     <string name="setting_wear_aod_show_track_info">Info de pista en pantalla siempre activa</string>
     <string name="setting_wear_aod_show_track_info_description">Mostrar el título y artista de la pista en modo ambiente</string>
 
-    <string name="category_overlays_queue">Superposiciones y cola</string>
     <string name="setting_wear_overlay_backdrop_style">Fondo del panel</string>
     <string name="wear_backdrop_shared">Seguir el fondo compartido</string>
     <string name="setting_wear_volume_backdrop_style">Fondo del volumen</string>
@@ -801,13 +750,10 @@
     <string name="setting_wear_quick_panel_source_description">Elige tus botones configurados o acciones proporcionadas por la app que se está reproduciendo actualmente.</string>
     <string name="quick_panel_open_note_title">Abrir el panel</string>
     <string name="quick_panel_open_note_description">Toca dos veces el centro de la pantalla de reproducción para abrir el panel de acciones rápidas en el reloj.</string>
-    <string name="preview_current_app_action">Acción de la app actual</string>
-    <string name="preview_notification_controls">Icono de notificación multimedia</string>
     <string name="setting_wear_queue_style">Estilo de cola</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Usar carátulas de accesos directos como fondo</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Cuando el Estilo de cola es una variante Carátula, una fila de acción del panel rápido con una carátula de acceso directo obtenida (pista, lista, artista…) también rellena su cápsula con esa carátula, como hace A continuación. Los accesos directos sin carátula obtenida (solo icono de app) no se ven afectados.</string>
     <string name="setting_wear_list_row_size">Tamaño de cápsula de lista</string>
-    <string name="setting_wear_list_row_size_description">Altura de las filas de ancho completo en la cola, menús y panel rápido.</string>
     <string name="setting_wear_progress_style">Estilo de anillo de progreso</string>
     <string name="setting_wear_seek_style">Estilo de lectura de búsqueda y volumen</string>
     <string name="setting_wear_seek_layout">Diseño de panel de búsqueda</string>
@@ -1165,9 +1111,7 @@
     </string-array>
 
     <string name="setting_screen_buttons_curve">Curvatura de mini botones</string>
-    <string name="setting_screen_buttons_curve_description">Selecciona el estilo de curvatura de los mini botones: plano, arco, suave, curvado.</string>
     <string name="setting_screen_buttons_shape">Forma de mini botones</string>
-    <string name="setting_screen_buttons_shape_description">Selecciona la forma y el formato de diseño de los mini botones.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Píldora (predeterminado)</item>
         <item>Círculo</item>
@@ -1269,16 +1213,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Neutro</item>
-        <item>Color de álbum</item>
-        <item>Color personalizado</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Carátula completa</item>
@@ -1342,9 +1276,6 @@
     <string name="setting_enable_notifications_description">Esta función requiere otra app para gestionar notificaciones (Vibration Center for Wear).\n\nSiempre que Vibration Center haga vibrar el reloj, Svartifoss mostrará una ventana emergente con el texto de la notificación, permitiéndote echar un vistazo rápido sin salir de Svartifoss.</string>
     <string name="setting_notification_timeout">Tiempo de espera de ventana emergente</string>
     <string name="setting_notification_timeout_description">La ventana emergente de notificación se cerrará automáticamente tras <![CDATA[<b>%1$s segundos</b>]]>. Introduce 0 para desactivar el cierre automático.</string>
-    <string name="app_required">App necesaria</string>
-    <string name="vibration_center_required_description">Para usar esta función, necesitarás instalar otra app (gratuita): Vibration Center for Wear.</string>
-    <string name="open_play_store">Abrir Play Store</string>
     <string name="error_no_notification_service_support">Lo sentimos, tu dispositivo no parece admitir servicios de notificación</string>
     <string name="setting_always_select_center_action">Seleccionar siempre acción central</string>
     <string name="setting_always_select_center_action_description">Cuando está activado, tocar en la lista de acciones siempre seleccionará la opción central (resaltada), independientemente de la opción que tocaste.</string>
@@ -1377,7 +1308,6 @@
     <string name="color_picker_recent">Usados recientemente</string>
     <string name="color_picker_copied">Código de color copiado</string>
     <string name="color_picker_default">Predeterminado</string>
-    <string name="color_picker_invalid">Código de color inválido</string>
     <string name="color_picker_current">Actual: %s</string>
 
     <string name="drawer_version_format">Versión %1$s</string>
@@ -1414,9 +1344,7 @@
         <item quantity="one">%1$d acceso directo guardado · Disponible en Acciones Rápidas y en el menú del reloj</item>
         <item quantity="other">%1$d accesos directos guardados · Disponibles en Acciones Rápidas y en el menú del reloj</item>
     </plurals>
-    <string name="category_music_apps">Apps y servicios de música</string>
     <string name="setting_apps_integrations">Servicios de música compatibles</string>
-    <string name="setting_apps_integrations_description">Los enlaces funcionan con YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music y SoundCloud. No se requiere acceso a la cuenta.</string>
     <string name="setting_apps_integrations_none">No se detectó ninguna app compatible. Los accesos directos aún pueden abrirse en un navegador u otra app compatible.</string>
     <string name="setting_apps_integrations_installed">%1$d de %2$d detectadas: %3$s</string>
     <string name="setting_streaming_open_mode">Abrir enlaces de streaming con</string>
@@ -1649,7 +1577,6 @@
     <string name="setting_wear_artist_color_modifier">Tono del artista</string>
     <string name="setting_wear_clock_color_modifier">Tono del reloj</string>
     <string name="wear_color_modifier_follow">Seguir el tono del reloj</string>
-    <string name="setting_wear_color_modifier_description">Ajusta toda la paleta sin cambiar cómo se deriva — funciona con cualquier tratamiento de color</string>
     <string name="setting_wear_color_hue_shift">Desplazamiento de color</string>
     <string name="setting_wear_color_hue_shift_description">Rota la paleta del álbum alrededor de la rueda de color, en grados (0–359). Cada tratamiento mantiene su color principal en el propio tono del álbum, así que esto es lo que lo varía. 0 usa el color del álbum tal cual; un color Normal fijo nunca se desplaza.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1702,12 +1629,10 @@
     <string name="wear_paused_hold_always">Hasta que termine la reproducción</string>
     <string name="setting_wear_idle_auto_open">Abrir cuando no se reproduce nada</string>
     <string name="setting_wear_idle_auto_open_description">Va directo a esta pantalla al abrir la app del reloj sin música reproduciéndose.</string>
-    <string name="wear_idle_action_resume">Reanudar última app</string>
     <string name="wear_idle_action_shortcuts">Accesos directos de streaming</string>
     <string name="wear_idle_action_menu">Menú de acciones</string>
     <string name="wear_idle_action_search">Buscar</string>
     <string name="wear_idle_action_queue">Reproducidas recientemente</string>
-    <string name="wear_idle_action_none">Sin botón</string>
     <string name="wear_idle_auto_open_none">Quedarse en el reproductor</string>
     <string-array name="wear_paused_hold_entries">
         <item>@string/wear_paused_hold_off</item>
@@ -2323,10 +2248,6 @@
     <string name="setting_metadata_lookup">Buscar detalles de la pista en línea</string>
     <string name="setting_metadata_lookup_description">Completa lo que la app de reproducción no publicó — ISRC, sello discográfico, fecha de lanzamiento — desde MusicBrainz, una base de datos pública y gratuita. Desactivado de forma predeterminada. La cara Metadata funciona sin él; esto solo añade filas. No se envía nada a menos que lo actives y selecciones esa cara, y entonces solo el nombre de la pista y el artista.</string>
     <!-- Information architecture and navigation -->
-    <string name="watch_overview_description">Elige lo que quieras personalizar. La vista previa y el tema guardado permanecen activos en todas las áreas.</string>
-    <string name="watch_back_to_overview">Volver a las áreas del reloj</string>
-    <string name="settings_overview_description">Elige un área. Las opciones relacionadas permanecen juntas y la búsqueda puede llevarte directamente a cualquier ajuste.</string>
-    <string name="settings_back_to_overview">Volver a las áreas de ajustes</string>
     <string name="action_search_hint">Buscar en esta lista</string>
     <string name="action_search_empty">Ninguna acción coincide con esta búsqueda.</string>
     <string name="control_assignment_tap">Toque: %1$s</string>
@@ -2341,7 +2262,6 @@
     <string name="category_watch_navigation">Navegación y accesos directos</string>
     <string name="category_rotary_input">Entrada giratoria y ajuste</string>
     <string name="category_watch_feedback">Respuesta y comportamiento al salir</string>
-    <string name="category_watch_display">Pantalla del reloj</string>
     <string name="setting_wear_keep_screen_on">Mantener la pantalla encendida</string>
     <string name="setting_wear_keep_screen_on_description">Evita que la pantalla del reloj se apague por su tiempo de espera de inactividad mientras hay una pantalla de Svartifoss abierta. Bajar la muñeca sigue atenuando el reloj — ese gesto pertenece al sistema. Consume más batería. La pantalla de letras siempre permanece encendida sin importar este ajuste.</string>
     <string name="setting_lyrics_enabled">Buscar letras en línea</string>
@@ -2582,7 +2502,6 @@
     <string name="background_editor_reset_layers">Restablecer</string>
     <string name="background_editor_empty">No hay capas. La carátula se muestra por sí sola.</string>
     <string name="background_editor_note">La capa de la parte superior de esta lista se dibuja sobre todo lo demás; la de abajo queda más cerca de la carátula.</string>
-    <string name="background_editor_full">Puedes apilar hasta %1$d capas.</string>
     <string name="background_layer_kind_wash">Fondo</string>
     <string name="background_layer_kind_shade">Sombreado</string>
     <string name="background_layer_kind_floor">Base de acento</string>
@@ -2593,7 +2512,6 @@
     <string name="background_layer_style_title">Capa %1$s</string>
     <string name="background_layer_opacity">Intensidad</string>
     <string name="background_layer_color">Color</string>
-    <string name="background_layer_custom_color">Elegir un color</string>
     <string name="background_layer_duplicate">Duplicar</string>
     <string name="background_layer_remove">Eliminar</string>
     <string name="background_layer_color_default">Predeterminado</string>
@@ -3012,7 +2930,6 @@
     <string name="user_font_error_too_large">Ese archivo ocupa %1$s. Una fuente debe pesar menos de %2$s para poder llegar rápidamente al reloj.</string>
     <string name="user_font_error_not_a_font">Ese archivo no es una fuente que este teléfono pueda leer. TrueType y OpenType (.ttf, .otf) funcionan; las fuentes web (.woff, .woff2) no.</string>
     <string name="user_font_error_unreadable">No se pudo leer ese archivo. Intenta elegirlo de nuevo o cópialo primero a este teléfono.</string>
-    <string name="user_font_not_shareable">Los temas que usan tu propia fuente se quedan en este teléfono</string>
     <string name="setting_custom_album_art_image">Imagen que se usará</string>
     <string name="setting_custom_album_art_folder">Carpeta de origen</string>
     <string name="setting_custom_album_art_none">Aún no elegido — toca para seleccionar</string>
@@ -3020,7 +2937,6 @@
     <string name="custom_album_art_image_set">Esa imagen aparecerá ahora detrás del reproductor.</string>
     <string name="custom_album_art_folder_set">Se elegirá una imagen de esa carpeta para cada pista.</string>
     <string name="custom_album_art_error">No se pudo abrir. Elígelo otra vez o selecciona algo del almacenamiento propio de este teléfono.</string>
-    <string name="custom_album_art_not_shareable">Los temas que usan tus propias imágenes se quedan en este teléfono</string>
     <string name="setting_wear_text_block_align">Alineación del texto</string>
     <string name="setting_wear_text_block_align_description">Con qué borde se alinea el texto de la pista. Seguir esfera conserva la alineación para la que se diseñó cada esfera.</string>
     <string name="setting_wear_text_block_position">Posición del texto</string>
@@ -3121,7 +3037,6 @@
         <item quantity="one">%1$d utiliza una aplicación seleccionada</item>
         <item quantity="other">%1$d utilizan aplicaciones seleccionadas</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Se muestran las aplicaciones que pueden abrir el enlace, además de los reproductores multimedia instalados.</string>
     <string name="streaming_route_automatic">Automático (aplicación detectada)</string>
     <string name="action_symfonium_start">Iniciar contenido en Symfonium</string>
     <string name="action_symfonium_start_named">Iniciar en Symfonium: %1$s</string>

@@ -26,7 +26,6 @@
     <string name="back_button">Voltar</string>
     <string name="turn_bezel_cw">Roda o aro no sentido dos ponteiros do relógio</string>
     <string name="turn_bezel_ccw">Roda o aro no sentido contrário aos ponteiros do relógio</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">Gosto</string>
     <string name="quick_action_shuffle">Aleatório</string>

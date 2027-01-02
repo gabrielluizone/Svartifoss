@@ -81,7 +81,6 @@
     <string name="background_editor_reset_layers">ပြန်သတ်မှတ်မည်</string>
     <string name="background_editor_empty">အလွှာ မရှိပါ။ အနုပညာပုံကို တစ်ခုတည်း ပြသပါမည်။</string>
     <string name="background_editor_note">ဤစာရင်း၏ အပေါ်ဆုံးအလွှာကို အခြားအရာအားလုံးအပေါ်တွင် ရေးဆွဲမည်။ အောက်ဆုံးအလွှာသည် အနုပညာပုံနှင့် အနီးဆုံးဖြစ်သည်။</string>
-    <string name="background_editor_full">အများဆုံး %1$d အလွှာအထိ ထပ်တင်နိုင်သည်။</string>
     <string name="background_layer_kind_wash">နောက်ခံ</string>
     <string name="background_layer_kind_shade">အရိပ်ထည့်ခြင်း</string>
     <string name="background_layer_kind_floor">Accent အောက်ခံ</string>
@@ -92,7 +91,6 @@
     <string name="background_layer_style_title">%1$s အလွှာ</string>
     <string name="background_layer_opacity">အားကောင်းမှု</string>
     <string name="background_layer_color">အရောင်</string>
-    <string name="background_layer_custom_color">အရောင်တစ်ခု ရွေးမည်</string>
     <string name="background_layer_duplicate">မိတ္တူပွားမည်</string>
     <string name="background_layer_remove">ဖယ်ရှားမည်</string>
     <string name="background_layer_color_default">မူလ</string>
@@ -511,7 +509,6 @@
     <string name="user_font_error_too_large">ထိုဖိုင်သည် %1$s ဖြစ်သည်။ နာရီသို့ မြန်မြန်ပို့နိုင်ရန် font သည် %2$s ထက် သေးရမည်။</string>
     <string name="user_font_error_not_a_font">ထိုဖိုင်သည် ဤဖုန်းက ဖတ်နိုင်သော font မဟုတ်ပါ။ TrueType နှင့် OpenType (.ttf, .otf) သုံးနိုင်သော်လည်း web fonts (.woff, .woff2) မသုံးနိုင်ပါ။</string>
     <string name="user_font_error_unreadable">ထိုဖိုင်ကို ဖတ်၍ မရပါ။ ထပ်ရွေးကြည့်ပါ သို့မဟုတ် ဦးစွာ ဤဖုန်းသို့ ကူးယူပါ။</string>
-    <string name="user_font_not_shareable">သင့်ကိုယ်ပိုင် font သုံးသောသီမ်များသည် ဤဖုန်းပေါ်တွင်သာ ရှိမည်</string>
     <string name="setting_custom_album_art_image">အသုံးပြုမည့်ပုံ</string>
     <string name="setting_custom_album_art_folder">ပုံယူမည့် Folder</string>
     <string name="setting_custom_album_art_none">မရွေးရသေးပါ — ရွေးရန် ထိပါ</string>
@@ -519,7 +516,6 @@
     <string name="custom_album_art_image_set">ထိုပုံသည် ယခု ပလေယာနောက်ခံတွင် ရှိမည်။</string>
     <string name="custom_album_art_folder_set">ထို folder ထဲမှ ပုံတစ်ပုံကို သီချင်းတိုင်းအတွက် ရေးဆွဲမည်။</string>
     <string name="custom_album_art_error">၎င်းကို ဖွင့်၍ မရပါ။ ထပ်ရွေးပါ သို့မဟုတ် ဤဖုန်း၏ ကိုယ်ပိုင်သိုလှောင်ရာမှ တစ်ခုခု ရွေးပါ။</string>
-    <string name="custom_album_art_not_shareable">သင့်ကိုယ်ပိုင် ပုံများသုံးသောသီမ်များသည် ဤဖုန်းပေါ်တွင်သာ ရှိမည်</string>
     <string name="setting_wear_text_block_align">စာသား ချိန်ညှိမှု</string>
     <string name="setting_wear_text_block_align_description">သီချင်းစာသားသည် မည်သည့်အစွန်းနှင့် ချိန်ညှိမည်။ Follow face က မျက်နှာတစ်ခုစီအတွက် ဒီဇိုင်းလုပ်ထားသော ချိန်ညှိမှုကို ဆက်ထိန်းထားမည်။</string>
     <string name="setting_wear_text_block_position">စာသား နေရာ</string>
@@ -576,7 +572,6 @@
     <string name="controls_header">ထိန်းချုပ်မှုများ</string>
     <string name="controls_state_playing">တေးဂီတ ဖွင့်နေသည်</string>
     <string name="controls_state_stopped">ဖွင့်ထားခြင်း မရှိပါ</string>
-    <string name="watch_live_preview">နာရီ တိုက်ရိုက်အစမ်းကြည့်မှု</string>
     <string name="watch_preview_description">ရွေးထားသော နာရီမျက်နှာပြင်၏ တိုက်ရိုက်အစမ်းကြည့်မှု။ ပြောင်းလဲမှုများကို နာရီတွင် မစမ်းမီ ဤနေရာတွင် မြင်ရမည်။</string>
     <string name="watch_preview_expand">ပိုကြီးသော အစမ်းကြည့်မှုကို ဖွင့်ရန်</string>
     <string name="watch_preview_fullscreen_dismiss">ပိတ်ရန် နေရာမရွေး နှိပ်ပါ</string>
@@ -594,8 +589,6 @@
     <string name="watch_section_panels_description">အသံ၊ seek၊ quick panel နှင့် queue ကို ပုံစံသတ်မှတ်ပါ။ Row တစ်ခုကို focus လုပ်ပါက ထိုမျက်နှာပြင်ကို အစမ်းကြည့်မှုတွင် ဖွင့်ပြမည်။</string>
     <string name="watch_section_mini_buttons">Mini ခလုတ်များ</string>
     <string name="watch_section_mini_buttons_description">ရွေးချယ်နိုင်သော shortcut row ကို ပုံစံသတ်မှတ်ပါ။ ၎င်း၏ လုပ်ဆောင်ချက်များကို Controls တွင် သတ်မှတ်ရန် အောက်ရှိ “Mini ခလုတ်များ” ကို နှိပ်ပါ။</string>
-    <string name="watch_overview_description">သင် စိတ်ကြိုက်ပြင်လိုသည့်အရာကို ရွေးပါ။ အစမ်းကြည့်မှုနှင့် သိမ်းထားသော theme သည် နေရာတိုင်းတွင် ဆက်လက်အသုံးပြုနေမည်။</string>
-    <string name="watch_back_to_overview">နာရီအပိုင်းများသို့ ပြန်သွားရန်</string>
     <string name="settings_section_general">အထွေထွေ</string>
     <string name="settings_section_general_description">App theme၊ accent အရောင်နှင့် update နှစ်သက်မှုများ။</string>
     <string name="settings_section_watch">အပြုအမူ</string>
@@ -606,8 +599,6 @@
     <string name="settings_section_apps_description">သီချင်းစာသားနှင့် metadata ကို ရှာပါ၊ streaming shortcut များ၊ queue artwork နှင့် Android ဝင်ရောက်ခွင့်ကို စီမံပါ။</string>
     <string name="settings_section_data">ဒေတာ &amp; အကူအညီ</string>
     <string name="settings_section_data_description">သင့်ပြင်ဆင်မှုကို backup လုပ်ပါ၊ ဗားရှင်းကို စစ်ဆေးပါ၊ diagnostic လုပ်ပါ သို့မဟုတ် အကူအညီ ရယူပါ။</string>
-    <string name="settings_overview_description">အပိုင်းတစ်ခုကို ရွေးပါ။ သက်ဆိုင်ရာရွေးချယ်မှုများကို အတူတကွထားမည်ဖြစ်ပြီး search က မည်သည့်ဆက်တင်သို့မဆို တိုက်ရိုက်ပို့နိုင်သေးသည်။</string>
-    <string name="settings_back_to_overview">ဆက်တင်အပိုင်းများသို့ ပြန်သွားရန်</string>
     <string name="tutorial_header">Svartifoss အသုံးပြုပုံ</string>
     <string name="tutorial_intro">Svartifoss သည် သင့်နာရီကို ဖုန်းပေါ်တွင် ဖွင့်နေသော သီချင်းအတွက် remote control အဖြစ် ပြောင်းပေးသည်။ သင့်လက်ကောက်ဝတ်မှ လုပ်နိုင်သမျှအားလုံးကို ဤနေရာတွင် ကြည့်နိုင်သည်။</string>
     <string name="tutorial_taps_title">မျက်နှာပြင်ဧရိယာများကို နှိပ်ပါ</string>
@@ -658,8 +649,6 @@
     <string name="action_volume_up">အသံတိုးရန်</string>
     <string name="volume_down">အသံလျှော့ရန်</string>
     <string name="group_volume_controls">အသံ ထိန်းချုပ်မှုများ</string>
-    <string name="no_watch_detected">နာရီ မတွေ့ပါ</string>
-    <string name="connection_instructions">ချိတ်ဆက်မှုစရန် နာရီပေါ်တွင် Svartifoss ကို ဖွင့်ပါ</string>
     <string name="playing_controls">ဖွင့်နေစဉ် ထိန်းချုပ်မှုများ</string>
     <string name="stopped_controls">Playback မရှိချိန် ထိန်းချုပ်မှုများ</string>
     <string name="actions_menu">လုပ်ဆောင်ချက် menu</string>
@@ -740,7 +729,6 @@
     <string name="swap_action">လုပ်ဆောင်ချက် အစားထိုးရန်</string>
     <string name="open_actions_menu">လုပ်ဆောင်ချက် menu ကို ဖွင့်ရန်</string>
     <string name="open_playlist_menu">လက်ရှိ playlist ကို ပြရန်</string>
-    <string name="misc_settings">အခြားဆက်တင်များ</string>
     <string name="category_backup">Backup</string>
     <string name="export_config">Backup ထုတ်ရန်</string>
     <string name="export_config_description">ထည့်သွင်းမည့်အရာများကို ရွေးပါ — ခလုတ်များ၊ shortcuts၊ icons၊ အရောင်များ၊ themes နှင့် အခြား app data</string>
@@ -753,8 +741,6 @@
     <string name="import_config_failed">Backup ကို မသွင်းနိုင်ပါ — ဖိုင်မမှန်ကန်နိုင်သလို မကိုက်ညီသောဗားရှင်းမှ ဖြစ်နိုင်သည်</string>
     <string name="action_restart_now">ယခုပြန်စရန်</string>
     <string name="category_about">အကြောင်း</string>
-    <string name="category_music_screen">တေးဂီတမျက်နှာပြင်</string>
-    <string name="category_watch_screen">နာရီမျက်နှာပြင်</string>
     <string name="category_mini_buttons">Mini ခလုတ်များ</string>
     <string name="category_screen_face">Player အသွင်အပြင်</string>
     <string name="category_wf_screen_behavior">မျက်နှာပြင် အပြုအမူ</string>
@@ -792,11 +778,9 @@
     <string name="preview_verse_current">ယခုဖွင့်နေသော စာကြောင်း</string>
     <string name="preview_verse_next">ပြီးတော့ နောက်တစ်ကြောင်း</string>
     <string name="preview_chat_today">ယနေ့</string>
-    <string name="category_gestures">Gestures &amp; input</string>
     <string name="category_watch_navigation">Navigation &amp; shortcuts</string>
     <string name="category_rotary_input">Rotary input &amp; ချိန်ညှိမှု</string>
     <string name="category_watch_feedback">Feedback &amp; ထွက်ပုံအပြုအမူ</string>
-    <string name="category_watch_display">နာရီမျက်နှာပြင်</string>
     <string name="setting_wear_keep_screen_on">မျက်နှာပြင်ကို ဖွင့်ထားရန်</string>
     <string name="setting_wear_keep_screen_on_description">Svartifoss မျက်နှာပြင်ဖွင့်ထားစဉ် inactivity timeout ကြောင့် နာရီမျက်နှာပြင် မပိတ်စေရန် တားသည်။ လက်ကောက်ဝတ်ကို အောက်ချလျှင် နာရီသည် မှိန်နေဆဲဖြစ်သည် \u2014 ထို gesture သည် system ၏ လုပ်ဆောင်ချက်ဖြစ်သည်။ Battery ပိုသုံးသည်။ ဤဆက်တင်မည်သို့ဖြစ်စေ lyrics မျက်နှာပြင်သည် အမြဲဖွင့်နေသည်။</string>
     <string name="setting_lyrics_enabled">သီချင်းစာသားကို online ရှာရန်</string>
@@ -821,7 +805,6 @@
     <string name="setting_always_show_time_on_description">လက်ရှိအချိန်ကို အမြဲပြမည်။ အပေါ် action icon ကို မမြင်ရဘဲ (နာရီဖြင့် အစားထိုးမည်) လုပ်ဆောင်ချက်က ပုံမှန်အတိုင်း အလုပ်လုပ်မည်။</string>
     <string name="notification_action_stop">ရပ်ရန်</string>
     <string name="notification_action_force_stop">အတင်းရပ်ရန်</string>
-    <string name="notification_action_themes">Themes</string>
     <string name="notification_up_next">နောက်တစ်ပုဒ်: %1$s</string>
     <string name="error_notification_access">Notification access မရှိပါ။ ဖုန်းကို စစ်ပါ။</string>
     <string name="error_notifications">အမှား notification များ</string>
@@ -843,13 +826,10 @@
     <string name="no_watch_app_title">သင့်နာရီတွင် Svartifoss ကို ထည့်သွင်းပါ</string>
     <string name="no_watch_app_description">Pair လုပ်ထားသော Wear OS နာရီတွင် Svartifoss ၏ watch app ကို မတွေ့ပါ။ ဖုန်းနှင့် နာရီ apps များ အတူအလုပ်လုပ်သည် — watch app မရှိပါက လက်ကောက်ဝတ်မှ playback ကို ထိန်းချုပ်၍ မရပါ။\n\nGoogle Play က နာရီအက်ပ်ကို အလိုအလျောက် ထည့်သွင်းပေးပါသည် — မိနစ်အနည်းငယ် ကြာနိုင်ပါသည်။ မပေါ်လာသေးပါက သင့်နာရီရှိ Play Store တွင် Svartifoss ကိုဖွင့်ရန် အောက်တွင် တို့ပါ။</string>
     <string name="no_watch_app_button">နာရီတွင်ဖွင့်ရန်</string>
-    <string name="required_permission">လိုအပ်သော permission</string>
     <string name="setting_pause_on_swipe_exit">ပွတ်ဆွဲထွက်ချိန် playback ကို pause လုပ်ရန်</string>
     <string name="setting_pause_on_swipe_exit_description">နာရီတွင် ဘယ်ဘက်သို့ ပွတ်ဆွဲပြီး Svartifoss မှ ထွက်သည့်အခါ playback ကို အလိုအလျောက် pause လုပ်ပါ။\n\nPower button ဖြင့် ထွက်ခြင်းကို မသက်ရောက်ဘဲ ထိုအခါ auto-pause လုံးဝ မဖြစ်ပါ။</string>
     <string name="setting_rotating_crown_off_period">Rotary input မျက်နှာပြင်ဖွင့် နှောင့်နှေးချိန်</string>
     <string name="setting_rotating_crown_off_period_description">စက်အချို့တွင် rotating input (ဥပမာ rotating crown) သည် အလွန်အာရုံခံနိုင်သည်။ မတော်တဆ အသံပြောင်းမှု မဖြစ်စေရန် မျက်နှာပြင်ဖွင့်ပြီးနောက် &lt;b>%1$s milliseconds&lt;/b> အထိ rotary input ကို ပိတ်ထားမည်။</string>
-    <string name="setting_rotary_seek">Rotary crown ဖြင့် seek လုပ်ရန်</string>
-    <string name="setting_rotary_seek_description">ဖွင့်ထားပါက crown လှည့်ခြင်းသည် အသံပြောင်းမည့်အစား လက်ရှိ track ထဲတွင် scrub လုပ်သည်။ အသံကို on-screen သို့မဟုတ် ရုပ်ပိုင်းဆိုင်ရာခလုတ်များဖြင့် ပြောင်းနိုင်သေးသည်။</string>
     <string name="setting_wear_rotary_action">Rotary crown / bezel</string>
     <string name="wear_rotary_action_volume">အသံပြောင်းရန်</string>
     <string name="wear_rotary_action_seek">Track ထဲတွင် seek လုပ်ရန်</string>
@@ -861,7 +841,6 @@
     <string name="setting_haptic_feedback">Haptic feedback</string>
     <string name="setting_haptic_feedback_description">ခလုတ်နှိပ်ချိန် နာရီကို တုန်စေရန်။</string>
     <string name="setting_auto_start">Svartifoss ကို အလိုအလျောက်ဖွင့်ရန်</string>
-    <string name="setting_auto_start_description">ဖုန်းတွင် တေးဂီတ playback စသောအခါ နာရီပေါ်တွင် Svartifoss ကို အလိုအလျောက်ဖွင့်ပါ။</string>
     <string name="setting_auto_start_apps_blacklist">Auto-start apps</string>
     <string name="setting_auto_start_apps_blacklist_description">Svartifoss ကို auto-start လုပ်နိုင်သော media apps စာရင်း</string>
     <string name="setting_dim_album_art">Player shading</string>
@@ -870,8 +849,6 @@
     <string name="setting_album_art_style_description">လက်ရှိဖွင့်နေသော နောက်ခံကို နာရီတွင် မည်သို့မြင်ရမည်ကို ရွေးပါ။</string>
     <string name="setting_album_art_blur_radius">Blur အား</string>
     <string name="setting_album_art_blur_radius_description">ရွေးထားသော နောက်ခံက blur သုံးသောအခါ full-screen blur အား။ လက်ရှိ &lt;b>%1$s px&lt;/b>။</string>
-    <string name="setting_album_art_dim_strength">မှိန်အား</string>
-    <string name="setting_album_art_dim_strength_description">စာသားဖတ်လွယ်ရန် album art ကို မည်မျှမှောင်မည်။ လက်ရှိ &lt;b>%1$s%%&lt;/b>။</string>
     <string name="setting_player_shading_style">Shading ပုံစံ</string>
     <string name="setting_player_shading_intensity">Shading အား</string>
     <string name="setting_player_shading_intensity_description">Shading က နောက်ခံကို မည်မျှမှောင်စေသည်။ 100%% သည် အားအပြည့်ဖြစ်ပြီး contrast ပိုလိုပါက 150%% အထိ မြှင့်နိုင်သည်။ လက်ရှိ &lt;b>%1$s%%&lt;/b>။</string>
@@ -882,11 +859,6 @@
     <string name="reset_appearance_confirm_message">ဤ face ၏ အသွင်အပြင်ဆက်တင်များ မူလအတိုင်း ပြန်သွားမည်။ သင့် behavior ဆက်တင်များနှင့် အခြား faces မထိခိုက်ပါ။</string>
     <string name="reset_appearance_confirm_button">Reset လုပ်ရန်</string>
     <string name="reset_appearance_done">Layout ကို default သို့ reset လုပ်ပြီးပါပြီ</string>
-    <string name="setting_reset_all_faces">Faces အားလုံးကို default သို့ reset လုပ်ရန်</string>
-    <string name="setting_reset_all_faces_description">Built-in face တိုင်း၏ အသွင်အပြင်ကို မူလ default သို့ ပြန်ထားရန်</string>
-    <string name="reset_all_faces_confirm_title">Faces အားလုံးကို reset လုပ်မလား။</string>
-    <string name="reset_all_faces_confirm_message">Built-in face တိုင်း၏ အသွင်အပြင် မူလ default သို့ ပြန်သွားပြီး active custom theme ကို ပိတ်မည်။ သိမ်းထားသော custom themes၊ behavior ဆက်တင်များနှင့် ရွေးထားသော face ကို ထိန်းထားမည်။</string>
-    <string name="reset_all_faces_confirm_button">အားလုံး reset လုပ်ရန်</string>
     <string name="reset_all_faces_done">Faces အားလုံးကို default သို့ reset လုပ်ပြီးပါပြီ</string>
     <string name="face_reset_migration_title">သင့်နာရီအသွင်အပြင်ကို update လုပ်ပါ</string>
     <string name="setting_player_shading_color">Shading အရောင်</string>
@@ -916,15 +888,10 @@
     <string name="setting_volume_overlay_timeout_description">ချိန်ညှိပြီးနောက် volume နှင့် seek overlays သည် မျက်နှာပြင်ပေါ်တွင် မည်မျှကြာနေမည်။ လက်ရှိ &lt;b>%1$s ms&lt;/b>။</string>
     <string name="setting_rotary_deadzone">Rotary dead zone</string>
     <string name="setting_rotary_deadzone_description">Volume သို့မဟုတ် seek ပြောင်းလဲမှု မသက်ရောက်မီ လိုအပ်သော အနည်းဆုံး crown လှုပ်ရှားမှု။ မတော်တဆချိန်ညှိမှုကို တားရာတွင် ကူညီသည်။ လက်ရှိ &lt;b>%1$s&lt;/b>။</string>
-    <string name="category_wear_experience">Wear အတွေ့အကြုံ</string>
     <string name="setting_swipe_gestures_hint">Swipe gesture များ</string>
     <string name="setting_swipe_gestures_hint_description">အပေါ်/အောက်/ဘယ် swipe တစ်ခုစီသည် မည်သည့်လုပ်ဆောင်ချက်ကိုမဆို ဖွင့်နိုင်သည်။ Music playing သို့မဟုတ် No playback အတွက် ပြင်ဆင်ရန် ဤနေရာကို နှိပ်ပါ။ ညာ swipe ကို app မှ ထွက်ရန် သီးသန့်ထားသည်။</string>
     <string name="setting_screen_buttons_hint">Mini ခလုတ်များ</string>
     <string name="setting_screen_buttons_hint_description">မြင်ရသော ခလုတ် အများဆုံးသုံးခု၊ တစ်ခုစီတွင် tap နှင့် long-press actions ရှိသည်။ Music playing သို့မဟုတ် No playback အတွက် ပြင်ဆင်ရန် ဤနေရာကို နှိပ်ပါ။</string>
-    <string name="dev_screen_buttons_offset">Mini ခလုတ်နေရာ</string>
-    <string name="dev_screen_buttons_offset_description">နာရီမျက်နှာပြင်အောက်ခြေမှ mini ခလုတ်များအထိ နှစ်သက်သောအကွာအဝေး dp ဖြင့် (default 42)။ ခေါင်းစဉ်ရှည်များမှ ဝေးရန် row သည် ကိုယ်တိုင်ညှိနေဆဲဖြစ်သည်။</string>
-    <string name="setting_screen_buttons_tilt">ခလုတ်စောင်းမှု</string>
-    <string name="setting_screen_buttons_tilt_description">ဘေးခလုတ်များက မျက်နှာပြင်၏ ကွေးမှုကို မည်မျှလိုက်မည်။ 0 = တန်းဖြောင့် row; 100 = စောင်းထားသော icons များပါ အပြည့် arc အမြင့်။</string>
     <string name="setting_screen_buttons_bg">Mini ခလုတ်နောက်ခံ</string>
     <string name="setting_screen_buttons_opacity">Mini ခလုတ် opacity</string>
     <string name="setting_screen_buttons_opacity_description">Mini-button group တစ်ခုလုံး၏ opacity (0–100%%)။ လက်ရှိ &lt;b>%1$s%%&lt;/b>။</string>
@@ -939,8 +906,6 @@
     <string name="quick_panel_default_shuffle">ရောနှောရန်</string>
     <string name="quick_panel_default_repeat">ထပ်ဖွင့်ရန်</string>
     <string name="quick_panel_default_up_next">နောက်တစ်ခု</string>
-    <string name="setting_wear_center_long_press_queue">Queue အတွက် အလယ်ကို ကြာကြာနှိပ်ရန်</string>
-    <string name="setting_wear_center_long_press_queue_description">Playback queue ဖွင့်ရန် လက်ရှိဖွင့်နေသော မျက်နှာပြင်အလယ်ကို ကြာကြာနှိပ်ပါ။</string>
     <string name="setting_wear_center_long_press">အလယ်ကို ကြာကြာနှိပ်</string>
     <string-array name="wear_center_long_press_entries">
         <item>နာရီ face ပြောင်းရန်</item>
@@ -975,16 +940,9 @@
     <string name="wear_screen_theme_minimal_description">Action တိုင်းကို မြင်ရပြီး သုံးနိုင်အောင်ထားကာ ပိုသေးပြီး သက်သာသော controls ကို သုံးသည်။</string>
     <string name="wear_screen_theme_compact">Compact</string>
     <string name="wear_screen_theme_compact_description">Actions မပြောင်းဘဲ ပိုကျစ်လစ်သော control ပုံစံကို သုံးသည်။</string>
-    <string name="wear_screen_theme_cinema">Cinema</string>
-    <string name="wear_screen_theme_cinema_description">Artwork မပြောင်းဘဲ controls ကို ပိုနူးညံ့စေသည်။</string>
-    <string name="wear_screen_theme_vivid">တောက်ပ</string>
-    <string name="wear_screen_theme_vivid_description">ပိုကြီးပြီး ထင်ရှားသော controls ကို သုံးသည်။</string>
     <string name="wear_screen_theme_contrast">အလင်းအမှောင်ကွာခြားမှုမြင့်</string>
     <string name="wear_screen_theme_contrast_description">ဖတ်လွယ်ရန် ပိုကြီးသော controls ကို သုံးသည်။</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">ကျစ်လစ်ပြီး အနည်းငယ်မှိန်သော controls ကို သုံးသည်။ နောက်ခံကို သူ့အလိုလို မမှောင်စေပါ — အဲဒီအတွက် background settings ကို သုံးပါ။</string>
     <string name="wear_screen_theme_hidden">ဖျောက်ထားသည်</string>
-    <string name="wear_screen_theme_hidden_description">Control icons များကို လုံးဝဖျောက်သည်။ Touch targets များသည် active ဖြစ်ပြီး အပြည့်အဝအလုပ်လုပ်နေဆဲဖြစ်သည်။</string>
     <string name="setting_wear_font">Typeface</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">App ၏ default typeface။</string>
@@ -1028,12 +986,9 @@
     <string name="wear_font_condensed_medium_description">ပိုထူသော strokes နှင့် ဖတ်ရှုနိုင်မှုကောင်းသော ကျဉ်းသည့် family။</string>
     <string name="wear_font_cursive">Cursive</string>
     <string name="wear_font_cursive_description">အလှဆင် script typeface။</string>
-    <string name="setting_wear_dynamic_accent">နာရီပေါ် dynamic accent</string>
-    <string name="setting_wear_dynamic_accent_description">Album အခြေခံ နာရီအရောင်များကို လက်ရှိ cover art နှင့် ကိုက်ညီအောင် ပြောင်းပါ။ ပိတ်ထားပါက Album color ရွေးချယ်မှုများသည် static theme accent ကို သုံးသည်။</string>
     <string name="setting_wear_album_art_fade">အယ်လ်ဘမ်ပုံ ဖျော့ပြောင်း အကူးအပြောင်း</string>
     <string name="setting_wear_album_art_fade_description">Track ပြောင်းချိန် album art ကို ချောမွေ့စွာ fade လုပ်ပါ။</string>
     <string name="setting_wear_title_text_mode">ခေါင်းစဉ်စာသား အပြုအမူ</string>
-    <string name="setting_wear_title_text_mode_description">လက်ရှိခေါင်းစဉ် မဆံ့သည့်အခါ မည်သို့ပြုမူမည် - Automatic သည် shrink၊ wrap နှင့် scroll ကို ပေါင်းစပ်သုံးပြီး အခြားရွေးချယ်မှုများက တစ်မျိုးတည်းကို သုံးသည်။</string>
     <string-array name="wear_title_text_mode_entries">
         <item>အလိုအလျောက် (shrink၊ ထို့နောက် wrap၊ ထို့နောက် scroll)</item>
         <item>Scroll (marquee)</item>
@@ -1047,13 +1002,9 @@
     <string name="setting_wear_artist_color">Artist စာသားအရောင်</string>
     <string name="setting_wear_artist_custom_color">Artist စိတ်ကြိုက်အရောင်</string>
     <string name="setting_wear_artist_custom_color_description">Normal treatment နှင့် သုံးမည့် artist အရောင်ကို ရွေးပါ</string>
-    <string name="setting_wear_artist_desaturated">Artist အရောင်လျှော့</string>
-    <string name="setting_wear_artist_desaturated_description">Album အခြေခံ artist စာသားအရောင်ကို ပိုနူးညံ့စေသည် — \"Artist text color\" ကို Album color အဖြစ် သတ်မှတ်ထားမှသာ သက်ရောက်သည်</string>
     <string name="setting_wear_progress_color">Progress bar အရောင်</string>
     <string name="setting_wear_progress_custom_color">Progress bar စိတ်ကြိုက်အရောင်</string>
     <string name="setting_wear_progress_custom_color_description">Normal treatment နှင့် သုံးမည့် progress နှင့် seek အရောင်ကို ရွေးပါ</string>
-    <string name="setting_wear_progress_desaturated">Progress bar အရောင်လျှော့</string>
-    <string name="setting_wear_progress_desaturated_description">Album အခြေခံ progress bar အရောင်ကို ပိုနူးညံ့စေသည် — \"Progress bar color\" ကို Album color အဖြစ် သတ်မှတ်ထားမှသာ သက်ရောက်သည်</string>
     <string name="setting_wear_volume_color">Volume bar အရောင်</string>
     <string name="setting_wear_volume_custom_color">Volume စိတ်ကြိုက်အရောင်</string>
     <string name="setting_wear_volume_custom_color_description">Normal treatment နှင့် သုံးမည့် volume အရောင်ကို ရွေးပါ</string>
@@ -1067,11 +1018,6 @@
     <string name="setting_wear_queue_custom_color">Queue စိတ်ကြိုက်အရောင်</string>
     <string name="setting_wear_queue_custom_color_description">Normal treatment နှင့် သုံးမည့် queue အရောင်ကို ရွေးပါ</string>
     <string name="setting_wear_shading_custom_color_description">Shading gradient ကို tint ပေးမည့် အရောင်ကို ရွေးပါ</string>
-    <string-array name="wear_accent_color_entries">
-        <item>အလယ်အလတ် (တည်ငြိမ်သော theme အရောင်)</item>
-        <item>Album အရောင်</item>
-        <item>စိတ်ကြိုက်အရောင်</item>
-    </string-array>
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
         <item>Expressive</item>
@@ -1211,7 +1157,6 @@
     <string name="setting_wear_aod_show_clock_description">နာရီ ambient mode တွင်ရှိချိန် နာရီကို ပြပါ</string>
     <string name="setting_wear_aod_show_track_info">Always-on display ပေါ် track အချက်အလက်</string>
     <string name="setting_wear_aod_show_track_info_description">ambient mode တွင် track ခေါင်းစဉ်နှင့် artist ကို ပြပါ</string>
-    <string name="category_overlays_queue">Overlays &amp; queue</string>
     <string name="category_wf_panel_shared">Shared panel အသွင်အပြင်</string>
     <string name="category_wf_panel_volume">Volume panel</string>
     <string name="category_wf_panel_seek">Progress &amp; seek panel</string>
@@ -1234,13 +1179,10 @@
     <string name="setting_wear_quick_panel_source_description">သင်ပြင်ဆင်ထားသော ခလုတ်များ သို့မဟုတ် လက်ရှိဖွင့်နေသော app က ပေးသည့် actions ကို ရွေးပါ။</string>
     <string name="quick_panel_open_note_title">Panel ဖွင့်ခြင်း</string>
     <string name="quick_panel_open_note_description">နာရီပေါ် quick actions panel ဖွင့်ရန် now-playing မျက်နှာပြင်အလယ်ကို နှစ်ချက်နှိပ်ပါ။</string>
-    <string name="preview_current_app_action">လက်ရှိ app action</string>
-    <string name="preview_notification_controls">media notification မှ icon</string>
     <string name="setting_wear_queue_style">Queue ပုံစံ</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Shortcut covers ကို နောက်ခံအဖြစ် သုံးရန်</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Queue style က Cover variant တစ်မျိုးဖြစ်ချိန် fetched shortcut cover (track, playlist, artist…) ပါသော quick-panel action row သည် နောက်တစ်ပုဒ် လိုပဲ ကပ်ဆူးလ် ကို ထို art ဖြင့် ဖြည့်မည်။ Fetched cover မရှိသော shortcuts (ရိုးရိုး app icon) မပြောင်းပါ။</string>
     <string name="setting_wear_list_row_size">စာရင်းကပ်ဆူးလ် အရွယ်အစား</string>
-    <string name="setting_wear_list_row_size_description">Queue ထဲရှိ full-width rows ၏ အမြင့်။</string>
     <string name="setting_wear_progress_gradient">Palette ကို ring ထဲ ပေါင်းရန်</string>
     <string name="setting_wear_progress_gradient_description">အရောင်စုံ color treatment (Complementary, Triadic, Analogous, Duotone) တွင် solid ring သည် အရောင်သုံးရောင်လုံးတစ်လျှောက် fade ဖြစ်သည်။ အခြားနေရာများတွင် album palette ကို ထားပြီး single-color ring လိုပါက ပိတ်ပါ။</string>
     <string name="setting_wear_progress_style">Progress ring ပုံစံ</string>
@@ -1307,7 +1249,6 @@
     <string name="setting_wear_artist_color_modifier">Artist tone</string>
     <string name="setting_wear_clock_color_modifier">နာရီ tone</string>
     <string name="wear_color_modifier_follow">နာရီ tone အတိုင်း လိုက်နာရန်</string>
-    <string name="setting_wear_color_modifier_description">Palette မည်သို့ရယူသည်ကို မပြောင်းဘဲ palette တစ်ခုလုံးကို ချိန်ညှိသည် — color treatment တိုင်းနှင့် အလုပ်လုပ်သည်</string>
     <string name="setting_wear_color_hue_shift">အရောင် shift</string>
     <string name="setting_wear_color_hue_shift_description">Album palette ကို color wheel ပတ်လည် ဒီဂရီဖြင့် (0–359) လှည့်သည်။ Treatment တစ်ခုစီက အဓိကအရောင်ကို album ၏ မူလ hue တွင် ထားသောကြောင့် ဤအရာကသာ ကွဲပြားစေသည်။ 0 သည် album အရောင်ကို မပြောင်းဘဲ သုံးပြီး fixed Normal color ကို ဘယ်တော့မှ shift မလုပ်ပါ။</string>
     <string-array name="wear_color_modifier_entries">
@@ -1486,12 +1427,10 @@
     <string name="wear_paused_hold_always">Playback ပြီးသည့်အထိ</string>
     <string name="setting_wear_idle_auto_open">ဘာမှမဖွင့်နေချိန် ဖွင့်ရန်</string>
     <string name="setting_wear_idle_auto_open_description">တေးဂီတမဖွင့်နေချိန် watch app ကို ဖွင့်လျှင် ဤမျက်နှာပြင်သို့ တန်းသွားသည်။</string>
-    <string name="wear_idle_action_resume">နောက်ဆုံး app ကို resume လုပ်ရန်</string>
     <string name="wear_idle_action_shortcuts">Playlist shortcuts</string>
     <string name="wear_idle_action_menu">လုပ်ဆောင်ချက် menu</string>
     <string name="wear_idle_action_search">ရှာဖွေမှု</string>
     <string name="wear_idle_action_queue">မကြာသေးမီက ဖွင့်ထားသည်များ</string>
-    <string name="wear_idle_action_none">ခလုတ်မရှိ</string>
     <string name="wear_idle_auto_open_none">Player ပေါ်တွင်နေရန်</string>
     <string-array name="wear_paused_hold_entries">
         <item>@string/wear_paused_hold_off</item>
@@ -2025,9 +1964,7 @@
         <item>ဘယ်တော့မှမဟုတ်</item>
     </string-array>
     <string name="setting_screen_buttons_curve">Mini button များ၏ အကွေး</string>
-    <string name="setting_screen_buttons_curve_description">Mini button များအတွက် အကွေးပုံစံကို ရွေးပါ: flat, arc, soft, curved။</string>
     <string name="setting_screen_buttons_shape">Mini button ပုံသဏ္ဍာန်</string>
-    <string name="setting_screen_buttons_shape_description">Mini button များ၏ ပုံသဏ္ဍာန်နှင့် layout format ကို ရွေးပါ။</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Pill (ပုံသေ)</item>
         <item>စက်ဝိုင်း</item>
@@ -2078,11 +2015,6 @@
         <item>Icon သာ (အကြည်)</item>
         <item>Icon Exp</item>
     </string-array>
-    <string-array name="screen_buttons_color_entries">
-        <item>အလယ်အလတ်</item>
-        <item>Album အရောင်</item>
-        <item>စိတ်ကြိုက်အရောင်</item>
-    </string-array>
     <string-array name="album_art_style_entries">
         <item>Cover အပြည့်</item>
         <item>Blurred နောက်ခံ</item>
@@ -2128,9 +2060,6 @@
     <string name="setting_enable_notifications_description">ဤ feature သည် notifications များကို စီမံရန် အခြား app တစ်ခု (Vibration Center for Wear) လိုအပ်သည်။\n\nVibration Center က နာရီကို vibration ပေးသည့်အခါတိုင်း Svartifoss သည် notification text ကို popup အဖြစ်ပြမည်၊ Svartifoss မှမထွက်ဘဲ အမြန်ကြည့်နိုင်သည်။</string>
     <string name="setting_notification_timeout">Notification popup timeout</string>
     <string name="setting_notification_timeout_description">Notification popup သည် &lt;b>%1$s seconds&lt;/b> ကြာပြီးနောက် အလိုအလျောက်ပိတ်မည်။ auto-close ပိတ်ရန် 0 ထည့်ပါ။</string>
-    <string name="app_required">App လိုအပ်သည်</string>
-    <string name="vibration_center_required_description">ဤ feature ကိုသုံးရန် အခြား (အခမဲ့) app တစ်ခုဖြစ်သော Vibration Center for Wear ကို install လုပ်ရန်လိုသည်။</string>
-    <string name="open_play_store">Play Store ကိုဖွင့်ပါ</string>
     <string name="error_no_notification_service_support">တောင်းပန်ပါတယ်၊ သင့် device သည် notification services ကို support မလုပ်သလို ဖြစ်နေသည်</string>
     <string name="setting_always_select_center_action">အလယ် action ကိုအမြဲရွေးပါ</string>
     <string name="setting_always_select_center_action_description">ဖွင့်ထားပါက action list ပေါ် ဘယ်နေရာကိုနှိပ်နှိပ်၊ နှိပ်ထားသည့် option မဟုတ်ဘဲ အလယ် (highlight) option ကို အမြဲရွေးမည်။</string>
@@ -2157,7 +2086,6 @@
     <string name="color_picker_recent">မကြာသေးမီက သုံးထားသည်</string>
     <string name="color_picker_copied">အရောင် code ကို copy လုပ်ပြီးပါပြီ</string>
     <string name="color_picker_default">ပုံသေ</string>
-    <string name="color_picker_invalid">အရောင် code မမှန်ပါ</string>
     <string name="color_picker_current">လက်ရှိ: %s</string>
     <string name="drawer_version_format">Version %1$s</string>
     <string name="drawer_tagline">Wear OS အတွက် Companion App</string>
@@ -2199,13 +2127,11 @@
         <item quantity="one">%1$d သိမ်းထားသော shortcut · Quick Actions နှင့် watch menu တွင် ရနိုင်သည်</item>
         <item quantity="other">%1$d သိမ်းထားသော shortcuts · Quick Actions နှင့် watch menu တွင် ရနိုင်သည်</item>
     </plurals>
-    <string name="category_music_apps">Music apps &amp; services</string>
     <string name="category_apps_content">Lyrics &amp; metadata</string>
     <string name="category_streaming_services">Streaming shortcut များ</string>
     <string name="category_queue_artwork">Queue artwork</string>
     <string name="category_system_access">Android access &amp; notifications</string>
     <string name="setting_apps_integrations">Support လုပ်သော music services</string>
-    <string name="setting_apps_integrations_description">Links များသည် YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music နှင့် SoundCloud တို့နှင့် အလုပ်လုပ်သည်။ Account access မလိုပါ။</string>
     <string name="setting_apps_integrations_none">Support လုပ်သော app မတွေ့ပါ။ Shortcuts များကို browser သို့မဟုတ် အခြား compatible app တွင် ဖွင့်နိုင်သေးသည်။</string>
     <string name="setting_apps_integrations_installed">%2$d ခုထဲမှ %1$d ခုတွေ့သည်: %3$s</string>
     <string name="setting_streaming_open_mode">Streaming links ကို ဤအရာဖြင့်ဖွင့်ပါ</string>
@@ -2502,7 +2428,6 @@
         <item quantity="one">%1$d ဝန်ဆောင်မှုသည် ရွေးချယ်ထားသောအက်ပ်</item>
         <item quantity="other">%1$d ဝန်ဆောင်မှုများသည် ရွေးချယ်ထားသောအက်ပ်များ</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">လင့်ခ်ကိုဖွင့်နိုင်သောအက်ပ်များ၊ တပ်ဆင်ထားသည့်မီဒီယာပလေယာများကိုပြသထားသည်။</string>
     <string name="streaming_route_automatic">အလိုအလျောက် (တွေ့ရှိထားသောအက်ပ်)</string>
     <string name="action_symfonium_start">Symfonium တွင် မီဒီယာ စတင်ရန်</string>
     <string name="action_symfonium_start_named">Symfonium တွင် စတင်ရန်- %1$s</string>

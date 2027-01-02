@@ -31,7 +31,6 @@
     <string name="back_button">Wstecz</string>
     <string name="turn_bezel_cw">Obróć pierścień zgodnie z ruchem wskazówek zegara</string>
     <string name="turn_bezel_ccw">Obróć pierścień przeciwnie do ruchu wskazówek zegara</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">Lubię to</string>
     <string name="quick_action_shuffle">Losowo</string>

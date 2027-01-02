@@ -81,7 +81,6 @@
     <string name="background_editor_reset_layers">रीसेट</string>
     <string name="background_editor_empty">थर नाहीत. कलाकृती स्वतंत्रपणे दाखवली जाते.</string>
     <string name="background_editor_note">या यादीच्या वरचा थर इतर सर्व गोष्टींवर काढला जातो; तळाचा थर कलाकृतीच्या सर्वात जवळ असतो.</string>
-    <string name="background_editor_full">तुम्ही जास्तीत जास्त %1$d थर एकावर एक ठेवू शकता.</string>
     <string name="background_layer_kind_wash">पार्श्वभूमी</string>
     <string name="background_layer_kind_shade">शेडिंग</string>
     <string name="background_layer_kind_floor">अॅक्सेंट तळ</string>
@@ -92,7 +91,6 @@
     <string name="background_layer_style_title">%1$s थर</string>
     <string name="background_layer_opacity">तीव्रता</string>
     <string name="background_layer_color">रंग</string>
-    <string name="background_layer_custom_color">रंग निवडा</string>
     <string name="background_layer_duplicate">प्रत बनवा</string>
     <string name="background_layer_remove">काढा</string>
     <string name="background_layer_color_default">डीफॉल्ट</string>
@@ -511,7 +509,6 @@
     <string name="user_font_error_too_large">ती फाइल %1$s आहे. घड्याळापर्यंत पटकन पोहोचण्यासाठी फॉन्ट %2$s पेक्षा लहान असावा.</string>
     <string name="user_font_error_not_a_font">ती फाइल हा फोन वाचू शकणारा फॉन्ट नाही. TrueType आणि OpenType (.ttf, .otf) चालतात; वेब फॉन्ट (.woff, .woff2) चालत नाहीत.</string>
     <string name="user_font_error_unreadable">ती फाइल वाचता आली नाही. पुन्हा निवडून पहा किंवा आधी ती या फोनवर कॉपी करा.</string>
-    <string name="user_font_not_shareable">तुमचा स्वतःचा फॉन्ट वापरणाऱ्या थीम या फोनवरच राहतात</string>
     <string name="setting_custom_album_art_image">वापरायचे चित्र</string>
     <string name="setting_custom_album_art_folder">चित्र घेण्यासाठी फोल्डर</string>
     <string name="setting_custom_album_art_none">अजून निवडलेले नाही — निवडण्यासाठी टॅप करा</string>
@@ -519,7 +516,6 @@
     <string name="custom_album_art_image_set">ते चित्र आता प्लेअरच्या मागे दिसेल.</string>
     <string name="custom_album_art_folder_set">त्या फोल्डरमधील एक चित्र प्रत्येक ट्रॅकसाठी काढले जाईल.</string>
     <string name="custom_album_art_error">ते उघडता आले नाही. पुन्हा निवडा किंवा या फोनच्या स्वतःच्या स्टोरेजमधील काहीतरी निवडा.</string>
-    <string name="custom_album_art_not_shareable">तुमची स्वतःची चित्रे वापरणाऱ्या थीम या फोनवरच राहतात</string>
     <string name="setting_wear_text_block_align">मजकूर संरेखन</string>
     <string name="setting_wear_text_block_align_description">ट्रॅक मजकूर कोणत्या काठाशी संरेखित होतो. Follow face प्रत्येक फेससाठी डिझाइन केलेले संरेखनच ठेवते.</string>
     <string name="setting_wear_text_block_position">मजकूर स्थिती</string>
@@ -576,7 +572,6 @@
     <string name="controls_header">नियंत्रणे</string>
     <string name="controls_state_playing">संगीत सुरू आहे</string>
     <string name="controls_state_stopped">प्लेबॅक नाही</string>
-    <string name="watch_live_preview">घड्याळाचे थेट पूर्वावलोकन</string>
     <string name="watch_preview_description">निवडलेल्या घड्याळाच्या पृष्ठभागाचे थेट पूर्वावलोकन. बदल घड्याळावर वापरण्यापूर्वी येथे दिसतात.</string>
     <string name="watch_preview_expand">मोठे पूर्वावलोकन उघडा</string>
     <string name="watch_preview_fullscreen_dismiss">बंद करण्यासाठी कुठेही टॅप करा</string>
@@ -594,8 +589,6 @@
     <string name="watch_section_panels_description">आवाज, सीक, क्विक पॅनेल आणि रांग यांची शैली ठरवा; एखाद्या रांगेवर लक्ष केंद्रित केल्यास तो पृष्ठभाग पूर्वावलोकनात उघडतो.</string>
     <string name="watch_section_mini_buttons">मिनी बटणे</string>
     <string name="watch_section_mini_buttons_description">पर्यायी शॉर्टकट रांगेची शैली ठरवा. तिच्या क्रिया Controls मध्ये नेमण्यासाठी खाली “मिनी बटणे” टॅप करा.</string>
-    <string name="watch_overview_description">तुम्हाला काय सानुकूल करायचे आहे ते निवडा. पूर्वावलोकन आणि जतन केलेली थीम प्रत्येक विभागात सक्रिय राहतात.</string>
-    <string name="watch_back_to_overview">घड्याळाच्या विभागांकडे परत</string>
     <string name="settings_section_general">सामान्य</string>
     <string name="settings_section_general_description">अॅप थीम, अॅक्सेंट रंग आणि अपडेट प्राधान्ये.</string>
     <string name="settings_section_watch">वर्तन</string>
@@ -606,8 +599,6 @@
     <string name="settings_section_apps_description">गीतांचे शब्द आणि मेटाडेटा शोधा, स्ट्रीमिंग शॉर्टकट, रांगेचे आर्टवर्क आणि Android प्रवेश.</string>
     <string name="settings_section_data">डेटा आणि सहाय्य</string>
     <string name="settings_section_data_description">तुमच्या मांडणीचा बॅकअप घ्या, आवृत्ती तपासा, निदान करा किंवा मदत मिळवा.</string>
-    <string name="settings_overview_description">एखादा विभाग निवडा. संबंधित पर्याय एकत्र राहतात, आणि शोध तुम्हाला तरीही थेट कोणत्याही सेटिंगपर्यंत नेऊ शकतो.</string>
-    <string name="settings_back_to_overview">सेटिंग्ज विभागांकडे परत</string>
     <string name="tutorial_header">Svartifoss कसे वापरावे</string>
     <string name="tutorial_intro">Svartifoss तुमच्या घड्याळाला फोनवर वाजणाऱ्या संगीतासाठी रिमोटमध्ये बदलतो. मनगटावरून तुम्ही करू शकता त्या सर्व गोष्टी येथे आहेत.</string>
     <string name="tutorial_taps_title">स्क्रीन क्षेत्रांवर टॅप करा</string>
@@ -658,8 +649,6 @@
     <string name="action_volume_up">आवाज वाढवा</string>
     <string name="volume_down">आवाज कमी करा</string>
     <string name="group_volume_controls">आवाज नियंत्रणे</string>
-    <string name="no_watch_detected">घड्याळ आढळले नाही</string>
-    <string name="connection_instructions">कनेक्शन सुरू करण्यासाठी घड्याळावर Svartifoss उघडा</string>
     <string name="playing_controls">वाजत असताना नियंत्रणे</string>
     <string name="stopped_controls">प्लेबॅक नसताना नियंत्रणे</string>
     <string name="actions_menu">क्रिया मेनू</string>
@@ -740,7 +729,6 @@
     <string name="swap_action">क्रिया अदलाबदल करा</string>
     <string name="open_actions_menu">क्रिया मेनू उघडा</string>
     <string name="open_playlist_menu">सध्याची प्लेलिस्ट दाखवा</string>
-    <string name="misc_settings">इतर सेटिंग्ज</string>
     <string name="category_backup">बॅकअप</string>
     <string name="export_config">बॅकअप निर्यात करा</string>
     <string name="export_config_description">काय समाविष्ट करायचे ते निवडा — बटणे, शॉर्टकट्स, आयकॉन्स, रंग, थीम्स आणि इतर अॅप डेटा</string>
@@ -753,8 +741,6 @@
     <string name="import_config_failed">बॅकअप आयात करता आला नाही — फाइल अवैध असू शकते किंवा विसंगत आवृत्तीची असू शकते</string>
     <string name="action_restart_now">आता पुन्हा सुरू करा</string>
     <string name="category_about">विषयी</string>
-    <string name="category_music_screen">संगीत स्क्रीन</string>
-    <string name="category_watch_screen">घड्याळ स्क्रीन</string>
     <string name="category_mini_buttons">मिनी बटणे</string>
     <string name="category_screen_face">प्लेअरचा देखावा</string>
     <string name="category_wf_screen_behavior">स्क्रीनचे वर्तन</string>
@@ -792,11 +778,9 @@
     <string name="preview_verse_current">आत्ता वाजणारी ओळ</string>
     <string name="preview_verse_next">आणि त्यानंतरची</string>
     <string name="preview_chat_today">आज</string>
-    <string name="category_gestures">जेस्चर आणि इनपुट</string>
     <string name="category_watch_navigation">नेव्हिगेशन आणि शॉर्टकट्स</string>
     <string name="category_rotary_input">रोटरी इनपुट आणि समायोजन</string>
     <string name="category_watch_feedback">प्रतिसाद आणि बाहेर पडण्याचे वर्तन</string>
-    <string name="category_watch_display">घड्याळ स्क्रीन</string>
     <string name="setting_wear_keep_screen_on">स्क्रीन चालू ठेवा</string>
     <string name="setting_wear_keep_screen_on_description">Svartifoss ची स्क्रीन उघडी असताना निष्क्रियतेच्या टाइमआउटनंतर घड्याळाची स्क्रीन बंद होऊ देऊ नका. मनगट खाली केल्यावर घड्याळ तरीही मंद होते \u2014 तो जेस्चर सिस्टमचा आहे. अधिक बॅटरी वापरते. या सेटिंगची पर्वा न करता गीतांचे शब्द स्क्रीन नेहमी चालू राहते.</string>
     <string name="setting_lyrics_enabled">गीतांचे शब्द ऑनलाइन शोधा</string>
@@ -821,7 +805,6 @@
     <string name="setting_always_show_time_on_description">सध्याची वेळ नेहमी दिसेल. वरचे क्रिया आयकॉन दिसणार नाही (त्याऐवजी घड्याळ दिसेल), पण क्रिया तरीही सामान्यपणे काम करेल.</string>
     <string name="notification_action_stop">थांबवा</string>
     <string name="notification_action_force_stop">सक्तीने थांबवा</string>
-    <string name="notification_action_themes">थीम्स</string>
     <string name="notification_up_next">पुढील ट्रॅक: %1$s</string>
     <string name="error_notification_access">सूचना प्रवेश नाही. फोन तपासा.</string>
     <string name="error_notifications">त्रुटी सूचना</string>
@@ -843,13 +826,10 @@
     <string name="no_watch_app_title">तुमच्या घड्याळावर Svartifoss इन्स्टॉल करा</string>
     <string name="no_watch_app_description">Svartifoss ला पेअर केलेल्या Wear OS घड्याळावर त्याचे watch app सापडले नाही. फोन आणि घड्याळ अॅप्स एकत्र काम करतात — watch app शिवाय मनगटावरून प्लेबॅक नियंत्रित करता येणार नाही.\n\nGoogle Play घड्याळाचे अ‍ॅप आपोआप इंस्टॉल करते — याला काही मिनिटे लागू शकतात. ते दिसले नसेल, तर तुमच्या घड्याळाच्या Play Store मध्ये Svartifoss उघडण्यासाठी खाली टॅप करा.</string>
     <string name="no_watch_app_button">घड्याळावर उघडा</string>
-    <string name="required_permission">आवश्यक परवानगी</string>
     <string name="setting_pause_on_swipe_exit">स्वाइप करून बाहेर पडताना प्लेबॅक पॉज करा</string>
     <string name="setting_pause_on_swipe_exit_description">घड्याळावर डावीकडे स्वाइप करून Svartifoss मधून बाहेर पडताना कोणतेही प्लेबॅक आपोआप पॉज करा.\n\nपॉवर बटणाने बाहेर पडल्यास याचा परिणाम होत नाही आणि तेव्हा कधीही auto-pause होणार नाही.</string>
     <string name="setting_rotating_crown_off_period">रोटरी इनपुट स्क्रीन-ऑन विलंब</string>
     <string name="setting_rotating_crown_off_period_description">काही डिव्हाइसवर फिरणारे इनपुट (उदा. rotating crown) अतिसंवेदनशील असू शकतात. चुकून आवाज बदलू नये म्हणून स्क्रीन चालू केल्यानंतर &lt;b>%1$s milliseconds&lt;/b> पर्यंत रोटरी इनपुट निष्क्रिय राहील.</string>
-    <string name="setting_rotary_seek">रोटरी क्राउनने सीक करा</string>
-    <string name="setting_rotary_seek_description">सक्षम केल्यावर क्राउन फिरवल्यास आवाज बदलण्याऐवजी सध्याच्या ट्रॅकमध्ये पुढे-मागे जाता येते. आवाज स्क्रीनवरील किंवा भौतिक बटणांनी तरीही बदलता येतो.</string>
     <string name="setting_wear_rotary_action">रोटरी क्राउन / बेझेल</string>
     <string name="wear_rotary_action_volume">आवाज बदला</string>
     <string name="wear_rotary_action_seek">ट्रॅकमध्ये पुढे-मागे जा</string>
@@ -861,7 +841,6 @@
     <string name="setting_haptic_feedback">हॅप्टिक प्रतिसाद</string>
     <string name="setting_haptic_feedback_description">बटणे दाबताना घड्याळ कंपन करा.</string>
     <string name="setting_auto_start">Svartifoss आपोआप उघडा</string>
-    <string name="setting_auto_start_description">फोनवर संगीत प्लेबॅक सुरू झाल्यावर घड्याळावर Svartifoss आपोआप उघडा.</string>
     <string name="setting_auto_start_apps_blacklist">स्वयंचलित सुरू होणारी अॅप्स</string>
     <string name="setting_auto_start_apps_blacklist_description">Svartifoss आपोआप सुरू करू शकणाऱ्या मीडिया अॅप्सची यादी</string>
     <string name="setting_dim_album_art">प्लेअर शेडिंग</string>
@@ -870,8 +849,6 @@
     <string name="setting_album_art_style_description">आता-वाजत-असलेली पार्श्वभूमी घड्याळावर कशी दिसेल ते निवडा.</string>
     <string name="setting_album_art_blur_radius">ब्लर तीव्रता</string>
     <string name="setting_album_art_blur_radius_description">निवडलेल्या पार्श्वभूमीमध्ये ब्लर वापरला असताना पूर्ण-स्क्रीन ब्लरची ताकद. सध्या &lt;b>%1$s px&lt;/b>.</string>
-    <string name="setting_album_art_dim_strength">मंद करण्याची ताकद</string>
-    <string name="setting_album_art_dim_strength_description">मजकूर वाचता यावा म्हणून अल्बम आर्ट किती गडद करायचे. सध्या &lt;b>%1$s%%&lt;/b>.</string>
     <string name="setting_player_shading_style">शेडिंग शैली</string>
     <string name="setting_player_shading_intensity">शेडिंग तीव्रता</string>
     <string name="setting_player_shading_intensity_description">शेडिंग पार्श्वभूमी किती गडद करते. 100%% पूर्ण ताकद आहे; अधिक कॉन्ट्रास्टसाठी 150%% पर्यंत वाढवा. सध्या &lt;b>%1$s%%&lt;/b>.</string>
@@ -882,11 +859,6 @@
     <string name="reset_appearance_confirm_message">या फेसच्या देखाव्याची सेटिंग्ज त्यांच्या डीफॉल्टवर परत जातील. तुमच्या वर्तन सेटिंग्ज आणि इतर फेसवर परिणाम होणार नाही.</string>
     <string name="reset_appearance_confirm_button">रीसेट करा</string>
     <string name="reset_appearance_done">मांडणी डीफॉल्टवर रीसेट झाली</string>
-    <string name="setting_reset_all_faces">सर्व फेस डीफॉल्टवर रीसेट करा</string>
-    <string name="setting_reset_all_faces_description">प्रत्येक अंगभूत फेसचा देखावा त्याच्या मूळ डीफॉल्टवर परत करा</string>
-    <string name="reset_all_faces_confirm_title">सर्व फेस रीसेट करायचे?</string>
-    <string name="reset_all_faces_confirm_message">प्रत्येक अंगभूत फेसचा देखावा मूळ डीफॉल्टवर परत जाईल आणि सक्रिय सानुकूल थीम बंद होईल. तुमच्या जतन केलेल्या सानुकूल थीम्स, वर्तन सेटिंग्ज आणि निवडलेला फेस जतन राहतील.</string>
-    <string name="reset_all_faces_confirm_button">सर्व रीसेट करा</string>
     <string name="reset_all_faces_done">सर्व फेस डीफॉल्टवर रीसेट झाले</string>
     <string name="face_reset_migration_title">तुमच्या घड्याळाचा देखावा अपडेट करा</string>
     <string name="setting_player_shading_color">शेडिंग रंग</string>
@@ -916,15 +888,10 @@
     <string name="setting_volume_overlay_timeout_description">समायोजनानंतर आवाज आणि सीक ओव्हरले किती वेळ स्क्रीनवर राहतील. सध्या &lt;b>%1$s ms&lt;/b>.</string>
     <string name="setting_rotary_deadzone">रोटरी डेड झोन</string>
     <string name="setting_rotary_deadzone_description">आवाज किंवा सीक बदल लागू होण्यापूर्वी आवश्यक किमान क्राउन हालचाल. चुकून समायोजन होणे टाळण्यास मदत करते. सध्या &lt;b>%1$s&lt;/b>.</string>
-    <string name="category_wear_experience">Wear अनुभव</string>
     <string name="setting_swipe_gestures_hint">स्वाइप जेस्चर्स</string>
     <string name="setting_swipe_gestures_hint_description">वर/खाली/डावे स्वाइप प्रत्येकी कोणतीही क्रिया उघडू शकतात. Music playing किंवा No playback साठी ते कॉन्फिगर करण्यासाठी येथे टॅप करा. उजवे स्वाइप अॅपमधून बाहेर पडण्यासाठी राखीव राहते.</string>
     <string name="setting_screen_buttons_hint">मिनी बटणे</string>
     <string name="setting_screen_buttons_hint_description">जास्तीत जास्त तीन दृश्यमान बटणे, प्रत्येकाला टॅप आणि दीर्घ-दाब क्रिया. Music playing किंवा No playback साठी कॉन्फिगर करण्यासाठी येथे टॅप करा.</string>
-    <string name="dev_screen_buttons_offset">मिनी बटणांची स्थिती</string>
-    <string name="dev_screen_buttons_offset_description">घड्याळाच्या स्क्रीनच्या खालच्या भागापासून मिनी बटणांपर्यंत आवडते अंतर dp मध्ये (डीफॉल्ट 42). लांब शीर्षकांपासून दूर राहण्यासाठी रांग अजूनही आपोआप समायोजित होते.</string>
-    <string name="setting_screen_buttons_tilt">बटणांचा कल</string>
-    <string name="setting_screen_buttons_tilt_description">बाजूची बटणे स्क्रीनच्या वक्रतेचे किती अनुसरण करतात. 0 = सरळ रांग; 100 = कललेल्या आयकॉन्ससह पूर्ण कमान उंची.</string>
     <string name="setting_screen_buttons_bg">मिनी बटणांची पार्श्वभूमी</string>
     <string name="setting_screen_buttons_opacity">मिनी बटणांची अपारदर्शकता</string>
     <string name="setting_screen_buttons_opacity_description">संपूर्ण मिनी-बटण समूहाची अपारदर्शकता (0–100%%). सध्या &lt;b>%1$s%%&lt;/b>.</string>
@@ -939,8 +906,6 @@
     <string name="quick_panel_default_shuffle">शफल</string>
     <string name="quick_panel_default_repeat">पुन्हा वाजवा</string>
     <string name="quick_panel_default_up_next">पुढे काय</string>
-    <string name="setting_wear_center_long_press_queue">रांगेसाठी मध्यभागी दीर्घ दाब</string>
-    <string name="setting_wear_center_long_press_queue_description">प्लेबॅक रांग उघडण्यासाठी आता-वाजत-असलेल्या स्क्रीनच्या मध्यभागी दीर्घ दाबा.</string>
     <string name="setting_wear_center_long_press">मध्यभागी दीर्घ दाब</string>
     <string-array name="wear_center_long_press_entries">
         <item>वॉच फेस बदला</item>
@@ -975,16 +940,9 @@
     <string name="wear_screen_theme_minimal_description">प्रत्येक क्रिया दृश्यमान आणि वापरण्यायोग्य ठेवून लहान, शांत नियंत्रणे वापरते.</string>
     <string name="wear_screen_theme_compact">कॉम्पॅक्ट</string>
     <string name="wear_screen_theme_compact_description">तुमच्या क्रिया न बदलता अधिक घट्ट नियंत्रण रचना वापरते.</string>
-    <string name="wear_screen_theme_cinema">सिनेमा</string>
-    <string name="wear_screen_theme_cinema_description">आर्टवर्क न बदलता नियंत्रणे मऊ करते.</string>
-    <string name="wear_screen_theme_vivid">ठळक</string>
-    <string name="wear_screen_theme_vivid_description">मोठी, अधिक ठळक नियंत्रणे वापरते.</string>
     <string name="wear_screen_theme_contrast">उच्च कॉन्ट्रास्ट</string>
     <string name="wear_screen_theme_contrast_description">सोपे वाचनासाठी मोठी नियंत्रणे वापरते.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">लहान, किंचित मंद नियंत्रणे वापरते. ते स्वतः पार्श्वभूमी गडद करत नाही — त्यासाठी background settings वापरा.</string>
     <string name="wear_screen_theme_hidden">लपवलेले</string>
-    <string name="wear_screen_theme_hidden_description">नियंत्रण आयकॉन्स पूर्णपणे लपवते. Touch targets सक्रिय आणि पूर्ण कार्यक्षम राहतात.</string>
     <string name="setting_wear_font">टाइपफेस</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">अॅपचा डीफॉल्ट टाइपफेस.</string>
@@ -1028,12 +986,9 @@
     <string name="wear_font_condensed_medium_description">जोरदार स्ट्रोक्स आणि उत्कृष्ट वाचनीयता असलेली अरुंद family.</string>
     <string name="wear_font_cursive">Cursive</string>
     <string name="wear_font_cursive_description">सजावटी script टाइपफेस.</string>
-    <string name="setting_wear_dynamic_accent">घड्याळावर dynamic accent</string>
-    <string name="setting_wear_dynamic_accent_description">अल्बमवर आधारित घड्याळाचे रंग सध्याच्या cover art शी जुळवा. बंद केल्यास Album color निवडी static theme accent वापरतात.</string>
     <string name="setting_wear_album_art_fade">अल्बम आर्ट फेड ट्रांझिशन</string>
     <string name="setting_wear_album_art_fade_description">ट्रॅक बदलताना अल्बम आर्ट गुळगुळीत फेड करा.</string>
     <string name="setting_wear_title_text_mode">शीर्षक मजकूर वर्तन</string>
-    <string name="setting_wear_title_text_mode_description">आता-वाजत-असलेले शीर्षक बसत नसल्यास ते कसे वागेल: Automatic मध्ये shrink, wrap आणि scroll मिसळते; इतर पर्याय एकच वर्तन वापरतात.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>स्वयंचलित (लहान करा, मग ओळींत गुंडाळा, मग स्क्रोल)</item>
         <item>स्क्रोल (marquee)</item>
@@ -1047,13 +1002,9 @@
     <string name="setting_wear_artist_color">कलाकार मजकूर रंग</string>
     <string name="setting_wear_artist_custom_color">कलाकार सानुकूल रंग</string>
     <string name="setting_wear_artist_custom_color_description">Normal treatment सोबत वापरणारा कलाकार रंग निवडा</string>
-    <string name="setting_wear_artist_desaturated">असंतृप्त कलाकार रंग</string>
-    <string name="setting_wear_artist_desaturated_description">अल्बमवर आधारित कलाकार मजकूर रंग मऊ करा — फक्त \"Artist text color\" हे Album color वर सेट असताना लागू</string>
     <string name="setting_wear_progress_color">प्रगती पट्टी रंग</string>
     <string name="setting_wear_progress_custom_color">प्रगती पट्टी सानुकूल रंग</string>
     <string name="setting_wear_progress_custom_color_description">Normal treatment सोबत वापरणारा प्रगती आणि seek रंग निवडा</string>
-    <string name="setting_wear_progress_desaturated">असंतृप्त प्रगती पट्टी रंग</string>
-    <string name="setting_wear_progress_desaturated_description">अल्बमवर आधारित प्रगती पट्टी रंग मऊ करा — फक्त \"Progress bar color\" हे Album color वर सेट असताना लागू</string>
     <string name="setting_wear_volume_color">आवाज पट्टी रंग</string>
     <string name="setting_wear_volume_custom_color">आवाज सानुकूल रंग</string>
     <string name="setting_wear_volume_custom_color_description">Normal treatment सोबत वापरणारा आवाज रंग निवडा</string>
@@ -1067,11 +1018,6 @@
     <string name="setting_wear_queue_custom_color">रांग सानुकूल रंग</string>
     <string name="setting_wear_queue_custom_color_description">Normal treatment सोबत वापरणारा रांग रंग निवडा</string>
     <string name="setting_wear_shading_custom_color_description">शेडिंग ग्रेडियंटला tint देणारा रंग निवडा</string>
-    <string-array name="wear_accent_color_entries">
-        <item>तटस्थ (स्थिर थीम रंग)</item>
-        <item>अल्बम रंग</item>
-        <item>सानुकूल रंग</item>
-    </string-array>
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
         <item>Expressive</item>
@@ -1211,7 +1157,6 @@
     <string name="setting_wear_aod_show_clock_description">घड्याळ ambient mode मध्ये असताना घड्याळ दाखवा</string>
     <string name="setting_wear_aod_show_track_info">नेहमी-चालू डिस्प्लेवर ट्रॅक माहिती</string>
     <string name="setting_wear_aod_show_track_info_description">ambient mode मध्ये ट्रॅकचे शीर्षक आणि कलाकार दाखवा</string>
-    <string name="category_overlays_queue">ओव्हरले आणि रांग</string>
     <string name="category_wf_panel_shared">सामायिक पॅनेल देखावा</string>
     <string name="category_wf_panel_volume">आवाज पॅनेल</string>
     <string name="category_wf_panel_seek">प्रगती आणि seek पॅनेल</string>
@@ -1234,13 +1179,10 @@
     <string name="setting_wear_quick_panel_source_description">तुम्ही कॉन्फिगर केलेली बटणे किंवा सध्या वाजत असलेल्या अॅपने दिलेल्या क्रिया निवडा.</string>
     <string name="quick_panel_open_note_title">पॅनेल उघडणे</string>
     <string name="quick_panel_open_note_description">घड्याळावर द्रुत क्रिया पॅनेल उघडण्यासाठी आता-वाजत-असलेल्या स्क्रीनच्या मध्यभागी दोनदा टॅप करा.</string>
-    <string name="preview_current_app_action">सध्याची अॅप क्रिया</string>
-    <string name="preview_notification_controls">media notification मधील आयकॉन</string>
     <string name="setting_wear_queue_style">रांग शैली</string>
     <string name="setting_wear_quick_panel_shortcut_cover">शॉर्टकट कव्हर्स पार्श्वभूमी म्हणून वापरा</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Queue style हे Cover प्रकारांपैकी एक असताना, डाउनलोड केलेला shortcut cover (track, playlist, artist…) असलेली quick-panel action row तिचा कॅप्सूल देखील त्या art ने भरते, पुढील ट्रॅक प्रमाणे. डाउनलोड cover नसलेले shortcuts (फक्त साधे app icon) बदलत नाहीत.</string>
     <string name="setting_wear_list_row_size">यादीतील कॅप्सूलचा आकार</string>
-    <string name="setting_wear_list_row_size_description">रांगेतील पूर्ण-रुंदीच्या rows ची उंची.</string>
     <string name="setting_wear_progress_gradient">palette रिंगमध्ये मिसळा</string>
     <string name="setting_wear_progress_gradient_description">बहु-रंगी color treatment (Complementary, Triadic, Analogous, Duotone) असताना solid ring तिन्ही रंगांतून फेड होते. इतर सर्व ठिकाणी album palette ठेवून single-color ring साठी हे बंद करा.</string>
     <string name="setting_wear_progress_style">प्रगती रिंग शैली</string>
@@ -1307,7 +1249,6 @@
     <string name="setting_wear_artist_color_modifier">कलाकार टोन</string>
     <string name="setting_wear_clock_color_modifier">घड्याळ टोन</string>
     <string name="wear_color_modifier_follow">घड्याळ टोनचे अनुसरण करा</string>
-    <string name="setting_wear_color_modifier_description">palette कसा तयार होतो ते न बदलता संपूर्ण palette समायोजित करा — प्रत्येक color treatment सोबत कार्य करते</string>
     <string name="setting_wear_color_hue_shift">रंग shift</string>
     <string name="setting_wear_color_hue_shift_description">अल्बम palette ला color wheel भोवती अंशांमध्ये (0–359) फिरवते. प्रत्येक treatment आपला मुख्य रंग अल्बमच्या मूळ hue वर ठेवतो, त्यामुळे हेच त्यात बदल करते. 0 अल्बमचा रंग जसाच्या तसा वापरतो; fixed Normal color कधीच shift होत नाही.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1486,12 +1427,10 @@
     <string name="wear_paused_hold_always">प्लेबॅक संपेपर्यंत</string>
     <string name="setting_wear_idle_auto_open">काहीही वाजत नसताना उघडा</string>
     <string name="setting_wear_idle_auto_open_description">संगीत वाजत नसताना watch app उघडल्यावर थेट या स्क्रीनवर जाते.</string>
-    <string name="wear_idle_action_resume">शेवटचे अॅप पुन्हा सुरू करा</string>
     <string name="wear_idle_action_shortcuts">प्लेलिस्ट शॉर्टकट्स</string>
     <string name="wear_idle_action_menu">क्रिया मेनू</string>
     <string name="wear_idle_action_search">शोध</string>
     <string name="wear_idle_action_queue">अलीकडे वाजवलेले</string>
-    <string name="wear_idle_action_none">बटण नाही</string>
     <string name="wear_idle_auto_open_none">प्लेअरवरच राहा</string>
     <string-array name="wear_paused_hold_entries">
         <item>@string/wear_paused_hold_off</item>
@@ -2025,9 +1964,7 @@
         <item>कधीच नाही</item>
     </string-array>
     <string name="setting_screen_buttons_curve">मिनी बटणांची वक्रता</string>
-    <string name="setting_screen_buttons_curve_description">मिनी बटणांसाठी वक्रता शैली निवडा: सपाट, कमान, मऊ, वक्र.</string>
     <string name="setting_screen_buttons_shape">मिनी बटणांचा आकार</string>
-    <string name="setting_screen_buttons_shape_description">मिनी बटणांचा आकार आणि मांडणी स्वरूप निवडा.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>गोळी (डीफॉल्ट)</item>
         <item>वर्तुळ</item>
@@ -2078,11 +2015,6 @@
         <item>फक्त आयकॉन (पारदर्शक)</item>
         <item>आयकॉन Exp</item>
     </string-array>
-    <string-array name="screen_buttons_color_entries">
-        <item>तटस्थ</item>
-        <item>अल्बम रंग</item>
-        <item>सानुकूल रंग</item>
-    </string-array>
     <string-array name="album_art_style_entries">
         <item>पूर्ण कव्हर</item>
         <item>धूसर पार्श्वभूमी</item>
@@ -2128,9 +2060,6 @@
     <string name="setting_enable_notifications_description">या वैशिष्ट्यासाठी सूचना व्यवस्थापित करण्यासाठी दुसरे अॅप आवश्यक आहे (Vibration Center for Wear).\n\nVibration Center जेव्हा घड्याळाला कंपन देईल तेव्हा Svartifoss सूचनेचा मजकूर popup मध्ये दाखवेल, त्यामुळे Svartifoss न सोडता सूचना पटकन पाहता येईल.</string>
     <string name="setting_notification_timeout">सूचना पॉपअपची वेळमर्यादा</string>
     <string name="setting_notification_timeout_description">सूचना पॉपअप &lt;b>%1$s seconds&lt;/b> नंतर आपोआप बंद होईल. स्वयं-बंद करणे अक्षम करण्यासाठी 0 टाका.</string>
-    <string name="app_required">अॅप आवश्यक</string>
-    <string name="vibration_center_required_description">हे वैशिष्ट्य वापरण्यासाठी तुम्हाला दुसरे (विनामूल्य) अॅप स्थापित करावे लागेल: Vibration Center for Wear.</string>
-    <string name="open_play_store">Play Store उघडा</string>
     <string name="error_no_notification_service_support">क्षमस्व, तुमचे डिव्हाइस सूचना सेवा समर्थित करत नाही असे दिसते</string>
     <string name="setting_always_select_center_action">नेहमी मध्यवर्ती क्रिया निवडा</string>
     <string name="setting_always_select_center_action_description">सक्षम केल्यावर action list वर कुठेही टॅप केले तरी तुम्ही टॅप केलेल्या पर्यायाऐवजी नेहमी मध्यवर्ती (हायलाइट केलेला) पर्याय निवडला जाईल.</string>
@@ -2157,7 +2086,6 @@
     <string name="color_picker_recent">अलीकडे वापरलेले</string>
     <string name="color_picker_copied">रंग कोड कॉपी केला</string>
     <string name="color_picker_default">डीफॉल्ट</string>
-    <string name="color_picker_invalid">अवैध रंग कोड</string>
     <string name="color_picker_current">सध्याचा: %s</string>
     <string name="drawer_version_format">आवृत्ती %1$s</string>
     <string name="drawer_tagline">Wear OS साठी Companion App</string>
@@ -2199,13 +2127,11 @@
         <item quantity="one">%1$d जतन केलेला शॉर्टकट · Quick Actions आणि घड्याळ मेनूमध्ये उपलब्ध</item>
         <item quantity="other">%1$d जतन केलेले शॉर्टकट · Quick Actions आणि घड्याळ मेनूमध्ये उपलब्ध</item>
     </plurals>
-    <string name="category_music_apps">संगीत अॅप्स आणि सेवा</string>
     <string name="category_apps_content">गीतांचे शब्द आणि मेटाडेटा</string>
     <string name="category_streaming_services">स्ट्रीमिंग शॉर्टकट्स</string>
     <string name="category_queue_artwork">Queue artwork</string>
     <string name="category_system_access">Android प्रवेश आणि सूचना</string>
     <string name="setting_apps_integrations">समर्थित संगीत सेवा</string>
-    <string name="setting_apps_integrations_description">Links YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music आणि SoundCloud सोबत काम करतात. कोणत्याही खात्याचा प्रवेश आवश्यक नाही.</string>
     <string name="setting_apps_integrations_none">समर्थित अॅप आढळले नाही. शॉर्टकट अजूनही ब्राउझर किंवा दुसऱ्या सुसंगत अॅपमध्ये उघडू शकतात.</string>
     <string name="setting_apps_integrations_installed">%2$d पैकी %1$d आढळले: %3$s</string>
     <string name="setting_streaming_open_mode">स्ट्रीमिंग links याने उघडा</string>
@@ -2502,7 +2428,6 @@
         <item quantity="one">%1$d सेवा निवडलेले ॲप वापरते</item>
         <item quantity="other">%1$d सेवा निवडलेल्या ॲप्स वापरतात</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">ॲप्स जे लिंक उघडू शकतात, तसेच स्थापित मीडिया प्लेयर्स दाखवले आहेत.</string>
     <string name="streaming_route_automatic">स्वयंचलित (डिटेक्ट केलेले ॲप)</string>
     <string name="action_symfonium_start">Symfonium मध्ये मीडिया सुरू करा</string>
     <string name="action_symfonium_start_named">Symfonium मध्ये सुरू करा: %1$s</string>

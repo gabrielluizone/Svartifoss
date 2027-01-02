@@ -1,7 +1,7 @@
 <resources>
     <string name="app_name_short" translatable="false">Svartifoss</string>
     <!-- "Svartifoss" (app_name_short, tile_label) is a proper name and stays untranslated;
-         playback_time_format / volume_percent_format are locale-neutral. Both fall back to the
+         volume_percent_format is locale-neutral. Both fall back to the
          default values/strings.xml. -->
     <string name="tile_description">Faixa atual e controles de mídia</string>
     <string name="complication_album_art_label">Capa da música atual</string>
@@ -31,7 +31,6 @@
     <string name="back_button">Voltar</string>
     <string name="turn_bezel_cw">Girar bezel (horário)</string>
     <string name="turn_bezel_ccw">Girar bezel (anti-horário)</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">Curtir</string>
     <string name="quick_action_shuffle">Aleatório</string>

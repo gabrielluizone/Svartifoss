@@ -56,7 +56,6 @@
     <string name="controls_state_playing">Музыка играет</string>
     <string name="controls_state_stopped">Нет воспроизведения</string>
 
-    <string name="watch_live_preview">Живой предпросмотр часов</string>
     <string name="watch_preview_description">Живой предпросмотр выбранной поверхности часов. Изменения появляются здесь до того, как вы попробуете их на часах.</string>
     <string name="watch_section_style">Плеер</string>
     <string name="watch_section_style_description">Выберите макет плеера и поведение заголовка, времени и прогресса.</string>
@@ -137,8 +136,6 @@
     <string name="action_volume_up">Увеличить громкость</string>
     <string name="volume_down">Уменьшить громкость</string>
     <string name="group_volume_controls">Управление громкостью</string>
-    <string name="no_watch_detected">Часы не обнаружены</string>
-    <string name="connection_instructions">Откройте Svartifoss на часах, чтобы начать подключение</string>
     <string name="playing_controls">Управление во время воспроизведения</string>
     <string name="stopped_controls">Управление без воспроизведения</string>
     <string name="actions_menu">Меню действий</string>
@@ -223,7 +220,6 @@
     <string name="swap_action">Поменять действие</string>
     <string name="open_actions_menu">Открыть меню действий</string>
     <string name="open_playlist_menu">Показать текущий плейлист</string>
-    <string name="misc_settings">Прочие настройки</string>
 
     <string name="category_backup">Резервное копирование</string>
     <string name="export_config">Экспортировать конфигурацию</string>
@@ -238,8 +234,6 @@
     <string name="action_restart_now">Перезапустить сейчас</string>
 
     <string name="category_about">О приложении</string>
-    <string name="category_music_screen">Экран музыки</string>
-    <string name="category_watch_screen">Экран часов</string>
     <string name="category_mini_buttons">Мини-кнопки</string>
     <string name="category_screen_face">Внешний вид плеера</string>
     <string name="category_album_background">Фон альбома</string>
@@ -257,7 +251,6 @@
     <string name="preview_verse_previous">предыдущая строка</string>
     <string name="preview_verse_current">строка, которая играет сейчас</string>
     <string name="preview_verse_next">и следующая</string>
-    <string name="category_gestures">Жесты и ввод</string>
     <string name="setting_overlay_blur_radius">Размытие оверлея</string>
     <string name="setting_overlay_blur_radius_description">Сила размытия (px) матового фона за кольцами громкости/перемотки и панелью быстрых действий — не зависит от размытия фона обложки альбома</string>
     <string name="category_action_list">Список действий</string>
@@ -281,7 +274,6 @@
     <string name="setting_always_show_time_on_description">Текущее время будет отображаться всегда. Верхний значок действия не будет виден (его заменят часы), но действие продолжит работать как обычно.</string>
     <string name="notification_action_stop">Стоп</string>
     <string name="notification_action_force_stop">Принудительная остановка</string>
-    <string name="notification_action_themes">Темы</string>
     <string name="notification_up_next">Следующий трек: %1$s</string>
     <string name="error_notification_access">Нет доступа к уведомлениям. Проверьте телефон.</string>
     <string name="error_notifications">Уведомления об ошибках</string>
@@ -295,13 +287,10 @@
     <string name="no_watch_app_title">Установите Svartifoss на часы</string>
     <string name="no_watch_app_description">Svartifoss не удалось найти своё приложение для часов на сопряжённых часах Wear OS. Приложения для телефона и часов работают вместе — без приложения для часов управление воспроизведением с запястья работать не будет.\n\nGoogle Play устанавливает приложение для часов автоматически — это может занять несколько минут. Если оно не появилось, нажмите ниже, чтобы открыть Svartifoss в Play Маркете на часах.</string>
     <string name="no_watch_app_button">Открыть на часах</string>
-    <string name="required_permission">Требуемое разрешение</string>
     <string name="setting_pause_on_swipe_exit">Ставить на паузу при выходе свайпом</string>
     <string name="setting_pause_on_swipe_exit_description">Автоматически ставит любое воспроизведение на паузу при выходе из Svartifoss на часах жестом свайпа влево.\n\nВыход кнопкой питания на это не влияет и никогда не ставит на паузу автоматически.</string>
     <string name="setting_rotating_crown_off_period">Задержка вращающегося ввода после включения экрана</string>
     <string name="setting_rotating_crown_off_period_description">Вращающийся ввод (например, заводные головки) может быть слишком чувствительным на некоторых устройствах. Чтобы предотвратить случайное изменение громкости, вращающийся ввод будет отключён на <![CDATA[<b>%1$s миллисекунд</b>]]> после включения экрана.</string>
-    <string name="setting_rotary_seek">Перемотка заводной головкой</string>
-    <string name="setting_rotary_seek_description">При включении вращение заводной головки перематывает текущий трек вместо изменения громкости. Громкость по-прежнему можно менять экранными или физическими кнопками.</string>
     <string name="setting_rotating_sensitivity">Чувствительность вращающегося ввода</string>
     <string name="setting_rotating_sensitivity_description">Чувствительность вращающегося ввода. Чем больше число, тем сильнее увеличивается громкость при том же движении заводной головки. Сейчас установлено <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_disable_ambient_physical_double_click">Отключить двойной клик физической кнопки в спящем режиме</string>
@@ -309,7 +298,6 @@
     <string name="setting_haptic_feedback">Тактильная отдача</string>
     <string name="setting_haptic_feedback_description">Вибрация часов при нажатии кнопок.</string>
     <string name="setting_auto_start">Открывать Svartifoss автоматически</string>
-    <string name="setting_auto_start_description">Автоматически открывать Svartifoss на часах, когда на телефоне начинается воспроизведение музыки.</string>
     <string name="setting_auto_start_apps_blacklist">Приложения автозапуска</string>
     <string name="setting_auto_start_apps_blacklist_description">Список медиаприложений, которые могут автоматически запускать Svartifoss</string>
     <string name="setting_dim_album_art">Затенение плеера</string>
@@ -318,8 +306,6 @@
     <string name="setting_album_art_style_description">Выберите, как выглядит фон воспроизведения на часах.</string>
     <string name="setting_album_art_blur_radius">Интенсивность размытия</string>
     <string name="setting_album_art_blur_radius_description">Сила размытия во весь экран, когда выбранный фон использует размытие. Сейчас <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Интенсивность затемнения</string>
-    <string name="setting_album_art_dim_strength_description">Насколько сильно затемняется обложка альбома для читаемости текста. Сейчас <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Стиль затенения</string>
     <string name="setting_player_shading_intensity">Интенсивность затенения</string>
     <string name="setting_player_shading_intensity_description">Насколько сильно затенение затемняет фон. 100%% — полная сила; поднимите выше для дополнительного контраста (до 150%%). Сейчас <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -330,11 +316,6 @@
     <string name="reset_appearance_confirm_message">Настройки внешнего вида этого циферблата вернутся к значениям по умолчанию. Настройки поведения и другие циферблаты не затрагиваются.</string>
     <string name="reset_appearance_confirm_button">Сбросить</string>
     <string name="reset_appearance_done">Раскладка сброшена по умолчанию</string>
-    <string name="setting_reset_all_faces">Сбросить все циферблаты по умолчанию</string>
-    <string name="setting_reset_all_faces_description">Восстановить внешний вид каждого встроенного циферблата к исходным значениям по умолчанию</string>
-    <string name="reset_all_faces_confirm_title">Сбросить все циферблаты?</string>
-    <string name="reset_all_faces_confirm_message">Внешний вид каждого встроенного циферблата вернётся к исходным значениям по умолчанию, а любая активная пользовательская тема будет отключена. Ваши сохранённые пользовательские темы, настройки поведения и выбранный циферблат сохранятся.</string>
-    <string name="reset_all_faces_confirm_button">Сбросить всё</string>
     <string name="reset_all_faces_done">Все циферблаты сброшены по умолчанию</string>
     <string name="setting_player_shading_color">Цвет затенения</string>
     <string name="setting_wear_shading_custom_color">Свой цвет затенения</string>
@@ -383,15 +364,10 @@
     <string name="setting_rotary_deadzone">Мёртвая зона вращения</string>
     <string name="setting_rotary_deadzone_description">Минимальное движение заводной головки перед применением изменений громкости или перемотки. Помогает предотвратить случайные изменения. Сейчас <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Опыт Wear</string>
     <string name="setting_swipe_gestures_hint">Жесты свайпов</string>
     <string name="setting_swipe_gestures_hint_description">Свайп вверх/вниз/влево может открывать любое действие. Нажмите здесь, чтобы настроить их для «Музыка играет» или «Нет воспроизведения». Свайп вправо остаётся зарезервированным для выхода из приложения.</string>
     <string name="setting_screen_buttons_hint">Мини-кнопки</string>
     <string name="setting_screen_buttons_hint_description">До трёх видимых кнопок, каждая с действиями касания и долгого нажатия. Нажмите здесь, чтобы настроить их для «Музыка играет» или «Нет воспроизведения».</string>
-    <string name="dev_screen_buttons_offset">Положение мини-кнопок</string>
-    <string name="dev_screen_buttons_offset_description">Предпочтительное расстояние в dp между нижним краем экрана часов и мини-кнопками (по умолчанию 42). Ряд по-прежнему автоматически подстраивается, отдаляясь от длинных заголовков.</string>
-    <string name="setting_screen_buttons_tilt">Наклон кнопок</string>
-    <string name="setting_screen_buttons_tilt_description">Насколько боковые кнопки следуют изгибу экрана. 0 = прямой ряд; 100 = полная дуга с наклонёнными значками.</string>
     <string name="setting_screen_buttons_bg">Фон мини-кнопок</string>
     <string name="setting_screen_buttons_opacity">Прозрачность мини-кнопок</string>
     <string name="setting_screen_buttons_opacity_description">Непрозрачность всей группы мини-кнопок (0–100%%). Сейчас <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -405,8 +381,6 @@
     <string name="quick_panel_default_shuffle">Перемешать</string>
     <string name="quick_panel_default_repeat">Повтор</string>
     <string name="quick_panel_default_up_next">Далее</string>
-    <string name="setting_wear_center_long_press_queue">Долгое нажатие в центре для очереди</string>
-    <string name="setting_wear_center_long_press_queue_description">Удерживайте центр экрана воспроизведения, чтобы открыть очередь воспроизведения.</string>
     <string name="setting_wear_screen_face">Базовая раскладка</string>
     <string name="setting_wear_screen_face_description">Выберите структуру, используемую этой темой. Сохранённые темы могут сочетать эту раскладку со своим шрифтом, цветами, размытием, затенением, экраном всегда-включён и панелями.</string>
     <string name="setting_wear_show_track_title">Показывать название песни</string>
@@ -434,16 +408,9 @@
     <string name="wear_screen_theme_minimal_description">Использует меньшие, более сдержанные элементы управления, сохраняя каждое действие видимым и используемым.</string>
     <string name="wear_screen_theme_compact">Компактный</string>
     <string name="wear_screen_theme_compact_description">Использует более сжатую обработку элементов управления без изменения ваших действий.</string>
-    <string name="wear_screen_theme_cinema">Кино</string>
-    <string name="wear_screen_theme_cinema_description">Смягчает элементы управления, не изменяя обложку.</string>
-    <string name="wear_screen_theme_vivid">Яркий</string>
-    <string name="wear_screen_theme_vivid_description">Использует более крупные, заметные элементы управления.</string>
     <string name="wear_screen_theme_contrast">Высокий контраст</string>
     <string name="wear_screen_theme_contrast_description">Использует более крупные элементы управления для лёгкого чтения.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Использует компактные, слегка приглушённые элементы управления. Сам фон не затемняет — используйте настройки фона для этого.</string>
     <string name="wear_screen_theme_hidden">Скрытый</string>
-    <string name="wear_screen_theme_hidden_description">Полностью скрывает все значки управления. Зоны касания остаются активными и полностью функциональными.</string>
     <string name="setting_wear_font">Шрифт</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Шрифт приложения по умолчанию.</string>
@@ -485,12 +452,9 @@
     <string name="wear_font_condensed_medium_description">Узкое семейство с более сильными штрихами и отличной читаемостью.</string>
     <string name="wear_font_cursive">Курсив</string>
     <string name="wear_font_cursive_description">Декоративный рукописный шрифт.</string>
-    <string name="setting_wear_dynamic_accent">Динамический акцент на часах</string>
-    <string name="setting_wear_dynamic_accent_description">Адаптировать цвета часов на основе альбома к текущей обложке. При выключении варианты цвета «Альбом» используют статический акцент темы.</string>
     <string name="setting_wear_album_art_fade">Переход затухания обложки альбома</string>
     <string name="setting_wear_album_art_fade_description">Плавно затухать обложку альбома при смене трека.</string>
     <string name="setting_wear_title_text_mode">Поведение текста заголовка</string>
-    <string name="setting_wear_title_text_mode_description">Как ведёт себя заголовок воспроизведения, когда не помещается: Автоматический сочетает уменьшение, перенос и прокрутку; остальные варианты делают одно поведение исключительным.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Автоматический (уменьшение, затем перенос, затем прокрутка)</item>
         <item>Прокрутка (бегущая строка)</item>
@@ -515,14 +479,10 @@
     <string name="setting_wear_artist_color">Цвет текста исполнителя</string>
     <string name="setting_wear_artist_custom_color">Свой цвет исполнителя</string>
     <string name="setting_wear_artist_custom_color_description">Выберите цвет исполнителя для обработки Обычный</string>
-    <string name="setting_wear_artist_desaturated">Приглушённый цвет исполнителя</string>
-    <string name="setting_wear_artist_desaturated_description">Смягчить цвет текста исполнителя на основе альбома — применяется только когда «Цвет текста исполнителя» установлен на Цвет альбома</string>
 
     <string name="setting_wear_progress_color">Цвет полосы прогресса</string>
     <string name="setting_wear_progress_custom_color">Свой цвет полосы прогресса</string>
     <string name="setting_wear_progress_custom_color_description">Выберите цвет прогресса и перемотки для обработки Обычный</string>
-    <string name="setting_wear_progress_desaturated">Приглушённый цвет полосы прогресса</string>
-    <string name="setting_wear_progress_desaturated_description">Смягчить цвет полосы прогресса на основе альбома — применяется только когда «Цвет полосы прогресса» установлен на Цвет альбома</string>
 
     <string name="setting_wear_volume_color">Цвет полосы громкости</string>
     <string name="setting_wear_volume_custom_color">Свой цвет громкости</string>
@@ -538,16 +498,6 @@
     <string name="setting_wear_queue_custom_color_description">Выберите цвет очереди для обработки Обычный</string>
     <string name="setting_wear_shading_custom_color_description">Выберите цвет, окрашивающий градиент затенения</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Нейтральный (статический цвет темы)</item>
-        <item>Цвет альбома</item>
-        <item>Свой цвет</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
@@ -795,7 +745,6 @@
     <string name="setting_wear_aod_show_track_info">Информация о треке на экране всегда-включён</string>
     <string name="setting_wear_aod_show_track_info_description">Показывать название трека и исполнителя в спящем режиме</string>
 
-    <string name="category_overlays_queue">Оверлеи и очередь</string>
     <string name="setting_wear_overlay_backdrop_style">Фон панели</string>
     <string name="wear_backdrop_shared">Как общий фон панелей</string>
     <string name="setting_wear_volume_backdrop_style">Фон громкости</string>
@@ -811,13 +760,10 @@
     <string name="setting_wear_quick_panel_source_description">Выберите настроенные кнопки или действия, предоставляемые текущим играющим приложением.</string>
     <string name="quick_panel_open_note_title">Открытие панели</string>
     <string name="quick_panel_open_note_description">Дважды коснитесь центра экрана воспроизведения, чтобы открыть панель быстрых действий на часах.</string>
-    <string name="preview_current_app_action">Действие текущего приложения</string>
-    <string name="preview_notification_controls">Значок из медиауведомления</string>
     <string name="setting_wear_queue_style">Стиль очереди</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Использовать обложки ярлыков как фон</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Когда стиль очереди — вариант с обложкой, строка действия быстрой панели с полученной обложкой ярлыка (трек, плейлист, исполнитель…) также заполняет свою плашку этим изображением, как это делает «Далее». Ярлыки без полученной обложки (только значок приложения) не затрагиваются.</string>
     <string name="setting_wear_list_row_size">Размер плашки списка</string>
-    <string name="setting_wear_list_row_size_description">Высота строк на всю ширину в очереди, меню и быстрой панели.</string>
     <string name="setting_wear_progress_style">Стиль кольца прогресса</string>
     <string name="setting_wear_seek_style">Стиль отображения перемотки и громкости</string>
     <string name="setting_wear_seek_layout">Раскладка панели перемотки</string>
@@ -1175,9 +1121,7 @@
     </string-array>
 
     <string name="setting_screen_buttons_curve">Изгиб мини-кнопок</string>
-    <string name="setting_screen_buttons_curve_description">Выберите стиль изгиба мини-кнопок: плоский, дуга, мягкий, изогнутый.</string>
     <string name="setting_screen_buttons_shape">Форма мини-кнопок</string>
-    <string name="setting_screen_buttons_shape_description">Выберите форму и формат раскладки мини-кнопок.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Плашка (по умолчанию)</item>
         <item>Круг</item>
@@ -1279,16 +1223,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Нейтральный</item>
-        <item>Цвет альбома</item>
-        <item>Свой цвет</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Полная обложка</item>
@@ -1352,9 +1286,6 @@
     <string name="setting_enable_notifications_description">Эта функция требует другого приложения для управления уведомлениями (Vibration Center for Wear).\n\nКаждый раз, когда Vibration Center вибрирует часами, Svartifoss покажет всплывающее окно с текстом уведомления, позволяя быстро взглянуть на него, не покидая Svartifoss.</string>
     <string name="setting_notification_timeout">Тайм-аут всплывающего уведомления</string>
     <string name="setting_notification_timeout_description">Всплывающее уведомление автоматически закроется через <![CDATA[<b>%1$s секунд</b>]]>. Введите 0, чтобы отключить автозакрытие.</string>
-    <string name="app_required">Требуется приложение</string>
-    <string name="vibration_center_required_description">Чтобы использовать эту функцию, вам нужно установить другое (бесплатное) приложение: Vibration Center for Wear.</string>
-    <string name="open_play_store">Открыть Play Store</string>
     <string name="error_no_notification_service_support">Извините, ваше устройство, похоже, не поддерживает службы уведомлений</string>
     <string name="setting_always_select_center_action">Всегда выбирать центральное действие</string>
     <string name="setting_always_select_center_action_description">При включении касание списка действий всегда выбирает центральный (выделенный) вариант, независимо от того, на какой вариант вы нажали.</string>
@@ -1387,7 +1318,6 @@
     <string name="color_picker_recent">Недавно использованные</string>
     <string name="color_picker_copied">Код цвета скопирован</string>
     <string name="color_picker_default">По умолчанию</string>
-    <string name="color_picker_invalid">Неверный код цвета</string>
     <string name="color_picker_current">Текущий: %s</string>
 
     <string name="drawer_version_format">Версия %1$s</string>
@@ -1426,9 +1356,7 @@
         <item quantity="many">%1$d сохранённых ярлыков · Доступны в Быстрых действиях и меню часов</item>
         <item quantity="other">%1$d сохранённых ярлыка · Доступны в Быстрых действиях и меню часов</item>
     </plurals>
-    <string name="category_music_apps">Музыкальные приложения и сервисы</string>
     <string name="setting_apps_integrations">Поддерживаемые музыкальные сервисы</string>
-    <string name="setting_apps_integrations_description">Ссылки работают с YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music и SoundCloud. Доступ к аккаунту не требуется.</string>
     <string name="setting_apps_integrations_none">Поддерживаемое приложение не обнаружено. Ярлыки всё равно могут открываться в браузере или другом совместимом приложении.</string>
     <string name="setting_apps_integrations_installed">Обнаружено %1$d из %2$d: %3$s</string>
     <string name="setting_streaming_open_mode">Открывать ссылки стриминга с помощью</string>
@@ -1643,7 +1571,6 @@
     <string name="setting_wear_artist_color_modifier">Оттенок исполнителя</string>
     <string name="setting_wear_clock_color_modifier">Оттенок часов</string>
     <string name="wear_color_modifier_follow">Как у часов</string>
-    <string name="setting_wear_color_modifier_description">Регулирует всю палитру, не меняя способ её получения — работает с любой обработкой цвета</string>
     <string name="setting_wear_color_hue_shift">Сдвиг цвета</string>
     <string name="setting_wear_color_hue_shift_description">Вращает палитру альбома по цветовому кругу, в градусах (0–359). Каждая обработка сохраняет основной цвет в тоне самого альбома, поэтому меняется именно это. 0 использует цвет альбома как есть; фиксированный обычный цвет никогда не вращается.</string>
     <string name="setting_wear_paused_hold">Держать приложение активным после паузы</string>
@@ -1656,12 +1583,10 @@
     <string name="wear_paused_hold_always">До конца воспроизведения</string>
     <string name="setting_wear_idle_auto_open">Открывать при отсутствии воспроизведения</string>
     <string name="setting_wear_idle_auto_open_description">Сразу переходит на этот экран, когда вы открываете приложение часов без воспроизведения музыки.</string>
-    <string name="wear_idle_action_resume">Возобновить последнее приложение</string>
     <string name="wear_idle_action_shortcuts">Ярлыки плейлистов</string>
     <string name="wear_idle_action_menu">Меню действий</string>
     <string name="wear_idle_action_search">Поиск</string>
     <string name="wear_idle_action_queue">Недавно воспроизведённое</string>
-    <string name="wear_idle_action_none">Без кнопки</string>
     <string name="wear_idle_auto_open_none">Оставаться в плеере</string>
     <string name="action_open_library">Просмотр медиатеки</string>
     <string name="library_up">Назад</string>
@@ -2332,10 +2257,6 @@
     <string name="setting_metadata_lookup">Искать сведения о треке онлайн</string>
     <string name="setting_metadata_lookup_description">Дополняет то, что не опубликовало приложение воспроизведения — ISRC, лейбл, дата выхода — из MusicBrainz, бесплатной публичной базы данных. По умолчанию отключено. Оформление «Метаданные» работает и без этого; это лишь добавляет строки. Ничего не отправляется, пока вы не включите это и не выберете это оформление, и тогда — только название трека и исполнитель.</string>
     <!-- Information architecture and navigation -->
-    <string name="watch_overview_description">Выберите, что хотите настроить. Предпросмотр и сохранённая тема остаются активными во всех разделах.</string>
-    <string name="watch_back_to_overview">Назад к разделам часов</string>
-    <string name="settings_overview_description">Выберите раздел. Связанные параметры сгруппированы, а поиск по-прежнему может открыть любую настройку напрямую.</string>
-    <string name="settings_back_to_overview">Назад к разделам настроек</string>
     <string name="action_search_hint">Поиск в этом списке</string>
     <string name="action_search_empty">Нет действий, соответствующих поиску.</string>
     <string name="control_assignment_tap">Нажатие: %1$s</string>
@@ -2350,7 +2271,6 @@
     <string name="category_watch_navigation">Навигация и ярлыки</string>
     <string name="category_rotary_input">Вращение и точная настройка</string>
     <string name="category_watch_feedback">Отклик и поведение при выходе</string>
-    <string name="category_watch_display">Экран часов</string>
     <string name="setting_wear_keep_screen_on">Не выключать экран</string>
     <string name="setting_wear_keep_screen_on_description">Не даёт экрану часов гаснуть из-за бездействия, пока открыт экран Svartifoss. Опускание запястья всё равно приглушает часы — этот жест принадлежит системе. Расходует больше заряда батареи. Экран текста песни всегда остаётся включённым, независимо от этой настройки.</string>
     <string name="setting_lyrics_enabled">Искать текст песни онлайн</string>
@@ -2591,7 +2511,6 @@
     <string name="background_editor_reset_layers">Сбросить</string>
     <string name="background_editor_empty">Слоёв нет. Обложка отображается сама по себе.</string>
     <string name="background_editor_note">Слой в верхней части списка рисуется поверх всего остального; нижний слой находится ближе всего к обложке.</string>
-    <string name="background_editor_full">Можно наложить до %1$d слоёв.</string>
     <string name="background_layer_kind_wash">Фон</string>
     <string name="background_layer_kind_shade">Затемнение</string>
     <string name="background_layer_kind_floor">Основа акцента</string>
@@ -2602,7 +2521,6 @@
     <string name="background_layer_style_title">Слой %1$s</string>
     <string name="background_layer_opacity">Интенсивность</string>
     <string name="background_layer_color">Цвет</string>
-    <string name="background_layer_custom_color">Выбрать цвет</string>
     <string name="background_layer_duplicate">Дублировать</string>
     <string name="background_layer_remove">Удалить</string>
     <string name="background_layer_color_default">По умолчанию</string>
@@ -3021,7 +2939,6 @@
     <string name="user_font_error_too_large">Размер файла — %1$s. Шрифт должен быть меньше %2$s, чтобы быстро передаться на часы.</string>
     <string name="user_font_error_not_a_font">Этот файл не является шрифтом, который может прочитать телефон. TrueType и OpenType (.ttf, .otf) поддерживаются; веб-шрифты (.woff, .woff2) — нет.</string>
     <string name="user_font_error_unreadable">Не удалось прочитать файл. Попробуйте выбрать его снова или сначала скопируйте на этот телефон.</string>
-    <string name="user_font_not_shareable">Темы с вашим шрифтом остаются на этом телефоне</string>
     <string name="setting_custom_album_art_image">Используемое изображение</string>
     <string name="setting_custom_album_art_folder">Папка-источник</string>
     <string name="setting_custom_album_art_none">Ещё не выбрано — нажмите, чтобы выбрать</string>
@@ -3029,7 +2946,6 @@
     <string name="custom_album_art_image_set">Теперь это изображение будет находиться за проигрывателем.</string>
     <string name="custom_album_art_folder_set">Для каждой композиции будет выбрано изображение из этой папки.</string>
     <string name="custom_album_art_error">Не удалось открыть. Выберите снова или укажите что-нибудь из внутреннего хранилища этого телефона.</string>
-    <string name="custom_album_art_not_shareable">Темы с вашими изображениями остаются на этом телефоне</string>
     <string name="setting_wear_text_block_align">Выравнивание текста</string>
     <string name="setting_wear_text_block_align_description">По какому краю выравнивается текст композиции. «Следовать циферблату» сохраняет выравнивание, для которого спроектирован каждый циферблат.</string>
     <string name="setting_wear_text_block_position">Положение текста</string>
@@ -3130,7 +3046,6 @@
         <item quantity="one">%1$d использует выбранное приложение</item>
         <item quantity="other">%1$d используют выбранные приложения</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Показаны приложения, которые могут открыть ссылку, а также установленные медиаплееры.</string>
     <string name="streaming_route_automatic">Автоматически (обнаружено приложение)</string>
     <string name="action_symfonium_start">Запустить медиа в Symfonium</string>
     <string name="action_symfonium_start_named">Запустить в Symfonium: %1$s</string>

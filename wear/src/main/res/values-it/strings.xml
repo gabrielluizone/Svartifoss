@@ -25,7 +25,6 @@
     <string name="back_button">Indietro</string>
     <string name="turn_bezel_cw">Ruota la ghiera in senso orario</string>
     <string name="turn_bezel_ccw">Ruota la ghiera in senso antiorario</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">Mi piace</string>
     <string name="quick_action_shuffle">Casuale</string>

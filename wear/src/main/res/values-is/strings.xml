@@ -25,7 +25,6 @@
     <string name="back_button">Til baka</string>
     <string name="turn_bezel_cw">Snúa umgjörð réttsælis</string>
     <string name="turn_bezel_ccw">Snúa umgjörð rangsælis</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">Líka við</string>
     <string name="quick_action_shuffle">Stokka</string>

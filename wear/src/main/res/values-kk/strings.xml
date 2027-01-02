@@ -31,7 +31,6 @@
     <string name="back_button">Артқа</string>
     <string name="turn_bezel_cw">Жиекті сағат тілі бағытымен бұраңыз</string>
     <string name="turn_bezel_ccw">Жиекті сағат тіліне қарсы бұраңыз</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">Ұнату</string>
     <string name="quick_action_shuffle">Араластырып ойнату</string>

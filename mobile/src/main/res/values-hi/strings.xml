@@ -64,7 +64,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="controls_state_playing">संगीत चल रहा है</string>
     <string name="controls_state_stopped">कोई प्लेबैक नहीं</string>
 
-    <string name="watch_live_preview">लाइव वॉच पूर्वावलोकन</string>
     <string name="watch_preview_description">चुनी गई वॉच सतह का लाइव पूर्वावलोकन। घड़ी पर आज़माने से पहले बदलाव यहाँ दिखाई देते हैं।</string>
     <string name="watch_section_style">प्लेयर</string>
     <string name="watch_section_style_description">प्लेयर लेआउट और उसके शीर्षक, समय व प्रगति का व्यवहार चुनें।</string>
@@ -80,8 +79,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="watch_section_panels_description">वॉल्यूम, सीक, क्विक पैनल और कतार की शैली तय करें; किसी पंक्ति पर फ़ोकस करने से वह सतह पूर्वावलोकन में खुलती है।</string>
     <string name="watch_section_mini_buttons">मिनी बटन</string>
     <string name="watch_section_mini_buttons_description">वैकल्पिक शॉर्टकट पंक्ति की शैली तय करें। इसके ऐक्शन Controls में असाइन करने के लिए नीचे “मिनी बटन” पर टैप करें।</string>
-    <string name="watch_overview_description">चुनें कि क्या कस्टमाइज़ करना है। पूर्वावलोकन और सहेजी गई थीम हर क्षेत्र में सक्रिय रहती है।</string>
-    <string name="watch_back_to_overview">वॉच क्षेत्रों पर वापस जाएँ</string>
 
     <string name="settings_section_general">सामान्य</string>
     <string name="settings_section_general_description">ऐप थीम, एक्सेंट रंग और अपडेट प्राथमिकताएँ।</string>
@@ -93,8 +90,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="settings_section_apps_description">बोल और मेटाडेटा खोजें, स्ट्रीमिंग शॉर्टकट, कतार आर्टवर्क और Android एक्सेस।</string>
     <string name="settings_section_data">डेटा और सहायता</string>
     <string name="settings_section_data_description">अपने सेटअप का बैकअप लें, संस्करण व डायग्नोस्टिक्स जाँचें या सहायता पाएँ।</string>
-    <string name="settings_overview_description">कोई क्षेत्र चुनें। संबंधित विकल्प साथ रहते हैं, जबकि खोज आपको सीधे किसी भी सेटिंग पर ले जा सकती है।</string>
-    <string name="settings_back_to_overview">सेटिंग क्षेत्रों पर वापस जाएँ</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">Svartifoss का उपयोग कैसे करें</string>
@@ -157,8 +152,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="action_volume_up">वॉल्यूम बढ़ाएँ</string>
     <string name="volume_down">वॉल्यूम घटाएँ</string>
     <string name="group_volume_controls">वॉल्यूम कंट्रोल</string>
-    <string name="no_watch_detected">कोई घड़ी नहीं मिली</string>
-    <string name="connection_instructions">कनेक्शन शुरू करने के लिए घड़ी पर Svartifoss खोलें</string>
     <string name="playing_controls">चलते समय कंट्रोल</string>
     <string name="stopped_controls">प्लेबैक न होने पर कंट्रोल</string>
     <string name="actions_menu">ऐक्शन मेन्यू</string>
@@ -248,7 +241,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="swap_action">ऐक्शन बदलें</string>
     <string name="open_actions_menu">ऐक्शन मेन्यू खोलें</string>
     <string name="open_playlist_menu">मौजूदा प्लेलिस्ट दिखाएँ</string>
-    <string name="misc_settings">अन्य सेटिंग</string>
 
     <string name="category_backup">बैकअप</string>
     <string name="export_config">कॉन्फ़िगरेशन एक्सपोर्ट करें</string>
@@ -263,8 +255,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="action_restart_now">अभी रीस्टार्ट करें</string>
 
     <string name="category_about">इसके बारे में</string>
-    <string name="category_music_screen">संगीत स्क्रीन</string>
-    <string name="category_watch_screen">वॉच स्क्रीन</string>
     <string name="category_mini_buttons">मिनी बटन</string>
     <string name="category_screen_face">प्लेयर की दिखावट</string>
     <string name="category_wf_screen_behavior">स्क्रीन व्यवहार</string>
@@ -305,11 +295,9 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="preview_verse_current">अभी चल रही पंक्ति</string>
     <string name="preview_verse_next">और उसके बाद वाली</string>
     <string name="preview_chat_today">आज</string>
-    <string name="category_gestures">जेस्चर और इनपुट</string>
     <string name="category_watch_navigation">नेविगेशन और शॉर्टकट</string>
     <string name="category_rotary_input">रोटरी इनपुट और ट्यूनिंग</string>
     <string name="category_watch_feedback">फ़ीडबैक और बाहर निकलने का व्यवहार</string>
-    <string name="category_watch_display">वॉच स्क्रीन</string>
     <string name="setting_wear_keep_screen_on">स्क्रीन चालू रखें</string>
     <string name="setting_wear_keep_screen_on_description">Svartifoss स्क्रीन खुली होने पर निष्क्रियता टाइमआउट से वॉच स्क्रीन को बंद होने से रोकें। कलाई नीचे करने पर घड़ी फिर भी मंद होगी — यह जेस्चर सिस्टम का है। अधिक बैटरी उपयोग करता है। इस सेटिंग की परवाह किए बिना बोल स्क्रीन हमेशा चालू रहती है।</string>
     <string name="setting_lyrics_enabled">ऑनलाइन बोल खोजें</string>
@@ -338,7 +326,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="setting_always_show_time_on_description">मौजूदा समय हमेशा दिखेगा। ऊपर का ऐक्शन आइकन दिखाई नहीं देगा (उसकी जगह घड़ी होगी), लेकिन ऐक्शन सामान्य रूप से काम करता रहेगा।</string>
     <string name="notification_action_stop">रोकें</string>
     <string name="notification_action_force_stop">फ़ोर्स स्टॉप</string>
-    <string name="notification_action_themes">थीम्स</string>
     <string name="notification_up_next">अगला ट्रैक: %1$s</string>
     <string name="error_notification_access">नोटिफ़िकेशन एक्सेस नहीं है। फ़ोन जाँचें।</string>
     <string name="error_notifications">त्रुटि नोटिफ़िकेशन</string>
@@ -370,15 +357,12 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="no_watch_app_title">अपनी घड़ी पर Svartifoss इंस्टॉल करें</string>
     <string name="no_watch_app_description">Svartifoss आपकी पेयर की गई Wear OS घड़ी पर अपना वॉच ऐप नहीं ढूँढ सका। फ़ोन और वॉच ऐप साथ काम करते हैं — वॉच ऐप के बिना कलाई से प्लेबैक नियंत्रित नहीं होगा।\n\nGoogle Play घड़ी का ऐप अपने आप इंस्टॉल करता है — इसमें कुछ मिनट लग सकते हैं। अगर यह नहीं आया है, तो अपनी घड़ी के Play Store में Svartifoss खोलने के लिए नीचे टैप करें।</string>
     <string name="no_watch_app_button">घड़ी पर खोलें</string>
-    <string name="required_permission">आवश्यक अनुमति</string>
     <string name="setting_pause_on_swipe_exit">स्वाइप से बाहर निकलने पर प्लेबैक पॉज़ करें</string>
     <string name="setting_pause_on_swipe_exit_description">घड़ी पर Svartifoss से बाएँ स्वाइप करके बाहर निकलते समय किसी भी प्लेबैक को अपने-आप पॉज़ करें।
 
 पावर बटन से बाहर निकलना प्रभावित नहीं होता और उससे कभी ऑटो-पॉज़ नहीं होगा।</string>
     <string name="setting_rotating_crown_off_period">स्क्रीन चालू होने के बाद रोटरी इनपुट विलंब</string>
     <string name="setting_rotating_crown_off_period_description">कुछ डिवाइस पर रोटरी इनपुट (जैसे घूमने वाले क्राउन) बहुत संवेदनशील हो सकते हैं। अनचाहे वॉल्यूम बदलाव रोकने के लिए स्क्रीन चालू करने के बाद <![CDATA[<b>%1$s milliseconds</b>]]> तक रोटरी इनपुट बंद रहेगा।</string>
-    <string name="setting_rotary_seek">रोटरी क्राउन से सीक करें</string>
-    <string name="setting_rotary_seek_description">सक्षम होने पर क्राउन घुमाने से वॉल्यूम बदलने के बजाय मौजूदा ट्रैक में आगे-पीछे किया जाता है। वॉल्यूम स्क्रीन या फ़िज़िकल बटन से अभी भी बदला जा सकता है।</string>
     <string name="setting_wear_rotary_action">रोटरी क्राउन / बेज़ल</string>
     <string name="wear_rotary_action_volume">वॉल्यूम बदलें</string>
     <string name="wear_rotary_action_seek">ट्रैक में सीक करें</string>
@@ -392,7 +376,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="setting_haptic_feedback">हैप्टिक फ़ीडबैक</string>
     <string name="setting_haptic_feedback_description">बटन दबाने पर घड़ी को वाइब्रेट करें।</string>
     <string name="setting_auto_start">Svartifoss अपने-आप खोलें</string>
-    <string name="setting_auto_start_description">फ़ोन पर संगीत प्लेबैक शुरू होने पर घड़ी पर Svartifoss अपने-आप खोलें।</string>
     <string name="setting_auto_start_apps_blacklist">ऑटो-स्टार्ट ऐप</string>
     <string name="setting_auto_start_apps_blacklist_description">वे मीडिया ऐप जिनसे Svartifoss अपने-आप शुरू हो सकता है</string>
     <string name="setting_dim_album_art">प्लेयर शेडिंग</string>
@@ -401,8 +384,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="setting_album_art_style_description">चुनें कि घड़ी पर अभी चल रहे संगीत का बैकग्राउंड कैसा दिखे।</string>
     <string name="setting_album_art_blur_radius">ब्लर तीव्रता</string>
     <string name="setting_album_art_blur_radius_description">जब चुना गया बैकग्राउंड ब्लर इस्तेमाल करे, तब फ़ुल-स्क्रीन ब्लर की शक्ति। अभी <![CDATA[<b>%1$s px</b>]]>।</string>
-    <string name="setting_album_art_dim_strength">डिम शक्ति</string>
-    <string name="setting_album_art_dim_strength_description">टेक्स्ट पढ़ने योग्य बनाने के लिए एल्बम आर्ट कितना गहरा किया जाए। अभी <![CDATA[<b>%1$s%%</b>]]>।</string>
     <string name="setting_player_shading_style">शेडिंग शैली</string>
     <string name="setting_player_shading_intensity">शेडिंग तीव्रता</string>
     <string name="setting_player_shading_intensity_description">शेडिंग बैकग्राउंड को कितनी गहराई से डार्क करे। 100%% पूरी शक्ति है; अधिक कंट्रास्ट के लिए इसे 150%% तक बढ़ाएँ। अभी <![CDATA[<b>%1$s%%</b>]]>।</string>
@@ -413,11 +394,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="reset_appearance_confirm_message">इस फ़ेस की दिखावट सेटिंग वापस डिफ़ॉल्ट पर जाएगी। आपकी व्यवहार सेटिंग और दूसरे फ़ेस प्रभावित नहीं होंगे।</string>
     <string name="reset_appearance_confirm_button">रीसेट करें</string>
     <string name="reset_appearance_done">लेआउट डिफ़ॉल्ट पर रीसेट हुआ</string>
-    <string name="setting_reset_all_faces">सभी फ़ेस डिफ़ॉल्ट पर रीसेट करें</string>
-    <string name="setting_reset_all_faces_description">हर बिल्ट-इन फ़ेस की दिखावट को उसके मूल डिफ़ॉल्ट पर लौटाएँ</string>
-    <string name="reset_all_faces_confirm_title">सभी फ़ेस रीसेट करें?</string>
-    <string name="reset_all_faces_confirm_message">हर बिल्ट-इन फ़ेस की दिखावट अपने मूल डिफ़ॉल्ट पर लौटेगी और सक्रिय कस्टम थीम बंद हो जाएगी। आपकी सहेजी गई कस्टम थीम, व्यवहार सेटिंग और चुना हुआ फ़ेस बने रहेंगे।</string>
-    <string name="reset_all_faces_confirm_button">सभी रीसेट करें</string>
     <string name="reset_all_faces_done">सभी फ़ेस डिफ़ॉल्ट पर रीसेट हुए</string>
     <string name="face_reset_migration_title">अपनी वॉच की दिखावट अपडेट करें</string>
     <string name="setting_player_shading_color">शेडिंग रंग</string>
@@ -467,15 +443,10 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="setting_rotary_deadzone">रोटरी डेड ज़ोन</string>
     <string name="setting_rotary_deadzone_description">वॉल्यूम या सीक बदलाव लागू होने से पहले क्राउन की न्यूनतम गति। अनचाहे बदलाव रोकने में मदद करता है। अभी <![CDATA[<b>%1$s</b>]]>।</string>
 
-    <string name="category_wear_experience">Wear अनुभव</string>
     <string name="setting_swipe_gestures_hint">स्वाइप जेस्चर</string>
     <string name="setting_swipe_gestures_hint_description">ऊपर/नीचे/बाएँ स्वाइप में से हर एक कोई भी ऐक्शन खोल सकता है। Music playing या No playback के लिए कॉन्फ़िगर करने हेतु यहाँ टैप करें। दाएँ स्वाइप ऐप से बाहर निकलने के लिए आरक्षित रहता है।</string>
     <string name="setting_screen_buttons_hint">मिनी बटन</string>
     <string name="setting_screen_buttons_hint_description">तीन तक दिखने वाले बटन, हर एक में टैप और लॉन्ग-प्रेस ऐक्शन। Music playing या No playback के लिए कॉन्फ़िगर करने हेतु यहाँ टैप करें।</string>
-    <string name="dev_screen_buttons_offset">मिनी बटन की स्थिति</string>
-    <string name="dev_screen_buttons_offset_description">वॉच स्क्रीन के निचले हिस्से और मिनी बटन के बीच dp में पसंदीदा दूरी (डिफ़ॉल्ट 42)। लंबा शीर्षक आने पर पंक्ति अभी भी अपने-आप रास्ते से हटती है।</string>
-    <string name="setting_screen_buttons_tilt">बटन झुकाव</string>
-    <string name="setting_screen_buttons_tilt_description">साइड बटन स्क्रीन के वक्र का कितना अनुसरण करें। 0 = सीधी पंक्ति; 100 = झुके आइकन के साथ पूरा आर्क।</string>
     <string name="setting_screen_buttons_bg">मिनी बटन बैकग्राउंड</string>
     <string name="setting_screen_buttons_opacity">मिनी बटन अपारदर्शिता</string>
     <string name="setting_screen_buttons_opacity_description">पूरे मिनी-बटन समूह की अपारदर्शिता (0–100%%)। अभी <![CDATA[<b>%1$s%%</b>]]>।</string>
@@ -490,8 +461,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="quick_panel_default_shuffle">शफ़ल</string>
     <string name="quick_panel_default_repeat">दोहराएँ</string>
     <string name="quick_panel_default_up_next">अगला</string>
-    <string name="setting_wear_center_long_press_queue">कतार के लिए बीच में लॉन्ग-प्रेस</string>
-    <string name="setting_wear_center_long_press_queue_description">प्लेबैक कतार खोलने के लिए अभी चल रहे स्क्रीन के बीच में लॉन्ग-प्रेस करें।</string>
     <string name="setting_wear_center_long_press">बीच में लॉन्ग-प्रेस</string>
     <string-array name="wear_center_long_press_entries">
         <item>वॉच फ़ेस बदलें</item>
@@ -534,16 +503,9 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="wear_screen_theme_minimal_description">हर ऐक्शन को दिखने और काम करने योग्य रखते हुए छोटे और कम प्रमुख कंट्रोल इस्तेमाल करता है।</string>
     <string name="wear_screen_theme_compact">कॉम्पैक्ट</string>
     <string name="wear_screen_theme_compact_description">आपके ऐक्शन बदले बिना अधिक सघन कंट्रोल रूप इस्तेमाल करता है।</string>
-    <string name="wear_screen_theme_cinema">सिनेमा</string>
-    <string name="wear_screen_theme_cinema_description">आर्टवर्क बदले बिना कंट्रोल को हल्का करता है।</string>
-    <string name="wear_screen_theme_vivid">चटख</string>
-    <string name="wear_screen_theme_vivid_description">बड़े और अधिक प्रमुख कंट्रोल इस्तेमाल करता है।</string>
     <string name="wear_screen_theme_contrast">उच्च कंट्रास्ट</string>
     <string name="wear_screen_theme_contrast_description">आसानी से पढ़ने के लिए बड़े कंट्रोल इस्तेमाल करता है।</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">कॉम्पैक्ट, थोड़ा मंद कंट्रोल इस्तेमाल करता है। यह खुद बैकग्राउंड को गहरा नहीं करता — उसके लिए बैकग्राउंड सेटिंग इस्तेमाल करें।</string>
     <string name="wear_screen_theme_hidden">छिपा हुआ</string>
-    <string name="wear_screen_theme_hidden_description">सभी कंट्रोल आइकन पूरी तरह छिपाता है। टच टार्गेट सक्रिय और पूरी तरह काम करते रहते हैं।</string>
     <string name="setting_wear_font">टाइपफ़ेस</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">ऐप का डिफ़ॉल्ट टाइपफ़ेस।</string>
@@ -587,12 +549,9 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="wear_font_condensed_medium_description">मज़बूत स्ट्रोक और बेहतरीन पठनीयता वाला संकरा परिवार।</string>
     <string name="wear_font_cursive">कर्सिव</string>
     <string name="wear_font_cursive_description">सजावटी स्क्रिप्ट टाइपफ़ेस।</string>
-    <string name="setting_wear_dynamic_accent">वॉच पर डायनामिक एक्सेंट</string>
-    <string name="setting_wear_dynamic_accent_description">एल्बम-आधारित वॉच रंगों को मौजूदा कवर आर्ट के अनुसार ढालें। बंद होने पर Album color विकल्प स्थिर थीम एक्सेंट इस्तेमाल करते हैं।</string>
     <string name="setting_wear_album_art_fade">एल्बम आर्ट फ़ेड ट्रांज़िशन</string>
     <string name="setting_wear_album_art_fade_description">ट्रैक बदलने पर एल्बम आर्ट को सहजता से फ़ेड करें।</string>
     <string name="setting_wear_title_text_mode">शीर्षक टेक्स्ट व्यवहार</string>
-    <string name="setting_wear_title_text_mode_description">अभी चल रहे शीर्षक के न समाने पर उसका व्यवहार: Automatic छोटा करने, रैप करने और स्क्रॉल करने को मिलाता है; बाकी विकल्प केवल एक व्यवहार लागू करते हैं।</string>
     <string-array name="wear_title_text_mode_entries">
         <item>ऑटोमैटिक (छोटा, फिर रैप, फिर स्क्रॉल)</item>
         <item>स्क्रॉल (मार्की)</item>
@@ -617,14 +576,10 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="setting_wear_artist_color">कलाकार टेक्स्ट का रंग</string>
     <string name="setting_wear_artist_custom_color">कलाकार का कस्टम रंग</string>
     <string name="setting_wear_artist_custom_color_description">Normal treatment में इस्तेमाल होने वाला कलाकार रंग चुनें</string>
-    <string name="setting_wear_artist_desaturated">कम संतृप्त कलाकार रंग</string>
-    <string name="setting_wear_artist_desaturated_description">एल्बम-आधारित कलाकार टेक्स्ट रंग को नरम करें — केवल तब लागू होता है जब \"कलाकार टेक्स्ट का रंग\" Album color पर सेट हो</string>
 
     <string name="setting_wear_progress_color">प्रगति बार का रंग</string>
     <string name="setting_wear_progress_custom_color">प्रगति बार का कस्टम रंग</string>
     <string name="setting_wear_progress_custom_color_description">Normal treatment में इस्तेमाल होने वाला प्रगति और सीक रंग चुनें</string>
-    <string name="setting_wear_progress_desaturated">कम संतृप्त प्रगति बार रंग</string>
-    <string name="setting_wear_progress_desaturated_description">एल्बम-आधारित प्रगति बार रंग को नरम करें — केवल तब लागू होता है जब \"प्रगति बार का रंग\" Album color पर सेट हो</string>
 
     <string name="setting_wear_volume_color">वॉल्यूम बार का रंग</string>
     <string name="setting_wear_volume_custom_color">वॉल्यूम का कस्टम रंग</string>
@@ -640,16 +595,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="setting_wear_queue_custom_color_description">Normal treatment में इस्तेमाल होने वाला कतार का रंग चुनें</string>
     <string name="setting_wear_shading_custom_color_description">शेडिंग ग्रेडिएंट को रंगने वाला रंग चुनें</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>न्यूट्रल (स्थिर थीम रंग)</item>
-        <item>एल्बम रंग</item>
-        <item>कस्टम रंग</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>क्लासिक</item>
@@ -897,7 +842,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="setting_wear_aod_show_track_info">ऑलवेज़-ऑन डिस्प्ले पर ट्रैक जानकारी</string>
     <string name="setting_wear_aod_show_track_info_description">एम्बिएंट मोड में ट्रैक शीर्षक और कलाकार दिखाएँ</string>
 
-    <string name="category_overlays_queue">ओवरले और कतार</string>
     <string name="category_wf_panel_shared">साझा पैनल रूप</string>
     <string name="category_wf_panel_volume">वॉल्यूम पैनल</string>
     <string name="category_wf_panel_seek">प्रगति और सीक पैनल</string>
@@ -920,13 +864,10 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="setting_wear_quick_panel_source_description">अपने कॉन्फ़िगर किए गए बटन या अभी चल रहे ऐप द्वारा दिए गए ऐक्शन चुनें।</string>
     <string name="quick_panel_open_note_title">पैनल खोलना</string>
     <string name="quick_panel_open_note_description">घड़ी पर क्विक ऐक्शन पैनल खोलने के लिए अभी चल रहे स्क्रीन के बीच में डबल-टैप करें।</string>
-    <string name="preview_current_app_action">मौजूदा ऐप ऐक्शन</string>
-    <string name="preview_notification_controls">मीडिया नोटिफ़िकेशन से आइकन</string>
     <string name="setting_wear_queue_style">कतार शैली</string>
     <string name="setting_wear_quick_panel_shortcut_cover">शॉर्टकट कवर को बैकग्राउंड बनाएँ</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">जब Queue style कोई Cover वेरिएंट हो, तो प्राप्त शॉर्टकट कवर (ट्रैक, प्लेलिस्ट, कलाकार…) वाली क्विक-पैनल ऐक्शन पंक्ति भी अपने कैप्सूल को उस आर्ट से भरती है, जैसे अगला ट्रैक करता है। जिन शॉर्टकट का कवर नहीं मिला (साधारण ऐप आइकन), वे प्रभावित नहीं होते।</string>
     <string name="setting_wear_list_row_size">सूची पिल का आकार</string>
-    <string name="setting_wear_list_row_size_description">कतार, मेन्यू और क्विक पैनल में पूरी चौड़ाई वाली पंक्तियों की ऊँचाई।</string>
     <string name="setting_wear_progress_gradient">पैलेट को रिंग में मिलाएँ</string>
     <string name="setting_wear_progress_gradient_description">बहु-रंग treatment (Complementary, Triadic, Analogous, Duotone) में ठोस रिंग तीनों रंगों में फ़ेड होती है। एक ही रंग की रिंग के लिए इसे बंद करें, जबकि एल्बम पैलेट बाकी जगह बना रहेगा।</string>
     <string name="setting_wear_progress_style">प्रगति रिंग शैली</string>
@@ -993,7 +934,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="setting_wear_artist_color_modifier">कलाकार का टोन</string>
     <string name="setting_wear_clock_color_modifier">घड़ी का टोन</string>
     <string name="wear_color_modifier_follow">वॉच टोन का पालन करें</string>
-    <string name="setting_wear_color_modifier_description">पूरे पैलेट को उसकी उत्पत्ति बदले बिना समायोजित करें — हर color treatment के साथ काम करता है</string>
     <string name="setting_wear_color_hue_shift">रंग शिफ़्ट</string>
     <string name="setting_wear_color_hue_shift_description">एल्बम पैलेट को रंग चक्र पर डिग्री (0–359) में घुमाता है। हर treatment अपना मुख्य रंग एल्बम की मूल hue पर रखता है, इसलिए यही उसे बदलता है। 0 एल्बम रंग को ज्यों का त्यों इस्तेमाल करता है; तय Normal रंग कभी शिफ़्ट नहीं होता।</string>
     <string-array name="wear_color_modifier_entries">
@@ -1345,12 +1285,10 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
 
     <string name="setting_wear_idle_auto_open">कुछ नहीं चलने पर खोलें</string>
     <string name="setting_wear_idle_auto_open_description">जब कोई संगीत नहीं चल रहा हो और आप वॉच ऐप खोलें तो सीधे इस स्क्रीन पर जाए।</string>
-    <string name="wear_idle_action_resume">पिछला ऐप फिर शुरू करें</string>
     <string name="wear_idle_action_shortcuts">प्लेलिस्ट शॉर्टकट</string>
     <string name="wear_idle_action_menu">ऐक्शन मेन्यू</string>
     <string name="wear_idle_action_search">खोजें</string>
     <string name="wear_idle_action_queue">हाल में चलाया गया</string>
-    <string name="wear_idle_action_none">कोई बटन नहीं</string>
     <string name="wear_idle_auto_open_none">प्लेयर पर रहें</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1827,9 +1765,7 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
 
 
     <string name="setting_screen_buttons_curve">मिनी बटन वक्र</string>
-    <string name="setting_screen_buttons_curve_description">मिनी बटन के वक्र की शैली चुनें: सपाट, आर्क, नरम, घुमावदार।</string>
     <string name="setting_screen_buttons_shape">मिनी बटन आकार</string>
-    <string name="setting_screen_buttons_shape_description">मिनी बटन का आकार और लेआउट फ़ॉर्मैट चुनें।</string>
     <string-array name="screen_buttons_shape_entries">
         <item>पिल (डिफ़ॉल्ट)</item>
         <item>सर्कल</item>
@@ -1931,16 +1867,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>न्यूट्रल</item>
-        <item>एल्बम रंग</item>
-        <item>कस्टम रंग</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>पूरा कवर</item>
@@ -2118,9 +2044,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
 जब भी Vibration Center घड़ी को वाइब्रेट करता है, Svartifoss नोटिफ़िकेशन टेक्स्ट का पॉपअप दिखाएगा, जिससे Svartifoss छोड़े बिना जल्दी नोटिफ़िकेशन देख सकते हैं।</string>
     <string name="setting_notification_timeout">नोटिफ़िकेशन पॉपअप टाइमआउट</string>
     <string name="setting_notification_timeout_description">नोटिफ़िकेशन पॉपअप <![CDATA[<b>%1$s seconds</b>]]> के बाद अपने-आप बंद हो जाएगा। ऑटो-क्लोज़ बंद करने के लिए 0 दर्ज करें।</string>
-    <string name="app_required">ऐप आवश्यक है</string>
-    <string name="vibration_center_required_description">इस सुविधा के लिए आपको एक और (मुफ़्त) ऐप इंस्टॉल करना होगा: Vibration Center for Wear।</string>
-    <string name="open_play_store">Play Store खोलें</string>
     <string name="error_no_notification_service_support">क्षमा करें, आपका डिवाइस नोटिफ़िकेशन सेवाओं का समर्थन नहीं करता लगता</string>
     <string name="setting_always_select_center_action">हमेशा बीच वाला ऐक्शन चुनें</string>
     <string name="setting_always_select_center_action_description">सक्षम होने पर ऐक्शन सूची पर टैप करने से हमेशा बीच का (हाइलाइट किया गया) विकल्प चुना जाएगा, चाहे आपने किस विकल्प पर टैप किया हो।</string>
@@ -2153,7 +2076,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="color_picker_recent">हाल में उपयोग किए गए</string>
     <string name="color_picker_copied">रंग कोड कॉपी किया गया</string>
     <string name="color_picker_default">डिफ़ॉल्ट</string>
-    <string name="color_picker_invalid">अमान्य रंग कोड</string>
     <string name="color_picker_current">मौजूदा: %s</string>
 
     <string name="drawer_version_format">संस्करण %1$s</string>
@@ -2197,13 +2119,11 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item quantity="one">%1$d सहेजा गया शॉर्टकट · Quick Actions और वॉच मेन्यू में उपलब्ध</item>
         <item quantity="other">%1$d सहेजे गए शॉर्टकट · Quick Actions और वॉच मेन्यू में उपलब्ध</item>
     </plurals>
-    <string name="category_music_apps">म्यूज़िक ऐप और सेवाएँ</string>
     <string name="category_apps_content">बोल और मेटाडेटा</string>
     <string name="category_streaming_services">स्ट्रीमिंग शॉर्टकट</string>
     <string name="category_queue_artwork">कतार आर्टवर्क</string>
     <string name="category_system_access">Android एक्सेस और नोटिफ़िकेशन</string>
     <string name="setting_apps_integrations">समर्थित संगीत सेवाएँ</string>
-    <string name="setting_apps_integrations_description">लिंक YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music और SoundCloud के साथ काम करते हैं। अकाउंट एक्सेस की ज़रूरत नहीं।</string>
     <string name="setting_apps_integrations_none">कोई समर्थित ऐप नहीं मिला। शॉर्टकट फिर भी ब्राउज़र या किसी अन्य संगत ऐप में खुल सकते हैं।</string>
     <string name="setting_apps_integrations_installed">%2$d में से %1$d मिले: %3$s</string>
     <string name="setting_streaming_open_mode">स्ट्रीमिंग लिंक इससे खोलें</string>
@@ -2623,7 +2543,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="background_editor_reset_layers">रीसेट</string>
     <string name="background_editor_empty">कोई लेयर नहीं है। आर्टवर्क अपने आप दिखाया जाता है।</string>
     <string name="background_editor_note">इस सूची की सबसे ऊपर वाली लेयर बाकी सबके ऊपर बनाई जाती है; सबसे नीचे वाली आर्टवर्क के सबसे पास रहती है।</string>
-    <string name="background_editor_full">आप अधिकतम %1$d लेयर एक के ऊपर एक रख सकते हैं।</string>
     <string name="background_layer_kind_wash">बैकग्राउंड</string>
     <string name="background_layer_kind_shade">शेडिंग</string>
     <string name="background_layer_kind_floor">एक्सेंट फ़्लोर</string>
@@ -2634,7 +2553,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="background_layer_style_title">%1$s लेयर</string>
     <string name="background_layer_opacity">तीव्रता</string>
     <string name="background_layer_color">रंग</string>
-    <string name="background_layer_custom_color">रंग चुनें</string>
     <string name="background_layer_duplicate">डुप्लिकेट</string>
     <string name="background_layer_remove">हटाएँ</string>
     <string name="background_layer_color_default">डिफ़ॉल्ट</string>
@@ -3053,7 +2971,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="user_font_error_too_large">उस फ़ाइल का आकार %1$s है। फ़ॉन्ट %2$s से छोटा होना चाहिए ताकि वह घड़ी तक जल्दी पहुँच सके।</string>
     <string name="user_font_error_not_a_font">वह फ़ाइल ऐसा फ़ॉन्ट नहीं है जिसे यह फ़ोन पढ़ सके। TrueType और OpenType (.ttf, .otf) काम करते हैं; वेब फ़ॉन्ट (.woff, .woff2) नहीं।</string>
     <string name="user_font_error_unreadable">उस फ़ाइल को पढ़ा नहीं जा सका। उसे फिर से चुनें, या पहले इस फ़ोन पर कॉपी करें।</string>
-    <string name="user_font_not_shareable">आपका अपना फ़ॉन्ट इस्तेमाल करने वाली थीमें इसी फ़ोन पर रहेंगी</string>
     <string name="setting_custom_album_art_image">इस्तेमाल करने की तस्वीर</string>
     <string name="setting_custom_album_art_folder">तस्वीरें लेने वाला फ़ोल्डर</string>
     <string name="setting_custom_album_art_none">अभी नहीं चुना — चुनने के लिए टैप करें</string>
@@ -3061,7 +2978,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="custom_album_art_image_set">वह तस्वीर अब प्लेयर के पीछे दिखाई देगी।</string>
     <string name="custom_album_art_folder_set">उस फ़ोल्डर की एक तस्वीर हर ट्रैक के लिए बनाई जाएगी।</string>
     <string name="custom_album_art_error">उसे खोला नहीं जा सका। फिर से चुनें, या इस फ़ोन के अपने स्टोरेज से कुछ चुनें।</string>
-    <string name="custom_album_art_not_shareable">आपकी अपनी तस्वीरें इस्तेमाल करने वाली थीमें इसी फ़ोन पर रहेंगी</string>
     <string name="setting_wear_text_block_align">टेक्स्ट अलाइनमेंट</string>
     <string name="setting_wear_text_block_align_description">ट्रैक टेक्स्ट किस किनारे से अलाइन होता है। Follow face हर फ़ेस के लिए डिज़ाइन किया गया अलाइनमेंट बनाए रखता है।</string>
     <string name="setting_wear_text_block_position">टेक्स्ट स्थिति</string>
@@ -3162,7 +3078,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item quantity="one">%1$d सेवा एक चयनित ऐप</item>
         <item quantity="other">%1$d सेवाएँ चयनित ऐप्स का उपयोग करती हैं</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">ऐप्स जो लिंक खोल सकते हैं, साथ ही इंस्टॉल किए गए मीडिया प्लेयर भी दिखाए गए हैं।</string>
     <string name="streaming_route_automatic">स्वचालित (पता चला ऐप)</string>
     <string name="action_symfonium_start">Symfonium में मीडिया शुरू करें</string>
     <string name="action_symfonium_start_named">Symfonium में शुरू करें: %1$s</string>

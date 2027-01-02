@@ -56,7 +56,6 @@
     <string name="controls_state_playing">Musik sedang diputar</string>
     <string name="controls_state_stopped">Tidak ada pemutaran</string>
 
-    <string name="watch_live_preview">Pratinjau langsung jam tangan</string>
     <string name="watch_preview_description">Pratinjau langsung dari permukaan jam tangan yang dipilih. Perubahan muncul di sini sebelum Anda mencobanya di jam tangan.</string>
     <string name="watch_section_style">Pemutar</string>
     <string name="watch_section_style_description">Pilih tata letak pemutar dan bagaimana perilaku judul, waktu, dan kemajuan.</string>
@@ -137,8 +136,6 @@
     <string name="action_volume_up">Naikkan volume</string>
     <string name="volume_down">Turunkan volume</string>
     <string name="group_volume_controls">Kontrol volume</string>
-    <string name="no_watch_detected">Tidak ada jam tangan terdeteksi</string>
-    <string name="connection_instructions">Buka Svartifoss di jam tangan untuk memulai koneksi</string>
     <string name="playing_controls">Kontrol saat memutar</string>
     <string name="stopped_controls">Kontrol tanpa pemutaran</string>
     <string name="actions_menu">Menu aksi</string>
@@ -220,7 +217,6 @@
     <string name="swap_action">Tukar aksi</string>
     <string name="open_actions_menu">Buka menu aksi</string>
     <string name="open_playlist_menu">Tampilkan daftar putar saat ini</string>
-    <string name="misc_settings">Pengaturan lainnya</string>
 
     <string name="category_backup">Cadangan</string>
     <string name="export_config">Ekspor konfigurasi</string>
@@ -235,8 +231,6 @@
     <string name="action_restart_now">Mulai ulang sekarang</string>
 
     <string name="category_about">Tentang</string>
-    <string name="category_music_screen">Layar musik</string>
-    <string name="category_watch_screen">Layar jam tangan</string>
     <string name="category_mini_buttons">Tombol mini</string>
     <string name="category_screen_face">Tampilan pemutar</string>
     <string name="category_album_background">Latar belakang album</string>
@@ -254,7 +248,6 @@
     <string name="preview_verse_previous">baris sebelumnya</string>
     <string name="preview_verse_current">baris yang sedang diputar</string>
     <string name="preview_verse_next">dan baris berikutnya</string>
-    <string name="category_gestures">Gestur &amp; input</string>
     <string name="setting_overlay_blur_radius">Buram overlay</string>
     <string name="setting_overlay_blur_radius_description">Kekuatan buram (px) dari latar belakang buram di belakang cincin volume/pencarian dan panel aksi cepat — terpisah dari buram latar belakang sampul album</string>
     <string name="category_action_list">Daftar Aksi</string>
@@ -278,7 +271,6 @@
     <string name="setting_always_show_time_on_description">Waktu saat ini akan selalu ditampilkan. Ikon aksi atas tidak akan terlihat (akan digantikan oleh jam), tetapi aksi akan tetap berfungsi normal.</string>
     <string name="notification_action_stop">Hentikan</string>
     <string name="notification_action_force_stop">Paksa berhenti</string>
-    <string name="notification_action_themes">Tema</string>
     <string name="notification_up_next">Lagu berikutnya: %1$s</string>
     <string name="error_notification_access">Tidak ada akses notifikasi. Periksa ponsel.</string>
     <string name="error_notifications">Notifikasi kesalahan</string>
@@ -292,13 +284,10 @@
     <string name="no_watch_app_title">Instal Svartifoss di jam tangan Anda</string>
     <string name="no_watch_app_description">Svartifoss tidak dapat menemukan aplikasi jam tangannya di jam tangan Wear OS yang dipasangkan. Aplikasi ponsel dan jam tangan bekerja sama — tanpa aplikasi jam tangan, mengontrol pemutaran dari pergelangan tangan Anda tidak akan berfungsi.\n\nGoogle Play memasang aplikasi jam tangan secara otomatis — ini bisa memakan waktu beberapa menit. Jika belum muncul, ketuk di bawah untuk membuka Svartifoss di Play Store pada jam tangan Anda.</string>
     <string name="no_watch_app_button">Buka di jam tangan</string>
-    <string name="required_permission">Izin yang diperlukan</string>
     <string name="setting_pause_on_swipe_exit">Jeda pemutaran saat keluar dengan geseran</string>
     <string name="setting_pause_on_swipe_exit_description">Secara otomatis jeda pemutaran apa pun saat keluar dari Svartifoss di jam tangan melalui gestur geser-kiri.\n\nKeluar melalui tombol daya tidak terpengaruh dan tidak akan pernah menjeda secara otomatis.</string>
     <string name="setting_rotating_crown_off_period">Jeda input putar setelah layar menyala</string>
     <string name="setting_rotating_crown_off_period_description">Input putar (misalnya mahkota putar) dapat terlalu sensitif pada beberapa perangkat. Untuk mencegah perubahan volume yang tidak disengaja, input putar akan dinonaktifkan selama <![CDATA[<b>%1$s milidetik</b>]]> setelah Anda menyalakan layar.</string>
-    <string name="setting_rotary_seek">Cari dengan mahkota putar</string>
-    <string name="setting_rotary_seek_description">Ketika diaktifkan, memutar mahkota menggeser trek saat ini alih-alih mengubah volume. Volume tetap dapat diubah dengan tombol layar atau fisik.</string>
     <string name="setting_rotating_sensitivity">Sensitivitas input putar</string>
     <string name="setting_rotating_sensitivity_description">Sensitivitas untuk input putar. Angka yang lebih tinggi berarti menggerakkan mahkota putar dengan cara yang sama akan meningkatkan volume lebih banyak. Saat ini disetel ke <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_disable_ambient_physical_double_click">Nonaktifkan klik ganda tombol fisik di mode ambient</string>
@@ -306,7 +295,6 @@
     <string name="setting_haptic_feedback">Umpan balik haptik</string>
     <string name="setting_haptic_feedback_description">Getarkan jam tangan saat menekan tombol.</string>
     <string name="setting_auto_start">Buka Svartifoss secara otomatis</string>
-    <string name="setting_auto_start_description">Secara otomatis membuka Svartifoss di jam tangan saat pemutaran musik dimulai di ponsel.</string>
     <string name="setting_auto_start_apps_blacklist">Aplikasi mulai otomatis</string>
     <string name="setting_auto_start_apps_blacklist_description">Daftar aplikasi media yang dapat memulai Svartifoss secara otomatis</string>
     <string name="setting_dim_album_art">Bayangan pemutar</string>
@@ -315,8 +303,6 @@
     <string name="setting_album_art_style_description">Pilih tampilan latar belakang sedang diputar di jam tangan.</string>
     <string name="setting_album_art_blur_radius">Intensitas buram</string>
     <string name="setting_album_art_blur_radius_description">Kekuatan buram layar penuh setiap kali latar belakang yang dipilih menggunakan buram. Saat ini <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Kekuatan redup</string>
-    <string name="setting_album_art_dim_strength_description">Seberapa kuat sampul album diredupkan untuk keterbacaan teks. Saat ini <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Gaya bayangan</string>
     <string name="setting_player_shading_intensity">Intensitas bayangan</string>
     <string name="setting_player_shading_intensity_description">Seberapa kuat bayangan meredupkan latar belakang. 100%% adalah kekuatan penuh; naikkan untuk kontras ekstra (hingga 150%%). Saat ini <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -327,11 +313,6 @@
     <string name="reset_appearance_confirm_message">Pengaturan tampilan wajah ini kembali ke default. Pengaturan perilaku Anda dan wajah lainnya tidak terpengaruh.</string>
     <string name="reset_appearance_confirm_button">Setel ulang</string>
     <string name="reset_appearance_done">Tata letak disetel ulang ke default</string>
-    <string name="setting_reset_all_faces">Setel ulang semua wajah ke default</string>
-    <string name="setting_reset_all_faces_description">Pulihkan tampilan setiap wajah bawaan ke default aslinya</string>
-    <string name="reset_all_faces_confirm_title">Setel ulang semua wajah?</string>
-    <string name="reset_all_faces_confirm_message">Tampilan setiap wajah bawaan kembali ke default aslinya, dan tema kustom aktif apa pun dinonaktifkan. Tema kustom tersimpan, pengaturan perilaku, dan wajah pilihan Anda tetap dipertahankan.</string>
-    <string name="reset_all_faces_confirm_button">Setel ulang semua</string>
     <string name="reset_all_faces_done">Semua wajah disetel ulang ke default</string>
     <string name="setting_player_shading_color">Warna bayangan</string>
     <string name="setting_wear_shading_custom_color">Warna bayangan kustom</string>
@@ -380,15 +361,10 @@
     <string name="setting_rotary_deadzone">Zona mati putar</string>
     <string name="setting_rotary_deadzone_description">Gerakan mahkota minimum sebelum perubahan volume atau pencarian berlaku. Membantu mencegah penyesuaian yang tidak disengaja. Saat ini <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Pengalaman Wear</string>
     <string name="setting_swipe_gestures_hint">Gestur geser</string>
     <string name="setting_swipe_gestures_hint_description">Geser atas/bawah/kiri masing-masing dapat membuka aksi apa pun. Ketuk di sini untuk mengonfigurasinya untuk Musik sedang diputar atau Tidak ada pemutaran. Geser kanan tetap dicadangkan untuk keluar dari aplikasi.</string>
     <string name="setting_screen_buttons_hint">Tombol mini</string>
     <string name="setting_screen_buttons_hint_description">Hingga tiga tombol yang terlihat, masing-masing dengan aksi ketuk dan tekan lama. Ketuk di sini untuk mengonfigurasinya untuk Musik sedang diputar atau Tidak ada pemutaran.</string>
-    <string name="dev_screen_buttons_offset">Posisi tombol mini</string>
-    <string name="dev_screen_buttons_offset_description">Jarak yang disukai dalam dp antara bagian bawah layar jam tangan dan tombol mini (default 42). Baris masih menyesuaikan sendiri secara otomatis menjauh dari judul panjang.</string>
-    <string name="setting_screen_buttons_tilt">Kemiringan tombol</string>
-    <string name="setting_screen_buttons_tilt_description">Seberapa banyak tombol samping mengikuti kurva layar. 0 = baris lurus; 100 = kelengkungan penuh dengan ikon miring.</string>
     <string name="setting_screen_buttons_bg">Latar belakang tombol mini</string>
     <string name="setting_screen_buttons_opacity">Opasitas tombol mini</string>
     <string name="setting_screen_buttons_opacity_description">Opasitas seluruh grup tombol mini (0–100%%). Saat ini <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -402,8 +378,6 @@
     <string name="quick_panel_default_shuffle">Acak</string>
     <string name="quick_panel_default_repeat">Ulangi</string>
     <string name="quick_panel_default_up_next">Berikutnya</string>
-    <string name="setting_wear_center_long_press_queue">Tekan lama tengah untuk antrean</string>
-    <string name="setting_wear_center_long_press_queue_description">Tekan lama tengah layar sedang diputar untuk membuka antrean pemutaran.</string>
     <string name="setting_wear_screen_face">Tata letak dasar</string>
     <string name="setting_wear_screen_face_description">Pilih struktur yang digunakan oleh tema ini. Tema tersimpan dapat menggabungkan tata letak ini dengan font, warna, buram, bayangan, AOD, dan panel sendiri.</string>
     <string name="setting_wear_show_track_title">Tampilkan judul lagu</string>
@@ -431,16 +405,9 @@
     <string name="wear_screen_theme_minimal_description">Menggunakan kontrol yang lebih kecil dan lebih tenang sambil tetap membuat setiap aksi terlihat dan dapat digunakan.</string>
     <string name="wear_screen_theme_compact">Kompak</string>
     <string name="wear_screen_theme_compact_description">Menggunakan perlakuan kontrol yang lebih rapat tanpa mengubah aksi Anda.</string>
-    <string name="wear_screen_theme_cinema">Cinema</string>
-    <string name="wear_screen_theme_cinema_description">Melembutkan kontrol tanpa mengubah sampul.</string>
-    <string name="wear_screen_theme_vivid">Vivid</string>
-    <string name="wear_screen_theme_vivid_description">Menggunakan kontrol yang lebih besar dan lebih menonjol.</string>
     <string name="wear_screen_theme_contrast">Kontras tinggi</string>
     <string name="wear_screen_theme_contrast_description">Menggunakan kontrol yang lebih besar untuk membaca lebih mudah.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Menggunakan kontrol kompak yang sedikit diredupkan. Ini tidak menggelapkan latar belakang itu sendiri — gunakan pengaturan latar belakang untuk itu.</string>
     <string name="wear_screen_theme_hidden">Tersembunyi</string>
-    <string name="wear_screen_theme_hidden_description">Menyembunyikan semua ikon kontrol sepenuhnya. Area sentuh tetap aktif dan berfungsi penuh.</string>
     <string name="setting_wear_font">Tipografi</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Tipografi default aplikasi.</string>
@@ -482,12 +449,9 @@
     <string name="wear_font_condensed_medium_description">Keluarga sempit dengan guratan lebih kuat dan keterbacaan yang sangat baik.</string>
     <string name="wear_font_cursive">Kursif</string>
     <string name="wear_font_cursive_description">Tipografi tulisan tangan dekoratif.</string>
-    <string name="setting_wear_dynamic_accent">Aksen dinamis pada jam tangan</string>
-    <string name="setting_wear_dynamic_accent_description">Sesuaikan warna jam tangan berbasis album ke sampul saat ini. Saat mati, pilihan warna Album menggunakan aksen tema statis.</string>
     <string name="setting_wear_album_art_fade">Transisi memudar sampul album</string>
     <string name="setting_wear_album_art_fade_description">Memudarkan sampul album dengan lembut saat trek berubah.</string>
     <string name="setting_wear_title_text_mode">Perilaku teks judul</string>
-    <string name="setting_wear_title_text_mode_description">Bagaimana perilaku judul sedang diputar saat tidak muat: Otomatis menggabungkan mengecilkan, membungkus, dan menggulir; opsi lain membuat satu perilaku eksklusif.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Otomatis (kecilkan, lalu bungkus, lalu gulir)</item>
         <item>Gulir (marquee)</item>
@@ -512,14 +476,10 @@
     <string name="setting_wear_artist_color">Warna teks artis</string>
     <string name="setting_wear_artist_custom_color">Warna artis kustom</string>
     <string name="setting_wear_artist_custom_color_description">Pilih warna artis yang digunakan dengan perlakuan Normal</string>
-    <string name="setting_wear_artist_desaturated">Warna artis desaturasi</string>
-    <string name="setting_wear_artist_desaturated_description">Lembutkan warna teks artis berbasis album — hanya berlaku saat \"Warna teks artis\" disetel ke Warna album</string>
 
     <string name="setting_wear_progress_color">Warna bilah kemajuan</string>
     <string name="setting_wear_progress_custom_color">Warna kustom bilah kemajuan</string>
     <string name="setting_wear_progress_custom_color_description">Pilih warna kemajuan dan pencarian yang digunakan dengan perlakuan Normal</string>
-    <string name="setting_wear_progress_desaturated">Warna bilah kemajuan desaturasi</string>
-    <string name="setting_wear_progress_desaturated_description">Lembutkan warna bilah kemajuan berbasis album — hanya berlaku saat \"Warna bilah kemajuan\" disetel ke Warna album</string>
 
     <string name="setting_wear_volume_color">Warna bilah volume</string>
     <string name="setting_wear_volume_custom_color">Warna volume kustom</string>
@@ -535,16 +495,6 @@
     <string name="setting_wear_queue_custom_color_description">Pilih warna antrean yang digunakan dengan perlakuan Normal</string>
     <string name="setting_wear_shading_custom_color_description">Pilih warna yang mewarnai gradien bayangan</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Netral (warna tema statis)</item>
-        <item>Warna album</item>
-        <item>Warna kustom</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
@@ -792,7 +742,6 @@
     <string name="setting_wear_aod_show_track_info">Info trek pada layar selalu aktif</string>
     <string name="setting_wear_aod_show_track_info_description">Tampilkan judul trek dan artis dalam mode ambient</string>
 
-    <string name="category_overlays_queue">Overlay &amp; antrean</string>
     <string name="setting_wear_overlay_backdrop_style">Latar belakang panel</string>
     <string name="wear_backdrop_shared">Ikuti latar belakang panel bersama</string>
     <string name="setting_wear_volume_backdrop_style">Latar belakang volume</string>
@@ -808,13 +757,10 @@
     <string name="setting_wear_quick_panel_source_description">Pilih tombol yang dikonfigurasi, atau aksi yang disediakan oleh aplikasi yang sedang diputar.</string>
     <string name="quick_panel_open_note_title">Membuka panel</string>
     <string name="quick_panel_open_note_description">Ketuk dua kali tengah layar sedang diputar untuk membuka panel aksi cepat di jam tangan.</string>
-    <string name="preview_current_app_action">Aksi aplikasi saat ini</string>
-    <string name="preview_notification_controls">Ikon dari notifikasi media</string>
     <string name="setting_wear_queue_style">Gaya antrean</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Gunakan sampul pintasan sebagai latar belakang</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Ketika Gaya antrean adalah varian Sampul, baris aksi panel cepat dengan sampul pintasan yang diambil (trek, daftar putar, artis…) juga mengisi kapsulnya dengan sampul tersebut, seperti yang dilakukan Berikutnya. Pintasan tanpa sampul yang diambil (hanya ikon aplikasi) tidak terpengaruh.</string>
     <string name="setting_wear_list_row_size">Ukuran kapsul daftar</string>
-    <string name="setting_wear_list_row_size_description">Tinggi baris lebar penuh di antrean, menu, dan panel cepat.</string>
     <string name="setting_wear_progress_style">Gaya cincin kemajuan</string>
     <string name="setting_wear_seek_style">Gaya pembacaan pencarian &amp; volume</string>
     <string name="setting_wear_seek_layout">Tata letak panel pencarian</string>
@@ -1172,9 +1118,7 @@
     </string-array>
 
     <string name="setting_screen_buttons_curve">Kurva tombol mini</string>
-    <string name="setting_screen_buttons_curve_description">Pilih gaya kelengkungan untuk tombol mini: datar, busur, lembut, melengkung.</string>
     <string name="setting_screen_buttons_shape">Bentuk tombol mini</string>
-    <string name="setting_screen_buttons_shape_description">Pilih bentuk dan format tata letak tombol mini.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Pil (Default)</item>
         <item>Lingkaran</item>
@@ -1276,16 +1220,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Netral</item>
-        <item>Warna album</item>
-        <item>Warna kustom</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Sampul penuh</item>
@@ -1349,9 +1283,6 @@
     <string name="setting_enable_notifications_description">Fitur ini memerlukan aplikasi lain untuk mengelola notifikasi (Vibration Center for Wear).\n\nSetiap kali Vibration Center menggetarkan jam tangan, Svartifoss akan menampilkan popup teks notifikasi, memungkinkan Anda melihat sekilas notifikasi tanpa meninggalkan Svartifoss.</string>
     <string name="setting_notification_timeout">Batas waktu popup notifikasi</string>
     <string name="setting_notification_timeout_description">Popup notifikasi akan menutup dirinya sendiri secara otomatis setelah <![CDATA[<b>%1$s detik</b>]]>. Masukkan 0 untuk menonaktifkan penutupan otomatis.</string>
-    <string name="app_required">Aplikasi diperlukan</string>
-    <string name="vibration_center_required_description">Untuk menggunakan fitur ini, Anda perlu menginstal aplikasi lain (gratis): Vibration Center for Wear.</string>
-    <string name="open_play_store">Buka play store</string>
     <string name="error_no_notification_service_support">Maaf, perangkat Anda sepertinya tidak mendukung layanan notifikasi</string>
     <string name="setting_always_select_center_action">Selalu pilih aksi tengah</string>
     <string name="setting_always_select_center_action_description">Ketika diaktifkan, mengetuk daftar aksi akan selalu memilih opsi tengah (yang disorot), terlepas dari opsi mana yang Anda ketuk.</string>
@@ -1384,7 +1315,6 @@
     <string name="color_picker_recent">Baru digunakan</string>
     <string name="color_picker_copied">Kode warna disalin</string>
     <string name="color_picker_default">Default</string>
-    <string name="color_picker_invalid">Kode warna tidak valid</string>
     <string name="color_picker_current">Saat ini: %s</string>
 
     <string name="drawer_version_format">Versi %1$s</string>
@@ -1420,9 +1350,7 @@
     <plurals name="watch_streaming_shortcuts_summary">
         <item quantity="other">%1$d pintasan tersimpan · Tersedia di Aksi Cepat dan menu jam tangan</item>
     </plurals>
-    <string name="category_music_apps">Aplikasi &amp; layanan musik</string>
     <string name="setting_apps_integrations">Layanan musik yang didukung</string>
-    <string name="setting_apps_integrations_description">Tautan bekerja dengan YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music, dan SoundCloud. Tidak diperlukan akses akun.</string>
     <string name="setting_apps_integrations_none">Tidak ada aplikasi yang didukung terdeteksi. Pintasan tetap dapat dibuka di browser atau aplikasi kompatibel lainnya.</string>
     <string name="setting_apps_integrations_installed">%1$d dari %2$d terdeteksi: %3$s</string>
     <string name="setting_streaming_open_mode">Buka tautan streaming dengan</string>
@@ -1615,7 +1543,6 @@
     <string name="setting_wear_artist_color_modifier">Corak artis</string>
     <string name="setting_wear_clock_color_modifier">Corak jam</string>
     <string name="wear_color_modifier_follow">Ikuti corak jam tangan</string>
-    <string name="setting_wear_color_modifier_description">Menyesuaikan seluruh palet tanpa mengubah cara penurunannya — berfungsi dengan setiap perlakuan warna</string>
     <string name="setting_wear_flex_axes_hint">Pengaturan ini secara khusus menyempurnakan Google Sans Flex — pilih di atas untuk menggunakannya. Ketebalan dan kemiringan judul serta artis di atas sudah mengatur sumbu ketebalan (wght) dan kemiringan (slnt) miliknya sendiri; empat kontrol di bawah berlaku untuk seluruh wajah.</string>
     <string name="setting_wear_font_all_screens">Gunakan tipografi di mana saja</string>
     <string name="setting_wear_font_all_screens_description">Menerapkan font yang dipilih ke menu, antrean, dan Aksi cepat, bukan hanya pemutar. Font tampilan dan tulisan tangan bisa lebih sulit dibaca dalam daftar.</string>
@@ -1682,9 +1609,7 @@
     <string name="wear_font_space_grotesk">Space Grotesk</string>
     <string name="wear_font_space_grotesk_description">Sans geometris teknis dengan detail unik</string>
     <string name="wear_idle_action_menu">Menu aksi</string>
-    <string name="wear_idle_action_none">Tanpa tombol</string>
     <string name="wear_idle_action_queue">Baru diputar</string>
-    <string name="wear_idle_action_resume">Lanjutkan aplikasi terakhir</string>
     <string name="wear_idle_action_search">Cari</string>
     <string name="wear_idle_action_shortcuts">Pintasan daftar putar</string>
     <string name="wear_idle_auto_open_none">Tetap di pemutar</string>
@@ -2320,10 +2245,6 @@
     <string name="setting_metadata_lookup">Cari detail trek secara online</string>
     <string name="setting_metadata_lookup_description">Melengkapi apa yang tidak dipublikasikan aplikasi pemutar — ISRC, label, tanggal rilis — dari MusicBrainz, basis data publik gratis. Nonaktif secara default. Tampilan Metadata tetap berfungsi tanpanya; ini hanya menambahkan baris. Tidak ada yang dikirim kecuali kamu mengaktifkan ini dan memilih tampilan itu, dan saat itu hanya nama trek dan artis.</string>
     <!-- Information architecture and navigation -->
-    <string name="watch_overview_description">Pilih bagian yang ingin disesuaikan. Pratinjau dan tema tersimpan tetap aktif di setiap area.</string>
-    <string name="watch_back_to_overview">Kembali ke area Jam</string>
-    <string name="settings_overview_description">Pilih satu area. Opsi terkait tetap dikelompokkan, sementara pencarian dapat membawa Anda langsung ke pengaturan apa pun.</string>
-    <string name="settings_back_to_overview">Kembali ke area pengaturan</string>
     <string name="action_search_hint">Cari dalam daftar ini</string>
     <string name="action_search_empty">Tidak ada aksi yang cocok dengan pencarian ini.</string>
     <string name="control_assignment_tap">Ketuk: %1$s</string>
@@ -2338,7 +2259,6 @@
     <string name="category_watch_navigation">Navigasi &amp; pintasan</string>
     <string name="category_rotary_input">Input putar &amp; penyetelan</string>
     <string name="category_watch_feedback">Umpan balik &amp; perilaku keluar</string>
-    <string name="category_watch_display">Layar jam tangan</string>
     <string name="setting_wear_keep_screen_on">Jaga layar tetap menyala</string>
     <string name="setting_wear_keep_screen_on_description">Mencegah layar jam tangan padam karena tidak aktif selama layar Svartifoss terbuka. Menurunkan pergelangan tangan tetap meredupkan jam tangan — gestur itu milik sistem. Menggunakan lebih banyak baterai. Layar lirik selalu tetap menyala, terlepas dari pengaturan ini.</string>
     <string name="setting_lyrics_enabled">Cari lirik secara online</string>
@@ -2579,7 +2499,6 @@
     <string name="background_editor_reset_layers">Atur ulang</string>
     <string name="background_editor_empty">Tidak ada lapisan. Gambar sampul ditampilkan sendiri.</string>
     <string name="background_editor_note">Lapisan paling atas dalam daftar ini digambar di atas semuanya; lapisan paling bawah berada paling dekat dengan gambar sampul.</string>
-    <string name="background_editor_full">Anda dapat menumpuk hingga %1$d lapisan.</string>
     <string name="background_layer_kind_wash">Latar belakang</string>
     <string name="background_layer_kind_shade">Bayangan</string>
     <string name="background_layer_kind_floor">Dasar aksen</string>
@@ -2590,7 +2509,6 @@
     <string name="background_layer_style_title">Lapisan %1$s</string>
     <string name="background_layer_opacity">Kekuatan</string>
     <string name="background_layer_color">Warna</string>
-    <string name="background_layer_custom_color">Pilih warna</string>
     <string name="background_layer_duplicate">Duplikat</string>
     <string name="background_layer_remove">Hapus</string>
     <string name="background_layer_color_default">Default</string>
@@ -3009,7 +2927,6 @@
     <string name="user_font_error_too_large">Ukuran file itu %1$s. Font harus lebih kecil dari %2$s agar dapat dikirim ke jam tangan dengan cepat.</string>
     <string name="user_font_error_not_a_font">File itu bukan font yang dapat dibaca ponsel ini. TrueType dan OpenType (.ttf, .otf) didukung; font web (.woff, .woff2) tidak.</string>
     <string name="user_font_error_unreadable">File itu tidak dapat dibaca. Coba pilih lagi, atau salin ke ponsel ini terlebih dahulu.</string>
-    <string name="user_font_not_shareable">Tema yang memakai font Anda sendiri tetap di ponsel ini</string>
     <string name="setting_custom_album_art_image">Gambar yang digunakan</string>
     <string name="setting_custom_album_art_folder">Folder sumber gambar</string>
     <string name="setting_custom_album_art_none">Belum dipilih — ketuk untuk memilih</string>
@@ -3017,7 +2934,6 @@
     <string name="custom_album_art_image_set">Gambar itu sekarang akan berada di belakang pemutar.</string>
     <string name="custom_album_art_folder_set">Sebuah gambar dari folder tersebut akan ditampilkan untuk setiap trek.</string>
     <string name="custom_album_art_error">Itu tidak dapat dibuka. Pilih lagi, atau pilih sesuatu dari penyimpanan milik ponsel ini.</string>
-    <string name="custom_album_art_not_shareable">Tema yang memakai gambar Anda sendiri tetap di ponsel ini</string>
     <string name="setting_wear_text_block_align">Perataan teks</string>
     <string name="setting_wear_text_block_align_description">Sisi tempat teks trek diratakan. Ikuti tampilan jam mempertahankan perataan yang dirancang untuk masing-masing tampilan jam.</string>
     <string name="setting_wear_text_block_position">Posisi teks</string>
@@ -3118,7 +3034,6 @@
         <item quantity="one">%1$d menggunakan aplikasi yang dipilih</item>
         <item quantity="other">Layanan %1$d menggunakan aplikasi yang dipilih</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Aplikasi yang dapat membuka tautan, ditambah pemutar media terpasang, akan ditampilkan.</string>
     <string name="streaming_route_automatic">Otomatis (aplikasi terdeteksi)</string>
     <string name="action_symfonium_start">Mulai media di Symfonium</string>
     <string name="action_symfonium_start_named">Mulai di Symfonium: %1$s</string>

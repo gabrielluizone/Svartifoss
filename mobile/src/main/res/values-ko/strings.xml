@@ -57,7 +57,6 @@
     <string name="controls_state_playing">음악 재생 중</string>
     <string name="controls_state_stopped">재생 없음</string>
 
-    <string name="watch_live_preview">실시간 시계 미리보기</string>
     <string name="watch_preview_description">선택한 시계 화면의 실시간 미리보기입니다. 시계에서 사용해 보기 전에 변경 사항이 여기에 표시됩니다.</string>
     <string name="watch_section_style">플레이어</string>
     <string name="watch_section_style_description">플레이어 레이아웃과 제목, 시간 및 진행률이 표시되는 방식을 선택합니다.</string>
@@ -73,8 +72,6 @@
     <string name="watch_section_panels_description">볼륨, 탐색, 빠른 패널 및 대기열의 스타일을 지정합니다. 행에 초점을 맞추면 해당 화면이 미리보기에서 열립니다.</string>
     <string name="watch_section_mini_buttons">미니 버튼</string>
     <string name="watch_section_mini_buttons_description">선택적 바로가기 행의 스타일을 지정합니다. 아래의 “미니 버튼”을 탭하여 컨트롤에서 동작을 지정하세요.</string>
-    <string name="watch_overview_description">사용자 지정할 항목을 선택하세요. 미리보기와 저장된 테마는 모든 영역에서 계속 활성화됩니다.</string>
-    <string name="watch_back_to_overview">시계 영역으로 돌아가기</string>
 
     <string name="settings_section_general">일반</string>
     <string name="settings_section_general_description">앱 테마, 강조 색상 및 업데이트 환경설정.</string>
@@ -86,8 +83,6 @@
     <string name="settings_section_apps_description">가사 및 메타데이터, 스트리밍 바로가기, 대기열 아트워크 및 Android 접근 권한을 찾습니다.</string>
     <string name="settings_section_data">데이터 &amp; 지원</string>
     <string name="settings_section_data_description">설정을 백업하고 버전을 확인하거나 진단을 실행하거나 도움을 받으세요.</string>
-    <string name="settings_overview_description">영역을 선택하세요. 관련 옵션은 함께 유지되며 검색을 통해 원하는 설정으로 바로 이동할 수도 있습니다.</string>
-    <string name="settings_back_to_overview">설정 영역으로 돌아가기</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">Svartifoss 사용 방법</string>
@@ -150,8 +145,6 @@
     <string name="action_volume_up">볼륨 높이기</string>
     <string name="volume_down">볼륨 낮추기</string>
     <string name="group_volume_controls">볼륨 컨트롤</string>
-    <string name="no_watch_detected">시계가 감지되지 않음</string>
-    <string name="connection_instructions">시계에서 Svartifoss를 열어 연결을 시작하세요</string>
     <string name="playing_controls">재생 중 컨트롤</string>
     <string name="stopped_controls">재생 없을 때 컨트롤</string>
     <string name="actions_menu">동작 메뉴</string>
@@ -234,7 +227,6 @@
     <string name="swap_action">동작 바꾸기</string>
     <string name="open_actions_menu">동작 메뉴 열기</string>
     <string name="open_playlist_menu">현재 재생목록 표시</string>
-    <string name="misc_settings">기타 설정</string>
 
     <string name="category_backup">백업</string>
     <string name="export_config">구성 내보내기</string>
@@ -249,8 +241,6 @@
     <string name="action_restart_now">지금 다시 시작</string>
 
     <string name="category_about">정보</string>
-    <string name="category_music_screen">음악 화면</string>
-    <string name="category_watch_screen">시계 화면</string>
     <string name="category_mini_buttons">미니 버튼</string>
     <string name="category_screen_face">플레이어 모양</string>
     <string name="category_wf_screen_behavior">화면 동작</string>
@@ -291,11 +281,9 @@
     <string name="preview_verse_current">지금 재생 중인 줄</string>
     <string name="preview_verse_next">그리고 다음 줄</string>
     <string name="preview_chat_today">오늘</string>
-    <string name="category_gestures">제스처 &amp; 입력</string>
     <string name="category_watch_navigation">탐색 &amp; 바로가기</string>
     <string name="category_rotary_input">회전 입력 &amp; 조정</string>
     <string name="category_watch_feedback">피드백 &amp; 종료 동작</string>
-    <string name="category_watch_display">시계 화면</string>
     <string name="setting_wear_keep_screen_on">화면 켜짐 유지</string>
     <string name="setting_wear_keep_screen_on_description">Svartifoss 화면이 열려 있는 동안 비활성 시간 제한으로 시계 화면이 꺼지는 것을 방지합니다. 손목을 내리면 시계는 여전히 어두워집니다. 이 제스처는 시스템 동작입니다. 배터리를 더 사용합니다. 가사 화면은 이 설정과 관계없이 항상 켜져 있습니다.</string>
     <string name="setting_lyrics_enabled">온라인에서 가사 찾기</string>
@@ -324,7 +312,6 @@
     <string name="setting_always_show_time_on_description">현재 시간을 항상 표시합니다. 상단 동작 아이콘은 보이지 않고 시계로 대체되지만 동작은 정상적으로 작동합니다.</string>
     <string name="notification_action_stop">중지</string>
     <string name="notification_action_force_stop">강제 중지</string>
-    <string name="notification_action_themes">테마</string>
     <string name="notification_up_next">다음 트랙: %1$s</string>
     <string name="error_notification_access">알림 접근 권한이 없습니다. 휴대전화를 확인하세요.</string>
     <string name="error_notifications">오류 알림</string>
@@ -352,13 +339,10 @@
     <string name="no_watch_app_title">시계에 Svartifoss 설치</string>
     <string name="no_watch_app_description">Svartifoss가 페어링된 Wear OS 시계에서 시계 앱을 찾지 못했습니다. 휴대전화와 시계 앱은 함께 작동하므로 시계 앱이 없으면 손목에서 재생을 제어할 수 없습니다.\n\nGoogle Play가 워치 앱을 자동으로 설치합니다. 몇 분 정도 걸릴 수 있습니다. 나타나지 않았다면 아래를 탭하여 워치의 Play 스토어에서 Svartifoss를 여세요.</string>
     <string name="no_watch_app_button">워치에서 열기</string>
-    <string name="required_permission">필수 권한</string>
     <string name="setting_pause_on_swipe_exit">스와이프 종료 시 재생 일시정지</string>
     <string name="setting_pause_on_swipe_exit_description">시계에서 왼쪽 스와이프하여 Svartifoss를 종료할 때 재생 중인 항목을 자동으로 일시정지합니다.\n\n전원 버튼으로 종료하는 경우에는 영향을 주지 않으며 자동으로 일시정지하지 않습니다.</string>
     <string name="setting_rotating_crown_off_period">회전 입력 화면 켜짐 지연</string>
     <string name="setting_rotating_crown_off_period_description">회전 입력(예: 회전 크라운)은 일부 기기에서 지나치게 민감할 수 있습니다. 실수로 볼륨이 바뀌는 것을 막기 위해 화면을 켠 뒤 <![CDATA[<b>%1$s밀리초</b>]]> 동안 회전 입력이 비활성화됩니다.</string>
-    <string name="setting_rotary_seek">회전 크라운으로 탐색</string>
-    <string name="setting_rotary_seek_description">활성화하면 크라운을 돌릴 때 볼륨 대신 현재 트랙을 탐색합니다. 볼륨은 화면 버튼이나 물리 버튼으로 계속 변경할 수 있습니다.</string>
     <string name="setting_wear_rotary_action">회전 크라운 / 베젤</string>
     <string name="wear_rotary_action_volume">볼륨 변경</string>
     <string name="wear_rotary_action_seek">트랙 탐색</string>
@@ -370,7 +354,6 @@
     <string name="setting_haptic_feedback">햅틱 피드백</string>
     <string name="setting_haptic_feedback_description">버튼을 누를 때 시계를 진동시킵니다.</string>
     <string name="setting_auto_start">Svartifoss 자동 열기</string>
-    <string name="setting_auto_start_description">휴대전화에서 음악 재생이 시작되면 시계에서 Svartifoss를 자동으로 엽니다.</string>
     <string name="setting_auto_start_apps_blacklist">자동 시작 앱</string>
     <string name="setting_auto_start_apps_blacklist_description">Svartifoss를 자동으로 시작할 수 있는 미디어 앱 목록</string>
     <string name="setting_dim_album_art">플레이어 음영</string>
@@ -379,8 +362,6 @@
     <string name="setting_album_art_style_description">시계의 현재 재생 중 배경 모양을 선택합니다.</string>
     <string name="setting_album_art_blur_radius">흐림 강도</string>
     <string name="setting_album_art_blur_radius_description">선택한 배경이 흐림 효과를 사용할 때 전체 화면 흐림 강도입니다. 현재 <![CDATA[<b>%1$s px</b>]]>입니다.</string>
-    <string name="setting_album_art_dim_strength">어둡게 하기 강도</string>
-    <string name="setting_album_art_dim_strength_description">텍스트 가독성을 위해 앨범 아트를 어둡게 하는 정도입니다. 현재 <![CDATA[<b>%1$s%%</b>]]>입니다.</string>
     <string name="setting_player_shading_style">음영 스타일</string>
     <string name="setting_player_shading_intensity">음영 강도</string>
     <string name="setting_player_shading_intensity_description">음영이 배경을 어둡게 하는 강도입니다. 100%%가 최대 강도이며, 더 높은 값으로 추가 대비를 줄 수 있습니다(최대 150%%). 현재 <![CDATA[<b>%1$s%%</b>]]>입니다.</string>
@@ -391,11 +372,6 @@
     <string name="reset_appearance_confirm_message">이 페이스의 모양 설정이 기본값으로 돌아갑니다. 동작 설정과 다른 페이스에는 영향을 주지 않습니다.</string>
     <string name="reset_appearance_confirm_button">초기화</string>
     <string name="reset_appearance_done">레이아웃이 기본값으로 초기화됨</string>
-    <string name="setting_reset_all_faces">모든 페이스를 기본값으로 초기화</string>
-    <string name="setting_reset_all_faces_description">모든 기본 제공 페이스의 모양을 원래 기본값으로 복원합니다</string>
-    <string name="reset_all_faces_confirm_title">모든 페이스를 초기화할까요?</string>
-    <string name="reset_all_faces_confirm_message">모든 기본 제공 페이스의 모양이 원래 기본값으로 돌아가고 활성 사용자 지정 테마는 꺼집니다. 저장된 사용자 지정 테마, 동작 설정 및 선택한 페이스는 유지됩니다.</string>
-    <string name="reset_all_faces_confirm_button">모두 초기화</string>
     <string name="reset_all_faces_done">모든 페이스가 기본값으로 초기화됨</string>
     <string name="face_reset_migration_title">시계 모양 업데이트</string>
     <string name="setting_player_shading_color">음영 색상</string>
@@ -445,15 +421,10 @@
     <string name="setting_rotary_deadzone">로터리 데드존</string>
     <string name="setting_rotary_deadzone_description">볼륨이나 탐색 변경을 적용하기 전에 필요한 최소 크라운 움직임입니다. 실수로 조정되는 것을 방지합니다. 현재 <![CDATA[<b>%1$s</b>]]>입니다.</string>
 
-    <string name="category_wear_experience">Wear 경험</string>
     <string name="setting_swipe_gestures_hint">스와이프 제스처</string>
     <string name="setting_swipe_gestures_hint_description">위/아래/왼쪽 스와이프에 각각 원하는 동작을 지정할 수 있습니다. 여기를 탭해 음악 재생 중 또는 재생 없음 상태의 동작을 설정하세요. 오른쪽 스와이프는 앱 종료용으로 예약됩니다.</string>
     <string name="setting_screen_buttons_hint">미니 버튼</string>
     <string name="setting_screen_buttons_hint_description">최대 3개의 버튼을 표시할 수 있으며 각각 탭과 길게 누르기 동작을 지정할 수 있습니다. 여기를 탭해 음악 재생 중 또는 재생 없음 상태의 동작을 설정하세요.</string>
-    <string name="dev_screen_buttons_offset">미니 버튼 위치</string>
-    <string name="dev_screen_buttons_offset_description">시계 화면 하단과 미니 버튼 사이의 권장 거리(dp, 기본값 42)입니다. 긴 제목을 피하도록 버튼 행이 자동으로 위치를 조정합니다.</string>
-    <string name="setting_screen_buttons_tilt">버튼 기울기</string>
-    <string name="setting_screen_buttons_tilt_description">사이드 버튼이 화면 곡선을 따르는 정도입니다. 0 = 직선 행, 100 = 아이콘이 기울어진 완전한 호입니다.</string>
     <string name="setting_screen_buttons_bg">미니 버튼 배경</string>
     <string name="setting_screen_buttons_opacity">미니 버튼 불투명도</string>
     <string name="setting_screen_buttons_opacity_description">전체 미니 버튼 그룹의 불투명도(0~100%%)입니다. 현재 <![CDATA[<b>%1$s%%</b>]]>입니다.</string>
@@ -468,8 +439,6 @@
     <string name="quick_panel_default_shuffle">셔플</string>
     <string name="quick_panel_default_repeat">반복</string>
     <string name="quick_panel_default_up_next">다음 항목</string>
-    <string name="setting_wear_center_long_press_queue">가운데를 길게 눌러 대기열 열기</string>
-    <string name="setting_wear_center_long_press_queue_description">현재 재생 중 화면 가운데를 길게 눌러 재생 대기열을 엽니다.</string>
     <string name="setting_wear_center_long_press">가운데 길게 누르기</string>
     <string-array name="wear_center_long_press_entries">
         <item>시계 화면 변경</item>
@@ -512,16 +481,9 @@
     <string name="wear_screen_theme_minimal_description">모든 동작을 표시하고 사용할 수 있는 상태를 유지하면서 컨트롤을 더 작고 차분하게 만듭니다.</string>
     <string name="wear_screen_theme_compact">컴팩트</string>
     <string name="wear_screen_theme_compact_description">동작을 변경하지 않고 더 촘촘한 컨트롤 표현을 사용합니다.</string>
-    <string name="wear_screen_theme_cinema">시네마</string>
-    <string name="wear_screen_theme_cinema_description">앨범 아트는 변경하지 않고 컨트롤만 부드럽게 표현합니다.</string>
-    <string name="wear_screen_theme_vivid">비비드</string>
-    <string name="wear_screen_theme_vivid_description">더 크고 눈에 띄는 컨트롤을 사용합니다.</string>
     <string name="wear_screen_theme_contrast">고대비</string>
     <string name="wear_screen_theme_contrast_description">더 쉽게 읽을 수 있도록 더 큰 컨트롤을 사용합니다.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">작고 약간 어두운 컨트롤을 사용합니다. 배경 자체는 어둡게 하지 않으므로 필요하면 배경 설정을 사용하세요.</string>
     <string name="wear_screen_theme_hidden">숨김</string>
-    <string name="wear_screen_theme_hidden_description">모든 컨트롤 아이콘을 완전히 숨깁니다. 터치 영역은 활성 상태로 유지되며 모든 기능을 사용할 수 있습니다.</string>
     <string name="setting_wear_font">서체</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">앱 기본 서체입니다.</string>
@@ -565,12 +527,9 @@
     <string name="wear_font_condensed_medium_description">더 강한 획과 뛰어난 가독성을 갖춘 좁은 글꼴 계열입니다.</string>
     <string name="wear_font_cursive">필기체</string>
     <string name="wear_font_cursive_description">장식적인 스크립트 서체입니다.</string>
-    <string name="setting_wear_dynamic_accent">워치에서 동적 강조색</string>
-    <string name="setting_wear_dynamic_accent_description">앨범 기반 워치 색상을 현재 커버 아트에 맞춥니다. 끄면 앨범 색상 옵션은 고정 테마 강조색을 사용합니다.</string>
     <string name="setting_wear_album_art_fade">앨범 아트 페이드 전환</string>
     <string name="setting_wear_album_art_fade_description">트랙이 바뀔 때 앨범 아트를 부드럽게 페이드 전환합니다.</string>
     <string name="setting_wear_title_text_mode">제목 텍스트 동작</string>
-    <string name="setting_wear_title_text_mode_description">현재 재생 제목이 맞지 않을 때의 동작을 설정합니다. 자동은 축소, 줄바꿈, 스크롤을 조합하고 다른 옵션은 한 가지 동작만 사용합니다.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>자동(축소 후 줄바꿈 후 스크롤)</item>
         <item>스크롤(마키)</item>
@@ -595,14 +554,10 @@
     <string name="setting_wear_artist_color">아티스트 텍스트 색상</string>
     <string name="setting_wear_artist_custom_color">아티스트 사용자 지정 색상</string>
     <string name="setting_wear_artist_custom_color_description">일반 처리에 사용할 아티스트 색상을 선택합니다</string>
-    <string name="setting_wear_artist_desaturated">채도를 낮춘 아티스트 색상</string>
-    <string name="setting_wear_artist_desaturated_description">앨범 기반 아티스트 텍스트 색상을 부드럽게 합니다. \"아티스트 텍스트 색상\"이 앨범 색상으로 설정된 경우에만 적용됩니다</string>
 
     <string name="setting_wear_progress_color">진행률 표시줄 색상</string>
     <string name="setting_wear_progress_custom_color">진행률 표시줄 사용자 지정 색상</string>
     <string name="setting_wear_progress_custom_color_description">일반 처리에 사용할 진행률 및 탐색 색상을 선택합니다</string>
-    <string name="setting_wear_progress_desaturated">채도를 낮춘 진행률 표시줄 색상</string>
-    <string name="setting_wear_progress_desaturated_description">앨범 기반 진행률 표시줄 색상을 부드럽게 합니다. \"진행률 표시줄 색상\"이 앨범 색상으로 설정된 경우에만 적용됩니다</string>
 
     <string name="setting_wear_volume_color">볼륨 표시줄 색상</string>
     <string name="setting_wear_volume_custom_color">볼륨 사용자 지정 색상</string>
@@ -618,16 +573,6 @@
     <string name="setting_wear_queue_custom_color_description">일반 처리에 사용할 대기열 색상을 선택합니다</string>
     <string name="setting_wear_shading_custom_color_description">셰이딩 그라데이션에 색조를 입힐 색상을 선택합니다</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>뉴트럴(고정 테마 색상)</item>
-        <item>앨범 색상</item>
-        <item>사용자 지정 색상</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>클래식</item>
@@ -875,7 +820,6 @@
     <string name="setting_wear_aod_show_track_info">항상 켜짐 디스플레이의 트랙 정보</string>
     <string name="setting_wear_aod_show_track_info_description">주변 모드에서 트랙 제목과 아티스트를 표시합니다</string>
 
-    <string name="category_overlays_queue">오버레이 및 대기열</string>
     <string name="category_wf_panel_shared">공유 패널 모양</string>
     <string name="category_wf_panel_volume">볼륨 패널</string>
     <string name="category_wf_panel_seek">진행률 및 탐색 패널</string>
@@ -898,13 +842,10 @@
     <string name="setting_wear_quick_panel_source_description">설정한 버튼 또는 현재 재생 중인 앱이 제공하는 동작을 선택합니다.</string>
     <string name="quick_panel_open_note_title">패널 열기</string>
     <string name="quick_panel_open_note_description">현재 재생 화면 중앙을 두 번 탭하면 워치에서 빠른 동작 패널이 열립니다.</string>
-    <string name="preview_current_app_action">현재 앱 동작</string>
-    <string name="preview_notification_controls">미디어 알림의 아이콘</string>
     <string name="setting_wear_queue_style">대기열 스타일</string>
     <string name="setting_wear_quick_panel_shortcut_cover">바로가기 커버를 배경으로 사용</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">대기열 스타일이 커버 변형일 때 가져온 바로가기 커버(트랙, 재생목록, 아티스트 등)가 있는 빠른 패널 동작 행도 다음 곡처럼 해당 아트로 캡슐을 채웁니다. 가져온 커버가 없는 바로가기(일반 앱 아이콘)는 영향을 받지 않습니다.</string>
     <string name="setting_wear_list_row_size">목록 알약 크기</string>
-    <string name="setting_wear_list_row_size_description">대기열, 메뉴 및 빠른 패널의 전체 너비 행 높이입니다.</string>
     <string name="setting_wear_progress_gradient">팔레트를 링에 혼합</string>
     <string name="setting_wear_progress_gradient_description">다중 색조 색상 처리(보색, 삼각, 유사색, 듀오톤)에서는 단색 링이 세 가지 색상을 모두 거치며 페이드됩니다. 다른 곳에서는 앨범 팔레트를 유지하면서 링만 단색으로 하려면 끄세요.</string>
     <string name="setting_wear_progress_style">진행률 링 스타일</string>
@@ -971,7 +912,6 @@
     <string name="setting_wear_artist_color_modifier">아티스트 톤</string>
     <string name="setting_wear_clock_color_modifier">시계 톤</string>
     <string name="wear_color_modifier_follow">워치 톤 따르기</string>
-    <string name="setting_wear_color_modifier_description">팔레트 생성 방식을 바꾸지 않고 전체 팔레트를 조정합니다. 모든 색상 처리에서 작동합니다</string>
     <string name="setting_wear_color_hue_shift">색상 이동</string>
     <string name="setting_wear_color_hue_shift_description">앨범 팔레트를 색상환에서 도 단위(0~359)로 회전합니다. 모든 처리 방식은 기본 색상을 앨범 고유 색조에 유지하므로 이 설정으로 변화를 줍니다. 0은 앨범 색상을 그대로 사용하며, 고정된 일반 색상은 이동하지 않습니다.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1323,12 +1263,10 @@
 
     <string name="setting_wear_idle_auto_open">재생 중인 항목이 없을 때 열기</string>
     <string name="setting_wear_idle_auto_open_description">음악이 재생되지 않을 때 워치 앱을 열면 이 화면으로 바로 이동합니다.</string>
-    <string name="wear_idle_action_resume">마지막 앱 다시 시작</string>
     <string name="wear_idle_action_shortcuts">재생목록 바로가기</string>
     <string name="wear_idle_action_menu">동작 메뉴</string>
     <string name="wear_idle_action_search">검색</string>
     <string name="wear_idle_action_queue">최근 재생</string>
-    <string name="wear_idle_action_none">버튼 없음</string>
     <string name="wear_idle_auto_open_none">플레이어에 머무르기</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1805,9 +1743,7 @@
 
 
     <string name="setting_screen_buttons_curve">미니 버튼 곡률</string>
-    <string name="setting_screen_buttons_curve_description">미니 버튼의 곡률 스타일을 선택합니다: 평면, 아크, 부드러움, 곡선.</string>
     <string name="setting_screen_buttons_shape">미니 버튼 모양</string>
-    <string name="setting_screen_buttons_shape_description">미니 버튼의 모양과 레이아웃 형식을 선택합니다.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>알약형(기본)</item>
         <item>원</item>
@@ -1909,16 +1845,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>중립</item>
-        <item>앨범 색상</item>
-        <item>사용자 지정 색상</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>전체 커버</item>
@@ -2094,9 +2020,6 @@
     <string name="setting_enable_notifications_description">이 기능을 사용하려면 알림을 관리하는 다른 앱(Vibration Center for Wear)이 필요합니다.\n\nVibration Center가 워치를 진동시킬 때마다 Svartifoss가 알림 텍스트 팝업을 표시하여 Svartifoss를 벗어나지 않고도 빠르게 알림을 확인할 수 있습니다.</string>
     <string name="setting_notification_timeout">알림 팝업 시간 제한</string>
     <string name="setting_notification_timeout_description">알림 팝업은 <![CDATA[<b>%1$s초</b>]]> 후 자동으로 닫힙니다. 자동 닫기를 비활성화하려면 0을 입력하세요.</string>
-    <string name="app_required">필수 앱</string>
-    <string name="vibration_center_required_description">이 기능을 사용하려면 다른 무료 앱인 Vibration Center for Wear를 설치해야 합니다.</string>
-    <string name="open_play_store">Play 스토어 열기</string>
     <string name="error_no_notification_service_support">죄송합니다. 이 기기는 알림 서비스를 지원하지 않는 것 같습니다</string>
     <string name="setting_always_select_center_action">항상 가운데 동작 선택</string>
     <string name="setting_always_select_center_action_description">활성화하면 동작 목록을 탭할 때 실제로 탭한 옵션과 관계없이 항상 가운데(강조된) 옵션이 선택됩니다.</string>
@@ -2129,7 +2052,6 @@
     <string name="color_picker_recent">최근 사용</string>
     <string name="color_picker_copied">색상 코드를 복사했습니다</string>
     <string name="color_picker_default">기본값</string>
-    <string name="color_picker_invalid">잘못된 색상 코드</string>
     <string name="color_picker_current">현재: %s</string>
 
     <string name="drawer_version_format">버전 %1$s</string>
@@ -2172,13 +2094,11 @@
     <plurals name="watch_streaming_shortcuts_summary">
         <item quantity="other">저장된 바로가기 %1$d개 · 빠른 작업 및 시계 메뉴에서 사용 가능</item>
     </plurals>
-    <string name="category_music_apps">음악 앱 및 서비스</string>
     <string name="category_apps_content">가사 및 메타데이터</string>
     <string name="category_streaming_services">스트리밍 바로가기</string>
     <string name="category_queue_artwork">대기열 아트워크</string>
     <string name="category_system_access">Android 접근 권한 및 알림</string>
     <string name="setting_apps_integrations">지원되는 음악 서비스</string>
-    <string name="setting_apps_integrations_description">링크는 YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music 및 SoundCloud에서 작동합니다. 계정 접근은 필요하지 않습니다.</string>
     <string name="setting_apps_integrations_none">지원되는 앱이 감지되지 않았습니다. 바로가기는 브라우저나 다른 호환 앱에서 계속 열 수 있습니다.</string>
     <string name="setting_apps_integrations_installed">%2$d개 중 %1$d개 감지: %3$s</string>
     <string name="setting_streaming_open_mode">스트리밍 링크를 열 앱</string>
@@ -2596,7 +2516,6 @@
     <string name="background_editor_reset_layers">재설정</string>
     <string name="background_editor_empty">레이어가 없습니다. 아트워크만 표시됩니다.</string>
     <string name="background_editor_note">이 목록의 맨 위 레이어는 다른 모든 요소 위에 그려지고, 맨 아래 레이어는 아트워크에 가장 가깝게 배치됩니다.</string>
-    <string name="background_editor_full">최대 %1$d개의 레이어를 쌓을 수 있습니다.</string>
     <string name="background_layer_kind_wash">배경</string>
     <string name="background_layer_kind_shade">음영</string>
     <string name="background_layer_kind_floor">강조색 바닥</string>
@@ -2607,7 +2526,6 @@
     <string name="background_layer_style_title">%1$s 레이어</string>
     <string name="background_layer_opacity">강도</string>
     <string name="background_layer_color">색상</string>
-    <string name="background_layer_custom_color">색상 선택</string>
     <string name="background_layer_duplicate">복제</string>
     <string name="background_layer_remove">삭제</string>
     <string name="background_layer_color_default">기본값</string>
@@ -3026,7 +2944,6 @@
     <string name="user_font_error_too_large">해당 파일의 크기는 %1$s입니다. 시계로 빠르게 전송하려면 글꼴이 %2$s보다 작아야 합니다.</string>
     <string name="user_font_error_not_a_font">해당 파일은 이 휴대전화가 읽을 수 있는 글꼴이 아닙니다. TrueType 및 OpenType(.ttf, .otf)은 지원되지만 웹 글꼴(.woff, .woff2)은 지원되지 않습니다.</string>
     <string name="user_font_error_unreadable">해당 파일을 읽을 수 없습니다. 다시 선택하거나 먼저 이 휴대전화에 복사해 보세요.</string>
-    <string name="user_font_not_shareable">내 글꼴을 사용하는 테마는 이 휴대전화에만 유지됩니다</string>
     <string name="setting_custom_album_art_image">사용할 사진</string>
     <string name="setting_custom_album_art_folder">그림을 가져올 폴더</string>
     <string name="setting_custom_album_art_none">아직 선택하지 않음 — 탭하여 선택</string>
@@ -3034,7 +2951,6 @@
     <string name="custom_album_art_image_set">이제 해당 사진이 플레이어 뒤에 표시됩니다.</string>
     <string name="custom_album_art_folder_set">해당 폴더의 사진이 각 트랙마다 하나씩 그려집니다.</string>
     <string name="custom_album_art_error">열 수 없습니다. 다시 선택하거나 이 휴대전화 자체 저장공간에 있는 항목을 선택하세요.</string>
-    <string name="custom_album_art_not_shareable">내 사진을 사용하는 테마는 이 휴대전화에만 유지됩니다</string>
     <string name="setting_wear_text_block_align">텍스트 정렬</string>
     <string name="setting_wear_text_block_align_description">트랙 텍스트가 어느 가장자리에 맞춰지는지 설정합니다. 페이스 따르기는 각 페이스에 설계된 정렬을 유지합니다.</string>
     <string name="setting_wear_text_block_position">텍스트 위치</string>
@@ -3135,7 +3051,6 @@
         <item quantity="one">%1$d 서비스는 선택된 앱을 사용합니다.</item>
         <item quantity="other">%1$d 서비스는 선택된 앱을 사용합니다.</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">링크를 열 수 있는 앱과 설치된 미디어 플레이어가 표시됩니다.</string>
     <string name="streaming_route_automatic">자동(감지된 앱)</string>
     <string name="action_symfonium_start">Symfonium에서 미디어 시작</string>
     <string name="action_symfonium_start_named">Symfonium에서 시작: %1$s</string>

@@ -56,7 +56,6 @@
     <string name="controls_state_playing">正在播放音乐</string>
     <string name="controls_state_stopped">无播放</string>
 
-    <string name="watch_live_preview">手表实时预览</string>
     <string name="watch_preview_description">所选手表界面的实时预览。更改会先在这里显示，然后你再到手表上尝试。</string>
     <string name="watch_section_style">播放器</string>
     <string name="watch_section_style_description">选择播放器布局以及标题、时间和进度的显示方式。</string>
@@ -137,8 +136,6 @@
     <string name="action_volume_up">调高音量</string>
     <string name="volume_down">调低音量</string>
     <string name="group_volume_controls">音量控制</string>
-    <string name="no_watch_detected">未检测到手表</string>
-    <string name="connection_instructions">在手表上打开 Svartifoss 以开始连接</string>
     <string name="playing_controls">播放时的控制</string>
     <string name="stopped_controls">无播放时的控制</string>
     <string name="actions_menu">操作菜单</string>
@@ -220,7 +217,6 @@
     <string name="swap_action">交换操作</string>
     <string name="open_actions_menu">打开操作菜单</string>
     <string name="open_playlist_menu">显示当前播放列表</string>
-    <string name="misc_settings">其他设置</string>
 
     <string name="category_backup">备份</string>
     <string name="export_config">导出配置</string>
@@ -235,8 +231,6 @@
     <string name="action_restart_now">立即重启</string>
 
     <string name="category_about">关于</string>
-    <string name="category_music_screen">音乐屏幕</string>
-    <string name="category_watch_screen">手表屏幕</string>
     <string name="category_mini_buttons">迷你按钮</string>
     <string name="category_screen_face">播放器外观</string>
     <string name="category_album_background">专辑背景</string>
@@ -254,7 +248,6 @@
     <string name="preview_verse_previous">上一句</string>
     <string name="preview_verse_current">正在播放的这句</string>
     <string name="preview_verse_next">以及下一句</string>
-    <string name="category_gestures">手势和输入</string>
     <string name="setting_overlay_blur_radius">叠加层模糊</string>
     <string name="setting_overlay_blur_radius_description">音量/快进环和快捷操作面板背后磨砂背景的模糊强度（像素）——独立于专辑封面背景的模糊</string>
     <string name="category_action_list">操作列表</string>
@@ -278,7 +271,6 @@
     <string name="setting_always_show_time_on_description">当前时间将始终显示。顶部操作图标将不可见（会被时钟取代），但操作仍会正常运行。</string>
     <string name="notification_action_stop">停止</string>
     <string name="notification_action_force_stop">强制停止</string>
-    <string name="notification_action_themes">主题</string>
     <string name="notification_up_next">下一曲目：%1$s</string>
     <string name="error_notification_access">无通知访问权限。请检查手机。</string>
     <string name="error_notifications">错误通知</string>
@@ -292,13 +284,10 @@
     <string name="no_watch_app_title">在你的手表上安装 Svartifoss</string>
     <string name="no_watch_app_description">Svartifoss 未能在你配对的 Wear OS 手表上找到其手表应用。手机和手表应用需要协同工作——没有手表应用，从手腕控制播放将无法实现。\n\nGoogle Play 会自动安装手表应用，这可能需要几分钟。如果还没有出现，请点按下方在手表的 Play 商店中打开 Svartifoss。</string>
     <string name="no_watch_app_button">在手表上打开</string>
-    <string name="required_permission">所需权限</string>
     <string name="setting_pause_on_swipe_exit">滑动退出时暂停播放</string>
     <string name="setting_pause_on_swipe_exit_description">当你通过向左滑动手势在手表上退出 Svartifoss 时，自动暂停任何正在进行的播放。\n\n通过电源键退出不受影响，且永远不会自动暂停。</string>
     <string name="setting_rotating_crown_off_period">屏幕点亮后旋转输入的延迟</string>
     <string name="setting_rotating_crown_off_period_description">旋转输入（例如旋转表冠）在某些设备上可能过于灵敏。为防止意外改变音量，屏幕点亮后旋转输入将被禁用 <![CDATA[<b>%1$s 毫秒</b>]]>。</string>
-    <string name="setting_rotary_seek">用旋转表冠快进</string>
-    <string name="setting_rotary_seek_description">启用后，旋转表冠会在当前曲目中拖动进度，而不是改变音量。仍可使用屏幕按钮或物理按键调节音量。</string>
     <string name="setting_rotating_sensitivity">旋转输入灵敏度</string>
     <string name="setting_rotating_sensitivity_description">旋转输入的灵敏度。数值越大，表示以相同方式转动旋转表冠时音量增加得越多。当前设置为 <![CDATA[<b>%1$s%%</b>]]>。</string>
     <string name="setting_disable_ambient_physical_double_click">在环境模式下禁用物理按键双击</string>
@@ -306,7 +295,6 @@
     <string name="setting_haptic_feedback">触觉反馈</string>
     <string name="setting_haptic_feedback_description">按下按键时使手表振动。</string>
     <string name="setting_auto_start">自动打开 Svartifoss</string>
-    <string name="setting_auto_start_description">当手机上开始播放音乐时，自动在手表上打开 Svartifoss。</string>
     <string name="setting_auto_start_apps_blacklist">自动启动的应用</string>
     <string name="setting_auto_start_apps_blacklist_description">可以自动启动 Svartifoss 的媒体应用列表</string>
     <string name="setting_dim_album_art">播放器阴影</string>
@@ -315,8 +303,6 @@
     <string name="setting_album_art_style_description">选择手表上正在播放背景的外观。</string>
     <string name="setting_album_art_blur_radius">模糊强度</string>
     <string name="setting_album_art_blur_radius_description">当所选背景使用模糊效果时，全屏模糊的强度。当前为 <![CDATA[<b>%1$s 像素</b>]]>。</string>
-    <string name="setting_album_art_dim_strength">昏暗强度</string>
-    <string name="setting_album_art_dim_strength_description">为了文字可读性，专辑封面被压暗的程度。当前为 <![CDATA[<b>%1$s%%</b>]]>。</string>
     <string name="setting_player_shading_style">阴影样式</string>
     <string name="setting_player_shading_intensity">阴影强度</string>
     <string name="setting_player_shading_intensity_description">阴影使背景变暗的程度。100%% 为完全强度；调高以获得更强对比度（最高 150%%）。当前为 <![CDATA[<b>%1$s%%</b>]]>。</string>
@@ -327,11 +313,6 @@
     <string name="reset_appearance_confirm_message">此表盘的外观设置将恢复为默认值。你的行为设置和其他表盘不受影响。</string>
     <string name="reset_appearance_confirm_button">重置</string>
     <string name="reset_appearance_done">布局已重置为默认值</string>
-    <string name="setting_reset_all_faces">将所有表盘重置为默认值</string>
-    <string name="setting_reset_all_faces_description">将每个内置表盘的外观恢复为原始默认值</string>
-    <string name="reset_all_faces_confirm_title">重置所有表盘？</string>
-    <string name="reset_all_faces_confirm_message">每个内置表盘的外观都将恢复为原始默认值，任何活动的自定义主题都会被关闭。你保存的自定义主题、行为设置和所选表盘将保留。</string>
-    <string name="reset_all_faces_confirm_button">全部重置</string>
     <string name="reset_all_faces_done">所有表盘已重置为默认值</string>
     <string name="setting_player_shading_color">阴影颜色</string>
     <string name="setting_wear_shading_custom_color">自定义阴影颜色</string>
@@ -380,15 +361,10 @@
     <string name="setting_rotary_deadzone">旋转死区</string>
     <string name="setting_rotary_deadzone_description">在应用音量或快进变化之前，表冠所需的最小移动量。有助于防止意外调整。当前为 <![CDATA[<b>%1$s</b>]]>。</string>
 
-    <string name="category_wear_experience">Wear 体验</string>
     <string name="setting_swipe_gestures_hint">滑动手势</string>
     <string name="setting_swipe_gestures_hint_description">向上/向下/向左滑动都可以分别打开任意操作。点按此处为「正在播放音乐」或「无播放」进行配置。向右滑动仍保留用于退出应用。</string>
     <string name="setting_screen_buttons_hint">迷你按钮</string>
     <string name="setting_screen_buttons_hint_description">最多三个可见按钮，每个都有点按和长按操作。点按此处为「正在播放音乐」或「无播放」进行配置。</string>
-    <string name="dev_screen_buttons_offset">迷你按钮位置</string>
-    <string name="dev_screen_buttons_offset_description">手表屏幕底部与迷你按钮之间的首选距离（dp，默认为 42）。该行仍会自动调整以避开较长的标题。</string>
-    <string name="setting_screen_buttons_tilt">按钮倾斜度</string>
-    <string name="setting_screen_buttons_tilt_description">侧边按钮跟随屏幕曲率的程度。0 = 直线排列；100 = 完全弧形排列，图标倾斜。</string>
     <string name="setting_screen_buttons_bg">迷你按钮背景</string>
     <string name="setting_screen_buttons_opacity">迷你按钮不透明度</string>
     <string name="setting_screen_buttons_opacity_description">整个迷你按钮组的不透明度（0–100%%）。当前为 <![CDATA[<b>%1$s%%</b>]]>。</string>
@@ -402,8 +378,6 @@
     <string name="quick_panel_default_shuffle">随机播放</string>
     <string name="quick_panel_default_repeat">重复</string>
     <string name="quick_panel_default_up_next">即将播放</string>
-    <string name="setting_wear_center_long_press_queue">长按中央以打开队列</string>
-    <string name="setting_wear_center_long_press_queue_description">长按正在播放屏幕的中央以打开播放队列。</string>
     <string name="setting_wear_screen_face">基础布局</string>
     <string name="setting_wear_screen_face_description">选择此主题使用的结构。已保存的主题可以将此布局与自己的字体、颜色、模糊、阴影、常亮显示和面板组合使用。</string>
     <string name="setting_wear_show_track_title">显示歌曲标题</string>
@@ -431,16 +405,9 @@
     <string name="wear_screen_theme_minimal_description">使用更小巧、更低调的控件，同时保持每个操作可见且可用。</string>
     <string name="wear_screen_theme_compact">紧凑</string>
     <string name="wear_screen_theme_compact_description">在不改变你操作的情况下，使用更紧凑的控件处理方式。</string>
-    <string name="wear_screen_theme_cinema">影院</string>
-    <string name="wear_screen_theme_cinema_description">在不改变封面的情况下柔化控件。</string>
-    <string name="wear_screen_theme_vivid">鲜明</string>
-    <string name="wear_screen_theme_vivid_description">使用更大、更醒目的控件。</string>
     <string name="wear_screen_theme_contrast">高对比度</string>
     <string name="wear_screen_theme_contrast_description">使用更大的控件以便于阅读。</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">使用紧凑、略微调暗的控件。此选项本身不会使背景变暗——请使用背景设置来实现。</string>
     <string name="wear_screen_theme_hidden">隐藏</string>
-    <string name="wear_screen_theme_hidden_description">完全隐藏所有控件图标。触摸区域仍保持活动并完全可用。</string>
     <string name="setting_wear_font">字体</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">应用的默认字体。</string>
@@ -482,12 +449,9 @@
     <string name="wear_font_condensed_medium_description">笔画更粗、可读性极佳的窄体字体系列。</string>
     <string name="wear_font_cursive">草书体</string>
     <string name="wear_font_cursive_description">装饰性手写字体。</string>
-    <string name="setting_wear_dynamic_accent">手表上的动态强调色</string>
-    <string name="setting_wear_dynamic_accent_description">使基于专辑的手表颜色适配当前封面。关闭时，「专辑」颜色选项将使用静态主题强调色。</string>
     <string name="setting_wear_album_art_fade">专辑封面渐隐过渡</string>
     <string name="setting_wear_album_art_fade_description">曲目更换时平滑渐隐专辑封面。</string>
     <string name="setting_wear_title_text_mode">标题文字行为</string>
-    <string name="setting_wear_title_text_mode_description">正在播放标题在放不下时的行为方式：自动模式结合了缩小、换行和滚动；其他选项则将某一种行为设为唯一模式。</string>
     <string-array name="wear_title_text_mode_entries">
         <item>自动（先缩小，再换行，再滚动）</item>
         <item>滚动（跑马灯）</item>
@@ -512,14 +476,10 @@
     <string name="setting_wear_artist_color">艺术家文字颜色</string>
     <string name="setting_wear_artist_custom_color">艺术家自定义颜色</string>
     <string name="setting_wear_artist_custom_color_description">选择在「普通」处理方式下使用的艺术家颜色</string>
-    <string name="setting_wear_artist_desaturated">艺术家去饱和颜色</string>
-    <string name="setting_wear_artist_desaturated_description">柔化基于专辑的艺术家文字颜色——仅当「艺术家文字颜色」设为「专辑颜色」时生效</string>
 
     <string name="setting_wear_progress_color">进度条颜色</string>
     <string name="setting_wear_progress_custom_color">进度条自定义颜色</string>
     <string name="setting_wear_progress_custom_color_description">选择在「普通」处理方式下使用的进度和快进颜色</string>
-    <string name="setting_wear_progress_desaturated">进度条去饱和颜色</string>
-    <string name="setting_wear_progress_desaturated_description">柔化基于专辑的进度条颜色——仅当「进度条颜色」设为「专辑颜色」时生效</string>
 
     <string name="setting_wear_volume_color">音量条颜色</string>
     <string name="setting_wear_volume_custom_color">音量自定义颜色</string>
@@ -535,16 +495,6 @@
     <string name="setting_wear_queue_custom_color_description">选择在「普通」处理方式下使用的队列颜色</string>
     <string name="setting_wear_shading_custom_color_description">选择为阴影渐变着色的颜色</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>中性（静态主题颜色）</item>
-        <item>专辑颜色</item>
-        <item>自定义颜色</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
@@ -792,7 +742,6 @@
     <string name="setting_wear_aod_show_track_info">常亮显示屏上的曲目信息</string>
     <string name="setting_wear_aod_show_track_info_description">在环境模式下显示曲目标题和艺术家</string>
 
-    <string name="category_overlays_queue">叠加层和队列</string>
     <string name="setting_wear_overlay_backdrop_style">面板背景</string>
     <string name="wear_backdrop_shared">跟随共享面板背景</string>
     <string name="setting_wear_volume_backdrop_style">音量背景</string>
@@ -808,13 +757,10 @@
     <string name="setting_wear_quick_panel_source_description">选择你配置的按钮，或由当前播放应用提供的操作。</string>
     <string name="quick_panel_open_note_title">打开面板</string>
     <string name="quick_panel_open_note_description">双击正在播放屏幕的中央，以在手表上打开快捷操作面板。</string>
-    <string name="preview_current_app_action">当前应用操作</string>
-    <string name="preview_notification_controls">来自媒体通知的图标</string>
     <string name="setting_wear_queue_style">队列样式</string>
     <string name="setting_wear_quick_panel_shortcut_cover">使用快捷方式封面作为背景</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">当「队列样式」为封面变体时，带有已获取快捷方式封面（曲目、播放列表、艺术家……）的快捷面板操作行也会用该图像填充其胶囊，就像「即将播放」一样。没有获取到封面的快捷方式（仅显示普通应用图标）不受影响。</string>
     <string name="setting_wear_list_row_size">列表胶囊大小</string>
-    <string name="setting_wear_list_row_size_description">队列、菜单和快捷面板中全宽行的高度。</string>
     <string name="setting_wear_progress_style">进度环样式</string>
     <string name="setting_wear_seek_style">快进和音量显示样式</string>
     <string name="setting_wear_seek_layout">快进面板布局</string>
@@ -1172,9 +1118,7 @@
     </string-array>
 
     <string name="setting_screen_buttons_curve">迷你按钮弧度</string>
-    <string name="setting_screen_buttons_curve_description">选择迷你按钮的弧度样式：平直、弧形、柔和、弯曲。</string>
     <string name="setting_screen_buttons_shape">迷你按钮形状</string>
-    <string name="setting_screen_buttons_shape_description">选择迷你按钮的形状和布局格式。</string>
     <string-array name="screen_buttons_shape_entries">
         <item>胶囊（默认）</item>
         <item>圆形</item>
@@ -1276,16 +1220,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>中性</item>
-        <item>专辑颜色</item>
-        <item>自定义颜色</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>完整封面</item>
@@ -1349,9 +1283,6 @@
     <string name="setting_enable_notifications_description">此功能需要另一个应用来管理通知（Vibration Center for Wear）。\n\n每当 Vibration Center 使手表振动时，Svartifoss 会显示该通知文本的弹窗，让你无需离开 Svartifoss 即可快速查看通知。</string>
     <string name="setting_notification_timeout">通知弹窗超时</string>
     <string name="setting_notification_timeout_description">通知弹窗将在 <![CDATA[<b>%1$s 秒</b>]]> 后自动关闭。输入 0 可禁用自动关闭。</string>
-    <string name="app_required">需要应用</string>
-    <string name="vibration_center_required_description">要使用此功能，你需要安装另一个（免费）应用：Vibration Center for Wear。</string>
-    <string name="open_play_store">打开 Play 商店</string>
     <string name="error_no_notification_service_support">很抱歉，你的设备似乎不支持通知服务</string>
     <string name="setting_always_select_center_action">始终选择中央操作</string>
     <string name="setting_always_select_center_action_description">启用后，无论你点按操作列表中的哪个选项，都会始终选中中央（高亮）的选项。</string>
@@ -1384,7 +1315,6 @@
     <string name="color_picker_recent">最近使用</string>
     <string name="color_picker_copied">已复制颜色代码</string>
     <string name="color_picker_default">默认</string>
-    <string name="color_picker_invalid">颜色代码无效</string>
     <string name="color_picker_current">当前：%s</string>
 
     <string name="drawer_version_format">版本 %1$s</string>
@@ -1420,9 +1350,7 @@
     <plurals name="watch_streaming_shortcuts_summary">
         <item quantity="other">%1$d 个已保存的快捷方式 · 可在快捷操作和手表菜单中使用</item>
     </plurals>
-    <string name="category_music_apps">音乐应用和服务</string>
     <string name="setting_apps_integrations">支持的音乐服务</string>
-    <string name="setting_apps_integrations_description">链接适用于 YouTube Music、Spotify、Deezer、TIDAL、Apple Music、Amazon Music 和 SoundCloud。无需访问账户。</string>
     <string name="setting_apps_integrations_none">未检测到受支持的应用。快捷方式仍可以在浏览器或其他兼容应用中打开。</string>
     <string name="setting_apps_integrations_installed">已检测到 %1$d / %2$d 个：%3$s</string>
     <string name="setting_streaming_open_mode">使用以下方式打开流媒体链接</string>
@@ -1615,7 +1543,6 @@
     <string name="setting_wear_artist_color_modifier">艺术家色调</string>
     <string name="setting_wear_clock_color_modifier">时钟色调</string>
     <string name="wear_color_modifier_follow">跟随手表色调</string>
-    <string name="setting_wear_color_modifier_description">调整整个调色板而不改变其推导方式——适用于每种颜色处理方式</string>
     <string name="setting_wear_flex_axes_hint">这些选项专门用于微调 Google Sans Flex——请先在上方选择它才能使用。上方的标题与艺术家字重/斜体已经设置了该字体自身的字重（wght）与倾斜（slnt）轴；下方四个控件则作用于整个表盘。</string>
     <string name="setting_wear_font_all_screens">到处使用此字体</string>
     <string name="setting_wear_font_all_screens_description">将所选字体应用于菜单、队列和快捷操作，而不仅是播放器。展示体和手写字体在列表中可能更难阅读。</string>
@@ -1682,9 +1609,7 @@
     <string name="wear_font_space_grotesk">Space Grotesk</string>
     <string name="wear_font_space_grotesk_description">带有独特细节的技术几何无衬线字体</string>
     <string name="wear_idle_action_menu">操作菜单</string>
-    <string name="wear_idle_action_none">无按钮</string>
     <string name="wear_idle_action_queue">最近播放</string>
-    <string name="wear_idle_action_resume">恢复上次的应用</string>
     <string name="wear_idle_action_search">搜索</string>
     <string name="wear_idle_action_shortcuts">播放列表快捷方式</string>
     <string name="wear_idle_auto_open_none">停留在播放器</string>
@@ -2320,10 +2245,6 @@
     <string name="setting_metadata_lookup">在线查找曲目详情</string>
     <string name="setting_metadata_lookup_description">从 MusicBrainz（一个免费的公共数据库）补充播放应用未发布的信息——ISRC、唱片公司、发行日期。默认关闭。「元数据」表盘即使不开启也能正常使用；这只是增加更多行。除非你开启此项并选择该表盘，否则不会发送任何内容，届时也只会发送曲目名称和艺术家。</string>
     <!-- Information architecture and navigation -->
-    <string name="watch_overview_description">选择要自定义的内容。预览和已保存的主题在每个区域中都会保持启用。</string>
-    <string name="watch_back_to_overview">返回手表区域</string>
-    <string name="settings_overview_description">选择一个区域。相关选项会集中显示，搜索仍可将你直接带到任意设置。</string>
-    <string name="settings_back_to_overview">返回设置区域</string>
     <string name="action_search_hint">搜索此列表</string>
     <string name="action_search_empty">没有与此搜索匹配的操作。</string>
     <string name="control_assignment_tap">轻触：%1$s</string>
@@ -2338,7 +2259,6 @@
     <string name="category_watch_navigation">导航与快捷方式</string>
     <string name="category_rotary_input">旋转输入与调节</string>
     <string name="category_watch_feedback">反馈与退出行为</string>
-    <string name="category_watch_display">手表屏幕</string>
     <string name="setting_wear_keep_screen_on">保持屏幕常亮</string>
     <string name="setting_wear_keep_screen_on_description">在打开 Svartifoss 屏幕期间，阻止手表屏幕因无操作而熄灭。放下手腕仍会使手表变暗——那是系统的手势。会消耗更多电量。无论此设置如何，歌词屏幕始终保持常亮。</string>
     <string name="setting_lyrics_enabled">在线查找歌词</string>
@@ -2579,7 +2499,6 @@
     <string name="background_editor_reset_layers">重置</string>
     <string name="background_editor_empty">没有图层。仅显示封面图。</string>
     <string name="background_editor_note">此列表顶部的图层会绘制在其他所有内容之上；底部的图层最靠近封面图。</string>
-    <string name="background_editor_full">最多可以叠加 %1$d 个图层。</string>
     <string name="background_layer_kind_wash">背景</string>
     <string name="background_layer_kind_shade">遮罩</string>
     <string name="background_layer_kind_floor">强调色底层</string>
@@ -2590,7 +2509,6 @@
     <string name="background_layer_style_title">%1$s 图层</string>
     <string name="background_layer_opacity">强度</string>
     <string name="background_layer_color">颜色</string>
-    <string name="background_layer_custom_color">选择颜色</string>
     <string name="background_layer_duplicate">复制</string>
     <string name="background_layer_remove">移除</string>
     <string name="background_layer_color_default">默认</string>
@@ -3009,7 +2927,6 @@
     <string name="user_font_error_too_large">该文件大小为 %1$s。字体必须小于 %2$s，才能快速传输到手表。</string>
     <string name="user_font_error_not_a_font">该文件不是此手机能够读取的字体。支持 TrueType 和 OpenType（.ttf、.otf）；不支持网页字体（.woff、.woff2）。</string>
     <string name="user_font_error_unreadable">无法读取该文件。请尝试重新选择，或先将它复制到此手机。</string>
-    <string name="user_font_not_shareable">使用你自己字体的主题会保留在此手机上</string>
     <string name="setting_custom_album_art_image">要使用的图片</string>
     <string name="setting_custom_album_art_folder">图片来源文件夹</string>
     <string name="setting_custom_album_art_none">尚未选择 — 点按以选择</string>
@@ -3017,7 +2934,6 @@
     <string name="custom_album_art_image_set">该图片现在会显示在播放器后方。</string>
     <string name="custom_album_art_folder_set">该文件夹中的图片会为每首曲目绘制一张。</string>
     <string name="custom_album_art_error">无法打开该内容。请重新选择，或选择此手机自身存储空间中的内容。</string>
-    <string name="custom_album_art_not_shareable">使用你自己图片的主题会保留在此手机上</string>
     <string name="setting_wear_text_block_align">文本对齐</string>
     <string name="setting_wear_text_block_align_description">曲目文本与哪一侧对齐。“跟随表盘”会保留每个表盘设计时设定的对齐方式。</string>
     <string name="setting_wear_text_block_position">文本位置</string>
@@ -3118,7 +3034,6 @@
         <item quantity="one">%1$d 服务使用选定的应用程序</item>
         <item quantity="other">%1$d 服务使用选定的应用程序</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">显示可以打开链接的应用程序以及已安装的媒体播放器。</string>
     <string name="streaming_route_automatic">自动（检测到的应用程序）</string>
     <string name="action_symfonium_start">在 Symfonium 中开始播放媒体</string>
     <string name="action_symfonium_start_named">在 Symfonium 中开始：%1$s</string>

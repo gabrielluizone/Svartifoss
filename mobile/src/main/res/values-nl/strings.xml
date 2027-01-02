@@ -56,7 +56,6 @@
     <string name="controls_state_playing">Muziek speelt af</string>
     <string name="controls_state_stopped">Geen afspelen</string>
 
-    <string name="watch_live_preview">Live voorbeeld van horloge</string>
     <string name="watch_preview_description">Live voorbeeld van het geselecteerde horlogeoppervlak. Wijzigingen verschijnen hier voordat je ze op het horloge probeert.</string>
     <string name="watch_section_style">Speler</string>
     <string name="watch_section_style_description">Kies de spelerindeling en hoe titel, tijd en voortgang zich gedragen.</string>
@@ -137,8 +136,6 @@
     <string name="action_volume_up">Volume verhogen</string>
     <string name="volume_down">Volume verlagen</string>
     <string name="group_volume_controls">Volumebediening</string>
-    <string name="no_watch_detected">Geen horloge gedetecteerd</string>
-    <string name="connection_instructions">Open Svartifoss op het horloge om de verbinding te starten</string>
     <string name="playing_controls">Bediening tijdens afspelen</string>
     <string name="stopped_controls">Bediening zonder afspelen</string>
     <string name="actions_menu">Actiemenu</string>
@@ -221,7 +218,6 @@
     <string name="swap_action">Actie wisselen</string>
     <string name="open_actions_menu">Actiemenu openen</string>
     <string name="open_playlist_menu">Huidige afspeellijst tonen</string>
-    <string name="misc_settings">Overige instellingen</string>
 
     <string name="category_backup">Back-up</string>
     <string name="export_config">Configuratie exporteren</string>
@@ -236,8 +232,6 @@
     <string name="action_restart_now">Nu opnieuw opstarten</string>
 
     <string name="category_about">Over</string>
-    <string name="category_music_screen">Muziekscherm</string>
-    <string name="category_watch_screen">Horlogescherm</string>
     <string name="category_mini_buttons">Miniknoppen</string>
     <string name="category_screen_face">Uiterlijk van speler</string>
     <string name="category_album_background">Albumachtergrond</string>
@@ -255,8 +249,6 @@
     <string name="preview_verse_previous">de vorige regel</string>
     <string name="preview_verse_current">de regel die nu wordt gezongen</string>
     <string name="preview_verse_next">en de regel erna</string>
-    <string name="category_gestures">Gebaren en invoer</string>
-    <string name="category_watch_display">Horlogescherm</string>
     <string name="setting_wear_keep_screen_on">Scherm aan houden</string>
     <string name="setting_wear_keep_screen_on_description">Voorkomt dat het horlogescherm dooft door de inactiviteitstimer terwijl een Svartifoss-scherm open is. Je pols laten zakken dimt het horloge nog steeds — dat gebaar hoort bij het systeem. Verbruikt meer batterij. Het songtekstscherm blijft altijd aan, ongeacht deze instelling.</string>
     <string name="setting_lyrics_enabled">Songtekst online opzoeken</string>
@@ -284,7 +276,6 @@
     <string name="setting_always_show_time_on_description">De huidige tijd wordt altijd getoond. Het bovenste actiepictogram is niet zichtbaar (het wordt vervangen door de klok), maar de actie blijft normaal werken.</string>
     <string name="notification_action_stop">Stoppen</string>
     <string name="notification_action_force_stop">Geforceerd stoppen</string>
-    <string name="notification_action_themes">Thema\'s</string>
     <string name="notification_up_next">Volgende nummer: %1$s</string>
     <string name="error_notification_access">Geen toegang tot meldingen. Controleer de telefoon.</string>
     <string name="error_notifications">Foutmeldingen</string>
@@ -298,13 +289,10 @@
     <string name="no_watch_app_title">Installeer Svartifoss op je horloge</string>
     <string name="no_watch_app_description">Svartifoss kon zijn horloge-app niet vinden op je gekoppelde Wear OS-horloge. De telefoon- en horloge-app werken samen — zonder de horloge-app werkt het bedienen van afspelen vanaf je pols niet.\n\nGoogle Play installeert de horloge-app automatisch — dit kan een paar minuten duren. Als hij niet is verschenen, tik hieronder om Svartifoss te openen in de Play Store op je horloge.</string>
     <string name="no_watch_app_button">Openen op horloge</string>
-    <string name="required_permission">Vereiste toestemming</string>
     <string name="setting_pause_on_swipe_exit">Afspelen pauzeren bij afsluiten via vegen</string>
     <string name="setting_pause_on_swipe_exit_description">Pauzeert automatisch alles wat afspeelt wanneer je Svartifoss op het horloge verlaat via het naar-links-vegen-gebaar.\n\nAfsluiten via de aan/uit-knop wordt hier niet door beïnvloed en pauzeert nooit automatisch.</string>
     <string name="setting_rotating_crown_off_period">Vertraging draaiende invoer na scherm-aan</string>
     <string name="setting_rotating_crown_off_period_description">Draaiende invoer (bijvoorbeeld draaikronen) kan te gevoelig zijn op sommige apparaten. Om per ongeluk het volume te veranderen te voorkomen, wordt draaiende invoer uitgeschakeld gedurende <![CDATA[<b>%1$s milliseconden</b>]]> nadat je het scherm aanzet.</string>
-    <string name="setting_rotary_seek">Zoeken met draaikroon</string>
-    <string name="setting_rotary_seek_description">Wanneer ingeschakeld, spoelt het draaien van de kroon door het huidige nummer in plaats van het volume te veranderen. Het volume kan nog steeds worden aangepast met knoppen op het scherm of fysieke knoppen.</string>
     <string name="setting_rotating_sensitivity">Gevoeligheid draaiende invoer</string>
     <string name="setting_rotating_sensitivity_description">Gevoeligheid van draaiende invoer. Een hoger getal betekent dat het bewegen van de draaikroon op dezelfde manier het volume meer verhoogt. Momenteel ingesteld op <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_disable_ambient_physical_double_click">Dubbelklikken fysieke knop in ambient uitschakelen</string>
@@ -312,7 +300,6 @@
     <string name="setting_haptic_feedback">Haptische feedback</string>
     <string name="setting_haptic_feedback_description">Het horloge laten trillen bij het indrukken van knoppen.</string>
     <string name="setting_auto_start">Svartifoss automatisch openen</string>
-    <string name="setting_auto_start_description">Svartifoss automatisch openen op het horloge wanneer muziekafspelen begint op de telefoon.</string>
     <string name="setting_auto_start_apps_blacklist">Automatisch-starten-apps</string>
     <string name="setting_auto_start_apps_blacklist_description">Lijst met media-apps die Svartifoss automatisch mogen starten</string>
     <string name="setting_dim_album_art">Spelerschaduw</string>
@@ -321,8 +308,6 @@
     <string name="setting_album_art_style_description">Kies hoe de nu-afspelend-achtergrond eruitziet op het horloge.</string>
     <string name="setting_album_art_blur_radius">Vervagingsintensiteit</string>
     <string name="setting_album_art_blur_radius_description">Sterkte van de volledige-schermvervaging wanneer de geselecteerde achtergrond vervaging gebruikt. Momenteel <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Verduisteringssterkte</string>
-    <string name="setting_album_art_dim_strength_description">Hoe sterk de albumhoes wordt verduisterd voor de leesbaarheid van tekst. Momenteel <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Schaduwstijl</string>
     <string name="setting_player_shading_intensity">Schaduwintensiteit</string>
     <string name="setting_player_shading_intensity_description">Hoe sterk de schaduw de achtergrond verdonkert. 100%% is volle sterkte; ga hoger voor extra contrast (tot 150%%). Momenteel <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -333,11 +318,6 @@
     <string name="reset_appearance_confirm_message">De uiterlijkinstellingen van dit gezicht keren terug naar de standaardwaarden. Je gedragsinstellingen en andere gezichten worden niet beïnvloed.</string>
     <string name="reset_appearance_confirm_button">Herstellen</string>
     <string name="reset_appearance_done">Indeling hersteld naar standaardwaarden</string>
-    <string name="setting_reset_all_faces">Alle gezichten herstellen naar standaard</string>
-    <string name="setting_reset_all_faces_description">Herstel het uiterlijk van elk ingebouwd gezicht naar de oorspronkelijke standaardwaarden</string>
-    <string name="reset_all_faces_confirm_title">Alle gezichten herstellen?</string>
-    <string name="reset_all_faces_confirm_message">Het uiterlijk van elk ingebouwd gezicht keert terug naar de oorspronkelijke standaardwaarden, en elk actief aangepast thema wordt uitgeschakeld. Je opgeslagen aangepaste thema\'s, gedragsinstellingen en gekozen gezicht blijven behouden.</string>
-    <string name="reset_all_faces_confirm_button">Alles herstellen</string>
     <string name="reset_all_faces_done">Alle gezichten hersteld naar standaardwaarden</string>
     <string name="setting_player_shading_color">Schaduwkleur</string>
     <string name="setting_wear_shading_custom_color">Aangepaste schaduwkleur</string>
@@ -386,15 +366,10 @@
     <string name="setting_rotary_deadzone">Dode zone draaikroon</string>
     <string name="setting_rotary_deadzone_description">Minimale kroonbeweging voordat volume- of zoekwijzigingen worden toegepast. Helpt onbedoelde aanpassingen te voorkomen. Momenteel <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Wear-ervaring</string>
     <string name="setting_swipe_gestures_hint">Veeggebaren</string>
     <string name="setting_swipe_gestures_hint_description">Vegen omhoog/omlaag/links kan elk elke actie openen. Tik hier om ze te configureren voor Muziek speelt af of Geen afspelen. Vegen naar rechts blijft gereserveerd om de app te verlaten.</string>
     <string name="setting_screen_buttons_hint">Miniknoppen</string>
     <string name="setting_screen_buttons_hint_description">Tot drie zichtbare knoppen, elk met tik- en lange-druk-acties. Tik hier om ze te configureren voor Muziek speelt af of Geen afspelen.</string>
-    <string name="dev_screen_buttons_offset">Positie miniknoppen</string>
-    <string name="dev_screen_buttons_offset_description">Voorkeursafstand in dp tussen de onderkant van het horlogescherm en de miniknoppen (standaard 42). De rij past zich nog steeds zelf aan om weg te blijven van lange titels.</string>
-    <string name="setting_screen_buttons_tilt">Knopkanteling</string>
-    <string name="setting_screen_buttons_tilt_description">Hoeveel de zijknoppen de kromming van het scherm volgen. 0 = rechte rij; 100 = volledige boog met gekantelde pictogrammen.</string>
     <string name="setting_screen_buttons_bg">Achtergrond miniknoppen</string>
     <string name="setting_screen_buttons_opacity">Dekking miniknoppen</string>
     <string name="setting_screen_buttons_opacity_description">Dekking van de hele groep miniknoppen (0–100%%). Momenteel <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -408,8 +383,6 @@
     <string name="quick_panel_default_shuffle">Shuffle</string>
     <string name="quick_panel_default_repeat">Herhalen</string>
     <string name="quick_panel_default_up_next">Volgende</string>
-    <string name="setting_wear_center_long_press_queue">Lange druk in midden voor wachtrij</string>
-    <string name="setting_wear_center_long_press_queue_description">Houd het midden van het nu-afspelend-scherm ingedrukt om de afspeelwachtrij te openen.</string>
     <string name="setting_wear_screen_face">Basisindeling</string>
     <string name="setting_wear_screen_face_description">Kies de structuur die door dit thema wordt gebruikt. Opgeslagen thema\'s kunnen deze indeling combineren met hun eigen lettertype, kleuren, vervaging, schaduw, AOD en panelen.</string>
     <string name="setting_wear_show_track_title">Nummertitel tonen</string>
@@ -437,16 +410,9 @@
     <string name="wear_screen_theme_minimal_description">Gebruikt kleinere, rustigere bediening terwijl elke actie zichtbaar en bruikbaar blijft.</string>
     <string name="wear_screen_theme_compact">Compact</string>
     <string name="wear_screen_theme_compact_description">Gebruikt een strakkere bedieningsbehandeling zonder je acties te wijzigen.</string>
-    <string name="wear_screen_theme_cinema">Bioscoop</string>
-    <string name="wear_screen_theme_cinema_description">Verzacht de bediening zonder de albumhoes te wijzigen.</string>
-    <string name="wear_screen_theme_vivid">Levendig</string>
-    <string name="wear_screen_theme_vivid_description">Gebruikt grotere, prominentere bediening.</string>
     <string name="wear_screen_theme_contrast">Hoog contrast</string>
     <string name="wear_screen_theme_contrast_description">Gebruikt grotere bediening voor gemakkelijker lezen.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Gebruikt compacte, licht gedimde bediening. Het verdonkert de achtergrond zelf niet — gebruik daarvoor de achtergrondinstellingen.</string>
     <string name="wear_screen_theme_hidden">Verborgen</string>
-    <string name="wear_screen_theme_hidden_description">Verbergt alle bedieningspictogrammen volledig. Aanraakzones blijven actief en volledig functioneel.</string>
     <string name="setting_wear_font">Lettertype</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Het standaardlettertype van de app.</string>
@@ -488,12 +454,9 @@
     <string name="wear_font_condensed_medium_description">Een smalle familie met sterkere lijnen en uitstekende leesbaarheid.</string>
     <string name="wear_font_cursive">Cursief</string>
     <string name="wear_font_cursive_description">Een decoratief handgeschreven lettertype.</string>
-    <string name="setting_wear_dynamic_accent">Dynamisch accent op horloge</string>
-    <string name="setting_wear_dynamic_accent_description">Pas op het album gebaseerde horlogekleuren aan aan de huidige hoes. Indien uitgeschakeld, gebruiken Albumkleurkeuzes het statische themaaccent.</string>
     <string name="setting_wear_album_art_fade">Overgangsvervaging albumhoes</string>
     <string name="setting_wear_album_art_fade_description">Vervaag de albumhoes zachtjes wanneer het nummer wijzigt.</string>
     <string name="setting_wear_title_text_mode">Gedrag titeltekst</string>
-    <string name="setting_wear_title_text_mode_description">Hoe de nu-afspelend-titel zich gedraagt wanneer hij niet past: Automatisch combineert verkleinen, afbreken en scrollen; de andere opties maken één gedrag exclusief.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Automatisch (verkleinen, dan afbreken, dan scrollen)</item>
         <item>Scrollen (lopende tekst)</item>
@@ -518,14 +481,10 @@
     <string name="setting_wear_artist_color">Tekstkleur artiest</string>
     <string name="setting_wear_artist_custom_color">Aangepaste kleur artiest</string>
     <string name="setting_wear_artist_custom_color_description">Kies de artiestkleur die wordt gebruikt bij de behandeling Normaal</string>
-    <string name="setting_wear_artist_desaturated">Ontsatureerde artiestkleur</string>
-    <string name="setting_wear_artist_desaturated_description">Verzacht de op het album gebaseerde tekstkleur van de artiest — geldt alleen wanneer \"Tekstkleur artiest\" is ingesteld op Albumkleur</string>
 
     <string name="setting_wear_progress_color">Kleur voortgangsbalk</string>
     <string name="setting_wear_progress_custom_color">Aangepaste kleur voortgangsbalk</string>
     <string name="setting_wear_progress_custom_color_description">Kies de voortgangs- en zoekkleur die wordt gebruikt bij de behandeling Normaal</string>
-    <string name="setting_wear_progress_desaturated">Ontsatureerde kleur voortgangsbalk</string>
-    <string name="setting_wear_progress_desaturated_description">Verzacht de op het album gebaseerde kleur van de voortgangsbalk — geldt alleen wanneer \"Kleur voortgangsbalk\" is ingesteld op Albumkleur</string>
 
     <string name="setting_wear_volume_color">Kleur volumebalk</string>
     <string name="setting_wear_volume_custom_color">Aangepaste volumekleur</string>
@@ -541,16 +500,6 @@
     <string name="setting_wear_queue_custom_color_description">Kies de wachtrijkleur die wordt gebruikt bij de behandeling Normaal</string>
     <string name="setting_wear_shading_custom_color_description">Kies de kleur die het schaduwverloop tint</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Neutraal (statische themakleur)</item>
-        <item>Albumkleur</item>
-        <item>Aangepaste kleur</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
@@ -798,7 +747,6 @@
     <string name="setting_wear_aod_show_track_info">Nummerinfo op altijd-aan-scherm</string>
     <string name="setting_wear_aod_show_track_info_description">Toon de titel en artiest van het nummer in ambient-modus</string>
 
-    <string name="category_overlays_queue">Overlays en wachtrij</string>
     <string name="setting_wear_overlay_backdrop_style">Paneelachtergrond</string>
     <string name="wear_backdrop_shared">Gedeelde paneelachtergrond volgen</string>
     <string name="setting_wear_volume_backdrop_style">Volumeachtergrond</string>
@@ -814,13 +762,10 @@
     <string name="setting_wear_quick_panel_source_description">Kies je geconfigureerde knoppen, of acties aangeboden door de momenteel afspelende app.</string>
     <string name="quick_panel_open_note_title">Het paneel openen</string>
     <string name="quick_panel_open_note_description">Dubbeltik op het midden van het nu-afspelend-scherm om het snelle-actiespaneel op het horloge te openen.</string>
-    <string name="preview_current_app_action">Actie huidige app</string>
-    <string name="preview_notification_controls">Pictogram uit mediamelding</string>
     <string name="setting_wear_queue_style">Wachtrijstijl</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Snelkoppelingshoezen gebruiken als achtergrond</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Wanneer de Wachtrijstijl een Hoes-variant is, vult een actierij van het snelpaneel met een opgehaalde snelkoppelingshoes (nummer, afspeellijst, artiest…) ook zijn capsule met die afbeelding, zoals Volgende doet. Snelkoppelingen zonder opgehaalde hoes (alleen een app-pictogram) worden niet beïnvloed.</string>
     <string name="setting_wear_list_row_size">Formaat lijstpil</string>
-    <string name="setting_wear_list_row_size_description">Hoogte van de rijen over de volledige breedte in de wachtrij, menu\'s en snelpaneel.</string>
     <string name="setting_wear_progress_style">Stijl voortgangsring</string>
     <string name="setting_wear_seek_style">Stijl zoek- en volumeweergave</string>
     <string name="setting_wear_seek_layout">Indeling zoekpaneel</string>
@@ -1178,9 +1123,7 @@
     </string-array>
 
     <string name="setting_screen_buttons_curve">Kromming miniknoppen</string>
-    <string name="setting_screen_buttons_curve_description">Selecteer de krommingsstijl voor miniknoppen: plat, boog, zacht, gebogen.</string>
     <string name="setting_screen_buttons_shape">Vorm miniknoppen</string>
-    <string name="setting_screen_buttons_shape_description">Selecteer de vorm en het indelingsformaat van miniknoppen.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Pil (standaard)</item>
         <item>Cirkel</item>
@@ -1282,16 +1225,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Neutraal</item>
-        <item>Albumkleur</item>
-        <item>Aangepaste kleur</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Volledige hoes</item>
@@ -1355,9 +1288,6 @@
     <string name="setting_enable_notifications_description">Deze functie vereist een andere app om meldingen te beheren (Vibration Center for Wear).\n\nElke keer dat Vibration Center het horloge laat trillen, toont Svartifoss een pop-up van de meldingstekst, zodat je snel een blik kunt werpen zonder Svartifoss te verlaten.</string>
     <string name="setting_notification_timeout">Time-out meldingspop-up</string>
     <string name="setting_notification_timeout_description">De meldingspop-up sluit zichzelf automatisch na <![CDATA[<b>%1$s seconden</b>]]>. Voer 0 in om automatisch sluiten uit te schakelen.</string>
-    <string name="app_required">App vereist</string>
-    <string name="vibration_center_required_description">Om deze functie te gebruiken, moet je een andere (gratis) app installeren: Vibration Center for Wear.</string>
-    <string name="open_play_store">Play Store openen</string>
     <string name="error_no_notification_service_support">Sorry, je apparaat lijkt geen meldingsservices te ondersteunen</string>
     <string name="setting_always_select_center_action">Altijd centrale actie selecteren</string>
     <string name="setting_always_select_center_action_description">Indien ingeschakeld, selecteert het tikken op de actielijst altijd de centrale (gemarkeerde) optie, ongeacht welke optie je aantikte.</string>
@@ -1390,7 +1320,6 @@
     <string name="color_picker_recent">Onlangs gebruikt</string>
     <string name="color_picker_copied">Kleurcode gekopieerd</string>
     <string name="color_picker_default">Standaard</string>
-    <string name="color_picker_invalid">Ongeldige kleurcode</string>
     <string name="color_picker_current">Huidig: %s</string>
 
     <string name="drawer_version_format">Versie %1$s</string>
@@ -1427,9 +1356,7 @@
         <item quantity="one">%1$d opgeslagen snelkoppeling · Beschikbaar in Snelle Acties en het horlogemenu</item>
         <item quantity="other">%1$d opgeslagen snelkoppelingen · Beschikbaar in Snelle Acties en het horlogemenu</item>
     </plurals>
-    <string name="category_music_apps">Muziekapps en -diensten</string>
     <string name="setting_apps_integrations">Ondersteunde muziekdiensten</string>
-    <string name="setting_apps_integrations_description">Links werken met YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music en SoundCloud. Er is geen accounttoegang vereist.</string>
     <string name="setting_apps_integrations_none">Geen ondersteunde app gedetecteerd. Snelkoppelingen kunnen nog steeds openen in een browser of andere compatibele app.</string>
     <string name="setting_apps_integrations_installed">%1$d van %2$d gedetecteerd: %3$s</string>
     <string name="setting_streaming_open_mode">Streaminglinks openen met</string>
@@ -1640,7 +1567,6 @@
     <string name="setting_wear_artist_color_modifier">Tint van de artiest</string>
     <string name="setting_wear_clock_color_modifier">Tint van de klok</string>
     <string name="wear_color_modifier_follow">Tint van het horloge volgen</string>
-    <string name="setting_wear_color_modifier_description">Past het hele palet aan zonder te veranderen hoe het wordt afgeleid — werkt met elke kleurbehandeling</string>
     <string name="setting_wear_color_hue_shift">Kleurverschuiving</string>
     <string name="setting_wear_color_hue_shift_description">Draait het albumpalet rond het kleurenwiel, in graden (0–359). Elke behandeling houdt de hoofdkleur op de eigen tint van het album, dus dit is wat varieert. 0 gebruikt de albumkleur zoals hij is; een vaste Normale kleur wordt nooit gedraaid.</string>
     <string name="setting_wear_paused_hold">App actief houden na pauzeren</string>
@@ -1653,12 +1579,10 @@
     <string name="wear_paused_hold_always">Tot het afspelen stopt</string>
     <string name="setting_wear_idle_auto_open">Openen wanneer er niets speelt</string>
     <string name="setting_wear_idle_auto_open_description">Springt direct naar dit scherm wanneer je de horloge-app opent zonder afspelende muziek.</string>
-    <string name="wear_idle_action_resume">Laatste app hervatten</string>
     <string name="wear_idle_action_shortcuts">Afspeellijstsnelkoppelingen</string>
     <string name="wear_idle_action_menu">Actiemenu</string>
     <string name="wear_idle_action_search">Zoeken</string>
     <string name="wear_idle_action_queue">Onlangs afgespeeld</string>
-    <string name="wear_idle_action_none">Geen knop</string>
     <string name="wear_idle_auto_open_none">Op de speler blijven</string>
     <string name="action_open_library">Bibliotheek doorbladeren</string>
     <string name="library_up">Terug</string>
@@ -2329,10 +2253,6 @@
     <string name="setting_metadata_lookup">Nummergegevens online opzoeken</string>
     <string name="setting_metadata_lookup_description">Vult aan wat de afspeel-app niet publiceerde — ISRC, platenlabel, releasedatum — via MusicBrainz, een gratis openbare database. Standaard uit. Het Metadata-gezicht werkt ook zonder; dit voegt alleen regels toe. Er wordt niets verzonden tenzij je dit inschakelt en dat gezicht selecteert, en dan alleen de tracknaam en artiest.</string>
     <!-- Information architecture and navigation -->
-    <string name="watch_overview_description">Kies wat je wilt aanpassen. Het voorbeeld en het opgeslagen thema blijven in elk gebied actief.</string>
-    <string name="watch_back_to_overview">Terug naar Horloge-gebieden</string>
-    <string name="settings_overview_description">Kies een gebied. Verwante opties blijven bij elkaar en zoeken brengt je nog steeds rechtstreeks naar elke instelling.</string>
-    <string name="settings_back_to_overview">Terug naar instellingsgebieden</string>
     <string name="action_search_hint">Deze lijst doorzoeken</string>
     <string name="action_search_empty">Geen acties komen overeen met deze zoekopdracht.</string>
     <string name="control_assignment_tap">Tikken: %1$s</string>
@@ -2583,7 +2503,6 @@
     <string name="background_editor_reset_layers">Herstellen</string>
     <string name="background_editor_empty">Geen lagen. De artwork wordt op zichzelf getoond.</string>
     <string name="background_editor_note">De laag bovenaan deze lijst wordt over al het andere getekend; de onderste ligt het dichtst bij de artwork.</string>
-    <string name="background_editor_full">Je kunt maximaal %1$d lagen stapelen.</string>
     <string name="background_layer_kind_wash">Achtergrond</string>
     <string name="background_layer_kind_shade">Schaduwing</string>
     <string name="background_layer_kind_floor">Accentbasis</string>
@@ -2594,7 +2513,6 @@
     <string name="background_layer_style_title">%1$s-laag</string>
     <string name="background_layer_opacity">Sterkte</string>
     <string name="background_layer_color">Kleur</string>
-    <string name="background_layer_custom_color">Een kleur kiezen</string>
     <string name="background_layer_duplicate">Dupliceren</string>
     <string name="background_layer_remove">Verwijderen</string>
     <string name="background_layer_color_default">Standaard</string>
@@ -3013,7 +2931,6 @@
     <string name="user_font_error_too_large">Dat bestand is %1$s. Een lettertype moet kleiner zijn dan %2$s om snel het horloge te kunnen bereiken.</string>
     <string name="user_font_error_not_a_font">Dat bestand is geen lettertype dat deze telefoon kan lezen. TrueType en OpenType (.ttf, .otf) werken; webfonts (.woff, .woff2) niet.</string>
     <string name="user_font_error_unreadable">Dat bestand kon niet worden gelezen. Probeer het opnieuw te kiezen of kopieer het eerst naar deze telefoon.</string>
-    <string name="user_font_not_shareable">Thema’s met je eigen lettertype blijven op deze telefoon</string>
     <string name="setting_custom_album_art_image">Te gebruiken afbeelding</string>
     <string name="setting_custom_album_art_folder">Bronmap</string>
     <string name="setting_custom_album_art_none">Nog niet gekozen — tik om te selecteren</string>
@@ -3021,7 +2938,6 @@
     <string name="custom_album_art_image_set">Die afbeelding staat voortaan achter de speler.</string>
     <string name="custom_album_art_folder_set">Voor elk nummer wordt een afbeelding uit die map gekozen.</string>
     <string name="custom_album_art_error">Dat kon niet worden geopend. Kies het opnieuw of selecteer iets uit de eigen opslag van deze telefoon.</string>
-    <string name="custom_album_art_not_shareable">Thema’s met je eigen afbeeldingen blijven op deze telefoon</string>
     <string name="setting_wear_text_block_align">Tekstuitlijning</string>
     <string name="setting_wear_text_block_align_description">Aan welke rand de nummertekst wordt uitgelijnd. Wijzerplaat volgen behoudt de uitlijning waarvoor elke wijzerplaat is ontworpen.</string>
     <string name="setting_wear_text_block_position">Tekstpositie</string>
@@ -3122,7 +3038,6 @@
         <item quantity="one">%1$d service maakt gebruik van een geselecteerde app</item>
         <item quantity="other">%1$d services gebruiken geselecteerde apps</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Apps die de link kunnen openen, plus geïnstalleerde mediaspelers, worden getoond.</string>
     <string name="streaming_route_automatic">Automatisch (gedetecteerde app)</string>
     <string name="action_symfonium_start">Media starten in Symfonium</string>
     <string name="action_symfonium_start_named">Starten in Symfonium: %1$s</string>

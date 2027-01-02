@@ -64,7 +64,6 @@ na parang tubig sa pagitan ng bato.
     <string name="controls_state_playing">Tumutugtog ang musika</string>
     <string name="controls_state_stopped">Walang playback</string>
 
-    <string name="watch_live_preview">Live na preview ng relo</string>
     <string name="watch_preview_description">Live preview ng napiling watch surface. Makikita rito ang mga pagbabago bago mo subukan sa relo.</string>
     <string name="watch_section_style">Player</string>
     <string name="watch_section_style_description">Piliin ang player layout at kung paano kumikilos ang title, oras at progress nito.</string>
@@ -80,8 +79,6 @@ na parang tubig sa pagitan ng bato.
     <string name="watch_section_panels_description">I-style ang volume, seek, quick panel at queue; kapag nag-focus sa isang row, bubukas ang surface na iyon sa preview.</string>
     <string name="watch_section_mini_buttons">Mga mini button</string>
     <string name="watch_section_mini_buttons_description">I-style ang opsyonal na shortcut row. I-tap ang “Mini buttons” sa ibaba para italaga ang mga action nito sa Controls.</string>
-    <string name="watch_overview_description">Piliin kung ano ang gusto mong i-customize. Mananatiling aktibo ang preview at naka-save na theme sa lahat ng area.</string>
-    <string name="watch_back_to_overview">Bumalik sa mga area ng Watch</string>
 
     <string name="settings_section_general">Pangkalahatan</string>
     <string name="settings_section_general_description">App theme, accent color at mga preference sa update.</string>
@@ -93,8 +90,6 @@ na parang tubig sa pagitan ng bato.
     <string name="settings_section_apps_description">Maghanap ng lyrics at metadata, streaming shortcuts, queue artwork at Android access.</string>
     <string name="settings_section_data">Data at suporta</string>
     <string name="settings_section_data_description">I-back up ang setup mo, tingnan ang bersyon at diagnostics, o humingi ng tulong.</string>
-    <string name="settings_overview_description">Pumili ng area. Magkakasama ang magkakaugnay na opsyon, habang maaari ka pa ring dalhin ng search diretso sa anumang setting.</string>
-    <string name="settings_back_to_overview">Bumalik sa mga area ng setting</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">Paano gamitin ang Svartifoss</string>
@@ -157,8 +152,6 @@ na parang tubig sa pagitan ng bato.
     <string name="action_volume_up">Lakasan ang volume</string>
     <string name="volume_down">Hinaan ang volume</string>
     <string name="group_volume_controls">Mga volume control</string>
-    <string name="no_watch_detected">Walang natukoy na relo</string>
-    <string name="connection_instructions">Buksan ang Svartifoss sa relo para simulan ang koneksyon</string>
     <string name="playing_controls">Mga control habang tumutugtog</string>
     <string name="stopped_controls">Mga control kapag walang playback</string>
     <string name="actions_menu">Menu ng mga action</string>
@@ -248,7 +241,6 @@ Kinakailangan ng ilang icon pack na may storage permission ang mga app. Kailanga
     <string name="swap_action">Palitan ang action</string>
     <string name="open_actions_menu">Buksan ang actions menu</string>
     <string name="open_playlist_menu">Ipakita ang kasalukuyang playlist</string>
-    <string name="misc_settings">Iba pang setting</string>
 
     <string name="category_backup">Backup</string>
     <string name="export_config">I-export ang configuration</string>
@@ -263,8 +255,6 @@ Kinakailangan ng ilang icon pack na may storage permission ang mga app. Kailanga
     <string name="action_restart_now">Mag-restart ngayon</string>
 
     <string name="category_about">Tungkol dito</string>
-    <string name="category_music_screen">Screen ng musika</string>
-    <string name="category_watch_screen">Screen ng relo</string>
     <string name="category_mini_buttons">Mga mini button</string>
     <string name="category_screen_face">Hitsura ng player</string>
     <string name="category_wf_screen_behavior">Behavior ng screen</string>
@@ -305,11 +295,9 @@ Kinakailangan ng ilang icon pack na may storage permission ang mga app. Kailanga
     <string name="preview_verse_current">ang linyang tumutugtog ngayon</string>
     <string name="preview_verse_next">at ang kasunod</string>
     <string name="preview_chat_today">Ngayon</string>
-    <string name="category_gestures">Mga gesture at input</string>
     <string name="category_watch_navigation">Navigation at mga shortcut</string>
     <string name="category_rotary_input">Rotary input at tuning</string>
     <string name="category_watch_feedback">Feedback at behavior sa pag-exit</string>
-    <string name="category_watch_display">Screen ng relo</string>
     <string name="setting_wear_keep_screen_on">Panatilihing naka-on ang screen</string>
     <string name="setting_wear_keep_screen_on_description">Pigilan ang watch screen na mamatay dahil sa inactivity timeout habang bukas ang screen ng Svartifoss. Magdi-dim pa rin ang relo kapag ibinaba mo ang pulsuhan — system gesture iyon. Mas gumagamit ng baterya. Laging nananatiling naka-on ang lyrics screen anuman ang setting na ito.</string>
     <string name="setting_lyrics_enabled">Maghanap ng lyrics online</string>
@@ -338,7 +326,6 @@ Kinakailangan ng ilang icon pack na may storage permission ang mga app. Kailanga
     <string name="setting_always_show_time_on_description">Palaging ipapakita ang kasalukuyang oras. Hindi makikita ang top action icon (papalitan ito ng clock), pero gagana pa rin nang normal ang action.</string>
     <string name="notification_action_stop">Ihinto</string>
     <string name="notification_action_force_stop">Piliting ihinto</string>
-    <string name="notification_action_themes">Mga theme</string>
     <string name="notification_up_next">Susunod na track: %1$s</string>
     <string name="error_notification_access">Walang notification access. Tingnan ang phone.</string>
     <string name="error_notifications">Mga error notification</string>
@@ -370,15 +357,12 @@ I-tap ang \"Open Settings\", pagkatapos ay i-on ang Svartifoss sa notification a
     <string name="no_watch_app_title">I-install ang Svartifoss sa relo mo</string>
     <string name="no_watch_app_description">Hindi makita ng Svartifoss ang watch app nito sa naka-pair mong Wear OS watch. Magkasamang gumagana ang phone at watch apps — kung walang watch app, hindi gagana ang pagkontrol sa playback mula sa pulsuhan.\n\nAwtomatikong ini-install ng Google Play ang watch app — maaari itong tumagal ng ilang minuto. Kung hindi pa ito lumalabas, i-tap sa ibaba para buksan ang Svartifoss sa Play Store ng iyong relo.</string>
     <string name="no_watch_app_button">Buksan sa relo</string>
-    <string name="required_permission">Kinakailangang permission</string>
     <string name="setting_pause_on_swipe_exit">I-pause ang playback kapag lumabas sa swipe</string>
     <string name="setting_pause_on_swipe_exit_description">Awtomatikong i-pause ang anumang playback kapag lumalabas sa Svartifoss sa relo gamit ang swipe-left gesture.
 
 Hindi apektado ang pag-exit gamit ang power button at hindi ito kailanman mag-a-auto-pause.</string>
     <string name="setting_rotating_crown_off_period">Delay ng rotary input pagkatapos buksan ang screen</string>
     <string name="setting_rotating_crown_off_period_description">Maaaring sobrang sensitibo ang umiikot na input (hal. rotating crown) sa ilang device. Para maiwasan ang aksidenteng pagbabago ng volume, idi-disable ang rotary input nang <![CDATA[<b>%1$s milliseconds</b>]]> pagkatapos mong buksan ang screen.</string>
-    <string name="setting_rotary_seek">Mag-seek gamit ang rotary crown</string>
-    <string name="setting_rotary_seek_description">Kapag enabled, ang pag-ikot ng crown ay nagse-seek sa kasalukuyang track sa halip na baguhin ang volume. Maaari pa ring baguhin ang volume gamit ang on-screen o pisikal na button.</string>
     <string name="setting_wear_rotary_action">Umiikot na crown / bezel</string>
     <string name="wear_rotary_action_volume">Baguhin ang volume</string>
     <string name="wear_rotary_action_seek">Mag-seek sa track</string>
@@ -392,7 +376,6 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="setting_haptic_feedback">Haptic feedback</string>
     <string name="setting_haptic_feedback_description">I-vibrate ang relo kapag pinipindot ang mga button.</string>
     <string name="setting_auto_start">Awtomatikong buksan ang Svartifoss</string>
-    <string name="setting_auto_start_description">Awtomatikong buksan ang Svartifoss sa relo kapag nagsimula ang music playback sa phone.</string>
     <string name="setting_auto_start_apps_blacklist">Mga auto-start app</string>
     <string name="setting_auto_start_apps_blacklist_description">Listahan ng media apps na maaaring awtomatikong magbukas ng Svartifoss</string>
     <string name="setting_dim_album_art">Shading ng player</string>
@@ -401,8 +384,6 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="setting_album_art_style_description">Piliin kung ano ang hitsura ng now-playing background sa relo.</string>
     <string name="setting_album_art_blur_radius">Lakas ng blur</string>
     <string name="setting_album_art_blur_radius_description">Lakas ng full-screen blur kapag gumagamit ng blur ang napiling background. Kasalukuyang <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Lakas ng pag-dim</string>
-    <string name="setting_album_art_dim_strength_description">Kung gaano kadilim ang album art para madaling mabasa ang text. Kasalukuyang <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Style ng shading</string>
     <string name="setting_player_shading_intensity">Lakas ng shading</string>
     <string name="setting_player_shading_intensity_description">Kung gaano kalakas pinapadilim ng shading ang background. 100%% ang buong lakas; taasan pa para sa dagdag na contrast (hanggang 150%%). Kasalukuyang <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -413,11 +394,6 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="reset_appearance_confirm_message">Babalik sa default ang appearance settings ng face na ito. Hindi maaapektuhan ang behavior settings at iba pang face.</string>
     <string name="reset_appearance_confirm_button">I-reset</string>
     <string name="reset_appearance_done">Na-reset ang layout sa default</string>
-    <string name="setting_reset_all_faces">I-reset ang lahat ng face sa default</string>
-    <string name="setting_reset_all_faces_description">Ibalik ang hitsura ng bawat built-in na face sa orihinal nitong default</string>
-    <string name="reset_all_faces_confirm_title">I-reset ang lahat ng face?</string>
-    <string name="reset_all_faces_confirm_message">Babalik sa orihinal na default ang hitsura ng bawat built-in na face at io-off ang anumang aktibong custom theme. Mananatili ang naka-save mong custom themes, behavior settings at napiling face.</string>
-    <string name="reset_all_faces_confirm_button">I-reset lahat</string>
     <string name="reset_all_faces_done">Na-reset ang lahat ng face sa default</string>
     <string name="face_reset_migration_title">I-update ang hitsura ng relo mo</string>
     <string name="setting_player_shading_color">Kulay ng shading</string>
@@ -467,15 +443,10 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="setting_rotary_deadzone">Dead zone ng rotary</string>
     <string name="setting_rotary_deadzone_description">Pinakamababang galaw ng crown bago ilapat ang pagbabago sa volume o seek. Nakakatulong itong maiwasan ang aksidenteng adjustment. Kasalukuyang <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Karanasan sa Wear</string>
     <string name="setting_swipe_gestures_hint">Mga swipe gesture</string>
     <string name="setting_swipe_gestures_hint_description">Ang swipe up/down/left ay maaaring magbukas ng anumang action. I-tap dito para i-configure ang mga ito para sa Music playing o No playback. Nananatiling nakalaan ang swipe right para lumabas sa app.</string>
     <string name="setting_screen_buttons_hint">Mga mini button</string>
     <string name="setting_screen_buttons_hint_description">Hanggang tatlong nakikitang button, bawat isa ay may tap at long-press action. I-tap dito para i-configure ang mga ito para sa Music playing o No playback.</string>
-    <string name="dev_screen_buttons_offset">Posisyon ng mini buttons</string>
-    <string name="dev_screen_buttons_offset_description">Gustong distansya sa dp sa pagitan ng ibaba ng watch screen at mini buttons (default 42). Awtomatiko pa ring lumalayo ang row sa mahahabang title.</string>
-    <string name="setting_screen_buttons_tilt">Pagkiling ng button</string>
-    <string name="setting_screen_buttons_tilt_description">Kung gaano sinusundan ng side buttons ang kurba ng screen. 0 = tuwid na row; 100 = buong arko na may nakatagilid na icon.</string>
     <string name="setting_screen_buttons_bg">Background ng mini buttons</string>
     <string name="setting_screen_buttons_opacity">Opacity ng mini buttons</string>
     <string name="setting_screen_buttons_opacity_description">Opacity ng buong mini-button group (0–100%%). Kasalukuyang <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -490,8 +461,6 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="quick_panel_default_shuffle">Shuffle</string>
     <string name="quick_panel_default_repeat">Ulitin</string>
     <string name="quick_panel_default_up_next">Susunod</string>
-    <string name="setting_wear_center_long_press_queue">Long-press sa gitna para sa queue</string>
-    <string name="setting_wear_center_long_press_queue_description">I-long-press ang gitna ng now-playing screen para buksan ang playback queue.</string>
     <string name="setting_wear_center_long_press">Long-press sa gitna</string>
     <string-array name="wear_center_long_press_entries">
         <item>Palitan ang watch face</item>
@@ -534,16 +503,9 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="wear_screen_theme_minimal_description">Gumagamit ng mas maliit at mas banayad na control habang nananatiling nakikita at magagamit ang bawat action.</string>
     <string name="wear_screen_theme_compact">Compact</string>
     <string name="wear_screen_theme_compact_description">Gumagamit ng mas siksik na control treatment nang hindi binabago ang mga action mo.</string>
-    <string name="wear_screen_theme_cinema">Cinema</string>
-    <string name="wear_screen_theme_cinema_description">Pinapalambot ang mga control nang hindi binabago ang artwork.</string>
-    <string name="wear_screen_theme_vivid">Matingkad</string>
-    <string name="wear_screen_theme_vivid_description">Gumagamit ng mas malaki at mas prominenteng control.</string>
     <string name="wear_screen_theme_contrast">Mataas na contrast</string>
     <string name="wear_screen_theme_contrast_description">Gumagamit ng mas malaking control para mas madaling basahin.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Gumagamit ng compact at bahagyang dim na control. Hindi nito mismong pinapadilim ang background — gamitin ang background settings para roon.</string>
     <string name="wear_screen_theme_hidden">Nakatago</string>
-    <string name="wear_screen_theme_hidden_description">Ganap na itinatago ang lahat ng control icon. Nananatiling aktibo at gumagana nang buo ang touch targets.</string>
     <string name="setting_wear_font">Typeface</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Default na typeface ng app.</string>
@@ -587,12 +549,9 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="wear_font_condensed_medium_description">Makitid na family na may mas malalakas na stroke at mahusay na readability.</string>
     <string name="wear_font_cursive">Kursibo</string>
     <string name="wear_font_cursive_description">Decorative script typeface.</string>
-    <string name="setting_wear_dynamic_accent">Dynamic accent sa relo</string>
-    <string name="setting_wear_dynamic_accent_description">Iangkop ang album-based na watch colors sa kasalukuyang cover art. Kapag off, ginagamit ng Album color choices ang static theme accent.</string>
     <string name="setting_wear_album_art_fade">Fade transition ng album art</string>
     <string name="setting_wear_album_art_fade_description">Dahan-dahang i-fade ang album art kapag nagbago ang track.</string>
     <string name="setting_wear_title_text_mode">Behavior ng title text</string>
-    <string name="setting_wear_title_text_mode_description">Kung paano kumikilos ang now-playing title kapag hindi kasya: pinagsasama ng Automatic ang pagliit, pag-wrap at pag-scroll; ginagawang eksklusibo ng ibang opsyon ang isang behavior.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Automatic (liit, tapos wrap, tapos scroll)</item>
         <item>Mag-scroll (marquee)</item>
@@ -617,14 +576,10 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="setting_wear_artist_color">Kulay ng text ng artist</string>
     <string name="setting_wear_artist_custom_color">Custom na kulay ng artist</string>
     <string name="setting_wear_artist_custom_color_description">Piliin ang kulay ng artist na ginagamit sa Normal treatment</string>
-    <string name="setting_wear_artist_desaturated">Desaturated na kulay ng artist</string>
-    <string name="setting_wear_artist_desaturated_description">Palambutin ang album-based na kulay ng artist text — nalalapat lang kapag naka-set sa Album color ang \"Artist text color\"</string>
 
     <string name="setting_wear_progress_color">Kulay ng progress bar</string>
     <string name="setting_wear_progress_custom_color">Custom na kulay ng progress bar</string>
     <string name="setting_wear_progress_custom_color_description">Piliin ang progress at seek color na ginagamit sa Normal treatment</string>
-    <string name="setting_wear_progress_desaturated">Desaturated na kulay ng progress bar</string>
-    <string name="setting_wear_progress_desaturated_description">Palambutin ang album-based na kulay ng progress bar — nalalapat lang kapag naka-set sa Album color ang \"Progress bar color\"</string>
 
     <string name="setting_wear_volume_color">Kulay ng volume bar</string>
     <string name="setting_wear_volume_custom_color">Custom na kulay ng volume</string>
@@ -640,16 +595,6 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="setting_wear_queue_custom_color_description">Piliin ang kulay ng queue na ginagamit sa Normal treatment</string>
     <string name="setting_wear_shading_custom_color_description">Piliin ang kulay na nagti-tint sa shading gradient</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Neutral (nakapirming kulay ng tema)</item>
-        <item>Kulay ng album</item>
-        <item>Pasadyang kulay</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
@@ -897,7 +842,6 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="setting_wear_aod_show_track_info">Track info sa always-on display</string>
     <string name="setting_wear_aod_show_track_info_description">Ipakita ang track title at artist sa ambient mode</string>
 
-    <string name="category_overlays_queue">Overlays at queue</string>
     <string name="category_wf_panel_shared">Shared na hitsura ng panel</string>
     <string name="category_wf_panel_volume">Panel ng volume</string>
     <string name="category_wf_panel_seek">Progress at seek panel</string>
@@ -920,13 +864,10 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="setting_wear_quick_panel_source_description">Piliin ang configured buttons mo, o mga action na ibinibigay ng app na kasalukuyang tumutugtog.</string>
     <string name="quick_panel_open_note_title">Pagbukas ng panel</string>
     <string name="quick_panel_open_note_description">I-double-tap ang gitna ng now-playing screen para buksan ang quick actions panel sa relo.</string>
-    <string name="preview_current_app_action">Action ng kasalukuyang app</string>
-    <string name="preview_notification_controls">Icon mula sa media notification</string>
     <string name="setting_wear_queue_style">Style ng queue</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Gamitin ang shortcut covers bilang background</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Kapag Cover variant ang Queue style, ang quick-panel action row na may nakuhang shortcut cover (track, playlist, artist…) ay pupunuin din ang kapsula nito ng art na iyon, gaya ng Susunod na track. Hindi apektado ang shortcuts na walang nakuhang cover (plain app icon).</string>
     <string name="setting_wear_list_row_size">Laki ng kapsula sa listahan</string>
-    <string name="setting_wear_list_row_size_description">Taas ng full-width rows sa queue, menus at quick panel.</string>
     <string name="setting_wear_progress_gradient">I-blend ang palette sa ring</string>
     <string name="setting_wear_progress_gradient_description">Sa multi-hue color treatment (Complementary, Triadic, Analogous, Duotone), nagfa-fade ang solid ring sa lahat ng tatlong kulay. I-off ito para sa single-color ring habang pinapanatili ang album palette sa iba pang bahagi.</string>
     <string name="setting_wear_progress_style">Style ng progress ring</string>
@@ -993,7 +934,6 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="setting_wear_artist_color_modifier">Tono ng artist</string>
     <string name="setting_wear_clock_color_modifier">Tono ng orasan</string>
     <string name="wear_color_modifier_follow">Sundan ang tono ng relo</string>
-    <string name="setting_wear_color_modifier_description">I-adjust ang buong palette nang hindi binabago kung paano ito hinango — gumagana sa bawat color treatment</string>
     <string name="setting_wear_color_hue_shift">Paglipat ng kulay</string>
     <string name="setting_wear_color_hue_shift_description">Iniikot ang album palette sa color wheel, sa degrees (0–359). Pinapanatili ng bawat treatment ang main color nito sa sariling hue ng album, kaya ito ang nagpapabago rito. Ginagamit ng 0 ang album color nang ganoon mismo; hindi kailanman sini-shift ang fixed Normal color.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1345,12 +1285,10 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
 
     <string name="setting_wear_idle_auto_open">Buksan kapag walang tumutugtog</string>
     <string name="setting_wear_idle_auto_open_description">Diretsong pumupunta sa screen na ito kapag binuksan mo ang watch app nang walang musikang tumutugtog.</string>
-    <string name="wear_idle_action_resume">Ipagpatuloy ang huling app</string>
     <string name="wear_idle_action_shortcuts">Mga playlist shortcut</string>
     <string name="wear_idle_action_menu">Menu ng mga action</string>
     <string name="wear_idle_action_search">Maghanap</string>
     <string name="wear_idle_action_queue">Pinatugtog kamakailan</string>
-    <string name="wear_idle_action_none">Walang button</string>
     <string name="wear_idle_auto_open_none">Manatili sa player</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1827,9 +1765,7 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
 
 
     <string name="setting_screen_buttons_curve">Curve ng mini buttons</string>
-    <string name="setting_screen_buttons_curve_description">Piliin ang curvature style ng mini buttons: flat, arc, soft, curved.</string>
     <string name="setting_screen_buttons_shape">Hugis ng mini buttons</string>
-    <string name="setting_screen_buttons_shape_description">Piliin ang hugis at layout format ng mini buttons.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Pill (Default)</item>
         <item>Bilog</item>
@@ -1931,16 +1867,6 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Neutral</item>
-        <item>Kulay ng album</item>
-        <item>Pasadyang kulay</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Buong cover</item>
@@ -2118,9 +2044,6 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
 Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng popup ng notification text para mabilis mong masilip ang notification nang hindi umaalis sa Svartifoss.</string>
     <string name="setting_notification_timeout">Timeout ng notification popup</string>
     <string name="setting_notification_timeout_description">Awtomatikong magsasara ang notification popup pagkatapos ng <![CDATA[<b>%1$s seconds</b>]]>. Maglagay ng 0 para i-disable ang auto-close.</string>
-    <string name="app_required">Kailangan ang app</string>
-    <string name="vibration_center_required_description">Para magamit ang feature na ito, kailangan mong mag-install ng isa pang (libreng) app: Vibration Center for Wear.</string>
-    <string name="open_play_store">Buksan ang Play Store</string>
     <string name="error_no_notification_service_support">Paumanhin, mukhang hindi sinusuportahan ng device mo ang notification services</string>
     <string name="setting_always_select_center_action">Palaging piliin ang center action</string>
     <string name="setting_always_select_center_action_description">Kapag enabled, ang pag-tap sa action list ay palaging pipili sa center (highlighted) option, anuman ang option na tinap mo.</string>
@@ -2153,7 +2076,6 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="color_picker_recent">Kamakailang ginamit</string>
     <string name="color_picker_copied">Nakopya ang color code</string>
     <string name="color_picker_default">Default</string>
-    <string name="color_picker_invalid">Invalid na color code</string>
     <string name="color_picker_current">Kasalukuyan: %s</string>
 
     <string name="drawer_version_format">Bersyon %1$s</string>
@@ -2197,13 +2119,11 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
         <item quantity="one">%1$d naka-save na shortcut · Available sa Quick Actions at watch menu</item>
         <item quantity="other">%1$d naka-save na shortcuts · Available sa Quick Actions at watch menu</item>
     </plurals>
-    <string name="category_music_apps">Music apps at services</string>
     <string name="category_apps_content">Lyrics at metadata</string>
     <string name="category_streaming_services">Mga streaming shortcut</string>
     <string name="category_queue_artwork">Artwork ng queue</string>
     <string name="category_system_access">Android access at notifications</string>
     <string name="setting_apps_integrations">Suportadong music services</string>
-    <string name="setting_apps_integrations_description">Gumagana ang links sa YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music at SoundCloud. Walang kailangang account access.</string>
     <string name="setting_apps_integrations_none">Walang natukoy na suportadong app. Maaari pa ring magbukas ang shortcuts sa browser o ibang compatible na app.</string>
     <string name="setting_apps_integrations_installed">%1$d sa %2$d ang natukoy: %3$s</string>
     <string name="setting_streaming_open_mode">Buksan ang streaming links gamit ang</string>
@@ -2623,7 +2543,6 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="background_editor_reset_layers">I-reset</string>
     <string name="background_editor_empty">Walang layer. Ang artwork lang ang ipinapakita.</string>
     <string name="background_editor_note">Ang layer sa itaas ng listahang ito ang iginuguhit sa ibabaw ng lahat; ang nasa ibaba ang pinakamalapit sa artwork.</string>
-    <string name="background_editor_full">Maaari kang mag-stack ng hanggang %1$d layer.</string>
     <string name="background_layer_kind_wash">Background</string>
     <string name="background_layer_kind_shade">Shading</string>
     <string name="background_layer_kind_floor">Accent floor</string>
@@ -2634,7 +2553,6 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="background_layer_style_title">%1$s layer</string>
     <string name="background_layer_opacity">Lakas</string>
     <string name="background_layer_color">Kulay</string>
-    <string name="background_layer_custom_color">Pumili ng kulay</string>
     <string name="background_layer_duplicate">I-duplicate</string>
     <string name="background_layer_remove">Alisin</string>
     <string name="background_layer_color_default">Default</string>
@@ -3053,7 +2971,6 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="user_font_error_too_large">%1$s ang file na iyon. Kailangang mas maliit sa %2$s ang font para mabilis itong maipadala sa relo.</string>
     <string name="user_font_error_not_a_font">Hindi font na kayang basahin ng teleponong ito ang file na iyon. Gumagana ang TrueType at OpenType (.ttf, .otf); hindi gumagana ang mga web font (.woff, .woff2).</string>
     <string name="user_font_error_unreadable">Hindi mabasa ang file na iyon. Subukang piliin itong muli, o kopyahin muna ito sa teleponong ito.</string>
-    <string name="user_font_not_shareable">Nananatili sa teleponong ito ang mga theme na gumagamit ng sarili mong font</string>
     <string name="setting_custom_album_art_image">Larawang gagamitin</string>
     <string name="setting_custom_album_art_folder">Folder na pagkukunan</string>
     <string name="setting_custom_album_art_none">Hindi pa napipili — i-tap para pumili</string>
@@ -3061,7 +2978,6 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="custom_album_art_image_set">Mapupunta na ngayon ang larawang iyon sa likod ng player.</string>
     <string name="custom_album_art_folder_set">Isang larawan mula sa folder na iyon ang iguguhit para sa bawat track.</string>
     <string name="custom_album_art_error">Hindi iyon mabuksan. Piliin itong muli, o pumili ng nasa sariling storage ng teleponong ito.</string>
-    <string name="custom_album_art_not_shareable">Nananatili sa teleponong ito ang mga theme na gumagamit ng sarili mong mga larawan</string>
     <string name="setting_wear_text_block_align">Alignment ng text</string>
     <string name="setting_wear_text_block_align_description">Sa aling gilid naka-align ang track text. Pinapanatili ng Follow face ang alignment na idinisenyo para sa bawat face.</string>
     <string name="setting_wear_text_block_position">Posisyon ng text</string>
@@ -3162,7 +3078,6 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
         <item quantity="one">%1$d ng napiling app</item>
         <item quantity="other">%1$d ng mga napiling app</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Ang mga app na maaaring magbukas ng link, kasama ang mga naka-install na media player, ay ipinapakita.</string>
     <string name="streaming_route_automatic">Awtomatiko (natukoy na app)</string>
     <string name="action_symfonium_start">Simulan ang media sa Symfonium</string>
     <string name="action_symfonium_start_named">Simulan sa Symfonium: %1$s</string>

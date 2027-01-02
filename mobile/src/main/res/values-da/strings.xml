@@ -57,7 +57,6 @@
     <string name="controls_state_playing">Musik afspilles</string>
     <string name="controls_state_stopped">Ingen afspilning</string>
 
-    <string name="watch_live_preview">Live forhåndsvisning af ur</string>
     <string name="watch_preview_description">Live forhåndsvisning af den valgte urflade. Ændringer vises her, før du prøver dem på uret.</string>
     <string name="watch_section_style">Afspiller</string>
     <string name="watch_section_style_description">Vælg afspillerens layout, og hvordan titel, tid og fremdrift opfører sig.</string>
@@ -73,8 +72,6 @@
     <string name="watch_section_panels_description">Tilpas lydstyrke, søgning, hurtigpanel og kø; fokus på en række åbner den pågældende flade i forhåndsvisningen.</string>
     <string name="watch_section_mini_buttons">Mini-knapper</string>
     <string name="watch_section_mini_buttons_description">Tilpas den valgfrie genvejsrække. Tryk på “Mini-knapper” nedenfor for at tildele dens handlinger under Betjening.</string>
-    <string name="watch_overview_description">Vælg, hvad du vil tilpasse. Forhåndsvisningen og det gemte tema forbliver aktive på tværs af alle områder.</string>
-    <string name="watch_back_to_overview">Tilbage til urområder</string>
 
     <string name="settings_section_general">Generelt</string>
     <string name="settings_section_general_description">App-tema, accentfarve og opdateringsindstillinger.</string>
@@ -86,8 +83,6 @@
     <string name="settings_section_apps_description">Find sangtekster og metadata, streaminggenveje, køgrafik og Android-adgang.</string>
     <string name="settings_section_data">Data &amp; support</string>
     <string name="settings_section_data_description">Sikkerhedskopiér din opsætning, tjek versionen og diagnosticering, eller få hjælp.</string>
-    <string name="settings_overview_description">Vælg et område. Relaterede indstillinger holdes samlet, mens søgning stadig kan føre dig direkte til enhver indstilling.</string>
-    <string name="settings_back_to_overview">Tilbage til indstillingsområder</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">Sådan bruger du Svartifoss</string>
@@ -150,8 +145,6 @@
     <string name="action_volume_up">Skru op</string>
     <string name="volume_down">Skru ned</string>
     <string name="group_volume_controls">Lydstyrkekontroller</string>
-    <string name="no_watch_detected">Intet ur registreret</string>
-    <string name="connection_instructions">Åbn Svartifoss på uret for at starte forbindelsen</string>
     <string name="playing_controls">Betjening under afspilning</string>
     <string name="stopped_controls">Betjening uden afspilning</string>
     <string name="actions_menu">Handlingsmenu</string>
@@ -235,7 +228,6 @@
     <string name="swap_action">Skift handling</string>
     <string name="open_actions_menu">Åbn handlingsmenu</string>
     <string name="open_playlist_menu">Vis aktuel playliste</string>
-    <string name="misc_settings">Diverse indstillinger</string>
 
     <string name="category_backup">Sikkerhedskopi</string>
     <string name="export_config">Eksportér konfiguration</string>
@@ -250,8 +242,6 @@
     <string name="action_restart_now">Genstart nu</string>
 
     <string name="category_about">Om</string>
-    <string name="category_music_screen">Musikskærm</string>
-    <string name="category_watch_screen">Urskærm</string>
     <string name="category_mini_buttons">Mini-knapper</string>
     <string name="category_screen_face">Afspillerens udseende</string>
     <string name="category_wf_screen_behavior">Skærmadfærd</string>
@@ -292,11 +282,9 @@
     <string name="preview_verse_current">linjen der afspilles nu</string>
     <string name="preview_verse_next">og den næste</string>
     <string name="preview_chat_today">I dag</string>
-    <string name="category_gestures">Gestus &amp; input</string>
     <string name="category_watch_navigation">Navigation &amp; genveje</string>
     <string name="category_rotary_input">Rotary-input &amp; justering</string>
     <string name="category_watch_feedback">Feedback &amp; afslutningsadfærd</string>
-    <string name="category_watch_display">Urskærm</string>
     <string name="setting_wear_keep_screen_on">Hold skærmen tændt</string>
     <string name="setting_wear_keep_screen_on_description">Forhindrer urskærmen i at slukke på grund af inaktivitet, mens en Svartifoss-skærm er åben. Hvis du sænker håndleddet, dæmpes uret stadig — den gestus styres af systemet. Bruger mere batteri. Sangtekstskærmen forbliver altid tændt uanset denne indstilling.</string>
     <string name="setting_lyrics_enabled">Slå sangtekster op online</string>
@@ -325,7 +313,6 @@
     <string name="setting_always_show_time_on_description">Aktuel tid vises altid. Det øverste handlingsikon er ikke synligt (det erstattes af uret), men handlingen fungerer stadig normalt.</string>
     <string name="notification_action_stop">Stop</string>
     <string name="notification_action_force_stop">Tving stop</string>
-    <string name="notification_action_themes">Temaer</string>
     <string name="notification_up_next">Næste nummer: %1$s</string>
     <string name="error_notification_access">Ingen adgang til notifikationer. Tjek telefonen.</string>
     <string name="error_notifications">Fejlnotifikationer</string>
@@ -353,13 +340,10 @@
     <string name="no_watch_app_title">Installer Svartifoss på dit ur</string>
     <string name="no_watch_app_description">Svartifoss kunne ikke finde sin ur-app på dit parrede Wear OS-ur. Telefon- og ur-appen arbejder sammen — uden ur-appen kan afspilning ikke styres fra håndleddet.\n\nGoogle Play installerer ur-appen automatisk – det kan tage et par minutter. Hvis den ikke er dukket op, skal du trykke nedenfor for at åbne Svartifoss i Play Butik på uret.</string>
     <string name="no_watch_app_button">Åbn på uret</string>
-    <string name="required_permission">Påkrævet tilladelse</string>
     <string name="setting_pause_on_swipe_exit">Sæt afspilning på pause ved stryge-afslutning</string>
     <string name="setting_pause_on_swipe_exit_description">Sæt automatisk al afspilning på pause, når du afslutter Svartifoss på uret med et stryg til venstre.\n\nAfslutning med tænd/sluk-knappen påvirkes ikke og vil aldrig automatisk sætte på pause.</string>
     <string name="setting_rotating_crown_off_period">Forsinkelse for rotary-input efter skærmaktivering</string>
     <string name="setting_rotating_crown_off_period_description">Rotary-input (f.eks. drejekroner) kan være for følsomme på nogle enheder. For at undgå utilsigtede lydstyrkeændringer deaktiveres rotary-input i <![CDATA[<b>%1$s millisekunder</b>]]> efter skærmen tændes.</string>
-    <string name="setting_rotary_seek">Søg med drejekronen</string>
-    <string name="setting_rotary_seek_description">Når dette er aktiveret, søger drejekronen gennem det aktuelle nummer i stedet for at ændre lydstyrken. Lydstyrken kan stadig ændres med skærmknapper eller fysiske knapper.</string>
     <string name="setting_wear_rotary_action">Drejekrone / krans</string>
     <string name="wear_rotary_action_volume">Skift lydstyrke</string>
     <string name="wear_rotary_action_seek">Søg gennem nummeret</string>
@@ -371,7 +355,6 @@
     <string name="setting_haptic_feedback">Haptisk feedback</string>
     <string name="setting_haptic_feedback_description">Lad uret vibrere, når der trykkes på knapper.</string>
     <string name="setting_auto_start">Åbn Svartifoss automatisk</string>
-    <string name="setting_auto_start_description">Åbn automatisk Svartifoss på uret, når musikafspilning starter på telefonen.</string>
     <string name="setting_auto_start_apps_blacklist">Apps med automatisk start</string>
     <string name="setting_auto_start_apps_blacklist_description">Liste over medieapps, der kan starte Svartifoss automatisk</string>
     <string name="setting_dim_album_art">Skygge på afspilleren</string>
@@ -380,8 +363,6 @@
     <string name="setting_album_art_style_description">Vælg, hvordan baggrunden for \"Afspilles nu\" ser ud på uret.</string>
     <string name="setting_album_art_blur_radius">Sløringsstyrke</string>
     <string name="setting_album_art_blur_radius_description">Styrken af fuldskærmssløringen, når den valgte baggrund bruger sløring. Aktuelt <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Dæmpningsstyrke</string>
-    <string name="setting_album_art_dim_strength_description">Hvor meget albumcoveret mørknes for at gøre teksten lettere at læse. Aktuelt <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Skyggestil</string>
     <string name="setting_player_shading_intensity">Skyggestyrke</string>
     <string name="setting_player_shading_intensity_description">Hvor kraftigt skyggen gør baggrunden mørkere. 100%% er fuld styrke; gå højere for ekstra kontrast (op til 150%%). Aktuelt <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -392,11 +373,6 @@
     <string name="reset_appearance_confirm_message">Denne urskives udseendeindstillinger går tilbage til standarderne. Dine adfærdsindstillinger og andre urskiver påvirkes ikke.</string>
     <string name="reset_appearance_confirm_button">Nulstil</string>
     <string name="reset_appearance_done">Layout nulstillet til standard</string>
-    <string name="setting_reset_all_faces">Nulstil alle urskiver til standard</string>
-    <string name="setting_reset_all_faces_description">Gendan udseendet af alle indbyggede urskiver til deres oprindelige standarder</string>
-    <string name="reset_all_faces_confirm_title">Nulstil alle urskiver?</string>
-    <string name="reset_all_faces_confirm_message">Alle indbyggede urskivers udseende går tilbage til de oprindelige standarder, og et aktivt brugerdefineret tema slås fra. Dine gemte brugerdefinerede temaer, adfærdsindstillinger og valgte urskive bevares.</string>
-    <string name="reset_all_faces_confirm_button">Nulstil alle</string>
     <string name="reset_all_faces_done">Alle urskiver nulstillet til standard</string>
     <string name="face_reset_migration_title">Opdater dit urs udseende</string>
     <string name="setting_player_shading_color">Skyggefarve</string>
@@ -446,15 +422,10 @@
     <string name="setting_rotary_deadzone">Dødzone for rotary-input</string>
     <string name="setting_rotary_deadzone_description">Mindste bevægelse af kronen, før ændringer af lydstyrke eller søgning anvendes. Hjælper med at undgå utilsigtede justeringer. Aktuelt <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Wear-oplevelse</string>
     <string name="setting_swipe_gestures_hint">Swipebevægelser</string>
     <string name="setting_swipe_gestures_hint_description">Swipe op/ned/venstre kan hver åbne en valgfri handling. Tryk her for at konfigurere dem til Musik afspilles eller Ingen afspilning. Swipe mod højre er fortsat reserveret til at afslutte appen.</string>
     <string name="setting_screen_buttons_hint">Mini-knapper</string>
     <string name="setting_screen_buttons_hint_description">Op til tre synlige knapper, hver med handlinger for tryk og langt tryk. Tryk her for at konfigurere dem til Musik afspilles eller Ingen afspilning.</string>
-    <string name="dev_screen_buttons_offset">Placering af miniknapper</string>
-    <string name="dev_screen_buttons_offset_description">Foretrukken afstand i dp mellem bunden af urskærmen og miniknapperne (standard 42). Rækken justerer stadig automatisk sin placering væk fra lange titler.</string>
-    <string name="setting_screen_buttons_tilt">Knapvinkel</string>
-    <string name="setting_screen_buttons_tilt_description">Hvor meget sideknapperne følger skærmens kurve. 0 = lige række; 100 = fuld bue med vinklede ikoner.</string>
     <string name="setting_screen_buttons_bg">Baggrund for miniknapper</string>
     <string name="setting_screen_buttons_opacity">Miniknappernes opacitet</string>
     <string name="setting_screen_buttons_opacity_description">Opaciteten for hele gruppen af miniknapper (0–100%%). Aktuelt <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -469,8 +440,6 @@
     <string name="quick_panel_default_shuffle">Bland</string>
     <string name="quick_panel_default_repeat">Gentag</string>
     <string name="quick_panel_default_up_next">Næste</string>
-    <string name="setting_wear_center_long_press_queue">Hold midten nede for at åbne køen</string>
-    <string name="setting_wear_center_long_press_queue_description">Hold midten af \"Afspilles nu\"-skærmen nede for at åbne afspilningskøen.</string>
     <string name="setting_wear_center_long_press">Langt tryk i midten</string>
     <string-array name="wear_center_long_press_entries">
         <item>Skift urskive</item>
@@ -513,16 +482,9 @@
     <string name="wear_screen_theme_minimal_description">Bruger mindre, mere afdæmpede kontroller, mens alle handlinger forbliver synlige og brugbare.</string>
     <string name="wear_screen_theme_compact">Kompakt</string>
     <string name="wear_screen_theme_compact_description">Bruger en tættere kontrolvisning uden at ændre dine handlinger.</string>
-    <string name="wear_screen_theme_cinema">Biograf</string>
-    <string name="wear_screen_theme_cinema_description">Gør kontrollerne blødere uden at ændre coverbilledet.</string>
-    <string name="wear_screen_theme_vivid">Levende</string>
-    <string name="wear_screen_theme_vivid_description">Bruger større og mere fremtrædende kontroller.</string>
     <string name="wear_screen_theme_contrast">Høj kontrast</string>
     <string name="wear_screen_theme_contrast_description">Bruger større kontroller for lettere læsning.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Bruger kompakte, let dæmpede kontroller. Det gør ikke selve baggrunden mørkere — brug baggrundsindstillingerne til det.</string>
     <string name="wear_screen_theme_hidden">Skjult</string>
-    <string name="wear_screen_theme_hidden_description">Skjuler alle kontrolikoner helt. Trykzonerne forbliver aktive og fuldt funktionsdygtige.</string>
     <string name="setting_wear_font">Skrifttype</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Appens standardskrifttype.</string>
@@ -566,12 +528,9 @@
     <string name="wear_font_condensed_medium_description">En smal familie med kraftigere streger og fremragende læsbarhed.</string>
     <string name="wear_font_cursive">Kursiv</string>
     <string name="wear_font_cursive_description">En dekorativ håndskrift.</string>
-    <string name="setting_wear_dynamic_accent">Dynamisk accent på uret</string>
-    <string name="setting_wear_dynamic_accent_description">Tilpas album-baserede urfarver til det aktuelle cover. Når det er slået fra, bruger valg af Albumfarve temaets statiske accentfarve.</string>
     <string name="setting_wear_album_art_fade">Fade-overgang for albumcover</string>
     <string name="setting_wear_album_art_fade_description">Lad albumcoveret fade jævnt, når nummeret skifter.</string>
     <string name="setting_wear_title_text_mode">Titeltekst-adfærd</string>
-    <string name="setting_wear_title_text_mode_description">Bestemmer, hvordan titlen på det aktuelle nummer opfører sig, når den ikke kan være der: Automatisk kombinerer formindskning, ombrydning og rulning; de andre valg bruger kun én adfærd.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Automatisk (krymp, ombryd, rul)</item>
         <item>Rul (marquee)</item>
@@ -596,14 +555,10 @@
     <string name="setting_wear_artist_color">Kunstnertekstfarve</string>
     <string name="setting_wear_artist_custom_color">Brugerdefineret kunstnerfarve</string>
     <string name="setting_wear_artist_custom_color_description">Vælg den kunstnerfarve, der bruges med Normal behandling</string>
-    <string name="setting_wear_artist_desaturated">Dæmpet kunstnerfarve</string>
-    <string name="setting_wear_artist_desaturated_description">Dæmp den album-baserede kunstnertekstfarve — gælder kun, når \"Kunstnertekstfarve\" er sat til Albumfarve</string>
 
     <string name="setting_wear_progress_color">Farve på statuslinje</string>
     <string name="setting_wear_progress_custom_color">Brugerdefineret statuslinjefarve</string>
     <string name="setting_wear_progress_custom_color_description">Vælg den fremdrifts- og søgefarve, der bruges med Normal behandling</string>
-    <string name="setting_wear_progress_desaturated">Dæmpet statuslinjefarve</string>
-    <string name="setting_wear_progress_desaturated_description">Dæmp den album-baserede statuslinjefarve — gælder kun, når \"Farve på statuslinje\" er sat til Albumfarve</string>
 
     <string name="setting_wear_volume_color">Farve på lydstyrkelinje</string>
     <string name="setting_wear_volume_custom_color">Brugerdefineret lydstyrkefarve</string>
@@ -619,16 +574,6 @@
     <string name="setting_wear_queue_custom_color_description">Vælg den køfarve, der bruges med Normal behandling</string>
     <string name="setting_wear_shading_custom_color_description">Vælg den farve, der toner skyggegradienten</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Neutral (statisk temafarve)</item>
-        <item>Albumfarve</item>
-        <item>Brugerdefineret farve</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Klassisk</item>
@@ -876,7 +821,6 @@
     <string name="setting_wear_aod_show_track_info">Nummerinfo på altid aktiv skærm</string>
     <string name="setting_wear_aod_show_track_info_description">Vis nummerets titel og kunstner i omgivelsestilstand</string>
 
-    <string name="category_overlays_queue">Overlays og kø</string>
     <string name="category_wf_panel_shared">Fælles paneludseende</string>
     <string name="category_wf_panel_volume">Lydstyrkepanel</string>
     <string name="category_wf_panel_seek">Fremdrifts- og søgepanel</string>
@@ -899,13 +843,10 @@
     <string name="setting_wear_quick_panel_source_description">Vælg dine konfigurerede knapper eller handlinger fra den app, der afspiller lige nu.</string>
     <string name="quick_panel_open_note_title">Åbning af panelet</string>
     <string name="quick_panel_open_note_description">Dobbelttryk midt på afspilningsskærmen for at åbne panelet Hurtighandlinger på uret.</string>
-    <string name="preview_current_app_action">Handling fra aktuel app</string>
-    <string name="preview_notification_controls">Ikon fra medienotifikation</string>
     <string name="setting_wear_queue_style">Køstil</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Brug genvejscovers som baggrund</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Når Køstil er en covervariant, udfylder en handlingsrække i hurtigpanelet med et hentet genvejscover (nummer, playliste, kunstner…) også sin kapsel med billedet, ligesom Næste. Genveje uden hentet cover (et almindeligt appikon) påvirkes ikke.</string>
     <string name="setting_wear_list_row_size">Størrelse på listekapsel</string>
-    <string name="setting_wear_list_row_size_description">Højden på rækker i fuld bredde i køen, menuer og hurtigpanelet.</string>
     <string name="setting_wear_progress_gradient">Bland paletten ind i ringen</string>
     <string name="setting_wear_progress_gradient_description">Med en flerfarvet farvebehandling (Komplementær, Triadisk, Analog, Duotone) fader den massive ring gennem alle tre farver. Slå fra for en ensfarvet ring, mens albumpaletten bevares alle andre steder.</string>
     <string name="setting_wear_progress_style">Fremdriftsringstil</string>
@@ -972,7 +913,6 @@
     <string name="setting_wear_artist_color_modifier">Kunstnertone</string>
     <string name="setting_wear_clock_color_modifier">Urtone</string>
     <string name="wear_color_modifier_follow">Følg urets tone</string>
-    <string name="setting_wear_color_modifier_description">Juster hele paletten uden at ændre, hvordan den udledes — virker med alle farvebehandlinger</string>
     <string name="setting_wear_color_hue_shift">Farveforskydning</string>
     <string name="setting_wear_color_hue_shift_description">Roterer albumpaletten rundt på farvehjulet i grader (0–359). Hver behandling holder hovedfarven på albummets egen nuance, så dette er det, der varierer den. 0 bruger albumfarven som den er; en fast Normal-farve forskydes aldrig.</string>
     <string-array name="wear_color_modifier_entries">
@@ -1324,12 +1264,10 @@
 
     <string name="setting_wear_idle_auto_open">Åbn når intet afspilles</string>
     <string name="setting_wear_idle_auto_open_description">Går direkte til denne skærm, når du åbner urappen uden musikafspilning.</string>
-    <string name="wear_idle_action_resume">Fortsæt sidste app</string>
     <string name="wear_idle_action_shortcuts">Playlistegenveje</string>
     <string name="wear_idle_action_menu">Handlingsmenu</string>
     <string name="wear_idle_action_search">Søg</string>
     <string name="wear_idle_action_queue">Senest afspillet</string>
-    <string name="wear_idle_action_none">Ingen knap</string>
     <string name="wear_idle_auto_open_none">Bliv på afspilleren</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1806,9 +1744,7 @@
 
 
     <string name="setting_screen_buttons_curve">Miniknap-kurve</string>
-    <string name="setting_screen_buttons_curve_description">Vælg kurvestilen for miniknapper: flad, bue, blød, buet.</string>
     <string name="setting_screen_buttons_shape">Miniknap-form</string>
-    <string name="setting_screen_buttons_shape_description">Vælg form og layoutformat for miniknapper.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Pille (standard)</item>
         <item>Cirkel</item>
@@ -1910,16 +1846,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Neutral</item>
-        <item>Albumfarve</item>
-        <item>Brugerdefineret farve</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Fuld cover</item>
@@ -2095,9 +2021,6 @@
     <string name="setting_enable_notifications_description">Denne funktion kræver en anden app til at administrere notifikationer (Vibration Center for Wear).\n\nHver gang Vibration Center vibrerer uret, viser Svartifoss en popup med notifikationsteksten, så du hurtigt kan se den uden at forlade Svartifoss.</string>
     <string name="setting_notification_timeout">Timeout for notifikations-popup</string>
     <string name="setting_notification_timeout_description">Notifikations-popup lukker automatisk efter <![CDATA[<b>%1$s sekunder</b>]]>. Indtast 0 for at deaktivere automatisk lukning.</string>
-    <string name="app_required">App påkrævet</string>
-    <string name="vibration_center_required_description">For at bruge denne funktion skal du installere en anden (gratis) app: Vibration Center for Wear.</string>
-    <string name="open_play_store">Åbn Play Butik</string>
     <string name="error_no_notification_service_support">Beklager, din enhed ser ikke ud til at understøtte notifikationstjenester</string>
     <string name="setting_always_select_center_action">Vælg altid centerhandling</string>
     <string name="setting_always_select_center_action_description">Når aktiveret vil et tryk på handlingslisten altid vælge den midterste (fremhævede) mulighed, uanset hvilken mulighed du trykkede på.</string>
@@ -2130,7 +2053,6 @@
     <string name="color_picker_recent">Senest brugt</string>
     <string name="color_picker_copied">Farvekode kopieret</string>
     <string name="color_picker_default">Standard</string>
-    <string name="color_picker_invalid">Ugyldig farvekode</string>
     <string name="color_picker_current">Aktuel: %s</string>
 
     <string name="drawer_version_format">Version %1$s</string>
@@ -2174,13 +2096,11 @@
         <item quantity="one">%1$d gemt genvej · Tilgængelig i hurtighandlinger og urmenuen</item>
         <item quantity="other">%1$d gemte genveje · Tilgængelige i hurtighandlinger og urmenuen</item>
     </plurals>
-    <string name="category_music_apps">Musikapps og -tjenester</string>
     <string name="category_apps_content">Sangtekster og metadata</string>
     <string name="category_streaming_services">Streaminggenveje</string>
     <string name="category_queue_artwork">Købilleder</string>
     <string name="category_system_access">Android-adgang og notifikationer</string>
     <string name="setting_apps_integrations">Understøttede musiktjenester</string>
-    <string name="setting_apps_integrations_description">Links virker med YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music og SoundCloud. Ingen kontoadgang er nødvendig.</string>
     <string name="setting_apps_integrations_none">Ingen understøttet app fundet. Genveje kan stadig åbnes i en browser eller en anden kompatibel app.</string>
     <string name="setting_apps_integrations_installed">%1$d af %2$d fundet: %3$s</string>
     <string name="setting_streaming_open_mode">Åbn streaminglinks med</string>
@@ -2600,7 +2520,6 @@
     <string name="background_editor_reset_layers">Nulstil</string>
     <string name="background_editor_empty">Ingen lag. Coveret vises alene.</string>
     <string name="background_editor_note">Laget øverst på listen tegnes over alt andet; laget nederst ligger tættest på coveret.</string>
-    <string name="background_editor_full">Du kan stable op til %1$d lag.</string>
     <string name="background_layer_kind_wash">Baggrund</string>
     <string name="background_layer_kind_shade">Skygge</string>
     <string name="background_layer_kind_floor">Accentbund</string>
@@ -2611,7 +2530,6 @@
     <string name="background_layer_style_title">%1$s-lag</string>
     <string name="background_layer_opacity">Styrke</string>
     <string name="background_layer_color">Farve</string>
-    <string name="background_layer_custom_color">Vælg en farve</string>
     <string name="background_layer_duplicate">Dupliker</string>
     <string name="background_layer_remove">Fjern</string>
     <string name="background_layer_color_default">Standard</string>
@@ -3030,7 +2948,6 @@
     <string name="user_font_error_too_large">Filen er %1$s. En skrifttype skal være under %2$s for hurtigt at kunne nå uret.</string>
     <string name="user_font_error_not_a_font">Filen er ikke en skrifttype, som denne telefon kan læse. TrueType og OpenType (.ttf, .otf) virker; webskrifttyper (.woff, .woff2) gør ikke.</string>
     <string name="user_font_error_unreadable">Filen kunne ikke læses. Prøv at vælge den igen, eller kopier den først til denne telefon.</string>
-    <string name="user_font_not_shareable">Temaer, der bruger din egen skrifttype, bliver på denne telefon</string>
     <string name="setting_custom_album_art_image">Billede der skal bruges</string>
     <string name="setting_custom_album_art_folder">Kildemappe</string>
     <string name="setting_custom_album_art_none">Ikke valgt endnu — tryk for at vælge</string>
@@ -3038,7 +2955,6 @@
     <string name="custom_album_art_image_set">Det billede vil nu ligge bag afspilleren.</string>
     <string name="custom_album_art_folder_set">Et billede fra den mappe vælges for hvert nummer.</string>
     <string name="custom_album_art_error">Det kunne ikke åbnes. Vælg det igen, eller vælg noget fra telefonens eget lager.</string>
-    <string name="custom_album_art_not_shareable">Temaer, der bruger dine egne billeder, bliver på denne telefon</string>
     <string name="setting_wear_text_block_align">Tekstjustering</string>
     <string name="setting_wear_text_block_align_description">Hvilken kant nummerteksten justeres mod. Følg urskive bevarer den justering, som hver urskive er designet til.</string>
     <string name="setting_wear_text_block_position">Tekstposition</string>
@@ -3139,7 +3055,6 @@
         <item quantity="one">%1$d-tjenesten bruger en valgt app</item>
         <item quantity="other">%1$d-tjenester bruger udvalgte apps</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Apps, der kan åbne linket, plus installerede medieafspillere, vises.</string>
     <string name="streaming_route_automatic">Automatisk (registreret app)</string>
     <string name="action_symfonium_start">Start medie i Symfonium</string>
     <string name="action_symfonium_start_named">Start i Symfonium: %1$s</string>

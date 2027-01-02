@@ -31,7 +31,6 @@
     <string name="back_button">Vissza</string>
     <string name="turn_bezel_cw">Lünetta forgatása az óramutató járásával megegyezően</string>
     <string name="turn_bezel_ccw">Lünetta forgatása az óramutató járásával ellentétesen</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">Kedvelés</string>
     <string name="quick_action_shuffle">Véletlen sorrend</string>

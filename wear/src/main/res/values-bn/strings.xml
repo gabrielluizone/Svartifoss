@@ -31,7 +31,6 @@
     <string name="back_button">পেছনে</string>
     <string name="turn_bezel_cw">বেজেল ঘড়ির কাঁটার দিকে ঘোরান</string>
     <string name="turn_bezel_ccw">বেজেল ঘড়ির কাঁটার বিপরীতে ঘোরান</string>
-    <string name="playback_time_format" translatable="false">%1$s / %2$s</string>
     <string name="volume_percent_format" translatable="false">%1$d%%</string>
     <string name="quick_action_like">লাইক</string>
     <string name="quick_action_shuffle">শাফল</string>

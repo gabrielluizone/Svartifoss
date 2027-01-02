@@ -57,7 +57,6 @@
     <string name="controls_state_playing">音楽を再生中</string>
     <string name="controls_state_stopped">再生なし</string>
 
-    <string name="watch_live_preview">ウォッチのライブプレビュー</string>
     <string name="watch_preview_description">選択したウォッチ画面のライブプレビューです。ウォッチで試す前に変更内容をここで確認できます。</string>
     <string name="watch_section_style">プレーヤー</string>
     <string name="watch_section_style_description">プレーヤーのレイアウトと、タイトル、時間、進行状況の表示方法を選択します。</string>
@@ -73,8 +72,6 @@
     <string name="watch_section_panels_description">音量、シーク、クイックパネル、キューのスタイルを設定します。行にフォーカスすると、その画面がプレビューで開きます。</string>
     <string name="watch_section_mini_buttons">ミニボタン</string>
     <string name="watch_section_mini_buttons_description">オプションのショートカット行のスタイルを設定します。下の「ミニボタン」をタップすると、コントロールでアクションを割り当てられます。</string>
-    <string name="watch_overview_description">カスタマイズする項目を選びます。プレビューと保存済みテーマは、どの領域でも有効なままです。</string>
-    <string name="watch_back_to_overview">ウォッチ領域に戻る</string>
 
     <string name="settings_section_general">一般</string>
     <string name="settings_section_general_description">アプリテーマ、アクセントカラー、アップデート設定。</string>
@@ -86,8 +83,6 @@
     <string name="settings_section_apps_description">歌詞とメタデータ、ストリーミングショートカット、キューのアートワーク、Android アクセスを設定します。</string>
     <string name="settings_section_data">データ &amp; サポート</string>
     <string name="settings_section_data_description">設定をバックアップし、バージョンや診断を確認したり、ヘルプを利用したりします。</string>
-    <string name="settings_overview_description">領域を選択します。関連するオプションはまとめて表示されますが、検索から任意の設定へ直接移動することもできます。</string>
-    <string name="settings_back_to_overview">設定領域に戻る</string>
 
     <!-- Guide / tutorial tab -->
     <string name="tutorial_header">Svartifoss の使い方</string>
@@ -150,8 +145,6 @@
     <string name="action_volume_up">音量を上げる</string>
     <string name="volume_down">音量を下げる</string>
     <string name="group_volume_controls">音量コントロール</string>
-    <string name="no_watch_detected">ウォッチが検出されません</string>
-    <string name="connection_instructions">接続を開始するにはウォッチで Svartifoss を開いてください</string>
     <string name="playing_controls">再生中のコントロール</string>
     <string name="stopped_controls">再生なし時のコントロール</string>
     <string name="actions_menu">アクションメニュー</string>
@@ -234,7 +227,6 @@
     <string name="swap_action">アクションを入れ替え</string>
     <string name="open_actions_menu">アクションメニューを開く</string>
     <string name="open_playlist_menu">現在のプレイリストを表示</string>
-    <string name="misc_settings">その他の設定</string>
 
     <string name="category_backup">バックアップ</string>
     <string name="export_config">設定をエクスポート</string>
@@ -249,8 +241,6 @@
     <string name="action_restart_now">今すぐ再起動</string>
 
     <string name="category_about">情報</string>
-    <string name="category_music_screen">音楽画面</string>
-    <string name="category_watch_screen">ウォッチ画面</string>
     <string name="category_mini_buttons">ミニボタン</string>
     <string name="category_screen_face">プレーヤーの外観</string>
     <string name="category_wf_screen_behavior">画面の動作</string>
@@ -291,11 +281,9 @@
     <string name="preview_verse_current">現在再生中の行</string>
     <string name="preview_verse_next">その次の行</string>
     <string name="preview_chat_today">今日</string>
-    <string name="category_gestures">ジェスチャー &amp; 入力</string>
     <string name="category_watch_navigation">ナビゲーション &amp; ショートカット</string>
     <string name="category_rotary_input">回転入力 &amp; 調整</string>
     <string name="category_watch_feedback">フィードバック &amp; 終了動作</string>
-    <string name="category_watch_display">ウォッチ画面</string>
     <string name="setting_wear_keep_screen_on">画面をオンのままにする</string>
     <string name="setting_wear_keep_screen_on_description">Svartifoss の画面が開いている間、非アクティブタイムアウトでウォッチ画面が消えないようにします。手首を下げるとウォッチは暗くなります。このジェスチャーはシステム側の動作です。バッテリー消費が増えます。歌詞画面はこの設定に関係なく常にオンのままです。</string>
     <string name="setting_lyrics_enabled">オンラインで歌詞を検索</string>
@@ -324,7 +312,6 @@
     <string name="setting_always_show_time_on_description">現在時刻を常に表示します。上部のアクションアイコンは表示されず時計に置き換わりますが、アクション自体は通常どおり機能します。</string>
     <string name="notification_action_stop">停止</string>
     <string name="notification_action_force_stop">強制停止</string>
-    <string name="notification_action_themes">テーマ</string>
     <string name="notification_up_next">次のトラック：%1$s</string>
     <string name="error_notification_access">通知へのアクセス権がありません。スマートフォンを確認してください。</string>
     <string name="error_notifications">エラー通知</string>
@@ -352,13 +339,10 @@
     <string name="no_watch_app_title">ウォッチに Svartifoss をインストール</string>
     <string name="no_watch_app_description">ペアリング済みの Wear OS ウォッチで Svartifoss のウォッチアプリが見つかりませんでした。スマートフォンとウォッチのアプリは連携して動作するため、ウォッチアプリがないと手首から再生を操作できません。\n\nGoogle Play がウォッチアプリを自動的にインストールします。数分かかることがあります。表示されていない場合は、下をタップしてウォッチの Play ストアで Svartifoss を開いてください。</string>
     <string name="no_watch_app_button">ウォッチで開く</string>
-    <string name="required_permission">必要な権限</string>
     <string name="setting_pause_on_swipe_exit">スワイプ終了時に再生を一時停止</string>
     <string name="setting_pause_on_swipe_exit_description">ウォッチで左スワイプして Svartifoss を終了すると、再生中の内容を自動的に一時停止します。\n\n電源ボタンから終了した場合は影響せず、自動一時停止もしません。</string>
     <string name="setting_rotating_crown_off_period">回転入力の画面オン遅延</string>
     <string name="setting_rotating_crown_off_period_description">回転入力（回転クラウンなど）は一部のデバイスで敏感すぎる場合があります。誤った音量変更を防ぐため、画面をオンにしてから <![CDATA[<b>%1$s ミリ秒</b>]]> は回転入力が無効になります。</string>
-    <string name="setting_rotary_seek">回転クラウンでシーク</string>
-    <string name="setting_rotary_seek_description">有効にすると、クラウンを回して音量を変える代わりに現在の曲内をスクラブします。音量は画面上または物理ボタンで引き続き変更できます。</string>
     <string name="setting_wear_rotary_action">回転クラウン / ベゼル</string>
     <string name="wear_rotary_action_volume">音量を変更</string>
     <string name="wear_rotary_action_seek">曲内をシーク</string>
@@ -370,7 +354,6 @@
     <string name="setting_haptic_feedback">触覚フィードバック</string>
     <string name="setting_haptic_feedback_description">ボタンを押したときにウォッチを振動させます。</string>
     <string name="setting_auto_start">Svartifoss を自動的に開く</string>
-    <string name="setting_auto_start_description">スマートフォンで音楽の再生が始まったら、ウォッチで Svartifoss を自動的に開きます。</string>
     <string name="setting_auto_start_apps_blacklist">自動起動するアプリ</string>
     <string name="setting_auto_start_apps_blacklist_description">Svartifoss を自動起動できるメディアアプリの一覧</string>
     <string name="setting_dim_album_art">プレーヤーのシェーディング</string>
@@ -379,8 +362,6 @@
     <string name="setting_album_art_style_description">ウォッチの再生中画面の背景表示を選びます。</string>
     <string name="setting_album_art_blur_radius">ぼかしの強さ</string>
     <string name="setting_album_art_blur_radius_description">選択した背景でぼかしを使用するときの全画面ぼかしの強さです。現在 <![CDATA[<b>%1$s px</b>]]> です。</string>
-    <string name="setting_album_art_dim_strength">暗さの強さ</string>
-    <string name="setting_album_art_dim_strength_description">文字を読みやすくするためにアルバムアートを暗くする強さです。現在 <![CDATA[<b>%1$s%%</b>]]> です。</string>
     <string name="setting_player_shading_style">シェーディングのスタイル</string>
     <string name="setting_player_shading_intensity">シェーディングの強さ</string>
     <string name="setting_player_shading_intensity_description">シェーディングで背景を暗くする強さです。100%% が最大強度で、より高くするとコントラストをさらに上げられます（最大 150%%）。現在 <![CDATA[<b>%1$s%%</b>]]> です。</string>
@@ -391,11 +372,6 @@
     <string name="reset_appearance_confirm_message">このフェイスの外観設定が既定値に戻ります。動作設定やほかのフェイスには影響しません。</string>
     <string name="reset_appearance_confirm_button">リセット</string>
     <string name="reset_appearance_done">レイアウトを既定値にリセットしました</string>
-    <string name="setting_reset_all_faces">すべてのフェイスを既定値にリセット</string>
-    <string name="setting_reset_all_faces_description">すべての内蔵フェイスの外観を元の既定値に戻します</string>
-    <string name="reset_all_faces_confirm_title">すべてのフェイスをリセットしますか？</string>
-    <string name="reset_all_faces_confirm_message">すべての内蔵フェイスの外観が元の既定値に戻り、有効なカスタムテーマはオフになります。保存済みのカスタムテーマ、動作設定、選択中のフェイスは保持されます。</string>
-    <string name="reset_all_faces_confirm_button">すべてリセット</string>
     <string name="reset_all_faces_done">すべてのフェイスを既定値にリセットしました</string>
     <string name="face_reset_migration_title">ウォッチの外観を更新</string>
     <string name="setting_player_shading_color">シェーディングの色</string>
@@ -445,15 +421,10 @@
     <string name="setting_rotary_deadzone">回転入力のデッドゾーン</string>
     <string name="setting_rotary_deadzone_description">音量や再生位置の変更を適用するために必要なクラウンの最小移動量です。誤操作を防ぐのに役立ちます。現在 <![CDATA[<b>%1$s</b>]]> です。</string>
 
-    <string name="category_wear_experience">Wear の操作感</string>
     <string name="setting_swipe_gestures_hint">スワイプジェスチャー</string>
     <string name="setting_swipe_gestures_hint_description">上/下/左へのスワイプには、それぞれ任意のアクションを設定できます。ここをタップして「音楽再生中」と「再生なし」の動作を設定します。右スワイプはアプリ終了専用です。</string>
     <string name="setting_screen_buttons_hint">ミニボタン</string>
     <string name="setting_screen_buttons_hint_description">最大3個のボタンを表示でき、それぞれにタップと長押しのアクションを設定できます。ここをタップして「音楽再生中」と「再生なし」の動作を設定します。</string>
-    <string name="dev_screen_buttons_offset">ミニボタンの位置</string>
-    <string name="dev_screen_buttons_offset_description">ウォッチ画面の下端とミニボタンの間の推奨距離（dp、既定値42）。長いタイトルを避けるため、ボタン列は自動的に位置調整されます。</string>
-    <string name="setting_screen_buttons_tilt">ボタンの傾き</string>
-    <string name="setting_screen_buttons_tilt_description">サイドボタンを画面のカーブに沿わせる度合いです。0 = 直線、100 = アイコンを傾けた完全な弧。</string>
     <string name="setting_screen_buttons_bg">ミニボタンの背景</string>
     <string name="setting_screen_buttons_opacity">ミニボタンの不透明度</string>
     <string name="setting_screen_buttons_opacity_description">ミニボタングループ全体の不透明度（0～100%%）。現在 <![CDATA[<b>%1$s%%</b>]]> です。</string>
@@ -468,8 +439,6 @@
     <string name="quick_panel_default_shuffle">シャッフル</string>
     <string name="quick_panel_default_repeat">リピート</string>
     <string name="quick_panel_default_up_next">次の曲</string>
-    <string name="setting_wear_center_long_press_queue">中央を長押ししてキューを開く</string>
-    <string name="setting_wear_center_long_press_queue_description">再生中画面の中央を長押しして再生キューを開きます。</string>
     <string name="setting_wear_center_long_press">中央を長押し</string>
     <string-array name="wear_center_long_press_entries">
         <item>ウォッチフェイスを変更</item>
@@ -512,16 +481,9 @@
     <string name="wear_screen_theme_minimal_description">すべてのアクションを表示して使える状態のまま、コントロールを小さく控えめにします。</string>
     <string name="wear_screen_theme_compact">コンパクト</string>
     <string name="wear_screen_theme_compact_description">アクションを変えずに、より詰めたコントロール表示にします。</string>
-    <string name="wear_screen_theme_cinema">シネマ</string>
-    <string name="wear_screen_theme_cinema_description">アートワークはそのままに、コントロールを柔らかな印象にします。</string>
-    <string name="wear_screen_theme_vivid">ビビッド</string>
-    <string name="wear_screen_theme_vivid_description">より大きく目立つコントロールを使用します。</string>
     <string name="wear_screen_theme_contrast">高コントラスト</string>
     <string name="wear_screen_theme_contrast_description">読みやすさを高めるため、より大きなコントロールを使用します。</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">コンパクトで少し暗めのコントロールを使用します。背景自体は暗くしません。必要に応じて背景設定を使用してください。</string>
     <string name="wear_screen_theme_hidden">非表示</string>
-    <string name="wear_screen_theme_hidden_description">すべてのコントロールアイコンを完全に非表示にします。タッチ領域は有効なままで、すべての操作を使用できます。</string>
     <string name="setting_wear_font">書体</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">アプリの既定の書体。</string>
@@ -565,12 +527,9 @@
     <string name="wear_font_condensed_medium_description">より力強い線と優れた可読性を備えた細身のファミリーです。</string>
     <string name="wear_font_cursive">筆記体</string>
     <string name="wear_font_cursive_description">装飾的なスクリプト書体です。</string>
-    <string name="setting_wear_dynamic_accent">ウォッチで動的アクセント</string>
-    <string name="setting_wear_dynamic_accent_description">アルバム由来のウォッチカラーを現在のカバーアートに合わせます。オフの場合、「アルバムカラー」の選択肢は静的なテーマのアクセント色を使用します。</string>
     <string name="setting_wear_album_art_fade">アルバムアートのフェード切り替え</string>
     <string name="setting_wear_album_art_fade_description">曲が変わったとき、アルバムアートを滑らかにフェード切り替えします。</string>
     <string name="setting_wear_title_text_mode">タイトルテキストの動作</string>
-    <string name="setting_wear_title_text_mode_description">再生中のタイトルが収まらない場合の動作を設定します。「自動」は縮小、折り返し、スクロールを組み合わせ、その他の選択肢では1つの動作だけを使用します。</string>
     <string-array name="wear_title_text_mode_entries">
         <item>自動（縮小→折り返し→スクロール）</item>
         <item>スクロール（マーキー）</item>
@@ -595,14 +554,10 @@
     <string name="setting_wear_artist_color">アーティスト文字色</string>
     <string name="setting_wear_artist_custom_color">アーティストのカスタム色</string>
     <string name="setting_wear_artist_custom_color_description">「通常」処理で使用するアーティスト色を選択します</string>
-    <string name="setting_wear_artist_desaturated">彩度を抑えたアーティスト色</string>
-    <string name="setting_wear_artist_desaturated_description">アルバム由来のアーティスト文字色を柔らかくします。「アーティスト文字色」が「アルバムカラー」の場合にのみ適用されます</string>
 
     <string name="setting_wear_progress_color">プログレスバーの色</string>
     <string name="setting_wear_progress_custom_color">プログレスバーのカスタム色</string>
     <string name="setting_wear_progress_custom_color_description">「通常」処理で使用する進捗・シーク色を選択します</string>
-    <string name="setting_wear_progress_desaturated">彩度を抑えたプログレスバー色</string>
-    <string name="setting_wear_progress_desaturated_description">アルバム由来のプログレスバー色を柔らかくします。「プログレスバーの色」が「アルバムカラー」の場合にのみ適用されます</string>
 
     <string name="setting_wear_volume_color">音量バーの色</string>
     <string name="setting_wear_volume_custom_color">音量のカスタム色</string>
@@ -618,16 +573,6 @@
     <string name="setting_wear_queue_custom_color_description">「通常」処理で使用するキューの色を選択します</string>
     <string name="setting_wear_shading_custom_color_description">シェーディンググラデーションに色味を付ける色を選択します</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>ニュートラル（固定テーマ色）</item>
-        <item>アルバムカラー</item>
-        <item>カスタムカラー</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>クラシック</item>
@@ -875,7 +820,6 @@
     <string name="setting_wear_aod_show_track_info">常時表示でトラック情報</string>
     <string name="setting_wear_aod_show_track_info_description">アンビエントモードで曲名とアーティストを表示します</string>
 
-    <string name="category_overlays_queue">オーバーレイとキュー</string>
     <string name="category_wf_panel_shared">共通パネルの外観</string>
     <string name="category_wf_panel_volume">音量パネル</string>
     <string name="category_wf_panel_seek">進捗とシークパネル</string>
@@ -898,13 +842,10 @@
     <string name="setting_wear_quick_panel_source_description">設定したボタン、または現在再生中のアプリが提供するアクションを選択します。</string>
     <string name="quick_panel_open_note_title">パネルを開く</string>
     <string name="quick_panel_open_note_description">再生画面の中央をダブルタップすると、ウォッチでクイックアクションパネルが開きます。</string>
-    <string name="preview_current_app_action">現在のアプリのアクション</string>
-    <string name="preview_notification_controls">メディア通知のアイコン</string>
     <string name="setting_wear_queue_style">キューのスタイル</string>
     <string name="setting_wear_quick_panel_shortcut_cover">ショートカットのカバーを背景として使用</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">キュースタイルがカバーバリアントの場合、取得済みのショートカットカバー（曲、プレイリスト、アーティストなど）を持つクイックパネルのアクション行でも、「次へ」と同様にそのアートでカプセルを塗りつぶします。取得済みカバーがないショートカット（通常のアプリアイコン）は影響を受けません。</string>
     <string name="setting_wear_list_row_size">リストのピルサイズ</string>
-    <string name="setting_wear_list_row_size_description">キュー、メニュー、クイックパネルにある全幅行の高さです。</string>
     <string name="setting_wear_progress_gradient">パレットをリングにブレンド</string>
     <string name="setting_wear_progress_gradient_description">複数色のカラートリートメント（補色、トライアド、類似色、デュオトーン）では、単色リングが3色すべてを通ってフェードします。アルバムパレットを他の場所では維持しつつ、リングだけを単色にするにはオフにします。</string>
     <string name="setting_wear_progress_style">プログレスリングのスタイル</string>
@@ -971,7 +912,6 @@
     <string name="setting_wear_artist_color_modifier">アーティストのトーン</string>
     <string name="setting_wear_clock_color_modifier">時計のトーン</string>
     <string name="wear_color_modifier_follow">ウォッチのトーンに従う</string>
-    <string name="setting_wear_color_modifier_description">パレットの生成方法は変えずに全体を調整します。すべてのカラートリートメントで機能します</string>
     <string name="setting_wear_color_hue_shift">色相シフト</string>
     <string name="setting_wear_color_hue_shift_description">アルバムパレットを色相環上で回転させます（0～359度）。どのトリートメントでも主色はアルバム固有の色相に固定されるため、これで変化を付けます。0 ではアルバム色をそのまま使用し、固定の「通常」色はシフトされません。</string>
     <string-array name="wear_color_modifier_entries">
@@ -1323,12 +1263,10 @@
 
     <string name="setting_wear_idle_auto_open">何も再生していないときに開く</string>
     <string name="setting_wear_idle_auto_open_description">音楽が再生されていない状態でウォッチアプリを開いたとき、この画面へ直接移動します。</string>
-    <string name="wear_idle_action_resume">最後のアプリを再開</string>
     <string name="wear_idle_action_shortcuts">プレイリストのショートカット</string>
     <string name="wear_idle_action_menu">アクションメニュー</string>
     <string name="wear_idle_action_search">検索</string>
     <string name="wear_idle_action_queue">最近再生した項目</string>
-    <string name="wear_idle_action_none">ボタンなし</string>
     <string name="wear_idle_auto_open_none">プレーヤーに留まる</string>
 
     <string-array name="wear_paused_hold_entries">
@@ -1805,9 +1743,7 @@
 
 
     <string name="setting_screen_buttons_curve">ミニボタンのカーブ</string>
-    <string name="setting_screen_buttons_curve_description">ミニボタンの曲率スタイルを選択します: フラット、アーク、ソフト、カーブ。</string>
     <string name="setting_screen_buttons_shape">ミニボタンの形</string>
-    <string name="setting_screen_buttons_shape_description">ミニボタンの形状とレイアウト形式を選択します。</string>
     <string-array name="screen_buttons_shape_entries">
         <item>ピル（デフォルト）</item>
         <item>円</item>
@@ -1909,16 +1845,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>ニュートラル</item>
-        <item>アルバムカラー</item>
-        <item>カスタムカラー</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>フルカバー</item>
@@ -2094,9 +2020,6 @@
     <string name="setting_enable_notifications_description">この機能には、通知を管理する別のアプリ（Vibration Center for Wear）が必要です。\n\nVibration Center がウォッチを振動させるたびに、Svartifoss が通知テキストのポップアップを表示するため、Svartifoss を離れずに通知をすばやく確認できます。</string>
     <string name="setting_notification_timeout">通知ポップアップのタイムアウト</string>
     <string name="setting_notification_timeout_description">通知ポップアップは <![CDATA[<b>%1$s 秒</b>]]> 後に自動的に閉じます。自動終了を無効にするには 0 を入力します。</string>
-    <string name="app_required">必要なアプリ</string>
-    <string name="vibration_center_required_description">この機能を使うには、別の（無料）アプリ Vibration Center for Wear をインストールする必要があります。</string>
-    <string name="open_play_store">Play ストアを開く</string>
     <string name="error_no_notification_service_support">申し訳ありません。このデバイスは通知サービスに対応していないようです</string>
     <string name="setting_always_select_center_action">常に中央のアクションを選択</string>
     <string name="setting_always_select_center_action_description">有効にすると、アクションリストをタップしたとき、実際にタップした項目に関係なく中央の（強調表示された）オプションが常に選択されます。</string>
@@ -2129,7 +2052,6 @@
     <string name="color_picker_recent">最近使用した色</string>
     <string name="color_picker_copied">カラーコードをコピーしました</string>
     <string name="color_picker_default">既定</string>
-    <string name="color_picker_invalid">無効なカラーコード</string>
     <string name="color_picker_current">現在: %s</string>
 
     <string name="drawer_version_format">バージョン %1$s</string>
@@ -2172,13 +2094,11 @@
     <plurals name="watch_streaming_shortcuts_summary">
         <item quantity="other">保存済みショートカット %1$d 件 · クイックアクションとウォッチメニューで利用可能</item>
     </plurals>
-    <string name="category_music_apps">音楽アプリとサービス</string>
     <string name="category_apps_content">歌詞とメタデータ</string>
     <string name="category_streaming_services">ストリーミングショートカット</string>
     <string name="category_queue_artwork">キューのアートワーク</string>
     <string name="category_system_access">Android のアクセス権と通知</string>
     <string name="setting_apps_integrations">対応している音楽サービス</string>
-    <string name="setting_apps_integrations_description">リンクは YouTube Music、Spotify、Deezer、TIDAL、Apple Music、Amazon Music、SoundCloud で動作します。アカウントへのアクセスは必要ありません。</string>
     <string name="setting_apps_integrations_none">対応アプリが検出されませんでした。ショートカットは引き続きブラウザや他の互換アプリで開けます。</string>
     <string name="setting_apps_integrations_installed">%2$d 件中 %1$d 件を検出: %3$s</string>
     <string name="setting_streaming_open_mode">ストリーミングリンクを開くアプリ</string>
@@ -2596,7 +2516,6 @@
     <string name="background_editor_reset_layers">リセット</string>
     <string name="background_editor_empty">レイヤーはありません。アートワークのみ表示されます。</string>
     <string name="background_editor_note">このリストの最上部のレイヤーはすべての上に描画され、最下部のレイヤーはアートワークに最も近い位置に置かれます。</string>
-    <string name="background_editor_full">最大 %1$d レイヤーまで重ねられます。</string>
     <string name="background_layer_kind_wash">背景</string>
     <string name="background_layer_kind_shade">シェーディング</string>
     <string name="background_layer_kind_floor">アクセントフロア</string>
@@ -2607,7 +2526,6 @@
     <string name="background_layer_style_title">%1$s レイヤー</string>
     <string name="background_layer_opacity">強度</string>
     <string name="background_layer_color">色</string>
-    <string name="background_layer_custom_color">色を選択</string>
     <string name="background_layer_duplicate">複製</string>
     <string name="background_layer_remove">削除</string>
     <string name="background_layer_color_default">デフォルト</string>
@@ -3026,7 +2944,6 @@
     <string name="user_font_error_too_large">そのファイルは %1$s です。時計へ素早く送るには、フォントを %2$s 未満にする必要があります。</string>
     <string name="user_font_error_not_a_font">そのファイルはこのスマートフォンで読み取れるフォントではありません。TrueType と OpenType（.ttf、.otf）は使用できますが、Web フォント（.woff、.woff2）は使用できません。</string>
     <string name="user_font_error_unreadable">そのファイルを読み取れませんでした。もう一度選ぶか、先にこのスマートフォンへコピーしてください。</string>
-    <string name="user_font_not_shareable">自分のフォントを使うテーマはこのスマートフォンにのみ残ります</string>
     <string name="setting_custom_album_art_image">使用する画像</string>
     <string name="setting_custom_album_art_folder">描画元フォルダー</string>
     <string name="setting_custom_album_art_none">未選択 — タップして選択</string>
@@ -3034,7 +2951,6 @@
     <string name="custom_album_art_image_set">その画像はプレーヤーの背後に表示されます。</string>
     <string name="custom_album_art_folder_set">そのフォルダーの画像が各トラックごとに描画されます。</string>
     <string name="custom_album_art_error">開けませんでした。もう一度選ぶか、このスマートフォン自身のストレージ内のものを選択してください。</string>
-    <string name="custom_album_art_not_shareable">自分の画像を使うテーマはこのスマートフォンにのみ残ります</string>
     <string name="setting_wear_text_block_align">テキスト配置</string>
     <string name="setting_wear_text_block_align_description">トラックテキストを揃える側です。「フェイスに従う」では、各フェイスに設計された配置を保持します。</string>
     <string name="setting_wear_text_block_position">テキスト位置</string>
@@ -3135,7 +3051,6 @@
         <item quantity="one">%1$d サービスは選択されたアプリを使用します</item>
         <item quantity="other">%1$d サービスは選択されたアプリを使用します</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">リンクを開くことができるアプリと、インストールされているメディア プレーヤーが表示されます。</string>
     <string name="streaming_route_automatic">自動（検出されたアプリ）</string>
     <string name="action_symfonium_start">Symfonium でメディアを開始</string>
     <string name="action_symfonium_start_named">Symfonium で開始：%1$s</string>

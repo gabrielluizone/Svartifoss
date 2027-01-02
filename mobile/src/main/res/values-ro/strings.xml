@@ -56,7 +56,6 @@
     <string name="controls_state_playing">Muzică în redare</string>
     <string name="controls_state_stopped">Fără redare</string>
 
-    <string name="watch_live_preview">Previzualizare live ceas</string>
     <string name="watch_preview_description">Previzualizare live a suprafeței ceasului selectate. Modificările apar aici înainte de a le încerca pe ceas.</string>
     <string name="watch_section_style">Player</string>
     <string name="watch_section_style_description">Alegeți aspectul playerului și modul în care se comportă titlul, timpul și progresul.</string>
@@ -137,8 +136,6 @@
     <string name="action_volume_up">Mărește volumul</string>
     <string name="volume_down">Micșorează volumul</string>
     <string name="group_volume_controls">Comenzi de volum</string>
-    <string name="no_watch_detected">Niciun ceas detectat</string>
-    <string name="connection_instructions">Deschideți Svartifoss pe ceas pentru a iniția conectarea</string>
     <string name="playing_controls">Comenzi în timpul redării</string>
     <string name="stopped_controls">Comenzi fără redare</string>
     <string name="actions_menu">Meniu de acțiuni</string>
@@ -222,7 +219,6 @@
     <string name="swap_action">Schimbă acțiunea</string>
     <string name="open_actions_menu">Deschide meniul de acțiuni</string>
     <string name="open_playlist_menu">Afișează lista curentă de redare</string>
-    <string name="misc_settings">Setări diverse</string>
 
     <string name="category_backup">Backup</string>
     <string name="export_config">Exportă configurația</string>
@@ -237,8 +233,6 @@
     <string name="action_restart_now">Repornește acum</string>
 
     <string name="category_about">Despre</string>
-    <string name="category_music_screen">Ecran muzică</string>
-    <string name="category_watch_screen">Ecran ceas</string>
     <string name="category_mini_buttons">Mini butoane</string>
     <string name="category_screen_face">Aspect player</string>
     <string name="category_album_background">Fundal album</string>
@@ -256,7 +250,6 @@
     <string name="preview_verse_previous">versul anterior</string>
     <string name="preview_verse_current">versul care rulează acum</string>
     <string name="preview_verse_next">și cel următor</string>
-    <string name="category_gestures">Gesturi și intrare</string>
     <string name="setting_overlay_blur_radius">Neclaritate suprapunere</string>
     <string name="setting_overlay_blur_radius_description">Intensitatea neclarității (px) a fundalului mat din spatele inelelor de volum/căutare și al panoului de acțiuni rapide — independentă de neclaritatea fundalului cu coperta albumului</string>
     <string name="category_action_list">Listă de acțiuni</string>
@@ -280,7 +273,6 @@
     <string name="setting_always_show_time_on_description">Ora curentă va fi afișată întotdeauna. Pictograma de acțiune de sus nu va fi vizibilă (va fi înlocuită de ceas), dar acțiunea va continua să funcționeze normal.</string>
     <string name="notification_action_stop">Oprește</string>
     <string name="notification_action_force_stop">Oprire forțată</string>
-    <string name="notification_action_themes">Teme</string>
     <string name="notification_up_next">Următoarea piesă: %1$s</string>
     <string name="error_notification_access">Fără acces la notificări. Verificați telefonul.</string>
     <string name="error_notifications">Notificări de eroare</string>
@@ -294,13 +286,10 @@
     <string name="no_watch_app_title">Instalați Svartifoss pe ceas</string>
     <string name="no_watch_app_description">Svartifoss nu a putut găsi aplicația sa pentru ceas pe ceasul Wear OS împerecheat. Aplicațiile pentru telefon și ceas lucrează împreună — fără aplicația pentru ceas, controlul redării de la încheietură nu va funcționa.\n\nGoogle Play instalează automat aplicația pentru ceas — poate dura câteva minute. Dacă nu a apărut, atinge mai jos pentru a deschide Svartifoss în Play Store de pe ceasul tău.</string>
     <string name="no_watch_app_button">Deschide pe ceas</string>
-    <string name="required_permission">Permisiune necesară</string>
     <string name="setting_pause_on_swipe_exit">Pune redarea pe pauză la ieșirea prin glisare</string>
     <string name="setting_pause_on_swipe_exit_description">Pune automat pauză oricărei redări la ieșirea din Svartifoss pe ceas prin gestul de glisare la stânga.\n\nIeșirea prin butonul de pornire nu este afectată și nu va pune niciodată pauză automat.</string>
     <string name="setting_rotating_crown_off_period">Întârziere intrare rotativă după pornirea ecranului</string>
     <string name="setting_rotating_crown_off_period_description">Intrările rotative (de exemplu, coroanele rotative) pot fi prea sensibile pe unele dispozitive. Pentru a preveni schimbări accidentale de volum, intrarea rotativă va fi dezactivată timp de <![CDATA[<b>%1$s milisecunde</b>]]> după ce porniți ecranul.</string>
-    <string name="setting_rotary_seek">Căutare cu coroana rotativă</string>
-    <string name="setting_rotary_seek_description">Când este activat, rotirea coroanei derulează prin piesa curentă în loc să schimbe volumul. Volumul poate fi în continuare modificat cu butoanele de pe ecran sau fizice.</string>
     <string name="setting_rotating_sensitivity">Sensibilitatea intrării rotative</string>
     <string name="setting_rotating_sensitivity_description">Sensibilitatea intrării rotative. Un număr mai mare înseamnă că mișcarea coroanei rotative în același mod va crește volumul mai mult. Setat momentan la <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_disable_ambient_physical_double_click">Dezactivează dublul clic al butonului fizic în modul ambiental</string>
@@ -308,7 +297,6 @@
     <string name="setting_haptic_feedback">Feedback haptic</string>
     <string name="setting_haptic_feedback_description">Vibrează ceasul la apăsarea butoanelor.</string>
     <string name="setting_auto_start">Deschide Svartifoss automat</string>
-    <string name="setting_auto_start_description">Deschide automat Svartifoss pe ceas când începe redarea muzicii pe telefon.</string>
     <string name="setting_auto_start_apps_blacklist">Aplicații de pornire automată</string>
     <string name="setting_auto_start_apps_blacklist_description">Lista aplicațiilor media care pot porni automat Svartifoss</string>
     <string name="setting_dim_album_art">Umbrire player</string>
@@ -317,8 +305,6 @@
     <string name="setting_album_art_style_description">Alegeți cum arată fundalul de redare pe ceas.</string>
     <string name="setting_album_art_blur_radius">Intensitatea neclarității</string>
     <string name="setting_album_art_blur_radius_description">Intensitatea neclarității pe tot ecranul oricând fundalul selectat folosește neclaritate. Setat momentan la <![CDATA[<b>%1$s px</b>]]>.</string>
-    <string name="setting_album_art_dim_strength">Intensitatea întunecării</string>
-    <string name="setting_album_art_dim_strength_description">Cât de puternic este întunecată coperta albumului pentru lizibilitatea textului. Setat momentan la <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_player_shading_style">Stil de umbrire</string>
     <string name="setting_player_shading_intensity">Intensitate umbrire</string>
     <string name="setting_player_shading_intensity_description">Cât de puternic întunecă umbrirea fundalul. 100%% este intensitatea maximă; creșteți pentru contrast suplimentar (până la 150%%). Setat momentan la <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -329,11 +315,6 @@
     <string name="reset_appearance_confirm_message">Setările de aspect ale acestei fețe revin la valorile implicite. Setările dvs. de comportament și alte fețe nu sunt afectate.</string>
     <string name="reset_appearance_confirm_button">Resetează</string>
     <string name="reset_appearance_done">Aspect resetat la valorile implicite</string>
-    <string name="setting_reset_all_faces">Resetează toate fețele la valorile implicite</string>
-    <string name="setting_reset_all_faces_description">Restaurează aspectul fiecărei fețe integrate la valorile implicite originale</string>
-    <string name="reset_all_faces_confirm_title">Resetați toate fețele?</string>
-    <string name="reset_all_faces_confirm_message">Aspectul fiecărei fețe integrate revine la valorile implicite originale, iar orice temă personalizată activă este dezactivată. Temele personalizate salvate, setările de comportament și fața aleasă sunt păstrate.</string>
-    <string name="reset_all_faces_confirm_button">Resetează tot</string>
     <string name="reset_all_faces_done">Toate fețele resetate la valorile implicite</string>
     <string name="setting_player_shading_color">Culoare umbrire</string>
     <string name="setting_wear_shading_custom_color">Culoare de umbrire personalizată</string>
@@ -382,15 +363,10 @@
     <string name="setting_rotary_deadzone">Zonă moartă rotativă</string>
     <string name="setting_rotary_deadzone_description">Mișcarea minimă a coroanei înainte ca schimbările de volum sau căutare să se aplice. Ajută la prevenirea ajustărilor accidentale. Setat momentan la <![CDATA[<b>%1$s</b>]]>.</string>
 
-    <string name="category_wear_experience">Experiență Wear</string>
     <string name="setting_swipe_gestures_hint">Gesturi de glisare</string>
     <string name="setting_swipe_gestures_hint_description">Glisarea sus/jos/stânga poate deschide fiecare orice acțiune. Atingeți aici pentru a le configura pentru Muzică în redare sau Fără redare. Glisarea la dreapta rămâne rezervată pentru ieșirea din aplicație.</string>
     <string name="setting_screen_buttons_hint">Mini butoane</string>
     <string name="setting_screen_buttons_hint_description">Până la trei butoane vizibile, fiecare cu acțiuni de atingere și apăsare lungă. Atingeți aici pentru a le configura pentru Muzică în redare sau Fără redare.</string>
-    <string name="dev_screen_buttons_offset">Poziția mini butoanelor</string>
-    <string name="dev_screen_buttons_offset_description">Distanța preferată în dp între partea de jos a ecranului ceasului și mini butoane (implicit 42). Rândul continuă să se ajusteze automat pentru a se îndepărta de titlurile lungi.</string>
-    <string name="setting_screen_buttons_tilt">Înclinarea butoanelor</string>
-    <string name="setting_screen_buttons_tilt_description">Cât urmăresc butoanele laterale curbura ecranului. 0 = rând drept; 100 = arc complet cu pictograme înclinate.</string>
     <string name="setting_screen_buttons_bg">Fundal mini butoane</string>
     <string name="setting_screen_buttons_opacity">Opacitate mini butoane</string>
     <string name="setting_screen_buttons_opacity_description">Opacitatea întregului grup de mini butoane (0–100%%). Setat momentan la <![CDATA[<b>%1$s%%</b>]]>.</string>
@@ -404,8 +380,6 @@
     <string name="quick_panel_default_shuffle">Redare aleatorie</string>
     <string name="quick_panel_default_repeat">Repetă</string>
     <string name="quick_panel_default_up_next">Urmează</string>
-    <string name="setting_wear_center_long_press_queue">Apăsare lungă în centru pentru coadă</string>
-    <string name="setting_wear_center_long_press_queue_description">Țineți apăsat centrul ecranului de redare pentru a deschide coada de redare.</string>
     <string name="setting_wear_screen_face">Aspect de bază</string>
     <string name="setting_wear_screen_face_description">Alegeți structura folosită de această temă. Temele salvate pot combina acest aspect cu propriul font, culori, neclaritate, umbrire, AOD și panouri.</string>
     <string name="setting_wear_show_track_title">Afișează titlul piesei</string>
@@ -433,16 +407,9 @@
     <string name="wear_screen_theme_minimal_description">Folosește comenzi mai mici, mai discrete, păstrând fiecare acțiune vizibilă și utilizabilă.</string>
     <string name="wear_screen_theme_compact">Compact</string>
     <string name="wear_screen_theme_compact_description">Folosește un tratament de control mai strâns fără a vă schimba acțiunile.</string>
-    <string name="wear_screen_theme_cinema">Cinema</string>
-    <string name="wear_screen_theme_cinema_description">Înmoaie comenzile fără a schimba coperta.</string>
-    <string name="wear_screen_theme_vivid">Vivid</string>
-    <string name="wear_screen_theme_vivid_description">Folosește comenzi mai mari, mai proeminente.</string>
     <string name="wear_screen_theme_contrast">Contrast ridicat</string>
     <string name="wear_screen_theme_contrast_description">Folosește comenzi mai mari pentru o citire mai ușoară.</string>
-    <string name="wear_screen_theme_amoled">AMOLED</string>
-    <string name="wear_screen_theme_amoled_description">Folosește comenzi compacte, ușor estompate. Nu întunecă fundalul în sine — folosiți setările de fundal pentru asta.</string>
     <string name="wear_screen_theme_hidden">Ascuns</string>
-    <string name="wear_screen_theme_hidden_description">Ascunde complet toate pictogramele de control. Zonele de atingere rămân active și complet funcționale.</string>
     <string name="setting_wear_font">Font</string>
     <string name="wear_font_google_sans">Google Sans</string>
     <string name="wear_font_google_sans_description">Fontul implicit al aplicației.</string>
@@ -484,12 +451,9 @@
     <string name="wear_font_condensed_medium_description">O familie îngustă cu trăsături mai puternice și lizibilitate excelentă.</string>
     <string name="wear_font_cursive">Cursiv</string>
     <string name="wear_font_cursive_description">Un font manuscris decorativ.</string>
-    <string name="setting_wear_dynamic_accent">Accent dinamic pe ceas</string>
-    <string name="setting_wear_dynamic_accent_description">Adaptează culorile ceasului bazate pe album la coperta curentă. Când este dezactivat, alegerile de culoare Album folosesc accentul static al temei.</string>
     <string name="setting_wear_album_art_fade">Tranziție de estompare a copertei</string>
     <string name="setting_wear_album_art_fade_description">Estompează lin coperta albumului când se schimbă piesa.</string>
     <string name="setting_wear_title_text_mode">Comportamentul textului titlului</string>
-    <string name="setting_wear_title_text_mode_description">Cum se comportă titlul de redare când nu încape: Automat combină micșorarea, încadrarea și derularea; celelalte opțiuni fac exclusiv un singur comportament.</string>
     <string-array name="wear_title_text_mode_entries">
         <item>Automat (micșorare, apoi încadrare, apoi derulare)</item>
         <item>Derulare (marquee)</item>
@@ -514,14 +478,10 @@
     <string name="setting_wear_artist_color">Culoare text artist</string>
     <string name="setting_wear_artist_custom_color">Culoare artist personalizată</string>
     <string name="setting_wear_artist_custom_color_description">Alegeți culoarea artistului folosită cu tratamentul Normal</string>
-    <string name="setting_wear_artist_desaturated">Culoare artist desaturată</string>
-    <string name="setting_wear_artist_desaturated_description">Înmoaie culoarea textului artistului bazată pe album — se aplică doar când „Culoare text artist” este setat la Culoare album</string>
 
     <string name="setting_wear_progress_color">Culoare bară de progres</string>
     <string name="setting_wear_progress_custom_color">Culoare personalizată bară de progres</string>
     <string name="setting_wear_progress_custom_color_description">Alegeți culoarea de progres și căutare folosită cu tratamentul Normal</string>
-    <string name="setting_wear_progress_desaturated">Culoare desaturată bară de progres</string>
-    <string name="setting_wear_progress_desaturated_description">Înmoaie culoarea barei de progres bazată pe album — se aplică doar când „Culoare bară de progres” este setat la Culoare album</string>
 
     <string name="setting_wear_volume_color">Culoare bară de volum</string>
     <string name="setting_wear_volume_custom_color">Culoare de volum personalizată</string>
@@ -537,16 +497,6 @@
     <string name="setting_wear_queue_custom_color_description">Alegeți culoarea cozii folosită cu tratamentul Normal</string>
     <string name="setting_wear_shading_custom_color_description">Alegeți culoarea care colorează gradientul de umbrire</string>
 
-    <string-array name="wear_accent_color_entries">
-        <item>Neutru (culoare statică a temei)</item>
-        <item>Culoare album</item>
-        <item>Culoare personalizată</item>
-    </string-array>
-    <string-array name="wear_accent_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
@@ -794,7 +744,6 @@
     <string name="setting_wear_aod_show_track_info">Info piesă pe ecranul mereu activ</string>
     <string name="setting_wear_aod_show_track_info_description">Afișează titlul și artistul piesei în modul ambiental</string>
 
-    <string name="category_overlays_queue">Suprapuneri și coadă</string>
     <string name="setting_wear_overlay_backdrop_style">Fundal panou</string>
     <string name="wear_backdrop_shared">Urmează fundalul comun</string>
     <string name="setting_wear_volume_backdrop_style">Fundalul volumului</string>
@@ -810,13 +759,10 @@
     <string name="setting_wear_quick_panel_source_description">Alegeți butoanele configurate sau acțiunile oferite de aplicația care redă în prezent.</string>
     <string name="quick_panel_open_note_title">Deschiderea panoului</string>
     <string name="quick_panel_open_note_description">Atingeți de două ori centrul ecranului de redare pentru a deschide panoul de acțiuni rapide pe ceas.</string>
-    <string name="preview_current_app_action">Acțiune aplicație curentă</string>
-    <string name="preview_notification_controls">Pictogramă din notificarea media</string>
     <string name="setting_wear_queue_style">Stil coadă</string>
     <string name="setting_wear_quick_panel_shortcut_cover">Folosește copertele scurtăturilor ca fundal</string>
     <string name="setting_wear_quick_panel_shortcut_cover_description">Când Stilul cozii este o variantă Copertă, un rând de acțiune al panoului rapid cu o copertă de scurtătură preluată (piesă, listă de redare, artist…) umple și el capsula sa cu acea imagine, așa cum face Urmează. Scurtăturile fără copertă preluată (doar o pictogramă de aplicație) nu sunt afectate.</string>
     <string name="setting_wear_list_row_size">Dimensiune capsulă listă</string>
-    <string name="setting_wear_list_row_size_description">Înălțimea rândurilor pe toată lățimea în coadă, meniuri și panoul rapid.</string>
     <string name="setting_wear_progress_style">Stil inel de progres</string>
     <string name="setting_wear_seek_style">Stil afișare căutare și volum</string>
     <string name="setting_wear_seek_layout">Aspect panou de căutare</string>
@@ -1174,9 +1120,7 @@
     </string-array>
 
     <string name="setting_screen_buttons_curve">Curbura mini butoanelor</string>
-    <string name="setting_screen_buttons_curve_description">Selectați stilul de curbură pentru mini butoane: plat, arc, moale, curbat.</string>
     <string name="setting_screen_buttons_shape">Forma mini butoanelor</string>
-    <string name="setting_screen_buttons_shape_description">Selectați forma și formatul de aspect al mini butoanelor.</string>
     <string-array name="screen_buttons_shape_entries">
         <item>Pastilă (Implicit)</item>
         <item>Cerc</item>
@@ -1278,16 +1222,6 @@
         <item>icon_exp</item>
     </string-array>
 
-    <string-array name="screen_buttons_color_entries">
-        <item>Neutru</item>
-        <item>Culoare album</item>
-        <item>Culoare personalizată</item>
-    </string-array>
-    <string-array name="screen_buttons_color_values">
-        <item>neutral</item>
-        <item>album</item>
-        <item>custom</item>
-    </string-array>
 
     <string-array name="album_art_style_entries">
         <item>Copertă completă</item>
@@ -1351,9 +1285,6 @@
     <string name="setting_enable_notifications_description">Această funcție necesită o altă aplicație pentru a gestiona notificările (Vibration Center for Wear).\n\nOri de câte ori Vibration Center face ceasul să vibreze, Svartifoss va afișa o fereastră cu textul notificării, permițându-vă să aruncați o privire rapidă fără a părăsi Svartifoss.</string>
     <string name="setting_notification_timeout">Timp de expirare fereastră de notificare</string>
     <string name="setting_notification_timeout_description">Fereastra de notificare se va închide automat după <![CDATA[<b>%1$s secunde</b>]]>. Introduceți 0 pentru a dezactiva închiderea automată.</string>
-    <string name="app_required">Aplicație necesară</string>
-    <string name="vibration_center_required_description">Pentru a folosi această funcție, va trebui să instalați o altă aplicație (gratuită): Vibration Center for Wear.</string>
-    <string name="open_play_store">Deschide Play Store</string>
     <string name="error_no_notification_service_support">Ne pare rău, dispozitivul dvs. nu pare să accepte serviciile de notificare</string>
     <string name="setting_always_select_center_action">Selectează întotdeauna acțiunea centrală</string>
     <string name="setting_always_select_center_action_description">Când este activat, atingerea listei de acțiuni va selecta întotdeauna opțiunea centrală (evidențiată), indiferent de opțiunea pe care ați atins-o.</string>
@@ -1386,7 +1317,6 @@
     <string name="color_picker_recent">Utilizate recent</string>
     <string name="color_picker_copied">Cod de culoare copiat</string>
     <string name="color_picker_default">Implicit</string>
-    <string name="color_picker_invalid">Cod de culoare nevalid</string>
     <string name="color_picker_current">Curent: %s</string>
 
     <string name="drawer_version_format">Versiunea %1$s</string>
@@ -1424,9 +1354,7 @@
         <item quantity="few">%1$d scurtături salvate · Disponibile în Acțiuni Rapide și meniul ceasului</item>
         <item quantity="other">%1$d de scurtături salvate · Disponibile în Acțiuni Rapide și meniul ceasului</item>
     </plurals>
-    <string name="category_music_apps">Aplicații și servicii de muzică</string>
     <string name="setting_apps_integrations">Servicii de muzică acceptate</string>
-    <string name="setting_apps_integrations_description">Linkurile funcționează cu YouTube Music, Spotify, Deezer, TIDAL, Apple Music, Amazon Music și SoundCloud. Nu este necesar acces la cont.</string>
     <string name="setting_apps_integrations_none">Nicio aplicație acceptată detectată. Scurtăturile pot fi deschise în continuare într-un browser sau altă aplicație compatibilă.</string>
     <string name="setting_apps_integrations_installed">%1$d din %2$d detectate: %3$s</string>
     <string name="setting_streaming_open_mode">Deschide linkurile de streaming cu</string>
@@ -1639,7 +1567,6 @@
     <string name="setting_wear_artist_color_modifier">Tonalitatea artistului</string>
     <string name="setting_wear_clock_color_modifier">Tonalitatea ceasului</string>
     <string name="wear_color_modifier_follow">Urmează tonalitatea ceasului</string>
-    <string name="setting_wear_color_modifier_description">Ajustează întreaga paletă fără a schimba modul în care este derivată — funcționează cu fiecare tratament de culoare</string>
     <string name="setting_wear_color_hue_shift">Rotire culoare</string>
     <string name="setting_wear_color_hue_shift_description">Rotește paleta albumului pe cercul cromatic, în grade (0–359). Fiecare tratament păstrează culoarea sa principală pe nuanța proprie a albumului, deci aceasta este cea care variază. 0 folosește culoarea albumului așa cum este; o culoare Normală fixă nu este niciodată rotită.</string>
     <string name="setting_wear_paused_hold">Păstrează aplicația activă după pauză</string>
@@ -1652,12 +1579,10 @@
     <string name="wear_paused_hold_always">Până se termină redarea</string>
     <string name="setting_wear_idle_auto_open">Deschide când nu se redă nimic</string>
     <string name="setting_wear_idle_auto_open_description">Trece direct la acest ecran când deschideți aplicația ceasului fără muzică în redare.</string>
-    <string name="wear_idle_action_resume">Reia ultima aplicație</string>
     <string name="wear_idle_action_shortcuts">Comenzi rapide playlist</string>
     <string name="wear_idle_action_menu">Meniu acțiuni</string>
     <string name="wear_idle_action_search">Căutare</string>
     <string name="wear_idle_action_queue">Redate recent</string>
-    <string name="wear_idle_action_none">Niciun buton</string>
     <string name="wear_idle_auto_open_none">Rămâi pe player</string>
     <string name="action_open_library">Răsfoiește biblioteca</string>
     <string name="library_up">Înapoi</string>
@@ -2328,10 +2253,6 @@
     <string name="setting_metadata_lookup">Caută detalii despre piesă online</string>
     <string name="setting_metadata_lookup_description">Completează ce nu a publicat aplicația de redare — ISRC, casa de discuri, data lansării — de la MusicBrainz, o bază de date publică și gratuită. Dezactivat implicit. Fața Metadata funcționează și fără el; acesta doar adaugă rânduri. Nu se trimite nimic decât dacă activezi asta și selectezi acea față, iar atunci doar numele piesei și artistul.</string>
     <!-- Information architecture and navigation -->
-    <string name="watch_overview_description">Alegeți ce doriți să personalizați. Previzualizarea și tema salvată rămân active în fiecare zonă.</string>
-    <string name="watch_back_to_overview">Înapoi la zonele Ceasului</string>
-    <string name="settings_overview_description">Alegeți o zonă. Opțiunile asociate rămân împreună, iar căutarea vă poate duce în continuare direct la orice setare.</string>
-    <string name="settings_back_to_overview">Înapoi la zonele de setări</string>
     <string name="action_search_hint">Căutați în această listă</string>
     <string name="action_search_empty">Nicio acțiune nu corespunde acestei căutări.</string>
     <string name="control_assignment_tap">Atingere: %1$s</string>
@@ -2346,7 +2267,6 @@
     <string name="category_watch_navigation">Navigare și scurtături</string>
     <string name="category_rotary_input">Intrare rotativă și reglaj</string>
     <string name="category_watch_feedback">Feedback și comportament la ieșire</string>
-    <string name="category_watch_display">Ecranul ceasului</string>
     <string name="setting_wear_keep_screen_on">Menține ecranul pornit</string>
     <string name="setting_wear_keep_screen_on_description">Oprește stingerea ecranului ceasului din cauza inactivității cât timp un ecran Svartifoss este deschis. Coborârea încheieturii tot mai estompează ceasul — acel gest aparține sistemului. Consumă mai multă baterie. Ecranul cu versuri rămâne mereu pornit, indiferent de această setare.</string>
     <string name="setting_lyrics_enabled">Caută versuri online</string>
@@ -2587,7 +2507,6 @@
     <string name="background_editor_reset_layers">Resetează</string>
     <string name="background_editor_empty">Nu există straturi. Coperta este afișată singură.</string>
     <string name="background_editor_note">Stratul din partea de sus a listei este desenat peste toate celelalte; cel de jos se află cel mai aproape de copertă.</string>
-    <string name="background_editor_full">Poți suprapune până la %1$d straturi.</string>
     <string name="background_layer_kind_wash">Fundal</string>
     <string name="background_layer_kind_shade">Umbrire</string>
     <string name="background_layer_kind_floor">Bază de accent</string>
@@ -2598,7 +2517,6 @@
     <string name="background_layer_style_title">Strat %1$s</string>
     <string name="background_layer_opacity">Intensitate</string>
     <string name="background_layer_color">Culoare</string>
-    <string name="background_layer_custom_color">Alege o culoare</string>
     <string name="background_layer_duplicate">Duplică</string>
     <string name="background_layer_remove">Elimină</string>
     <string name="background_layer_color_default">Implicit</string>
@@ -3017,7 +2935,6 @@
     <string name="user_font_error_too_large">Fișierul are %1$s. Un font trebuie să aibă sub %2$s pentru a putea ajunge rapid pe ceas.</string>
     <string name="user_font_error_not_a_font">Fișierul nu este un font pe care acest telefon îl poate citi. TrueType și OpenType (.ttf, .otf) funcționează; fonturile web (.woff, .woff2) nu.</string>
     <string name="user_font_error_unreadable">Fișierul nu a putut fi citit. Încearcă să-l alegi din nou sau copiază-l mai întâi pe acest telefon.</string>
-    <string name="user_font_not_shareable">Temele care folosesc fontul tău rămân pe acest telefon</string>
     <string name="setting_custom_album_art_image">Imagine de utilizat</string>
     <string name="setting_custom_album_art_folder">Dosar sursă</string>
     <string name="setting_custom_album_art_none">Nu a fost ales încă — atinge pentru a selecta</string>
@@ -3025,7 +2942,6 @@
     <string name="custom_album_art_image_set">Imaginea va apărea acum în spatele playerului.</string>
     <string name="custom_album_art_folder_set">Pentru fiecare piesă va fi aleasă o imagine din acel dosar.</string>
     <string name="custom_album_art_error">Nu s-a putut deschide. Alege-l din nou sau selectează ceva din spațiul de stocare local al acestui telefon.</string>
-    <string name="custom_album_art_not_shareable">Temele care folosesc imaginile tale rămân pe acest telefon</string>
     <string name="setting_wear_text_block_align">Alinierea textului</string>
     <string name="setting_wear_text_block_align_description">Marginea la care se aliniază textul piesei. Urmează cadranul păstrează alinierea pentru care a fost proiectat fiecare cadran.</string>
     <string name="setting_wear_text_block_position">Poziția textului</string>
@@ -3126,7 +3042,6 @@
         <item quantity="one">Serviciul %1$d utilizează o aplicație selectată</item>
         <item quantity="other">Serviciile %1$d folosesc aplicațiile selectate</item>
     </plurals>
-    <string name="streaming_app_routes_picker_description">Sunt afișate aplicațiile care pot deschide legătura, plus playerele media instalate.</string>
     <string name="streaming_route_automatic">Automat (aplicație detectată)</string>
     <string name="action_symfonium_start">Pornește media în Symfonium</string>
     <string name="action_symfonium_start_named">Pornește în Symfonium: %1$s</string>
