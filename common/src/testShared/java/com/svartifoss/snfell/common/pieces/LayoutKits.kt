@@ -5,7 +5,9 @@ object LayoutKits {
     private fun line(name: String, font: String, color: String?, vararg more: Pair<String, Any>): Map<String, Any> =
             mapOf<String, Any>("wear_${name}_font" to font) +
                     (if (color == null) emptyMap() else mapOf(
-                            "wear_${name}_color_mode" to "custom", "wear_${name}_custom_color" to color)) +
+                            "wear_${name}_color_mode" to "custom", "wear_${name}_custom_color" to color,
+                            // As the app does when a colour is picked.
+                            "wear_${name}_color_modifier" to "none")) +
                     more.associate { (key, value) -> "wear_${name}_$key" to value }
 
     val ALL: List<Pair<String, Map<String, Any>>> = listOf(
