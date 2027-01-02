@@ -31,6 +31,7 @@ import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import org.robolectric.shadows.ShadowLooper
 import java.io.File
+import java.util.concurrent.TimeUnit
 
 /**
  * The phone's main screens, drawn on a 393x852dp phone (a Pixel 8's size) in light and dark.
@@ -108,7 +109,7 @@ class PhoneScreensScreenshotTest {
     fun communityThemesDark() = shootCommunity(CommunityGalleryView.GRID, suffix = "_dark")
 
     @Test
-    fun welcome() = shootActivity("welcome", WelcomeActivity::class.java)
+    fun welcome() = shootActivity("welcome", WelcomeActivity::class.java, introductionMs = 4_000)
 
     @Test
     fun quickStart() = shootActivity("quick_start", QuickStartActivity::class.java)
@@ -142,10 +143,13 @@ class PhoneScreensScreenshotTest {
         shootActivity("community_${view.preferenceValue}$suffix", OnlineThemesActivity::class.java)
     }
 
-    private fun <A : Activity> shootActivity(name: String, type: Class<A>, intent: Intent? = null) {
+    private fun <A : Activity> shootActivity(
+            name: String, type: Class<A>, intent: Intent? = null, introductionMs: Long = 0) {
         val controller = Robolectric.buildActivity(type, intent ?: Intent(context, type)).setup()
         try {
             settle()
+            // The clock stands still here, so a screen that introduces itself has to be given time.
+            if (introductionMs > 0) ShadowLooper.idleMainLooper(introductionMs, TimeUnit.MILLISECONDS)
             capture(controller.get(), name)
         } finally {
             controller.pause().stop().destroy()

@@ -20,6 +20,12 @@ On Android 6 through 11, the launcher stays visible until the process has a wind
 
 Android 12 and newer run the vector in the system splash. The dark starting window uses black because Android draws it before it can read app preferences. The system exit listener starts the same finish when an icon is present.
 
+## The first open
+
+On a new install the opening goes on into the welcome screen (`quickstart/WelcomeIntro`) instead of fading. The outline closes and the logo fills as above, and after a short rest the same logo goes up to the top of the welcome screen, getting smaller and turning from the accent to white, while the background clears to show the photo. The name comes out from behind the logo, and the words and buttons follow. The strokes move for 860 ms and the rest takes 1,460 ms, all of it timed in `WelcomeIntroMotion`. A touch goes to the end.
+
+Developer → Show welcome screen plays it again. Clearing the app's data brings back the real first open, which on Android 12 and newer starts in the system splash.
+
 ## Check on a phone
 
 Start with the process stopped. With True Black enabled in dark mode, check for a black background from the first app frame. Look for strokes moving around an unfilled note, then a single fill and a fade into the Watch tab. Returning from the background or rotating the screen should leave the app ready to use without replaying the splash. With animations disabled the app should open directly.
