@@ -21,6 +21,18 @@ object TextAreas {
     /** The clock of the player, at the top of every layout but the scenes. */
     val CLOCK = TextArea(.35f, .65f, .02f, .15f)
 
+    /** A line of Classic or Matejdro, which lies wherever the length of the title puts it. */
+    fun line(top: Float, bottom: Float): TextArea =
+            TextArea(.15f, .85f, top.coerceIn(0f, .96f), bottom.coerceIn(.04f, 1f))
+
+    /** The icon of a touch zone, at the edge of the glass on the side of its [quadrant]. */
+    fun zone(quadrant: Int): TextArea = when (quadrant) {
+        ScreenQuadrant.TOP -> TextArea(.43f, .57f, .02f, .14f)
+        ScreenQuadrant.BOTTOM -> TextArea(.43f, .57f, .86f, .98f)
+        ScreenQuadrant.LEFT -> TextArea(.02f, .14f, .43f, .57f)
+        else -> TextArea(.86f, .98f, .43f, .57f)
+    }
+
     private val LOW_TITLE = TextArea(.10f, .90f, .54f, .70f)
     private val LOW_ARTIST = TextArea(.10f, .90f, .68f, .84f)
     private val HIGH_TITLE = TextArea(.20f, .80f, .16f, .28f)
@@ -66,7 +78,7 @@ data class TextGround(
         val time: BackdropBand? = null,
         val controls: BackdropBand? = null
 ) {
-    /** Whether all of what is behind the row is too light for white. */
+    /** Whether what is behind the row is too light for white. */
     private val paleRow: Boolean get() = AdaptiveTextContrast.designedWhite(controls) == Legibility.BLACK
 
     /** What the title is written in where the design says white. */
@@ -91,8 +103,7 @@ data class TextGround(
     private fun held(ink: Int, fill: Int): Int {
         if (ink ushr 24 == 0) return ink
         val under = GroundVeil.under(fill, controls ?: return ink)
-        return if (Legibility.ratioToLuminance(ink, under.darkest.toDouble()) >= Legibility.GLYPH) ink
-                else Legibility.BLACK
+        return if (AdaptiveTextContrast.isLost(ink, under)) Legibility.BLACK else ink
     }
 
     /** The played part of the ring, in the colour of the progress. */

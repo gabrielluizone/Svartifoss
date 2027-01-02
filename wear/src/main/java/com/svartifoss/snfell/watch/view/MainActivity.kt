@@ -832,6 +832,8 @@ class MainActivity : WearCompanionWatchActivity(),
             val visible = if (fraction >= 1f) null else from.towards(target, fraction)
             changingColors.value = visible
             showPlayerColors(visible ?: target)
+            // The new title may have moved the lines since the target was settled.
+            if (visible == null) applyClassicInk()
         }
     }
 
@@ -1227,12 +1229,16 @@ class MainActivity : WearCompanionWatchActivity(),
             _, _, _, _, _, _, _, _, _ ->
             applyClassicTitleAnchor()
             applyClassicLineInsets()
+            settleClassicAreas()
         }
         // The rows themselves too: their own heights change with the track and the sizing cascade
         // without the block's bounds moving at all, and it is the rows' depths the chord is
         // measured at. Without these the inset was only ever right for the first track drawn.
         listOf(binding.classicArtistRow, binding.textTitle, binding.textPlaybackTime).forEach {
-            it.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ -> applyClassicLineInsets() }
+            it.addOnLayoutChangeListener { _, _, _, _, _, _, _, _, _ ->
+                applyClassicLineInsets()
+                settleClassicAreas()
+            }
         }
 
         // "Stop"/"Force stop" on the phone's notification now ends the watch app too; the player
@@ -2472,12 +2478,16 @@ class MainActivity : WearCompanionWatchActivity(),
         // A notification small icon is a flat white template, so it has to be tinted to the
         // artist line's own colour or it reads as a foreign white blob next to accent-coloured
         // text. Launcher artwork is full-colour and must stay untinted.
-        iconView.imageTintList = if (latestSourceIconTemplate) {
+        tintClassicSourceIcon()
+        iconView.visibility = View.VISIBLE
+    }
+
+    private fun tintClassicSourceIcon() {
+        binding.sourceIconClassic.imageTintList = if (latestSourceIconTemplate) {
             ColorStateList.valueOf(binding.textArtist.currentTextColor)
         } else {
             null
         }
-        iconView.visibility = View.VISIBLE
     }
 
     /**
@@ -3138,7 +3148,7 @@ class MainActivity : WearCompanionWatchActivity(),
      */
     private fun setStatusMessageOnArtistLine(message: String) {
         artistLineIsStatus = true
-        binding.textArtist.setTextColor(classicInk)
+        binding.textArtist.setTextColor(classicStatusInk)
         setClassicArtist(message)
     }
 
@@ -3805,12 +3815,23 @@ class MainActivity : WearCompanionWatchActivity(),
                 SceneIcon(it, action?.iconTintable ?: true, action?.iconInk)
             }
         }
-        for ((zone, hint) in quadrantHintViews()) {
-            hint.setImageDrawable(icons[zone])
-            val ink = drawn[zone]?.takeIf { it.tinted }?.ink
-            if (ink != null) hint.setColorFilter(ink.over(Color.WHITE)) else hint.clearColorFilter()
-        }
+        for ((zone, hint) in quadrantHintViews()) hint.setImageDrawable(icons[zone])
         updateFaceState { it.copy(zoneIcons = drawn) }
+        applyZoneInks()
+    }
+
+    /** The hints are white glyphs, which turn black where the cover at that edge leaves none of it. */
+    private fun applyZoneInks() {
+        for ((zone, hint) in quadrantHintViews()) {
+            val icon = faceState.value.zoneIcons.getOrNull(zone)?.takeIf { it.tinted }
+            val designed = if (screenFace in composeFaces) Color.WHITE
+            else AdaptiveTextContrast.designedWhite(sampleBackdropBand(TextAreas.zone(zone)))
+            if (icon != null && (icon.ink != null || designed != Color.WHITE)) {
+                hint.setColorFilter(icon.ink.over(designed))
+            } else {
+                hint.clearColorFilter()
+            }
+        }
     }
 
     private val buttonConfigObserver = Observer<WatchActionConfigProvider?> { config ->
@@ -6194,37 +6215,66 @@ class MainActivity : WearCompanionWatchActivity(),
         if (inAmbient) return
         val ground = textGround()
         updateFaceState { it.copy(textGround = ground) }
-        val underButtons = ground?.let { sampleBackdropBand(TextAreas.MINI_BUTTONS) }
+        val underButtons = if (ground == null && screenFace in composeFaces) null
+        else sampleBackdropBand(TextAreas.MINI_BUTTONS)
         if (underButtons != miniButtonGround) {
             miniButtonGround = underButtons
             styleScreenButtons()
         }
     }
 
-    /** What the View faces write in where their design says white: see [applyClassicInk]. */
+    /** What the View faces write the title, the time and a status in: see [applyClassicInk]. */
     private var classicInk = Color.WHITE
+    private var classicTimeInk = Color.WHITE
+    private var classicStatusInk = Color.WHITE
     private var artistLineIsStatus = false
 
     /**
      * Settles the white of Classic and Matejdro - the title left on its own colour, the time and
      * the "Playback stopped" line - against the cover behind them. On a pale cover with no shading
      * there was nothing left of it. Called with the background, because it changes with the same
-     * things. A plate or an outline of the user's choice is what the text reads on instead.
+     * things, and where a line moves ([settleClassicAreas]): the fade that the background starts
+     * with leaves the top of a pale cover pale and the bottom dark, so each line is measured where
+     * it is. A plate or an outline of the user's choice is what the text reads on instead.
      */
     private fun applyClassicInk() {
         if (inAmbient || screenFace in composeFaces) return
-        classicInk = if (!titleBackdropSpec.isNone || !titleOutlineSpec.isNone) Color.WHITE
-        else AdaptiveTextContrast.designedWhite(sampleBackdropBand(
-                FaceGeometry.Classic.TEXT_BAND_LEFT, FaceGeometry.Classic.TEXT_BAND_RIGHT,
-                FaceGeometry.Classic.TEXT_BAND_TOP, FaceGeometry.Classic.TEXT_BAND_BOTTOM))
-        binding.textPlaybackTime.setTextColor(classicInk)
+        val onCover = titleBackdropSpec.isNone && titleOutlineSpec.isNone
+        fun inkOf(line: TextView): Int = if (!onCover) Color.WHITE
+        else AdaptiveTextContrast.designedWhite(sampleBackdropBand(classicArea(line)))
+        classicInk = inkOf(binding.textTitle)
+        classicTimeInk = inkOf(binding.textPlaybackTime)
+        classicStatusInk = inkOf(binding.textArtist)
+        binding.textPlaybackTime.setTextColor(classicTimeInk)
+        if (artistLineIsStatus) binding.textArtist.setTextColor(classicStatusInk)
         if (changingColors.value == null) {
             binding.textTitle.setTextColor(resolvedTitleTextColor() ?: classicInk)
+            if (!artistLineIsStatus) binding.textArtist.setTextColor(resolvedArtistTextColor())
         }
-        if (artistLineIsStatus) {
-            binding.textArtist.setTextColor(classicInk)
-            applyClassicSourceIcon()
-        }
+        tintClassicSourceIcon()
+        applyZoneInks()
+    }
+
+    /** Where the words of [line] are on the screen. Before they are laid out, the middle of it. */
+    private fun classicArea(line: TextView): TextArea {
+        val screen = binding.root.height.toFloat()
+        val words = line.layout?.height ?: 0
+        if (screen <= 0f || words == 0 || line.height == 0) return TextAreas.line(.32f, .70f)
+        line.getLocationInWindow(lineLocation)
+        val middle = lineLocation[1] + line.height / 2f
+        return TextAreas.line((middle - words / 2f) / screen, (middle + words / 2f) / screen)
+    }
+
+    private val lineLocation = IntArray(2)
+    private var classicAreas: List<TextArea>? = null
+
+    /** Measures the lines again where a longer title or another size has moved them. */
+    private fun settleClassicAreas() {
+        if (inAmbient || screenFace in composeFaces) return
+        val areas = listOf(binding.textTitle, binding.textArtist, binding.textPlaybackTime).map(::classicArea)
+        if (areas == classicAreas) return
+        classicAreas = areas
+        applyClassicInk()
     }
 
     /**
@@ -7268,10 +7318,12 @@ class MainActivity : WearCompanionWatchActivity(),
      * What is behind the artist line, for [MiscPreferences.WEAR_ARTIST_ADAPTIVE_CONTRAST]: read off
      * the composed backdrop, so the shading under the line is part of the answer.
      */
-    private fun artistBand(): BackdropBand? = sampleBackdropBand(TextAreas.artist(screenFace))
+    private fun artistBand(): BackdropBand? = sampleBackdropBand(
+            if (screenFace in composeFaces) TextAreas.artist(screenFace) else classicArea(binding.textArtist))
 
     /** What is behind the title. */
-    private fun titleBand(): BackdropBand? = sampleBackdropBand(TextAreas.title(screenFace))
+    private fun titleBand(): BackdropBand? = sampleBackdropBand(
+            if (screenFace in composeFaces) TextAreas.title(screenFace) else classicArea(binding.textTitle))
 
     private fun sampleBackdropBand(area: TextArea): BackdropBand? =
             sampleBackdropBand(area.left, area.right, area.top, area.bottom)
@@ -7285,7 +7337,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     time = sampleBackdropBand(TextAreas.TIME),
                     controls = sampleBackdropBand(TextAreas.CONTROLS))
 
-    /** What the mini buttons of those two lie on, null on every other layout. */
+    /** What the mini buttons of those two and of the View faces lie on, null on every other layout. */
     private var miniButtonGround: BackdropBand? = null
 
     /**
@@ -7975,10 +8027,10 @@ class MainActivity : WearCompanionWatchActivity(),
                     // "face default" mode resolves to here - same contract as the Compose faces,
                     // which each keep their own literal.
                     binding.textTitle.setTextColor(resolvedTitleTextColor() ?: classicInk)
-                    binding.textPlaybackTime.setTextColor(classicInk)
+                    binding.textPlaybackTime.setTextColor(classicTimeInk)
                     binding.textArtist.setTextColor(
                             if (!isMusicPlaying && classicArtistText.isNotEmpty()) {
-                                classicInk
+                                classicStatusInk
                             } else {
                                 resolvedArtistTextColor()
                             }

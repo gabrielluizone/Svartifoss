@@ -46,6 +46,11 @@ class MiniButtonSurfacesTest {
         assertNull("a busy cover", none.iconColor(true, null, behind = BackdropBand(.5f, .03f, .9f)))
         assertNull("a picture", none.iconColor(false, null, behind = pale))
         assertNull(none.iconColor(true, null))
+        // A pale blue of the cover over that cover, and over a dark one.
+        val blue = none.copy(iconTintArgb = 0xFFA9C4E4.toInt())
+        val held = blue.iconColor(true, null, behind = pale)!!
+        assertTrue(Legibility.isLegibleOver(held, pale, Legibility.GLYPH))
+        assertEquals(0xFFA9C4E4.toInt(), blue.iconColor(true, null, behind = BackdropBand.uniform(.02f)))
         // A fill that holds white keeps it.
         val solid = MiniButtonSurfaces.Surface(fillArgb = 0xFF202020.toInt())
         assertNull(solid.iconColor(true, null, behind = pale))
