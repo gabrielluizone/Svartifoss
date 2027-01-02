@@ -5,6 +5,7 @@ import com.svartifoss.snfell.common.color.Contrast
 import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.scene.SceneFaces
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -230,6 +231,21 @@ class CoverInkTest {
         }
         assertTrue("some of a white cover is left", last < 200)
         for (face in listOf("poster", "split", "eight_bit")) assertEquals(face, 0, CoverInk.sceneVeil(face, plain(255)))
+    }
+
+    @Test
+    fun `a colour the user picked stays, and a shadow holds it where it is lost`() {
+        val yellow = 0xFFFFE14D.toInt()
+        listOf(yellow, Legibility.WHITE, 0xCC9EF0CC.toInt(), 0xFF202050.toInt()).forEach { picked ->
+            for (ground in listOf(.0f, .2f, .5f, 1f)) {
+                assertEquals(picked, CoverInk.picked(picked, BackdropBand.uniform(ground)).ink)
+            }
+        }
+        assertTrue("yellow on white", CoverInk.picked(yellow, BackdropBand.uniform(1f)).shadowed)
+        assertFalse("yellow on black", CoverInk.picked(yellow, BackdropBand.uniform(0f)).shadowed)
+        assertFalse("nothing measured", CoverInk.picked(yellow, null).shadowed)
+        // Every other way to colour something starts from the cover, and is held over it.
+        assertEquals(listOf(SurfaceColorTreatment.NORMAL), SurfaceColorTreatment.entries.filter { it.isPicked })
     }
 
     @Test

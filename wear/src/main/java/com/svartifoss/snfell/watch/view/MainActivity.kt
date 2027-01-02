@@ -964,6 +964,7 @@ class MainActivity : WearCompanionWatchActivity(),
      */
     private var clockAlbumAccentColor = 0
     private var progressAccentColor = 0
+    private var progressPicked = false
     private var progressSecondaryAccentColor = 0
     private var progressTertiaryAccentColor = 0
     private var volumeAccentColor = 0
@@ -2889,6 +2890,7 @@ class MainActivity : WearCompanionWatchActivity(),
         titleAccentColor = titlePalette?.primary ?: 0
         artistAccentColor = artistPalette.primary
         progressAccentColor = progressPalette.primary
+        progressPicked = progressPalette.treatment.isPicked
         progressSecondaryAccentColor = progressPalette.secondary
         progressTertiaryAccentColor = progressPalette.tertiary
         volumeAccentColor = volumePalette.primary
@@ -2968,6 +2970,8 @@ class MainActivity : WearCompanionWatchActivity(),
                     // rather than re-reading the preference.
                     backgroundLayers = resolvedBackgroundLayers(),
                     progressColor = binding.seekBar.progressColor,
+                    progressPicked = progressPicked,
+                    accentPicked = resolvedGlobalColorTreatment().isPicked,
                     artistColor = binding.textArtist.currentTextColor,
                     artistColorChosen = artistColorMode != ARTIST_COLOR_FOLLOW,
                     song = it.song?.copy(artistColor = resolvedArtistTextColor()),
@@ -6322,7 +6326,7 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.playerBackground.background = playerBackgroundDrawable(
                 playerBackgroundLayers(), resources.displayMetrics.density)
         updateGlass()
-        if (!overlayActive) binding.seekBar.ground = playerRingGround()
+        if (!overlayActive) layRingOnPlayer()
         applyClassicInk()
         if (inAmbient) return
         val ground = playerGround()
@@ -6449,6 +6453,12 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun playerRingGround(): GroundPicture? =
             if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) null
             else playerGround().takeIf { it.ringInk != null }
+
+    /** A picked colour stays as it is there: only the part that is not played yet turns dark. */
+    private fun layRingOnPlayer() {
+        binding.seekBar.keepsColor = progressPicked
+        binding.seekBar.ground = playerRingGround()
+    }
 
     private val glassBackdrop by lazy(LazyThreadSafetyMode.NONE) {
         GlassBackdrop(lifecycleScope, onReady = ::publishGlass)
@@ -8529,7 +8539,10 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.volumeBar.ground = panelGround
         binding.seekOverlayMeter.ground = panelGround
         // The edge ring is the player's own, which the seek panel borrows.
-        if (kind == OverlayKind.SEEK) binding.seekBar.ground = panelGround
+        if (kind == OverlayKind.SEEK) {
+            binding.seekBar.keepsColor = false
+            binding.seekBar.ground = panelGround
+        }
     }
 
     private fun rotaryAction(): RotaryAction = RotaryAction.resolve(
@@ -10558,7 +10571,7 @@ class MainActivity : WearCompanionWatchActivity(),
 
     /** Gives the ring back the look it has on the player, once the seek panel is gone. */
     private fun restoreEdgeRing() {
-        binding.seekBar.ground = playerRingGround()
+        layRingOnPlayer()
         binding.seekBar.edgeStrokeScale = 1f
         binding.seekBar.panelStyle = null
         binding.seekBar.panelSkin = null
