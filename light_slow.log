@@ -1,0 +1,12 @@
+--------- beginning of system
+01-02 05:56:49.021 I/ActivityTaskManager(  510): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[415,715][512,892]} from uid 10154
+01-02 05:56:49.321 W/ActivityTaskManager(  510): takeTaskSnapshot: taskId=10 not found or not visible
+01-02 05:56:53.201 I/ActivityTaskManager(  510): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10174
+01-02 05:56:53.719 W/ActivityTaskManager(  510): Activity top resumed state loss timeout for ActivityRecord{15e6990 u0 com.svartifoss.snfell/.LauncherIconOriginal} t10}
+01-02 05:56:53.719 W/ActivityTaskManager(  510): Activity pause timeout for ActivityRecord{15e6990 u0 com.svartifoss.snfell/.LauncherIconOriginal} t10}
+01-02 05:56:53.719 W/ActivityTaskManager(  510): Tried to set launchTime (0) < mLastActivityLaunchTime (195593)
+--------- beginning of main
+01-02 05:56:53.725 I/Choreographer( 9142): Skipped 109 frames!  The application may be doing too much work on its main thread.
+01-02 05:56:53.895 W/OpenGLRenderer( 9142): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 05:56:54.340 I/OpenGLRenderer( 9142): Davey! duration=2384ms; Flags=1, FrameTimelineVsyncId=53852, IntendedVsync=198026984373, Vsync=199843650967, InputEventId=0, HandleInputStart=199890594801, AnimationStart=199890599468, PerformTraversalsStart=199890783380, DrawStart=200239607256, FrameDeadline=198043651039, FrameInterval=199850123024, FrameStartTime=16666666, SyncQueued=200240144230, SyncStart=200248541261, IssueDrawCommandsStart=200248595592, SwapBuffers=200276926886, FrameCompleted=200419564044, DequeueBufferDuration=1943, QueueBufferDuration=986289, GpuCompleted=200418633978, SwapBuffersCompleted=200419564044, DisplayPresentTime=14310831033587, CommandSubmissionCompleted=200276926886, 
+01-02 05:56:55.252 I/ActivityTaskManager(  510): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity: +6s225ms
