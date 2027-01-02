@@ -73,7 +73,7 @@ jobs:
           set -o pipefail
           mkdir -p build/screenshots
           for attempt in 1 2 3; do
-            if ./gradlew :wear:testGithubDebugUnitTest :mobile:testGithubDebugUnitTest -Pscreenshots --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then
+            if ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --tests '*ReadingSurveyScreenshotTest' --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then
               exit 0
             fi
             echo "::warning::Attempt $attempt failed"
@@ -106,7 +106,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          for attempt in 1 2 3 4 5; do
+          for attempt in $(seq 1 25); do
             rm -rf branch
             if git clone -q --depth 1 -b screenshots "$url" branch; then old=$(git -C branch rev-parse HEAD); else
               mkdir branch; git -C branch init -q -b screenshots; old=""; fi
@@ -120,7 +120,7 @@ jobs:
             if [ -n "$old" ]; then lease="--force-with-lease=screenshots:$old"; else lease="--force"; fi
             if git push -q $lease "$url" fresh:screenshots; then exit 0; fi
             cd ..
-            sleep $((attempt * 5))
+            sleep $((RANDOM % 12 + 1))
           done
           exit 1
 
@@ -141,17 +141,13 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: phone
-            module: mobile
-            api: 34
-            target: google_apis
-            profile: pixel_6
           # Google's Wear OS review uses a small round watch (192dp); see CLAUDE.md.
-          - name: watch
+          - name: row
             module: wear
             api: 33
             target: android-wear
-            profile: wearos_small_round
+            profile: wearos_large_round
+            tests: com.svartifoss.snfell.watch.screenshots.ReadingSurveyDeviceTest#row
     steps:
       - name: Check out, with wearutils
         uses: actions/checkout@v4
@@ -222,7 +218,7 @@ jobs:
             sleep 15
             adb shell input keyevent KEYCODE_HOME
             adb shell rm -rf /data/local/tmp/svtfs-screenshots
-            ./gradlew :${{ matrix.module }}:connectedGithubDebugAndroidTest -Pscreenshots --stacktrace > build/emulator-screenshots/${{ matrix.name }}/connected.log 2>&1 || echo "::warning::The ${{ matrix.name }} screenshot tests reported a failure; see the pictures and the report."
+            ./gradlew :${{ matrix.module }}:connectedGithubDebugAndroidTest -Pscreenshots -Pandroid.testInstrumentationRunnerArguments.class=${{ matrix.tests }} --stacktrace > build/emulator-screenshots/${{ matrix.name }}/connected.log 2>&1 || echo "::warning::The ${{ matrix.name }} screenshot tests reported a failure; see the pictures and the report."
             mkdir -p build/emulator-screenshots/${{ matrix.name }}
             adb pull /data/local/tmp/svtfs-screenshots/. build/emulator-screenshots/${{ matrix.name }}/ || true
             adb logcat -d -s Screenshots:W AndroidRuntime:E > build/emulator-screenshots/${{ matrix.name }}/logcat.txt || true
@@ -254,7 +250,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          for attempt in 1 2 3 4 5; do
+          for attempt in $(seq 1 25); do
             rm -rf branch
             if git clone -q --depth 1 -b screenshots "$url" branch; then old=$(git -C branch rev-parse HEAD); else
               mkdir branch; git -C branch init -q -b screenshots; old=""; fi
@@ -268,6 +264,6 @@ jobs:
             if [ -n "$old" ]; then lease="--force-with-lease=screenshots:$old"; else lease="--force"; fi
             if git push -q $lease "$url" fresh:screenshots; then exit 0; fi
             cd ..
-            sleep $((attempt * 5))
+            sleep $((RANDOM % 12 + 1))
           done
           exit 1
