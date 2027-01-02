@@ -13,7 +13,9 @@ Comparação de 02/01/2027 com o guia de design do Google para Wear OS (layout a
 | O mesmo | Volume com a barra em pé: 40 | 48, sem cobrir a barra |
 | Contraste de 4,5 para 1 em texto pequeno | Artista no Material: 3,5 com capa escura e 3,9 sem capa | Perde transparência até chegar a 4,5 |
 | O mesmo | No Expressive, no Material, no Glance e no KitKat, a cor do artista era medida na parte de baixo da capa, e o texto fica em cima | Medida onde o texto está |
-| O mesmo | Título branco sobre capa quase branca sem escurecimento | Título e tempo pretos |
+| O mesmo | Título, tempo e botões brancos sobre capa quase branca sem escurecimento | Pretos só nesse caso |
+
+O relógio no alto da tela fica na cor que cada tema escolheu. Em White ele some numa capa dessas, e Dynamic resolve.
 
 ## O que já estava certo
 
@@ -32,7 +34,12 @@ Comparação de 02/01/2027 com o guia de design do Google para Wear OS (layout a
 
 Mudam um visual aprovado, então só entram com a escolha dele. As imagens estão na conversa.
 
-ESCOLHAS
+1. **Letras maiores no Expressive.** Título de 16 para 18 e artista de 11 para 13, como no Material. O guia pede 18 e 15.
+2. **Play maior no Expressive.** De 48 para 54 em relógio pequeno e de 62 para 69 em grande, dentro de um anel quase igual. O guia pede 54 e 70.
+3. **Controles maiores no Material em tela grande.** Anel de 70 para 80 e ícones 20% maiores, a partir de 225 dp. O guia pede 80.
+4. **Saída de áudio na tela de volume.** O nome do fone ou da caixa embaixo da porcentagem, com um toque para trocar.
+
+As três primeiras mudam o desenho do layout para todo mundo, inclusive em temas salvos, a não ser que entrem como uma opção a mais. A recomendação é entrar como opção, com o desenho de hoje de fábrica.
 
 ## O que não seguir, e por quê
 

@@ -49,6 +49,17 @@ class PanelScreensContractTest {
         }
     }
 
+    /** Beside a View that takes every touch, a small button is hit only where it has a target of its own. */
+    @Test
+    fun `the small controls take their targets from common`() {
+        val volume = codeOf("view/volume/VolumeScreen.kt")
+        val progress = codeOf("view/progress/ProgressScreen.kt")
+        listOf("TOUCH_TARGET_DP", "VolumePanelPlaces.lean(").forEach { assertTrue(it, volume.contains(it)) }
+        listOf("SeekPanelPlaces.stepTarget(", "SeekPanelPlaces.speedTarget(").forEach {
+            assertTrue(it, progress.contains(it))
+        }
+    }
+
     @Test
     fun `the crown ticks on the volume screen as on the player`() {
         listOf("view/MainActivity.kt", "view/volume/VolumeActivity.kt").forEach {
