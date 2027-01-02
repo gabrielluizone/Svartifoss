@@ -154,6 +154,11 @@
         <item name="android:textSize">11sp</item>
     </style>
 
+    <!-- The line above the name of the theme the watch has. -->
+    <style name="SvtfsAppliedLabel" parent="">
+        <item name="android:textAllCaps">true</item>
+    </style>
+
     <!-- Where a theme that was sent stands. -->
     <style name="SvtfsStatusText" parent="">
         <item name="android:letterSpacing">0.04</item>

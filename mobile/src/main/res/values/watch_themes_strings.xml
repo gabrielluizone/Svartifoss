@@ -10,7 +10,7 @@
     <string name="watch_theme_unknown_name">Unknown theme</string>
 
     <string name="watch_themes_title">Watch themes</string>
-    <string name="watch_theme_active_label">APPLIED THEME</string>
+    <string name="watch_theme_active_label">Applied theme</string>
     <string name="watch_theme_active_layout">Layout: %1$s</string>
     <string name="watch_theme_preview_description">Preview of the theme currently applied to the watch</string>
     <string name="watch_theme_create">Create theme</string>

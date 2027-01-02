@@ -173,6 +173,8 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="SvtfsAppliedLabel" parent="" />
+
     <style name="SvtfsStatusText" parent="">
         <item name="android:textSize">13sp</item>
     </style>
