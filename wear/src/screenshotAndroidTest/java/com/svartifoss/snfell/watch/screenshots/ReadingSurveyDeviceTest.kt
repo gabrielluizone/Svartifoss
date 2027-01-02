@@ -35,6 +35,10 @@ class ReadingSurveyDeviceTest {
         }
     }
 
+    @Test fun blurred() {
+        survey("own", listOf("split", "expressive", "carousel", "chat"), listOf("white", "paper", "citrus", "sunset", "stairs"), bare = false)
+    }
+
     @Test fun picked() {
         picked = true
         survey("picked", listOf("classic", "expressive", "material", "poster", "studio", "ribbon", "now_playing", "kitkat"),
