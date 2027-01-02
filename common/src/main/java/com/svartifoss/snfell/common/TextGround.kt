@@ -2,6 +2,7 @@ package com.svartifoss.snfell.common
 
 import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
+import com.svartifoss.snfell.common.scene.SceneFaces
 import kotlin.math.roundToInt
 
 /** A part of the screen, in fractions of it. */
@@ -16,6 +17,9 @@ object TextAreas {
     /** The layouts that write over a row of buttons across the middle of the screen. */
     private val OVER_CONTROLS =
             TransportRow.faces + TransportRow.EXPRESSIVE + TransportRow.MATERIAL
+
+    /** The clock of the player, at the top of every layout but the scenes. */
+    val CLOCK = TextArea(.35f, .65f, .02f, .15f)
 
     private val LOW_TITLE = TextArea(.10f, .90f, .54f, .70f)
     private val LOW_ARTIST = TextArea(.10f, .90f, .68f, .84f)
@@ -35,6 +39,19 @@ object TextAreas {
 
     /** The artist of [face], under the title. */
     fun artist(face: String): TextArea = if (face in OVER_CONTROLS) HIGH_ARTIST else LOW_ARTIST
+
+    /**
+     * The white the clock of [face] starts with, black where the [cover] behind it is pale all over
+     * and there would be nothing left of the time. A colour that was picked stays as picked. A scene
+     * writes its clock itself, on what it draws there: see `SceneLine.clockIn`.
+     */
+    fun clockWhite(face: String, cover: () -> BackdropBand?): Int =
+            if (SceneFaces.of(face) != null) Legibility.WHITE
+            else AdaptiveTextContrast.designedWhite(
+                    cover()?.let { if (face == "depth") GroundVeil.under(DEPTH_VEIL, it) else it })
+
+    /** What Depth lays over the top of its cover, where the clock is. */
+    private const val DEPTH_VEIL = 0x3B000000
 }
 
 /**
