@@ -4100,11 +4100,19 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun composeBackdrop(bitmap: Bitmap) = drawSmall(bitmap) { canvas, geometry ->
         drawPlayerBackdrop(canvas, geometry) { value -> value * geometry.dpScale }
         if (face == "split") {
+            // Sharp down to the seam and blurred below it, whatever the style says.
+            val art = faceArtwork()?.takeUnless { PlayerBackgroundStyle.fromPreference(artStyle).hidesArtwork }
+            if (art != null) {
+                canvas.save()
+                canvas.clipRect(geometry.bounds.left, geometry.bounds.top, geometry.bounds.right,
+                        geometry.bounds.height() * SPLIT_SEAM_FRACTION)
+                drawArtwork(canvas, art, geometry.bounds, 255, filter = AlbumArtFilter.NONE)
+                canvas.restore()
+            }
             fillPaint.shader = null
             fillPaint.color = CoverInk.splitWash(
                     tonal(albumAccent(), SPLIT_PANEL_LIGHTNESS, .18f, .62f),
-                    showsCover = splitPanel == SplitPanelStyle.BLUR && faceArtwork() != null &&
-                            !PlayerBackgroundStyle.fromPreference(artStyle).hidesArtwork)
+                    showsCover = splitPanel == SplitPanelStyle.BLUR && art != null)
             canvas.drawRect(geometry.bounds.left, geometry.bounds.height() * SPLIT_SEAM_FRACTION,
                     geometry.bounds.right, geometry.bounds.bottom, fillPaint)
         }

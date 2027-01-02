@@ -4,11 +4,15 @@ import android.app.Application
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.Paint
+import android.graphics.Rect
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.ResolvedBackgroundLayer
 import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.watch.view.PlayerBackgroundDrawable
+import com.svartifoss.snfell.watch.view.averagedArt
+import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -46,6 +50,23 @@ class BackdropGroundTest {
     @Test
     fun classicKeepsTheFaintOneItDraws() {
         assertTrue("${foot(whole = false)}", foot(whole = false) > .6)
+    }
+
+    /** The cover of Citrus: black dots on yellow, and the small picture had landed on the dots. */
+    @Test
+    fun aBlurredCoverIsMeasuredByItsAverage() {
+        for (side in listOf(480, 300, 1000, 97)) {
+            val art = Bitmap.createBitmap(side, side, Bitmap.Config.ARGB_8888).apply { eraseColor(Color.WHITE) }
+            val ink = Paint().apply { color = Color.BLACK }
+            val step = side / 16f
+            for (row in 0..15) for (column in 0..15) {
+                Canvas(art).drawCircle((column + .5f) * step, (row + .5f) * step, step * .3f, ink)
+            }
+            val small = averagedArt(art, Rect(0, 0, side, side), 8, Paint(Paint.FILTER_BITMAP_FLAG))
+            assertEquals(8, small.width)
+            // Dots of .3 cover 28 % of it.
+            for (x in 1..6) for (y in 1..6) assertEquals("$side $x $y", 184.0, Color.red(small.getPixel(x, y)).toDouble(), 26.0)
+        }
     }
 
     private companion object {
