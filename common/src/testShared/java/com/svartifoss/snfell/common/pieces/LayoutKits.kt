@@ -19,6 +19,10 @@ object LayoutKits {
                     line("title", "playfair", "#2A1B12", "font_italic" to true, "font_weight" to 900, "adaptive_contrast" to false) +
                     line("artist", "playfair", "#B3261E", "text_case" to "uppercase", "font_tracking" to 8, "adaptive_contrast" to false) +
                     line("clock", "playfair", "#2A1B12") + line("track_time", "playfair", null),
+            // Nothing but a pale background: the words have to see to themselves.
+            "page" to mapOf<String, Any>("wear_scene_ground" to false, "album_art_style" to "hidden",
+                    "wear_background_layers" to "1|s.full_filter.150.custom.#F4E8D0|s.full_filter.150.custom.#F4E8D0",
+                    "dim_album_art" to false, "always_show_time" to true, "wear_track_time_mode" to "always"),
             // The cover in blue ink behind it, and a wide heavy title that glows.
             "neon" to mapOf<String, Any>("wear_scene_ground" to false, "album_art_style" to "blur",
                     "wear_background_layers" to "1|s.full_filter.120.custom.#0A0A3C",
