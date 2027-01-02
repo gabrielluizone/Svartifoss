@@ -16,7 +16,7 @@ enum class SampleSong(val title: String, val artist: String, val durationMs: Lon
     STAIRS("Midnight Blueprint", "Cobalt Room", 198_000L),
     PAPER("Paper Garden", "Sol & Vera", 252_000L),
     FERN("Saudade Elétrica", "Irmãos Vidal", 232_000L),
-    CLAY("Everything We Left on the Table", "Northbound Choir", 305_000L),
+    CLAY("Left on the Table", "Northbound Choir", 305_000L),
     BLOOM("Ultraviolet", "Kite & Comet", 192_000L);
 
     /** The song after this one, which is also what a preview calls the next in the queue. */
