@@ -84,7 +84,7 @@ internal object EclipseScene : Scene() {
                 canvas.translate(CENTER, y)
                 canvas.drawRect(-24f, -.8f, 24f, .8f, pen.shade(flare))
                 canvas.restore()
-                canvas.drawPath(sparklePath(spark, CENTER, y, 13f + 4f * beat), pen.fill(faded(core, .9f)))
+                canvas.drawPath(sparklePath(spark, CENTER, y, 9.5f + 2.5f * beat), pen.fill(faded(core, .9f)))
                 for (bead in 1..4) {
                     canvas.rotate(-4.4f + bead * .25f, CENTER, CENTER)
                     canvas.drawCircle(CENTER, y, 1.7f - bead * .28f, pen.fill(faded(core, .95f - bead * .15f)))
@@ -180,9 +180,10 @@ internal object EclipseScene : Scene() {
             SceneLine(SceneLine.Part.TIME, now.time(drawnUp = false), y = 161f, size = 11f,
                     color = faded(WHITE, .62f), width = 70f, top = 149f))
 
+    /** Narrow enough for the bead to pass beside the names without touching them. */
     override fun block(now: SceneMoment) = SceneBlock(
-            top = 76f, bottom = 148f, width = 112f, title = 21f, titleColor = WHITE,
-            smallest = 14f, lines = 3, artist = 12.5f, artistColor = now.colors.m[80])
+            top = 76f, bottom = 148f, width = 106f, title = 21f, titleColor = WHITE,
+            smallest = 14f, lines = 3, artist = 12f, artistColor = now.colors.m[80])
 
     override fun speed(now: SceneMoment): Float = when {
         !now.playing || now.isMessage -> 0f
