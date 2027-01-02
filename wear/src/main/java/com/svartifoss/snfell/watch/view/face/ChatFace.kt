@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -70,6 +71,7 @@ import androidx.compose.ui.graphics.ColorMatrix
 import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.common.AodMiniButtons
 import com.svartifoss.snfell.common.ChatThread
+import com.svartifoss.snfell.common.CoverInk
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.MiniButtonSurfaces
@@ -293,7 +295,9 @@ private fun CurrentMessageBubble(state: NowPlayingFaceState, color: Color) {
                             // custom colour and the adaptive-contrast option all inert on this
                             // face. titleTextColor keeps the face's designed colour when the user
                             // has not chosen one.
-                            color = titleTextColor(state, Color.White),
+                            color = titleTextColor(state, Color.White).let {
+                                if (state.titleHeld) Color(CoverInk.onPanel(it.toArgb(), color.toArgb())) else it
+                            },
                             fontSize = FaceGeometry.Chat.CURRENT_BUBBLE_TITLE_SP.sp,
                             fontWeight = FontWeight.Bold
                     )
@@ -314,8 +318,10 @@ private fun CurrentMessageBubble(state: NowPlayingFaceState, color: Color) {
                                 text = artistSpec.case.apply(artist),
                                 // Same: the artist colour mode reaches every other face and was
                                 // dropped here. The face's own .70f alpha is preserved.
-                                color = Color(state.artistColor)
-                                        .copy(alpha = .70f * artistSpec.alpha),
+                                color = Color(state.artistColor).copy(alpha = .70f).let {
+                                    if (!state.artistHeld) it
+                                    else Color(CoverInk.onPanel(it.toArgb(), color.toArgb(), CoverInk.Size.SMALL))
+                                }.let { it.copy(alpha = it.alpha * artistSpec.alpha) },
                                 fontFamily = state.artistFont,
                                 fontStyle = state.artistFontStyle,
                                 fontWeight = state.artistFontWeight,
@@ -448,17 +454,20 @@ private fun VoiceBubble(
  */
 @Composable
 private fun MessageTime(state: NowPlayingFaceState, accent: Color) {
-    Row(verticalAlignment = Alignment.CenterVertically) {
-        TrackTimeText(
-                text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED),
-                state = state,
-                color = Color.White.copy(alpha = .60f),
-                fontFamily = state.artistFont,
-                fontSize = FaceGeometry.Chat.TIME_TEXT_SP.sp,
-                maxLines = 1
-        )
-        Spacer(Modifier.width(FaceGeometry.Chat.TIME_TO_TICKS_GAP_DP.dp))
-        DoubleTick(if (state.playing) accent else Color.White.copy(alpha = .35f))
+    // The one line of the thread that stands on the cover, and not in a bubble.
+    CompositionLocalProvider(LocalCoverGround provides state.coverGround) {
+        Row(verticalAlignment = Alignment.CenterVertically) {
+            TrackTimeText(
+                    text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED),
+                    state = state,
+                    color = Color.White.copy(alpha = .60f),
+                    fontFamily = state.artistFont,
+                    fontSize = FaceGeometry.Chat.TIME_TEXT_SP.sp,
+                    maxLines = 1
+            )
+            Spacer(Modifier.width(FaceGeometry.Chat.TIME_TO_TICKS_GAP_DP.dp))
+            DoubleTick(if (state.playing) accent else Color.White.copy(alpha = .35f))
+        }
     }
 }
 
@@ -555,11 +564,13 @@ private fun PlayGlyph(state: NowPlayingFaceState) {
 
 /** The two "delivered" ticks. */
 @Composable
-private fun DoubleTick(color: Color) {
+private fun DoubleTick(designed: Color) {
+    val line = rememberCoverLine()
+    val color = line.ink(designed, CoverInk.Size.LARGE)
     Canvas(
             Modifier.size(
                     width = FaceGeometry.Chat.TICK_WIDTH_DP.dp,
-                    height = FaceGeometry.Chat.TICK_HEIGHT_DP.dp)) {
+                    height = FaceGeometry.Chat.TICK_HEIGHT_DP.dp).then(line.modifier)) {
         val stroke = Stroke(width = size.height * .18f)
         fun tick(offsetX: Float) {
             drawPath(

@@ -241,7 +241,7 @@ internal object ColorEditorModel {
      * contrast correction have nothing to work on in "face" mode, where each face keeps the colour
      * it designed and no palette is resolved at all. The clock's Tone and correction act on the
      * album colour alone: "dynamic" picks black or white for itself, and "white" or "custom" are
-     * explicit choices (`MainActivity.resolveClockColor` on the watch). Offered in those modes
+     * explicit choices (`MainActivity.resolveClock` on the watch). Offered in those modes
      * they changed nothing on the wrist or in the miniature. Mirrored by [WatchSearchTargetResolver].
      */
     fun appliesInMode(target: ColorTarget, control: ColorControl, mode: String?): Boolean {

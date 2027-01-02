@@ -71,7 +71,6 @@ import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.TextBlockPosition
-import com.svartifoss.snfell.common.TextGround
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportRow
@@ -156,7 +155,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
         )
 
         val colors = state.rowColors(TransportRow.EXPRESSIVE)
-        val ground = state.textGround ?: TextGround()
+        val ground = state.rowGround
         val glass = TransportRow.glass(TransportRow.EXPRESSIVE, state.transportStyle)
                 ?.takeIf { state.showControls }
         val glassTints = remember(glass, surfaceAccent) {
@@ -223,7 +222,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                             mode = state.titleTextMode,
                             state = text,
                             typography = text.titleTypography,
-                            color = titleTextColor(state, state.titleInk),
+                            color = titleTextColor(state, Color.White),
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             fontFamily = state.titleFont,
@@ -350,7 +349,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
             TrackTimeText(
                     text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH, shownPositionMs),
                     state = state,
-                    color = state.timeInk(if (scrubbing) 1f else .7f),
+                    color = Color.White.copy(alpha = if (scrubbing) 1f else .7f),
                     fontSize = FaceGeometry.CuratedText.TRANSPORT_TIME_SP.sp,
                     fontFamily = GoogleSansFamily,
                     modifier = Modifier
