@@ -444,6 +444,7 @@ private fun TitleCard(state: NowPlayingFaceState, accent: Color, pending: Boolea
     // no synced lyric - the common case - and every title and artist control (colour, weight,
     // size, case, shadow, outline, backdrop) did nothing here, while the running head they replace
     // honoured all of them. A font that was picked for the title or the artist is theirs here too.
+    val ownTitle = WatchTypography.isOwnFont(state.titleFontKey)
     Column(horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally)) {
         if (visibility.title) {
             TitleLineText(
@@ -452,7 +453,7 @@ private fun TitleCard(state: NowPlayingFaceState, accent: Color, pending: Boolea
                     color = titleTextColor(
                             state, Color.White.copy(alpha = if (pending) 0.55f else 0.90f)),
                     fontSize = 19.sp,
-                    fontFamily = if (WatchTypography.isOwnFont(state.titleFontKey)) state.titleFont else state.lyricFont,
+                    fontFamily = if (ownTitle) state.titleFont else state.lyricFont,
                     lineHeight = 24.sp,
                     textAlign = TextAlign.Center,
                     maxLines = 3,
