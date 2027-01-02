@@ -808,7 +808,7 @@ fun QueueScreen(
 
 /** The list's side padding - also how far in from the viewport each row starts, which the
  *  Route style's line needs to find the covers. */
-private val QUEUE_LIST_SIDE_PADDING = 10.dp
+internal val QUEUE_LIST_SIDE_PADDING = 10.dp
 
 @Composable
 private fun QueueList(
@@ -1227,40 +1227,55 @@ private fun QueueRow(
                 Spacer(Modifier.width(10.dp))
             }
         }
-        // A larger font wraps instead of being cut; the playing row then stops scrolling.
-        val largeFont = LocalDensity.current.fontScale > 1f
-        // The playing row alone reads the state, so only it recomposes when the list settles.
-        val scrolls = item.isPlaying && !largeFont && marquee.value
-        Column(Modifier.weight(1f)) {
-            Text(
-                    text = item.title,
-                    color = onRow,
-                    style = LocalWatchTrackTextStyles.current.title,
-                    fontSize = QueueRowLayout.TITLE_SP.sp,
-                    maxLines = if (scrolls) 1 else 2,
-                    overflow = TextOverflow.Ellipsis,
-                    // Only the now-playing row scrolls its long title, and only while the list
-                    // itself is at rest ([marquee]). A marquee on every row (or during a scroll)
-                    // made scrolling visibly stutter when the old marquee re-laid the list out
-                    // each frame; trackMarquee only redraws, but there is still no reason to
-                    // animate rows nobody is reading.
-                    modifier = if (scrolls) Modifier.trackMarquee() else Modifier
-            )
-            if (!item.subtitle.isNullOrBlank()) {
-                Text(
-                        text = item.subtitle,
-                        color = onRow.copy(alpha = SUBTITLE_ALPHA),
-                        style = LocalWatchTrackTextStyles.current.artist,
-                        fontSize = QueueRowLayout.SUBTITLE_SP.sp,
-                        maxLines = if (largeFont) 2 else 1,
-                        overflow = TextOverflow.Ellipsis
-                )
-            }
-        }
+        QueueTrackText(
+                title = item.title,
+                artist = item.subtitle,
+                onRow = onRow,
+                modifier = Modifier.weight(1f),
+                marquee = item.isPlaying && marquee.value)
 
         if (item.isPlaying) {
             Spacer(Modifier.width(8.dp))
             EqualizerBars(color = onRow, moving = musicPlaying && WatchMotion.decoration)
+        }
+    }
+}
+
+/** Track labels shared by the playback queue and the songs in a shortcut. */
+@Composable
+internal fun QueueTrackText(
+        title: String,
+        artist: String?,
+        onRow: Color,
+        modifier: Modifier = Modifier,
+        marquee: Boolean = false
+) {
+    val largeFont = LocalDensity.current.fontScale > 1f
+    val scrolls = marquee && !largeFont
+    Column(modifier) {
+        Text(
+                text = title,
+                color = onRow,
+                style = LocalWatchTrackTextStyles.current.title,
+                fontSize = QueueRowLayout.TITLE_SP.sp,
+                maxLines = if (scrolls) 1 else 2,
+                overflow = TextOverflow.Ellipsis,
+                // Only the now-playing row scrolls its long title, and only while the list
+                // itself is at rest ([marquee]). A marquee on every row (or during a scroll)
+                // made scrolling visibly stutter when the old marquee re-laid the list out
+                // each frame; trackMarquee only redraws, but there is still no reason to
+                // animate rows nobody is reading.
+                modifier = if (scrolls) Modifier.trackMarquee() else Modifier
+        )
+        if (!artist.isNullOrBlank()) {
+            Text(
+                    text = artist,
+                    color = onRow.copy(alpha = SUBTITLE_ALPHA),
+                    style = LocalWatchTrackTextStyles.current.artist,
+                    fontSize = QueueRowLayout.SUBTITLE_SP.sp,
+                    maxLines = if (largeFont) 2 else 1,
+                    overflow = TextOverflow.Ellipsis
+            )
         }
     }
 }

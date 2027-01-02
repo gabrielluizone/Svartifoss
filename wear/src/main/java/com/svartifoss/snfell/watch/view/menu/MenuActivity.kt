@@ -11,7 +11,9 @@ import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.viewModels
 import androidx.compose.runtime.CompositionLocalProvider
+import com.svartifoss.snfell.watch.theme.LocalWatchTrackTextStyles
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
+import com.svartifoss.snfell.watch.theme.watchTrackTextStyles
 import com.svartifoss.snfell.watch.theme.watchUiFontFamily
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
@@ -118,6 +120,7 @@ class MenuActivity : ComponentActivity() {
         }
 
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
+        val trackTextStyles = watchTrackTextStyles(prefs)
         setContent {
             val actions by viewModel.actions.observeAsState()
             val customList by viewModel.customList.observeAsState()
@@ -149,6 +152,7 @@ class MenuActivity : ComponentActivity() {
                     openShortcut?.entryId.orEmpty())
 
             CompositionLocalProvider(
+                    LocalWatchTrackTextStyles provides trackTextStyles,
                     LocalWatchUiFontFamily provides watchUiFontFamily(preferences)) {
             MenuScreen(
                     content = content,

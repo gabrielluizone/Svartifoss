@@ -33,7 +33,9 @@ import com.svartifoss.snfell.watch.communication.UiOpenServiceConnection
 import com.svartifoss.snfell.watch.communication.WatchMusicService
 import com.svartifoss.snfell.watch.input.PinchGestures
 import com.svartifoss.snfell.watch.config.ButtonAction
+import com.svartifoss.snfell.watch.theme.LocalWatchTrackTextStyles
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
+import com.svartifoss.snfell.watch.theme.watchTrackTextStyles
 import com.svartifoss.snfell.watch.theme.watchUiFontFamily
 import com.svartifoss.snfell.watch.util.WatchLanguage
 import com.svartifoss.snfell.watch.util.giveWayInAmbient
@@ -107,6 +109,7 @@ class ShortcutDetailActivity : ComponentActivity() {
         findCloseButton()
 
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
+        val trackTextStyles = watchTrackTextStyles(prefs)
         setContent {
             // With no cover to take a colour from, the page is the theme's, over the cover that is
             // playing. Observed, not read once: the connection is made in onStart, after this.
@@ -139,7 +142,9 @@ class ShortcutDetailActivity : ComponentActivity() {
             val tracks = rememberShortcutTracks(tracksSource, shown.entryId)
 
             var dismissed by remember { mutableStateOf(false) }
-            CompositionLocalProvider(LocalWatchUiFontFamily provides watchUiFontFamily(prefs)) {
+            CompositionLocalProvider(
+                    LocalWatchTrackTextStyles provides trackTextStyles,
+                    LocalWatchUiFontFamily provides watchUiFontFamily(prefs)) {
                 SwipeToDismissBox(onDismissed = {
                     if (!dismissed) {
                         dismissed = true

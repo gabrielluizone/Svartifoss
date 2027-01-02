@@ -49,6 +49,7 @@ import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.queue.CoverCornersShape
 import com.svartifoss.snfell.watch.view.queue.LIST_ROW_HEIGHT
+import com.svartifoss.snfell.watch.view.queue.QueueRowSize
 import com.svartifoss.snfell.watch.view.queue.QueueStyle
 import com.svartifoss.snfell.watch.view.queue.queueRowSurface
 
@@ -146,6 +147,7 @@ data class WindowTheme(
     val coverStart: Dp get() = look.layout.coverStartDp.dp
     val textInset: Dp get() = look.layout.textInsetDp.dp
     val spacing: Dp get() = look.rows.spacingDp.dp
+    val trackHeight: Dp get() = look.trackHeight
     val coverShape: Shape get() = look.coverShape
 
     internal fun groundMeasured(band: BackdropBand) = onGround(band)
@@ -189,7 +191,8 @@ data class WindowLook(
         /** The stored queue style: what a ground on "follow" follows. */
         val contentStyle: String,
         val queueStyle: QueueStyle,
-        val rows: QueueRowAppearance
+        val rows: QueueRowAppearance,
+        val trackHeight: Dp
 ) {
     /** A style that fills the row with its cover has nothing to fill these rows with, so where
      *  there is no cover they are the plain pills it falls back to in the queue. */
@@ -206,6 +209,14 @@ data class WindowLook(
             val style = FaceScopedPreferences.getString(
                     prefs, MiscPreferences.WEAR_QUEUE_STYLE, appearance)
             val queueStyle = QueueStyle.fromPref(style)
+            val rows = QueueAppearance.resolve(
+                    queueStyle.token,
+                    FaceScopedPreferences.getString(
+                            prefs, MiscPreferences.WEAR_QUEUE_ROW_SHAPE, appearance),
+                    FaceScopedPreferences.getString(
+                            prefs, MiscPreferences.WEAR_QUEUE_COVER_SHAPE, appearance))
+            val rowSize = queueStyle.legacyRowSize ?: QueueRowSize.fromPref(FaceScopedPreferences.getString(
+                    prefs, MiscPreferences.WEAR_LIST_ROW_SIZE, appearance))
             return WindowLook(
                     appearance = appearance,
                     accentSource = PanelAppearanceResolver.accentSource(prefs, appearance),
@@ -213,12 +224,8 @@ data class WindowLook(
                     needsSeed = PanelAppearanceResolver.materialSeedNeeded(prefs, appearance),
                     contentStyle = style,
                     queueStyle = queueStyle,
-                    rows = QueueAppearance.resolve(
-                            queueStyle.token,
-                            FaceScopedPreferences.getString(
-                                    prefs, MiscPreferences.WEAR_QUEUE_ROW_SHAPE, appearance),
-                            FaceScopedPreferences.getString(
-                                    prefs, MiscPreferences.WEAR_QUEUE_COVER_SHAPE, appearance)))
+                    rows = rows,
+                    trackHeight = QueueRowLayout.of(rows, rowSize.contentHeight.value).heightDp.dp)
         }
     }
 }

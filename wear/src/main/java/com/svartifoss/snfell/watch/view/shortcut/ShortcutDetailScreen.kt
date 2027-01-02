@@ -24,7 +24,6 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.Immutable
@@ -70,7 +69,6 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
-import androidx.wear.compose.foundation.lazy.ScalingLazyColumnDefaults
 import androidx.wear.compose.foundation.lazy.itemsIndexed
 import androidx.wear.compose.foundation.lazy.rememberScalingLazyListState
 import androidx.wear.compose.foundation.rotary.RotaryScrollableDefaults
@@ -78,15 +76,21 @@ import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.R as commonR
+import com.svartifoss.snfell.common.QueueRowOutline
 import com.svartifoss.snfell.common.WindowColors
 import com.svartifoss.snfell.proto.ShortcutPlayMode
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.view.compose.CurvedClock
+import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
 import com.svartifoss.snfell.watch.view.panel.LocalGround
 import com.svartifoss.snfell.watch.view.panel.WindowGround
 import com.svartifoss.snfell.watch.view.panel.WindowTheme
+import com.svartifoss.snfell.watch.view.panel.windowRow
+import com.svartifoss.snfell.watch.view.queue.QUEUE_LIST_SIDE_PADDING
+import com.svartifoss.snfell.watch.view.queue.QueueTrackText
+import com.svartifoss.snfell.watch.view.queue.queueRowSurface
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
@@ -124,10 +128,9 @@ data class ShortcutDetailUi(
  * them. Adopted here for the links the phone has saved.
  *
  * The cover is the backdrop, centred on the screen and softened, closing to black at the edges and
- * below ([ShortcutBackdrop]), and it gives the page its one colour ([ShortcutPalette]): the
- * service line, the Play button and every surface take tones of it, extracted once per cover
- * ([ShortcutGlow]). A shortcut with no cover has no colour to give, and its page is dressed by the
- * theme like the list it was picked from ([WindowTheme]).
+ * below ([ShortcutBackdrop]). Its colour dresses the service line and Play ([ShortcutPalette]).
+ * The other controls and songs share the queue's surfaces, also used by the list the shortcut
+ * was picked from ([WindowTheme]).
  *
  * It exists because the choice between playing in order and shuffled used to be made on the phone,
  * once, when a link was saved - and only for YouTube Music, the one service whose links carry it.
@@ -185,9 +188,19 @@ fun ShortcutDetailContent(
     val subtitleColor by animateColorAsState(Color(colors.subtitle), tween(COLOR_FADE_MS), "subtitle")
     val playContainer by animateColorAsState(Color(colors.playContainer), tween(COLOR_FADE_MS), "play")
     val playContent by animateColorAsState(Color(colors.playContent), tween(COLOR_FADE_MS), "playGlyph")
-    val surface by animateColorAsState(Color(colors.surface), tween(COLOR_FADE_MS), "surface")
-    val onSurface = Color(colors.onSurface)
     val ink = Color(colors.ink)
+
+    // The shortcut's own backdrop closes to black, even over a light menu.
+    val rows = remember(theme, detail.cover != null) {
+        if (detail.cover != null && theme.ground != WindowColors.BLACK_GROUND) {
+            theme.copy(ground = WindowColors.BLACK_GROUND)
+        } else theme
+    }
+    val onSurface = rows.inkOn(rows.row)
+    // A panel draws its own outline. Use its underlying fill on the two fixed round controls.
+    val controlSkin = remember(rows.row) { rows.row.copy(panel = null) }
+    val controlBackground = Modifier.queueRowSurface(controlSkin, CONTROL_OUTLINE)
+    val headingInset = ShortcutDetailGeometry.sideInset(screen).dp - QUEUE_LIST_SIDE_PADDING
 
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         if (detail.cover == null) WindowGround(theme) else ShortcutBackdrop(glow)
@@ -198,14 +211,15 @@ fun ShortcutDetailContent(
                 // the name belongs under the clock, with the buttons and the pill below it.
                 autoCentering = null,
                 contentPadding = PaddingValues(
-                        start = ShortcutDetailGeometry.sideInset(screen).dp,
-                        end = ShortcutDetailGeometry.sideInset(screen).dp,
+                        start = QUEUE_LIST_SIDE_PADDING,
+                        end = QUEUE_LIST_SIDE_PADDING,
                         top = ShortcutDetailGeometry.titleTop(screen).dp,
-                        bottom = 40.dp),
-                verticalArrangement = Arrangement.spacedBy(ITEM_SPACING.dp),
-                // A page rather than a long list: only a light version of the edge scaling, so the
-                // buttons stay the circles they are drawn as.
-                scalingParams = ScalingLazyColumnDefaults.scalingParams(edgeScale = .9f, edgeAlpha = .85f),
+                        bottom = if (tracks is ShortcutTracksUi.Listed) {
+                            // Let the last song reach full size at the centre of the glass.
+                            maxOf(40.dp, (screen.dp - rows.trackHeight) / 2)
+                        } else 40.dp),
+                verticalArrangement = Arrangement.spacedBy(rows.spacing),
+                scalingParams = CurvedListScaling,
                 rotaryScrollableBehavior = RotaryScrollableDefaults.behavior(scrollableState = listState)
         ) {
             item(key = "title") {
@@ -214,7 +228,8 @@ fun ShortcutDetailContent(
                         subtitle = detail.subtitle,
                         titleColor = ink,
                         subtitleColor = subtitleColor,
-                        minHeight = ShortcutDetailGeometry.titleBlockMinHeight(screen, ITEM_SPACING).dp,
+                        minHeight = ShortcutDetailGeometry.titleBlockMinHeight(screen, rows.spacing.value).dp,
+                        sideInset = headingInset,
                         onSubtitlePlaced = { band ->
                             // Only where it rests: while the page scrolls the line moves over the
                             // backdrop, and following it would recolour the text on every frame.
@@ -236,7 +251,7 @@ fun ShortcutDetailContent(
                         RoundActionButton(
                                 iconRes = com.svartifoss.snfell.common.R.drawable.action_shuffle,
                                 label = stringResource(R.string.quick_action_shuffle),
-                                container = surface,
+                                background = controlBackground,
                                 content = onSurface,
                                 size = buttonSize,
                                 onClick = { onPlay(ShortcutPlayMode.SHUFFLE) })
@@ -244,7 +259,7 @@ fun ShortcutDetailContent(
                     RoundActionButton(
                             iconRes = com.svartifoss.snfell.common.R.drawable.action_play_filled,
                             label = stringResource(R.string.action_name_play),
-                            container = playContainer,
+                            background = Modifier.background(playContainer),
                             content = playContent,
                             size = buttonSize,
                             onClick = { onPlay(ShortcutPlayMode.IN_ORDER) })
@@ -257,21 +272,23 @@ fun ShortcutDetailContent(
                             ShortcutDestination.serviceOf(detail.entryId)
                         },
                         maxWidth = ShortcutDetailGeometry.pillMaxWidth(screen).dp,
-                        topGap = ShortcutDetailGeometry.pillTopGap(screen, ITEM_SPACING).dp,
-                        surface = surface,
+                        topGap = ShortcutDetailGeometry.pillTopGap(screen, rows.spacing.value).dp,
+                        background = controlBackground,
                         onSurface = onSurface,
                         onClick = onOpenOnPhone)
             }
             if (hasAbout) {
                 item(key = "about") {
-                    ShortcutAbout(detail.creator, detail.description, ink)
+                    Box(Modifier.padding(horizontal = headingInset)) {
+                        ShortcutAbout(detail.creator, detail.description, ink)
+                    }
                 }
             }
             when (tracks) {
                 ShortcutTracksUi.Hidden -> Unit
                 ShortcutTracksUi.Offer -> item(key = "tracks-offer") {
                     TracksNotice(stringResource(R.string.shortcut_tracks_show),
-                            surface, onSurface, onShowTracks)
+                            rows, onSurface, onShowTracks)
                 }
                 ShortcutTracksUi.Loading -> item(key = "tracks-loading") {
                     Box(Modifier.fillMaxWidth().padding(vertical = 8.dp),
@@ -281,7 +298,7 @@ fun ShortcutDetailContent(
                 }
                 ShortcutTracksUi.Failed -> item(key = "tracks-failed") {
                     TracksNotice(stringResource(R.string.shortcut_tracks_failed),
-                            surface, onSurface, onShowTracks)
+                            rows, onSurface, onShowTracks)
                 }
                 is ShortcutTracksUi.Listed -> {
                     item(key = "tracks-heading") {
@@ -290,7 +307,7 @@ fun ShortcutDetailContent(
                     // By position: a playlist can hold the same song twice, and a key must be
                     // unique in the list.
                     itemsIndexed(tracks.rows, key = { index, _ -> "track-$index" }) { _, row ->
-                        TrackRow(row, surface, onSurface) { onPlayTrack(row) }
+                        TrackRow(row, rows, onSurface) { onPlayTrack(row) }
                     }
                 }
             }
@@ -300,8 +317,7 @@ fun ShortcutDetailContent(
         // of scroll starts carrying the title towards the clock, and the two must not overlap.
         val clockVisible by remember { derivedStateOf { !listState.canScrollBackward } }
         // A cover's backdrop is always dark at the rim, whatever the theme's ground is.
-        CompositionLocalProvider(
-                LocalGround provides if (detail.cover == null) theme.ground else WindowColors.BLACK_GROUND) {
+        CompositionLocalProvider(LocalGround provides rows.ground) {
             CurvedClock(visible = clockVisible, fontWeight = FontWeight.Bold)
 
             // A scrolling page says so, the way the queue and the menu do (Wear OS quality
@@ -318,9 +334,7 @@ private fun WindowTheme.shortcutColors() = ShortcutPalette.Colors(
         playContainer = primary.toArgb(),
         playContent = onPrimary.toArgb(),
         ink = ink.toArgb(),
-        heading = accent.toArgb(),
-        surface = surface.toArgb(),
-        onSurface = onSurface.toArgb())
+        heading = accent.toArgb())
 
 /**
  * [cover]'s glow: at once when it was worked out before (the screen opened again on the same
@@ -442,11 +456,12 @@ private fun ShortcutHeading(
         titleColor: Color,
         subtitleColor: Color,
         minHeight: Dp,
+        sideInset: Dp,
         onSubtitlePlaced: (TextBand) -> Unit
 ) {
     val font = LocalWatchUiFontFamily.current
     Column(
-            modifier = Modifier.fillMaxWidth().heightIn(min = minHeight),
+            modifier = Modifier.fillMaxWidth().padding(horizontal = sideInset).heightIn(min = minHeight),
             horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
@@ -527,7 +542,7 @@ private fun ShortcutAbout(creator: String?, description: String?, ink: Color) {
 private fun RoundActionButton(
         iconRes: Int,
         label: String,
-        container: Color,
+        background: Modifier,
         content: Color,
         size: Dp,
         onClick: () -> Unit
@@ -546,7 +561,7 @@ private fun RoundActionButton(
                         scaleY = scale
                     }
                     .clip(CircleShape)
-                    .background(container)
+                    .then(background)
                     .clickable(
                             interactionSource = interaction,
                             indication = LocalIndication.current,
@@ -580,7 +595,7 @@ private fun OpenOnPhonePill(
         service: ShortcutDestination.Service?,
         maxWidth: Dp,
         topGap: Dp,
-        surface: Color,
+        background: Modifier,
         onSurface: Color,
         onClick: () -> Unit
 ) {
@@ -590,7 +605,7 @@ private fun OpenOnPhonePill(
                         .widthIn(max = maxWidth)
                         .heightIn(min = ShortcutDetailGeometry.PILL_HEIGHT_DP.dp)
                         .clip(CircleShape)
-                        .background(surface)
+                        .then(background)
                         .clickable(onClick = onClick)
                         .semantics(mergeDescendants = true) { role = Role.Button }
                         // Measured on a 233dp watch: "Abrir no celular" with its mark comes to
@@ -664,58 +679,34 @@ private fun TracksHeading(color: Color) {
                     .semantics { heading() })
 }
 
-/**
- * One song: its title over its artist, on the same surface as "Open on phone". A tap plays it
- * inside its playlist. One line each, ellipsized: a list is read by its starts, and the full title
- * is a tap away on the player.
- */
+/** A text-only queue row. A tap plays the song inside its playlist. */
 @Composable
 private fun TrackRow(
-        row: ShortcutTrackRow, surface: Color, onSurface: Color, onClick: () -> Unit) {
-    val font = LocalWatchUiFontFamily.current
-    Column(
+        row: ShortcutTrackRow, theme: WindowTheme, onRow: Color, onClick: () -> Unit) {
+    Box(
             modifier = Modifier
                     .fillMaxWidth()
-                    .clip(RoundedCornerShape(TRACK_ROW_RADIUS_DP.dp))
-                    .background(surface)
-                    .clickable(onClick = onClick)
-                    .semantics(mergeDescendants = true) { role = Role.Button }
-                    .padding(horizontal = 14.dp, vertical = 7.dp)
+                    .windowRow(theme)
+                    .clickable(role = Role.Button, onClick = onClick)
+                    .heightIn(min = theme.trackHeight)
+                    .padding(horizontal = theme.textInset, vertical = 3.dp),
+            contentAlignment = Alignment.CenterStart
     ) {
-        Text(
-                text = row.title,
-                color = onSurface,
-                fontFamily = font,
-                fontWeight = FontWeight.Medium,
-                fontSize = 13.sp,
-                lineHeight = 16.sp,
-                maxLines = 2,
-                overflow = TextOverflow.Ellipsis)
-        if (!row.artist.isNullOrBlank()) {
-            Text(
-                    text = row.artist,
-                    color = onSurface.copy(alpha = .62f),
-                    fontFamily = font,
-                    fontSize = 11.sp,
-                    lineHeight = 14.sp,
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis)
-        }
+        QueueTrackText(row.title, row.artist, onRow)
     }
 }
 
 /** "See songs", or the failed lookup's "try again": a capsule like "Open on phone", centred. */
 @Composable
 private fun TracksNotice(
-        text: String, surface: Color, onSurface: Color, onClick: () -> Unit) {
+        text: String, theme: WindowTheme, onSurface: Color, onClick: () -> Unit) {
     Box(Modifier.fillMaxWidth().padding(top = 4.dp), contentAlignment = Alignment.Center) {
         Row(
                 modifier = Modifier
-                        .clip(RoundedCornerShape(TRACK_ROW_RADIUS_DP.dp))
-                        .background(surface)
+                        .windowRow(theme)
                         .clickable(onClick = onClick)
                         .semantics(mergeDescendants = true) { role = Role.Button }
-                        .padding(horizontal = 14.dp, vertical = 9.dp),
+                        .padding(horizontal = theme.textInset, vertical = 9.dp),
                 horizontalArrangement = Arrangement.spacedBy(7.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically
         ) {
@@ -738,11 +729,7 @@ private fun TracksNotice(
     }
 }
 
-/** The corner of a song's row: rounded, not a capsule, because it holds two lines. */
-private const val TRACK_ROW_RADIUS_DP = 18f
-
-/** The gap the page's items are laid out with; the geometry takes it out of the spaces it fills. */
-private const val ITEM_SPACING = 8f
+private val CONTROL_OUTLINE = QueueRowOutline.Rounded.uniform(QueueRowOutline.STADIUM)
 
 /** The name's and the service line's line heights and the gap between them, in dp - shared by
  *  the text and the first guess at where the service line sits. */
