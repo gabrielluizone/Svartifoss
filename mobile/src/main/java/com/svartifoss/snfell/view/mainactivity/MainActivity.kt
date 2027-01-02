@@ -932,6 +932,8 @@ class MainActivity : WearCompanionPhoneActivity(),
 
         // The second design gives each part its own colour, and the accent never changes under it.
         if (PhoneTheme.isExpressive(this)) {
+            binding.navView.getHeaderView(0).findViewById<ImageView>(R.id.drawer_app_logo)?.imageTintList =
+                ContextCompat.getColorStateList(this, R.color.svtfs_strong)
             if (lastAppliedAccentColor != color) invalidateOptionsMenu()
             lastAppliedAccentColor = color
             return
