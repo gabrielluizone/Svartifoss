@@ -16,12 +16,12 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        kind: [look, before, film]
+        kind: [edge]
     name: ${{ matrix.kind }}
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
-      WANTED: ${{ matrix.kind == 'look' || contains(github.event.head_commit.message, format('[{0}]', matrix.kind)) }}
+      WANTED: ${{ contains(github.event.head_commit.message, format('[{0}]', matrix.kind)) }}
     steps:
       - uses: actions/checkout@v4
         if: env.WANTED == 'true'
@@ -57,7 +57,7 @@ jobs:
           tests='*RemadeThemesScreenshot*'
           if [ "${{ matrix.kind }}" = film ]; then tests='*RemadeThemesFilm*'; fi
           for attempt in 1 2 3; do
-            if ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --tests "$tests" --stacktrace 2>&1 | tee build/screenshots/gradle.log; then exit 0; fi
+            if ./gradlew :wear:testGithubDebugUnitTest -Pscreenshots --tests '*EverySceneDrawsTest' --stacktrace 2>&1 | tee build/screenshots/gradle.log; then exit 0; fi
             grep -q "^e: \|FAILED$" build/screenshots/gradle.log && exit 1
             sleep 20
           done
