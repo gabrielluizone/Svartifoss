@@ -191,7 +191,12 @@ internal object HourglassScene : Scene() {
             }, pen.stroke(now.ink(.75f), 1.3f))
         }
         now.clock?.let {
-            pen.clockAtTheFoot(it, CENTER, 200f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.9f), top = 25f)
+            val named = now.showTitle
+            pen.clockAtTheFoot(it, CENTER, if (named) 189f else 200f,
+                    Lettering(SceneFont(now.clockFamily), if (named) 23f else 30f), now.ink(.9f), top = 25f)
+        }
+        if (now.showTitle) {
+            pen.line(now.title, CENTER, 204f, Lettering(SceneFont(now.titleFamily), 13f), now.titleInk, 112f, min = 12f)
         }
     }
 }
