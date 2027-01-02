@@ -47,7 +47,7 @@ class WelcomeIntroMotionTest {
     }
 
     @Test
-    fun theLogoIsWholeBeforeItLeavesAndWhiteBeforeItsNameArrives() {
+    fun theLogoIsWholeBeforeItLeavesAndThePhotoIsThereBeforeTheWords() {
         val leaves = (0..end).first { WelcomeIntroMotion.at(it.toFloat()).rise > 0f }
         assertEquals(1f, WelcomeIntroMotion.at(leaves.toFloat()).fill, 0f)
         assertEquals(1f, WelcomeIntroMotion.at(leaves.toFloat()).curtain, 0f)
@@ -57,6 +57,19 @@ class WelcomeIntroMotionTest {
             if (frame.headline > 0f) assertTrue("words over the background at $ms ms", frame.curtain < 0.2f)
             if (frame.name > 0.3f) assertTrue("name over the background at $ms ms", frame.curtain < 0.2f)
         }
+    }
+
+    @Test
+    fun theLogoTurnsWhiteOnTheWay() {
+        for (light in listOf(true, false)) {
+            assertEquals(0f, WelcomeIntroMotion.white(1f, light), 0f)
+            assertEquals(1f, WelcomeIntroMotion.white(0f, light), 0f)
+        }
+        // Over a light background it is as dark as the background for a moment: a short one.
+        val between = (0..end).count {
+            WelcomeIntroMotion.white(WelcomeIntroMotion.at(it.toFloat()).curtain, light = true) in 0.05f..0.95f
+        }
+        assertTrue("$between ms between the two colours", between in 1..80)
     }
 
     @Test
