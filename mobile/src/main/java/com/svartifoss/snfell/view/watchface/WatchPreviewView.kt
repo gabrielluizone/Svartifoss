@@ -849,6 +849,12 @@ class WatchPreviewView @JvmOverloads constructor(
     private var previewVolumeArcSweep = 100f
     /** Set while the current frame drew a scrolling title - schedules the next frame. */
     private var marqueeDelayMs = Long.MAX_VALUE
+    private val advanceMarquee = Runnable { invalidate() }
+
+    override fun onDetachedFromWindow() {
+        removeCallbacks(advanceMarquee)
+        super.onDetachedFromWindow()
+    }
 
     /**
      * When each scrolling line first appeared, so it starts from rest the way the watch's does
@@ -2257,6 +2263,7 @@ class WatchPreviewView @JvmOverloads constructor(
 
     /** Called when the owner has stopped and will feed the current song again on start. */
     internal fun releaseArtwork() {
+        previewIcons.evictAll()
         nowPlayingSource = null
         rebuildLiveArt()
         extractLiveAccent()
@@ -3993,11 +4000,14 @@ class WatchPreviewView @JvmOverloads constructor(
         marqueeEpochs.keys.retainAll(marqueeSeen)
         marqueeSeen.clear()
 
+        // A playback tick can redraw us before the previous request fires. Keep just one
+        // pending frame. The marquee travels by elapsed time, independent of refresh rate.
+        removeCallbacks(advanceMarquee)
         if (isShown && windowVisibility == VISIBLE && !moderationPreviewMode) {
             when {
-                transientAnimationActive || wavePreviewActive || marqueeDelayMs == 0L ->
-                    postInvalidateOnAnimation()
-                marqueeDelayMs != Long.MAX_VALUE -> postInvalidateDelayed(marqueeDelayMs)
+                transientAnimationActive || wavePreviewActive -> postInvalidateOnAnimation()
+                marqueeDelayMs != Long.MAX_VALUE ->
+                    postDelayed(advanceMarquee, marqueeDelayMs.coerceAtLeast(32L))
             }
         }
     }
@@ -11118,9 +11128,13 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun contrastingColor(background: Int): Int =
             if (ColorUtils.calculateLuminance(background) > 0.5) Color.BLACK else Color.WHITE
 
+    // A scrolling line redraws the whole preview. Keep each vector's raster cache across
+    // those frames, bounded even when the user browses through every action in the editor.
+    private val previewIcons = android.util.LruCache<Int, android.graphics.drawable.Drawable>(16)
+
     private fun drawIcon(canvas: Canvas, resId: Int, centerX: Float, centerY: Float, sizePx: Float, tint: Int, alpha: Int = 255) {
-        val drawable = AppCompatResources.getDrawable(context, resId) ?: return
-        drawable.mutate()
+        val drawable = previewIcons.get(resId) ?: AppCompatResources.getDrawable(context, resId)
+                ?.mutate()?.also { previewIcons.put(resId, it) } ?: return
         drawable.setTint(tint)
         drawable.alpha = alpha
         val half = (sizePx / 2f).toInt()
