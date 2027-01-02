@@ -36,11 +36,7 @@ class TextGroundTest {
             }
             assertEquals(face, CoverInk.Letters(Legibility.WHITE, shadowed = true), clock(face, dots))
         }
-        // Depth darkens the top of its cover itself, so there white holds out longer.
-        val light = BackdropBand.uniform(.42f)
-        assertEquals(Legibility.BLACK, clock("expressive", light).ink)
-        assertEquals(CoverInk.Letters(Legibility.WHITE), clock("depth", light))
-        assertEquals(Legibility.BLACK, clock("depth", white).ink)
+        assertEquals(Legibility.BLACK, clock("expressive", BackdropBand.uniform(.42f)).ink)
         // At the opacity the clock starts with.
         assertTrue(ratio(withAlpha(Legibility.BLACK, .60f), .9f) >= Legibility.TEXT)
     }

@@ -75,12 +75,9 @@ object TextAreas {
      */
     fun clock(face: String, designed: Int, cover: () -> BackdropBand?): CoverInk.Letters =
             if (SceneFaces.of(face) != null) CoverInk.Letters(designed)
-            else cover()?.let { if (face == "depth") GroundVeil.under(DEPTH_VEIL, it) else it }.let {
+            else cover().let {
                 CoverInk.letters(CoverInk.lifted(designed, it, CoverInk.Size.SMALL), it, CoverInk.Size.SMALL)
             }
-
-    /** What Depth lays over the top of its cover, where the clock is. */
-    private const val DEPTH_VEIL = 0x3B000000
 }
 
 /**
