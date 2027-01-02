@@ -29,9 +29,12 @@ android {
     sourceSets {
         test {
             java.srcDir 'src/screenshotTest/java'
+            java.srcDir "${rootProject.projectDir}/common/src/testShared/java"
         }
         androidTest {
             java.srcDir 'src/screenshotAndroidTest/java'
+            java.srcDir "${rootProject.projectDir}/common/src/testShared/java"
+            assets.srcDir "${rootProject.projectDir}/mobile/src/main/res/raw"
         }
     }
     defaultConfig {
