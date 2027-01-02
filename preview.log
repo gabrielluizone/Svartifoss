@@ -1,0 +1,15 @@
+--------- beginning of system
+01-02 05:55:47.254 I/ActivityTaskManager(  545): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+01-02 05:55:51.325 I/ActivityTaskManager(  545): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+--------- beginning of main
+01-02 05:55:51.433 W/OpenGLRenderer( 8711): Unknown dataspace 0
+01-02 05:55:51.480 I/Choreographer( 8711): Skipped 148 frames!  The application may be doing too much work on its main thread.
+01-02 05:55:51.592 W/OpenGLRenderer( 8711): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 05:55:51.835 W/ActivityTaskManager(  545): Activity top resumed state loss timeout for ActivityRecord{fc3b764 u0 com.svartifoss.snfell/.view.mainactivity.MainActivity t9}
+01-02 05:55:51.835 W/ActivityTaskManager(  545): Activity pause timeout for ActivityRecord{fc3b764 u0 com.svartifoss.snfell/.view.mainactivity.MainActivity t9}
+01-02 05:55:51.857 I/OpenGLRenderer( 8711): Davey! duration=2817ms; Flags=1, FrameTimelineVsyncId=57075, IntendedVsync=134971428249, Vsync=137438094817, InputEventId=0, HandleInputStart=137449507417, AnimationStart=137449511003, PerformTraversalsStart=137449589620, DrawStart=137701215021, FrameDeadline=134988094915, FrameInterval=137444587531, FrameStartTime=16666666, SyncQueued=137701814956, SyncStart=137702382732, IssueDrawCommandsStart=137712889189, SwapBuffers=137714795623, FrameCompleted=137789129976, DequeueBufferDuration=2914, QueueBufferDuration=169913, GpuCompleted=137789129976, SwapBuffersCompleted=137778814214, DisplayPresentTime=0, CommandSubmissionCompleted=137714795623, 
+01-02 05:55:52.504 I/ActivityTaskManager(  545): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity for user 0: +5s251ms
+01-02 05:56:10.617 I/ActivityTaskManager(  545): START u0 {flg=0x10000000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity (has extras)} with LAUNCH_MULTIPLE from uid 0 (BAL_ALLOW_ALLOWLISTED_UID) result code=0
+01-02 05:56:10.910 I/ActivityTaskManager(  545): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity for user 0: +290ms
+01-02 05:56:11.101 E/OpenGLRenderer(  906): Unable to match the desired swap behavior.
+01-02 05:56:11.480 E/OpenGLRenderer(  906): Unable to match the desired swap behavior.

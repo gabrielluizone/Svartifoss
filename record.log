@@ -1,0 +1,15 @@
+/tmp/prefs.xml: 1 file pushed, 0 skipped. 1.7 MB/s (158 bytes in 0.000s)
+/sdcard/own_slow.mp4: 1 file pulled, 0 skipped. 66.1 MB/s (8429972 bytes in 0.122s)
+restarting adbd as root
+/tmp/prefs.xml: 1 file pushed, 0 skipped. 0.6 MB/s (158 bytes in 0.000s)
+/sdcard/preview.mp4: 1 file pulled, 0 skipped. 75.0 MB/s (25174405 bytes in 0.320s)
+total 8
+-rw-rw-rw- 1 u0_a192 u0_a192 158 2027-01-02 05:54 com.svartifoss.snfell_preferences.xml
+
+own_slow icon None
+total 8
+-rw-rw-rw- 1 u0_a192 u0_a192 158 2027-01-02 05:55 com.svartifoss.snfell_preferences.xml
+
+preview icon None
+Starting: Intent { cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity (has extras) }
+
