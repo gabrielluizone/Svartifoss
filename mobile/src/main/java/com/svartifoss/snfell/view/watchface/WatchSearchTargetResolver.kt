@@ -341,6 +341,13 @@ internal object WatchSearchTargetResolver {
                 !readBoolean("wear_aod_show_transport", true)) {
             return redirect(WatchFacePrefsFragment.SECTION_AOD, "wear_aod_show_transport")
         }
+        // They are the theme's own, so there has to be a row of them first.
+        if (key == MiscPreferences.WEAR_AOD_SHOW_MINI_BUTTONS.key && !AodEditorModel.hasMiniButtons(
+                readString(MiscPreferences.WEAR_MINI_BUTTONS_MODE.key,
+                        MiscPreferences.WEAR_MINI_BUTTONS_MODE.defaultValue))) {
+            return redirect(WatchFacePrefsFragment.SECTION_MINI_BUTTONS,
+                    MiscPreferences.WEAR_MINI_BUTTONS_MODE.key)
+        }
         if (key in setOf("wear_aod_art_treatment", "ambient_album_art_opacity") &&
                 !readBoolean("wear_aod_show_art", true)) {
             return redirect(WatchFacePrefsFragment.SECTION_AOD, "wear_aod_show_art")

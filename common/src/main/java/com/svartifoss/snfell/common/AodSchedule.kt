@@ -71,6 +71,21 @@ enum class AodShift(val token: String, val maxPixels: Int) {
     }
 }
 
+/**
+ * The always-on screens of the layouts that the phone offers beside its older list of styles, under
+ * the layouts' own names and in their order.
+ *
+ * Glance and KitKat share the one of Material and MatejDro that of Classic, which are in that list.
+ * The other archived layouts are in neither, as in every picker.
+ */
+object AodLayouts {
+    val KEYS: List<String> = listOf("metadata") + SceneFaces.ALL.map { it.key }
+
+    /** The layouts without an always-on screen of their own, and whose they have. */
+    val SHARED: Map<String, String> =
+            TransportRow.faces.associateWith { "material" } + mapOf("matejdro" to "classic")
+}
+
 /** The ambient styles that draw a screen of their own and nothing of the player. */
 object AodStandaloneStyles {
     const val CHRONO = "chrono"

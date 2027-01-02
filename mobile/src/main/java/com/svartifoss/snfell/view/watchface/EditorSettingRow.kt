@@ -60,6 +60,8 @@ internal class EditorSettingRow private constructor(
      * [spokenTitle] is what a screen reader says when it differs from what is drawn: a card headed
      * "Appearance" can show "Shape", but on its own that says nothing to someone who cannot see
      * the heading, so the full preference title travels in the content description instead.
+     *
+     * A row that is not [enabled] stays with its reason in [descriptionText], as in [bindToggle].
      */
     fun bindChoice(
             key: String,
@@ -67,6 +69,7 @@ internal class EditorSettingRow private constructor(
             valueText: CharSequence,
             descriptionText: CharSequence?,
             spokenTitle: CharSequence = titleText,
+            enabled: Boolean = true,
             onClick: () -> Unit
     ): EditorSettingRow {
         bindCommon(key, titleText, descriptionText)
@@ -83,6 +86,8 @@ internal class EditorSettingRow private constructor(
         view.contentDescription = listOfNotNull(spokenTitle, valueText, descriptionText)
                 .joinToString(". ")
         view.setOnClickListener { onClick() }
+        view.isEnabled = enabled
+        for (part in listOf(title, value, chevron)) part.alpha = if (enabled) 1f else DISABLED_ALPHA
         ViewCompat.setAccessibilityDelegate(view, object : AccessibilityDelegateCompat() {
             override fun onInitializeAccessibilityNodeInfo(
                     host: View,
