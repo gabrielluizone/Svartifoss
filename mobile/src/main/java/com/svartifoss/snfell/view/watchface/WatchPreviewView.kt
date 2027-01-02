@@ -2916,7 +2916,10 @@ class WatchPreviewView @JvmOverloads constructor(
      * treat any unrecognised value as Expressive - so a treatment the phone offers but this `when`
      * had not learned yet would preview as a plain album accent while the watch rendered it.
      */
-    internal fun globalTriad(): ColorHarmony.Triad = changingTriad ?: SurfacePaletteResolver.derive(
+    internal fun globalTriad(): ColorHarmony.Triad = changingTriad ?: settledTriad()
+
+    /** [globalTriad] once the colours have finished changing to those of the cover on show. */
+    internal fun settledTriad(): ColorHarmony.Triad = SurfacePaletteResolver.derive(
             SurfaceColorTreatment.fromPreference(
                     colorTreatment, default = SurfaceColorTreatment.EXPRESSIVE),
             ColorModifier.fromPreference(colorModifier),
@@ -4438,6 +4441,8 @@ class WatchPreviewView @JvmOverloads constructor(
             // The colours go on past the shadow, see-through. Right at their end some graphics chips
             // start them over, which drew a dotted arc around the watch.
             val end = reach * 1.2f
+            // A gradient takes the paint's opacity too, and the last frame left its own there.
+            fillPaint.color = Color.BLACK
             fillPaint.shader = RadialGradient(
                     geometry.cx,
                     geometry.cy + shadow.offset,

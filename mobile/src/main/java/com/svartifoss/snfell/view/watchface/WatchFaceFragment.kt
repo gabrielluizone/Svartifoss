@@ -1100,8 +1100,9 @@ class WatchFaceFragment : Fragment() {
     internal fun currentAlbumAccents(): Triple<Int, Int, Int> =
             preview?.currentAlbumAccents() ?: Triple(NEUTRAL_ACCENT, NEUTRAL_ACCENT, NEUTRAL_ACCENT)
 
-    /** The same treated palette the miniature paints, including the sample when idle. */
-    internal fun currentThemePalette() = preview?.globalTriad()
+    /** The same treated palette the miniature paints, including the sample when idle. Right after the
+     *  cover changes the miniature is still on its way to it. */
+    internal fun currentThemePalette() = preview?.settledTriad()
 
     /** The live cover's Material seed, for the Material You swatches; null with no live cover. */
     internal fun currentMaterialSeed(): Int? = preview?.currentMaterialSeed()
