@@ -17,6 +17,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshots.Snapshot
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
@@ -53,6 +54,7 @@ import com.svartifoss.snfell.watch.view.face.PosterFace
 import com.svartifoss.snfell.watch.view.face.QueueCard
 import com.svartifoss.snfell.watch.view.face.RibbonFace
 import com.svartifoss.snfell.watch.view.face.ScenePlayerFace
+import com.svartifoss.snfell.watch.view.face.SceneStudio
 import com.svartifoss.snfell.watch.view.face.SpectrumFace
 import com.svartifoss.snfell.watch.view.face.SplitFace
 import com.svartifoss.snfell.watch.view.face.StudioFace
@@ -90,6 +92,17 @@ class WatchFacesScreenshotTest {
     @Test
     fun playing() = eachFace("playing") { playingState() }
 
+    /** The same song with a cover that is almost white, which is where light ink disappears. */
+    @Test
+    fun paleCover() = eachFace("pale") {
+        val cover = paleCoverArt().asImageBitmap()
+        playingState().let { state ->
+            state.copy(albumArt = cover, queueCards = state.queueCards.map {
+                if (it.art == null) it else it.copy(art = cover)
+            })
+        }
+    }
+
     @Test
     fun largeFont() = eachFace("large_font", fontScale = 1.24f) {
         playingState().copy(
@@ -110,7 +123,7 @@ class WatchFacesScreenshotTest {
     fun alwaysOn() {
         val ambient = playingState().copy(ambient = true)
         for (face in AMBIENT_FACES) {
-            shoot("aod_$face") { Face(face, ambient) }
+            shoot("aod_$face", face) { Face(face, ambient) }
         }
     }
 
@@ -122,7 +135,7 @@ class WatchFacesScreenshotTest {
         val failures = mutableListOf<String>()
         for (face in PLAYER_FACES) {
             try {
-                shoot("${prefix}_$face") {
+                shoot("${prefix}_$face", face) {
                     // Same as MainActivity: the system font size goes into the faces' own sizes.
                     val sized = if (face == "chat") state() else state().withSystemFontScale(fontScale)
                     Face(face, sized)
@@ -138,7 +151,7 @@ class WatchFacesScreenshotTest {
     private var showing by mutableStateOf<Pair<String, @Composable () -> Unit>?>(null)
     private var started = false
 
-    private fun shoot(name: String, content: @Composable () -> Unit) {
+    private fun shoot(name: String, face: String? = null, content: @Composable () -> Unit) {
         if (!started) {
             started = true
             compose.mainClock.autoAdvance = false
@@ -151,11 +164,34 @@ class WatchFacesScreenshotTest {
                 }
             }
         }
-        showing = name to content
+        // Told to the composition before its clock moves. Written from here and left at that, the
+        // change was still waiting when the picture was taken, which then showed the face before it
+        // (and black, for the first of each test).
+        compose.runOnIdle {
+            showing = name to content
+            Snapshot.sendApplyNotifications()
+        }
         // Past the entrance animations (track text slide-in, cover cross-fade).
-        compose.mainClock.advanceTimeBy(2_500)
-        compose.waitForIdle()
+        settle(2_500)
+        SceneFaces.of(face)?.let { scene ->
+            // The pictures of a drawn layout are made on a thread of their own, in real time.
+            val limit = System.currentTimeMillis() + SCENE_WAIT_MS
+            while (SceneStudio.shown?.scene !== scene.scene && System.currentTimeMillis() < limit) {
+                Thread.sleep(20)
+                settle(100)
+            }
+            check(SceneStudio.shown?.scene === scene.scene) { "The pictures of $face were not made" }
+            settle(2_500)
+        }
         compose.onRoot().captureRoboImage(File(OUTPUT, "$name.png").path)
+    }
+
+    private fun settle(ms: Long) {
+        compose.mainClock.advanceTimeBy(ms)
+        compose.waitForIdle()
+        compose.runOnIdle { Snapshot.sendApplyNotifications() }
+        compose.mainClock.advanceTimeBy(100)
+        compose.waitForIdle()
     }
 
     /**
@@ -249,6 +285,20 @@ class WatchFacesScreenshotTest {
         return bitmap
     }
 
+    /** Another made-up cover: a pale paper sky with one soft shape on it. */
+    private fun paleCoverArt(): Bitmap {
+        val size = 300
+        val bitmap = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(bitmap)
+        canvas.drawColor(0xFFF3F0EA.toInt())
+        val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+        paint.color = 0xFFF2C9A8.toInt()
+        canvas.drawCircle(size * .7f, size * .3f, size * .18f, paint)
+        paint.color = 0xFFDDE6EC.toInt()
+        canvas.drawRect(0f, size * .72f, size.toFloat(), size.toFloat(), paint)
+        return bitmap
+    }
+
     private object NoOpListener : NowPlayingFaceListener {
         override fun onCenterTouchDown() = Unit
         override fun onPlayPauseTap() = Unit
@@ -280,6 +330,10 @@ class WatchFacesScreenshotTest {
         val PLAYER_FACES: List<String> =
                 (ThemeAppearance.ALLOWED_BASE_FACES - setOf("classic", "matejdro")).toList()
 
-        val AMBIENT_FACES = listOf("expressive", "chrono", "minute_ring", "hex_frame")
+        val AMBIENT_FACES =
+                listOf("expressive", "chrono", "minute_ring", "hex_frame") + SceneFaces.KEYS
+
+        /** How long the pictures of one drawn layout may take on a busy machine. */
+        const val SCENE_WAIT_MS = 20_000L
     }
 }
