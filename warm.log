@@ -1,0 +1,8 @@
+--------- beginning of system
+01-02 07:41:09.336 I/ActivityTaskManager(  550): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity} from uid 2000
+01-02 07:41:09.337 W/ActivityTaskManager(  550): Can't find TaskDisplayArea to determine support for multi window. Task id=15 attached=false
+01-02 07:41:10.380 I/ActivityTaskManager(  550): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10147
+--------- beginning of main
+01-02 07:41:10.489 W/OpenGLRenderer(12098): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 07:41:10.653 W/ActivityTaskManager(  550): Tried to set launchTime (0) < mLastActivityLaunchTime (290923)
+01-02 07:41:11.037 I/ActivityTaskManager(  550): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity: +1s699ms

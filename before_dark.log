@@ -1,0 +1,9 @@
+--------- beginning of system
+01-02 07:41:27.775 I/ActivityTaskManager(  550): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity} from uid 2000
+01-02 07:41:27.775 W/ActivityTaskManager(  550): Can't find TaskDisplayArea to determine support for multi window. Task id=16 attached=false
+01-02 07:41:29.086 I/ActivityTaskManager(  550): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10147
+--------- beginning of main
+01-02 07:41:29.228 W/OpenGLRenderer(12607): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 07:41:29.405 I/OpenGLRenderer(12607): Davey! duration=714ms; Flags=1, FrameTimelineVsyncId=17057, IntendedVsync=310209060168, Vsync=310692393482, InputEventId=0, HandleInputStart=310705684022, AnimationStart=310705687067, PerformTraversalsStart=310705775509, DrawStart=310836477042, FrameDeadline=310225726834, FrameInterval=310705655931, FrameStartTime=16666666, SyncQueued=310837717767, SyncStart=310839700936, IssueDrawCommandsStart=310839900252, SwapBuffers=310841136039, FrameCompleted=310925933412, DequeueBufferDuration=3194, QueueBufferDuration=2411365, GpuCompleted=310925933412, SwapBuffersCompleted=310918448557, DisplayPresentTime=0, 
+01-02 07:41:29.448 W/ActivityTaskManager(  550): Tried to set launchTime (0) < mLastActivityLaunchTime (309408)
+01-02 07:41:29.768 I/ActivityTaskManager(  550): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity: +1s990ms
