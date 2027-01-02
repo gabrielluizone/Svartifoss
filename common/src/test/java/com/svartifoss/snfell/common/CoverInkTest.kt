@@ -93,11 +93,21 @@ class CoverInkTest {
 
     @Test
     fun `a layout with a ground of its own is left alone`() {
-        for (face in listOf("split", "chat", "frame", "vinyl", "halo", "aurora", "eclipse", "spectrum", "depth")) {
+        for (face in listOf("chat", "frame", "vinyl", "halo", "aurora", "eclipse", "spectrum", "depth")) {
             assertTrue(face, face !in CoverInk.LAYOUTS)
         }
         assertTrue(SceneFaces.KEYS.none { it in CoverInk.LAYOUTS })
         assertTrue(CoverInk.LAYOUTS.containsAll(CoverInk.WITH_ROW))
+    }
+
+    @Test
+    fun `Split is measured on its panel with the cover in it`() {
+        val green = 0xFF2F7A62.toInt()
+        assertEquals(green, CoverInk.splitWash(green, showsCover = false))
+        fun title(cover: Int): Int = CoverInk.of(Legibility.WHITE, BackdropBand.uniform(
+                Legibility.luminance(Legibility.composite(CoverInk.splitWash(green, true), cover)).toFloat()))
+        assertEquals("a dark cover", Legibility.WHITE, title(0xFF101010.toInt()))
+        assertEquals("a white one shines through", Legibility.BLACK, title(Legibility.WHITE))
     }
 
     @Test

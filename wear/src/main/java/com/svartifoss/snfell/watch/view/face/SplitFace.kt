@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.Text
 import androidx.compose.foundation.layout.heightIn
+import com.svartifoss.snfell.common.CoverInk
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.common.FaceGeometry
@@ -366,7 +367,8 @@ private fun SourceBadge(
     // the circle does not also shrink the mark down to the inset it needed to clear the ring.
     val glyph = (screen * BADGE_FRACTION * spec.scale).coerceIn(26.dp, 52.dp)
 
-    val onPanel = if (darkPanel) Color.White else Color.Black.copy(alpha = .85f)
+    val line = rememberCoverLine()
+    val onPanel = line.ink(if (darkPanel) Color.White else Color.Black.copy(alpha = .85f), CoverInk.Size.LARGE)
 
     Box(
             modifier = Modifier
@@ -385,6 +387,7 @@ private fun SourceBadge(
                 alpha = spec.alpha,
                 modifier = Modifier
                         .size(glyph)
+                        .then(line.modifier)
                         .then(
                                 if (state.sourceIconTemplate) Modifier
                                 else Modifier.clip(CircleShape)
