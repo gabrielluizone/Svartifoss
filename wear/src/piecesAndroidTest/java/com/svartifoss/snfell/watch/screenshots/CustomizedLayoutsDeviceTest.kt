@@ -87,7 +87,7 @@ class CustomizedLayoutsDeviceTest {
     /** The published themes, in the player: with a short title, with a long one and dimmed. */
     @Test fun published() = onDevice {
         instrumentation.context.assets.list("")!!.filter { it.length == 41 && it.endsWith(".json") }.sorted().forEach { file ->
-            runCatching {
+            withinAMinute("theme $file") {
                 val theme = JSONObject(instrumentation.context.assets.open(file).bufferedReader().use { it.readText() })
                 val settings = theme.getJSONObject("settings")
                 seen.clear()
@@ -117,8 +117,7 @@ class CustomizedLayoutsDeviceTest {
                         if (dimmed) ambient(player, false)
                         play(long = at == 1)
                         PreferencesBus.postValue(prefs)
-                        instrumentation.waitForIdleSync()
-                        SystemClock.sleep(400)
+                        SystemClock.sleep(700)
                         if (at == 2) ambient(player, true)
                         SystemClock.sleep(600)
                         Canvas(strip).drawBitmap(settled(player), (at * SIZE).toFloat(), 0f, null)
@@ -128,7 +127,23 @@ class CustomizedLayoutsDeviceTest {
                         out.outputStream().use { strip.compress(Bitmap.CompressFormat.PNG, 100, it) }
                     }
                 }
-            }.onFailure { android.util.Log.w("Screenshots", "theme $file", it) }
+            }
+        }
+    }
+
+    /** A theme that never stands still can keep the main thread from being idle, which tests wait for. */
+    private fun withinAMinute(name: String, work: () -> Unit) {
+        android.util.Log.w("Screenshots", "$name starts")
+        val worker = Thread {
+            runCatching(work).onFailure { android.util.Log.w("Screenshots", name, it) }
+        }
+        worker.start()
+        worker.join(60_000)
+        if (worker.isAlive) {
+            android.util.Log.w("Screenshots", "$name is stuck: " + worker.stackTrace.take(12).joinToString(" < "))
+            DeviceScreenshots.shell("input keyevent KEYCODE_HOME")
+            worker.interrupt()
+            worker.join(5_000)
         }
     }
 
