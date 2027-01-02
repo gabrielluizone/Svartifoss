@@ -35,6 +35,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateListOf
@@ -67,6 +68,7 @@ import androidx.compose.ui.graphics.ColorMatrix
 import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.common.AmbientGeometry
 import com.svartifoss.snfell.common.AodMiniButtons
+import com.svartifoss.snfell.common.CoverInk
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.MiniButtonSurfaces
@@ -444,16 +446,19 @@ private fun VoiceBubble(
                             end = FaceGeometry.Chat.TIME_END_PADDING_DP.dp),
                     verticalAlignment = Alignment.CenterVertically
             ) {
-                TrackTimeText(
-                        text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED),
-                        state = state,
-                        color = Color.White.copy(alpha = .60f),
-                        fontFamily = state.artistFont,
-                        fontSize = FaceGeometry.Chat.TIME_TEXT_SP.sp,
-                        maxLines = 1
-                )
-                Spacer(Modifier.width(FaceGeometry.Chat.TIME_TO_TICKS_GAP_DP.dp))
-                DoubleTick(if (state.playing) accent else Color.White.copy(alpha = .35f))
+                // The one line of the thread that stands on the cover, and not in a bubble.
+                CompositionLocalProvider(LocalCoverGround provides state.coverGround) {
+                    TrackTimeText(
+                            text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED),
+                            state = state,
+                            color = Color.White.copy(alpha = .60f),
+                            fontFamily = state.artistFont,
+                            fontSize = FaceGeometry.Chat.TIME_TEXT_SP.sp,
+                            maxLines = 1
+                    )
+                    Spacer(Modifier.width(FaceGeometry.Chat.TIME_TO_TICKS_GAP_DP.dp))
+                    DoubleTick(if (state.playing) accent else Color.White.copy(alpha = .35f))
+                }
             }
         }
     }
@@ -552,11 +557,13 @@ private fun PlayGlyph(state: NowPlayingFaceState) {
 
 /** The two "delivered" ticks. */
 @Composable
-private fun DoubleTick(color: Color) {
+private fun DoubleTick(designed: Color) {
+    val line = rememberCoverLine()
+    val color = line.ink(designed, CoverInk.Size.LARGE)
     Canvas(
             Modifier.size(
                     width = FaceGeometry.Chat.TICK_WIDTH_DP.dp,
-                    height = FaceGeometry.Chat.TICK_HEIGHT_DP.dp)) {
+                    height = FaceGeometry.Chat.TICK_HEIGHT_DP.dp).then(line.modifier)) {
         val stroke = Stroke(width = size.height * .18f)
         fun tick(offsetX: Float) {
             drawPath(

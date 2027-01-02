@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.view
 
+import com.svartifoss.snfell.watch.view.face.faceTonal
 import com.svartifoss.snfell.watch.view.face.moonHeard
 import com.svartifoss.snfell.common.MoonPhase
 import com.svartifoss.snfell.common.CoverCut
@@ -1294,7 +1295,9 @@ class MainActivity : WearCompanionWatchActivity(),
             CompositionLocalProvider(
                     LocalDensity provides Density(density.density, fontScale = 1f),
                     LocalAmbientControls provides ambientControls,
-                    LocalCoverGround provides state.coverGround.takeUnless { state.ambient }) {
+                    LocalCoverGround provides state.coverGround.takeIf {
+                        !state.ambient && composeFaceKind.value in CoverInk.LAYOUTS
+                    }) {
                 // One ComposeView hosts every Compose face; composeFaceKind picks which one renders
                 // (the interactive screenFace normally, or the AOD style's face while ambient - see
                 // applyScreenFaceNow/applyAmbientPresentation).
@@ -6229,7 +6232,9 @@ class MainActivity : WearCompanionWatchActivity(),
         val ground = playerGround()
         updateFaceState {
             it.copy(
-                    coverGround = if (screenFace in CoverInk.LAYOUTS) CoverInk.groundOf(screenFace, ground) else null,
+                    coverGround = if (screenFace in CoverInk.LAYOUTS || screenFace == "chat") {
+                        CoverInk.groundOf(screenFace, ground)
+                    } else null,
                     rowGround = if (screenFace in CoverInk.WITH_ROW) RowGround(ground.band(TextAreas.CONTROLS))
                     else RowGround(),
                     // A plate or an outline of the user's choice is what the line reads on instead.
@@ -6303,7 +6308,8 @@ class MainActivity : WearCompanionWatchActivity(),
     /** What the player lies on, read small: [composedBackdrop], or what hides the cover. */
     private fun playerGround(): GroundPicture {
         val small = composedBackdrop()
-        val fill = if (playerBackgroundStyle.hidesArtwork) hiddenGroundColor() else null
+        // Split has its panel even where its cover is hidden, and that is in the picture already.
+        val fill = if (playerBackgroundStyle.hidesArtwork && screenFace != "split") hiddenGroundColor() else null
         playerGround?.takeIf { playerGroundKey == composedBackdropKey && playerGroundFill == fill }?.let { return it }
         val pixels = IntArray(small.width * small.height)
         if (fill != null) pixels.fill(fill)
@@ -7307,8 +7313,13 @@ class MainActivity : WearCompanionWatchActivity(),
         val layers = playerBackgroundLayers()
         val filter = resolveAlbumArtFilter(albumArtFilter, playerBackgroundStyle)
         val blurred = blurAlbumArtBackground || playerBackgroundStyle.blurredArtwork
+        val shown = art != null && !albumArtHidden && !playerBackgroundStyle.hidesArtwork
+        val split = if (screenFace != "split") null else CoverInk.splitWash(
+                faceTonal(currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor,
+                        FaceGeometry.Split.PANEL_LIGHTNESS, minSat = .18f, maxSat = .62f),
+                showsCover = shown && faceState.value.splitPanelStyle == SplitPanelStyle.BLUR)
         val key = listOf(
-                art?.let { System.identityHashCode(it) }, art?.generationId, albumArtHidden,
+                art?.let { System.identityHashCode(it) }, art?.generationId, albumArtHidden, split,
                 playerBackgroundStyle, filter, blurred, layers, faceState.value.frameShape, currentAccentColor,
                 resolvedSecondaryAccent(), resolvedTertiaryAccent(), colorTreatment)
         composedBackdropCache?.takeIf { !it.isRecycled && key == composedBackdropKey }?.let {
@@ -7319,7 +7330,7 @@ class MainActivity : WearCompanionWatchActivity(),
                 ?: Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
         bitmap.eraseColor(Color.BLACK)
         val canvas = Canvas(bitmap)
-        if (art != null && !albumArtHidden && !playerBackgroundStyle.hidesArtwork) {
+        if (art != null && shown) {
             val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG).apply {
                 colorFilter = filter.androidColorFilter
             }
@@ -7335,6 +7346,10 @@ class MainActivity : WearCompanionWatchActivity(),
             } else {
                 canvas.drawBitmap(art, source, Rect(0, 0, size, size), paint)
             }
+        }
+        split?.let {
+            canvas.drawRect(0f, size * FaceGeometry.Split.SEAM_FRACTION, size.toFloat(), size.toFloat(),
+                    android.graphics.Paint().apply { color = it })
         }
         val screen = resources.displayMetrics.widthPixels.coerceAtLeast(1)
         // Where the song is does not matter to the text, so a moon is measured as it rests.

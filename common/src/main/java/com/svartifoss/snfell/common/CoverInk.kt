@@ -34,13 +34,14 @@ object CoverInk {
     }
 
     /**
-     * The layouts that write on the cover. Split, Chat and Frame have a panel, bubbles and a card
-     * with inks of their own, the scenes paint their own ground, and the archived layouts are left
-     * as they are.
+     * The layouts that write on the cover, or on a panel that lets it through. Chat and Frame have
+     * bubbles and a card with inks of their own, the scenes paint their own ground, and the archived
+     * layouts are left as they are. Chat writes the time under its bubble on the cover and asks for
+     * that line itself.
      */
     val LAYOUTS: Set<String> = TransportRow.faces + setOf(
             "classic", "matejdro", TransportRow.EXPRESSIVE, TransportRow.MATERIAL, "poster", "studio",
-            "immersive", "carousel", "note", "verse", "metadata", "artist", "ribbon")
+            "immersive", "carousel", "split", "note", "verse", "metadata", "artist", "ribbon")
 
     /** The layouts whose mini buttons lie on the cover. Frame's are below its card. */
     val WITH_BUTTONS: Set<String> = LAYOUTS + "frame"
@@ -101,6 +102,14 @@ object CoverInk {
         }
         else -> cover
     }
+
+    /**
+     * The lower part of Split as a wash over the cover: the [panel]'s colour, with as much of the
+     * picture through it as the style shows. It is drawn from the seam down, under the background
+     * layers, wherever the ground of that layout is measured.
+     */
+    fun splitWash(panel: Int, showsCover: Boolean): Int = (panel and 0x00FFFFFF) or
+            (((if (showsCover) 1f - FaceGeometry.Split.PANEL_ART_ALPHA else 1f) * 255f).roundToInt() shl 24)
 
     /** How dark the floor that Immersive stands its text on gets, from the middle to the edge. */
     const val IMMERSIVE_FLOOR = .74f

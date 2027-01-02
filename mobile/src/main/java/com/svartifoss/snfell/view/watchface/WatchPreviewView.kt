@@ -3892,7 +3892,8 @@ class WatchPreviewView @JvmOverloads constructor(
         playerGroundRead?.takeIf { playerGroundKey === composedBackdropKey }?.let { return it }
         val style = PlayerBackgroundStyle.fromPreference(artStyle)
         val pixels = IntArray(small.width * small.height)
-        if (style.hidesArtwork) pixels.fill(style.flatAlbumFill?.let(::flatAlbumFillColor) ?: Color.BLACK)
+        // Split has its panel even where its cover is hidden, and that is in the picture already.
+        if (style.hidesArtwork && face != "split") pixels.fill(style.flatAlbumFill?.let(::flatAlbumFillColor) ?: Color.BLACK)
         else small.getPixels(pixels, 0, small.width, 0, 0, small.width, small.height)
         playerGroundKey = composedBackdropKey
         coverGroundFace = null
@@ -4042,12 +4043,21 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun composedKey(w: Int, h: Int): List<Any?> = listOf(
             displayedArt()?.let { System.identityHashCode(it) },
             albumBlurRadius,
-            artStyle, artFilter, focusedPreference, backgroundLayers, face, coverShapeValue,
+            artStyle, artFilter, focusedPreference, backgroundLayers, face, coverShapeValue, splitPanel,
             albumAccent(), albumSecondaryAccent(), albumTertiaryAccent(), w, h, deviceRound)
 
     /** Fills [bitmap] with the player's backdrop. */
     private fun composeBackdrop(bitmap: Bitmap) = drawSmall(bitmap) { canvas, geometry ->
         drawPlayerBackdrop(canvas, geometry) { value -> value * geometry.dpScale }
+        if (face == "split") {
+            fillPaint.shader = null
+            fillPaint.color = CoverInk.splitWash(
+                    tonal(albumAccent(), SPLIT_PANEL_LIGHTNESS, .18f, .62f),
+                    showsCover = splitPanel == SplitPanelStyle.BLUR && faceArtwork() != null &&
+                            !PlayerBackgroundStyle.fromPreference(artStyle).hidesArtwork)
+            canvas.drawRect(geometry.bounds.left, geometry.bounds.height() * SPLIT_SEAM_FRACTION,
+                    geometry.bounds.right, geometry.bounds.bottom, fillPaint)
+        }
         drawBackgroundLayers(canvas, geometry)
         drawCoverFrame(canvas, geometry, face)
     }
@@ -15564,7 +15574,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 // in on top, exactly as ArtistLineText multiplies its own.
                 drawArtistLine(
                         canvas, artistText, textLeft,
-                        lineY - artistLineH * .22f, maxContent,
+                        lineY + artistLineH * .78f, maxContent,
                         ColorUtils.setAlphaComponent(artistTextColor(), 0xB3),
                         dp(CHAT_ARTIST_SP), align = Paint.Align.LEFT)
             }
@@ -15691,6 +15701,9 @@ class WatchPreviewView @JvmOverloads constructor(
             // it or the preview shifts the time into the ticks.
             val previousTimeAlign = textPaint.textAlign
             textPaint.textAlign = Paint.Align.RIGHT
+            // The one line of the thread that stands on the cover, and not in a bubble.
+            val bubbles = faceOnCover
+            faceOnCover = "chat"
             drawTrackTimeText(
                     canvas,
                     elapsedTimeText(),
@@ -15706,7 +15719,9 @@ class WatchPreviewView @JvmOverloads constructor(
                     timeTop + chatTimeRowHeight / 2f,
                     tickWidth,
                     dp(CHAT_TICK_HEIGHT_DP),
-                    if (chatPlaying) accent else ColorUtils.setAlphaComponent(Color.WHITE, 0x59))
+                    onCover(if (chatPlaying) accent else ColorUtils.setAlphaComponent(Color.WHITE, 0x59),
+                            tickEnd - tickWidth, timeTop, tickEnd, timeTop + chatTimeRowHeight))
+            faceOnCover = bubbles
         }
 
         // --- the round actions ---
@@ -16812,8 +16827,10 @@ class WatchPreviewView @JvmOverloads constructor(
             } else {
                 Color.WHITE
             }
+            val half = badgeDiameter / 2f
             drawSourceGlyph(
-                    canvas, badgeCx, seamY, badgeDiameter, onPanel,
+                    canvas, badgeCx, seamY, badgeDiameter,
+                    onCover(onPanel, badgeCx - half, seamY - half, badgeCx + half, seamY + half),
                     cornerFraction = if (sourceGlyphTintable) 0f else .5f)
         }
 
