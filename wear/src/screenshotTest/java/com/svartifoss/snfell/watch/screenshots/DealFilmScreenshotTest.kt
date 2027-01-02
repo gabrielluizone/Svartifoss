@@ -19,6 +19,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.svartifoss.snfell.common.TextCase
+import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.watch.view.face.FaceSong
 import com.svartifoss.snfell.watch.view.face.NowPlayingFaceListener
@@ -73,27 +75,27 @@ class DealFilmScreenshotTest {
 
     @Test
     fun film() {
-        open("instant", song(0))
+        open("instant", song(0, 2))
         films = true
         position = 96_000L
-        run(1_100)
-        change(1, 0L)
-        run(3_200)
-        change(2, 0L)
-        run(2_600)
+        run(1_000)
+        change(2, 3)
+        run(5_200)
+        change(3, 6)
+        run(2_200)
         // Two in a hurry.
-        change(3, 0L)
-        run(260)
-        change(5, 0L)
-        run(2_800)
+        change(6, 7)
+        run(240)
+        change(7, 5)
+        run(3_200)
         // And back.
-        change(3, 0L)
-        run(2_400)
+        change(6, 7)
+        run(2_600)
     }
 
-    private fun change(to: Int, at: Long) {
-        position = at
-        give(song(to).copy(positionMs = at, progress = at / 228_000f))
+    private fun change(to: Int, then: Int) {
+        position = 0L
+        give(song(to, then).copy(positionMs = 0L, progress = 0f))
         for (i in 0 until 10) tick()
         made(song(to).title)
     }
@@ -121,8 +123,8 @@ class DealFilmScreenshotTest {
             started = true
             compose.mainClock.autoAdvance = false
             compose.setContent {
-                Box(Modifier.fillMaxSize().clip(CircleShape).background(Color.Black)) {
-                    ScenePlayerFace(face, state, NoOpListener)
+                Box(Modifier.fillMaxSize().background(Color(0xFF16161A)).clip(CircleShape).background(Color.Black)) {
+                    ScenePlayerFace(face, state.dressed(), NoOpListener)
                 }
             }
         }
@@ -131,6 +133,15 @@ class DealFilmScreenshotTest {
         run(192)
         if (!with.ambient) made(with.song?.title.orEmpty())
         run(3_000)
+    }
+
+    /** The fonts and the case each layout comes with. */
+    private fun NowPlayingFaceState.dressed(): NowPlayingFaceState = when (face) {
+        "instant" -> copy(fontKey = "shadows_into_light", clockFontKey = "dm_sans")
+        "lamplight" -> copy(fontKey = "indie_flower", clockFontKey = "nunito", trackTimeFontKey = "nunito")
+        else -> copy(fontKey = "bebas_neue",
+                titleTypography = WatchTypography.IDENTITY_TEXT.copy(case = TextCase.UPPERCASE),
+                artistTypography = WatchTypography.IDENTITY_TEXT.copy(case = TextCase.UPPERCASE))
     }
 
     private fun give(with: NowPlayingFaceState) = compose.runOnIdle {
@@ -151,9 +162,9 @@ class DealFilmScreenshotTest {
 
     private fun shoot(name: String) = compose.onRoot().captureRoboImage(File(OUTPUT, "$name.png").path)
 
-    private fun song(index: Int): NowPlayingFaceState {
+    private fun song(index: Int, next: Int = (index + 1) % SONGS.size): NowPlayingFaceState {
         val at = SONGS[index]
-        val after = SONGS[(index + 1) % SONGS.size]
+        val after = SONGS[next]
         return NowPlayingFaceState(
                 title = at.title, artist = at.artist, song = FaceSong(at.title, at.artist, at.accent, true),
                 idle = false, playing = true, progress = .42f, positionMs = 96_000L, durationMs = 228_000L,
