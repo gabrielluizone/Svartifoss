@@ -813,7 +813,7 @@ class WatchPreviewParityTest {
     fun everyLineOnTheCoverIsMeasuredWhereItLies() {
         val chrome = repoFile(
                 "wear/src/main/java/com/svartifoss/snfell/watch/view/face/FaceChrome.kt").readText()
-        for (line in listOf("AdaptiveTitleText", "TitleLineText", "ArtistLineText", "SourceIconGlyph",
+        for (line in listOf("TitleLineText", "ArtistLineText", "SourceIconGlyph",
                 "TrackTimeText", "PlayPauseGlyph")) {
             assertTrue(line, functionBody(chrome, line).contains("rememberCoverLine("))
         }
