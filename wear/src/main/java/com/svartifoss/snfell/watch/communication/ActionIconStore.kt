@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.communication
 
+import com.svartifoss.snfell.proto.MusicState
 import timber.log.Timber
 import java.io.File
 
@@ -67,5 +68,12 @@ internal class ActionIconStore(private val folder: File) {
         const val MOST_HELD = 24
         const val MOST_KEPT = 64
         private val KEY = Regex("[0-9a-f]{16}")
+
+        /** Every icon that [state] names by its key: the session's buttons, the player's own like
+         *  and the ones drawn in place of this app's transport icons. */
+        fun keysIn(state: MusicState): List<String> = (state.mediaActionsList + state.likeButton)
+                .filter { !it.hasIconPng() && it.iconKey.isNotEmpty() }
+                .map { it.iconKey }
+                .plus(state.playerIconKeysMap.values)
     }
 }

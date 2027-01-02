@@ -1,5 +1,8 @@
 package com.svartifoss.snfell.watch.communication
 
+import com.google.protobuf.ByteString
+import com.svartifoss.snfell.proto.MediaAction
+import com.svartifoss.snfell.proto.MusicState
 import org.junit.Assert.assertArrayEquals
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -27,6 +30,20 @@ class ActionIconStoreTest {
         assertArrayEquals(byteArrayOf(1, 2, 3), reopened.all()[key(1)])
         assertEquals(listOf(key(2)), reopened.missing(listOf(key(1), key(2))))
         assertFalse("nothing new the second time", reopened.restore(listOf(key(1), key(2))))
+    }
+
+    @Test
+    fun `every picture a state names is asked for, the like's among them`() {
+        fun action(key: String) = MediaAction.newBuilder().setId(key).setIconKey(key)
+        val state = MusicState.newBuilder()
+                .addMediaActions(action(key(1)))
+                .addMediaActions(action(key(2)).setIconPng(ByteString.copyFrom(byteArrayOf(1))))
+                .setLikeButton(action(key(3)))
+                .putPlayerIconKeys("pause", key(4))
+                .build()
+
+        assertEquals(listOf(key(1), key(3), key(4)), ActionIconStore.keysIn(state))
+        assertEquals(emptyList<String>(), ActionIconStore.keysIn(MusicState.getDefaultInstance()))
     }
 
     @Test

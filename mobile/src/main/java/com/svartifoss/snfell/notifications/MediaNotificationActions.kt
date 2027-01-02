@@ -169,7 +169,9 @@ object MediaNotificationActions {
      *  never sees it. */
     private data class LikeNotificationAction(
             val intent: PendingIntent,
-            val liked: Boolean
+            val liked: Boolean,
+            /** Its picture, which some players change where others change the label. */
+            val iconPng: ByteArray?
     )
 
     private data class StoredNotification(
@@ -293,7 +295,7 @@ object MediaNotificationActions {
                                             sessionToken = sessionToken,
                                             postedAt = sbn.postTime,
                                             actions = actions,
-                                            likeAction = findLikeAction(notificationActions),
+                                            likeAction = findLikeAction(notificationActions, playerButtons),
                                             smallIconPng = smallIconPng,
                                             playerButtons = playerButtons
                                     )
@@ -321,8 +323,8 @@ object MediaNotificationActions {
 
     /**
      * Told whenever a stored notification's whole action row changes, which [addListener] is not:
-     * that one follows the watch's compact actions only, and a like toggled in the expanded row
-     * changes nothing the watch is sent.
+     * that one follows what the watch is sent only, its compact actions and the like, and any other
+     * button of the expanded row changes nothing there.
      */
     fun addPlayerRowListener(listener: () -> Unit) {
         playerRowListeners += listener
@@ -515,31 +517,43 @@ object MediaNotificationActions {
             packageName: String,
             sessionToken: MediaSession.Token?,
             onlySessionOfPackage: Boolean = false
-    ): Boolean? {
-        val action = synchronized(this) {
-            notifications.values.asSequence()
-                    .filter { notification ->
-                        notification.packageName == packageName &&
-                                notificationMayBelongToSession(
-                                        notification.sessionToken, sessionToken, onlySessionOfPackage)
-                    }
-                    .mapNotNull { it.likeAction }
-                    .firstOrNull()
-        }
-        return action?.liked
+    ): Boolean? = likeActionForSession(packageName, sessionToken, onlySessionOfPackage)?.liked
+
+    /** The picture on that button, for a player whose label never says which state it is in. */
+    fun likeIconForSession(
+            packageName: String,
+            sessionToken: MediaSession.Token?,
+            onlySessionOfPackage: Boolean = false
+    ): ByteArray? = likeActionForSession(packageName, sessionToken, onlySessionOfPackage)?.iconPng
+
+    private fun likeActionForSession(
+            packageName: String,
+            sessionToken: MediaSession.Token?,
+            onlySessionOfPackage: Boolean
+    ): LikeNotificationAction? = synchronized(this) {
+        notifications.values.asSequence()
+                .filter { notification ->
+                    notification.packageName == packageName &&
+                            notificationMayBelongToSession(
+                                    notification.sessionToken, sessionToken, onlySessionOfPackage)
+                }
+                .mapNotNull { it.likeAction }
+                .firstOrNull()
     }
 
     /** First notification action (across the full list, not just the compact set) classified as a
      *  like/save, so the Like button can reach a heart that lives in the expanded actions. */
     private fun findLikeAction(
-            notificationActions: Array<out Notification.Action>
+            notificationActions: Array<out Notification.Action>,
+            playerButtons: List<PlayerNotificationButton>
     ): LikeNotificationAction? {
         for (action in notificationActions) {
             val intent = action.actionIntent ?: continue
             val label = action.title?.toString().orEmpty()
             val semantic = notificationActionSemantic(action, label)
             if (semantic == MediaActionSemantics.LIKE) {
-                return LikeNotificationAction(intent, likeLabelIndicatesAlreadyLiked(label))
+                return LikeNotificationAction(intent, likeLabelIndicatesAlreadyLiked(label),
+                        playerButtons.firstOrNull { it.semantic == semantic }?.iconPng)
             }
         }
         return null
@@ -677,6 +691,7 @@ object MediaNotificationActions {
             packageName == other.packageName &&
                     sessionToken == other.sessionToken &&
                     likeAction?.liked == other.likeAction?.liked &&
+                    likeAction?.iconPng.contentEqualsNullable(other.likeAction?.iconPng) &&
                     smallIconPng.contentEqualsNullable(other.smallIconPng) &&
                     actions.size == other.actions.size &&
                     actions.zip(other.actions).all { (left, right) ->

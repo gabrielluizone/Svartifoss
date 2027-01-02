@@ -1044,7 +1044,7 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         // that already describes this sample rather than the previous one.
         val trackChanged = playbackClock.onMusicState(state, musicStateArrivalRealtimeMs)
         // Before the state, so that whoever draws it already has the icons kept from last time.
-        if (actionIconStore.restore(iconKeysOf(state))) actionIcons.postValue(actionIconStore.all())
+        if (actionIconStore.restore(ActionIconStore.keysIn(state))) actionIcons.postValue(actionIconStore.all())
         musicState.postValue(Resource.success(state))
         if (trackChanged) {
             // A new track is the moment the estimate is least trustworthy - the player is still
@@ -1291,7 +1291,7 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
      * put moments later; MainActivity draws the action's own glyph until then.
      */
     private suspend fun deliverActionIcons(dataItem: DataItem, state: MusicState) {
-        val missing = actionIconStore.missing(iconKeysOf(state))
+        val missing = actionIconStore.missing(ActionIconStore.keysIn(state))
         if (missing.isEmpty()) return
         var added = 0
         for (key in missing) {
@@ -1304,11 +1304,6 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         Timber.d("Action icons: %d of %d new key(s) loaded (seq %d)", added, missing.size, state.seq)
         if (added > 0) actionIcons.postValue(actionIconStore.all())
     }
-
-    private fun iconKeysOf(state: MusicState): List<String> = state.mediaActionsList
-            .filter { !it.hasIconPng() && it.iconKey.isNotEmpty() }
-            .map { it.iconKey }
-            .plus(state.playerIconKeysMap.values)
 
     private suspend fun deliverSourceIcon(dataItem: DataItem, state: MusicState) {
         if (!isCurrentMusicState(state)) return

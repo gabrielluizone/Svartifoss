@@ -60,6 +60,8 @@ object MusicStateDedupe {
                 ?: changed("repeat", previous.repeatMode, current.repeatMode)
                 ?: changed("liked", previous.liked, current.liked)
                 ?: changed("likeState", previous.likeState, current.likeState)
+                // While the player says nothing in words, its picture is where a like shows.
+                ?: changed("like icon", previous.likeButton.iconKey, current.likeButton.iconKey)
                 // The watch extrapolates the position at this rate between samples, so a speed
                 // changed on the phone has to reach it rather than wait for a seek-sized drift.
                 ?: changed("speed", previous.playbackSpeed, current.playbackSpeed)
@@ -89,6 +91,7 @@ object MusicStateDedupe {
                     .setRepeatMode(previous.repeatMode)
                     .setLiked(previous.liked)
                     .setLikeState(previous.likeState)
+                    .apply { if (previous.hasLikeButton()) likeButton = previous.likeButton else clearLikeButton() }
                     .setAudioBlock(previous.audioBlock)
                     .clearPlayerIconKeys()
                     .putAllPlayerIconKeys(previous.playerIconKeysMap)

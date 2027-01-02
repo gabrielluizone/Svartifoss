@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.music
 
 import com.google.protobuf.ByteString
+import com.svartifoss.snfell.proto.LikeState
 import com.svartifoss.snfell.proto.MediaAction
 import com.svartifoss.snfell.proto.MusicState
 import org.junit.Assert.assertEquals
@@ -37,6 +38,19 @@ class MusicStateDedupeTest {
         assertEquals("player icons", MusicStateDedupe.firstDifference(withIcon, playing))
         assertNull(MusicStateDedupe.firstDifference(playing, withIcon, screenVisible = false))
         assertNull(MusicStateDedupe.firstDifference(withIcon, MusicState.parseFrom(withIcon.toByteArray())))
+    }
+
+    @Test
+    fun `a like that only changes its picture reaches an open player`() {
+        fun like(key: String) = playing.toBuilder()
+                .setLikeState(LikeState.LIKE_UNKNOWN)
+                .setLikeButton(MediaAction.newBuilder().setId("like").setIconKey(key)).build()
+
+        assertEquals("like icon 'empty' -> 'full'",
+                MusicStateDedupe.firstDifference(like("empty"), like("full")))
+        assertNull(MusicStateDedupe.firstDifference(like("empty"), like("empty")))
+        assertNull(MusicStateDedupe.firstDifference(like("empty"), like("full"), screenVisible = false))
+        assertNull(MusicStateDedupe.firstDifference(playing, like("full"), screenVisible = false))
     }
 
     @Test

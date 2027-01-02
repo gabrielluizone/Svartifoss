@@ -99,6 +99,7 @@ import com.svartifoss.snfell.view.watchface.theme.WatchThemeRepository
 import com.svartifoss.snfell.di.GlobalConfig
 import com.svartifoss.snfell.di.MusicServiceSubComponent
 import com.svartifoss.snfell.notifications.AppGlyphStore
+import com.svartifoss.snfell.notifications.MediaActionSemantics
 import com.svartifoss.snfell.notifications.MediaNotificationActions
 import com.svartifoss.snfell.notifications.NotificationArtwork
 import com.svartifoss.snfell.notifications.NotificationProvider
@@ -1995,6 +1996,15 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         return likeStateOf(offered, rated, changesWording = rating != null)
     }
 
+    /** The player's own picture of its like: of the button a press here reaches, or of the one in
+     *  its notification where the first cannot be drawn outside the app. */
+    private fun likeIconOf(controller: MediaController): ByteArray? =
+            controller.playbackState?.let(LikeAction::findLikeCustomAction)?.let {
+                MediaNotificationActions.loadRemoteActionIcon(
+                        this, controller.packageName, it.icon, MediaActionSemantics.LIKE)
+            } ?: MediaNotificationActions.likeIconForSession(
+                    controller.packageName, controller.sessionToken, controller.isOnlySessionOfItsPackage())
+
     /**
      * The last rung of the like ladder: the session's own user rating.
      *
@@ -2242,6 +2252,16 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                 val like = likeStateFor(mediaController)
                 musicStateBuilder.likeState = like
                 musicStateBuilder.liked = like == LikeState.LIKED
+                // A watch that cannot take its picture apart from the state does not read it at all.
+                if (like == LikeState.LIKE_UNKNOWN && actionIconsByKey) {
+                    likeIconOf(mediaController)?.let { icon ->
+                        val builder = MediaAction.newBuilder()
+                                .setId(MediaActionSemantics.LIKE)
+                                .setSemantic(MediaActionSemantics.LIKE)
+                        attachActionIcon(builder, icon, byKey = true, actionIcons)
+                        musicStateBuilder.likeButton = builder.build()
+                    }
+                }
                 if (usesSessionQuickActions()) {
                     val notificationActions = MediaNotificationActions.actionsForSession(
                             packageName = mediaController.packageName,
