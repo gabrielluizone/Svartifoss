@@ -53,6 +53,11 @@ internal object ExpressiveParts {
             // Shown first: a chip gives no colour to a mark that it does not show.
             chip.isCheckedIconVisible = true
             chip.checkedIconTint = ink
+        } else if (chosen && chip.chipIcon == null) {
+            // One that is made anew for each choice, and takes the mark as its own.
+            chip.setChipIconResource(R.drawable.ic_check)
+            chip.chipIconTint = ink
+            chip.isChipIconVisible = true
         }
     }
 

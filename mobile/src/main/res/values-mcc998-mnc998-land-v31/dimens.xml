@@ -4,4 +4,6 @@
 <resources>
     <dimen name="actions_list_end_inset">104dp</dimen>
     <dimen name="actions_list_bottom_inset">8dp</dimen>
+    <!-- A tab on a phone on its side is as wide as its name, and has a shape around it. -->
+    <dimen name="home_tab_padding">24dp</dimen>
 </resources>

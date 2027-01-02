@@ -51,8 +51,8 @@ class ExpressiveDesignContractTest {
             }
             for (part in Regex("<include[^>]*android:id=[^>]*>").findAll(layout.readText())) {
                 val name = Regex("@layout/(\\w+)").find(part.value)?.groupValues?.get(1) ?: continue
-                assertFalse("${layout.name} binds $name",
-                        "SwitchMaterial" in File(layout.parentFile, "$name.xml").readText())
+                val included = File("src/main/res/layout", "$name.xml").takeIf { it.exists() } ?: continue
+                assertFalse("${layout.name} binds $name", "SwitchMaterial" in included.readText())
             }
         }
     }

@@ -15,8 +15,8 @@
         android:background="?attr/svtfsPageBackground"
         app:tabGravity="fill"
         app:tabMode="fixed"
-        app:tabPaddingStart="6dp"
-        app:tabPaddingEnd="6dp" />
+        app:tabPaddingStart="@dimen/home_tab_padding"
+        app:tabPaddingEnd="@dimen/home_tab_padding" />
 
     <View
         android:layout_width="match_parent"

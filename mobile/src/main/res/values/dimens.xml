@@ -27,6 +27,7 @@
     <dimen name="pref_text_start">36dp</dimen>
     <dimen name="home_side">12dp</dimen>
     <dimen name="home_row_side">12dp</dimen>
+    <dimen name="home_tab_padding">6dp</dimen>
     <dimen name="home_row_min_height">48dp</dimen>
     <dimen name="home_element_corner">12dp</dimen>
     <dimen name="home_elements_side">8dp</dimen>
