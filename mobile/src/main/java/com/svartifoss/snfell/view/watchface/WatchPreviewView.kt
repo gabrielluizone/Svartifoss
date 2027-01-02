@@ -3338,6 +3338,10 @@ class WatchPreviewView @JvmOverloads constructor(
             return (totalWidth - icon - gap).coerceAtLeast(1f)
         }
 
+        val wrapLines = TitleTextMode.wrapLines(artistTextMode)
+        val mostLines = wrapLines ?: CLASSIC_ARTIST_MAX_LINES
+        fun lineHeight(): Float = textPaint.fontMetrics.let { it.descent - it.ascent }
+
         fun linesThatFit(size: Float, available: Float): List<String>? {
             textPaint.textSize = size
             val words = text.trim().split(Regex("\\s+")).filter { it.isNotEmpty() }
@@ -3350,26 +3354,22 @@ class WatchPreviewView @JvmOverloads constructor(
                 val candidate = if (line.isEmpty()) word else "$line $word"
                 if (line.isNotEmpty() && textPaint.measureText(candidate) > available) {
                     lines += line
-                    if (lines.size >= CLASSIC_ARTIST_MAX_LINES) return null
+                    if (lines.size >= mostLines) return null
                     line = word
                 } else {
                     line = candidate
                 }
             }
             if (line.isNotEmpty()) lines += line
-            val fitted = lines.takeIf { it.size <= CLASSIC_ARTIST_MAX_LINES } ?: return null
-            if (maxHeight != null) {
-                val metrics = textPaint.fontMetrics
-                if (fitted.size * (metrics.descent - metrics.ascent) > maxHeight) return null
-            }
-            return fitted
+            val fitted = lines.takeIf { it.size <= mostLines } ?: return null
+            return fitted.takeIf { maxHeight == null || it.size * lineHeight() <= maxHeight }
         }
 
         // What the picked behaviour does with a name that is too long, as OutlineTextView does it:
-        // cut off at the full size, scroll at the full size, or give way until it fits.
+        // cut off at the full size, scroll at the full size, or give way until it fits. In a fixed
+        // band the full size is for a short word, so there a name gives way before it is cut.
         val designedWidth = labelWidth(maxSize)
-        val wrapLines = TitleTextMode.wrapLines(artistTextMode)
-        if (wrapLines != null) {
+        if (wrapLines != null && maxHeight == null) {
             textPaint.textSize = maxSize
             val lines = splitLines(text, designedWidth, wrapLines).ifEmpty { listOf(text) }
             return ClassicArtistPlan(
@@ -3380,11 +3380,12 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         if (TitleTextMode.isMarquee(artistTextMode)) {
             textPaint.textSize = maxSize
+            val size = if (maxHeight == null) maxSize
+                    else (maxSize * maxHeight / lineHeight()).coerceIn(minSize, maxSize)
+            textPaint.textSize = size
+            val width = labelWidth(size)
             return ClassicArtistPlan(
-                    maxSize,
-                    listOf(text),
-                    marquee = textPaint.measureText(text) > designedWidth,
-                    labelWidth = designedWidth)
+                    size, listOf(text), marquee = textPaint.measureText(text) > width, labelWidth = width)
         }
 
         val step = dp(1f).coerceAtLeast(.01f)
@@ -3401,13 +3402,12 @@ class WatchPreviewView @JvmOverloads constructor(
         linesThatFit(minSize, minimumWidth)?.let { lines ->
             return ClassicArtistPlan(minSize, lines, marquee = false, labelWidth = minimumWidth)
         }
-        if (!TitleTextMode.isShrink(artistTextMode)) {
+        if (wrapLines == null && !TitleTextMode.isShrink(artistTextMode)) {
             return ClassicArtistPlan(
                     minSize, listOf(text), marquee = true, labelWidth = minimumWidth)
         }
         textPaint.textSize = minSize
-        val lines = splitLines(text, minimumWidth, CLASSIC_ARTIST_MAX_LINES)
-                .ifEmpty { listOf(text) }
+        val lines = splitLines(text, minimumWidth, mostLines).ifEmpty { listOf(text) }
         return ClassicArtistPlan(
                 minSize,
                 lines.dropLast(1) + ellipsize(lines.last(), minimumWidth),
@@ -12997,6 +12997,9 @@ class WatchPreviewView @JvmOverloads constructor(
     ): TitlePlan {
         val floor = MATEJDRO_TEXT_MIN_SP
         var ceiling = MATEJDRO_TEXT_MAX_SP
+        TitleTextMode.wrapLines(titleTextMode)?.let { most ->
+            return planBandTitle(availWidth, bandHeight, dp(ceiling), dp(floor), dp(1f), most)
+        }
         var plan = planTitle(
                 availWidth,
                 dp(ceiling),
@@ -13022,6 +13025,30 @@ class WatchPreviewView @JvmOverloads constructor(
                     maxLines = FaceGeometry.Matejdro.TITLE_MAX_LINES)
         }
         return plan
+    }
+
+    /** A title of at most [most] lines in a band, as OutlineTextView's wrap mode has it there: as
+     *  large as its lines allow, and cut at the smallest size only. */
+    private fun planBandTitle(
+            availWidth: Float, bandHeight: Float, maxSize: Float, minSize: Float, step: Float, most: Int
+    ): TitlePlan {
+        val text = titleTypographySpec.case.apply(displayTitle())
+        val smallest = titleTypographySpec.scaled(minSize)
+        textPaint.typeface = titleTypeface(bold = true)
+        textPaint.letterSpacing = titleTypographySpec.trackingEm
+        var size = titleTypographySpec.scaled(maxSize)
+        while (true) {
+            textPaint.textSize = size
+            val height = textPaint.fontMetrics.let { it.descent - it.ascent }
+            val room = (bandHeight / height).toInt().coerceAtLeast(1)
+            val lines = splitLines(text, availWidth, minOf(most, room)).ifEmpty { listOf(text) }
+            val fits = lines.size * height <= bandHeight && lines.all { textPaint.measureText(it) <= availWidth }
+            if (fits || size <= smallest) {
+                return TitlePlan(size, lines.dropLast(1) + ellipsize(lines.last(), availWidth), false)
+                        .also { resetTrackTextPaint() }
+            }
+            size = maxOf(size - step, smallest)
+        }
     }
 
     private fun drawClassicQuadrantChrome(
@@ -13118,6 +13145,22 @@ class WatchPreviewView @JvmOverloads constructor(
         0f
     }
 
+    /** How many lines of its full size a wrapped title has room for between the artist and the time,
+     *  the watch's `classicTitleRoom`. Null for the ways that find a size by themselves. */
+    private fun classicTitleLines(geometry: PreviewGeometry, artistHeight: Float, dp: (Float) -> Float): Int? {
+        if (TitleTextMode.wrapLines(titleTextMode) == null) return null
+        fun lineHeight(typeface: Typeface?, size: Float): Float {
+            textPaint.typeface = typeface
+            textPaint.textSize = size
+            return textPaint.fontMetrics.let { it.descent - it.ascent }
+        }
+        val time = if (!trackTimeVisible()) 0f else dp(4f) + lineHeight(
+                trackTimeTypeface(fontRegular), trackTimeTypographySpec.scaled(dp(CLASSIC_TRACK_TIME_SP)))
+        val line = lineHeight(titleTypeface(bold = true), titleTypographySpec.scaled(dp(CLASSIC_TITLE_MAX_SP)))
+        val room = geometry.bounds.height() - 2f * classicTextInset(geometry, dp) - artistHeight - time
+        return (room / line).toInt().coerceAtLeast(1)
+    }
+
     private fun drawClassicTextBlock(
             canvas: Canvas,
             cx: Float,
@@ -13125,17 +13168,6 @@ class WatchPreviewView @JvmOverloads constructor(
             textWidth: Float,
             dp: (Float) -> Float
     ) {
-        // 46/25 are CLASSIC_TITLE_MAX_SP / CLASSIC_TITLE_MIN_SP, the exact pair the watch hands
-        // OutlineTextView.enableSmartWordSizing. That one floor serves both the single-line
-        // shrink and the wrap-limit search there, so the preview must not use a second, lower
-        // wrap floor of its own - it let the preview shrink past what the wrist will ever draw.
-        val plan = planTitle(
-                textWidth,
-                dp(CLASSIC_TITLE_MAX_SP),
-                dp(CLASSIC_TITLE_MIN_SP),
-                smartFallsBackToMarquee = true
-        )
-
         val artistVisible = showTrackArtist || !isPlayingShown()
         val classicArtistText = if (isPlayingShown()) {
             // OutlineTextView carries the artist case on the watch; this block draws its own text
@@ -13162,6 +13194,18 @@ class WatchPreviewView @JvmOverloads constructor(
         val artistFm = textPaint.fontMetrics
         val artistLineH = artistFm.descent - artistFm.ascent
         val artistH = (artistPlan?.lines?.size ?: 0) * artistLineH
+
+        // 46/25 are CLASSIC_TITLE_MAX_SP / CLASSIC_TITLE_MIN_SP, the exact pair the watch hands
+        // OutlineTextView.enableSmartWordSizing. That one floor serves both the single-line
+        // shrink and the wrap-limit search there, so the preview must not use a second, lower
+        // wrap floor of its own - it let the preview shrink past what the wrist will ever draw.
+        val plan = planTitle(
+                textWidth,
+                dp(CLASSIC_TITLE_MAX_SP),
+                dp(CLASSIC_TITLE_MIN_SP),
+                smartFallsBackToMarquee = true,
+                maxLines = classicTitleLines(geometryFor(cx, cy), artistH, dp)
+        )
 
         val classicTitleTypeface = titleTypeface(bold = true)
         textPaint.typeface = classicTitleTypeface
@@ -14661,7 +14705,7 @@ class WatchPreviewView @JvmOverloads constructor(
         ground = this@WatchPreviewView.sceneGround
         details = this@WatchPreviewView.sceneDetails
         countdownDrain = this@WatchPreviewView.countdownDrain
-        showHeard = internalProgressVisible
+        showHeard = internalProgressVisible || !scene.drawsHeard
         rest = scene.scene.rest
         heardInk = if (progressMode == MiscPreferences.WEAR_PROGRESS_COLOR_MODE.defaultValue) null
                 else resolveTint(progressMode, progressCustom, progressDesaturated)
@@ -16110,7 +16154,11 @@ class WatchPreviewView @JvmOverloads constructor(
             // titleAlpha preserves an incoming alpha exactly as FaceChrome.titleTextColor does.
             val size = dp(geo.HEADER_TITLE_SP)
             y = drawTitleUnder(
-                    canvas, planTitle(headerWidth, size, titleFloor(size), bold = false), cx, y,
+                    canvas, planTitle(headerWidth, size, titleFloor(size), bold = false,
+                            maxLines = geo.headTitleLines(min(deviceWidthDp, deviceHeightDp),
+                                    titleTypographySpec.scale,
+                                    if (showTrackArtist || !isPlayingShown()) artistTypographySpec.scale else 0f)),
+                    cx, y,
                     headerWidth, titleAlpha(ColorUtils.setAlphaComponent(Color.WHITE, 0xEB)))
         }
         val headEnd = y - geometry.bounds.top
@@ -17385,7 +17433,29 @@ class WatchPreviewView @JvmOverloads constructor(
                 val bottomInset = radius * 2f * IMMERSIVE_BOTTOM_PADDING_FRACTION
                 val immersiveTextWidth = radius * 2f *
                         (1f - IMMERSIVE_SIDE_PADDING_FRACTION * 2f)
-                var y = cy + radius - bottomInset
+                // A line that was made larger takes more of the block, as in the watch's column.
+                val timeStep = if (!trackTimeVisible()) 0f else dp(
+                        IMMERSIVE_TRACK_TIME_TOP_PADDING_DP +
+                                IMMERSIVE_TRACK_TIME_LINE_HEIGHT_SP * maxOf(1f, trackTimeTypographySpec.scale))
+                val artistStep = if (!artistVisible) 0f else dp(
+                        IMMERSIVE_ARTIST_TOP_PADDING_DP +
+                                IMMERSIVE_ARTIST_LINE_HEIGHT_SP * maxOf(1f, artistTypographySpec.scale))
+                // Moved, the block hangs from the clock's clearance or stands on the buttons, as
+                // the watch's blockPlacement puts it.
+                fun blockHeight(): Float {
+                    val title = if (!titleVisible) return artistStep + timeStep
+                            else planTitle(immersiveTextWidth, dp(IMMERSIVE_TITLE_SP), titleFloor(dp(IMMERSIVE_TITLE_SP)))
+                    return title.leading(dp(IMMERSIVE_TITLE_LINE_HEIGHT_SP)) * title.lines.size + artistStep + timeStep
+                }
+                val descent = dp(3f)
+                var y = when (textBlockPosition) {
+                    TextBlockPosition.FOLLOW -> cy + radius - bottomInset
+                    TextBlockPosition.TOP ->
+                        screenTop + screenDiameter * TitleBand.movedTop(alwaysShowTime) + blockHeight() - descent
+                    TextBlockPosition.MIDDLE -> cy + blockHeight() / 2f - descent
+                    TextBlockPosition.BOTTOM -> screenTop + screenDiameter * minOf(1f - TitleBand.EDGE_MARGIN,
+                            curatedChromeTop(geometry, miniConfigured, dp)) - descent
+                }
                 if (trackTimeVisible()) {
                     textPaint.textAlign = Paint.Align.CENTER
                     drawTrackTimeText(
@@ -17397,9 +17467,7 @@ class WatchPreviewView @JvmOverloads constructor(
                             0xA8FFFFFF.toInt(),
                             trackTextFamily(title = false)
                     )
-                    y -= dp(
-                            IMMERSIVE_TRACK_TIME_TOP_PADDING_DP +
-                                    IMMERSIVE_TRACK_TIME_LINE_HEIGHT_SP)
+                    y -= timeStep
                 }
                 if (artistVisible) {
                     drawArtistLine(
@@ -17411,8 +17479,7 @@ class WatchPreviewView @JvmOverloads constructor(
                             dp(IMMERSIVE_ARTIST_SP),
                             sourceGlyph = true,
                             glyphSize = dp(IMMERSIVE_SOURCE_ICON_SIZE_DP))
-                    y -= dp(
-                            IMMERSIVE_ARTIST_TOP_PADDING_DP + IMMERSIVE_ARTIST_LINE_HEIGHT_SP)
+                    y -= artistStep
                 }
                 if (titleVisible) {
                     drawAdaptiveTitle(
