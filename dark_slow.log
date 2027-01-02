@@ -1,0 +1,7 @@
+--------- beginning of main
+--------- beginning of system
+01-02 05:17:11.680 I/ActivityTaskManager( 1955): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[20,636][120,800]} from uid 10108
+01-02 05:17:15.876 I/ActivityTaskManager( 1955): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10146
+01-02 05:17:16.051 I/Choreographer( 9860): Skipped 186 frames!  The application may be doing too much work on its main thread.
+01-02 05:17:16.304 I/OpenGLRenderer( 9860): Davey! duration=3364ms; Flags=1, IntendedVsync=218755571907, Vsync=221855571783, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=221867675340, AnimationStart=221867714470, PerformTraversalsStart=221867916420, DrawStart=222048434120, SyncQueued=222048952220, SyncStart=222049740020, IssueDrawCommandsStart=222049818650, SwapBuffers=222051722260, FrameCompleted=222121231570, DequeueBufferDuration=187000, QueueBufferDuration=1463000, 
+01-02 05:17:17.207 I/ActivityTaskManager( 1955): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity: +4s628ms
