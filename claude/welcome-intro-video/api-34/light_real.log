@@ -1,0 +1,15 @@
+--------- beginning of system
+01-02 04:54:06.669 I/ActivityTaskManager(  549): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[554,950][682,1186]} with LAUNCH_MULTIPLE from uid 10169 (BAL_ALLOW_ALLOWLISTED_COMPONENT) result code=0
+--------- beginning of main
+01-02 04:54:07.781 I/Choreographer( 1195): Skipped 34 frames!  The application may be doing too much work on its main thread.
+01-02 04:54:07.840 I/OpenGLRenderer( 1195): Davey! duration=801ms; Flags=0, FrameTimelineVsyncId=10032, IntendedVsync=78155129530, Vsync=78355129522, InputEventId=0, HandleInputStart=78371378049, AnimationStart=78371378630, PerformTraversalsStart=78371398838, DrawStart=78371669323, FrameDeadline=78438462852, FrameInterval=78371192112, FrameStartTime=16666666, SyncQueued=78371882891, SyncStart=78387661376, IssueDrawCommandsStart=78388934261, SwapBuffers=78830491303, FrameCompleted=78971992381, DequeueBufferDuration=3987, QueueBufferDuration=177260, GpuCompleted=78971992381, SwapBuffersCompleted=78953137666, DisplayPresentTime=-6083667800324235244, CommandSubmissionCompleted=78830491303, 
+01-02 04:54:15.109 I/ActivityTaskManager(  549): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-02 04:54:15.598 W/ActivityTaskManager(  549): Activity top resumed state loss timeout for ActivityRecord{504948a u0 com.svartifoss.snfell/.LauncherIconOriginal t8}
+01-02 04:54:15.599 W/ActivityTaskManager(  549): Activity pause timeout for ActivityRecord{504948a u0 com.svartifoss.snfell/.LauncherIconOriginal t8}
+01-02 04:54:15.798 W/OpenGLRenderer( 4989): Unknown dataspace 0
+01-02 04:54:15.892 I/Choreographer( 4989): Skipped 399 frames!  The application may be doing too much work on its main thread.
+01-02 04:54:16.750 W/ActivityTaskManager(  549): Launch timeout has expired, giving up wake lock!
+01-02 04:54:18.503 W/OpenGLRenderer( 4989): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 04:54:18.934 I/OpenGLRenderer( 4989): Davey! duration=1200ms; Flags=1, FrameTimelineVsyncId=12461, IntendedVsync=88871801317, Vsync=89088467962, InputEventId=0, HandleInputStart=89096059191, AnimationStart=89096064601, PerformTraversalsStart=89096067617, DrawStart=89871545511, FrameDeadline=88888467983, FrameInterval=89093689118, FrameStartTime=16666665, SyncQueued=89907860409, SyncStart=89911043532, IssueDrawCommandsStart=89947306996, SwapBuffers=89964986798, FrameCompleted=90075604825, DequeueBufferDuration=4138, QueueBufferDuration=1117127, GpuCompleted=90075520818, SwapBuffersCompleted=90075604825, DisplayPresentTime=0, CommandSubmissionCompleted=89964986798, 
+01-02 04:54:18.944 I/ActivityTaskManager(  549): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity for user 0: +12s366ms
+01-02 04:54:19.096 I/Choreographer( 4989): Skipped 38 frames!  The application may be doing too much work on its main thread.

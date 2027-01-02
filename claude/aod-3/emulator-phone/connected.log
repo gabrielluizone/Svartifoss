@@ -1,0 +1,175 @@
+> Task :common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :common:protobufDummy UP-TO-DATE
+> Task :common:extractDebugProto UP-TO-DATE
+> Task :wearutils:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :wearutils:preBuild UP-TO-DATE
+> Task :wearutils:preDebugBuild UP-TO-DATE
+> Task :wearutils:generateDebugResValues UP-TO-DATE
+> Task :wearutils:generateDebugResources UP-TO-DATE
+> Task :wearutils:packageDebugResources UP-TO-DATE
+> Task :wearutils:processDebugNavigationResources UP-TO-DATE
+> Task :wearutils:parseDebugLocalResources UP-TO-DATE
+> Task :wearutils:generateDebugRFile UP-TO-DATE
+> Task :wearutils:compileDebugKotlin UP-TO-DATE
+> Task :wearutils:javaPreCompileDebug UP-TO-DATE
+> Task :wearutils:compileDebugJavaWithJavac UP-TO-DATE
+> Task :wearutils:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :wearutils:processDebugJavaRes UP-TO-DATE
+> Task :wearutils:createFullJarDebug UP-TO-DATE
+> Task :common:extractIncludeDebugProto UP-TO-DATE
+> Task :common:extractProto UP-TO-DATE
+> Task :common:generateDebugProto UP-TO-DATE
+> Task :common:preBuild UP-TO-DATE
+> Task :common:preDebugBuild UP-TO-DATE
+> Task :common:generateDebugResValues UP-TO-DATE
+> Task :common:generateDebugResources UP-TO-DATE
+> Task :common:packageDebugResources UP-TO-DATE
+> Task :common:processDebugNavigationResources UP-TO-DATE
+> Task :common:parseDebugLocalResources UP-TO-DATE
+> Task :common:generateDebugRFile UP-TO-DATE
+> Task :wearutils:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :common:compileDebugKotlin UP-TO-DATE
+> Task :common:javaPreCompileDebug UP-TO-DATE
+> Task :common:compileDebugJavaWithJavac UP-TO-DATE
+> Task :common:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :mobile:preBuild UP-TO-DATE
+> Task :mobile:preGithubDebugBuild UP-TO-DATE
+> Task :mobile:compileGithubDebugAidl UP-TO-DATE
+> Task :mobile:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :mobile:dataBindingMergeDependencyArtifactsGithubDebug UP-TO-DATE
+> Task :mobile:generateGithubDebugResValues UP-TO-DATE
+> Task :mobile:handleGithubDebugMicroApk UP-TO-DATE
+> Task :mobile:generateGithubDebugResources UP-TO-DATE
+> Task :mobile:injectCrashlyticsMappingFileIdGithubDebug UP-TO-DATE
+> Task :mobile:injectCrashlyticsVersionControlInfoGithubDebug UP-TO-DATE
+> Task :mobile:processGithubDebugGoogleServices UP-TO-DATE
+> Task :mobile:mergeGithubDebugResources UP-TO-DATE
+> Task :mobile:packageGithubDebugResources UP-TO-DATE
+> Task :mobile:processGithubDebugNavigationResources UP-TO-DATE
+> Task :mobile:parseGithubDebugLocalResources UP-TO-DATE
+> Task :mobile:dataBindingGenBaseClassesGithubDebug UP-TO-DATE
+> Task :mobile:generateGithubDebugBuildConfig UP-TO-DATE
+> Task :common:compileDebugLibraryResources UP-TO-DATE
+> Task :common:writeDebugAarMetadata UP-TO-DATE
+> Task :wearutils:writeDebugAarMetadata UP-TO-DATE
+> Task :mobile:checkGithubDebugAarMetadata UP-TO-DATE
+> Task :mobile:compileGithubDebugNavigationResources UP-TO-DATE
+> Task :mobile:mapGithubDebugSourceSetPaths UP-TO-DATE
+> Task :mobile:createGithubDebugCompatibleScreenManifests UP-TO-DATE
+> Task :common:extractDeepLinksDebug UP-TO-DATE
+> Task :common:processDebugManifest UP-TO-DATE
+> Task :mobile:extractDeepLinksGithubDebug UP-TO-DATE
+> Task :wearutils:extractDeepLinksDebug UP-TO-DATE
+> Task :wearutils:processDebugManifest UP-TO-DATE
+> Task :mobile:processGithubDebugMainManifest UP-TO-DATE
+> Task :mobile:processGithubDebugManifest UP-TO-DATE
+> Task :mobile:processGithubDebugManifestForPackage UP-TO-DATE
+> Task :wearutils:compileDebugLibraryResources UP-TO-DATE
+> Task :mobile:processGithubDebugResources UP-TO-DATE
+> Task :mobile:kaptGenerateStubsGithubDebugKotlin UP-TO-DATE
+> Task :mobile:kaptGithubDebugKotlin UP-TO-DATE
+> Task :mobile:compileGithubDebugKotlin UP-TO-DATE
+> Task :mobile:javaPreCompileGithubDebug UP-TO-DATE
+> Task :mobile:compileGithubDebugJavaWithJavac UP-TO-DATE
+> Task :mobile:bundleGithubDebugClassesToCompileJar UP-TO-DATE
+> Task :mobile:preGithubDebugAndroidTestBuild SKIPPED
+> Task :mobile:compileGithubDebugAndroidTestAidl NO-SOURCE
+> Task :mobile:dataBindingMergeDependencyArtifactsGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:generateGithubDebugAndroidTestResValues UP-TO-DATE
+> Task :mobile:generateGithubDebugAndroidTestResources UP-TO-DATE
+> Task :mobile:mergeGithubDebugAndroidTestResources UP-TO-DATE
+> Task :mobile:dataBindingGenBaseClassesGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:processGithubDebugAndroidTestManifest UP-TO-DATE
+> Task :mobile:generateGithubDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :mobile:checkGithubDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :mobile:processGithubDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :mobile:compileGithubDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :mobile:mapGithubDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :mobile:processGithubDebugAndroidTestResources UP-TO-DATE
+> Task :mobile:kaptGenerateStubsGithubDebugAndroidTestKotlin UP-TO-DATE
+> Task :mobile:kaptGithubDebugAndroidTestKotlin UP-TO-DATE
+> Task :mobile:compileGithubDebugAndroidTestKotlin UP-TO-DATE
+> Task :mobile:javaPreCompileGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:compileGithubDebugAndroidTestJavaWithJavac UP-TO-DATE
+> Task :common:mergeDebugShaders UP-TO-DATE
+> Task :common:compileDebugShaders NO-SOURCE
+> Task :common:generateDebugAssets UP-TO-DATE
+> Task :common:mergeDebugAssets UP-TO-DATE
+> Task :mobile:mergeGithubDebugShaders UP-TO-DATE
+> Task :mobile:compileGithubDebugShaders NO-SOURCE
+> Task :mobile:generateGithubDebugAssets UP-TO-DATE
+> Task :wearutils:mergeDebugShaders UP-TO-DATE
+> Task :wearutils:compileDebugShaders NO-SOURCE
+> Task :wearutils:generateDebugAssets UP-TO-DATE
+> Task :wearutils:mergeDebugAssets UP-TO-DATE
+> Task :mobile:mergeGithubDebugAssets UP-TO-DATE
+> Task :mobile:compressGithubDebugAssets UP-TO-DATE
+> Task :mobile:l8DexDesugarLibGithubDebug UP-TO-DATE
+> Task :mobile:checkGithubDebugDuplicateClasses UP-TO-DATE
+> Task :mobile:desugarGithubDebugFileDependencies UP-TO-DATE
+> Task :mobile:mergeExtDexGithubDebug UP-TO-DATE
+> Task :common:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :mobile:dexBuilderGithubDebug UP-TO-DATE
+> Task :mobile:mergeGithubDebugGlobalSynthetics UP-TO-DATE
+> Task :common:processDebugJavaRes UP-TO-DATE
+> Task :mobile:processGithubDebugJavaRes UP-TO-DATE
+> Task :mobile:mergeGithubDebugJavaResource UP-TO-DATE
+> Task :mobile:mergeLibDexGithubDebug UP-TO-DATE
+> Task :mobile:mergeProjectDexGithubDebug UP-TO-DATE
+> Task :common:mergeDebugJniLibFolders UP-TO-DATE
+> Task :common:mergeDebugNativeLibs NO-SOURCE
+> Task :common:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :mobile:mergeGithubDebugJniLibFolders UP-TO-DATE
+> Task :wearutils:mergeDebugJniLibFolders UP-TO-DATE
+> Task :wearutils:mergeDebugNativeLibs NO-SOURCE
+> Task :wearutils:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :mobile:mergeGithubDebugNativeLibs UP-TO-DATE
+> Task :mobile:stripGithubDebugDebugSymbols UP-TO-DATE
+> Task :mobile:validateSigningGithubDebug UP-TO-DATE
+> Task :mobile:writeGithubDebugAppMetadata UP-TO-DATE
+> Task :mobile:writeGithubDebugSigningConfigVersions UP-TO-DATE
+> Task :mobile:packageGithubDebug UP-TO-DATE
+> Task :mobile:createGithubDebugApkListingFileRedirect UP-TO-DATE
+> Task :mobile:mergeGithubDebugAndroidTestShaders UP-TO-DATE
+> Task :mobile:compileGithubDebugAndroidTestShaders NO-SOURCE
+> Task :mobile:generateGithubDebugAndroidTestAssets UP-TO-DATE
+> Task :mobile:mergeGithubDebugAndroidTestAssets UP-TO-DATE
+> Task :mobile:compressGithubDebugAndroidTestAssets UP-TO-DATE
+> Task :mobile:checkGithubDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :mobile:desugarGithubDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :mobile:mergeExtDexGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:dexBuilderGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:mergeGithubDebugAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :mobile:processGithubDebugAndroidTestJavaRes UP-TO-DATE
+> Task :mobile:mergeGithubDebugAndroidTestJavaResource UP-TO-DATE
+> Task :mobile:mergeLibDexGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:mergeProjectDexGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:mergeGithubDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :mobile:mergeGithubDebugAndroidTestNativeLibs NO-SOURCE
+> Task :mobile:stripGithubDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :mobile:validateSigningGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:writeGithubDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :mobile:packageGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:createGithubDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+[EmulatorConsole]: Failed to start Emulator console for 5554
+
+> Task :mobile:connectedGithubDebugAndroidTest
+Starting 2 tests on emulator-5554 - 14
+
+emulator-5554 - 14 Tests 0/2 completed. (0 skipped) (0 failed)
+emulator-5554 - 14 Tests 1/2 completed. (0 skipped) (0 failed)
+emulator-5554 - 14 Tests 2/2 completed. (0 skipped) (0 failed)
+Finished 2 tests on emulator-5554 - 14
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__reactivecircus_android-emulator-runner-1798863305539.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Svartifoss/Svartifoss/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 11m 26s
+130 actionable tasks: 1 executed, 129 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html

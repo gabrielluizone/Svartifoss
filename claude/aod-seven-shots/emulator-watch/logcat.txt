@@ -1,0 +1,17 @@
+--------- beginning of main
+01-02 07:44:28.405  3534  3550 W Screenshots: The always-on screen
+01-02 07:44:28.405  3534  3550 W Screenshots: java.lang.NullPointerException: Cannot run onActivity since Activity has been destroyed already
+01-02 07:44:28.405  3534  3550 W Screenshots: 	at androidx.test.internal.util.Checks.checkNotNull(Checks.java:50)
+01-02 07:44:28.405  3534  3550 W Screenshots: 	at androidx.test.core.app.ActivityScenario.lambda$onActivity$2$androidx-test-core-app-ActivityScenario(ActivityScenario.java:792)
+01-02 07:44:28.405  3534  3550 W Screenshots: 	at androidx.test.core.app.ActivityScenario$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+01-02 07:44:28.405  3534  3550 W Screenshots: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+01-02 07:44:28.405  3534  3550 W Screenshots: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-02 07:44:28.405  3534  3550 W Screenshots: 	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2340)
+01-02 07:44:28.405  3534  3550 W Screenshots: 	at android.os.Handler.handleCallback(Handler.java:942)
+01-02 07:44:28.405  3534  3550 W Screenshots: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-02 07:44:28.405  3534  3550 W Screenshots: 	at android.os.Looper.loopOnce(Looper.java:201)
+01-02 07:44:28.405  3534  3550 W Screenshots: 	at android.os.Looper.loop(Looper.java:288)
+01-02 07:44:28.405  3534  3550 W Screenshots: 	at android.app.ActivityThread.main(ActivityThread.java:7898)
+01-02 07:44:28.405  3534  3550 W Screenshots: 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 07:44:28.405  3534  3550 W Screenshots: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+01-02 07:44:28.405  3534  3550 W Screenshots: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)

@@ -1,0 +1,4 @@
+Android 33
+auto: playing true, after a tap on null true, dimmed true, mWakefulness=Dozing, open false
+wake: playing true, after a tap on null true, dimmed true, mWakefulness=Dozing, open false
+buttons: playing true, after a tap on null true, dimmed true, mWakefulness=Dozing, open false

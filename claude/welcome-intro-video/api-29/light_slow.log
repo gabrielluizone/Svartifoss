@@ -1,0 +1,12 @@
+--------- beginning of main
+--------- beginning of system
+01-02 04:53:06.827 I/ActivityTaskManager( 1954): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[526,849][693,1068]} from uid 10108
+01-02 04:53:09.527 I/ActivityTaskManager( 1954): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10146
+01-02 04:53:09.678 I/Choreographer( 7550): Skipped 80 frames!  The application may be doing too much work on its main thread.
+01-02 04:53:09.984 I/OpenGLRenderer( 7550): Davey! duration=1641ms; Flags=1, IntendedVsync=107346811818, Vsync=108680145098, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=108684672131, AnimationStart=108684692330, PerformTraversalsStart=108684769955, DrawStart=108920974065, SyncQueued=108921544201, SyncStart=108922589713, IssueDrawCommandsStart=108922640433, SwapBuffers=108924027828, FrameCompleted=108989743051, DequeueBufferDuration=3346000, QueueBufferDuration=856000, 
+01-02 04:53:10.033 W/ActivityTaskManager( 1954): Activity top resumed state loss timeout for ActivityRecord{cf14b0b u0 com.svartifoss.snfell/.LauncherIconOriginal t7}
+01-02 04:53:10.033 W/ActivityTaskManager( 1954): Activity pause timeout for ActivityRecord{cf14b0b u0 com.svartifoss.snfell/.LauncherIconOriginal t7}
+01-02 04:53:10.989 I/ActivityTaskManager( 1954): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity: +3s162ms
+01-02 04:53:11.169 I/OpenGLRenderer( 7550): Davey! duration=844ms; Flags=0, IntendedVsync=109330334511, Vsync=109697001163, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=109703776228, AnimationStart=109703799571, PerformTraversalsStart=109705141787, DrawStart=109705525503, SyncQueued=109705682202, SyncStart=109705977474, IssueDrawCommandsStart=109706019511, SwapBuffers=110096640509, FrameCompleted=110175010398, DequeueBufferDuration=41000, QueueBufferDuration=4754000, 
+01-02 04:53:11.803 I/Choreographer( 2703): Skipped 51 frames!  The application may be doing too much work on its main thread.
+01-02 04:53:12.194 I/Choreographer( 7550): Skipped 71 frames!  The application may be doing too much work on its main thread.

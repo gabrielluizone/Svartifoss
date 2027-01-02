@@ -1,0 +1,27 @@
+--------- beginning of main
+01-02 05:11:56.463  6036  6085 W Screenshots: draw SUNSET 192: 16 ms
+01-02 05:11:56.476  6036  6085 W Screenshots: draw SUNSET 720: 12 ms
+01-02 05:11:56.509  6036  6085 W Screenshots: draw SMOKE 192: 30 ms
+01-02 05:11:56.566  6036  6085 W Screenshots: draw SMOKE 720: 54 ms
+01-02 05:11:56.571  6036  6085 W Screenshots: draw CITRUS 192: 5 ms
+01-02 05:11:56.579  6036  6085 W Screenshots: draw CITRUS 720: 8 ms
+01-02 05:11:56.586  6036  6085 W Screenshots: draw STAIRS 192: 5 ms
+01-02 05:11:56.604  6036  6085 W Screenshots: draw STAIRS 720: 17 ms
+01-02 05:11:56.611  6036  6085 W Screenshots: draw PAPER 192: 6 ms
+01-02 05:11:56.621  6036  6085 W Screenshots: draw PAPER 720: 10 ms
+01-02 05:11:56.632  6036  6085 W Screenshots: draw FERN 192: 12 ms
+01-02 05:11:56.660  6036  6085 W Screenshots: draw FERN 720: 28 ms
+01-02 05:11:56.662  6036  6085 W Screenshots: draw CLAY 192: 2 ms
+01-02 05:11:56.668  6036  6085 W Screenshots: draw CLAY 720: 6 ms
+01-02 05:11:56.671  6036  6085 W Screenshots: draw BLOOM 192: 1 ms
+01-02 05:11:56.683  6036  6085 W Screenshots: draw BLOOM 720: 13 ms
+01-02 05:12:40.395  6036  6085 W Screenshots: cover 1: 338 ms
+01-02 05:12:44.403  6036  6085 W Screenshots: cover 2: 442 ms
+01-02 05:12:48.370  6036  6085 W Screenshots: cover 3: 424 ms
+01-02 05:12:52.209  6036  6085 W Screenshots: cover 4: 320 ms
+01-02 05:12:56.083  6036  6085 W Screenshots: cover 5: 349 ms
+01-02 05:12:59.961  6036  6085 W Screenshots: cover 6: 346 ms
+01-02 05:13:03.804  6036  6085 W Screenshots: cover 7: 319 ms
+01-02 05:13:07.664  6036  6085 W Screenshots: cover 8: 336 ms
+01-02 05:13:35.629  6036  6085 W Screenshots: cover 1_dark: 328 ms
+01-02 05:13:39.465  6036  6085 W Screenshots: cover 2_dark: 325 ms

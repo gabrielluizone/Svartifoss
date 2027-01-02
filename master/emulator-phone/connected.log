@@ -1,0 +1,354 @@
+> Task :common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :common:protobufDummy UP-TO-DATE
+> Task :common:extractDebugProto UP-TO-DATE
+> Task :wearutils:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :wearutils:preBuild UP-TO-DATE
+> Task :wearutils:preDebugBuild UP-TO-DATE
+> Task :wearutils:generateDebugResValues UP-TO-DATE
+> Task :wearutils:generateDebugResources UP-TO-DATE
+> Task :wearutils:packageDebugResources UP-TO-DATE
+> Task :wearutils:processDebugNavigationResources UP-TO-DATE
+> Task :wearutils:parseDebugLocalResources UP-TO-DATE
+> Task :wearutils:generateDebugRFile UP-TO-DATE
+> Task :wearutils:compileDebugKotlin UP-TO-DATE
+> Task :wearutils:javaPreCompileDebug UP-TO-DATE
+> Task :wearutils:compileDebugJavaWithJavac UP-TO-DATE
+> Task :wearutils:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :wearutils:processDebugJavaRes UP-TO-DATE
+> Task :wearutils:createFullJarDebug UP-TO-DATE
+> Task :common:extractIncludeDebugProto UP-TO-DATE
+> Task :common:extractProto UP-TO-DATE
+> Task :common:generateDebugProto UP-TO-DATE
+> Task :common:preBuild UP-TO-DATE
+> Task :common:preDebugBuild UP-TO-DATE
+> Task :common:generateDebugResValues UP-TO-DATE
+> Task :common:generateDebugResources UP-TO-DATE
+> Task :common:packageDebugResources UP-TO-DATE
+> Task :common:processDebugNavigationResources UP-TO-DATE
+> Task :common:parseDebugLocalResources UP-TO-DATE
+> Task :common:generateDebugRFile UP-TO-DATE
+> Task :wearutils:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :common:compileDebugKotlin UP-TO-DATE
+> Task :common:javaPreCompileDebug UP-TO-DATE
+> Task :common:compileDebugJavaWithJavac UP-TO-DATE
+> Task :common:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :mobile:preBuild UP-TO-DATE
+> Task :mobile:preGithubDebugBuild UP-TO-DATE
+> Task :mobile:compileGithubDebugAidl UP-TO-DATE
+> Task :mobile:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :mobile:dataBindingMergeDependencyArtifactsGithubDebug UP-TO-DATE
+> Task :mobile:generateGithubDebugResValues UP-TO-DATE
+> Task :mobile:handleGithubDebugMicroApk UP-TO-DATE
+> Task :mobile:generateGithubDebugResources UP-TO-DATE
+> Task :mobile:injectCrashlyticsMappingFileIdGithubDebug UP-TO-DATE
+> Task :mobile:injectCrashlyticsVersionControlInfoGithubDebug UP-TO-DATE
+> Task :mobile:processGithubDebugGoogleServices UP-TO-DATE
+> Task :mobile:mergeGithubDebugResources UP-TO-DATE
+> Task :mobile:packageGithubDebugResources UP-TO-DATE
+> Task :mobile:processGithubDebugNavigationResources UP-TO-DATE
+> Task :mobile:parseGithubDebugLocalResources UP-TO-DATE
+> Task :mobile:dataBindingGenBaseClassesGithubDebug UP-TO-DATE
+> Task :mobile:generateGithubDebugBuildConfig UP-TO-DATE
+> Task :common:compileDebugLibraryResources UP-TO-DATE
+> Task :common:writeDebugAarMetadata UP-TO-DATE
+> Task :wearutils:writeDebugAarMetadata UP-TO-DATE
+> Task :mobile:checkGithubDebugAarMetadata UP-TO-DATE
+> Task :mobile:compileGithubDebugNavigationResources UP-TO-DATE
+> Task :mobile:mapGithubDebugSourceSetPaths UP-TO-DATE
+> Task :mobile:createGithubDebugCompatibleScreenManifests UP-TO-DATE
+> Task :common:extractDeepLinksDebug UP-TO-DATE
+> Task :common:processDebugManifest UP-TO-DATE
+> Task :mobile:extractDeepLinksGithubDebug UP-TO-DATE
+> Task :wearutils:extractDeepLinksDebug UP-TO-DATE
+> Task :wearutils:processDebugManifest UP-TO-DATE
+> Task :mobile:processGithubDebugMainManifest UP-TO-DATE
+> Task :mobile:processGithubDebugManifest UP-TO-DATE
+> Task :mobile:processGithubDebugManifestForPackage UP-TO-DATE
+> Task :wearutils:compileDebugLibraryResources UP-TO-DATE
+> Task :mobile:processGithubDebugResources UP-TO-DATE
+> Task :mobile:kaptGenerateStubsGithubDebugKotlin UP-TO-DATE
+> Task :mobile:kaptGithubDebugKotlin UP-TO-DATE
+> Task :mobile:compileGithubDebugKotlin UP-TO-DATE
+> Task :mobile:javaPreCompileGithubDebug UP-TO-DATE
+> Task :mobile:compileGithubDebugJavaWithJavac UP-TO-DATE
+> Task :mobile:bundleGithubDebugClassesToCompileJar UP-TO-DATE
+> Task :mobile:preGithubDebugAndroidTestBuild SKIPPED
+> Task :mobile:compileGithubDebugAndroidTestAidl NO-SOURCE
+> Task :mobile:dataBindingMergeDependencyArtifactsGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:generateGithubDebugAndroidTestResValues UP-TO-DATE
+> Task :mobile:generateGithubDebugAndroidTestResources UP-TO-DATE
+> Task :mobile:mergeGithubDebugAndroidTestResources UP-TO-DATE
+> Task :mobile:dataBindingGenBaseClassesGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:processGithubDebugAndroidTestManifest UP-TO-DATE
+> Task :mobile:generateGithubDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :mobile:checkGithubDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :mobile:processGithubDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :mobile:compileGithubDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :mobile:mapGithubDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :mobile:processGithubDebugAndroidTestResources UP-TO-DATE
+> Task :mobile:kaptGenerateStubsGithubDebugAndroidTestKotlin UP-TO-DATE
+> Task :mobile:kaptGithubDebugAndroidTestKotlin UP-TO-DATE
+> Task :mobile:compileGithubDebugAndroidTestKotlin UP-TO-DATE
+> Task :mobile:javaPreCompileGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:compileGithubDebugAndroidTestJavaWithJavac UP-TO-DATE
+> Task :common:mergeDebugShaders UP-TO-DATE
+> Task :common:compileDebugShaders NO-SOURCE
+> Task :common:generateDebugAssets UP-TO-DATE
+> Task :common:mergeDebugAssets UP-TO-DATE
+> Task :mobile:mergeGithubDebugShaders UP-TO-DATE
+> Task :mobile:compileGithubDebugShaders NO-SOURCE
+> Task :mobile:generateGithubDebugAssets UP-TO-DATE
+> Task :wearutils:mergeDebugShaders UP-TO-DATE
+> Task :wearutils:compileDebugShaders NO-SOURCE
+> Task :wearutils:generateDebugAssets UP-TO-DATE
+> Task :wearutils:mergeDebugAssets UP-TO-DATE
+> Task :mobile:mergeGithubDebugAssets UP-TO-DATE
+> Task :mobile:compressGithubDebugAssets UP-TO-DATE
+> Task :mobile:l8DexDesugarLibGithubDebug UP-TO-DATE
+> Task :mobile:checkGithubDebugDuplicateClasses UP-TO-DATE
+> Task :mobile:desugarGithubDebugFileDependencies UP-TO-DATE
+> Task :mobile:mergeExtDexGithubDebug UP-TO-DATE
+> Task :common:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :mobile:dexBuilderGithubDebug UP-TO-DATE
+> Task :mobile:mergeGithubDebugGlobalSynthetics UP-TO-DATE
+> Task :common:processDebugJavaRes UP-TO-DATE
+> Task :mobile:processGithubDebugJavaRes UP-TO-DATE
+> Task :mobile:mergeGithubDebugJavaResource UP-TO-DATE
+> Task :mobile:mergeLibDexGithubDebug UP-TO-DATE
+> Task :mobile:mergeProjectDexGithubDebug UP-TO-DATE
+> Task :common:mergeDebugJniLibFolders UP-TO-DATE
+> Task :common:mergeDebugNativeLibs NO-SOURCE
+> Task :common:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :mobile:mergeGithubDebugJniLibFolders UP-TO-DATE
+> Task :wearutils:mergeDebugJniLibFolders UP-TO-DATE
+> Task :wearutils:mergeDebugNativeLibs NO-SOURCE
+> Task :wearutils:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :mobile:mergeGithubDebugNativeLibs UP-TO-DATE
+> Task :mobile:stripGithubDebugDebugSymbols UP-TO-DATE
+> Task :mobile:validateSigningGithubDebug UP-TO-DATE
+> Task :mobile:writeGithubDebugAppMetadata UP-TO-DATE
+> Task :mobile:writeGithubDebugSigningConfigVersions UP-TO-DATE
+> Task :mobile:packageGithubDebug UP-TO-DATE
+> Task :mobile:createGithubDebugApkListingFileRedirect UP-TO-DATE
+> Task :mobile:mergeGithubDebugAndroidTestShaders UP-TO-DATE
+> Task :mobile:compileGithubDebugAndroidTestShaders NO-SOURCE
+> Task :mobile:generateGithubDebugAndroidTestAssets UP-TO-DATE
+> Task :mobile:mergeGithubDebugAndroidTestAssets UP-TO-DATE
+> Task :mobile:compressGithubDebugAndroidTestAssets UP-TO-DATE
+> Task :mobile:checkGithubDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :mobile:desugarGithubDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :mobile:mergeExtDexGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:dexBuilderGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:mergeGithubDebugAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :mobile:processGithubDebugAndroidTestJavaRes UP-TO-DATE
+> Task :mobile:mergeGithubDebugAndroidTestJavaResource UP-TO-DATE
+> Task :mobile:mergeLibDexGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:mergeProjectDexGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:mergeGithubDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :mobile:mergeGithubDebugAndroidTestNativeLibs NO-SOURCE
+> Task :mobile:stripGithubDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :mobile:validateSigningGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:writeGithubDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :mobile:packageGithubDebugAndroidTest UP-TO-DATE
+> Task :mobile:createGithubDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+[EmulatorConsole]: Failed to start Emulator console for 5554
+
+> Task :mobile:connectedGithubDebugAndroidTest
+Starting 4 tests on emulator-5554 - 14
+
+emulator-5554 - 14 Tests 0/4 completed. (0 skipped) (0 failed)
+emulator-5554 - 14 Tests 1/4 completed. (0 skipped) (0 failed)
+emulator-5554 - 14 Tests 2/4 completed. (0 skipped) (0 failed)
+
+> Task :mobile:connectedGithubDebugAndroidTest
+
+com.svartifoss.snfell.screenshots.MobileDeviceScreenshotTest > screens[emulator-5554 - 14] [31mFAILED [0m
+
+
+emulator-5554 - 14 Tests 3/4 completed. (0 skipped) (1 failed)
+Finished 3 tests on emulator-5554 - 14
+
+> Task :mobile:connectedGithubDebugAndroidTest
+Tests on emulator-5554 - 14 failed: There was 1 failure(s).
+Exception thrown during onAfterAll invocation of plugin AndroidTestApkInstallerPlugin: device 'emulator-5554' not found
+device 'emulator-5554' not found
+com.android.ddmlib.AdbCommandRejectedException: device 'emulator-5554' not found
+	at com.android.ddmlib.AdbHelper.setDevice(AdbHelper.java:967)
+	at com.android.ddmlib.AdbHelper.setDevice(AdbHelper.java:986)
+	at com.android.ddmlib.internal.DeviceImpl.lambda$executeRemoteCommand$18(DeviceImpl.java:785)
+	at com.android.ddmlib.internal.DeviceImpl.logRun1(DeviceImpl.java:1801)
+	at com.android.ddmlib.internal.DeviceImpl.executeRemoteCommand(DeviceImpl.java:755)
+	at com.android.ddmlib.internal.DeviceImpl.lambda$executeRemoteCommand$15(DeviceImpl.java:618)
+	at com.android.ddmlib.internal.DeviceImpl.logRun1(DeviceImpl.java:1801)
+	at com.android.ddmlib.internal.DeviceImpl.executeRemoteCommand(DeviceImpl.java:615)
+	at com.android.ddmlib.internal.DeviceImpl.lambda$executeShellCommand$14(DeviceImpl.java:573)
+	at com.android.ddmlib.internal.DeviceImpl.logRun1(DeviceImpl.java:1801)
+	at com.android.ddmlib.internal.DeviceImpl.executeShellCommand(DeviceImpl.java:570)
+	at com.android.tools.utp.plugins.deviceprovider.ddmlib.DdmlibAndroidDevice.executeShellCommand(DdmlibAndroidDevice.kt)
+	at com.android.tools.utp.plugins.deviceprovider.ddmlib.DdmlibAndroidDeviceController$executeAsync$deferred$1.invokeSuspend(DdmlibAndroidDeviceController.kt:171)
+	at kotlin.coroutines.jvm.internal.BaseContinuationImpl.resumeWith(ContinuationImpl.kt:33)
+	at kotlinx.coroutines.DispatchedTask.run(DispatchedTask.kt:108)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler.runSafely(CoroutineScheduler.kt:584)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.executeTask(CoroutineScheduler.kt:793)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.runWorker(CoroutineScheduler.kt:697)
+	at kotlinx.coroutines.scheduling.CoroutineScheduler$Worker.run(CoroutineScheduler.kt:684)
+
+Test run failed to complete. Expected 4 tests, received 2
+
+> Task :mobile:connectedGithubDebugAndroidTest FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__reactivecircus_android-emulator-runner-1798890375999.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Svartifoss/Svartifoss/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':mobile:connectedGithubDebugAndroidTest'.
+> There were failing tests. See the report at: file:///home/runner/work/Svartifoss/Svartifoss/mobile/build/reports/androidTests/connected/debug/flavors/github/index.html
+
+* Try:
+> Run with --info or --debug option to get more log output.
+> Run with --scan to generate a Build Scan (powered by Develocity).
+> Get more help at https://help.gradle.org.
+
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':mobile:connectedGithubDebugAndroidTest'.
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+Caused by: org.gradle.api.GradleException: There were failing tests. See the report at: file:///home/runner/work/Svartifoss/Svartifoss/mobile/build/reports/androidTests/connected/debug/flavors/github/index.html
+	at com.android.build.gradle.internal.tasks.DeviceProviderInstrumentTestTask.run(DeviceProviderInstrumentTestTask.java:461)
+	at com.android.build.gradle.internal.tasks.DeviceProviderInstrumentTestTask.doTaskAction(DeviceProviderInstrumentTestTask.java:320)
+	at com.android.build.gradle.internal.tasks.NonIncrementalTask$taskAction$$inlined$recordTaskAction$1.invoke(BaseTask.kt:79)
+	at com.android.build.gradle.internal.tasks.Blocks.recordSpan(Blocks.java:51)
+	at com.android.build.gradle.internal.tasks.NonIncrementalTask.taskAction(NonIncrementalTask.kt:78)
+	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:252)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:237)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:220)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:203)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:170)
+	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:105)
+	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:44)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:59)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:56)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:56)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:44)
+	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:55)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:50)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:28)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:68)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:38)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:61)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:26)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:28)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:75)
+	at org.gradle.internal.Either$Right.fold(Either.java:176)
+	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:73)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:48)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:64)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:35)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:62)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:40)
+	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:76)
+	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:45)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:136)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:61)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:38)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:75)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:41)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:297)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:44)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:31)
+	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:64)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+	... 30 more
+
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 12m 23s
+130 actionable tasks: 1 executed, 129 up-to-date

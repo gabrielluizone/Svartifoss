@@ -1,0 +1,4 @@
+Android 36
+auto: playing true, after a tap on PlayPause false, dimmed true, mWakefulness=Dozing, open true
+wake: playing true, after a tap on PlayPause true, dimmed true, mWakefulness=Dozing, open true
+buttons: playing true, after a tap on PlayPause false, dimmed true, mWakefulness=Dozing, open true

@@ -1,0 +1,34 @@
+--------- beginning of main
+01-02 11:45:31.589  4092  4109 W Screenshots: The always-on screen
+01-02 11:45:31.589  4092  4109 W Screenshots: java.lang.NullPointerException: Cannot run onActivity since Activity has been destroyed already
+01-02 11:45:31.589  4092  4109 W Screenshots: 	at androidx.test.internal.util.Checks.checkNotNull(Checks.java:50)
+01-02 11:45:31.589  4092  4109 W Screenshots: 	at androidx.test.core.app.ActivityScenario.lambda$onActivity$2$androidx-test-core-app-ActivityScenario(ActivityScenario.java:792)
+01-02 11:45:31.589  4092  4109 W Screenshots: 	at androidx.test.core.app.ActivityScenario$$ExternalSyntheticLambda2.run(D8$$SyntheticClass:0)
+01-02 11:45:31.589  4092  4109 W Screenshots: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:463)
+01-02 11:45:31.589  4092  4109 W Screenshots: 	at java.util.concurrent.FutureTask.run(FutureTask.java:264)
+01-02 11:45:31.589  4092  4109 W Screenshots: 	at android.app.Instrumentation$SyncRunnable.run(Instrumentation.java:2340)
+01-02 11:45:31.589  4092  4109 W Screenshots: 	at android.os.Handler.handleCallback(Handler.java:942)
+01-02 11:45:31.589  4092  4109 W Screenshots: 	at android.os.Handler.dispatchMessage(Handler.java:99)
+01-02 11:45:31.589  4092  4109 W Screenshots: 	at android.os.Looper.loopOnce(Looper.java:201)
+01-02 11:45:31.589  4092  4109 W Screenshots: 	at android.os.Looper.loop(Looper.java:288)
+01-02 11:45:31.589  4092  4109 W Screenshots: 	at android.app.ActivityThread.main(ActivityThread.java:7898)
+01-02 11:45:31.589  4092  4109 W Screenshots: 	at java.lang.reflect.Method.invoke(Native Method)
+01-02 11:45:31.589  4092  4109 W Screenshots: 	at com.android.internal.os.RuntimeInit$MethodAndArgsCaller.run(RuntimeInit.java:548)
+01-02 11:45:31.589  4092  4109 W Screenshots: 	at com.android.internal.os.ZygoteInit.main(ZygoteInit.java:936)
+01-02 11:55:49.439  4092  4109 W Screenshots: Android 33
+01-02 11:55:49.439  4092  4109 W Screenshots: auto: playing true, after a tap on null true, dimmed true, mWakefulness=Dozing, open false
+01-02 11:55:49.439  4092  4109 W Screenshots: wake: playing true, after a tap on null true, dimmed true, mWakefulness=Dozing, open false
+01-02 11:55:49.439  4092  4109 W Screenshots: buttons: playing true, after a tap on null true, dimmed true, mWakefulness=Dozing, open false
+01-02 12:05:40.690  4092  4109 W Screenshots: unset (classic): hold of nothing, setting null, opened FacePickerActivity
+01-02 12:05:40.691  4092  4109 W Screenshots: old_setting_queue (classic): hold of nothing, setting queue, opened QueueActivity
+01-02 12:05:40.691  4092  4109 W Screenshots: old_setting_none (classic): hold of nothing, setting none, opened MainActivity
+01-02 12:05:40.691  4092  4109 W Screenshots: lyrics (classic): hold of OpenLyricsAction, setting queue, opened LyricsActivity
+01-02 12:05:40.691  4092  4109 W Screenshots: lyrics_expressive (expressive): hold of OpenLyricsAction, setting null, opened LyricsActivity
+01-02 12:05:40.691  4092  4109 W Screenshots: progress (classic): hold of OpenProgressScreenAction, setting null, opened ProgressActivity
+01-02 12:05:40.691  4092  4109 W Screenshots: volume_screen_material (material): hold of OpenVolumeScreenAction, setting null, opened VolumeActivity
+01-02 12:05:40.691  4092  4109 W Screenshots: actions_menu (classic): hold of OpenMenuAction, setting none, opened MenuActivity
+01-02 12:05:40.691  4092  4109 W Screenshots: quick_panel (classic): hold of OpenQuickActionsPanelAction, setting null, opened the quick panel
+01-02 12:05:40.691  4092  4109 W Screenshots: volume_up (classic): hold of IncreaseVolumeAction, setting null, opened MainActivity
+01-02 12:05:40.691  4092  4109 W Screenshots: no_action (classic): hold of NullAction, setting null, opened MainActivity
+01-02 12:05:40.691  4092  4109 W Screenshots: double_tap (classic): double tap of OpenLyricsAction, setting null, opened the quick panel
+01-02 12:05:40.691  4092  4109 W Screenshots: double_tap_expressive (expressive): double tap of OpenLyricsAction, setting null, opened the quick panel

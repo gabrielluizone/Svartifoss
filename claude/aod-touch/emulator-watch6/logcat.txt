@@ -1,0 +1,5 @@
+--------- beginning of main
+01-02 05:44:18.977  3694  3709 W Screenshots: Android 36
+01-02 05:44:18.977  3694  3709 W Screenshots: auto: playing true, after a tap on PlayPause false, dimmed true, mWakefulness=Dozing, open true
+01-02 05:44:18.977  3694  3709 W Screenshots: wake: playing true, after a tap on PlayPause true, dimmed true, mWakefulness=Dozing, open true
+01-02 05:44:18.977  3694  3709 W Screenshots: buttons: playing true, after a tap on PlayPause false, dimmed true, mWakefulness=Dozing, open true

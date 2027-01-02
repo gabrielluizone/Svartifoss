@@ -1,0 +1,7 @@
+--------- beginning of main
+01-02 08:41:40.226  5001  5117 W Screenshots: At first: Open face picker
+01-02 08:41:40.227  5001  5117 W Screenshots: "Lyrics" could not be picked
+01-02 08:41:40.227  5001  5117 W Screenshots: "No action" could not be picked
+01-02 08:41:40.227  5001  5117 W Screenshots: In Settings: Change watch face
+01-02 08:41:40.227  5001  5117 W Screenshots: "Increase volume" could not be picked
+01-02 08:41:40.228  5001  5117 W Screenshots: In Controls after Settings: Open face picker

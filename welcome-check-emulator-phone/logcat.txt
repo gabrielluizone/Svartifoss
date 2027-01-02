@@ -1,0 +1,2 @@
+--------- beginning of main
+12-31 20:14:58.332  5119  5190 W Screenshots: settings_data: RuntimeException: java.lang.reflect.InvocationTargetException

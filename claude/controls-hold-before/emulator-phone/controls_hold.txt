@@ -1,0 +1,6 @@
+At first: Open face picker
+"Lyrics" could not be picked
+"No action" could not be picked
+In Settings: Change watch face
+"Increase volume" could not be picked
+In Controls after Settings: Open face picker

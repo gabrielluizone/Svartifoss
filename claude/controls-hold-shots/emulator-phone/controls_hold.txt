@@ -1,0 +1,7 @@
+At first: Open face picker
+Picked: Lyrics
+Opened again: Lyrics
+With no action: No action
+In Settings: Music playing: No action / No playback: Open face picker
+Picked in Settings: Increase volume
+In Controls after Settings: Increase volume

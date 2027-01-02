@@ -1,0 +1,14 @@
+--------- beginning of system
+01-02 04:55:53.584 I/ActivityTaskManager(  552): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[426,646][559,856]} from uid 10133
+01-02 04:55:53.586 W/ActivityTaskManager(  552): Can't find TaskDisplayArea to determine support for multi window. Task id=15 attached=false
+01-02 04:55:57.365 I/ActivityTaskManager(  552): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10145
+--------- beginning of main
+01-02 04:55:57.638 I/Choreographer( 8970): Skipped 135 frames!  The application may be doing too much work on its main thread.
+01-02 04:55:57.730 W/OpenGLRenderer( 8970): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 04:55:57.873 W/ActivityTaskManager(  552): Activity top resumed state loss timeout for ActivityRecord{9aae377 u0 com.svartifoss.snfell/.LauncherIconOriginal t15}
+01-02 04:55:57.874 W/ActivityTaskManager(  552): Activity pause timeout for ActivityRecord{9aae377 u0 com.svartifoss.snfell/.LauncherIconOriginal t15}
+01-02 04:55:57.874 W/ActivityTaskManager(  552): Tried to set launchTime (0) < mLastActivityLaunchTime (201358)
+01-02 04:55:58.160 I/OpenGLRenderer( 8970): Davey! duration=2727ms; Flags=1, FrameTimelineVsyncId=8379, IntendedVsync=203023730032, Vsync=205273729942, InputEventId=0, HandleInputStart=205281671234, AnimationStart=205281676133, PerformTraversalsStart=205281791599, DrawStart=205474300325, FrameDeadline=203040396698, FrameInterval=205277163552, FrameStartTime=16666666, SyncQueued=205475284121, SyncStart=205475535119, IssueDrawCommandsStart=205541477826, SwapBuffers=205588060695, FrameCompleted=205751875674, DequeueBufferDuration=4328, QueueBufferDuration=1359780, GpuCompleted=205751803430, SwapBuffersCompleted=205751875674, DisplayPresentTime=0, 
+01-02 04:55:59.195 I/ActivityTaskManager(  552): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity: +5s602ms
+01-02 04:56:07.202 I/Choreographer( 8970): Skipped 34 frames!  The application may be doing too much work on its main thread.
+01-02 04:56:13.113 I/Choreographer( 8970): Skipped 30 frames!  The application may be doing too much work on its main thread.

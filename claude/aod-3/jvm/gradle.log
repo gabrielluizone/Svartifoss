@@ -1,0 +1,663 @@
+> Task :common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :common:protobufDummy UP-TO-DATE
+> Task :common:extractDebugProto UP-TO-DATE
+> Task :wearutils:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :wearutils:preBuild UP-TO-DATE
+> Task :wearutils:preDebugBuild UP-TO-DATE
+> Task :wearutils:generateDebugResValues UP-TO-DATE
+> Task :wearutils:generateDebugResources UP-TO-DATE
+> Task :wearutils:packageDebugResources UP-TO-DATE
+> Task :wearutils:processDebugNavigationResources UP-TO-DATE
+> Task :wearutils:parseDebugLocalResources UP-TO-DATE
+> Task :wearutils:generateDebugRFile UP-TO-DATE
+> Task :wearutils:compileDebugKotlin UP-TO-DATE
+> Task :wearutils:javaPreCompileDebug UP-TO-DATE
+> Task :wearutils:compileDebugJavaWithJavac UP-TO-DATE
+> Task :wearutils:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :wearutils:processDebugJavaRes UP-TO-DATE
+> Task :wearutils:createFullJarDebug UP-TO-DATE
+> Task :common:extractIncludeDebugProto UP-TO-DATE
+> Task :common:extractProto UP-TO-DATE
+> Task :common:generateDebugProto UP-TO-DATE
+> Task :common:preBuild UP-TO-DATE
+> Task :common:preDebugBuild UP-TO-DATE
+> Task :common:generateDebugResValues UP-TO-DATE
+> Task :common:generateDebugResources UP-TO-DATE
+> Task :common:packageDebugResources UP-TO-DATE
+> Task :common:processDebugNavigationResources UP-TO-DATE
+> Task :common:parseDebugLocalResources UP-TO-DATE
+> Task :common:generateDebugRFile UP-TO-DATE
+> Task :wearutils:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :common:compileDebugKotlin UP-TO-DATE
+> Task :common:javaPreCompileDebug UP-TO-DATE
+> Task :common:compileDebugJavaWithJavac UP-TO-DATE
+> Task :common:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :common:processDebugJavaRes UP-TO-DATE
+> Task :wear:preBuild UP-TO-DATE
+> Task :wear:preGithubDebugBuild UP-TO-DATE
+> Task :common:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :wear:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :wear:dataBindingMergeDependencyArtifactsGithubDebug UP-TO-DATE
+> Task :wear:generateGithubDebugResValues UP-TO-DATE
+> Task :wear:generateGithubDebugResources UP-TO-DATE
+> Task :wear:mergeGithubDebugResources UP-TO-DATE
+> Task :wear:packageGithubDebugResources UP-TO-DATE
+> Task :wear:processGithubDebugNavigationResources UP-TO-DATE
+> Task :wear:parseGithubDebugLocalResources UP-TO-DATE
+> Task :wear:dataBindingGenBaseClassesGithubDebug UP-TO-DATE
+> Task :wear:generateGithubDebugBuildConfig UP-TO-DATE
+> Task :common:compileDebugLibraryResources UP-TO-DATE
+> Task :common:writeDebugAarMetadata UP-TO-DATE
+> Task :wearutils:writeDebugAarMetadata UP-TO-DATE
+> Task :wear:checkGithubDebugAarMetadata UP-TO-DATE
+> Task :wear:compileGithubDebugNavigationResources UP-TO-DATE
+> Task :wear:mapGithubDebugSourceSetPaths UP-TO-DATE
+> Task :wear:createGithubDebugCompatibleScreenManifests UP-TO-DATE
+> Task :common:extractDeepLinksDebug UP-TO-DATE
+> Task :common:processDebugManifest UP-TO-DATE
+> Task :wear:extractDeepLinksGithubDebug UP-TO-DATE
+> Task :wearutils:extractDeepLinksDebug UP-TO-DATE
+> Task :wearutils:processDebugManifest UP-TO-DATE
+> Task :wear:processGithubDebugMainManifest UP-TO-DATE
+> Task :wear:processGithubDebugManifest UP-TO-DATE
+> Task :wear:processGithubDebugManifestForPackage UP-TO-DATE
+> Task :wearutils:compileDebugLibraryResources UP-TO-DATE
+> Task :wear:processGithubDebugResources UP-TO-DATE
+> Task :wear:kaptGenerateStubsGithubDebugKotlin UP-TO-DATE
+> Task :wear:kaptGithubDebugKotlin UP-TO-DATE
+> Task :wear:compileGithubDebugKotlin UP-TO-DATE
+> Task :wear:javaPreCompileGithubDebug UP-TO-DATE
+> Task :wear:compileGithubDebugJavaWithJavac UP-TO-DATE
+> Task :common:createFullJarDebug UP-TO-DATE
+> Task :common:mergeDebugShaders UP-TO-DATE
+> Task :common:compileDebugShaders NO-SOURCE
+> Task :common:generateDebugAssets UP-TO-DATE
+> Task :common:mergeDebugAssets UP-TO-DATE
+> Task :wear:mergeGithubDebugShaders UP-TO-DATE
+> Task :wear:compileGithubDebugShaders NO-SOURCE
+> Task :wear:generateGithubDebugAssets UP-TO-DATE
+> Task :wearutils:mergeDebugShaders UP-TO-DATE
+> Task :wearutils:compileDebugShaders NO-SOURCE
+> Task :wear:hiltAggregateDepsGithubDebug UP-TO-DATE
+> Task :wear:hiltJavaCompileGithubDebug UP-TO-DATE
+> Task :wear:transformGithubDebugClassesWithAsm UP-TO-DATE
+> Task :wear:bundleGithubDebugClassesToRuntimeJar UP-TO-DATE
+> Task :wearutils:generateDebugAssets UP-TO-DATE
+> Task :wearutils:mergeDebugAssets UP-TO-DATE
+> Task :wear:mergeGithubDebugAssets UP-TO-DATE
+> Task :wear:preGithubDebugUnitTestBuild UP-TO-DATE
+> Task :wear:packageGithubDebugUnitTestForUnitTest UP-TO-DATE
+> Task :wear:processGithubDebugUnitTestManifest UP-TO-DATE
+> Task :wear:generateGithubDebugUnitTestConfig UP-TO-DATE
+> Task :wear:processGithubDebugJavaRes UP-TO-DATE
+> Task :wear:bundleGithubDebugClassesToCompileJar UP-TO-DATE
+> Task :wear:kaptGenerateStubsGithubDebugUnitTestKotlin UP-TO-DATE
+> Task :wear:kaptGithubDebugUnitTestKotlin UP-TO-DATE
+> Task :wear:compileGithubDebugUnitTestKotlin UP-TO-DATE
+> Task :wear:javaPreCompileGithubDebugUnitTest UP-TO-DATE
+> Task :wear:unMock UP-TO-DATE
+> Task :wear:compileGithubDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :wear:hiltAggregateDepsGithubDebugUnitTest UP-TO-DATE
+> Task :wear:hiltJavaCompileGithubDebugUnitTest NO-SOURCE
+> Task :wear:processGithubDebugUnitTestJavaRes UP-TO-DATE
+> Task :wear:transformGithubDebugUnitTestClassesWithAsm UP-TO-DATE
+
+> Task :wear:testGithubDebugUnitTest
+
+AudioOutputScreenshotTest > the outputs over every cover STARTED
+
+AudioOutputScreenshotTest > the outputs over every cover PASSED
+
+AudioOutputScreenshotTest > the one in use says so, and the last row looks for another STARTED
+
+AudioOutputScreenshotTest > the one in use says so, and the last row looks for another PASSED
+
+AudioOutputScreenshotTest > the outputs on a large watch STARTED
+
+AudioOutputScreenshotTest > the outputs on a large watch PASSED
+
+AudioOutputScreenshotTest > the outputs in the styles with a drawing of their own STARTED
+
+AudioOutputScreenshotTest > the outputs in the styles with a drawing of their own PASSED
+
+AudioOutputScreenshotTest > large text keeps every word STARTED
+
+AudioOutputScreenshotTest > large text keeps every word PASSED
+
+ExpressiveListsScreenshotTest > the watch faces from their top to their end STARTED
+
+ExpressiveListsScreenshotTest > the watch faces from their top to their end PASSED
+
+ExpressiveListsScreenshotTest > the queue from its top to its end STARTED
+
+ExpressiveListsScreenshotTest > the queue from its top to its end PASSED
+
+FavoriteFacesScreenshotTest > offline STARTED
+
+FavoriteFacesScreenshotTest > offline PASSED
+
+FavoriteFacesScreenshotTest > holdARow STARTED
+
+FavoriteFacesScreenshotTest > holdARow PASSED
+
+FavoriteFacesScreenshotTest > noFavorites STARTED
+
+FavoriteFacesScreenshotTest > noFavorites PASSED
+
+FavoriteFacesScreenshotTest > longLists STARTED
+
+FavoriteFacesScreenshotTest > longLists PASSED
+
+FavoriteFacesScreenshotTest > hintAtTheTop STARTED
+
+FavoriteFacesScreenshotTest > hintAtTheTop PASSED
+
+WatchFacesScreenshotTest > alwaysOnLargeScreen STARTED
+
+WatchFacesScreenshotTest > alwaysOnLargeScreen PASSED
+
+WatchFacesScreenshotTest > playing STARTED
+
+WatchFacesScreenshotTest > playing PASSED
+
+WatchFacesScreenshotTest > alwaysOnLongText STARTED
+
+WatchFacesScreenshotTest > alwaysOnLongText PASSED
+
+WatchFacesScreenshotTest > largeFont STARTED
+
+WatchFacesScreenshotTest > largeFont PASSED
+
+WatchFacesScreenshotTest > paleCover STARTED
+
+WatchFacesScreenshotTest > paleCover PASSED
+
+WatchFacesScreenshotTest > nothingPlaying STARTED
+
+WatchFacesScreenshotTest > nothingPlaying PASSED
+
+WatchFacesScreenshotTest > alwaysOn STARTED
+
+WatchFacesScreenshotTest > alwaysOn PASSED
+
+WindowContrastScreenshotTest > the volume window says the level on every ground STARTED
+
+WindowContrastScreenshotTest > the volume window says the level on every ground PASSED
+
+WindowContrastScreenshotTest > every row style is written on in an ink that reads STARTED
+
+WindowContrastScreenshotTest > every row style is written on in an ink that reads PASSED
+
+WindowContrastScreenshotTest > the text of every window reads on its ground STARTED
+
+WindowContrastScreenshotTest > the text of every window reads on its ground PASSED
+
+WindowContrastScreenshotTest > every progress meter says the time on every ground STARTED
+
+WindowContrastScreenshotTest > every progress meter says the time on every ground PASSED
+
+WindowContrastScreenshotTest > every volume style and layout says the level on every ground STARTED
+
+WindowContrastScreenshotTest > every volume style and layout says the level on every ground PASSED
+
+> Task :mobile:preBuild UP-TO-DATE
+> Task :mobile:preGithubDebugBuild UP-TO-DATE
+> Task :mobile:compileGithubDebugAidl UP-TO-DATE
+> Task :mobile:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :mobile:dataBindingMergeDependencyArtifactsGithubDebug UP-TO-DATE
+> Task :mobile:generateGithubDebugResValues UP-TO-DATE
+> Task :mobile:handleGithubDebugMicroApk UP-TO-DATE
+> Task :mobile:generateGithubDebugResources UP-TO-DATE
+> Task :mobile:injectCrashlyticsMappingFileIdGithubDebug UP-TO-DATE
+> Task :mobile:injectCrashlyticsVersionControlInfoGithubDebug UP-TO-DATE
+> Task :mobile:processGithubDebugGoogleServices UP-TO-DATE
+> Task :mobile:mergeGithubDebugResources UP-TO-DATE
+> Task :mobile:packageGithubDebugResources UP-TO-DATE
+> Task :mobile:processGithubDebugNavigationResources UP-TO-DATE
+> Task :mobile:parseGithubDebugLocalResources UP-TO-DATE
+> Task :mobile:dataBindingGenBaseClassesGithubDebug UP-TO-DATE
+> Task :mobile:generateGithubDebugBuildConfig UP-TO-DATE
+> Task :mobile:checkGithubDebugAarMetadata UP-TO-DATE
+> Task :mobile:compileGithubDebugNavigationResources UP-TO-DATE
+> Task :mobile:mapGithubDebugSourceSetPaths UP-TO-DATE
+> Task :mobile:createGithubDebugCompatibleScreenManifests UP-TO-DATE
+> Task :mobile:extractDeepLinksGithubDebug UP-TO-DATE
+> Task :mobile:processGithubDebugMainManifest UP-TO-DATE
+> Task :mobile:processGithubDebugManifest UP-TO-DATE
+> Task :mobile:processGithubDebugManifestForPackage UP-TO-DATE
+> Task :mobile:processGithubDebugResources UP-TO-DATE
+> Task :mobile:kaptGenerateStubsGithubDebugKotlin UP-TO-DATE
+> Task :mobile:kaptGithubDebugKotlin UP-TO-DATE
+> Task :mobile:compileGithubDebugKotlin UP-TO-DATE
+> Task :mobile:javaPreCompileGithubDebug UP-TO-DATE
+> Task :mobile:compileGithubDebugJavaWithJavac UP-TO-DATE
+> Task :mobile:bundleGithubDebugClassesToRuntimeJar UP-TO-DATE
+> Task :mobile:bundleGithubDebugClassesToCompileJar UP-TO-DATE
+> Task :mobile:kaptGenerateStubsGithubDebugUnitTestKotlin UP-TO-DATE
+> Task :mobile:kaptGithubDebugUnitTestKotlin UP-TO-DATE
+> Task :mobile:compileGithubDebugUnitTestKotlin UP-TO-DATE
+> Task :mobile:preGithubDebugUnitTestBuild UP-TO-DATE
+> Task :mobile:javaPreCompileGithubDebugUnitTest UP-TO-DATE
+> Task :mobile:compileGithubDebugUnitTestJavaWithJavac NO-SOURCE
+> Task :mobile:mergeGithubDebugShaders UP-TO-DATE
+> Task :mobile:compileGithubDebugShaders NO-SOURCE
+> Task :mobile:generateGithubDebugAssets UP-TO-DATE
+> Task :mobile:mergeGithubDebugAssets UP-TO-DATE
+> Task :mobile:packageGithubDebugUnitTestForUnitTest UP-TO-DATE
+> Task :mobile:processGithubDebugUnitTestManifest UP-TO-DATE
+> Task :mobile:generateGithubDebugUnitTestConfig UP-TO-DATE
+> Task :mobile:processGithubDebugJavaRes UP-TO-DATE
+> Task :mobile:processGithubDebugUnitTestJavaRes UP-TO-DATE
+
+> Task :mobile:testGithubDebugUnitTest
+
+AodPreviewScreenshotTest > styles STARTED
+
+AodPreviewScreenshotTest > styles PASSED
+
+AodPreviewScreenshotTest > settings STARTED
+
+AodPreviewScreenshotTest > settings FAILED
+    androidx.test.espresso.NoMatchingViewException: No views in hierarchy found matching: <com.android.internal.policy.DecorView{4f0191b2 V.E..V... R.....ID 0,0-786,3400}[AodPreviewScreenshotTest$PageActivity]>
+
+    View Hierarchy:
+    +>DecorView{id=-1, visibility=VISIBLE, width=786, height=3400, has-focus=true, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params={(0,0)(fillxfill) ty=BASE_APPLICATION wanim=0x1030309
+      fl=LAYOUT_IN_SCREEN LAYOUT_INSET_DECOR SPLIT_TOUCH HARDWARE_ACCELERATED DRAWS_SYSTEM_BAR_BACKGROUNDS
+      pfl=NO_MOVE_ANIMATION EDGE_TO_EDGE_ENFORCED FORCE_DRAW_STATUS_BAR_BACKGROUND OVERRIDE_LAYOUT_IN_DISPLAY_CUTOUT_MODE FIT_INSETS_CONTROLLED
+      bhv=DEFAULT
+      fitSides=
+      frameRateBoostOnTouch=true
+      dvrrWindowFrameRateHint=true}, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, child-count=1} 
+    |
+    +->LinearLayout{id=-1, visibility=VISIBLE, width=786, height=3400, has-focus=true, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.FrameLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, child-count=2} 
+    |
+    +-->ViewStub{id=16908747, res-name=action_mode_bar_stub, visibility=GONE, width=0, height=0, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=true, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0} 
+    |
+    +-->FrameLayout{id=-1, visibility=VISIBLE, width=786, height=3400, has-focus=true, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, child-count=1} 
+    |
+    +--->FitWindowsLinearLayout{id=2131427387, res-name=action_bar_root, visibility=VISIBLE, width=786, height=3400, has-focus=true, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.FrameLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, child-count=2} 
+    |
+    +---->ViewStubCompat{id=2131427405, res-name=action_mode_bar_stub, visibility=GONE, width=0, height=0, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=true, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0} 
+    |
+    +---->ContentFrameLayout{id=16908290, res-name=content, visibility=VISIBLE, width=786, height=3400, has-focus=true, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, child-count=1} 
+    |
+    +----->FrameLayout{id=377587, visibility=VISIBLE, width=786, height=3400, has-focus=true, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.FrameLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, child-count=1} 
+    |
+    +------>LinearLayout{id=-1, visibility=VISIBLE, width=786, height=3400, has-focus=true, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.FrameLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, child-count=2} 
+    |
+    +------->FrameLayout{id=16908351, res-name=list_container, visibility=VISIBLE, width=786, height=3400, has-focus=true, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, child-count=1} 
+    |
+    +-------->RecyclerView{id=2131428283, res-name=recycler_view, visibility=VISIBLE, width=786, height=3400, has-focus=true, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=true, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=android.widget.FrameLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, child-count=2} 
+    |
+    +--------->View{id=0, visibility=VISIBLE, width=786, height=0, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=androidx.recyclerview.widget.RecyclerView$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0} 
+    |
+    +--------->LinearLayout{id=0, visibility=VISIBLE, width=786, height=1530, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=androidx.recyclerview.widget.RecyclerView$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, child-count=4} 
+    |
+    +---------->MaterialCardView{id=-1, visibility=VISIBLE, width=738, height=642, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=16.0, is-checked=false, child-count=1} 
+    |
+    +----------->LinearLayout{id=-1, visibility=VISIBLE, width=738, height=642, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.FrameLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, child-count=7} 
+    |
+    +------------>MaterialTextView{id=2131427456, res-name=aod_editor_style_heading, visibility=VISIBLE, width=690, height=30, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=20.0, text=Always-on display, input-type=0, ime-target=false, has-links=false} 
+    |
+    +------------>MaterialButton{id=2131427455, res-name=aod_editor_style_button, desc=Always-on style. Follow face, visibility=VISIBLE, width=690, height=112, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=wear_aod_style, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=62.0, text=Always-on style
+    Follow face, input-type=0, ime-target=false, has-links=false, is-checked=false} 
+    |
+    +------------>MaterialButton{id=2131427448, res-name=aod_editor_color_button, desc=Always-on color. White, visibility=VISIBLE, width=690, height=112, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=wear_aod_color_mode, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=174.0, text=Tint
+    White, input-type=0, ime-target=false, has-links=false, is-checked=false} 
+    |
+    +------------>MaterialButton{id=2131427449, res-name=aod_editor_custom_color_button, visibility=GONE, width=0, height=0, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=true, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, text=, input-type=0, ime-target=false, has-links=false, is-checked=false} 
+    |
+    +------------>MaterialButton{id=2131427452, res-name=aod_editor_intensity_button, desc=Always-on brightness. 100%, visibility=VISIBLE, width=690, height=112, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=wear_aod_intensity, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=286.0, text=Brightness
+    100%, input-type=0, ime-target=false, has-links=false, is-checked=false} 
+    |
+    +------------>MaterialButton{id=2131427453, res-name=aod_editor_night_button, desc=Night dimming. Off, visibility=VISIBLE, width=690, height=112, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=wear_aod_night_dim, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=398.0, text=Night dimming
+    Off, input-type=0, ime-target=false, has-links=false, is-checked=false} 
+    |
+    +------------>MaterialButton{id=2131427454, res-name=aod_editor_shift_button, desc=Burn-in shift. Standard, visibility=VISIBLE, width=690, height=112, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=wear_aod_shift, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=510.0, text=Burn-in shift
+    Standard, input-type=0, ime-target=false, has-links=false, is-checked=false} 
+    |
+    +---------->MaterialCardView{id=-1, visibility=VISIBLE, width=738, height=282, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=678.0, is-checked=false, child-count=1} 
+    |
+    +----------->LinearLayout{id=-1, visibility=VISIBLE, width=738, height=282, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.FrameLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, child-count=2} 
+    |
+    +------------>MaterialTextView{id=2131427451, res-name=aod_editor_elements_heading, visibility=VISIBLE, width=690, height=30, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=20.0, text=On screen, input-type=0, ime-target=false, has-links=false} 
+    |
+    +------------>ChipGroup{id=2131427450, res-name=aod_editor_element_chips, visibility=VISIBLE, width=690, height=196, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=62.0, child-count=7} 
+    |
+    +------------->Chip{id=1, desc=Album art on always-on display, visibility=VISIBLE, width=140, height=96, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=com.google.android.material.chip.ChipGroup$LayoutParams@YYYYYY, tag=wear_aod_show_art, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, text=Artwork, input-type=0, ime-target=false, has-links=false, is-checked=true} 
+    |
+    +------------->Chip{id=2, desc=Clock on always-on display, visibility=VISIBLE, width=112, height=96, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=com.google.android.material.chip.ChipGroup$LayoutParams@YYYYYY, tag=wear_aod_show_clock, root-is-layout-requested=false, has-input-connection=false, x=156.0, y=0.0, text=Clock, input-type=0, ime-target=false, has-links=false, is-checked=true} 
+    |
+    +------------->Chip{id=3, desc=Track info on always-on display, visibility=VISIBLE, width=168, height=96, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=com.google.android.material.chip.ChipGroup$LayoutParams@YYYYYY, tag=wear_aod_show_track_info, root-is-layout-requested=false, has-input-connection=false, x=284.0, y=0.0, text=Track info, input-type=0, ime-target=false, has-links=false, is-checked=true} 
+    |
+    +------------->Chip{id=4, desc=Transport buttons on always-on display, visibility=VISIBLE, width=164, height=96, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=com.google.android.material.chip.ChipGroup$LayoutParams@YYYYYY, tag=wear_aod_show_transport, root-is-layout-requested=false, has-input-connection=false, x=468.0, y=0.0, text=Transport, input-type=0, ime-target=false, has-links=false, is-checked=true} 
+    |
+    +------------->Chip{id=5, desc=Progress ring on always-on display, visibility=VISIBLE, width=154, height=96, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=com.google.android.material.chip.ChipGroup$LayoutParams@YYYYYY, tag=wear_aod_show_progress, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=100.0, text=Progress, input-type=0, ime-target=false, has-links=false, is-checked=true} 
+    |
+    +------------->Chip{id=6, desc=Up Next on always-on display, visibility=VISIBLE, width=142, height=96, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=com.google.android.material.chip.ChipGroup$LayoutParams@YYYYYY, tag=wear_aod_show_pills, root-is-layout-requested=false, has-input-connection=false, x=170.0, y=100.0, text=Up Next, input-type=0, ime-target=false, has-links=false, is-checked=true} 
+    |
+    +------------->Chip{id=7, desc=Mini buttons on always-on display, visibility=VISIBLE, width=200, height=96, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=com.google.android.material.chip.ChipGroup$LayoutParams@YYYYYY, tag=wear_aod_show_mini_buttons, root-is-layout-requested=false, has-input-connection=false, x=328.0, y=100.0, text=Mini buttons, input-type=0, ime-target=false, has-links=false, is-checked=true} 
+    |
+    +---------->LinearLayout{id=2131427457, res-name=aod_editor_touch, visibility=VISIBLE, width=738, height=204, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=960.0, child-count=1} 
+    |
+    +----------->MaterialCardView{id=-1, visibility=VISIBLE, width=738, height=184, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=20.0, is-checked=false, child-count=1} 
+    |
+    +------------>LinearLayout{id=2131427824, res-name=editor_group_body, visibility=VISIBLE, width=738, height=184, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.FrameLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, child-count=2} 
+    |
+    +------------->MaterialTextView{id=2131427825, res-name=editor_group_heading, visibility=GONE, width=0, height=0, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=true, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, text=, input-type=0, ime-target=false, has-links=false} 
+    |
+    +------------->LinearLayout{id=2131427826, res-name=editor_group_rows, visibility=VISIBLE, width=738, height=184, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, child-count=1} 
+    |
+    +-------------->LinearLayout{id=-1, desc=Tap on the dimmed screen. Automatic. From Wear OS 6, the buttons on the dimmed screen work with the first tap. On Wear OS 5, that tap only wakes the watch., visibility=VISIBLE, width=738, height=184, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=wear_aod_tap, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, child-count=4} 
+    |
+    +--------------->CenteredTextBlock{id=-1, visibility=VISIBLE, width=473, height=136, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=32.0, y=20.5, child-count=2} 
+    |
+    +---------------->MaterialTextView{id=2131427830, res-name=editor_row_title, visibility=VISIBLE, width=473, height=36, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, text=Tap on the dimmed screen, input-type=0, ime-target=false, has-links=false} 
+    |
+    +---------------->MaterialTextView{id=2131427828, res-name=editor_row_description, visibility=VISIBLE, width=473, height=94, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=42.0, text=From Wear OS 6, the buttons on the dimmed screen work with the first tap. On Wear OS 5, that tap only wakes the watch., input-type=0, ime-target=false, has-links=false} 
+    |
+    +--------------->CenteredLabel{id=2131427831, res-name=editor_row_value, visibility=VISIBLE, width=133, height=33, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=529.0, y=75.5, text=Automatic, input-type=0, ime-target=false, has-links=false} 
+    |
+    +--------------->AppCompatImageView{id=2131427827, res-name=editor_row_chevron, visibility=VISIBLE, width=40, height=40, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=666.0, y=72.0} 
+    |
+    +--------------->SwitchMaterial{id=2131427829, res-name=editor_row_switch, visibility=GONE, width=0, height=0, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=true, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, text=, input-type=0, ime-target=false, has-links=false, is-checked=false} 
+    |
+    +---------->MaterialCardView{id=2131427446, res-name=aod_editor_artwork_card, visibility=VISIBLE, width=738, height=310, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=1184.0, is-checked=false, child-count=1} 
+    |
+    +----------->LinearLayout{id=-1, visibility=VISIBLE, width=738, height=310, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.FrameLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, child-count=3} 
+    |
+    +------------>MaterialTextView{id=2131427447, res-name=aod_editor_artwork_heading, visibility=VISIBLE, width=690, height=30, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=20.0, text=Artwork, input-type=0, ime-target=false, has-links=false} 
+    |
+    +------------>MaterialButton{id=2131427445, res-name=aod_editor_art_treatment_button, desc=Always-on album art style. Soft blur, visibility=VISIBLE, width=690, height=112, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=wear_aod_art_treatment, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=62.0, text=Treatment
+    Soft blur, input-type=0, ime-target=false, has-links=false, is-checked=false} 
+    |
+    +------------>MaterialButton{id=2131427444, res-name=aod_editor_art_opacity_button, desc=Ambient album art opacity. 55%, visibility=VISIBLE, width=690, height=112, has-focus=false, has-focusable=true, has-window-focus=true, is-clickable=true, is-enabled=true, is-focused=false, is-focusable=true, is-layout-requested=false, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=ambient_album_art_opacity, root-is-layout-requested=false, has-input-connection=false, x=24.0, y=174.0, text=Opacity
+    55%, input-type=0, ime-target=false, has-links=false, is-checked=false} 
+    |
+    +------->MaterialTextView{id=16908292, res-name=empty, visibility=GONE, width=0, height=0, has-focus=false, has-focusable=false, has-window-focus=true, is-clickable=false, is-enabled=true, is-focused=false, is-focusable=false, is-layout-requested=true, is-selected=false, layout-params=android.widget.LinearLayout$LayoutParams@YYYYYY, tag=null, root-is-layout-requested=false, has-input-connection=false, x=0.0, y=0.0, text=, input-type=0, ime-target=false, has-links=false} 
+    The complete view hierarchy is available in artifact file 'view-hierarchy-1.txt'.
+        at androidx.test.espresso.NoMatchingViewException$Builder.build(NoMatchingViewException.java:5)
+        at androidx.test.espresso.base.DefaultFailureHandler.lambda$getNoMatchingViewExceptionTruncater$0(DefaultFailureHandler.java:5)
+        at androidx.test.espresso.base.DefaultFailureHandler$$ExternalSyntheticLambda1.truncateExceptionMessage(D8$$SyntheticClass)
+        at androidx.test.espresso.base.ViewHierarchyExceptionHandler.handleSafely(ViewHierarchyExceptionHandler.java:5)
+        at androidx.test.espresso.base.ViewHierarchyExceptionHandler.handleSafely(ViewHierarchyExceptionHandler.java:1)
+        at androidx.test.espresso.base.DefaultFailureHandler$TypedFailureHandler.handle(DefaultFailureHandler.java:4)
+        at androidx.test.espresso.base.DefaultFailureHandler.handle(DefaultFailureHandler.java:5)
+        at androidx.test.espresso.ViewInteraction.waitForAndHandleInteractionResults(ViewInteraction.java:8)
+        at androidx.test.espresso.ViewInteraction.desugaredPerform(ViewInteraction.java:11)
+        at androidx.test.espresso.ViewInteraction.perform(ViewInteraction.java:8)
+        at com.github.takahirom.roborazzi.RoborazziKt.captureRoboImage(Roborazzi.kt:58)
+        at com.github.takahirom.roborazzi.RoborazziKt.captureRoboImage(Roborazzi.kt:98)
+        at com.github.takahirom.roborazzi.RoborazziKt.captureRoboImage(Roborazzi.kt:84)
+        at com.github.takahirom.roborazzi.RoborazziKt.captureRoboImage$default(Roborazzi.kt:79)
+        at com.svartifoss.snfell.screenshots.AodPreviewScreenshotTest.capture(AodPreviewScreenshotTest.kt:98)
+        at com.svartifoss.snfell.screenshots.AodPreviewScreenshotTest.settings$lambda$0(AodPreviewScreenshotTest.kt:89)
+        at com.svartifoss.snfell.screenshots.AodPreviewScreenshotTest.open(AodPreviewScreenshotTest.kt:112)
+        at com.svartifoss.snfell.screenshots.AodPreviewScreenshotTest.settings(AodPreviewScreenshotTest.kt:85)
+
+AodPreviewScreenshotTest > miniButtons STARTED
+
+AodPreviewScreenshotTest > miniButtons PASSED
+
+FavoriteThemesScreenshotTest > favorites STARTED
+
+FavoriteThemesScreenshotTest > favorites PASSED
+
+FavoriteThemesScreenshotTest > favoritesDark STARTED
+
+FavoriteThemesScreenshotTest > favoritesDark PASSED
+
+FavoriteThemesScreenshotTest > applied STARTED
+
+FavoriteThemesScreenshotTest > applied PASSED
+
+FavoriteThemesScreenshotTest > favoritesByLastUse STARTED
+
+FavoriteThemesScreenshotTest > favoritesByLastUse PASSED
+
+FavoriteThemesScreenshotTest > whatEachGestureStores STARTED
+
+FavoriteThemesScreenshotTest > whatEachGestureStores PASSED
+
+FavoriteThemesScreenshotTest > backupAndMessage STARTED
+
+FavoriteThemesScreenshotTest > backupAndMessage PASSED
+
+FavoriteThemesScreenshotTest > themeRow STARTED
+
+FavoriteThemesScreenshotTest > themeRow PASSED
+
+FavoriteThemesScreenshotTest > appliedDark STARTED
+
+FavoriteThemesScreenshotTest > appliedDark PASSED
+
+FavoriteThemesScreenshotTest > onlyTheAppliedThemeIsOutlined STARTED
+
+FavoriteThemesScreenshotTest > onlyTheAppliedThemeIsOutlined PASSED
+
+PhoneScreensScreenshotTest > quickStartDark STARTED
+
+PhoneScreensScreenshotTest > quickStartDark PASSED
+
+PhoneScreensScreenshotTest > watchAppearanceDark STARTED
+
+PhoneScreensScreenshotTest > watchAppearanceDark PASSED
+
+PhoneScreensScreenshotTest > settingsSearch STARTED
+
+PhoneScreensScreenshotTest > settingsSearch PASSED
+
+PhoneScreensScreenshotTest > communityThemesDark STARTED
+
+PhoneScreensScreenshotTest > communityThemesDark PASSED
+
+PhoneScreensScreenshotTest > communityThemesGrid STARTED
+
+PhoneScreensScreenshotTest > communityThemesGrid PASSED
+
+PhoneScreensScreenshotTest > communityThemesList STARTED
+
+PhoneScreensScreenshotTest > communityThemesList PASSED
+
+PhoneScreensScreenshotTest > communityThemesShowcase STARTED
+
+PhoneScreensScreenshotTest > communityThemesShowcase PASSED
+
+PhoneScreensScreenshotTest > watchAppearance STARTED
+
+PhoneScreensScreenshotTest > watchAppearance PASSED
+
+PhoneScreensScreenshotTest > watchThemesWholeList STARTED
+
+PhoneScreensScreenshotTest > watchThemesWholeList PASSED
+
+PhoneScreensScreenshotTest > communityThemesMosaic STARTED
+
+PhoneScreensScreenshotTest > communityThemesMosaic PASSED
+
+PhoneScreensScreenshotTest > watchThemes STARTED
+
+PhoneScreensScreenshotTest > watchThemes PASSED
+
+PhoneScreensScreenshotTest > welcome STARTED
+
+PhoneScreensScreenshotTest > welcome PASSED
+
+PhoneScreensScreenshotTest > quickStart STARTED
+
+PhoneScreensScreenshotTest > quickStart PASSED
+
+PhoneScreensScreenshotTest > watchThemesDark STARTED
+
+PhoneScreensScreenshotTest > watchThemesDark PASSED
+
+WatchListsScreenshotTest > theFilm STARTED
+
+WatchListsScreenshotTest > theFilm PASSED
+
+WatchListsScreenshotTest > theSwitchesDark STARTED
+
+WatchListsScreenshotTest > theSwitchesDark PASSED
+
+WatchListsScreenshotTest > theSwitches STARTED
+
+WatchListsScreenshotTest > theSwitches PASSED
+
+29 tests completed, 1 failed
+
+> Task :mobile:testGithubDebugUnitTest FAILED
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run_3-1798863344474.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Svartifoss/Svartifoss/build/reports/problems/problems-report.html
+
+FAILURE: Build failed with an exception.
+
+* What went wrong:
+Execution failed for task ':mobile:testGithubDebugUnitTest'.
+> There were failing tests. See the report at: file:///home/runner/work/Svartifoss/Svartifoss/mobile/build/reports/tests/testGithubDebugUnitTest/index.html
+
+* Try:
+> Run with --scan to generate a Build Scan (powered by Develocity).
+
+* Exception is:
+org.gradle.api.tasks.TaskExecutionException: Execution failed for task ':mobile:testGithubDebugUnitTest'.
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.lambda$executeIfValid$1(ExecuteActionsTaskExecuter.java:135)
+	at org.gradle.internal.Try$Failure.ifSuccessfulOrElse(Try.java:288)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:133)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.execute(ExecuteActionsTaskExecuter.java:121)
+	at org.gradle.api.internal.tasks.execution.ProblemsTaskPathTrackingTaskExecuter.execute(ProblemsTaskPathTrackingTaskExecuter.java:41)
+	at org.gradle.api.internal.tasks.execution.FinalizePropertiesTaskExecuter.execute(FinalizePropertiesTaskExecuter.java:46)
+	at org.gradle.api.internal.tasks.execution.ResolveTaskExecutionModeExecuter.execute(ResolveTaskExecutionModeExecuter.java:51)
+	at org.gradle.api.internal.tasks.execution.SkipTaskWithNoActionsExecuter.execute(SkipTaskWithNoActionsExecuter.java:57)
+	at org.gradle.api.internal.tasks.execution.SkipOnlyIfTaskExecuter.execute(SkipOnlyIfTaskExecuter.java:74)
+	at org.gradle.api.internal.tasks.execution.CatchExceptionTaskExecuter.execute(CatchExceptionTaskExecuter.java:36)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.executeTask(EventFiringTaskExecuter.java:77)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:55)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter$1.call(EventFiringTaskExecuter.java:52)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.api.internal.tasks.execution.EventFiringTaskExecuter.execute(EventFiringTaskExecuter.java:52)
+	at org.gradle.execution.plan.DefaultNodeExecutor.executeLocalTaskNode(DefaultNodeExecutor.java:55)
+	at org.gradle.execution.plan.DefaultNodeExecutor.execute(DefaultNodeExecutor.java:34)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:355)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$InvokeNodeExecutorsAction.execute(DefaultTaskExecutionGraph.java:343)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.lambda$execute$0(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.internal.operations.CurrentBuildOperationRef.with(CurrentBuildOperationRef.java:84)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:339)
+	at org.gradle.execution.taskgraph.DefaultTaskExecutionGraph$BuildOperationAwareExecutionAction.execute(DefaultTaskExecutionGraph.java:328)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.execute(DefaultPlanExecutor.java:459)
+	at org.gradle.execution.plan.DefaultPlanExecutor$ExecutorWorker.run(DefaultPlanExecutor.java:376)
+	at org.gradle.internal.concurrent.ExecutorPolicy$CatchAndRecordFailures.onExecute(ExecutorPolicy.java:64)
+	at org.gradle.internal.concurrent.AbstractManagedExecutor$1.run(AbstractManagedExecutor.java:47)
+Caused by: org.gradle.api.internal.exceptions.MarkedVerificationException: There were failing tests. See the report at: file:///home/runner/work/Svartifoss/Svartifoss/mobile/build/reports/tests/testGithubDebugUnitTest/index.html
+	at org.gradle.api.tasks.testing.AbstractTestTask.handleTestFailures(AbstractTestTask.java:703)
+	at org.gradle.api.tasks.testing.AbstractTestTask.handleCollectedResults(AbstractTestTask.java:535)
+	at org.gradle.api.tasks.testing.AbstractTestTask.executeTests(AbstractTestTask.java:527)
+	at org.gradle.api.tasks.testing.Test.executeTests(Test.java:714)
+	at com.android.build.gradle.tasks.factory.AndroidUnitTest.executeTests(AndroidUnitTest.java:172)
+	at org.gradle.internal.reflect.JavaMethod.invoke(JavaMethod.java:125)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.doExecute(StandardTaskAction.java:58)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:51)
+	at org.gradle.api.internal.project.taskfactory.StandardTaskAction.execute(StandardTaskAction.java:29)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$3.run(TaskExecution.java:252)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:29)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$1.execute(DefaultBuildOperationRunner.java:26)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.run(DefaultBuildOperationRunner.java:47)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeAction(TaskExecution.java:237)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeActions(TaskExecution.java:220)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.executeWithPreviousOutputFiles(TaskExecution.java:203)
+	at org.gradle.api.internal.tasks.execution.TaskExecution.execute(TaskExecution.java:170)
+	at org.gradle.internal.execution.steps.ExecuteStep.executeInternal(ExecuteStep.java:105)
+	at org.gradle.internal.execution.steps.ExecuteStep.access$000(ExecuteStep.java:44)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:59)
+	at org.gradle.internal.execution.steps.ExecuteStep$1.call(ExecuteStep.java:56)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:209)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$CallableBuildOperationWorker.execute(DefaultBuildOperationRunner.java:204)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:66)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner$2.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:166)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.execute(DefaultBuildOperationRunner.java:59)
+	at org.gradle.internal.operations.DefaultBuildOperationRunner.call(DefaultBuildOperationRunner.java:53)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:56)
+	at org.gradle.internal.execution.steps.ExecuteStep.execute(ExecuteStep.java:44)
+	at org.gradle.internal.execution.steps.CancelExecutionStep.execute(CancelExecutionStep.java:42)
+	at org.gradle.internal.execution.steps.TimeoutStep.executeWithoutTimeout(TimeoutStep.java:75)
+	at org.gradle.internal.execution.steps.TimeoutStep.executeWithTimeout(TimeoutStep.java:63)
+	at org.gradle.internal.execution.steps.TimeoutStep.execute(TimeoutStep.java:53)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:50)
+	at org.gradle.internal.execution.steps.PreCreateOutputParentsStep.execute(PreCreateOutputParentsStep.java:28)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:68)
+	at org.gradle.internal.execution.steps.RemovePreviousOutputsStep.execute(RemovePreviousOutputsStep.java:38)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:61)
+	at org.gradle.internal.execution.steps.BroadcastChangingOutputsStep.execute(BroadcastChangingOutputsStep.java:26)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:69)
+	at org.gradle.internal.execution.steps.CaptureOutputsAfterExecutionStep.execute(CaptureOutputsAfterExecutionStep.java:46)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveInputChangesStep.execute(ResolveInputChangesStep.java:28)
+	at org.gradle.internal.execution.steps.BuildCacheStep.executeWithoutCache(BuildCacheStep.java:189)
+	at org.gradle.internal.execution.steps.BuildCacheStep.lambda$execute$1(BuildCacheStep.java:75)
+	at org.gradle.internal.Either$Right.fold(Either.java:176)
+	at org.gradle.internal.execution.caching.CachingState.fold(CachingState.java:62)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:73)
+	at org.gradle.internal.execution.steps.BuildCacheStep.execute(BuildCacheStep.java:48)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:46)
+	at org.gradle.internal.execution.steps.StoreExecutionStateStep.execute(StoreExecutionStateStep.java:35)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.executeBecause(SkipUpToDateStep.java:75)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.lambda$execute$2(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:53)
+	at org.gradle.internal.execution.steps.SkipUpToDateStep.execute(SkipUpToDateStep.java:35)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:37)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsFinishedStep.execute(MarkSnapshottingInputsFinishedStep.java:27)
+	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:49)
+	at org.gradle.internal.execution.steps.ResolveIncrementalCachingStateStep.executeDelegate(ResolveIncrementalCachingStateStep.java:27)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:71)
+	at org.gradle.internal.execution.steps.AbstractResolveCachingStateStep.execute(AbstractResolveCachingStateStep.java:39)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:64)
+	at org.gradle.internal.execution.steps.ResolveChangesStep.execute(ResolveChangesStep.java:35)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:62)
+	at org.gradle.internal.execution.steps.ValidateStep.execute(ValidateStep.java:40)
+	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:76)
+	at org.gradle.internal.execution.steps.AbstractCaptureStateBeforeExecutionStep.execute(AbstractCaptureStateBeforeExecutionStep.java:45)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.executeWithNonEmptySources(AbstractSkipEmptyWorkStep.java:136)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:66)
+	at org.gradle.internal.execution.steps.AbstractSkipEmptyWorkStep.execute(AbstractSkipEmptyWorkStep.java:38)
+	at org.gradle.internal.execution.steps.legacy.MarkSnapshottingInputsStartedStep.execute(MarkSnapshottingInputsStartedStep.java:38)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:36)
+	at org.gradle.internal.execution.steps.LoadPreviousExecutionStateStep.execute(LoadPreviousExecutionStateStep.java:23)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:75)
+	at org.gradle.internal.execution.steps.HandleStaleOutputsStep.execute(HandleStaleOutputsStep.java:41)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.lambda$execute$0(AssignMutableWorkspaceStep.java:35)
+	at org.gradle.api.internal.tasks.execution.TaskExecution$4.withWorkspace(TaskExecution.java:297)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:31)
+	at org.gradle.internal.execution.steps.AssignMutableWorkspaceStep.execute(AssignMutableWorkspaceStep.java:22)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:40)
+	at org.gradle.internal.execution.steps.ChoosePipelineStep.execute(ChoosePipelineStep.java:23)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.lambda$execute$2(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:67)
+	at org.gradle.internal.execution.steps.ExecuteWorkBuildOperationFiringStep.execute(ExecuteWorkBuildOperationFiringStep.java:39)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:46)
+	at org.gradle.internal.execution.steps.IdentityCacheStep.execute(IdentityCacheStep.java:34)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:44)
+	at org.gradle.internal.execution.steps.IdentifyStep.execute(IdentifyStep.java:31)
+	at org.gradle.internal.execution.impl.DefaultExecutionEngine$1.execute(DefaultExecutionEngine.java:64)
+	at org.gradle.api.internal.tasks.execution.ExecuteActionsTaskExecuter.executeIfValid(ExecuteActionsTaskExecuter.java:132)
+	... 30 more
+
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD FAILED in 1m 30s
+127 actionable tasks: 2 executed, 125 up-to-date

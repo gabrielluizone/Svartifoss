@@ -1,0 +1,8 @@
+--------- beginning of main
+01-02 08:42:40.067  5380  5499 W Screenshots: At first: Open face picker
+01-02 08:42:40.068  5380  5499 W Screenshots: Picked: Lyrics
+01-02 08:42:40.068  5380  5499 W Screenshots: Opened again: Lyrics
+01-02 08:42:40.068  5380  5499 W Screenshots: With no action: No action
+01-02 08:42:40.068  5380  5499 W Screenshots: In Settings: Music playing: No action / No playback: Open face picker
+01-02 08:42:40.068  5380  5499 W Screenshots: Picked in Settings: Increase volume
+01-02 08:42:40.068  5380  5499 W Screenshots: In Controls after Settings: Increase volume

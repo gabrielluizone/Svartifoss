@@ -1,0 +1,9 @@
+--------- beginning of main
+01-02 04:33:33.587  3611  3628 W Screenshots: Android 33
+01-02 04:33:33.587  3611  3628 W Screenshots: auto: dimmed true, mWakefulness=Dozing
+01-02 04:33:33.587  3611  3628 W Screenshots: auto: playing false, after the tap false, dimmed true, mWakefulness=Dozing
+01-02 04:33:33.587  3611  3628 W Screenshots: wake: dimmed true, mWakefulness=Dozing
+01-02 04:33:33.587  3611  3628 W Screenshots: wake: playing true, after the tap true, dimmed true, mWakefulness=Dozing
+01-02 04:33:33.587  3611  3628 W Screenshots: buttons: dimmed true, mWakefulness=Dozing
+01-02 04:33:33.587  3611  3628 W Screenshots: buttons: playing true, after the tap true, dimmed true, mWakefulness=Dozing
+01-02 04:33:33.587  3611  3628 W Screenshots: 

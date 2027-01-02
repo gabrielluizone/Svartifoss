@@ -1,0 +1,14 @@
+--------- beginning of main
+01-02 08:37:24.184  3981  3997 W Screenshots: unset (classic): hold of nothing, setting null, opened FacePickerActivity
+01-02 08:37:24.184  3981  3997 W Screenshots: old_setting_queue (classic): hold of nothing, setting queue, opened QueueActivity
+01-02 08:37:24.184  3981  3997 W Screenshots: old_setting_none (classic): hold of nothing, setting none, opened MainActivity
+01-02 08:37:24.184  3981  3997 W Screenshots: lyrics (classic): hold of OpenLyricsAction, setting queue, opened LyricsActivity
+01-02 08:37:24.184  3981  3997 W Screenshots: lyrics_expressive (expressive): hold of OpenLyricsAction, setting null, opened LyricsActivity
+01-02 08:37:24.184  3981  3997 W Screenshots: progress (classic): hold of OpenProgressScreenAction, setting null, opened ProgressActivity
+01-02 08:37:24.184  3981  3997 W Screenshots: volume_screen_material (material): hold of OpenVolumeScreenAction, setting null, opened VolumeActivity
+01-02 08:37:24.184  3981  3997 W Screenshots: actions_menu (classic): hold of OpenMenuAction, setting none, opened MenuActivity
+01-02 08:37:24.184  3981  3997 W Screenshots: quick_panel (classic): hold of OpenQuickActionsPanelAction, setting null, opened the quick panel
+01-02 08:37:24.184  3981  3997 W Screenshots: volume_up (classic): hold of IncreaseVolumeAction, setting null, opened MainActivity
+01-02 08:37:24.184  3981  3997 W Screenshots: no_action (classic): hold of NullAction, setting null, opened MainActivity
+01-02 08:37:24.184  3981  3997 W Screenshots: double_tap (classic): double tap of OpenLyricsAction, setting null, opened the quick panel
+01-02 08:37:24.184  3981  3997 W Screenshots: double_tap_expressive (expressive): double tap of OpenLyricsAction, setting null, opened the quick panel

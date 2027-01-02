@@ -1,0 +1,176 @@
+> Task :common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :common:protobufDummy UP-TO-DATE
+> Task :common:extractDebugProto UP-TO-DATE
+> Task :wearutils:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :wearutils:preBuild UP-TO-DATE
+> Task :wearutils:preDebugBuild UP-TO-DATE
+> Task :wearutils:generateDebugResValues UP-TO-DATE
+> Task :wearutils:generateDebugResources UP-TO-DATE
+> Task :wearutils:packageDebugResources UP-TO-DATE
+> Task :wearutils:processDebugNavigationResources UP-TO-DATE
+> Task :wearutils:parseDebugLocalResources UP-TO-DATE
+> Task :wearutils:generateDebugRFile UP-TO-DATE
+> Task :wearutils:compileDebugKotlin UP-TO-DATE
+> Task :wearutils:javaPreCompileDebug UP-TO-DATE
+> Task :wearutils:compileDebugJavaWithJavac UP-TO-DATE
+> Task :wearutils:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :wearutils:processDebugJavaRes UP-TO-DATE
+> Task :wearutils:createFullJarDebug UP-TO-DATE
+> Task :common:extractIncludeDebugProto UP-TO-DATE
+> Task :common:extractProto UP-TO-DATE
+> Task :common:generateDebugProto UP-TO-DATE
+> Task :common:preBuild UP-TO-DATE
+> Task :common:preDebugBuild UP-TO-DATE
+> Task :common:generateDebugResValues UP-TO-DATE
+> Task :common:generateDebugResources UP-TO-DATE
+> Task :common:packageDebugResources UP-TO-DATE
+> Task :common:processDebugNavigationResources UP-TO-DATE
+> Task :common:parseDebugLocalResources UP-TO-DATE
+> Task :common:generateDebugRFile UP-TO-DATE
+> Task :wearutils:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :common:compileDebugKotlin UP-TO-DATE
+> Task :common:javaPreCompileDebug UP-TO-DATE
+> Task :common:compileDebugJavaWithJavac UP-TO-DATE
+> Task :common:bundleLibCompileToJarDebug UP-TO-DATE
+> Task :wear:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :wear:preBuild UP-TO-DATE
+> Task :wear:preGithubDebugBuild UP-TO-DATE
+> Task :wear:dataBindingMergeDependencyArtifactsGithubDebug UP-TO-DATE
+> Task :wear:generateGithubDebugResValues UP-TO-DATE
+> Task :wear:generateGithubDebugResources UP-TO-DATE
+> Task :wear:mergeGithubDebugResources UP-TO-DATE
+> Task :wear:packageGithubDebugResources UP-TO-DATE
+> Task :wear:processGithubDebugNavigationResources UP-TO-DATE
+> Task :wear:parseGithubDebugLocalResources UP-TO-DATE
+> Task :wear:dataBindingGenBaseClassesGithubDebug UP-TO-DATE
+> Task :wear:generateGithubDebugBuildConfig UP-TO-DATE
+> Task :common:compileDebugLibraryResources UP-TO-DATE
+> Task :common:writeDebugAarMetadata UP-TO-DATE
+> Task :wearutils:writeDebugAarMetadata UP-TO-DATE
+> Task :wear:checkGithubDebugAarMetadata UP-TO-DATE
+> Task :wear:compileGithubDebugNavigationResources UP-TO-DATE
+> Task :wear:mapGithubDebugSourceSetPaths UP-TO-DATE
+> Task :wear:createGithubDebugCompatibleScreenManifests UP-TO-DATE
+> Task :common:extractDeepLinksDebug UP-TO-DATE
+> Task :common:processDebugManifest UP-TO-DATE
+> Task :wear:extractDeepLinksGithubDebug UP-TO-DATE
+> Task :wearutils:extractDeepLinksDebug UP-TO-DATE
+> Task :wearutils:processDebugManifest UP-TO-DATE
+> Task :wear:processGithubDebugMainManifest UP-TO-DATE
+> Task :wear:processGithubDebugManifest UP-TO-DATE
+> Task :wear:processGithubDebugManifestForPackage UP-TO-DATE
+> Task :wearutils:compileDebugLibraryResources UP-TO-DATE
+> Task :wear:processGithubDebugResources UP-TO-DATE
+> Task :wear:kaptGenerateStubsGithubDebugKotlin UP-TO-DATE
+> Task :wear:kaptGithubDebugKotlin UP-TO-DATE
+> Task :wear:compileGithubDebugKotlin UP-TO-DATE
+> Task :wear:javaPreCompileGithubDebug UP-TO-DATE
+> Task :wear:compileGithubDebugJavaWithJavac UP-TO-DATE
+> Task :common:mergeDebugShaders UP-TO-DATE
+> Task :common:compileDebugShaders NO-SOURCE
+> Task :common:generateDebugAssets UP-TO-DATE
+> Task :common:mergeDebugAssets UP-TO-DATE
+> Task :wear:mergeGithubDebugShaders UP-TO-DATE
+> Task :wear:compileGithubDebugShaders NO-SOURCE
+> Task :wear:generateGithubDebugAssets UP-TO-DATE
+> Task :wearutils:mergeDebugShaders UP-TO-DATE
+> Task :wearutils:compileDebugShaders NO-SOURCE
+> Task :wearutils:generateDebugAssets UP-TO-DATE
+> Task :wearutils:mergeDebugAssets UP-TO-DATE
+> Task :wear:mergeGithubDebugAssets UP-TO-DATE
+> Task :wear:compressGithubDebugAssets UP-TO-DATE
+> Task :wear:l8DexDesugarLibGithubDebug UP-TO-DATE
+> Task :wear:checkGithubDebugDuplicateClasses UP-TO-DATE
+> Task :wear:desugarGithubDebugFileDependencies UP-TO-DATE
+> Task :wear:mergeExtDexGithubDebug UP-TO-DATE
+> Task :common:bundleLibRuntimeToJarDebug UP-TO-DATE
+> Task :common:processDebugJavaRes UP-TO-DATE
+> Task :common:createFullJarDebug UP-TO-DATE
+> Task :wear:hiltAggregateDepsGithubDebug UP-TO-DATE
+> Task :wear:hiltJavaCompileGithubDebug UP-TO-DATE
+> Task :wear:transformGithubDebugClassesWithAsm UP-TO-DATE
+> Task :wear:dexBuilderGithubDebug UP-TO-DATE
+> Task :wear:mergeGithubDebugGlobalSynthetics UP-TO-DATE
+> Task :wear:processGithubDebugJavaRes UP-TO-DATE
+> Task :wear:mergeGithubDebugJavaResource UP-TO-DATE
+> Task :common:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :wearutils:bundleLibRuntimeToDirDebug UP-TO-DATE
+> Task :wear:mergeProjectDexGithubDebug UP-TO-DATE
+> Task :wear:mergeLibDexGithubDebug UP-TO-DATE
+> Task :common:mergeDebugJniLibFolders UP-TO-DATE
+> Task :common:mergeDebugNativeLibs NO-SOURCE
+> Task :common:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :wear:mergeGithubDebugJniLibFolders UP-TO-DATE
+> Task :wearutils:mergeDebugJniLibFolders UP-TO-DATE
+> Task :wearutils:mergeDebugNativeLibs NO-SOURCE
+> Task :wearutils:copyDebugJniLibsProjectOnly UP-TO-DATE
+> Task :wear:mergeGithubDebugNativeLibs UP-TO-DATE
+> Task :wear:stripGithubDebugDebugSymbols UP-TO-DATE
+> Task :wear:validateSigningGithubDebug UP-TO-DATE
+> Task :wear:writeGithubDebugAppMetadata UP-TO-DATE
+> Task :wear:writeGithubDebugSigningConfigVersions UP-TO-DATE
+> Task :wear:packageGithubDebug UP-TO-DATE
+> Task :wear:createGithubDebugApkListingFileRedirect UP-TO-DATE
+> Task :wear:bundleGithubDebugClassesToCompileJar UP-TO-DATE
+> Task :wear:preGithubDebugAndroidTestBuild SKIPPED
+> Task :wear:dataBindingMergeDependencyArtifactsGithubDebugAndroidTest UP-TO-DATE
+> Task :wear:generateGithubDebugAndroidTestResValues UP-TO-DATE
+> Task :wear:generateGithubDebugAndroidTestResources UP-TO-DATE
+> Task :wear:mergeGithubDebugAndroidTestResources UP-TO-DATE
+> Task :wear:dataBindingGenBaseClassesGithubDebugAndroidTest UP-TO-DATE
+> Task :wear:processGithubDebugAndroidTestManifest UP-TO-DATE
+> Task :wear:generateGithubDebugAndroidTestBuildConfig UP-TO-DATE
+> Task :wear:checkGithubDebugAndroidTestAarMetadata UP-TO-DATE
+> Task :wear:processGithubDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :wear:compileGithubDebugAndroidTestNavigationResources UP-TO-DATE
+> Task :wear:mapGithubDebugAndroidTestSourceSetPaths UP-TO-DATE
+> Task :wear:processGithubDebugAndroidTestResources UP-TO-DATE
+> Task :wear:kaptGenerateStubsGithubDebugAndroidTestKotlin UP-TO-DATE
+> Task :wear:kaptGithubDebugAndroidTestKotlin UP-TO-DATE
+> Task :wear:compileGithubDebugAndroidTestKotlin UP-TO-DATE
+> Task :wear:javaPreCompileGithubDebugAndroidTest UP-TO-DATE
+> Task :wear:compileGithubDebugAndroidTestJavaWithJavac UP-TO-DATE
+> Task :wear:mergeGithubDebugAndroidTestShaders UP-TO-DATE
+> Task :wear:compileGithubDebugAndroidTestShaders NO-SOURCE
+> Task :wear:generateGithubDebugAndroidTestAssets UP-TO-DATE
+> Task :wear:mergeGithubDebugAndroidTestAssets UP-TO-DATE
+> Task :wear:compressGithubDebugAndroidTestAssets UP-TO-DATE
+> Task :wear:checkGithubDebugAndroidTestDuplicateClasses UP-TO-DATE
+> Task :wear:desugarGithubDebugAndroidTestFileDependencies UP-TO-DATE
+> Task :wear:mergeExtDexGithubDebugAndroidTest UP-TO-DATE
+> Task :wear:hiltAggregateDepsGithubDebugAndroidTest UP-TO-DATE
+> Task :wear:hiltJavaCompileGithubDebugAndroidTest NO-SOURCE
+> Task :wear:transformGithubDebugAndroidTestClassesWithAsm UP-TO-DATE
+> Task :wear:dexBuilderGithubDebugAndroidTest UP-TO-DATE
+> Task :wear:mergeGithubDebugAndroidTestGlobalSynthetics UP-TO-DATE
+> Task :wear:processGithubDebugAndroidTestJavaRes UP-TO-DATE
+> Task :wear:mergeGithubDebugAndroidTestJavaResource UP-TO-DATE
+> Task :wear:mergeLibDexGithubDebugAndroidTest UP-TO-DATE
+> Task :wear:mergeProjectDexGithubDebugAndroidTest UP-TO-DATE
+> Task :wear:mergeGithubDebugAndroidTestJniLibFolders UP-TO-DATE
+> Task :wear:mergeGithubDebugAndroidTestNativeLibs NO-SOURCE
+> Task :wear:stripGithubDebugAndroidTestDebugSymbols NO-SOURCE
+> Task :wear:validateSigningGithubDebugAndroidTest UP-TO-DATE
+> Task :wear:writeGithubDebugAndroidTestSigningConfigVersions UP-TO-DATE
+> Task :wear:packageGithubDebugAndroidTest UP-TO-DATE
+> Task :wear:createGithubDebugAndroidTestApkListingFileRedirect UP-TO-DATE
+[EmulatorConsole]: Failed to start Emulator console for 5554
+
+> Task :wear:connectedGithubDebugAndroidTest
+Starting 1 tests on emulator-5554 - 13
+
+emulator-5554 - 13 Tests 0/1 completed. (0 skipped) (0 failed)
+Finished 1 tests on emulator-5554 - 13
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__reactivecircus_android-emulator-runner-1798747960573.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Svartifoss/Svartifoss/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 52s
+133 actionable tasks: 1 executed, 132 up-to-date
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html

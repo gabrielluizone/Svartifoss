@@ -1,0 +1,12 @@
+--------- beginning of main
+--------- beginning of system
+01-02 04:54:04.693 I/ActivityTaskManager( 1954): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[526,849][693,1068]} from uid 10108
+01-02 04:54:07.370 I/ActivityTaskManager( 1954): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10146
+01-02 04:54:07.516 I/Choreographer( 8513): Skipped 62 frames!  The application may be doing too much work on its main thread.
+01-02 04:54:07.747 I/OpenGLRenderer( 8513): Davey! duration=1272ms; Flags=1, IntendedVsync=165480275398, Vsync=166513608690, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=166521699051, AnimationStart=166521719911, PerformTraversalsStart=166521826549, DrawStart=166683635103, SyncQueued=166684423372, SyncStart=166685264458, IssueDrawCommandsStart=166685355905, SwapBuffers=166687354090, FrameCompleted=166753315076, DequeueBufferDuration=23000, QueueBufferDuration=237000, 
+01-02 04:54:07.872 W/ActivityTaskManager( 1954): Activity top resumed state loss timeout for ActivityRecord{b10208f u0 com.svartifoss.snfell/.LauncherIconOriginal t8}
+01-02 04:54:07.872 W/ActivityTaskManager( 1954): Activity pause timeout for ActivityRecord{b10208f u0 com.svartifoss.snfell/.LauncherIconOriginal t8}
+01-02 04:54:08.050 I/Choreographer( 8513): Skipped 31 frames!  The application may be doing too much work on its main thread.
+01-02 04:54:09.152 I/ActivityTaskManager( 1954): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity: +3s59ms
+01-02 04:54:09.645 I/Choreographer( 2703): Skipped 35 frames!  The application may be doing too much work on its main thread.
+01-02 04:54:10.087 I/Choreographer( 8513): Skipped 51 frames!  The application may be doing too much work on its main thread.
