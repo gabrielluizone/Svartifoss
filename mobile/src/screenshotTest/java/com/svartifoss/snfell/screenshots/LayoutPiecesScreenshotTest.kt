@@ -71,7 +71,7 @@ class LayoutPiecesScreenshotTest {
         val faces = LayoutPieces.facesOf(ThemeAppearance.ALLOWED_BASE_FACES)
         faces.filterIndexed { index, _ -> index % PARTS == part }.forEach { face ->
             val cells = ArrayList<Pair<String, List<Bitmap>>>()
-            for (piece in LayoutPieces.ALL) {
+            for (piece in LayoutPieces.ASKED) {
                 val key = piece.key(face)
                 try {
                     val pictures = piece.values.map { value ->
@@ -91,8 +91,37 @@ class LayoutPiecesScreenshotTest {
                 }
             }
             sheet(face, cells)
+            asItComes(face, preview)
         }
         File(OUTPUT, "pieces_phone_$part.tsv").writeText(report.toString())
+    }
+
+    /** The layout as it is before anybody changes it, large enough to compare point by point. */
+    private fun asItComes(face: String, preview: WatchPreviewView) {
+        val strip = Bitmap.createBitmap(LARGE * 5, LARGE, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(strip)
+        val exactly = View.MeasureSpec.makeMeasureSpec(LARGE, View.MeasureSpec.EXACTLY)
+        preview.measure(exactly, exactly)
+        preview.layout(0, 0, LARGE, LARGE)
+        wear(face, emptyMap())
+        val cover = SampleCovers.draw(SampleSong.SUNSET, 480)
+        val pale = Bitmap.createBitmap(480, 480, Bitmap.Config.ARGB_8888).apply { eraseColor(0xFFF4EFE6.toInt()) }
+        repeat(5) { at ->
+            preview.setNowPlaying(if (at == 2) pale else cover,
+                    if (at == 1) LayoutPieces.LONG_TITLE else SampleSong.SUNSET.title,
+                    if (at == 1) LayoutPieces.LONG_ARTIST else SampleSong.SUNSET.artist)
+            preview.setPlayback(at != 3, if (at == 1) 200_000L else 83_000L, 236_000L)
+            preview.showPreviewSurface(if (at == 4) PreviewSurface.AOD else PreviewSurface.PLAYER)
+            canvas.save()
+            canvas.translate((at * LARGE).toFloat(), 0f)
+            preview.draw(canvas)
+            canvas.restore()
+        }
+        File(OUTPUT, "base_phone_$face.png").outputStream().use { strip.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        val small = View.MeasureSpec.makeMeasureSpec(SIZE, View.MeasureSpec.EXACTLY)
+        preview.measure(small, small)
+        preview.layout(0, 0, SIZE, SIZE)
+        preview.setPlayback(true, 83_000L, 236_000L)
     }
 
     /** What a new install has. */
@@ -180,5 +209,6 @@ class LayoutPiecesScreenshotTest {
         val OUTPUT = File(System.getProperty("screenshots.dir") ?: "build/screenshots/mobile")
         const val SIZE = 225
         const val PARTS = 4
+        const val LARGE = 320
     }
 }

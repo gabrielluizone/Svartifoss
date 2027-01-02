@@ -65,12 +65,14 @@ object LayoutPieces {
         return listOf(
                 piece("$name.show", "wear_show_track_$name", true, false),
                 piece("$name.opacity", "wear_${name}_font_opacity", 100, 40, given = shown),
-                piece("$name.case", "wear_${name}_text_case", "normal", "uppercase", "lowercase", given = shown),
+                // In a family that has small letters: four of the families a layout comes in have none.
+                piece("$name.case", "wear_${name}_text_case", "uppercase", "lowercase",
+                        given = shown + ("wear_${name}_font" to "playfair")),
                 piece("$name.lines", "wear_${name}_text_mode", "marquee", if (name == "title") "wrap3" else "shrink",
                         given = shown, long = true),
                 piece("$name.color", "wear_${name}_custom_color", RED, GREEN,
                         given = shown + ("wear_${name}_color_mode" to "custom")),
-                piece("$name.tone", "wear_${name}_color_modifier", "none", "neon",
+                piece("$name.tone", "wear_${name}_color_modifier", "none", "greyscale",
                         given = shown + ("wear_${name}_color_mode" to "expressive")),
                 piece("$name.shadow", "wear_${name}_shadow_style", "none", "neon",
                         given = shown + mapOf("wear_${name}_shadow_color_mode" to "custom",
@@ -97,11 +99,18 @@ object LayoutPieces {
         }
     }
 
+    /** The ones to ask about when only a few matter, as the beginnings of their names. */
+    private val ONLY: List<String> = listOf()
+
+    val ASKED: List<LayoutPiece> by lazy {
+        ALL.filter { piece -> ONLY.isEmpty() || ONLY.any { piece.id.startsWith(it) } }
+    }
+
     val ALL: List<LayoutPiece> = listOf(
             // The background, without the ground a layout may have of its own.
             piece("ground.own", "wear_scene_ground", true, false, given = BARE - "wear_scene_ground"),
             piece("ground.details", "wear_scene_details", true, false),
-            piece("ground.fill", "album_art_style", "hidden", "album", given = BARE - "wear_background_layers"),
+            piece("ground.fill", "album_art_style", "hidden", "album", given = BARE + ("wear_background_layers" to "")),
             piece("ground.cover", "album_art_style", "hidden", "cover", given = BARE),
             piece("ground.blur", "album_art_style", "cover", "blur", given = BARE),
             piece("ground.radius", "album_art_blur_radius", 8, 110, given = BARE + ("album_art_style" to "blur")),
@@ -153,8 +162,8 @@ object LayoutPieces {
                     piece("buttons.opacity", "screen_buttons_opacity", 100, 30, given = ROW),
                     piece("next.show", "wear_show_up_next_pill", false, true, given = mapOf("wear_mini_buttons_mode" to "never")),
                     // The colours of all of it.
-                    piece("palette.treatment", "wear_color_treatment", "expressive", "monochrome", "complementary"),
-                    piece("palette.tone", "wear_color_modifier", "none", "neon"),
+                    piece("palette.treatment", "wear_color_treatment", "expressive", "monochrome"),
+                    piece("palette.tone", "wear_color_modifier", "none", "greyscale"),
                     piece("palette.hue", "wear_color_hue_shift", 0, 160),
                     piece("palette.fixed", "wear_normal_color", RED, GREEN, given = mapOf("wear_color_treatment" to "normal")),
                     // The always-on screen.

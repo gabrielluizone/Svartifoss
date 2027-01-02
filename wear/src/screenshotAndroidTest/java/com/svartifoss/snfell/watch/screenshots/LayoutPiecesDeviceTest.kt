@@ -110,7 +110,7 @@ class LayoutPiecesDeviceTest {
             play(long = false)
             SystemClock.sleep(1_500)
             val cells = ArrayList<Pair<String, List<Bitmap>>>()
-            for (piece in LayoutPieces.ALL.sortedBy { if (it.dimmed) 2 else if (it.long) 1 else 0 }) {
+            for (piece in LayoutPieces.ASKED.sortedBy { if (it.dimmed) 2 else if (it.long) 1 else 0 }) {
                 check(!player.isFinishing) { "closed at $piece" }
                 val key = piece.key(face)
                 fun shoot() = piece.values.map { picture(player, face, piece.given + (key to it), piece.long, piece.dimmed) }
@@ -126,6 +126,15 @@ class LayoutPiecesDeviceTest {
                 cells += piece.id to pictures.take(2)
             }
             sheet(face, cells)
+            val strip = Bitmap.createBitmap(SIZE * 3, SIZE, Bitmap.Config.ARGB_8888)
+            listOf(picture(player, face, emptyMap(), long = false, dim = false),
+                    picture(player, face, emptyMap(), long = true, dim = false),
+                    picture(player, face, emptyMap(), long = false, dim = true)).forEachIndexed { at, picture ->
+                Canvas(strip).drawBitmap(picture, (at * SIZE).toFloat(), 0f, null)
+            }
+            keep("base_watch_$face.png") { file ->
+                file.outputStream().use { strip.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            }
         }
     }
 
