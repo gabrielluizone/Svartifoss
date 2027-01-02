@@ -27,7 +27,7 @@ class LayoutPiece(
 
 object LayoutPieces {
     const val LONG_TITLE = "The Day We Drove to the End of the Coast and Back Again"
-    const val LONG_ARTIST = "Somebody and the Long Weekend Orchestra"
+    const val LONG_ARTIST = "Somebody Else and the Long Weekend Orchestra of the Northern Coast"
 
     private const val FLEX = "google_sans_flex"
     private const val RED = "#FF2020"
@@ -133,7 +133,8 @@ object LayoutPieces {
             text("clock", CLOCK, "playfair") +
             listOf(
                     piece("track_time.show", "wear_track_time_mode", "always", "never"),
-                    piece("track_time.count", "wear_track_time_count", "elapsed", "remaining", given = TIME),
+                    piece("track_time.count", "wear_track_time_count", "elapsed", "remaining",
+                            given = TIME + ("wear_mini_buttons_mode" to "never")),
                     piece("track_time.opacity", "wear_track_time_font_opacity", 100, 40, given = TIME)) +
             text("track_time", TIME, "playfair") +
             listOf(
@@ -150,7 +151,8 @@ object LayoutPieces {
                             given = RING + ("wear_progress_color_mode" to "custom")),
                     piece("progress.own", "wear_internal_progress_visible", true, false, given = NO_RING),
                     piece("progress.own.color", "wear_progress_custom_color", RED, GREEN,
-                            given = NO_RING + ("wear_progress_color_mode" to "custom")),
+                            given = NO_RING + mapOf("wear_progress_color_mode" to "custom",
+                                    "wear_internal_progress_visible" to true)),
                     // The controls.
                     piece("controls.show", "wear_classic_icons_visible", true, false),
                     piece("controls.style", "wear_transport_style", "light", "outline"),
