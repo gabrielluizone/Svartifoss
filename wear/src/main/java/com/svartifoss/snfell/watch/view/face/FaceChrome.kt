@@ -2158,7 +2158,7 @@ internal fun NowPlayingFaceState.blockTextAlignOrNull(designed: TextAlign?): Tex
         }
 
 /** The one text mode that needs no cascade: a single ellipsized line at the designed size. */
-private const val STATIC_TEXT_MODE = "static"
+internal const val STATIC_TEXT_MODE = "static"
 
 /** Row-level arrangement for a block whose line is a Row (an icon beside the text). */
 internal fun NowPlayingFaceState.blockArrangement(

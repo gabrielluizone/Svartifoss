@@ -49,7 +49,7 @@ fun watchTrackTextStyles(preferences: SharedPreferences): WatchTrackTextStyles {
         } else if (appearance.baseFace in SceneFaces.KEYS) {
             sceneFontFamily(key)
         } else {
-            watchFontFamily(key)
+            watchFontFamily(key, spec)
         }
         return TextStyle(
                 fontFamily = family,
