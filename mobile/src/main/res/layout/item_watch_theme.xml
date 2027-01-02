@@ -1,11 +1,15 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- The List view of Watch themes: one theme to a row, for reading through the names. Same ids as
+     item_watch_theme_grid. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/theme_card"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:layout_marginStart="5dp"
     android:layout_marginTop="4dp"
+    android:layout_marginEnd="5dp"
     android:layout_marginBottom="4dp"
     android:clickable="true"
     android:focusable="true"
@@ -20,25 +24,21 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
-        android:minHeight="76dp"
         android:orientation="horizontal"
-        android:paddingStart="14dp"
-        android:paddingTop="8dp"
+        android:paddingStart="12dp"
+        android:paddingTop="10dp"
         android:paddingEnd="2dp"
-        android:paddingBottom="8dp">
+        android:paddingBottom="10dp">
 
         <!-- The theme drawn as the watch it is (WatchThemesActivity.bindPicture); the palette glyph
              in its circle stands in until the picture is ready. -->
         <ImageView
             android:id="@+id/theme_icon"
-            android:layout_width="56dp"
-            android:layout_height="56dp"
-            android:background="@drawable/circle_icon_bg"
+            android:layout_width="80dp"
+            android:layout_height="80dp"
             android:contentDescription="@null"
-            android:padding="15dp"
-            android:src="@drawable/ic_player_theme"
-            android:tint="@color/svtfs_on_surface"
-            tools:ignore="UseAppTint" />
+            android:importantForAccessibility="no"
+            tools:src="@drawable/ic_player_theme" />
 
         <LinearLayout
             android:layout_width="0dp"
@@ -56,7 +56,7 @@
                 android:fontFamily="@font/google_sans"
                 android:includeFontPadding="false"
                 android:lineHeight="21sp"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:textColor="@color/svtfs_on_surface"
                 android:textSize="16sp"
                 android:textStyle="bold"
@@ -71,7 +71,7 @@
                 android:fontFamily="@font/google_sans"
                 android:includeFontPadding="false"
                 android:lineHeight="18sp"
-                android:maxLines="1"
+                android:maxLines="2"
                 android:textColor="@color/svtfs_text_secondary"
                 android:textSize="12sp"
                 tools:text="Custom theme • Poster layout" />

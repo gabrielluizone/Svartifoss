@@ -44,7 +44,11 @@ import kotlin.math.roundToInt
  * phase. A cached picture showing the time it was drawn would disagree with the clock beside it a
  * minute later, and a title caught mid-scroll would look broken rather than animated.
  */
-internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_DP) {
+internal class WatchLookThumbnailer(
+        context: Context,
+        sizeDp: Float = THUMBNAIL_DP,
+        cacheBytes: Int = CACHE_BYTES
+) {
 
     /** Answers one [request] once its picture exists. */
     fun interface Listener {
@@ -69,7 +73,7 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
 
     // Stale pictures stay visible until replaced and count against the same byte budget.
     private val stale = HashSet<String>()
-    private val cache = object : LruCache<String, Bitmap>(CACHE_BYTES) {
+    private val cache = object : LruCache<String, Bitmap>(cacheBytes) {
         override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
         override fun entryRemoved(evicted: Boolean, key: String, oldValue: Bitmap, newValue: Bitmap?) {
             stale.remove(key)
