@@ -188,7 +188,8 @@
 
 - **Large and wide letters stay in their room.** With a large size or a wide font, titles ran into the buttons or past the glass on Classic, Matejdro, Verse, Note and Immersive, the time left its plate on some drawn layouts, and a long word could be broken in two. The text now gets smaller first.
 - **The weight of a font is the same on the watch as in the preview.** A heavy or a light title was drawn in the font's usual weight on most layouts of the watch.
-- **A dark text color is drawn as picked** when it is not adapted to the cover. It was always made lighter.
+- **A text color is the one you picked.** A dark title or artist was always made lighter, and on a theme with a tone, such as Note's Pastel, black came out light grey. Turn off the contrast switch below the color to have it drawn exactly as it is over any cover.
+- **Frame keeps the track time at every size.** Beside a long artist name a larger time disappeared. It now takes the largest size that fits.
 - **Countdown's digits can be told from the cover.** They are made of the cover, and over the same cover they were hard to see. They now stand on a soft dark edge.
 - **Controls is light in the light theme.** The watch where you tap a zone to set it up stayed dark, with white icons. Its glass, edge, lines and icons now follow the theme, and your wallpaper's colors when those are on, and so does the small watch in the window of each control.
 - **Chat keeps its buttons whole.** On a small watch the conversation had no room left for the circles under it and pressed them flat, and with three mini buttons the outer two ran past the edge of a round screen. The circles now keep their size and stay on the glass, the messages make the room, and with three of them the time goes between the outer two. The always-on screen and the phone's preview have them in the same place.

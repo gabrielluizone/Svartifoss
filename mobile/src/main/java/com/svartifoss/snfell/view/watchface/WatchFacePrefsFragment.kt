@@ -4007,10 +4007,17 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
     }
 
-    private fun notifyPreviewInteraction(key: String, candidateValue: Any?) {
+    private fun notifyPreviewInteraction(
+            key: String,
+            candidateValue: Any?,
+            companions: Map<String, Any?> = emptyMap()
+    ) {
         (parentFragment as? WatchFaceFragment)
-                ?.onWatchPreferenceInteraction(section, key, candidateValue)
+                ?.onWatchPreferenceInteraction(section, key, candidateValue, companions)
     }
+
+    private fun colorCompanions(key: String): Map<String, String> =
+            ColorPick.companions(key) { readStringPreference(it.key, it.defaultValue) }
 
 
     // ------------------------------------------------------------- Always-on editor
@@ -5786,10 +5793,13 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                         updateAccentColorTargetSummary(colorPref, customColorKey, customColorDescription)
                     },
                     onApply = { hex ->
+                        colorCompanions(customColorKey).forEach { (key, value) -> store.putString(key, value) }
                         store.putString(customColorKey, hex)
                         updateAccentColorTargetSummary(colorPref, customColorKey, customColorDescription)
                     },
-                    onPreviewColor = { hex -> notifyPreviewInteraction(customColorKey, hex) },
+                    onPreviewColor = { hex ->
+                        notifyPreviewInteraction(customColorKey, hex, colorCompanions(customColorKey))
+                    },
                     onPreviewCancelled = {
                         notifyPreviewInteraction(customColorKey, store.getString(customColorKey, null))
                     }
