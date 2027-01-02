@@ -113,7 +113,8 @@ class SceneFace internal constructor(
             title: String, artist: String, cover: SceneCover?, colors: SceneColors, scale: Float,
             titleInk: Int?, artistInk: Int?, showTitle: Boolean, showArtist: Boolean,
             type: SceneTypes = SceneTypes(), fontRevision: Int = 0, coverShape: CoverShape? = null,
-            titleHeld: Boolean = true, artistHeld: Boolean = true, page: Int? = null
+            titleHeld: Boolean = true, artistHeld: Boolean = true, page: Int? = null,
+            heardInk: Int? = null
     ): SceneSong {
         val drawsTitle = SceneLine.Part.TITLE in pictured
         val drawsArtist = SceneLine.Part.ARTIST in pictured
@@ -121,7 +122,8 @@ class SceneFace internal constructor(
                 titleInk.takeIf { drawsTitle }, artistInk.takeIf { drawsArtist },
                 showTitle || !drawsTitle, showArtist || !drawsArtist,
                 type.copy(title = ofPicture(type.title, drawsTitle), artist = ofPicture(type.artist, drawsArtist)),
-                fontRevision, coverShape.takeIf { hasCoverWindow }, titleHeld || !drawsTitle, artistHeld || !drawsArtist, page)
+                fontRevision, coverShape.takeIf { hasCoverWindow }, titleHeld || !drawsTitle, artistHeld || !drawsArtist, page,
+                heardInk.takeIf { scene.writesOnHeard })
     }
 
     /**

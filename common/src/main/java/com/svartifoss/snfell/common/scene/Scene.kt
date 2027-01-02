@@ -26,6 +26,9 @@ abstract class Scene {
     /** The ordinary text. Called again whenever the song or its state changes. */
     abstract fun lines(now: SceneMoment): List<SceneLine>
 
+    /** Whether a text of its pictures lies on what shows how far the song is, see [SceneSong.heardInk]. */
+    open val writesOnHeard: Boolean get() = false
+
     /** The title and the artist, for a scene that has them as one block. They are not in [lines] then. */
     open fun block(now: SceneMoment): SceneBlock? = null
 
@@ -127,7 +130,9 @@ data class SceneSong(
         val titleHeld: Boolean = true,
         val artistHeld: Boolean = true,
         /** The pale background somebody picked, where the drawing lies on it, see [SceneFace.pageOf]. */
-        val page: Int? = null
+        val page: Int? = null,
+        /** The colour chosen for how far the song is, for a scene that writes on what shows it. */
+        val heardInk: Int? = null
 ) {
     /** What is [drawn] on the open ground, as it is seen on [page]. */
     fun open(drawn: Int): Int = onPage(drawn, page)
