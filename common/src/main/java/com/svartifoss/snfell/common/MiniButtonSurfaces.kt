@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.common
 
 import androidx.core.graphics.ColorUtils
+import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.glass.GlassLook
 import com.svartifoss.snfell.common.glass.GlassStyle
@@ -92,15 +93,23 @@ object MiniButtonSurfaces {
          * A picture ([tintable] is false) keeps its colours unless the style forces its own. A glyph
          * with a colour of its own ([ink]) wears that in every style. [neutral] is the ink of the
          * skin that the caller paints where the style [followsFaceNeutral], and [neutralGround] is
-         * that skin.
+         * that skin. [behind] is what lies under the button, which a thin fill lets through: over a
+         * cover that is pale all over, white turns black.
          */
-        fun iconColor(tintable: Boolean, ink: IconInk?, neutral: Int? = null, neutralGround: Int? = null): Int? {
+        fun iconColor(tintable: Boolean, ink: IconInk?, neutral: Int? = null, neutralGround: Int? = null,
+                behind: BackdropBand? = null): Int? {
             val designed = if (followsFaceNeutral) neutral else iconTintArgb
             if (!tintable) return iconTintArgb.takeIf { forceIconTint }
-            if (ink == null) return designed
+            if (ink == null) return Legibility.BLACK.takeIf { whiteIsLost(behind) } ?: designed
             val ground = if (followsFaceNeutral) neutralGround else fillArgb.takeIf { it ushr 24 == 0xFF }
             return ink.over(designed ?: WHITE, ground.takeIf { glass == null })
         }
+
+        /** A glyph that is left as it is, is white. */
+        private fun whiteIsLost(behind: BackdropBand?): Boolean =
+                behind != null && glass == null && !followsFaceNeutral &&
+                        (iconTintArgb == null || iconTintArgb == WHITE) &&
+                        AdaptiveTextContrast.designedWhite(GroundVeil.under(fillArgb, behind)) == Legibility.BLACK
     }
 
     fun paletteFor(albumAccent: Int, themeAccent: Int): Palette {

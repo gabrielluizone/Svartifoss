@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.color.BackdropBand
+import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.glass.GlassStyle
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -33,6 +35,20 @@ class MiniButtonSurfacesTest {
         assertTrue(MiniButtonSurfaces.resolve("style_from_a_future_build", palette)
                 .followsFaceNeutral)
         assertTrue(MiniButtonSurfaces.resolve(null, palette).followsFaceNeutral)
+    }
+
+    @Test
+    fun aWhiteGlyphTurnsBlackWhereACoverPaleAllOverShowsThroughTheButton() {
+        val pale = BackdropBand.uniform(.85f)
+        val none = MiniButtonSurfaces.resolve("transparent", palette)
+        assertEquals(Legibility.BLACK, none.iconColor(true, null, behind = pale))
+        assertNull(none.iconColor(true, null, behind = BackdropBand.uniform(.02f)))
+        assertNull("a busy cover", none.iconColor(true, null, behind = BackdropBand(.5f, .03f, .9f)))
+        assertNull("a picture", none.iconColor(false, null, behind = pale))
+        assertNull(none.iconColor(true, null))
+        // A fill that holds white keeps it.
+        val solid = MiniButtonSurfaces.Surface(fillArgb = 0xFF202020.toInt())
+        assertNull(solid.iconColor(true, null, behind = pale))
     }
 
     @Test

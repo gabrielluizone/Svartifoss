@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.view
 
+import com.svartifoss.snfell.common.TOUCH_TARGET_DP
 import kotlin.math.abs
 import kotlin.math.hypot
 
@@ -11,8 +12,8 @@ import kotlin.math.hypot
  * button is measured the way it is drawn.
  */
 object TouchTargets {
-    /** The smallest touch target of Google's Wear OS app quality guidelines (WO-V2). */
-    const val MIN_DP = 48f
+    /** See [TOUCH_TARGET_DP]. */
+    const val MIN_DP = TOUCH_TARGET_DP
 
     /** Where a touch is from the middle of a button, and how large that button is drawn. */
     data class Spot(val dx: Float, val dy: Float, val width: Float, val height: Float)

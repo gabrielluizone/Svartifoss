@@ -17,6 +17,7 @@ import com.svartifoss.snfell.common.MeterShape
 import com.svartifoss.snfell.common.PanelPlace
 import com.svartifoss.snfell.common.PhoneAudioBlock
 import com.svartifoss.snfell.common.TransportRow
+import com.svartifoss.snfell.common.TOUCH_TARGET_DP
 import com.svartifoss.snfell.common.VolumePanelPlaces
 import com.svartifoss.snfell.common.panel.PanelColors
 import com.svartifoss.snfell.common.panel.PanelSkins
@@ -145,16 +146,17 @@ fun VolumeScreen(
                 modifier = Modifier.align(Alignment.Center).offset(readout.x.dp, readout.y.dp),
                 size = if (group) 48.dp else 64.dp)
 
-        // Beside an upright meter a full target would lie over the end of the bar, which is dragged.
-        val upright = layout == VolumeLayout.VERTICAL_LEFT || layout == VolumeLayout.VERTICAL_RIGHT
-        val target = if (skin == null && upright) 40.dp else 48.dp
+        // A skin's own buttons stand clear of every meter.
+        fun lean(glyph: PanelPlace) =
+                if (skin == null) VolumePanelPlaces.lean(layout.token, glyph) else PanelPlace.MIDDLE
         PanelControl(
                 icon = if (skin == null) commonR.drawable.volume_icon_up_outline else commonR.drawable.action_volume_up,
                 description = stringResource(R.string.action_name_volume_up),
                 place = louder,
                 glyph = VolumePanelPlaces.GLYPH_DP.dp,
                 size = MeterShape.VOLUME_STEP_DP.dp,
-                target = target,
+                target = TOUCH_TARGET_DP.dp,
+                lean = lean(louder),
                 colors = colors,
                 skin = skin,
                 ink = style.glyphInk,
@@ -165,7 +167,8 @@ fun VolumeScreen(
                 place = quieter,
                 glyph = VolumePanelPlaces.GLYPH_DP.dp,
                 size = MeterShape.VOLUME_STEP_DP.dp,
-                target = target,
+                target = TOUCH_TARGET_DP.dp,
+                lean = lean(quieter),
                 colors = colors,
                 skin = skin,
                 ink = style.glyphInk,

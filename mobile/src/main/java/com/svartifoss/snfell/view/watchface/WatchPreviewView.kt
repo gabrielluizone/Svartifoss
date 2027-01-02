@@ -151,7 +151,10 @@ import com.svartifoss.snfell.common.QuickPanelTool
 import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.SeekGlyphs
 import com.svartifoss.snfell.common.SeekMarkerVisibility
+import com.svartifoss.snfell.common.TextArea
+import com.svartifoss.snfell.common.TextAreas
 import com.svartifoss.snfell.common.TextBackdropSpec
+import com.svartifoss.snfell.common.TextGround
 import com.svartifoss.snfell.common.VolumeFx
 import com.svartifoss.snfell.common.VolumePanelPlaces
 import com.svartifoss.snfell.common.SeekPanelPlaces
@@ -505,6 +508,9 @@ class WatchPreviewView @JvmOverloads constructor(
         private val AOD_STYLES_OVER_BLACK =
                 setOf("ribbon", "frame", "carousel", "chat", "split", "note", "artist")
 
+
+        /** The layouts that have a [TextGround]. */
+        private val TEXT_GROUND_FACES = setOf(TransportRow.EXPRESSIVE, TransportRow.MATERIAL)
 
         private val COOKIE_LOBES = FaceGeometry.Expressive.COOKIE_LOBES
         private val COOKIE_SOFTNESS = FaceGeometry.Expressive.COOKIE_SOFTNESS
@@ -3838,14 +3844,21 @@ class WatchPreviewView @JvmOverloads constructor(
                     FaceGeometry.Classic.TEXT_BAND_LEFT, FaceGeometry.Classic.TEXT_BAND_RIGHT,
                     FaceGeometry.Classic.TEXT_BAND_TOP, FaceGeometry.Classic.TEXT_BAND_BOTTOM))
 
-    /** The band the title sits on, matching the watch's `titleBand`. */
-    private fun titleBand(): BackdropBand? = sampleBackdropBand(0.10f, 0.90f, 0.54f, 0.70f)
+    /** What is behind the title, where the watch measures it too. */
+    private fun titleBand(): BackdropBand? = sampleBackdropBand(TextAreas.title(face))
 
-    /**
-     * What is behind the artist line. Same band as the watch's `artistBand` (10%-90% wide,
-     * 68%-84% down) so the preview predicts the same correction the watch will apply.
-     */
-    private fun artistBand(): BackdropBand? = sampleBackdropBand(0.10f, 0.90f, 0.68f, 0.84f)
+    /** What is behind the artist line, so that the preview predicts the watch's own correction. */
+    private fun artistBand(): BackdropBand? = sampleBackdropBand(TextAreas.artist(face))
+
+    private fun sampleBackdropBand(area: TextArea): BackdropBand? =
+            sampleBackdropBand(area.left, area.right, area.top, area.bottom)
+
+    /** What is behind the text of Expressive and Material, as the watch's `textGround` has it. */
+    private fun textGround() = TextGround(
+            title = if (titleBackdropSpec.isNone && titleOutlineSpec.isNone) titleBand() else null,
+            artist = if (artistAdaptiveContrast && artistBackdropSpec.isNone) artistBand() else null,
+            time = sampleBackdropBand(TextAreas.TIME),
+            controls = sampleBackdropBand(TextAreas.CONTROLS))
 
     /** The strip the top-centre clock sits on, matching the watch's `clockBand`. */
     private fun clockBand(): BackdropBand? = sampleBackdropBand(0.35f, 0.65f, 0.02f, 0.15f)
@@ -13277,7 +13290,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 canvas, timeText(), geometry.cx,
                 geometry.cy + dp(TitleBand.transportTimeOffsetDp(
                         minOf(deviceWidthDp, deviceHeightDp), chromeTop)),
-                dp(FaceGeometry.CuratedText.TRANSPORT_TIME_SP), 0xB3FFFFFF.toInt(), fontRegular,
+                dp(FaceGeometry.CuratedText.TRANSPORT_TIME_SP), textGround().timeInk(.70f), fontRegular,
                 align = Paint.Align.CENTER, anchor = TimeAnchor.CENTER)
     }
 
@@ -13517,7 +13530,8 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         iconDst.set(cx - iconSize / 2f, cy - iconSize / 2f,
                 cx + iconSize / 2f, cy + iconSize / 2f)
-        bitmapPaint.colorFilter = paint.surface.iconColor(icon.tintable, icon.ink)?.let {
+        val cover = if (face in TEXT_GROUND_FACES) sampleBackdropBand(TextAreas.MINI_BUTTONS) else null
+        bitmapPaint.colorFilter = paint.surface.iconColor(icon.tintable, icon.ink, behind = cover)?.let {
             android.graphics.PorterDuffColorFilter(it, android.graphics.PorterDuff.Mode.SRC_IN)
         }
         bitmapPaint.alpha = ((screenThemeSpec().iconAlpha.takeIf { it > 0f } ?: 1f) * 255)
@@ -13911,9 +13925,14 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     /** What the playback buttons of [layout] are painted with, as on the watch. */
-    private fun transportColors(layout: String) = TransportColors.of(layout, transportStyle, albumAccent(),
-            listOf(albumSecondaryAccent(), albumTertiaryAccent()),
-            resolveTint(progressMode, progressCustom, progressDesaturated))
+    private fun transportColors(layout: String): TransportColors {
+        val colors = TransportColors.of(layout, transportStyle, albumAccent(),
+                listOf(albumSecondaryAccent(), albumTertiaryAccent()),
+                resolveTint(progressMode, progressCustom, progressDesaturated))
+        // As the watch's `rowColors`. Glass has an ink of its own.
+        val glazed = TransportRow.sheet(layout, transportStyle) ?: TransportRow.glass(layout, transportStyle)
+        return if (glazed == null && layout in TEXT_GROUND_FACES) textGround().row(colors) else colors
+    }
 
     /** A button rounded by half its shorter side. A colour of 0 paints nothing. */
     private fun drawRoundButton(
@@ -14466,6 +14485,7 @@ class WatchPreviewView @JvmOverloads constructor(
             glyphDp: Float,
             artistAlpha: Int
     ) {
+        val ground = textGround()
         val cx = geometry.cx
         val screenTop = geometry.cy - geometry.radius
         val artistShown = !isPlayingShown() || showTrackArtist
@@ -14494,15 +14514,16 @@ class WatchPreviewView @JvmOverloads constructor(
             val heightDp = (titleHeight + gap + artistHeight) / geometry.dpScale
             val top = screenTop + dp(layout.top(heightDp))
             if (title != null) {
-                drawTitlePlan(canvas, title, cx, baselineUnder(top), width, titleAlpha(Color.WHITE))
+                drawTitlePlan(canvas, title, cx, baselineUnder(top), width, titleAlpha(ground.titleInk))
             }
             if (artistShown) {
                 artistLineHeight(dp(artistSp))
+                val ink = if (isPlayingShown()) artistTextColor() else ground.titleInk
                 drawArtistLine(canvas,
                         if (isPlayingShown()) displayArtist() else context.getString(R.string.preview_playback_stopped),
                         cx, baselineUnder(top + titleHeight + gap, artistHeight), width,
-                        ColorUtils.setAlphaComponent(
-                                if (isPlayingShown()) artistTextColor() else Color.WHITE, artistAlpha),
+                        ColorUtils.setAlphaComponent(ink,
+                                (ground.artistAlpha(ink, artistAlpha / 255f) * 255f).roundToInt()),
                         dp(artistSp), sourceGlyph = true, glyphSize = dp(glyphDp))
             }
         }
@@ -14568,11 +14589,12 @@ class WatchPreviewView @JvmOverloads constructor(
         strokePaint.style = Paint.Style.STROKE
         strokePaint.strokeWidth = stroke
         strokePaint.strokeCap = Paint.Cap.ROUND
+        val ground = textGround()
         FaceGeometry.Expressive.ringArcs(progressFraction()) { from, to, played ->
             strokePaint.color = when {
-                !played -> if (sheet == null) 0x4DFFFFFF else colors.ringRest
+                !played -> if (sheet == null) ground.ringRest(.30f) else colors.ringRest
                 sheet != null -> colors.ring
-                else -> resolveTint(progressMode, progressCustom, progressDesaturated)
+                else -> ground.ring(resolveTint(progressMode, progressCustom, progressDesaturated))
             }
             canvas.drawPath(contourPath(cx, cy, ringRadius, ringModulation, from, to), strokePaint)
         }
@@ -17561,10 +17583,11 @@ class WatchPreviewView @JvmOverloads constructor(
         strokePaint.style = Paint.Style.STROKE
         strokePaint.strokeWidth = stroke
         strokePaint.strokeCap = Paint.Cap.ROUND
-        strokePaint.color = if (sheet == null) 0x2DFFFFFF else colors.ringRest
+        val ground = textGround()
+        strokePaint.color = if (sheet == null) ground.ringRest(.18f) else colors.ringRest
         canvas.drawArc(ring, -90f, 360f, false, strokePaint)
         strokePaint.color = if (sheet != null) colors.ring
-                else resolveTint(progressMode, progressCustom, progressDesaturated)
+                else ground.ring(resolveTint(progressMode, progressCustom, progressDesaturated))
         canvas.drawArc(ring, -90f, progressFraction() * 360f, false, strokePaint)
 
         drawPlayMark(canvas, playing, cx + if (playing) 0f else dp(1f), cy,

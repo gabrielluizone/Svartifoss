@@ -1,0 +1,56 @@
+# Material e Expressive ao lado do guia do Google
+
+Comparação de 02/01/2027 com o guia de design do Google para Wear OS (layout adaptável, controles de mídia, cor e tipografia) e com a orientação de qualidade para apps de relógio. Medida no app de verdade em telas de 192, 225 e 240 dp, com capa escura, capa clara e sem capa. O TicWatch Pro 5 tem 233 dp, então vale para ele a coluna de tela grande.
+
+"Dp" é a medida do Android: 48 dp são uns 7 mm no relógio, o tamanho mínimo que o Google pede para um alvo de toque.
+
+## O que foi corrigido
+
+| O guia pede | Como estava | Como ficou |
+| --- | --- | --- |
+| Alvo de toque de 48 dp | Velocidade, na tela de progresso: 40 x 20, e errar por pouco pausava a música | 48 x 48, ou o que cabe ao lado dos vizinhos em 192 dp |
+| O mesmo | Saltos de 5 e 30 segundos: 42 em qualquer relógio | 48 a partir de 225 dp, 42 a 44 em 192 dp |
+| O mesmo | Volume com a barra em pé: 40 | 48, sem cobrir a barra |
+| Contraste de 4,5 para 1 em texto pequeno | Artista no Material: 3,5 com capa escura e 3,9 sem capa | Perde transparência até chegar a 4,5 |
+| O mesmo | No Expressive, no Material, no Glance e no KitKat, a cor do artista era medida na parte de baixo da capa, e o texto fica em cima | Medida onde o texto está |
+| O mesmo | Título, tempo e botões brancos sobre capa quase branca sem escurecimento | Pretos só nesse caso |
+
+O relógio no alto da tela fica na cor que cada tema escolheu. Em White ele some numa capa dessas, e Dynamic resolve.
+
+## O que já estava certo
+
+| O guia pede | No app |
+| --- | --- |
+| Anterior e próximo de 42 x 47 (pequeno) e 49 x 60 (grande) | 42 x 50 e 48 x 58 no Expressive |
+| Anel de 64 e 80 em volta do play | 62 e 78 no Expressive |
+| Controles maiores a partir de 225 dp | Expressive, desde sempre no mesmo ponto |
+| Cores tiradas da capa em todas as telas | Player, fila, menu, painel rápido, volume e saída de áudio |
+| Coroa muda o volume, com o indicador na lateral | Igual |
+| Botões de baixo com 48 dp ou mais | Mini botões, em qualquer tamanho |
+| Fonte que não corta com a letra do sistema aumentada | Conferido em 1,24 |
+| Fila, menu e listas usando a largura toda | Conferido em 227 dp |
+
+## O que é escolha do Snafell
+
+Mudam um visual aprovado, então só entram com a escolha dele. As imagens estão na conversa.
+
+1. **Letras maiores no Expressive.** Título de 16 para 18 e artista de 11 para 13, como no Material. O guia pede 18 e 15.
+2. **Play maior no Expressive.** De 48 para 54 em relógio pequeno e de 62 para 69 em grande, dentro de um anel quase igual. O guia pede 54 e 70.
+3. **Controles maiores no Material em tela grande.** Anel de 70 para 80 e ícones 20% maiores, a partir de 225 dp. O guia pede 80.
+4. **Saída de áudio na tela de volume.** O nome do fone ou da caixa embaixo da porcentagem, com um toque para trocar.
+
+As três primeiras mudam o desenho do layout para todo mundo, inclusive em temas salvos, a não ser que entrem como uma opção a mais. A recomendação é entrar como opção, com o desenho de hoje de fábrica.
+
+## O que não seguir, e por quê
+
+- **No máximo dois botões embaixo no relógio pequeno.** Quem usa escolhe quantos quer, e os três cabem com 48 dp.
+- **Botão de mais opções sempre à vista.** Os gestos são a ideia do app, e ele os ensina.
+- **Roboto Flex em tudo.** A fonte é escolha de cada tema, e Roboto Flex está na lista.
+- **Tudo cinza quando não há capa.** O app usa a cor do tema.
+- **Os mesmos tamanhos nos layouts com identidade própria.** O guia vale para Expressive e Material, e não para os outros.
+
+## Para quando houver um relógio mais novo
+
+- **Cores do mostrador quando não há capa**: Wear OS 6 ou mais novo.
+- **Pinça dupla do próprio sistema** (Wear OS 7, Compose 1.7, ainda em teste): o app já tem a dele.
+- **Trocar a saída de áudio pelo seletor do sistema**: Wear OS 7.

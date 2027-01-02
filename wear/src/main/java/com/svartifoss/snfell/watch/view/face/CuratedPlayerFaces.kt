@@ -44,6 +44,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -82,6 +83,7 @@ import com.svartifoss.snfell.common.CenterTouchSize
 import com.svartifoss.snfell.common.PaletteTransforms
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.Text
+import com.svartifoss.snfell.common.TextGround
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.TextBlockPosition
 import com.svartifoss.snfell.common.TransportColors
@@ -1788,8 +1790,10 @@ internal fun artistOrStatus(state: NowPlayingFaceState): String =
         if (state.playing) state.artist else stringResource(R.string.playback_stopped)
 
 /** Album tint belongs to real metadata; operational stopped/status copy remains neutral white. */
-internal fun artistOrStatusColor(state: NowPlayingFaceState, alpha: Float): Color =
-        (if (state.playing) Color(state.artistColor) else Color.White).copy(alpha = alpha)
+internal fun artistOrStatusColor(state: NowPlayingFaceState, alpha: Float): Color {
+    val ink = if (state.playing) Color(state.artistColor) else state.titleInk
+    return ink.copy(alpha = state.textGround?.artistAlpha(ink.toArgb(), alpha) ?: alpha)
+}
 
 /** Keeps either remaining metadata line centred in the vertical slot previously shared by two
  * lines. With both lines hidden, the face-specific hero moves to the geometric centre instead. */
@@ -2117,7 +2121,7 @@ private fun BoxScope.MaterialComposition(
                     mode = state.titleTextMode,
                     state = text,
                     typography = text.titleTypography,
-                    color = titleTextColor(state, Color.White),
+                    color = titleTextColor(state, state.titleInk),
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = state.titleFont,
@@ -2148,8 +2152,9 @@ private fun BoxScope.MaterialComposition(
     }
 
     val discSize = screen * FaceGeometry.Material.DISC
-    val colors = state.transportColors(TransportRow.MATERIAL)
+    val colors = state.rowColors(TransportRow.MATERIAL)
     val own = sheet == null && state.transportStyle !in TransportColors.styles
+    val ground = state.textGround ?: TextGround()
     val glass = TransportRow.glass(TransportRow.MATERIAL, state.transportStyle)?.takeIf { shown }
     val glassTints = remember(glass, state.accentColor) {
         glass?.let { GlassRowTints(it.tone, state.accentColor) }
@@ -2206,7 +2211,8 @@ private fun BoxScope.MaterialComposition(
                 // ring on Expressive, so it remains present independently of the optional extra
                 // progress indicators used by the other curated layouts.
                 drawArc(
-                        color = if (sheet == null) Color.White.copy(alpha = 0.18f) else Color(colors.ringRest),
+                        color = if (sheet != null) Color(colors.ringRest)
+                                else Color(ground.ringRest(.18f)),
                         startAngle = -90f,
                         sweepAngle = 360f,
                         useCenter = false,
@@ -2215,7 +2221,7 @@ private fun BoxScope.MaterialComposition(
                         style = Stroke(width = stroke)
                 )
                 drawArc(
-                        color = Color(if (sheet == null) state.progressColor else colors.ring),
+                        color = Color(if (sheet == null) ground.ring(state.progressColor) else colors.ring),
                         startAngle = -90f,
                         sweepAngle = progress() * 360f,
                         useCenter = false,
@@ -2271,7 +2277,7 @@ private fun BoxScope.MaterialComposition(
         TrackTimeText(
                 text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH),
                 state = state,
-                color = Color.White.copy(alpha = .70f),
+                color = state.timeInk(.70f),
                 fontSize = FaceGeometry.CuratedText.TRANSPORT_TIME_SP.sp,
                 fontFamily = GoogleSansFamily,
                 textAlign = TextAlign.Center,
