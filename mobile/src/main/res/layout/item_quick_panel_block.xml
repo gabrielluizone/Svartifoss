@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- One block of the quick panel in the editor's list. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.svartifoss.snfell.view.IconRow xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -14,17 +14,17 @@
 
     <ImageView
         android:id="@+id/block_icon"
-        android:layout_width="44dp"
-        android:layout_height="44dp"
+        android:layout_width="@dimen/list_disc_size"
+        android:layout_height="@dimen/list_disc_size"
         android:layout_gravity="center_vertical"
         android:layout_marginTop="10dp"
         android:layout_marginBottom="10dp"
         android:background="@drawable/circle_icon_bg"
         android:contentDescription="@null"
-        android:padding="10dp"
+        android:padding="@dimen/list_disc_inset"
         tools:src="@drawable/action_volume_up" />
 
-    <LinearLayout
+    <com.svartifoss.snfell.view.CenteredTextBlock
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:layout_gravity="center_vertical"
@@ -71,7 +71,7 @@
             android:visibility="gone"
             tools:visibility="visible" />
 
-    </LinearLayout>
+    </com.svartifoss.snfell.view.CenteredTextBlock>
 
     <ImageView
         android:layout_width="40dp"
@@ -83,4 +83,4 @@
         android:tint="@color/svtfs_text_secondary"
         tools:ignore="UseAppTint" />
 
-</LinearLayout>
+</com.svartifoss.snfell.view.IconRow>

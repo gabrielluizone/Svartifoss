@@ -11,7 +11,8 @@ Para compilar no notebook: uma compilação por vez, com as outras sessões e co
 Nada aqui começa sem a resposta dele.
 
 - **Cabeçalho de Notifications e da busca dos Ajustes**, encontrado na revisão de 01/01. O de Watch themes já ficou alinhado com o de Community themes.
-- **Deslocar a imagem do always-on contra marcas na tela.** O sistema já faz isso nos relógios que precisam, e o Google pede que os apps não façam. O app ainda desloca a sua.
+- **Deslocar a imagem do always-on contra marcas na tela.** O sistema já faz isso nos relógios que precisam, e o Google pede que os apps não façam. O app ainda desloca a sua. Recomendação: deixar para o sistema.
+- **Seis melhorias do always-on**, com imagens já mostradas a ele: botões de tocar em todos os estilos; título mais claro nos layouts desenhados (50% para 65%); trilho na barra de progresso dos que mostram só o trecho ouvido; Verse com título e artista no lugar do verso, que lá muda uma vez por minuto; sinal de música pausada; data e bateria junto da hora.
 - **Material dos blocos do Bento** (cinza liso, translúcido, vidro ou fundo desfocado), etapa 3 de [shared-pieces-handoff.md](shared-pieces-handoff.md). Primeiro uma imagem com as opções numeradas.
 - **Quatro propostas do guia do Google** para Expressive, Material e a tela de volume, em [guia-google-wear.md](guia-google-wear.md). As imagens foram para a conversa.
 - **Opções que a prévia não consegue mostrar**, em [preview-honesty](preview-honesty/README.md): esconder, explicar ou deixar como estão. A principal: Show Up Next pill não faz nada enquanto os mini botões aparecem.
@@ -32,6 +33,16 @@ Passou nos testes e, quando dava, foi olhado em imagem, mas ninguém viu em um a
 - [ ] Ajustes → Apps → Commands with the phone locked mostra o relógio pareado, liga e desliga;
 - [ ] com ele ligado e o celular parado e bloqueado por um bom tempo, uma ação do menu do relógio funciona.
 
+**Always-on** (Watch → Always-on)
+
+- [ ] Wear OS 6 ou mais novo: com a tela escurecida, o primeiro toque em anterior, play, próxima, Up Next e num mini botão faz o que o botão diz, e um toque ao lado só acende o relógio;
+- [ ] Wear OS 6 ou mais novo: o toque na hora em que o pulso sobe acerta o botão que estava na tela escurecida;
+- [ ] Wear OS 5 e 5.1: no Automatic o toque só acende; com Works the buttons, o mesmo toque também aperta o botão;
+- [ ] Wear OS 4 ou mais antigo: Tap on the dimmed screen aparece apagado e diz que precisa do Wear OS 5;
+- [ ] qualquer versão: os mini botões aparecem em contorno, não pulam de lugar quando o pulso sobe ou desce e cabem na tela, no Expressive, no Classic, no Chat e num layout desenhado;
+- [ ] qualquer versão: um tema com o always-on de outro layout, e um com o de Verse, que pede a letra só para essa tela;
+- [ ] qualquer versão: bateria de uma noite com e sem os mini botões.
+
 **Relógio**
 
 - [ ] o ícone de curtir do próprio player, num app que não diz se a música está curtida;
@@ -42,6 +53,7 @@ Passou nos testes e, quando dava, foi olhado em imagem, mas ninguém viu em um a
 - [ ] tela de volume com a barra em pé: aumentar e diminuir com o dedo, sem arrastar a barra;
 - [ ] Expressive e Material sobre uma capa quase branca sem escurecimento: título e tempo em preto;
 - [ ] transição das cores ao trocar de música;
+- [ ] Instant, ao trocar de música: a foto de cima sai inteira e sem engasgo, a de baixo fica, voltar traz a foto de volta, e várias trocas seguidas não deixam foto parada;
 - [ ] tela de um atalho (playlist): pílulas, botões e profundidade;
 - [ ] imagens do painel rápido com capa quadrada, redonda e outras formas;
 - [ ] botões selecionados escuros no painel rápido;

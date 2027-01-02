@@ -15,7 +15,7 @@ import kotlin.math.sin
 /**
  * An instant photo lying on a table, with the next song's under it. The photo develops in the first
  * seconds of the song, and the title is written by hand on its margin. With the next song the photo
- * is pulled away and the one under it is on top, which no two in a row lie the same way, see [SceneDeal].
+ * is pulled away and the one under it is the one on top. No two in a row lie the same way, see [SceneDeal].
  */
 internal object InstantScene : Scene() {
     private const val CARD_Y = 104f
@@ -152,21 +152,18 @@ internal object InstantScene : Scene() {
         else -> now.pace(PHOTO)
     }
 
-    override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) {
+    override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) = pen.turned(turnOf(now), CENTER, CENTER_Y) {
         val canvas = pen.canvas
-        canvas.save()
-        canvas.rotate(turnOf(now), CENTER, CENTER_Y)
         canvas.drawRect(CENTER - WIDE / 2f, CENTER_Y - TALL / 2f, CENTER + WIDE / 2f, CENTER_Y + TALL / 2f,
                 pen.stroke(now.ink(.45f), 1f))
         val top = CENTER_Y - TALL / 2f + EDGE
         canvas.drawRect(CENTER - PHOTO / 2f, top, CENTER + PHOTO / 2f, top + PHOTO, pen.stroke(now.ink(.2f), 1f))
         now.clock?.let {
-            pen.text(it, CENTER, top + PHOTO / 2f + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.88f))
+            pen.clock(it, CENTER, top + PHOTO / 2f + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.88f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, top + PHOTO + 22f, Lettering(SceneFont(now.titleFamily), 15f), now.ink(.6f),
                     WIDE - 14f, min = 12f)
         }
-        canvas.restore()
     }
 }

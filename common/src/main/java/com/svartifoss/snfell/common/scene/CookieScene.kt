@@ -227,7 +227,7 @@ internal object CookieScene : Scene() {
             canvas.restore()
         }
         now.clock?.let {
-            pen.text(it, CENTER, 122f, Lettering(SceneFont(now.clockFamily, 300), 48f), now.ink(.92f))
+            pen.clock(it, CENTER, 122f, Lettering(SceneFont(now.clockFamily, 300), 48f), now.ink(.92f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 148f, Lettering(SceneFont(now.titleFamily), 14f), now.ink(.66f), 150f)

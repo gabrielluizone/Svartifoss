@@ -381,7 +381,7 @@
 
         <!-- Kept in step with the portrait layout: the quick actions panel is the one input
              surface configured from the Actions tab, so both orientations need the pointer. -->
-        <LinearLayout
+        <com.svartifoss.snfell.view.IconRow
             android:id="@+id/quick_panel_link"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
@@ -411,7 +411,7 @@
                 android:src="@drawable/ic_quick_actions"
                 android:tint="@color/svtfs_accent" />
 
-            <LinearLayout
+            <com.svartifoss.snfell.view.CenteredTextBlock
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -433,8 +433,8 @@
                     android:text="@string/quick_panel_link_summary"
                     android:textColor="@color/svtfs_pref_summary"
                     android:textSize="12sp" />
-            </LinearLayout>
-        </LinearLayout>
+            </com.svartifoss.snfell.view.CenteredTextBlock>
+        </com.svartifoss.snfell.view.IconRow>
 
         <com.svartifoss.snfell.view.CenteredLabel
             android:id="@+id/restore_controls"

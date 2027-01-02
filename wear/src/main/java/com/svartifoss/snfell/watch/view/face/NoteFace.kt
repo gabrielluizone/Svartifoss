@@ -351,12 +351,14 @@ private fun NoteAmbient(state: NowPlayingFaceState) {
                 horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally),
                 verticalArrangement = Arrangement.Center
         ) {
+            val showArtist = state.showArtist && state.artist.isNotEmpty()
+            val showTitle = state.showTitle && state.title.isNotEmpty()
             val text = buildAnnotatedString {
-                if (state.artist.isNotEmpty()) {
+                if (showArtist) {
                     withStyle(SpanStyle(fontWeight = FontWeight.Bold)) { append(state.artist) }
-                    if (state.title.isNotEmpty()) append(": ")
+                    if (showTitle) append(": ")
                 }
-                if (state.title.isNotEmpty()) append(state.title)
+                if (showTitle) append(state.title)
             }
             Text(
                     text = text,

@@ -78,11 +78,10 @@ internal object NeonSignScene : Scene() {
         val canvas = pen.canvas
         if (now.showProgress && !now.isMessage) {
             canvas.drawLine(TUBE_FROM, TUBE_Y, TUBE_TO, TUBE_Y, pen.stroke(now.ink(.2f), 1f, round = true))
-            canvas.drawLine(TUBE_FROM, TUBE_Y, lerp(TUBE_FROM, TUBE_TO, now.heard.coerceIn(0f, 1f)), TUBE_Y,
-                    pen.stroke(now.ink(.7f), 1.6f, round = true))
+            pen.heardLine(TUBE_FROM, TUBE_TO, TUBE_Y, now.heard, now.ink(.7f), 1.6f)
         }
         now.clock?.let {
-            pen.text(it, CENTER, 108f, Lettering(SceneFont(now.clockFamily), 34f), now.ink(.85f))
+            pen.clock(it, CENTER, 108f, Lettering(SceneFont(now.clockFamily), 34f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 148f, Lettering(SceneFont(now.titleFamily), 15f), now.ink(.5f), 160f, min = 12f)

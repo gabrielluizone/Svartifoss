@@ -781,7 +781,6 @@
     <string name="setting_wear_aod_intensity">Aina päällä -näytön kirkkaus</string>
     <string name="setting_wear_aod_intensity_description">Määrittää aina päällä -näytön kirkkauden (20–100%%). Pienempi arvo on himmeämpi ja kuluttaa vähemmän akkua. Nyt <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Toistopainikkeet aina päällä -näytössä</string>
-    <string name="setting_wear_aod_show_transport_description">Näytä ääriviivalliset edellinen/toista/seuraava-painikkeet tuetuissa visuaalisissa aina päällä -tyyleissä. Niitä ei voi napauttaa näytön ollessa himmennetty, mutta napautus herättää kellon siten, että painike on jo sormen alla.</string>
     <string name="setting_wear_aod_show_progress">Edistymisrengas aina päällä -näytössä</string>
     <string name="setting_wear_aod_show_progress_description">Näytä edistymisrengas toistopainikkeen ympärillä ympäristötilassa — sijainti päivittyy siellä vain noin kerran minuutissa</string>
     <string name="setting_wear_aod_show_pills">Seuraavaksi aina päällä -näytössä</string>

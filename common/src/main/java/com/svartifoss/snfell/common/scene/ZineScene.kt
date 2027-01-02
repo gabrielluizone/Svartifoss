@@ -7,7 +7,6 @@ import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
 import com.svartifoss.snfell.common.scene.SceneMath.CENTER
 import com.svartifoss.snfell.common.scene.SceneMath.SIZE
-import com.svartifoss.snfell.common.scene.SceneMath.lerp
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.BLACK
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
 import kotlin.math.sin
@@ -184,16 +183,14 @@ internal object ZineScene : Scene() {
             if (!now.playing || now.isMessage) 0f else now.pace(2f * LINE)
 
     override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) {
-        val canvas = pen.canvas
         now.clock?.let {
-            pen.text(it, CENTER, 98f, Lettering(SceneFont(now.clockFamily), 32f), now.ink(.85f))
+            pen.clock(it, CENTER, 98f, Lettering(SceneFont(now.clockFamily), 32f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title.uppercase(), CENTER, 150f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 150f, min = 12f)
         }
         if (now.showProgress && !now.isMessage) {
-            canvas.drawLine(CENTER - LINE, 170f, lerp(CENTER - LINE, CENTER + LINE, now.heard.coerceIn(0f, 1f)), 170f,
-                    pen.stroke(now.ink(.5f), 1.4f, round = true))
+            pen.heardLine(CENTER - LINE, CENTER + LINE, 170f, now.heard, now.ink(.5f), 1.4f)
         }
     }
 }

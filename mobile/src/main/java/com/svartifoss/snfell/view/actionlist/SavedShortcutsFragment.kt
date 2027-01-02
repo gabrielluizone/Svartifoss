@@ -528,7 +528,7 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
     /** Resets a recycled source-icon view from the full-bleed thumbnail presentation back to the
      *  padded, centered glyph/app-icon look. */
     private fun restoreGlyphSlot(view: ImageView) {
-        val pad = (10 * resources.displayMetrics.density).toInt()
+        val pad = resources.getDimensionPixelSize(R.dimen.list_disc_inset)
         view.setPadding(pad, pad, pad, pad)
         view.scaleType = ImageView.ScaleType.FIT_CENTER
     }

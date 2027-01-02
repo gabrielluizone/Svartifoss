@@ -36,9 +36,11 @@ jobs:
             tasks: ":wear:testGithubDebugUnitTest :wear:testPlayDebugUnitTest"
           - name: Shared
             tasks: ":common:testDebugUnitTest"
-          # Draws the watch's windows over dark, pale and mixed covers and measures that they read.
-          - name: Watch windows
-            tasks: ":wear:testGithubDebugUnitTest -Pscreenshots --tests *WindowContrastScreenshotTest"
+          # Draws the watch's windows over dark, pale and mixed covers and measures that they read,
+          # and the phone's lists, and measures that no icon stands above the title beside it. One
+          # job, so the large Robolectric jars are fetched once.
+          - name: Watch windows, phone lists
+            tasks: ":wear:testGithubDebugUnitTest --tests *WindowContrastScreenshotTest :mobile:testGithubDebugUnitTest --tests *ListRowsScreenshotTest -Pscreenshots"
 
     steps:
       - name: Check out, with wearutils

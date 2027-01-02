@@ -16,7 +16,7 @@ import kotlin.math.abs
  * The whole touch is kept back here, from the finger landing to the finger leaving, because the
  * always-on screen ends somewhere in the middle of it and the rest would reach a control the finger
  * never aimed at. A short, still touch is reported as [Verdict.TAP], and the screen decides whether
- * that tap counts (`MiscPreferences.WEAR_AOD_TOUCH`). Everything else only wakes the watch.
+ * that tap counts (`MiscPreferences.WEAR_AOD_TAP`). Everything else only wakes the watch.
  *
  * The rules are pure apart from the event codes, so they can be tested without a watch.
  */

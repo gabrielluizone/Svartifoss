@@ -310,7 +310,8 @@ private fun BoxScope.FrameProgress(state: NowPlayingFaceState) {
 private fun FrameAmbient(state: NowPlayingFaceState) {
     val tint = Color(state.ambientTint)
     val intensity = state.ambientIntensity.coerceIn(.2f, 1f)
-    BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)
+            .ambientRoom(state, "frame")) {
         val screen = maxWidth
         Canvas(Modifier.fillMaxSize()) {
             val cardLeft = size.width * FaceGeometry.Frame.CARD_INSET_FRACTION
@@ -375,7 +376,8 @@ private fun FrameAmbient(state: NowPlayingFaceState) {
                         fontFamily = state.titleFont,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 16.sp,
-                        maxLines = 2,
+                        // The window under it begins where a second line would be.
+                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Start,
                         modifier = Modifier

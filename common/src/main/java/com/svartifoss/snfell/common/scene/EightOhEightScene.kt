@@ -132,7 +132,7 @@ internal object EightOhEightScene : Scene() {
                     360f * now.heard.coerceIn(.01f, 1f), false, pen.stroke(now.ink(.55f), 1.6f, round = true))
         }
         now.clock?.let {
-            pen.text(it, CENTER, CONE_Y + 10f, Lettering(SceneFont(now.clockFamily), 26f), now.ink(.85f))
+            pen.clock(it, CENTER, CONE_Y + 10f, Lettering(SceneFont(now.clockFamily), 26f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 180f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 150f, min = 12f)

@@ -178,14 +178,15 @@ internal object LamplightScene : Scene() {
         canvas.rotate(TILT, SLEEVE_X, SLEEVE_Y)
         canvas.drawRect(SLEEVE_X - SLEEVE / 2f, SLEEVE_Y - SLEEVE / 2f, SLEEVE_X + SLEEVE / 2f, SLEEVE_Y + SLEEVE / 2f,
                 pen.stroke(now.ink(.16f), 1f))
-        // The clock is written on the sleeve, and the title under it on nothing.
-        now.clock?.let {
-            pen.text(it, SLEEVE_X, SLEEVE_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
-        }
         canvas.restore()
         if (now.showProgress && !now.isMessage) {
-            canvas.drawLine(lineLeft, LINE_Y, lerp(lineLeft, lineRight, now.heard.coerceIn(0f, 1f)), LINE_Y,
-                    pen.stroke(now.ink(.5f), 1.2f, round = true))
+            pen.heardLine(lineLeft, lineRight, LINE_Y, now.heard, now.ink(.5f), 1.2f)
+        }
+        // The clock is written on the sleeve, and the title under it on nothing.
+        now.clock?.let {
+            pen.turned(TILT, SLEEVE_X, SLEEVE_Y) {
+                pen.clock(it, SLEEVE_X, SLEEVE_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
+            }
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 160f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 124f, min = 12f)

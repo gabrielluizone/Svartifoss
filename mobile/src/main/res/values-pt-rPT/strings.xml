@@ -855,7 +855,6 @@
     <string name="setting_wear_aod_intensity">Brilho sempre visível</string>
     <string name="setting_wear_aod_intensity_description">Quão brilhante o ecrã sempre visível é renderizado (20–100%%). Mais baixo é mais esbatido e usa menos bateria. Atualmente <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Botões de transporte no ecrã sempre visível</string>
-    <string name="setting_wear_aod_show_transport_description">Mostra os botões contornados anterior/reproduzir/seguinte nos estilos sempre visíveis suportados. Não podem ser tocados enquanto o ecrã está esbatido, mas um toque acorda o relógio com o botão já debaixo do teu dedo.</string>
     <string name="setting_wear_aod_show_progress">Anel de progresso no ecrã sempre visível</string>
     <string name="setting_wear_aod_show_progress_description">Mostra o anel de progresso à volta do botão de reprodução no modo ambiente — a posição só se atualiza cerca de uma vez por minuto aí</string>
     <string name="setting_wear_aod_show_pills">A seguir no ecrã sempre visível</string>

@@ -164,7 +164,7 @@ internal object AcousticScene : Scene() {
                     360f * now.heard, false, pen.stroke(now.ink(.7f), 1.3f))
         }
         now.clock?.let {
-            pen.text(it, CENTER, 95f, Lettering(SceneFont(now.clockFamily), 23f), now.ink(.92f))
+            pen.clock(it, CENTER, 95f, Lettering(SceneFont(now.clockFamily), 23f), now.ink(.92f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 119f, Lettering(SceneFont(now.titleFamily, 500), 16f), now.ink(.7f), 150f)

@@ -781,7 +781,6 @@
     <string name="setting_wear_aod_intensity">Яркост на винаги включения дисплей</string>
     <string name="setting_wear_aod_intensity_description">Определя яркостта на винаги включения дисплей (20–100%%). По-ниската стойност е по-тъмна и използва по-малко батерия. В момента <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Бутони за управление на винаги включения дисплей</string>
-    <string name="setting_wear_aod_show_transport_description">Показва контурните бутони предишен/възпроизвеждане/следващ в поддържаните визуални стилове на винаги включения дисплей. Не могат да се натискат, докато екранът е затъмнен, но докосване събужда часовника с бутона вече под пръста ви.</string>
     <string name="setting_wear_aod_show_progress">Пръстен за напредък на винаги включения дисплей</string>
     <string name="setting_wear_aod_show_progress_description">Показва пръстена за напредък около бутона за възпроизвеждане в амбиентен режим — позицията там се обновява само приблизително веднъж в минута</string>
     <string name="setting_wear_aod_show_pills">Следва на винаги включения дисплей</string>

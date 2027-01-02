@@ -165,7 +165,7 @@ internal object PorteiraScene : Scene() {
             canvas.drawCircle(CENTER, y, SUN, pen.stroke(now.ink(.2f), 1f))
         }
         now.clock?.let {
-            pen.text(it, CENTER, 92f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
+            pen.clock(it, CENTER, 92f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 172f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 150f, min = 12f)

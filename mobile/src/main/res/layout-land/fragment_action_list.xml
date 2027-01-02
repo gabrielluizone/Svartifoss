@@ -17,7 +17,7 @@
             android:layout_height="wrap_content"
             android:orientation="vertical">
 
-            <LinearLayout
+            <com.svartifoss.snfell.view.IconRow
                 android:id="@+id/quick_panel_row"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -73,7 +73,7 @@
                     android:src="@drawable/ic_chevron_right"
                     android:tint="@color/svtfs_text_secondary"
                     tools:ignore="UseAppTint" />
-            </LinearLayout>
+            </com.svartifoss.snfell.view.IconRow>
 
             <View
                 android:layout_width="match_parent"

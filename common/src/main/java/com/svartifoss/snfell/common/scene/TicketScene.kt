@@ -188,7 +188,7 @@ internal object TicketScene : Scene() {
         }
         canvas.restore()
         now.clock?.let {
-            pen.text(it, CENTER, 66f, Lettering(SceneFont(now.clockFamily), 42f, 1f), now.ink(.9f))
+            pen.clock(it, CENTER, 66f, Lettering(SceneFont(now.clockFamily), 42f, 1f), now.ink(.9f))
         }
     }
 }

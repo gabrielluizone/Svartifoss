@@ -147,7 +147,7 @@ internal object KeysScene : Scene() {
                     false, pen.stroke(now.ink(.55f), 1.2f))
         }
         now.clock?.let {
-            pen.text(it, CENTER, 84f, Lettering(SceneFont(now.clockFamily), 32f), now.ink(.85f))
+            pen.clock(it, CENTER, 84f, Lettering(SceneFont(now.clockFamily), 32f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 130f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.5f), 140f, min = 12f)

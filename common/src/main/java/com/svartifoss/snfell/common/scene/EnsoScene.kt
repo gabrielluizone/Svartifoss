@@ -147,7 +147,7 @@ internal object EnsoScene : Scene() {
                     SPAN * now.heard.coerceIn(.01f, 1f), false, pen.stroke(now.ink(.6f), 1.4f, round = true))
         }
         now.clock?.let {
-            pen.text(it, CENTER, CIRCLE_Y + 12f, Lettering(SceneFont(now.clockFamily), 38f), now.ink(.9f))
+            pen.clock(it, CENTER, CIRCLE_Y + 12f, Lettering(SceneFont(now.clockFamily), 38f), now.ink(.9f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 190f, Lettering(SceneFont(now.titleFamily), 14f), now.ink(.55f), 150f, min = 12f)

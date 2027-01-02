@@ -17,6 +17,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -25,6 +26,7 @@ import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.wrapContentSize
@@ -61,7 +63,10 @@ import androidx.compose.ui.graphics.toArgb
 import androidx.wear.compose.material3.Icon
 import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.ColorMatrix
 import com.svartifoss.snfell.common.AdaptiveTextContrast
+import com.svartifoss.snfell.common.AmbientGeometry
+import com.svartifoss.snfell.common.AodMiniButtons
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.MiniButtonSurfaces
@@ -73,6 +78,7 @@ import com.svartifoss.snfell.watch.view.compose.moonShadow
 import com.svartifoss.snfell.watch.view.glass.glass
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.R
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.stringResource
 import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.view.compose.FaceClock
@@ -601,16 +607,7 @@ private fun ChatActionRow(
     // One circle per configured mini button; the face's own pair only when there are none.
     val count = if (buttons.isEmpty()) 2 else buttons.size
     val gap = screen * ACTION_GAP_FRACTION
-    // The designed diameter is kept whenever the count leaves room for it and only shrinks when a
-    // third circle needs the space, so adding a button re-fits the row instead of overflowing it
-    // into the bezel.
-    val available = screen * (1f - SIDE_PADDING_FRACTION * 2f)
-    val diameter = minOf(
-            (screen * ACTION_DIAMETER_FRACTION).coerceIn(
-                    FaceGeometry.Chat.ACTION_MIN_DESIGNED_DIAMETER_DP.dp,
-                    FaceGeometry.Chat.ACTION_MAX_DESIGNED_DIAMETER_DP.dp),
-            (available - gap * (count - 1)) / count
-    ).coerceAtLeast(MIN_ACTION_DIAMETER)
+    val diameter = actionDiameter(screen, count)
     // The circle can shrink below a comfortable finger, but what it answers to cannot: the touch
     // area keeps 48 dp and takes the extra out of the gap, so the circles sit where they did.
     val touch = maxOf(diameter, MIN_TOUCH_TARGET)
@@ -676,6 +673,18 @@ private fun ChatActionRow(
         }
     }
 }
+
+/**
+ * The designed diameter is kept whenever the count leaves room for it and only shrinks when a third
+ * circle needs the space, so adding a button re-fits the row instead of overflowing it into the
+ * bezel.
+ */
+private fun actionDiameter(screen: Dp, count: Int): Dp = minOf(
+        (screen * ACTION_DIAMETER_FRACTION).coerceIn(
+                FaceGeometry.Chat.ACTION_MIN_DESIGNED_DIAMETER_DP.dp,
+                FaceGeometry.Chat.ACTION_MAX_DESIGNED_DIAMETER_DP.dp),
+        (screen * (1f - SIDE_PADDING_FRACTION * 2f) - screen * ACTION_GAP_FRACTION * (count - 1)) / count
+).coerceAtLeast(MIN_ACTION_DIAMETER)
 
 /**
  * One configured mini button drawn as one of this face's circles.
@@ -753,6 +762,52 @@ private fun ActionGlyph(@DrawableRes icon: Int, tint: Color, size: Dp) {
     )
 }
 
+/** The mini buttons where the thread has them, as the always-on screen draws them on every layout:
+ *  an outline on black and the icon in one colour. See [AodMiniButtons]. */
+@Composable
+private fun BoxScope.AmbientActionRow(state: NowPlayingFaceState, screen: Dp) {
+    val buttons = state.miniButtons
+    if (buttons.isEmpty()) return
+    val intensity = state.ambientIntensity.coerceIn(.2f, 1f)
+    val tint = Color(state.ambientTint)
+    val diameter = actionDiameter(screen, buttons.size)
+    val gap = screen * ACTION_GAP_FRACTION
+    val designed = screen * (1f - FaceGeometry.Chat.BOTTOM_PADDING_FRACTION) -
+            maxOf(diameter, MIN_TOUCH_TARGET) / 2f
+    val centre = AmbientGeometry.circleRowCentreDp(screen.value, diameter.value, gap.value, buttons.size,
+            designed.value, LocalConfiguration.current.isScreenRound).dp
+    val outlined = AodMiniButtons.hasOutline(state.miniButtonSurface)
+    Row(
+            modifier = Modifier.align(Alignment.TopCenter).offset(y = centre - diameter / 2f),
+            horizontalArrangement = Arrangement.spacedBy(gap)
+    ) {
+        buttons.forEach { button ->
+            Box(
+                    modifier = Modifier
+                            .ambientControl(AmbientControl.Mini(button.slotCode))
+                            .size(diameter)
+                            .then(if (!outlined) Modifier else Modifier.border(
+                                    AodMiniButtons.OUTLINE_DP.dp,
+                                    tint.copy(alpha = AodMiniButtons.OUTLINE_ALPHA * intensity),
+                                    CircleShape)),
+                    contentAlignment = Alignment.Center
+            ) {
+                button.icon?.let { icon ->
+                    Image(
+                            bitmap = icon,
+                            contentDescription = null,
+                            alpha = AodMiniButtons.ICON_ALPHA * intensity,
+                            colorFilter = if (button.iconTintable) ColorFilter.tint(tint)
+                                    else ColorFilter.colorMatrix(ColorMatrix(
+                                            AodMiniButtons.iconMatrix(state.ambientTint))),
+                            modifier = Modifier.size(diameter * GLYPH_FRACTION)
+                    )
+                }
+            }
+        }
+    }
+}
+
 /**
  * Ambient variant: the thread reduced to one outlined bubble.
  *
@@ -764,6 +819,8 @@ private fun ActionGlyph(@DrawableRes icon: Int, tint: Color, size: Dp) {
 private fun ChatAmbient(state: NowPlayingFaceState) {
     val geo = FaceGeometry.Chat.Ambient
     val tint = Color(state.ambientTint).copy(alpha = state.ambientIntensity.coerceIn(.2f, 1f))
+    val showTitle = state.showTitle && state.title.isNotEmpty()
+    val showArtist = state.showArtist && state.artist.isNotEmpty()
     BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)) {
         val screen = maxWidth
         Column(
@@ -773,7 +830,7 @@ private fun ChatAmbient(state: NowPlayingFaceState) {
                 horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally),
                 verticalArrangement = Arrangement.Center
         ) {
-            if (state.ambientShowTrackInfo && state.title.isNotEmpty()) {
+            if (state.ambientShowTrackInfo && (showTitle || showArtist)) {
                 Box(
                         modifier = Modifier
                                 .widthIn(max = geo.BUBBLE_MAX_WIDTH_DP.dp)
@@ -790,17 +847,19 @@ private fun ChatAmbient(state: NowPlayingFaceState) {
                                         vertical = geo.BUBBLE_VERTICAL_PADDING_DP.dp)
                 ) {
                     Column(horizontalAlignment = Alignment.Start) {
-                        Text(
-                                text = state.title,
-                                color = tint,
-                                fontFamily = state.titleFont,
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = geo.TITLE_SP.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                textAlign = TextAlign.Start
-                        )
-                        if (state.artist.isNotEmpty()) {
+                        if (showTitle) {
+                            Text(
+                                    text = state.title,
+                                    color = tint,
+                                    fontFamily = state.titleFont,
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = geo.TITLE_SP.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    textAlign = TextAlign.Start
+                            )
+                        }
+                        if (showArtist) {
                             Text(
                                     text = state.artist,
                                     color = tint.copy(alpha = tint.alpha * geo.ARTIST_ALPHA),
@@ -814,5 +873,6 @@ private fun ChatAmbient(state: NowPlayingFaceState) {
                 }
             }
         }
+        AmbientActionRow(state, screen)
     }
 }

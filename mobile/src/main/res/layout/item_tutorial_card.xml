@@ -14,7 +14,7 @@
     app:strokeColor="@color/svtfs_divider"
     app:strokeWidth="1dp">
 
-    <LinearLayout
+    <com.svartifoss.snfell.view.IconRow
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="top"
@@ -25,7 +25,6 @@
             android:id="@+id/tutorial_card_icon"
             android:layout_width="40dp"
             android:layout_height="40dp"
-            android:layout_marginTop="1dp"
             android:background="@drawable/circle_icon_bg"
             android:padding="9dp"
             app:tint="@color/svtfs_accent"
@@ -74,6 +73,6 @@
 
         </LinearLayout>
 
-    </LinearLayout>
+    </com.svartifoss.snfell.view.IconRow>
 
 </com.google.android.material.card.MaterialCardView>

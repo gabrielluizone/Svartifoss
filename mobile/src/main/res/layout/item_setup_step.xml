@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- One link of the setup check: a glyph on a soft wash of the accent (a check once it is done), what
      it is, where it stands, and the button that fixes it. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.svartifoss.snfell.view.IconRow xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -12,14 +12,14 @@
 
     <FrameLayout
         android:id="@+id/step_badge"
-        android:layout_width="38dp"
-        android:layout_height="38dp"
+        android:layout_width="@dimen/list_disc_size"
+        android:layout_height="@dimen/list_disc_size"
         android:background="@drawable/update_status_badge_bg">
 
         <ImageView
             android:id="@+id/step_icon"
-            android:layout_width="20dp"
-            android:layout_height="20dp"
+            android:layout_width="18dp"
+            android:layout_height="18dp"
             android:layout_gravity="center"
             android:importantForAccessibility="no"
             tools:src="@drawable/ic_watch" />
@@ -75,4 +75,4 @@
             android:textAllCaps="false"
             android:textSize="14sp" />
     </LinearLayout>
-</LinearLayout>
+</com.svartifoss.snfell.view.IconRow>

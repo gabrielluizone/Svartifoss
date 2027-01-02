@@ -1712,7 +1712,7 @@
             android:key="wear_aod_show_transport"
             android:icon="@drawable/ic_transport_controls"
             android:title="@string/setting_wear_aod_show_transport"
-            android:summary="@string/setting_wear_aod_show_transport_description"
+            android:summary="@string/setting_wear_aod_show_transport_about"
             android:layout="@layout/pref_switch_item" />
 
         <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
@@ -1730,6 +1730,14 @@
             android:icon="@drawable/ic_queue_music"
             android:title="@string/setting_wear_aod_show_pills"
             android:summary="@string/setting_wear_aod_show_pills_description"
+            android:layout="@layout/pref_switch_item" />
+
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:defaultValue="false"
+            android:key="wear_aod_show_mini_buttons"
+            android:icon="@drawable/ic_mini_buttons"
+            android:title="@string/setting_wear_aod_show_mini_buttons"
+            android:summary="@string/setting_wear_aod_show_mini_buttons_description"
             android:layout="@layout/pref_switch_item" />
 
         <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
@@ -1776,13 +1784,15 @@
             android:summary="@string/setting_wear_aod_show_track_info_description"
             android:layout="@layout/pref_switch_item" />
 
-        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
-            android:defaultValue="false"
-            android:key="wear_aod_touch"
+        <com.svartifoss.snfell.view.settings.DescribedListPreference
+            android:key="wear_aod_tap"
             android:icon="@drawable/ic_transport_controls"
-            android:title="@string/setting_wear_aod_touch"
-            android:summary="@string/setting_wear_aod_touch_description"
-            android:layout="@layout/pref_switch_item" />
+            android:defaultValue="auto"
+            android:title="@string/setting_wear_aod_tap"
+            android:entries="@array/wear_aod_tap_entries"
+            android:entryValues="@array/wear_aod_tap_values"
+            app:descriptions="@array/wear_aod_tap_descriptions"
+            android:layout="@layout/pref_item" />
 
     </PreferenceCategory>
 
