@@ -10260,6 +10260,13 @@ class MainActivity : WearCompanionWatchActivity(),
         if (takeAmbientTouch(event)) return true
         buttonIsDown = true
         val handled = super.dispatchTouchEvent(event)
+        // DOWN resets interception in the window, so claim the stream only after it has
+        // reached the player. Keep the platform's own dismissal, animation and back handling.
+        if (event.actionMasked == MotionEvent.ACTION_DOWN && !overlayActive &&
+                Preferences.getBoolean(preferences, MiscPreferences.WEAR_EDGE_SWIPE_EXIT)) {
+            binding.root.parent?.requestDisallowInterceptTouchEvent(
+                    !PlayerExitEdge.contains(event.x, window.decorView.width))
+        }
         if (event.actionMasked == MotionEvent.ACTION_UP ||
                 event.actionMasked == MotionEvent.ACTION_CANCEL) {
             buttonIsDown = false

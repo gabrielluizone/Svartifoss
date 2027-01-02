@@ -21,6 +21,8 @@ object MiscPreferences {
             = SimplePreferenceDefinition("always_show_time", false)
 
     val PAUSE_ON_SWIPE_EXIT: PreferenceDefinition<Boolean> = SimplePreferenceDefinition("pause_on_swipe_exit", false)
+    val WEAR_EDGE_SWIPE_EXIT: PreferenceDefinition<Boolean> =
+            SimplePreferenceDefinition("wear_edge_swipe_exit", false)
 
     /** Whether the music pauses when the watch leaves the wrist. Off unless asked for: many people
      *  take the watch off to charge it and go on listening. */
@@ -1800,7 +1802,7 @@ object MiscPreferences {
      *  navigation/runtime state (e.g. [LAST_MENU_DISPLAYED] is deliberately excluded). Used by
      *  the config export/import feature - add new preferences here too when adding them above. */
     val EXPORTABLE: List<PreferenceDefinition<*>> = listOf(
-            ALWAYS_SHOW_TIME, PAUSE_ON_SWIPE_EXIT, WEAR_PAUSE_OFF_WRIST, WEAR_PAUSE_ASLEEP, ROTATING_CROWN_OFF_PERIOD, ROTATING_CROWN_SENSITIVITY,
+            ALWAYS_SHOW_TIME, PAUSE_ON_SWIPE_EXIT, WEAR_EDGE_SWIPE_EXIT, WEAR_PAUSE_OFF_WRIST, WEAR_PAUSE_ASLEEP, ROTATING_CROWN_OFF_PERIOD, ROTATING_CROWN_SENSITIVITY,
             ROTARY_SEEK, WEAR_ROTARY_ACTION, WEAR_NATIVE_VOLUME_STEPS, HAPTIC_FEEDBACK, APP_LANGUAGE, APP_ICON_STYLE,
             WEAR_HAND_GESTURE_MODE, WEAR_PINCH_SCOPE, WEAR_PINCH_ARM_DOWN, WEAR_ARM_GESTURE, WEAR_ARM_SENSITIVITY, WEAR_PINCH_SENSITIVITY, WEAR_PINCH_MAX_GAP,
             WEAR_PINCH_COOLDOWN, WEAR_PINCH_CALIBRATION,

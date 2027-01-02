@@ -614,6 +614,8 @@
     <string name="setting_wear_rotary_action">Rotary crown / bezel</string>
     <string name="setting_wear_album_color_fade">Album color transition</string>
     <string name="setting_wear_album_color_fade_description">Gradually change the watch player colors when the album artwork changes.</string>
+    <string name="setting_wear_edge_swipe_exit">Swipe to exit from the left edge only</string>
+    <string name="setting_wear_edge_swipe_exit_description">On the main player, start at the left edge and swipe right to close the app.</string>
     <string name="setting_wear_native_volume_steps">Use device volume steps</string>
     <string name="setting_wear_native_volume_steps_description">Each crown step adjusts the volume by one level on the active headphones, speaker or remote player.</string>
     <string name="wear_rotary_action_volume">Change volume</string>

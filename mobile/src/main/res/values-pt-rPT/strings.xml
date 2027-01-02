@@ -1810,6 +1810,8 @@
     <string name="setting_wear_rotary_action">Coroa rotativa / aro</string>
     <string name="setting_wear_album_color_fade">Transição de cores do álbum</string>
     <string name="setting_wear_album_color_fade_description">Suaviza a mudança de cores do leitor do relógio quando a capa muda.</string>
+    <string name="setting_wear_edge_swipe_exit">Sair apenas pela margem esquerda</string>
+    <string name="setting_wear_edge_swipe_exit_description">No ecrã principal do relógio, deslize da margem esquerda para a direita para fechar a aplicação.</string>
     <string name="setting_wear_native_volume_steps">Usar níveis reais de volume</string>
     <string name="setting_wear_native_volume_steps_description">Cada passo da coroa ajusta um nível do volume dos auscultadores, da coluna ou do leitor remoto em uso.</string>
     <string name="setting_wear_source_icon_opacity">Opacidade do ícone da aplicação</string>

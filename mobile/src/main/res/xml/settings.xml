@@ -183,6 +183,14 @@
         android:title="@string/category_watch_navigation"
         android:layout="@layout/pref_category_header">
 
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:key="wear_edge_swipe_exit"
+            android:icon="@drawable/ic_swipe_directions"
+            android:title="@string/setting_wear_edge_swipe_exit"
+            android:summary="@string/setting_wear_edge_swipe_exit_description"
+            android:defaultValue="false"
+            android:layout="@layout/pref_switch_item" />
+
         <Preference
             android:key="swipe_gestures_hint"
             android:icon="@drawable/ic_swipe_directions"
