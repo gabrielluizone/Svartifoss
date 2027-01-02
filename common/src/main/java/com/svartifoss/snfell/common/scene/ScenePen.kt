@@ -19,7 +19,10 @@ import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.TransportMorph
 import com.svartifoss.snfell.common.over
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
+import kotlin.math.abs
 import kotlin.math.ceil
+import kotlin.math.cos
+import kotlin.math.sin
 
 /** The letters of a line: the family, the size in dp and the space added between them, in dp too. */
 class Lettering(val font: SceneFont, val size: Float, val tracking: Float = 0f) {
@@ -85,6 +88,11 @@ class ScenePen(val fonts: SceneFonts) {
 
     /** What [line] makes its letters larger by, in a drawing that had to become smaller. */
     var lineScale = 1f
+
+    /** How what is being drawn is [turned]. */
+    private var turn = 0f
+    private var turnX = 0f
+    private var turnY = 0f
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG or Paint.DITHER_FLAG)
 
@@ -232,7 +240,25 @@ class ScenePen(val fonts: SceneFonts) {
             Paint.Align.RIGHT -> x + edge
             else -> x
         }, y, letters)
-        textEnd = maxOf(textEnd, y + lettering.size * BELOW_BASELINE)
+        val end = y + lettering.size * BELOW_BASELINE
+        textEnd = maxOf(textEnd, if (turn == 0f) end else {
+            // One end of a line that lies askew is lower than its middle.
+            val half = abs(x - turnX) + letters.measureText(text) / 2f
+            val angle = Math.toRadians(turn.toDouble()).toFloat()
+            turnY + (end - turnY) * cos(angle) + half * abs(sin(angle))
+        })
+    }
+
+    /** What [draw] draws is turned by [degrees] around [x], [y], and [textEnd] knows of it. */
+    fun turned(degrees: Float, x: Float, y: Float, draw: () -> Unit) {
+        turn = degrees
+        turnX = x
+        turnY = y
+        canvas.save()
+        canvas.rotate(degrees, x, y)
+        draw()
+        canvas.restore()
+        turn = 0f
     }
 
     /**

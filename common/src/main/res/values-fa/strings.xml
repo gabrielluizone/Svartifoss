@@ -12,4 +12,10 @@
     <string name="panel_skin_blueprint">نقشه آبی</string>
     <string name="panel_skin_stitched">دوخته</string>
     <string name="panel_skin_pager">پیجر</string>
+    <string name="scene_vinyl">صفحهٔ گرام</string>
+    <string name="scene_halo">هاله</string>
+    <string name="scene_aurora">آرورا</string>
+    <string name="scene_eclipse">خسوف</string>
+    <string name="scene_spectrum">طیف</string>
+    <string name="scene_depth">عمق</string>
 </resources>

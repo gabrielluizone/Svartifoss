@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">Plan</string>
     <string name="panel_skin_stitched">Cousu</string>
     <string name="panel_skin_pager">Bipeur</string>
+    <string name="scene_vinyl">Vinyle</string>
+    <string name="scene_halo">Halo</string>
+    <string name="scene_aurora">Aurora</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">Spectre</string>
+    <string name="scene_depth">Profondeur</string>
 </resources>

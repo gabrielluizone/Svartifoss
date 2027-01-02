@@ -577,16 +577,10 @@
     <string-array name="wear_screen_face_entries">
         <item>คลาสสิก</item>
         <item>เอ็กซ์เพรสซีฟ</item>
-        <item>ไวนิล</item>
         <item>โปสเตอร์</item>
         <item>สตูดิโอ</item>
-        <item>ฮาโล</item>
-        <item>ออโรรา</item>
-        <item>Eclipse AMOLED</item>
-        <item>สเปกตรัม</item>
         <item>Material</item>
         <item>ดื่มด่ำ</item>
-        <item>ความลึก</item>
         <item>ภาพสไลด์</item>
         <item>แชท</item>
         <item>แบ่ง</item>
@@ -603,16 +597,10 @@
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -648,7 +636,6 @@
         <item>คลาสสิก</item>
         <item>เอ็กซ์เพรสซีฟ (เส้นขอบ)</item>
         <item>Material (เส้นขอบ)</item>
-        <item>ตัวควบคุม AMOLED</item>
         <item>Chrono (นาฬิกาขนาดใหญ่)</item>
         <item>วงแหวนนาที</item>
         <item>กรอบหินบะซอลต์</item>
@@ -669,7 +656,6 @@
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

@@ -12,4 +12,10 @@
     <string name="panel_skin_blueprint">Plan tehnic</string>
     <string name="panel_skin_stitched">Cusut</string>
     <string name="panel_skin_pager">Pager</string>
+    <string name="scene_vinyl">Vinil</string>
+    <string name="scene_halo">Halo</string>
+    <string name="scene_aurora">Aurora</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">Spectru</string>
+    <string name="scene_depth">Profunzime</string>
 </resources>

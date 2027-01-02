@@ -5,6 +5,7 @@ import android.content.Intent
 import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.PlaybackState
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -51,6 +52,7 @@ import com.svartifoss.snfell.view.IconRowLayout
 import com.svartifoss.snfell.view.RowBlocks
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.accent.AccentResources
+import com.svartifoss.snfell.view.animationsEnabled
 import com.svartifoss.snfell.view.watchface.WatchThemeAccent
 import com.svartifoss.snfell.view.SvtfsSheet
 import com.svartifoss.snfell.view.TitledActivity
@@ -65,6 +67,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import com.svartifoss.snfell.view.watchface.WatchFaceFragment
 import com.svartifoss.snfell.view.watchface.theme.OnlineThemesActivity
 import android.graphics.Bitmap
+import android.graphics.drawable.ColorDrawable
 import android.widget.SeekBar
 import android.widget.ImageButton
 import android.widget.TextView
@@ -75,6 +78,7 @@ import androidx.core.graphics.drawable.DrawableCompat
 import androidx.core.view.MenuItemCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.children
+import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
@@ -89,6 +93,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.withResumed
 import com.svartifoss.snfell.update.UpdateGateway
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -115,6 +120,15 @@ class MainActivity : WearCompanionPhoneActivity(),
 
     private companion object {
         const val STATE_WAITING_FOR_WELCOME = "waitingForWelcome"
+
+        /** After this window's first frame is drawn, the system still has to show it, which takes a
+         *  busy phone a while. The launcher's own animation is opening the window meanwhile. */
+        const val FIRST_FRAME_SHOWS_MS = 300L
+
+        /** Android says that the frame is drawn from version 10 on. Before that, and if it never
+         *  says so, this is long enough. */
+        const val FIRST_FRAME_DRAWN_MS = 100L
+        const val FIRST_FRAME_AT_MOST_MS = 1_500L
 
         /** Fallback refresh for a player that moves the active entry without publishing a new
          *  PlaybackState. The controller callback normally beats this. */
@@ -143,6 +157,7 @@ class MainActivity : WearCompanionPhoneActivity(),
     private val opening = OpeningAnimation()
 
     private var waitingForWelcome = false
+    private var welcomeIsNext = false
     private val welcomeLauncher = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()) {
         waitingForWelcome = false
@@ -367,15 +382,40 @@ class MainActivity : WearCompanionPhoneActivity(),
             if (!UpdateGateway.SUPPORTS_SELF_UPDATE) {
                 com.svartifoss.snfell.whatsnew.WhatsNewPrompt.recordFreshInstall(this)
             }
-            welcomeLauncher.launch(Intent(this, WelcomeActivity::class.java)
-                    .addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
+            openWelcome()
             return
         }
         startMain(freshLaunch = savedInstanceState == null, afterWelcome = false)
     }
 
+    /** Below Android 12 no system splash covers the start. The launcher leaves as soon as the welcome
+     *  screen is asked for, and everything would be black until that is drawn. So there the opening's
+     *  background is on the screen first, and the welcome screen goes on from the same one. */
+    private fun openWelcome() {
+        welcomeIsNext = true
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S || !animationsEnabled(this)) return launchWelcome()
+        window.setBackgroundDrawable(ColorDrawable(PhoneTheme.background(this)))
+        val decor = window.decorView
+        // Somebody who leaves before that gets the welcome screen on return.
+        val open = Runnable { lifecycleScope.launch { lifecycle.withResumed { launchWelcome() } } }
+        decor.doOnPreDraw {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                decor.viewTreeObserver.registerFrameCommitCallback { decor.postDelayed(open, FIRST_FRAME_SHOWS_MS) }
+                decor.postDelayed(open, FIRST_FRAME_AT_MOST_MS)
+            } else decor.postDelayed(open, FIRST_FRAME_DRAWN_MS + FIRST_FRAME_SHOWS_MS)
+        }
+    }
+
+    private fun launchWelcome() {
+        if (!welcomeIsNext) return
+        welcomeIsNext = false
+        welcomeLauncher.launch(Intent(this, WelcomeActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
-        outState.putBoolean(STATE_WAITING_FOR_WELCOME, waitingForWelcome)
+        // Created again before the welcome screen was asked for, this has to ask for it once more.
+        outState.putBoolean(STATE_WAITING_FOR_WELCOME, waitingForWelcome && !welcomeIsNext)
         super.onSaveInstanceState(outState)
     }
 

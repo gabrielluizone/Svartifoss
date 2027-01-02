@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
+import androidx.compose.runtime.compositionLocalOf
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
@@ -23,6 +24,7 @@ import androidx.compose.runtime.withFrameNanos
 import android.text.format.DateFormat
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
@@ -46,6 +48,7 @@ import androidx.wear.compose.foundation.CurvedLayout
 import androidx.wear.compose.foundation.CurvedTextStyle
 import androidx.wear.compose.foundation.basicCurvedText
 import androidx.wear.compose.foundation.lazy.ScalingLazyListState
+import androidx.wear.compose.material3.LocalTextStyle
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.common.FaceGeometry
@@ -162,6 +165,9 @@ internal fun CurvedClock(
     }
 }
 
+/** The soft shadow that [FaceClock] needs over the cover behind it, or null. */
+internal val LocalClockShadow = compositionLocalOf<Shadow?> { null }
+
 /**
  * Straight top-center clock matching the Classic face's interactive clock (the `ambient_clock`
  * TextView, 5dp below the top edge). The player faces use this instead of [CurvedClock] so
@@ -191,10 +197,12 @@ internal fun FaceClock(
             label = "faceClockAlpha"
     )
     val time = rememberWallClockTime()
+    val shadow = LocalClockShadow.current
     Box(Modifier.fillMaxSize().graphicsLayer { alpha = clockAlpha.value }) {
         Text(
                 text = time,
                 color = color,
+                style = LocalTextStyle.current.let { if (shadow == null) it else it.copy(shadow = shadow) },
                 fontSize = typography.scaled(FACE_CLOCK_SP).sp,
                 fontWeight = FontWeight(typography.weight),
                 fontStyle = if (typography.italic) FontStyle.Italic else null,

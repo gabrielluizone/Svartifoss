@@ -580,16 +580,10 @@
     <string-array name="wear_screen_face_entries">
         <item>Klasický</item>
         <item>Expresívny</item>
-        <item>Vinyl</item>
         <item>Plagát</item>
         <item>Štúdio</item>
-        <item>Halo</item>
-        <item>Aurora</item>
-        <item>Eclipse AMOLED</item>
-        <item>Spektrum</item>
         <item>Material</item>
         <item>Pohlcujúci</item>
-        <item>Hĺbka</item>
         <item>Kolotoč</item>
         <item>Chat</item>
         <item>Rozdelené</item>
@@ -606,16 +600,10 @@
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -651,7 +639,6 @@
         <item>Klasický</item>
         <item>Expresívny (obrys)</item>
         <item>Material (obrys)</item>
-        <item>Ovládacie prvky AMOLED</item>
         <item>Chrono (veľké hodiny)</item>
         <item>Minútový prstenec</item>
         <item>Čadičový rám</item>
@@ -672,7 +659,6 @@
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

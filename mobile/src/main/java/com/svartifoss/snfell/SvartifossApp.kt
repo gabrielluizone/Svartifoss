@@ -11,6 +11,7 @@ import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.LauncherIconController
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
+import com.svartifoss.snfell.common.RemadeFacesMigration
 import com.svartifoss.snfell.common.logging.ReleaseLogcatTree
 import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.config.GlobalActionConfig
@@ -118,6 +119,7 @@ class SvartifossApp : Application(), HasAndroidInjector {
         // on the watch even after an update.
         MatejdroArtistAutosizeMigration.repair(
                 PreferenceManager.getDefaultSharedPreferences(this))
+        RemadeFacesMigration.run(PreferenceManager.getDefaultSharedPreferences(this))
         repairShortcutArtworkStore()
         // The on-watch face picker reads the theme library from a synced preference that only the
         // library's own save path writes, so a library created before that key existed never

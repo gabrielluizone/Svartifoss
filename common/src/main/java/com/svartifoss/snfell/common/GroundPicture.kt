@@ -32,7 +32,7 @@ class GroundPicture(val width: Int, val height: Int, private val pixels: IntArra
         BackdropBand.forEachSamplePoint(left, right, top, bottom) { x, y ->
             samples[count++] = Legibility.luminance(colorAt(x, y)).toFloat()
         }
-        return BackdropBand.of(samples, count) ?: WindowColors.BLACK_GROUND
+        return BackdropBand.of(samples, count, BackdropBand.ROWS) ?: WindowColors.BLACK_GROUND
     }
 
     /** Where a window writes: everything but the rim, which a round watch keeps text away from. */
@@ -89,6 +89,15 @@ class GroundPicture(val width: Int, val height: Int, private val pixels: IntArra
     /** This ground with [veil] laid over all of it. */
     fun under(veil: Int): GroundPicture = if ((veil ushr 24) == 0) this else GroundPicture(
             width, height, IntArray(width * height) { Legibility.composite(veil, pixels[it] or OPAQUE) })
+
+    /** This ground with a [veil] that is not the same all over, given as fractions of the screen. */
+    fun under(veil: (x: Float, y: Float) -> Int): GroundPicture = GroundPicture(
+            width, height, IntArray(width * height) {
+                Legibility.composite(veil((it % width + .5f) / width, (it / width + .5f) / height),
+                        pixels[it] or OPAQUE)
+            })
+
+    fun band(area: TextArea): BackdropBand = band(area.left, area.right, area.top, area.bottom)
 
     companion object {
         /** The side of the small drawing a ground is read off. */

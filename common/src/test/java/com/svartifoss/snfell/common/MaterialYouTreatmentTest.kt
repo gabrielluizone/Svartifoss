@@ -2,6 +2,7 @@ package com.svartifoss.snfell.common
 
 import com.svartifoss.snfell.common.color.AlbumColorScheme
 import com.svartifoss.snfell.common.color.Hct
+import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.color.SchemeProvenance
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
@@ -148,5 +149,18 @@ class MaterialYouTreatmentTest {
     fun colourTheSchemeDidNotProduceTakesTheOldPath() {
         assertNull(SchemeProvenance.sourceOf(0xFF123456.toInt()))
         assertNotNull(SchemeProvenance.sourceOf(derive(red).primary))
+    }
+
+    @Test
+    fun whiteAndBlackBelongToNoCover() {
+        val source = SchemeProvenance.sourceOf(derive(red).primary)!!
+        assertEquals(0xFFFFFFFF.toInt(), source.atTone(100.0))
+        assertEquals(0xFF000000.toInt(), source.atTone(0.0))
+        assertNull(SchemeProvenance.sourceOf(0xFFFFFFFF.toInt()))
+        assertNull(SchemeProvenance.sourceOf(0xFF000000.toInt()))
+        // So a white line that is darkened for a pale cover is a grey.
+        val grey = Legibility.withTone(0xFFFFFFFF.toInt(), 45.0)
+        val channels = listOf(grey shr 16 and 0xFF, grey shr 8 and 0xFF, grey and 0xFF)
+        assertTrue("$channels", channels.max() - channels.min() <= 6)
     }
 }

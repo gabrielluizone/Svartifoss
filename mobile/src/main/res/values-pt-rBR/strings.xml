@@ -697,16 +697,10 @@
     <string-array name="wear_screen_face_entries">
         <item>Clássico</item>
         <item>Expressivo</item>
-        <item>Vinil</item>
         <item>Pôster</item>
         <item>Studio</item>
-        <item>Halo</item>
-        <item>Aurora</item>
-        <item>Eclipse AMOLED</item>
-        <item>Espectro</item>
         <item>Material</item>
         <item>Imersivo</item>
-        <item>Profundidade</item>
         <item>Carrossel</item>
         <item>Conversa</item>
         <item>Dividido</item>
@@ -723,16 +717,10 @@
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -768,7 +756,6 @@
         <item>Clássico</item>
         <item>Expressivo (contornos)</item>
         <item>Material (contornos)</item>
-        <item>Controles AMOLED</item>
         <item>Chrono (relógio grande)</item>
         <item>Anel de minutos</item>
         <item>Moldura de basalto</item>
@@ -789,7 +776,6 @@
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">Sinikopio</string>
     <string name="panel_skin_stitched">Ommeltu</string>
     <string name="panel_skin_pager">Hakulaite</string>
+    <string name="scene_vinyl">Vinyyli</string>
+    <string name="scene_halo">Halo</string>
+    <string name="scene_aurora">Revontulet</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">Spektri</string>
+    <string name="scene_depth">Syvyys</string>
 </resources>

@@ -579,16 +579,10 @@
     <string-array name="wear_screen_face_entries">
         <item>Klasično</item>
         <item>Ekspresivno</item>
-        <item>Vinil</item>
         <item>Poster</item>
         <item>Studio</item>
-        <item>Halo</item>
-        <item>Aurora</item>
-        <item>Eclipse AMOLED</item>
-        <item>Spektar</item>
         <item>Material</item>
         <item>Imerzivno</item>
-        <item>Dubina</item>
         <item>Vrtuljak</item>
         <item>Chat</item>
         <item>Podijeljeno</item>
@@ -605,16 +599,10 @@
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -650,7 +638,6 @@
         <item>Klasično</item>
         <item>Ekspresivno (obris)</item>
         <item>Material (obris)</item>
-        <item>AMOLED kontrole</item>
         <item>Chrono (veliki sat)</item>
         <item>Minutni prsten</item>
         <item>Bazaltni okvir</item>
@@ -671,7 +658,6 @@
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

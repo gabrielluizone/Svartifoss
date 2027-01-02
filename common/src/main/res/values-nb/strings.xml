@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">Blåkopi</string>
     <string name="panel_skin_stitched">Sydd</string>
     <string name="panel_skin_pager">Personsøker</string>
+    <string name="scene_vinyl">Vinyl</string>
+    <string name="scene_halo">Halo</string>
+    <string name="scene_aurora">Nordlys</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">Spektrum</string>
+    <string name="scene_depth">Dybde</string>
 </resources>

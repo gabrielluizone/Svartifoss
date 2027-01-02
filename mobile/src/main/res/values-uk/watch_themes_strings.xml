@@ -61,16 +61,10 @@
 
     <string name="watch_theme_face_classic">Класичний</string>
     <string name="watch_theme_face_expressive">Виразний</string>
-    <string name="watch_theme_face_vinyl">Вініл</string>
     <string name="watch_theme_face_poster">Постер</string>
     <string name="watch_theme_face_studio">Студія</string>
-    <string name="watch_theme_face_halo">Ореол</string>
-    <string name="watch_theme_face_aurora">Аврора</string>
-    <string name="watch_theme_face_eclipse">Eclipse AMOLED</string>
-    <string name="watch_theme_face_spectrum">Спектр</string>
     <string name="watch_theme_face_material">Material</string>
     <string name="watch_theme_face_immersive">Імерсивний</string>
-    <string name="watch_theme_face_depth">Глибина</string>
     <string name="watch_theme_face_carousel">Карусель</string>
     <string name="watch_theme_face_chat">Чат</string>
     <string name="watch_theme_face_split">Розділений</string>

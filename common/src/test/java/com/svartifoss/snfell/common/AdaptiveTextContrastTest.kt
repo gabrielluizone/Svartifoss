@@ -212,15 +212,4 @@ class AdaptiveTextContrastTest {
         assertTrue(band.isUniform)
         assertEquals(AdaptiveTextContrast.HIDDEN_BACKDROP_LUMINANCE, band.mean, 1e-6f)
     }
-
-    @Test
-    fun `a face's white turns black only where the whole band is pale`() {
-        assertEquals(Legibility.BLACK,
-                AdaptiveTextContrast.designedWhite(BackdropBand(.85f, .7f, .95f)))
-        // A bright sky over a dark hill keeps the white, and so does a mid-tone cover.
-        assertEquals(Legibility.WHITE,
-                AdaptiveTextContrast.designedWhite(BackdropBand(.5f, .05f, .95f)))
-        assertEquals(Legibility.WHITE, AdaptiveTextContrast.designedWhite(BackdropBand.uniform(.25f)))
-        assertEquals(Legibility.WHITE, AdaptiveTextContrast.designedWhite(null))
-    }
 }

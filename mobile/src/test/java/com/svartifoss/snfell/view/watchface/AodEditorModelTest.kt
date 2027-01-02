@@ -133,7 +133,7 @@ class AodEditorModelTest {
     fun `the clock and track info survive every style`() {
         // Both are drawn by the classic ambient screen as well as by every Compose one, so a style
         // gate on either would switch off a control that still has something to hide.
-        listOf("classic", "chrono", "eclipse", "expressive").forEach { style ->
+        listOf("classic", "chrono", "minute_ring", "expressive").forEach { style ->
             assertTrue(style, AodEditorModel.appliesToStyle(AodControl.SHOW_CLOCK, style))
             assertTrue(style, AodEditorModel.appliesToStyle(AodControl.SHOW_TRACK_INFO, style))
         }

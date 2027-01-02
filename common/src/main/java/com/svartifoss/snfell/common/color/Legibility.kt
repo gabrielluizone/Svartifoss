@@ -16,8 +16,18 @@ import kotlin.math.max
  *
  * The ends are trimmed percentiles rather than the extremes, so one highlight or one shadow - a
  * glint on a lens, a logo's dot - does not decide the ink for the whole line ([TRIM_FRACTION]).
+ *
+ * [typical] is the middle sample: half of the band is lighter and half darker. It answers which ink
+ * most of a line can be read in, where a white door in a dark wall would pull the average. A quarter
+ * of the band is darker than [low], and a quarter lighter than [high]. A line of text runs along the
+ * band, so [darkPart] and [lightPart] tell of a seventh of its length, a letter or two: the darkest
+ * and the lightest of them. They follow [low] and [high] where nobody read the band in parts.
  */
-data class BackdropBand(val mean: Float, val darkest: Float, val lightest: Float) {
+data class BackdropBand(
+        val mean: Float, val darkest: Float, val lightest: Float, val typical: Float = mean,
+        val low: Float = typical, val high: Float = typical,
+        val darkPart: Float = low, val lightPart: Float = high
+) {
 
     /** Whether the band is one flat colour, so its middle and its ends are the same answer. */
     val isUniform: Boolean get() = lightest - darkest < UNIFORM_SPREAD
@@ -41,9 +51,11 @@ data class BackdropBand(val mean: Float, val darkest: Float, val lightest: Float
 
         /**
          * The band described by luminance [samples] (any order), or null when there are none.
-         * The samples are not modified.
+         * The samples are not modified. Where they come in columns of [perPart], as
+         * [forEachSamplePoint] gives them with [ROWS], the darkest and the lightest column are read
+         * as well.
          */
-        fun of(samples: FloatArray, count: Int = samples.size): BackdropBand? {
+        fun of(samples: FloatArray, count: Int = samples.size, perPart: Int = 0): BackdropBand? {
             val n = count.coerceAtMost(samples.size)
             if (n <= 0) return null
             val sorted = samples.copyOf(n)
@@ -53,7 +65,13 @@ data class BackdropBand(val mean: Float, val darkest: Float, val lightest: Float
             for (i in 0 until n) sum += sorted[i]
             val low = floor(TRIM_FRACTION * (n - 1)).toInt().coerceIn(0, n - 1)
             val high = ceil((1f - TRIM_FRACTION) * (n - 1)).toInt().coerceIn(low, n - 1)
-            return BackdropBand((sum / n).toFloat(), sorted[low], sorted[high])
+            val band = BackdropBand((sum / n).toFloat(), sorted[low], sorted[high],
+                    (sorted[(n - 1) / 2] + sorted[n / 2]) / 2f, sorted[(n - 1) / 4], sorted[(3 * n - 1) / 4])
+            if (perPart <= 0 || n % perPart != 0) return band
+            val parts = (0 until n step perPart).map { start ->
+                (start until start + perPart).sumOf { samples[it].coerceIn(0f, 1f).toDouble() }.toFloat() / perPart
+            }
+            return band.copy(darkPart = parts.min(), lightPart = parts.max())
         }
 
         /**
@@ -260,6 +278,23 @@ object Legibility {
         }
         val settled = settle(opaque, target, goLighter, if (goLighter) lightY else darkY, minRatio)
         return (settled and 0x00FFFFFF) or (foreground and OPAQUE)
+    }
+
+    /**
+     * [foreground] on the [light] or the dark side of a flat ground, whichever of the two is nearer:
+     * at the nearest tone there that reaches [minRatio], or the extreme where none does. Returned
+     * unchanged when it already reads on that side.
+     */
+    fun onSide(foreground: Int, backgroundLuminance: Float, light: Boolean, minRatio: Double = TEXT): Int {
+        val opaque = foreground or OPAQUE
+        val groundY = backgroundLuminance.coerceIn(0f, 1f) * 100.0
+        val fgY = y(opaque)
+        if ((if (light) fgY >= groundY else fgY <= groundY) &&
+                Contrast.ratioOfYs(fgY, groundY) >= minRatio - RATIO_SLACK) return foreground
+        val groundTone = ColorMath.lstarFromY(groundY)
+        val target = if (light) Contrast.lighterUnsafe(groundTone, minRatio)
+                else Contrast.darkerUnsafe(groundTone, minRatio)
+        return (settle(opaque, target, light, groundY, minRatio) and 0x00FFFFFF) or (foreground and OPAQUE)
     }
 
     /**

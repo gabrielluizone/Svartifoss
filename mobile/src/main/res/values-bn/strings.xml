@@ -578,16 +578,10 @@
     <string-array name="wear_screen_face_entries">
         <item>ক্লাসিক</item>
         <item>এক্সপ্রেসিভ</item>
-        <item>ভিনাইল</item>
         <item>পোস্টার</item>
         <item>স্টুডিও</item>
-        <item>হ্যালো</item>
-        <item>অরোরা</item>
-        <item>Eclipse AMOLED</item>
-        <item>স্পেকট্রাম</item>
         <item>Material</item>
         <item>ইমার্সিভ</item>
-        <item>গভীরতা</item>
         <item>ক্যারোসেল</item>
         <item>চ্যাট</item>
         <item>বিভক্ত</item>
@@ -604,16 +598,10 @@
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -649,7 +637,6 @@
         <item>ক্লাসিক</item>
         <item>এক্সপ্রেসিভ (আউটলাইন)</item>
         <item>Material (আউটলাইন)</item>
-        <item>AMOLED কন্ট্রোল</item>
         <item>Chrono (বড় ঘড়ি)</item>
         <item>মিনিটের রিং</item>
         <item>ব্যাসল্ট ফ্রেম</item>
@@ -670,7 +657,6 @@
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

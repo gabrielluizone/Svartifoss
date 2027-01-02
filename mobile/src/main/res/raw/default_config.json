@@ -1638,14 +1638,6 @@
       "type": "string",
       "value": "archivo_black"
     },
-    "wear_font@spectrum": {
-      "type": "string",
-      "value": "google_sans"
-    },
-    "wear_track_time_font_weight@spectrum": {
-      "type": "string",
-      "value": "400"
-    },
     "wear_title_centered@immersive": {
       "type": "boolean",
       "value": false
@@ -1666,10 +1658,6 @@
       "type": "boolean",
       "value": false
     },
-    "wear_title_font_italic@depth": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_artist_text_bg_color_mode@classic": {
       "type": "string",
       "value": "black"
@@ -1686,10 +1674,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_font_flex_grade@vinyl": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_artist_text_case@matejdro": {
       "type": "string",
       "value": "normal"
@@ -1701,10 +1685,6 @@
     "wear_track_time_font_scale@material": {
       "type": "string",
       "value": "100"
-    },
-    "wear_title_font_flex_optical_size@depth": {
-      "type": "string",
-      "value": "18"
     },
     "wear_clock_color_mode@metadata": {
       "type": "string",
@@ -1725,10 +1705,6 @@
     "wear_clock_font_scale@split": {
       "type": "string",
       "value": "140"
-    },
-    "wear_title_text_bg_color_mode@spectrum": {
-      "type": "string",
-      "value": "black"
     },
     "wear_title_font_flex_grade@expressive": {
       "type": "string",
@@ -1758,19 +1734,11 @@
       "type": "boolean",
       "value": true
     },
-    "wear_title_text_bg_style@spectrum": {
-      "type": "string",
-      "value": "none"
-    },
     "wear_track_time_font_flex_roundness@studio": {
       "type": "string",
       "value": "0"
     },
     "wear_font_flex_width@carousel": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_title_shadow_strength@spectrum": {
       "type": "string",
       "value": "100"
     },
@@ -1854,14 +1822,6 @@
       "type": "string",
       "value": "local"
     },
-    "wear_shading_color_mode@vinyl": {
-      "type": "string",
-      "value": "black"
-    },
-    "wear_progress_gradient@aurora": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_clock_adaptive_contrast@chat": {
       "type": "boolean",
       "value": true
@@ -1873,10 +1833,6 @@
     "wear_up_next_pill_style@split": {
       "type": "string",
       "value": "follow"
-    },
-    "wear_title_font_flex_width@spectrum": {
-      "type": "string",
-      "value": "100"
     },
     "wear_artist_text_case@poster": {
       "type": "string",
@@ -1902,17 +1858,9 @@
       "type": "boolean",
       "value": false
     },
-    "wear_artist_font_flex_grade@halo": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_aod_art_treatment@carousel": {
       "type": "string",
       "value": "blur"
-    },
-    "wear_font_flex_grade@halo": {
-      "type": "string",
-      "value": "0"
     },
     "wear_title_shadow_color_mode@verse": {
       "type": "string",
@@ -1926,29 +1874,13 @@
       "type": "boolean",
       "value": true
     },
-    "wear_title_font_flex_grade@eclipse": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_track_time_font_flex_roundness@spectrum": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_track_time_font_flex_optical_size@expressive": {
       "type": "string",
       "value": "18"
     },
-    "wear_quick_panel_shortcut_cover@aurora": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_shading_color_mode@split": {
       "type": "string",
       "value": "black"
-    },
-    "wear_quick_panel_layout@aurora": {
-      "type": "string",
-      "value": "stacked"
     },
     "wear_artist_outline_style@poster": {
       "type": "string",
@@ -1961,10 +1893,6 @@
     "wear_queue_style@classic": {
       "type": "string",
       "value": "glass"
-    },
-    "wear_quick_panel_layout@spectrum": {
-      "type": "string",
-      "value": "stacked"
     },
     "dim_album_art@classic": {
       "type": "boolean",
@@ -2010,18 +1938,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_artist_font_tracking@depth": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_title_shadow_style@spectrum": {
-      "type": "string",
-      "value": "none"
-    },
-    "wear_quadrant_tap_flash@depth": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_text_case@chat": {
       "type": "string",
       "value": "normal"
@@ -2029,10 +1945,6 @@
     "wear_quadrant_tap_flash@material": {
       "type": "boolean",
       "value": true
-    },
-    "wear_font_flex_roundness@depth": {
-      "type": "string",
-      "value": "0"
     },
     "always_show_time@frame": {
       "type": "boolean",
@@ -2050,17 +1962,9 @@
       "type": "string",
       "value": "100"
     },
-    "wear_title_shadow_color_mode@spectrum": {
-      "type": "string",
-      "value": "black"
-    },
     "wear_source_icon_scale@poster": {
       "type": "string",
       "value": "100"
-    },
-    "wear_volume_layout@vinyl": {
-      "type": "string",
-      "value": "edge"
     },
     "wear_overlay_backdrop_style@poster": {
       "type": "string",
@@ -2074,14 +1978,6 @@
       "type": "string",
       "value": "local"
     },
-    "wear_clock_font_flex_optical_size@depth": {
-      "type": "string",
-      "value": "18"
-    },
-    "screen_buttons_curve_style@eclipse": {
-      "type": "string",
-      "value": "arc"
-    },
     "overlay_blur_radius@material": {
       "type": "string",
       "value": "35"
@@ -2089,10 +1985,6 @@
     "wear_seek_style@split": {
       "type": "string",
       "value": "tonal_dark"
-    },
-    "wear_title_font_opacity@spectrum": {
-      "type": "string",
-      "value": "100"
     },
     "screen_buttons_opacity@metadata": {
       "type": "string",
@@ -2118,17 +2010,9 @@
       "type": "string",
       "value": "0"
     },
-    "wear_artist_outline_style@spectrum": {
-      "type": "string",
-      "value": "none"
-    },
     "wear_accent_floor_color_mode@chat": {
       "type": "string",
       "value": "album"
-    },
-    "wear_artist_font_weight@aurora": {
-      "type": "string",
-      "value": "400"
     },
     "wear_font_flex_grade@material": {
       "type": "string",
@@ -2178,17 +2062,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_aod_color_mode@spectrum": {
-      "type": "string",
-      "value": "white"
-    },
     "wear_quick_panel_style@ribbon": {
       "type": "string",
       "value": "tonal"
-    },
-    "wear_title_text_mode@aurora": {
-      "type": "string",
-      "value": "smart"
     },
     "wear_seek_layout@note": {
       "type": "string",
@@ -2205,14 +2081,6 @@
     "wear_title_adaptive_contrast@matejdro": {
       "type": "boolean",
       "value": true
-    },
-    "wear_overlay_backdrop_style@halo": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_title_font_opacity@aurora": {
-      "type": "string",
-      "value": "100"
     },
     "wear_artist_font_flex_grade@immersive": {
       "type": "string",
@@ -2254,10 +2122,6 @@
       "type": "string",
       "value": "inter"
     },
-    "wear_artist_text_bg_color_mode@vinyl": {
-      "type": "string",
-      "value": "black"
-    },
     "wear_track_time_font_scale@classic": {
       "type": "string",
       "value": "100"
@@ -2274,29 +2138,13 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_title_text_bg_color_mode@halo": {
-      "type": "string",
-      "value": "black"
-    },
-    "wear_lyrics_font_flex_grade@eclipse": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_artist_font_opacity@material": {
       "type": "string",
       "value": "100"
     },
-    "wear_artist_text_bg_style@eclipse": {
-      "type": "string",
-      "value": "none"
-    },
     "wear_aod_art_treatment@matejdro": {
       "type": "string",
       "value": "blur"
-    },
-    "wear_title_shadow_strength@aurora": {
-      "type": "string",
-      "value": "100"
     },
     "wear_queue_backdrop_style@classic": {
       "type": "string",
@@ -2362,26 +2210,6 @@
       "type": "string",
       "value": "0"
     },
-    "always_show_time@depth": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_split_panel@halo": {
-      "type": "string",
-      "value": "blur"
-    },
-    "wear_metadata_show_release@aurora": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_quick_panel_shortcut_cover@eclipse": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_color_hue_shift@eclipse": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_title_font_italic@frame": {
       "type": "boolean",
       "value": false
@@ -2394,17 +2222,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_track_time_font_italic@depth": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_note_show_cover@verse": {
       "type": "boolean",
       "value": true
-    },
-    "wear_clock_font_flex_optical_size@aurora": {
-      "type": "string",
-      "value": "18"
     },
     "wear_track_time_mode@chat": {
       "type": "string",
@@ -2450,10 +2270,6 @@
       "type": "string",
       "value": "18"
     },
-    "wear_screen_theme@eclipse": {
-      "type": "string",
-      "value": "default"
-    },
     "dim_album_art@studio": {
       "type": "boolean",
       "value": true
@@ -2490,22 +2306,6 @@
       "type": "string",
       "value": "blur"
     },
-    "wear_clock_color_mode@spectrum": {
-      "type": "string",
-      "value": "white"
-    },
-    "wear_aod_intensity@aurora": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_aod_show_clock@aurora": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_lyrics_font_flex_roundness@spectrum": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_font_flex_optical_size@poster": {
       "type": "string",
       "value": "18"
@@ -2534,10 +2334,6 @@
       "type": "string",
       "value": "400"
     },
-    "wear_artist_text_case@halo": {
-      "type": "string",
-      "value": "normal"
-    },
     "wear_aod_show_progress@matejdro": {
       "type": "boolean",
       "value": true
@@ -2546,21 +2342,9 @@
       "type": "string",
       "value": "album"
     },
-    "screen_buttons_curve_style@halo": {
-      "type": "string",
-      "value": "arc"
-    },
     "wear_lyrics_font_flex_roundness@artist": {
       "type": "string",
       "value": "0"
-    },
-    "wear_track_time_font_italic@eclipse": {
-      "type": "boolean",
-      "value": false
-    },
-    "album_art_filter@spectrum": {
-      "type": "string",
-      "value": "none"
     },
     "wear_seek_marker@frame": {
       "type": "string",
@@ -2573,10 +2357,6 @@
     "wear_aod_show_pills@split": {
       "type": "boolean",
       "value": false
-    },
-    "wear_metadata_cover_shape@depth": {
-      "type": "string",
-      "value": "rounded"
     },
     "wear_aod_show_pills@carousel": {
       "type": "boolean",
@@ -2614,10 +2394,6 @@
       "type": "string",
       "value": "0"
     },
-    "wear_title_text_bg_color_mode@aurora": {
-      "type": "string",
-      "value": "black"
-    },
     "wear_split_panel@expressive": {
       "type": "string",
       "value": "blur"
@@ -2638,29 +2414,13 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_aod_intensity@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_album_art_fade@verse": {
       "type": "boolean",
       "value": true
     },
-    "wear_internal_progress_visible@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_screen_theme@depth": {
-      "type": "string",
-      "value": "default"
-    },
     "wear_font_flex_roundness@poster": {
       "type": "string",
       "value": "0"
-    },
-    "wear_edge_seek_enabled@eclipse": {
-      "type": "boolean",
-      "value": true
     },
     "wear_title_color_modifier@verse": {
       "type": "string",
@@ -2714,10 +2474,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_title_text_mode@halo": {
-      "type": "string",
-      "value": "smart"
-    },
     "wear_quick_panel_layout@metadata": {
       "type": "string",
       "value": "stacked"
@@ -2754,10 +2510,6 @@
       "type": "string",
       "value": "0"
     },
-    "wear_lyrics_font@depth": {
-      "type": "string",
-      "value": "follow"
-    },
     "ambient_album_art_opacity@immersive": {
       "type": "string",
       "value": "55"
@@ -2775,10 +2527,6 @@
       "value": "black"
     },
     "wear_metadata_show_credits@material": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_note_show_cover@halo": {
       "type": "boolean",
       "value": true
     },
@@ -2814,21 +2562,9 @@
       "type": "string",
       "value": "400"
     },
-    "wear_title_font_flex_grade@vinyl": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_volume_style@artist": {
       "type": "string",
       "value": "pulse"
-    },
-    "wear_shading_color_mode@eclipse": {
-      "type": "string",
-      "value": "black"
-    },
-    "wear_clock_opacity@aurora": {
-      "type": "string",
-      "value": "60"
     },
     "wear_aod_color_mode@frame": {
       "type": "string",
@@ -2846,33 +2582,17 @@
       "type": "string",
       "value": "album"
     },
-    "wear_artist_font_weight@vinyl": {
-      "type": "string",
-      "value": "400"
-    },
     "wear_artist_outline_color_mode@poster": {
       "type": "string",
       "value": "black"
-    },
-    "wear_title_text_mode@spectrum": {
-      "type": "string",
-      "value": "smart"
     },
     "wear_clock_font_flex_optical_size@note": {
       "type": "string",
       "value": "18"
     },
-    "wear_note_cover_shape@vinyl": {
-      "type": "string",
-      "value": "circle"
-    },
     "wear_source_icon_opacity@ribbon": {
       "type": "string",
       "value": "100"
-    },
-    "wear_title_outline_style@vinyl": {
-      "type": "string",
-      "value": "none"
     },
     "wear_title_font_flex_optical_size@chat": {
       "type": "string",
@@ -2889,10 +2609,6 @@
     "wear_color_modifier@carousel": {
       "type": "string",
       "value": "none"
-    },
-    "wear_normal_color_multi@eclipse": {
-      "type": "boolean",
-      "value": true
     },
     "wear_aod_show_art@metadata": {
       "type": "boolean",
@@ -2922,10 +2638,6 @@
       "type": "string",
       "value": "0"
     },
-    "screen_buttons_bg_style@depth": {
-      "type": "string",
-      "value": "glass"
-    },
     "wear_lyrics_font_flex_optical_size@artist": {
       "type": "string",
       "value": "18"
@@ -2942,23 +2654,11 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_clock_font_scale@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_lyrics_font@frame": {
       "type": "string",
       "value": "follow"
     },
     "wear_clock_adaptive_contrast@note": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_title_outline_style@aurora": {
-      "type": "string",
-      "value": "none"
-    },
-    "wear_artist_adaptive_contrast@depth": {
       "type": "boolean",
       "value": true
     },
@@ -2982,10 +2682,6 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_color_modifier@aurora": {
-      "type": "string",
-      "value": "none"
-    },
     "wear_queue_custom_color@immersive": {
       "type": "string",
       "value": "#000000"
@@ -2998,10 +2694,6 @@
       "type": "boolean",
       "value": false
     },
-    "wear_title_text_bg_opacity@spectrum": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_artist_shadow_strength@matejdro": {
       "type": "string",
       "value": "100"
@@ -3009,10 +2701,6 @@
     "wear_track_time_font_scale@note": {
       "type": "string",
       "value": "100"
-    },
-    "wear_artist_outline_style@vinyl": {
-      "type": "string",
-      "value": "none"
     },
     "wear_artist_font_opacity@immersive": {
       "type": "string",
@@ -3050,14 +2738,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_lyrics_font_flex_width@depth": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_artist_font_flex_width@eclipse": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_screen_theme@artist": {
       "type": "string",
       "value": "default"
@@ -3069,18 +2749,6 @@
     "wear_title_font_flex_width@material": {
       "type": "string",
       "value": "100"
-    },
-    "wear_quadrant_tap_flash@aurora": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_track_time_font_flex_width@spectrum": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_clock_font_italic@aurora": {
-      "type": "boolean",
-      "value": false
     },
     "wear_track_time_font_scale@expressive": {
       "type": "string",
@@ -3109,18 +2777,6 @@
     "wear_artist_font_opacity@chat": {
       "type": "string",
       "value": "100"
-    },
-    "album_art_blur_radius@halo": {
-      "type": "string",
-      "value": "35"
-    },
-    "wear_metadata_show_credits@depth": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_aod_show_transport@spectrum": {
-      "type": "boolean",
-      "value": true
     },
     "wear_artist_font_italic@artist": {
       "type": "boolean",
@@ -3162,17 +2818,9 @@
       "type": "string",
       "value": "100"
     },
-    "wear_keep_screen_on@halo": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_artist_text_bg_opacity@classic": {
       "type": "string",
       "value": "100"
-    },
-    "wear_album_art_source@depth": {
-      "type": "string",
-      "value": "local"
     },
     "wear_show_up_next_pill@studio": {
       "type": "boolean",
@@ -3258,14 +2906,6 @@
       "type": "string",
       "value": "#CDD2F0"
     },
-    "wear_clock_font@aurora": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_clock_font_italic@depth": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_artist_shadow_color_mode@frame": {
       "type": "string",
       "value": "black"
@@ -3306,10 +2946,6 @@
       "type": "string",
       "value": "default"
     },
-    "wear_quick_panel_color_mode@depth": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_aod_show_progress@studio": {
       "type": "boolean",
       "value": true
@@ -3326,10 +2962,6 @@
       "type": "string",
       "value": "0"
     },
-    "wear_artist_font_tracking@halo": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_font@ribbon": {
       "type": "string",
       "value": "google_sans_flex"
@@ -3342,14 +2974,6 @@
       "type": "string",
       "value": "always"
     },
-    "wear_text_block_align@depth": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_show_up_next_pill@depth": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_volume_color_mode@frame": {
       "type": "string",
       "value": "desaturated"
@@ -3361,10 +2985,6 @@
     "wear_volume_layout@verse": {
       "type": "string",
       "value": "ring"
-    },
-    "screen_buttons_curve_style@depth": {
-      "type": "string",
-      "value": "arc"
     },
     "wear_metadata_show_playback@classic": {
       "type": "boolean",
@@ -3390,10 +3010,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_chat_cover_shape@halo": {
-      "type": "string",
-      "value": "circle"
-    },
     "wear_artist_font_tracking@metadata": {
       "type": "string",
       "value": "0"
@@ -3418,10 +3034,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_metadata_show_release@halo": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_shadow_color_mode@material": {
       "type": "string",
       "value": "black"
@@ -3429,14 +3041,6 @@
     "screen_buttons_shape@note": {
       "type": "string",
       "value": "rounded_square_medium"
-    },
-    "wear_track_time_font_scale@aurora": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_list_row_size@vinyl": {
-      "type": "string",
-      "value": "normal"
     },
     "wear_show_track_artist@artist": {
       "type": "boolean",
@@ -3486,14 +3090,6 @@
       "type": "string",
       "value": "100"
     },
-    "album_art_filter@halo": {
-      "type": "string",
-      "value": "none"
-    },
-    "wear_artist_font_flex_roundness@spectrum": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_artist_font_flex_roundness@split": {
       "type": "string",
       "value": "0"
@@ -3505,10 +3101,6 @@
     "wear_track_time_font_weight@material": {
       "type": "string",
       "value": "400"
-    },
-    "wear_metadata_show_cover@depth": {
-      "type": "boolean",
-      "value": true
     },
     "wear_source_icon_scale@artist": {
       "type": "string",
@@ -3522,10 +3114,6 @@
       "type": "string",
       "value": "edge"
     },
-    "wear_metadata_show_playback@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_font_flex_grade@studio": {
       "type": "string",
       "value": "0"
@@ -3534,25 +3122,9 @@
       "type": "string",
       "value": "100"
     },
-    "wear_quadrant_tap_flash@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_lyrics_color_mode@note": {
       "type": "string",
       "value": "follow"
-    },
-    "wear_note_show_cover@vinyl": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_artist_shadow_style@spectrum": {
-      "type": "string",
-      "value": "none"
-    },
-    "wear_aod_art_treatment@aurora": {
-      "type": "string",
-      "value": "blur"
     },
     "wear_clock_opacity@note": {
       "type": "string",
@@ -3586,21 +3158,9 @@
       "type": "string",
       "value": "normal"
     },
-    "wear_player_shading_style@halo": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_edge_seek_enabled@split": {
       "type": "boolean",
       "value": true
-    },
-    "ambient_album_art_opacity@aurora": {
-      "type": "string",
-      "value": "55"
-    },
-    "wear_edge_progress_visible@eclipse": {
-      "type": "boolean",
-      "value": false
     },
     "wear_queue_backdrop_style@matejdro": {
       "type": "string",
@@ -3626,10 +3186,6 @@
       "type": "boolean",
       "value": false
     },
-    "wear_font_flex_width@depth": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_internal_progress_visible@note": {
       "type": "boolean",
       "value": true
@@ -3637,14 +3193,6 @@
     "wear_artist_shadow_style@poster": {
       "type": "string",
       "value": "none"
-    },
-    "wear_track_time_font_flex_optical_size@eclipse": {
-      "type": "string",
-      "value": "18"
-    },
-    "wear_edge_progress_visible@aurora": {
-      "type": "boolean",
-      "value": true
     },
     "wear_note_cover_shape@material": {
       "type": "string",
@@ -3661,10 +3209,6 @@
     "wear_quick_panel_shortcut_cover@note": {
       "type": "boolean",
       "value": true
-    },
-    "wear_lyrics_font_flex_roundness@vinyl": {
-      "type": "string",
-      "value": "0"
     },
     "wear_title_outline_color_mode@frame": {
       "type": "string",
@@ -3694,23 +3238,11 @@
       "type": "boolean",
       "value": true
     },
-    "wear_overlay_backdrop_style@vinyl": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_artist_font_tracking@poster": {
       "type": "string",
       "value": "0"
     },
     "wear_title_shadow_style@material": {
-      "type": "string",
-      "value": "none"
-    },
-    "wear_text_block_position@vinyl": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_artist_shadow_style@depth": {
       "type": "string",
       "value": "none"
     },
@@ -3730,25 +3262,13 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_metadata_show_credits@aurora": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_keep_screen_on@expressive": {
       "type": "boolean",
       "value": false
     },
-    "wear_font@vinyl": {
-      "type": "string",
-      "value": "google_sans"
-    },
     "wear_title_font_weight@carousel": {
       "type": "string",
       "value": "400"
-    },
-    "wear_progress_layout@vinyl": {
-      "type": "string",
-      "value": "edge"
     },
     "wear_font_flex_grade@metadata": {
       "type": "string",
@@ -3778,14 +3298,6 @@
       "type": "boolean",
       "value": true
     },
-    "screen_buttons_opacity@halo": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_title_outline_color_mode@spectrum": {
-      "type": "string",
-      "value": "black"
-    },
     "wear_title_font_italic@poster": {
       "type": "boolean",
       "value": false
@@ -3806,10 +3318,6 @@
       "type": "string",
       "value": "normal"
     },
-    "wear_accent_floor@eclipse": {
-      "type": "string",
-      "value": "off"
-    },
     "wear_track_time_font_flex_width@material": {
       "type": "string",
       "value": "100"
@@ -3825,10 +3333,6 @@
     "wear_title_font_italic@material": {
       "type": "boolean",
       "value": false
-    },
-    "wear_font_flex_roundness@halo": {
-      "type": "string",
-      "value": "0"
     },
     "screen_buttons_bg_style@studio": {
       "type": "string",
@@ -3858,10 +3362,6 @@
       "type": "string",
       "value": "black"
     },
-    "wear_edge_progress_visible@halo": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_shadow_strength@verse": {
       "type": "string",
       "value": "100"
@@ -3878,29 +3378,13 @@
       "type": "string",
       "value": "18"
     },
-    "wear_artist_font@spectrum": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_font_flex_width@studio": {
       "type": "string",
       "value": "100"
     },
-    "wear_artist_shadow_color_mode@depth": {
-      "type": "string",
-      "value": "black"
-    },
     "wear_title_text_mode@metadata": {
       "type": "string",
       "value": "marquee"
-    },
-    "wear_font_flex_width@eclipse": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_color_hue_shift@halo": {
-      "type": "string",
-      "value": "0"
     },
     "wear_track_time_mode@note": {
       "type": "string",
@@ -3922,10 +3406,6 @@
       "type": "string",
       "value": "black"
     },
-    "wear_album_art_source@spectrum": {
-      "type": "string",
-      "value": "local"
-    },
     "wear_show_track_artist@metadata": {
       "type": "boolean",
       "value": true
@@ -3934,29 +3414,9 @@
       "type": "string",
       "value": "100"
     },
-    "wear_carousel_card_shape@halo": {
-      "type": "string",
-      "value": "rounded"
-    },
-    "wear_track_time_font_weight@aurora": {
-      "type": "string",
-      "value": "400"
-    },
-    "wear_clock_adaptive_contrast@depth": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_show_track_title@artist": {
       "type": "boolean",
       "value": true
-    },
-    "wear_title_shadow_style@vinyl": {
-      "type": "string",
-      "value": "none"
-    },
-    "wear_title_font_tracking@halo": {
-      "type": "string",
-      "value": "0"
     },
     "album_art_blur_radius@artist": {
       "type": "string",
@@ -3966,17 +3426,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_show_track_title@depth": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_album_accent_source@metadata": {
       "type": "string",
       "value": "balanced"
-    },
-    "wear_text_block_position@halo": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_clock_font_flex_width@matejdro": {
       "type": "string",
@@ -3993,14 +3445,6 @@
     "wear_aod_show_clock@verse": {
       "type": "boolean",
       "value": true
-    },
-    "wear_artist_text_bg_opacity@spectrum": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_clock_font@depth": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_font_flex_roundness@studio": {
       "type": "string",
@@ -4050,10 +3494,6 @@
       "type": "string",
       "value": "400"
     },
-    "wear_title_text_bg_opacity@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
     "album_art_blur_radius@classic": {
       "type": "string",
       "value": "35"
@@ -4062,23 +3502,11 @@
       "type": "string",
       "value": "outline"
     },
-    "wear_track_time_font_flex_grade@vinyl": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_metadata_show_technical@verse": {
       "type": "boolean",
       "value": true
     },
-    "wear_title_font_scale@aurora": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_track_time_font_scale@frame": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_title_font_scale@eclipse": {
       "type": "string",
       "value": "100"
     },
@@ -4087,10 +3515,6 @@
       "value": true
     },
     "wear_show_track_artist@note": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_aod_show_track_info@eclipse": {
       "type": "boolean",
       "value": true
     },
@@ -4106,14 +3530,6 @@
       "type": "string",
       "value": "0"
     },
-    "wear_title_text_bg_style@depth": {
-      "type": "string",
-      "value": "none"
-    },
-    "wear_artist_shadow_strength@aurora": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_font_flex_grade@verse": {
       "type": "string",
       "value": "0"
@@ -4122,25 +3538,9 @@
       "type": "boolean",
       "value": false
     },
-    "wear_title_outline_color_mode@aurora": {
-      "type": "string",
-      "value": "black"
-    },
-    "wear_progress_style@eclipse": {
-      "type": "string",
-      "value": "solid"
-    },
-    "wear_title_outline_color_mode@depth": {
-      "type": "string",
-      "value": "black"
-    },
     "wear_aod_intensity@immersive": {
       "type": "string",
       "value": "100"
-    },
-    "wear_title_shadow_style@eclipse": {
-      "type": "string",
-      "value": "none"
     },
     "wear_title_font_scale@carousel": {
       "type": "string",
@@ -4170,10 +3570,6 @@
       "type": "string",
       "value": "frost"
     },
-    "wear_track_time_font_flex_optical_size@vinyl": {
-      "type": "string",
-      "value": "18"
-    },
     "wear_clock_font_flex_width@expressive": {
       "type": "string",
       "value": "100"
@@ -4194,21 +3590,9 @@
       "type": "string",
       "value": "circle"
     },
-    "wear_note_show_cover@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_font@material": {
       "type": "string",
       "value": "roboto"
-    },
-    "wear_clock_font_tracking@depth": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_show_track_title@eclipse": {
-      "type": "boolean",
-      "value": true
     },
     "wear_metadata_show_credits@note": {
       "type": "boolean",
@@ -4222,17 +3606,9 @@
       "type": "string",
       "value": "rounded"
     },
-    "wear_quick_panel_layout@eclipse": {
-      "type": "string",
-      "value": "stacked"
-    },
     "wear_clock_font_flex_grade@expressive": {
       "type": "string",
       "value": "0"
-    },
-    "wear_clock_adaptive_contrast@eclipse": {
-      "type": "boolean",
-      "value": true
     },
     "wear_edge_seek_enabled@chat": {
       "type": "boolean",
@@ -4266,17 +3642,9 @@
       "type": "string",
       "value": "meter"
     },
-    "wear_text_block_align@aurora": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_internal_progress_visible@ribbon": {
       "type": "boolean",
       "value": true
-    },
-    "wear_clock_font_scale@aurora": {
-      "type": "string",
-      "value": "100"
     },
     "wear_lyrics_font_flex_roundness@split": {
       "type": "string",
@@ -4302,25 +3670,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_title_font_flex_width@depth": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_accent_floor_color_mode@spectrum": {
-      "type": "string",
-      "value": "album"
-    },
     "wear_album_art_fade@metadata": {
       "type": "boolean",
       "value": true
-    },
-    "wear_progress_gradient@eclipse": {
-      "type": "boolean",
-      "value": true
-    },
-    "screen_buttons_opacity@spectrum": {
-      "type": "string",
-      "value": "100"
     },
     "wear_artist_font_flex_grade@poster": {
       "type": "string",
@@ -4338,17 +3690,9 @@
       "type": "string",
       "value": "0"
     },
-    "wear_artist_font_flex_width@depth": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_aod_show_transport@classic": {
       "type": "boolean",
       "value": true
-    },
-    "wear_mini_buttons_mode@depth": {
-      "type": "string",
-      "value": "never"
     },
     "wear_title_font_tracking@classic": {
       "type": "string",
@@ -4358,29 +3702,13 @@
       "type": "string",
       "value": "tall"
     },
-    "wear_color_treatment@spectrum": {
-      "type": "string",
-      "value": "expressive"
-    },
     "wear_track_time_mode@carousel": {
       "type": "string",
       "value": "always"
     },
-    "wear_title_font_tracking@aurora": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_aod_show_clock@vinyl": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_aod_show_pills@studio": {
       "type": "boolean",
       "value": false
-    },
-    "wear_source_icon_scale@depth": {
-      "type": "string",
-      "value": "100"
     },
     "wear_title_text_case@artist": {
       "type": "string",
@@ -4394,39 +3722,15 @@
       "type": "boolean",
       "value": true
     },
-    "wear_quick_panel_layout@halo": {
-      "type": "string",
-      "value": "stacked"
-    },
-    "wear_up_next_pill_style@aurora": {
-      "type": "string",
-      "value": "follow"
-    },
-    "dim_album_art@halo": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_color_mode@poster": {
       "type": "string",
       "value": "face"
-    },
-    "always_show_time@eclipse": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_quick_panel_shortcut_cover@depth": {
-      "type": "boolean",
-      "value": false
     },
     "wear_artist_shadow_color_mode@immersive": {
       "type": "string",
       "value": "black"
     },
     "wear_show_source_icon@chat": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_edge_seek_enabled@vinyl": {
       "type": "boolean",
       "value": true
     },
@@ -4446,10 +3750,6 @@
       "type": "boolean",
       "value": false
     },
-    "wear_clock_font_tracking@eclipse": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_show_track_artist@chat": {
       "type": "boolean",
       "value": true
@@ -4461,10 +3761,6 @@
     "wear_title_outline_style@matejdro": {
       "type": "string",
       "value": "none"
-    },
-    "wear_artist_font_weight@spectrum": {
-      "type": "string",
-      "value": "400"
     },
     "wear_title_text_bg_color_mode@verse": {
       "type": "string",
@@ -4482,10 +3778,6 @@
       "type": "string",
       "value": "none"
     },
-    "wear_title_adaptive_contrast@vinyl": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_font_italic@expressive": {
       "type": "boolean",
       "value": false
@@ -4497,10 +3789,6 @@
     "wear_expressive_seek_mode@ribbon": {
       "type": "string",
       "value": "central"
-    },
-    "wear_metadata_show_cover@aurora": {
-      "type": "boolean",
-      "value": true
     },
     "wear_accent_floor_color_mode@verse": {
       "type": "string",
@@ -4526,10 +3814,6 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_clock_font_flex_grade@depth": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_title_color_mode@material": {
       "type": "string",
       "value": "face"
@@ -4541,10 +3825,6 @@
     "wear_color_modifier@classic": {
       "type": "string",
       "value": "none"
-    },
-    "wear_artist_font_flex_optical_size@vinyl": {
-      "type": "string",
-      "value": "18"
     },
     "wear_title_text_bg_style@immersive": {
       "type": "string",
@@ -4574,21 +3854,9 @@
       "type": "string",
       "value": "100"
     },
-    "wear_player_shading_style@depth": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_volume_color_mode@depth": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_title_centered@classic": {
       "type": "boolean",
       "value": false
-    },
-    "wear_chat_cover_shape@eclipse": {
-      "type": "string",
-      "value": "circle"
     },
     "wear_track_time_font_flex_roundness@metadata": {
       "type": "string",
@@ -4610,29 +3878,13 @@
       "type": "string",
       "value": "central"
     },
-    "wear_clock_color_mode@depth": {
-      "type": "string",
-      "value": "white"
-    },
     "wear_queue_color_mode@note": {
       "type": "string",
       "value": "follow"
     },
-    "wear_mini_buttons_mode@halo": {
-      "type": "string",
-      "value": "always"
-    },
-    "wear_artist_adaptive_contrast@eclipse": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_artist_shadow_color_mode@poster": {
       "type": "string",
       "value": "black"
-    },
-    "wear_clock_font_flex_grade@eclipse": {
-      "type": "string",
-      "value": "0"
     },
     "wear_clock_font_tracking@ribbon": {
       "type": "string",
@@ -4641,10 +3893,6 @@
     "wear_seek_layout@matejdro": {
       "type": "string",
       "value": "edge"
-    },
-    "wear_artist_text_bg_style@spectrum": {
-      "type": "string",
-      "value": "none"
     },
     "wear_metadata_show_identifiers@matejdro": {
       "type": "boolean",
@@ -4666,43 +3914,15 @@
       "type": "string",
       "value": "off"
     },
-    "album_art_filter@vinyl": {
-      "type": "string",
-      "value": "none"
-    },
-    "wear_track_time_font_scale@depth": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_progress_layout@eclipse": {
-      "type": "string",
-      "value": "edge"
-    },
     "screen_buttons_shape@carousel": {
       "type": "string",
       "value": "squircle"
-    },
-    "wear_clock_adaptive_contrast@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
-    "album_art_blur_radius@vinyl": {
-      "type": "string",
-      "value": "35"
     },
     "wear_aod_intensity@chat": {
       "type": "string",
       "value": "100"
     },
-    "wear_gestures_mode@spectrum": {
-      "type": "string",
-      "value": "always"
-    },
     "wear_metadata_show_credits@expressive": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_metadata_show_playback@depth": {
       "type": "boolean",
       "value": true
     },
@@ -4722,10 +3942,6 @@
       "type": "string",
       "value": "18"
     },
-    "wear_lyrics_font@spectrum": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_clock_font_scale@chat": {
       "type": "string",
       "value": "100"
@@ -4734,21 +3950,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_artist_font_flex_grade@vinyl": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_classic_icons_visible@eclipse": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_clock_font_flex_grade@frame": {
       "type": "string",
       "value": "0"
-    },
-    "wear_title_text_bg_style@eclipse": {
-      "type": "string",
-      "value": "none"
     },
     "wear_artist_shadow_strength@verse": {
       "type": "string",
@@ -4786,10 +3990,6 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_title_font_weight@halo": {
-      "type": "string",
-      "value": "400"
-    },
     "wear_shading_color_mode@chat": {
       "type": "string",
       "value": "black"
@@ -4818,19 +4018,7 @@
       "type": "string",
       "value": "none"
     },
-    "wear_volume_color_mode@eclipse": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_clock_font_italic@halo": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_aod_show_clock@split": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_chat_show_cover@depth": {
       "type": "boolean",
       "value": true
     },
@@ -4845,10 +4033,6 @@
     "screen_buttons_shape@matejdro": {
       "type": "string",
       "value": "pill"
-    },
-    "wear_aod_art_treatment@depth": {
-      "type": "string",
-      "value": "blur"
     },
     "wear_title_shadow_strength@classic": {
       "type": "string",
@@ -4866,10 +4050,6 @@
       "type": "string",
       "value": "18"
     },
-    "wear_keep_screen_on@aurora": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_title_text_case@ribbon": {
       "type": "string",
       "value": "normal"
@@ -4882,17 +4062,9 @@
       "type": "boolean",
       "value": true
     },
-    "screen_buttons_shape@depth": {
-      "type": "string",
-      "value": "pill"
-    },
     "wear_clock_font_weight@poster": {
       "type": "string",
       "value": "1000"
-    },
-    "wear_font@aurora": {
-      "type": "string",
-      "value": "google_sans"
     },
     "wear_artist_font@studio": {
       "type": "string",
@@ -4910,17 +4082,9 @@
       "type": "string",
       "value": "0"
     },
-    "wear_title_shadow_color_mode@vinyl": {
-      "type": "string",
-      "value": "black"
-    },
     "wear_metadata_show_core@artist": {
       "type": "boolean",
       "value": true
-    },
-    "wear_clock_font_italic@eclipse": {
-      "type": "boolean",
-      "value": false
     },
     "wear_clock_opacity@chat": {
       "type": "string",
@@ -4942,21 +4106,9 @@
       "type": "string",
       "value": "expressive"
     },
-    "wear_aod_show_progress@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
-    "overlay_blur_radius@depth": {
-      "type": "string",
-      "value": "35"
-    },
     "wear_list_row_size@verse": {
       "type": "string",
       "value": "normal"
-    },
-    "wear_title_font_tracking@spectrum": {
-      "type": "string",
-      "value": "0"
     },
     "wear_metadata_show_technical@expressive": {
       "type": "boolean",
@@ -4982,10 +4134,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_lyrics_font_flex_optical_size@eclipse": {
-      "type": "string",
-      "value": "18"
-    },
     "wear_album_art_fade@poster": {
       "type": "boolean",
       "value": true
@@ -5002,17 +4150,9 @@
       "type": "string",
       "value": "0"
     },
-    "wear_aod_show_art@eclipse": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_title_font@poster": {
       "type": "string",
       "value": "follow"
-    },
-    "wear_artist_text_bg_opacity@halo": {
-      "type": "string",
-      "value": "100"
     },
     "album_art_blur_radius@split": {
       "type": "string",
@@ -5042,10 +4182,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_title_font@depth": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_artist_shadow_style@frame": {
       "type": "string",
       "value": "none"
@@ -5057,10 +4193,6 @@
     "wear_lyrics_font_flex_grade@poster": {
       "type": "string",
       "value": "0"
-    },
-    "wear_font_flex_optical_size@depth": {
-      "type": "string",
-      "value": "18"
     },
     "rotary_seek": {
       "type": "boolean",
@@ -5083,10 +4215,6 @@
       "value": "0"
     },
     "screen_buttons_opacity@material": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_artist_shadow_strength@eclipse": {
       "type": "string",
       "value": "100"
     },
@@ -5114,10 +4242,6 @@
       "type": "string",
       "value": "18"
     },
-    "wear_clock_font@eclipse": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_internal_progress_visible@chat": {
       "type": "boolean",
       "value": true
@@ -5126,37 +4250,17 @@
       "type": "string",
       "value": "black"
     },
-    "wear_lyrics_font_flex_optical_size@vinyl": {
-      "type": "string",
-      "value": "18"
-    },
     "wear_metadata_show_playback@ribbon": {
       "type": "boolean",
       "value": true
-    },
-    "wear_lyrics_font@aurora": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_edge_seek_enabled@artist": {
       "type": "boolean",
       "value": true
     },
-    "wear_artist_shadow_strength@depth": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_aod_color_mode@material": {
       "type": "string",
       "value": "album"
-    },
-    "wear_clock_color_mode@eclipse": {
-      "type": "string",
-      "value": "white"
-    },
-    "wear_lyrics_font_flex_grade@halo": {
-      "type": "string",
-      "value": "0"
     },
     "wear_accent_floor@note": {
       "type": "string",
@@ -5178,14 +4282,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_classic_icons_visible@vinyl": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_title_text_bg_style@aurora": {
-      "type": "string",
-      "value": "none"
-    },
     "wear_title_color_mode@frame": {
       "type": "string",
       "value": "face"
@@ -5194,14 +4290,6 @@
       "type": "string",
       "value": "18"
     },
-    "wear_title_font_opacity@eclipse": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_artist_text_case@vinyl": {
-      "type": "string",
-      "value": "normal"
-    },
     "wear_overlay_backdrop_style@verse": {
       "type": "string",
       "value": "black"
@@ -5209,10 +4297,6 @@
     "wear_metadata_show_cover@material": {
       "type": "boolean",
       "value": true
-    },
-    "screen_buttons_bg_style@halo": {
-      "type": "string",
-      "value": "transparent"
     },
     "wear_clock_font_flex_grade@verse": {
       "type": "string",
@@ -5225,14 +4309,6 @@
     "wear_normal_color_multi@classic": {
       "type": "boolean",
       "value": false
-    },
-    "wear_artist_font_scale@aurora": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_clock_font_flex_width@depth": {
-      "type": "string",
-      "value": "100"
     },
     "wear_source_icon_scale@note": {
       "type": "string",
@@ -5254,17 +4330,9 @@
       "type": "string",
       "value": "100"
     },
-    "wear_track_time_mode@aurora": {
-      "type": "string",
-      "value": "always"
-    },
     "wear_title_text_mode@carousel": {
       "type": "string",
       "value": "wrap3"
-    },
-    "wear_title_font_opacity@halo": {
-      "type": "string",
-      "value": "100"
     },
     "wear_album_accent_source@split": {
       "type": "string",
@@ -5286,10 +4354,6 @@
       "type": "string",
       "value": "0"
     },
-    "wear_aod_show_art@aurora": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_seek_layout@expressive": {
       "type": "string",
       "value": "edge_thick"
@@ -5306,10 +4370,6 @@
       "type": "string",
       "value": "edge"
     },
-    "wear_title_font_weight@depth": {
-      "type": "string",
-      "value": "400"
-    },
     "wear_title_adaptive_contrast@frame": {
       "type": "boolean",
       "value": true
@@ -5318,10 +4378,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_track_time_font_tracking@halo": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_volume_backdrop_style@immersive": {
       "type": "string",
       "value": "shared"
@@ -5329,10 +4385,6 @@
     "wear_note_cover_shape@ribbon": {
       "type": "string",
       "value": "circle"
-    },
-    "wear_artist_text_bg_opacity@vinyl": {
-      "type": "string",
-      "value": "100"
     },
     "wear_overlay_backdrop_style@classic": {
       "type": "string",
@@ -5350,31 +4402,11 @@
       "type": "string",
       "value": "100"
     },
-    "wear_artist_shadow_strength@halo": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_text_block_align@spectrum": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_color_hue_shift@depth": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_title_font_flex_grade@matejdro": {
       "type": "string",
       "value": "0"
     },
-    "wear_track_time_mode@spectrum": {
-      "type": "string",
-      "value": "always"
-    },
     "wear_aod_show_pills@classic": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_aod_show_pills@halo": {
       "type": "boolean",
       "value": false
     },
@@ -5385,14 +4417,6 @@
     "wear_title_shadow_style@classic": {
       "type": "string",
       "value": "none"
-    },
-    "wear_color_treatment@halo": {
-      "type": "string",
-      "value": "expressive"
-    },
-    "wear_lyrics_font_flex_roundness@halo": {
-      "type": "string",
-      "value": "0"
     },
     "wear_internal_progress_visible@carousel": {
       "type": "boolean",
@@ -5426,10 +4450,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_expressive_seek_mode@aurora": {
-      "type": "string",
-      "value": "central"
-    },
     "wear_font_flex_roundness@classic": {
       "type": "string",
       "value": "0"
@@ -5450,10 +4470,6 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_artist_shadow_strength@spectrum": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_clock_font_italic@artist": {
       "type": "boolean",
       "value": false
@@ -5466,10 +4482,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_artist_font_scale@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_artist_font_italic@metadata": {
       "type": "boolean",
       "value": false
@@ -5477,18 +4489,6 @@
     "wear_clock_opacity@material": {
       "type": "string",
       "value": "60"
-    },
-    "wear_title_shadow_strength@halo": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_metadata_show_identifiers@depth": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_title_text_case@depth": {
-      "type": "string",
-      "value": "normal"
     },
     "wear_artist_color_mode@poster": {
       "type": "string",
@@ -5510,25 +4510,9 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_track_time_font_flex_roundness@aurora": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_track_time_mode@verse": {
       "type": "string",
       "value": "always"
-    },
-    "wear_show_track_artist@depth": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_seek_layout@vinyl": {
-      "type": "string",
-      "value": "edge"
-    },
-    "wear_quick_panel_style@depth": {
-      "type": "string",
-      "value": "glass"
     },
     "wear_aod_show_transport@ribbon": {
       "type": "boolean",
@@ -5546,17 +4530,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_chat_cover_shape@vinyl": {
-      "type": "string",
-      "value": "circle"
-    },
     "wear_carousel_card_shape@carousel": {
       "type": "string",
       "value": "squircle"
-    },
-    "wear_metadata_show_technical@vinyl": {
-      "type": "boolean",
-      "value": true
     },
     "wear_track_time_font_weight@matejdro": {
       "type": "string",
@@ -5570,10 +4546,6 @@
       "type": "string",
       "value": "acrylic"
     },
-    "dim_album_art@depth": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_artist_font_tracking@carousel": {
       "type": "string",
       "value": "0"
@@ -5582,33 +4554,13 @@
       "type": "string",
       "value": "0"
     },
-    "wear_aod_show_track_info@vinyl": {
-      "type": "boolean",
-      "value": true
-    },
-    "dim_album_art@aurora": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_clock_opacity@frame": {
       "type": "string",
       "value": "100"
     },
-    "wear_title_text_bg_color_mode@depth": {
-      "type": "string",
-      "value": "black"
-    },
     "wear_track_time_font_flex_roundness@classic": {
       "type": "string",
       "value": "0"
-    },
-    "wear_aod_show_art@halo": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_artist_font_weight@halo": {
-      "type": "string",
-      "value": "400"
     },
     "wear_overlay_backdrop_style@material": {
       "type": "string",
@@ -5626,14 +4578,6 @@
       "type": "string",
       "value": "drag"
     },
-    "wear_list_row_size@spectrum": {
-      "type": "string",
-      "value": "normal"
-    },
-    "wear_title_text_bg_color_mode@vinyl": {
-      "type": "string",
-      "value": "black"
-    },
     "wear_lyrics_color_mode@classic": {
       "type": "string",
       "value": "follow"
@@ -5641,10 +4585,6 @@
     "wear_player_shading_style@frame": {
       "type": "string",
       "value": "follow"
-    },
-    "wear_clock_font_flex_optical_size@spectrum": {
-      "type": "string",
-      "value": "18"
     },
     "wear_title_outline_style@studio": {
       "type": "string",
@@ -5654,25 +4594,13 @@
       "type": "string",
       "value": "0"
     },
-    "wear_artist_text_bg_opacity@depth": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_artist_text_case@split": {
       "type": "string",
       "value": "normal"
     },
-    "wear_font_flex_optical_size@vinyl": {
-      "type": "string",
-      "value": "18"
-    },
     "wear_aod_show_clock@immersive": {
       "type": "boolean",
       "value": true
-    },
-    "wear_clock_font_flex_roundness@depth": {
-      "type": "string",
-      "value": "0"
     },
     "wear_mini_buttons_mode@classic": {
       "type": "string",
@@ -5689,10 +4617,6 @@
     "wear_volume_layout@expressive": {
       "type": "string",
       "value": "edge"
-    },
-    "wear_clock_font_flex_roundness@halo": {
-      "type": "string",
-      "value": "0"
     },
     "wear_gestures_mode@frame": {
       "type": "string",
@@ -5713,10 +4637,6 @@
     "wear_aod_show_progress@note": {
       "type": "boolean",
       "value": true
-    },
-    "wear_artist_font_flex_grade@spectrum": {
-      "type": "string",
-      "value": "0"
     },
     "wear_normal_color_multi@material": {
       "type": "boolean",
@@ -5762,21 +4682,9 @@
       "type": "boolean",
       "value": false
     },
-    "wear_clock_font_scale@spectrum": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_clock_font_weight@expressive": {
       "type": "string",
       "value": "515"
-    },
-    "wear_quick_panel_layout@vinyl": {
-      "type": "string",
-      "value": "stacked"
-    },
-    "wear_progress_color_mode@vinyl": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_title_text_case@expressive": {
       "type": "string",
@@ -5814,10 +4722,6 @@
       "type": "string",
       "value": "black"
     },
-    "wear_album_accent_source@aurora": {
-      "type": "string",
-      "value": "balanced"
-    },
     "wear_track_time_font_opacity@material": {
       "type": "string",
       "value": "100"
@@ -5838,17 +4742,9 @@
       "type": "string",
       "value": "rounded"
     },
-    "wear_metadata_show_identifiers@halo": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_artist_text_bg_style@note": {
       "type": "string",
       "value": "none"
-    },
-    "wear_title_shadow_color_mode@eclipse": {
-      "type": "string",
-      "value": "black"
     },
     "wear_quadrant_tap_flash@ribbon": {
       "type": "boolean",
@@ -5894,21 +4790,9 @@
       "type": "string",
       "value": "circle"
     },
-    "screen_buttons_shape@aurora": {
-      "type": "string",
-      "value": "pill"
-    },
-    "wear_color_modifier@spectrum": {
-      "type": "string",
-      "value": "none"
-    },
     "wear_metadata_show_playback@artist": {
       "type": "boolean",
       "value": true
-    },
-    "wear_seek_layout@aurora": {
-      "type": "string",
-      "value": "edge"
     },
     "screen_buttons_shape@frame": {
       "type": "string",
@@ -5930,17 +4814,9 @@
       "type": "string",
       "value": "always"
     },
-    "wear_title_font_flex_roundness@vinyl": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_title_font_flex_grade@artist": {
       "type": "string",
       "value": "0"
-    },
-    "wear_aod_show_transport@halo": {
-      "type": "boolean",
-      "value": true
     },
     "wear_album_art_fade@chat": {
       "type": "boolean",
@@ -5954,15 +4830,7 @@
       "type": "string",
       "value": "0"
     },
-    "wear_artist_color_mode@vinyl": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_aod_show_art@poster": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_artist_font_italic@vinyl": {
       "type": "boolean",
       "value": false
     },
@@ -5973,14 +4841,6 @@
     "wear_title_text_mode@immersive": {
       "type": "string",
       "value": "marquee"
-    },
-    "wear_show_track_artist@aurora": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_track_time_font_weight@eclipse": {
-      "type": "string",
-      "value": "400"
     },
     "wear_track_time_font_weight@frame": {
       "type": "string",
@@ -6010,18 +4870,6 @@
       "type": "string",
       "value": "18"
     },
-    "wear_seek_layout@spectrum": {
-      "type": "string",
-      "value": "edge"
-    },
-    "wear_clock_opacity@depth": {
-      "type": "string",
-      "value": "60"
-    },
-    "wear_artist_outline_style@eclipse": {
-      "type": "string",
-      "value": "none"
-    },
     "wear_aod_show_track_info@carousel": {
       "type": "boolean",
       "value": true
@@ -6029,14 +4877,6 @@
     "wear_aod_show_progress@expressive": {
       "type": "boolean",
       "value": true
-    },
-    "wear_title_text_bg_opacity@eclipse": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_artist_color_mode@eclipse": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_queue_backdrop_style@studio": {
       "type": "string",
@@ -6102,33 +4942,13 @@
       "type": "string",
       "value": "0"
     },
-    "wear_progress_color_mode@halo": {
-      "type": "string",
-      "value": "follow"
-    },
     "overlay_blur_radius@expressive": {
       "type": "string",
       "value": "20"
     },
-    "wear_accent_floor_color_mode@vinyl": {
-      "type": "string",
-      "value": "album"
-    },
-    "wear_aod_color_mode@halo": {
-      "type": "string",
-      "value": "white"
-    },
-    "wear_volume_layout@spectrum": {
-      "type": "string",
-      "value": "edge"
-    },
     "wear_aod_color_mode@matejdro": {
       "type": "string",
       "value": "white"
-    },
-    "wear_carousel_card_shape@depth": {
-      "type": "string",
-      "value": "rounded"
     },
     "wear_title_color_mode@expressive": {
       "type": "string",
@@ -6158,10 +4978,6 @@
       "type": "string",
       "value": "smart"
     },
-    "wear_progress_color_mode@eclipse": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_quick_panel_color_mode@verse": {
       "type": "string",
       "value": "desaturated"
@@ -6174,10 +4990,6 @@
       "type": "string",
       "value": "rounded"
     },
-    "wear_title_shadow_strength@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_title_adaptive_contrast@classic": {
       "type": "boolean",
       "value": true
@@ -6186,10 +4998,6 @@
       "type": "boolean",
       "value": false
     },
-    "wear_title_adaptive_contrast@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_track_time_font_flex_optical_size@immersive": {
       "type": "string",
       "value": "18"
@@ -6197,10 +5005,6 @@
     "wear_lyrics_font_flex_width@metadata": {
       "type": "string",
       "value": "100"
-    },
-    "wear_gestures_mode@halo": {
-      "type": "string",
-      "value": "always"
     },
     "wear_artist_text_bg_opacity@frame": {
       "type": "string",
@@ -6230,10 +5034,6 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_metadata_show_release@eclipse": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_text_bg_custom_color@studio": {
       "type": "string",
       "value": "#00FFB9"
@@ -6246,25 +5046,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_title_font_weight@eclipse": {
-      "type": "string",
-      "value": "400"
-    },
     "wear_track_time_font_tracking@verse": {
       "type": "string",
       "value": "0"
-    },
-    "wear_volume_layout@halo": {
-      "type": "string",
-      "value": "edge"
-    },
-    "wear_title_centered@halo": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_aod_show_track_info@halo": {
-      "type": "boolean",
-      "value": true
     },
     "wear_title_text_case@material": {
       "type": "string",
@@ -6273,10 +5057,6 @@
     "wear_artist_font_tracking@matejdro": {
       "type": "string",
       "value": "0"
-    },
-    "wear_artist_font@halo": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_note_cover_shape@studio": {
       "type": "string",
@@ -6289,10 +5069,6 @@
     "wear_color_hue_shift@frame": {
       "type": "string",
       "value": "0"
-    },
-    "wear_title_text_case@eclipse": {
-      "type": "string",
-      "value": "normal"
     },
     "wear_title_text_case@immersive": {
       "type": "string",
@@ -6310,17 +5086,9 @@
       "type": "string",
       "value": "0"
     },
-    "wear_title_adaptive_contrast@depth": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_font_flex_roundness@immersive": {
       "type": "string",
       "value": "0"
-    },
-    "wear_metadata_show_technical@spectrum": {
-      "type": "boolean",
-      "value": true
     },
     "wear_aod_intensity@studio": {
       "type": "string",
@@ -6329,14 +5097,6 @@
     "wear_title_font_weight@frame": {
       "type": "string",
       "value": "400"
-    },
-    "album_art_dim_strength@aurora": {
-      "type": "string",
-      "value": "80"
-    },
-    "wear_artist_text_bg_opacity@eclipse": {
-      "type": "string",
-      "value": "100"
     },
     "wear_text_block_align@poster": {
       "type": "string",
@@ -6357,10 +5117,6 @@
     "wear_aod_art_treatment@ribbon": {
       "type": "string",
       "value": "blur"
-    },
-    "wear_clock_font_flex_width@eclipse": {
-      "type": "string",
-      "value": "100"
     },
     "wear_clock_color_modifier@studio": {
       "type": "string",
@@ -6398,10 +5154,6 @@
       "type": "boolean",
       "value": true
     },
-    "album_art_dim_strength@depth": {
-      "type": "string",
-      "value": "80"
-    },
     "wear_artist_font_weight@classic": {
       "type": "string",
       "value": "400"
@@ -6409,10 +5161,6 @@
     "wear_track_time_font_opacity@frame": {
       "type": "string",
       "value": "100"
-    },
-    "wear_normal_color_multi@spectrum": {
-      "type": "boolean",
-      "value": true
     },
     "wear_lyrics_backdrop_style@matejdro": {
       "type": "string",
@@ -6425,10 +5173,6 @@
     "wear_lyrics_font_flex_grade@material": {
       "type": "string",
       "value": "0"
-    },
-    "screen_buttons_opacity@eclipse": {
-      "type": "string",
-      "value": "100"
     },
     "wear_clock_font_flex_roundness@poster": {
       "type": "string",
@@ -6454,25 +5198,13 @@
       "type": "string",
       "value": "100"
     },
-    "wear_metadata_cover_shape@eclipse": {
-      "type": "string",
-      "value": "rounded"
-    },
     "wear_aod_show_clock@classic": {
       "type": "boolean",
       "value": true
     },
-    "wear_lyrics_font_flex_width@aurora": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_title_font_flex_roundness@split": {
       "type": "string",
       "value": "0"
-    },
-    "wear_artist_font_opacity@spectrum": {
-      "type": "string",
-      "value": "100"
     },
     "wear_color_treatment@matejdro": {
       "type": "string",
@@ -6490,21 +5222,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_artist_font@aurora": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_title_font_opacity@immersive": {
       "type": "string",
       "value": "100"
-    },
-    "wear_track_time_font_weight@depth": {
-      "type": "string",
-      "value": "400"
-    },
-    "wear_clock_font_flex_grade@vinyl": {
-      "type": "string",
-      "value": "0"
     },
     "wear_queue_style@split": {
       "type": "string",
@@ -6554,18 +5274,6 @@
       "type": "string",
       "value": "shared"
     },
-    "wear_track_time_font_italic@aurora": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_edge_progress_visible@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
-    "album_art_blur_radius@spectrum": {
-      "type": "string",
-      "value": "35"
-    },
     "wear_artist_text_bg_style@artist": {
       "type": "string",
       "value": "none"
@@ -6573,10 +5281,6 @@
     "wear_artist_font_weight@immersive": {
       "type": "string",
       "value": "400"
-    },
-    "wear_progress_style@depth": {
-      "type": "string",
-      "value": "solid"
     },
     "screen_buttons_opacity@matejdro": {
       "type": "string",
@@ -6622,10 +5326,6 @@
       "type": "boolean",
       "value": false
     },
-    "wear_progress_layout@aurora": {
-      "type": "string",
-      "value": "edge"
-    },
     "wear_artist_color_mode@split": {
       "type": "string",
       "value": "follow"
@@ -6634,33 +5334,17 @@
       "type": "boolean",
       "value": false
     },
-    "wear_lyrics_font_flex_width@eclipse": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_clock_color_modifier@classic": {
       "type": "string",
       "value": "follow"
-    },
-    "wear_aod_show_transport@depth": {
-      "type": "boolean",
-      "value": true
     },
     "wear_clock_font_flex_grade@chat": {
       "type": "string",
       "value": "0"
     },
-    "wear_track_time_font_opacity@depth": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_font@poster": {
       "type": "string",
       "value": "montserrat"
-    },
-    "ambient_album_art_opacity@eclipse": {
-      "type": "string",
-      "value": "55"
     },
     "wear_quadrant_tap_flash@immersive": {
       "type": "boolean",
@@ -6694,29 +5378,9 @@
       "type": "string",
       "value": "none"
     },
-    "wear_track_time_font_opacity@halo": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_album_accent_source@vinyl": {
-      "type": "string",
-      "value": "balanced"
-    },
-    "album_art_dim_strength@eclipse": {
-      "type": "string",
-      "value": "80"
-    },
     "wear_up_next_pill_style@poster": {
       "type": "string",
       "value": "follow"
-    },
-    "wear_lyrics_font@halo": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_artist_adaptive_contrast@spectrum": {
-      "type": "boolean",
-      "value": true
     },
     "wear_clock_font_tracking@matejdro": {
       "type": "string",
@@ -6742,10 +5406,6 @@
       "type": "string",
       "value": "shared"
     },
-    "wear_up_next_pill_style@spectrum": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_title_outline_style@material": {
       "type": "string",
       "value": "none"
@@ -6754,37 +5414,17 @@
       "type": "boolean",
       "value": true
     },
-    "wear_expressive_seek_mode@halo": {
-      "type": "string",
-      "value": "central"
-    },
     "wear_clock_color_mode@poster": {
       "type": "string",
       "value": "album"
-    },
-    "wear_artist_text_mode@spectrum": {
-      "type": "string",
-      "value": "static"
-    },
-    "wear_split_panel@aurora": {
-      "type": "string",
-      "value": "blur"
     },
     "wear_artist_font_flex_width@classic": {
       "type": "string",
       "value": "100"
     },
-    "wear_aod_show_pills@aurora": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_classic_icons_visible@split": {
       "type": "boolean",
       "value": true
-    },
-    "wear_expressive_seek_mode@spectrum": {
-      "type": "string",
-      "value": "central"
     },
     "wear_artist_outline_color_mode@immersive": {
       "type": "string",
@@ -6806,15 +5446,7 @@
       "type": "string",
       "value": "100"
     },
-    "wear_quadrant_tap_flash@eclipse": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_note_show_cover@ribbon": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_show_track_artist@eclipse": {
       "type": "boolean",
       "value": true
     },
@@ -6822,21 +5454,9 @@
       "type": "string",
       "value": "300"
     },
-    "wear_aod_show_art@vinyl": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_track_time_font_flex_roundness@material": {
       "type": "string",
       "value": "0"
-    },
-    "wear_artist_color_mode@halo": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_clock_font_weight@vinyl": {
-      "type": "string",
-      "value": "400"
     },
     "wear_chat_cover_shape@verse": {
       "type": "string",
@@ -6866,10 +5486,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_expressive_seek_mode@depth": {
-      "type": "string",
-      "value": "central"
-    },
     "wear_track_time_font_opacity@studio": {
       "type": "string",
       "value": "100"
@@ -6890,14 +5506,6 @@
       "type": "string",
       "value": "rounded"
     },
-    "wear_font_flex_grade@aurora": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_player_shading_style@aurora": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_internal_progress_visible@expressive": {
       "type": "boolean",
       "value": true
@@ -6909,14 +5517,6 @@
     "wear_title_color_modifier@note": {
       "type": "string",
       "value": "follow"
-    },
-    "wear_metadata_show_core@depth": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_album_accent_source@spectrum": {
-      "type": "string",
-      "value": "balanced"
     },
     "wear_chat_show_cover@poster": {
       "type": "boolean",
@@ -6937,10 +5537,6 @@
     "wear_lyrics_font_flex_width@matejdro": {
       "type": "string",
       "value": "100"
-    },
-    "wear_lyrics_font_flex_optical_size@spectrum": {
-      "type": "string",
-      "value": "18"
     },
     "wear_title_adaptive_contrast@artist": {
       "type": "boolean",
@@ -7006,10 +5602,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_artist_font_scale@spectrum": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_note_cover_shape@classic": {
       "type": "string",
       "value": "circle"
@@ -7017,10 +5609,6 @@
     "wear_title_text_mode@ribbon": {
       "type": "string",
       "value": "wrap"
-    },
-    "wear_title_text_mode@vinyl": {
-      "type": "string",
-      "value": "smart"
     },
     "wear_aod_intensity@expressive": {
       "type": "string",
@@ -7034,29 +5622,13 @@
       "type": "string",
       "value": "18"
     },
-    "wear_metadata_show_cover@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_artist_font_italic@chat": {
       "type": "boolean",
       "value": false
     },
-    "wear_track_time_font_flex_optical_size@depth": {
-      "type": "string",
-      "value": "18"
-    },
-    "wear_title_font_scale@halo": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_internal_progress_visible@verse": {
       "type": "boolean",
       "value": true
-    },
-    "wear_artist_outline_style@depth": {
-      "type": "string",
-      "value": "none"
     },
     "wear_accent_floor@frame": {
       "type": "string",
@@ -7066,10 +5638,6 @@
       "type": "string",
       "value": "glow"
     },
-    "wear_metadata_show_release@depth": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_metadata_show_playback@metadata": {
       "type": "boolean",
       "value": true
@@ -7077,10 +5645,6 @@
     "wear_title_font_flex_grade@studio": {
       "type": "string",
       "value": "0"
-    },
-    "wear_artist_font_opacity@aurora": {
-      "type": "string",
-      "value": "100"
     },
     "wear_clock_font_tracking@metadata": {
       "type": "string",
@@ -7106,18 +5670,6 @@
       "type": "string",
       "value": "18"
     },
-    "wear_artist_font_opacity@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_track_time_font_flex_roundness@depth": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_track_time_font_flex_grade@aurora": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_quick_panel_layout@verse": {
       "type": "string",
       "value": "stacked"
@@ -7137,14 +5689,6 @@
     "wear_lyrics_font_flex_grade@artist": {
       "type": "string",
       "value": "0"
-    },
-    "wear_title_centered@vinyl": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_title_font_italic@halo": {
-      "type": "boolean",
-      "value": false
     },
     "wear_title_font_weight@expressive": {
       "type": "string",
@@ -7166,21 +5710,9 @@
       "type": "string",
       "value": "0"
     },
-    "wear_artist_text_mode@depth": {
-      "type": "string",
-      "value": "static"
-    },
     "wear_metadata_show_technical@chat": {
       "type": "boolean",
       "value": true
-    },
-    "wear_artist_adaptive_contrast@halo": {
-      "type": "boolean",
-      "value": true
-    },
-    "ambient_album_art_opacity@halo": {
-      "type": "string",
-      "value": "55"
     },
     "wear_color_treatment@classic": {
       "type": "string",
@@ -7218,10 +5750,6 @@
       "type": "string",
       "value": "smart"
     },
-    "wear_title_font_flex_roundness@eclipse": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_font_flex_optical_size@immersive": {
       "type": "string",
       "value": "18"
@@ -7241,10 +5769,6 @@
     "wear_artist_color_modifier@frame": {
       "type": "string",
       "value": "follow"
-    },
-    "wear_color_treatment@depth": {
-      "type": "string",
-      "value": "expressive"
     },
     "wear_note_cover_shape@expressive": {
       "type": "string",
@@ -7294,17 +5818,9 @@
       "type": "string",
       "value": "SHOW_ICON"
     },
-    "wear_title_font_flex_roundness@spectrum": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_aod_show_transport@expressive": {
       "type": "boolean",
       "value": true
-    },
-    "wear_overlay_backdrop_style@eclipse": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_metadata_show_release@immersive": {
       "type": "boolean",
@@ -7321,10 +5837,6 @@
     "wear_aod_art_treatment@immersive": {
       "type": "string",
       "value": "blur"
-    },
-    "wear_track_time_font_flex_grade@eclipse": {
-      "type": "string",
-      "value": "0"
     },
     "wear_title_adaptive_contrast@material": {
       "type": "boolean",
@@ -7370,10 +5882,6 @@
       "type": "string",
       "value": "black"
     },
-    "wear_volume_layout@eclipse": {
-      "type": "string",
-      "value": "edge"
-    },
     "wear_track_time_font_flex_optical_size@frame": {
       "type": "string",
       "value": "18"
@@ -7386,14 +5894,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_track_time_font@aurora": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_gestures_mode@eclipse": {
-      "type": "string",
-      "value": "always"
-    },
     "wear_artist_font_italic@verse": {
       "type": "boolean",
       "value": false
@@ -7405,14 +5905,6 @@
     "wear_artist_shadow_color_mode@note": {
       "type": "string",
       "value": "black"
-    },
-    "wear_title_font_flex_width@aurora": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_normal_color_multi@aurora": {
-      "type": "boolean",
-      "value": true
     },
     "wear_up_next_pill_style@material": {
       "type": "string",
@@ -7430,10 +5922,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_color_modifier@halo": {
-      "type": "string",
-      "value": "none"
-    },
     "album_art_style@classic": {
       "type": "string",
       "value": "cover"
@@ -7445,10 +5933,6 @@
     "wear_player_shading_style@poster": {
       "type": "string",
       "value": "follow"
-    },
-    "wear_aod_show_art@spectrum": {
-      "type": "boolean",
-      "value": false
     },
     "wear_shading_color_mode@verse": {
       "type": "string",
@@ -7469,14 +5953,6 @@
     "album_art_style@artist": {
       "type": "string",
       "value": "cover"
-    },
-    "wear_album_accent_source@halo": {
-      "type": "string",
-      "value": "balanced"
-    },
-    "wear_artist_outline_color_mode@spectrum": {
-      "type": "string",
-      "value": "black"
     },
     "wear_progress_style@frame": {
       "type": "string",
@@ -7510,10 +5986,6 @@
       "type": "string",
       "value": "400"
     },
-    "wear_font@halo": {
-      "type": "string",
-      "value": "google_sans"
-    },
     "wear_note_cover_shape@chat": {
       "type": "string",
       "value": "circle"
@@ -7530,17 +6002,9 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_note_show_cover@depth": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_gestures_mode@classic": {
       "type": "string",
       "value": "always"
-    },
-    "wear_artist_text_mode@aurora": {
-      "type": "string",
-      "value": "static"
     },
     "ambient_album_art_opacity@frame": {
       "type": "string",
@@ -7562,14 +6026,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_mini_buttons_mode@spectrum": {
-      "type": "string",
-      "value": "never"
-    },
-    "wear_seek_marker@depth": {
-      "type": "string",
-      "value": "drag"
-    },
     "wear_lyrics_font_flex_width@immersive": {
       "type": "string",
       "value": "100"
@@ -7589,10 +6045,6 @@
     "wear_artist_font_tracking@expressive": {
       "type": "string",
       "value": "0"
-    },
-    "wear_title_outline_style@spectrum": {
-      "type": "string",
-      "value": "none"
     },
     "wear_artist_font_weight@carousel": {
       "type": "string",
@@ -7626,49 +6078,17 @@
       "type": "boolean",
       "value": true
     },
-    "wear_show_track_artist@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_text_case@classic": {
       "type": "string",
       "value": "normal"
     },
-    "wear_chat_show_cover@halo": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_aod_color_mode@eclipse": {
-      "type": "string",
-      "value": "white"
-    },
-    "wear_keep_screen_on@eclipse": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_font_flex_grade@matejdro": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_aod_show_pills@vinyl": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_title_font_flex_optical_size@halo": {
-      "type": "string",
-      "value": "18"
-    },
-    "wear_artist_font_tracking@aurora": {
       "type": "string",
       "value": "0"
     },
     "wear_metadata_show_cover@studio": {
       "type": "boolean",
       "value": true
-    },
-    "wear_track_time_font@vinyl": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_color_treatment@frame": {
       "type": "string",
@@ -7686,25 +6106,13 @@
       "type": "boolean",
       "value": false
     },
-    "wear_show_source_icon@aurora": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_metadata_show_release@frame": {
       "type": "boolean",
       "value": true
     },
-    "wear_screen_theme@halo": {
-      "type": "string",
-      "value": "default"
-    },
     "wear_source_icon_scale@chat": {
       "type": "string",
       "value": "100"
-    },
-    "wear_mini_buttons_mode@eclipse": {
-      "type": "string",
-      "value": "always"
     },
     "wear_font_flex_width@material": {
       "type": "string",
@@ -7714,21 +6122,9 @@
       "type": "string",
       "value": "circle"
     },
-    "wear_clock_font_flex_width@aurora": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_progress_layout@expressive": {
       "type": "string",
       "value": "edge"
-    },
-    "wear_chat_show_cover@eclipse": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_aod_style@aurora": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_clock_font@studio": {
       "type": "string",
@@ -7742,29 +6138,9 @@
       "type": "string",
       "value": "0"
     },
-    "wear_show_source_icon@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_font_flex_width@spectrum": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_title_text_case@frame": {
       "type": "string",
       "value": "normal"
-    },
-    "wear_carousel_card_shape@spectrum": {
-      "type": "string",
-      "value": "rounded"
-    },
-    "wear_title_text_bg_opacity@halo": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_color_treatment@eclipse": {
-      "type": "string",
-      "value": "expressive"
     },
     "wear_artist_font_flex_optical_size@chat": {
       "type": "string",
@@ -7786,10 +6162,6 @@
       "type": "string",
       "value": "100"
     },
-    "album_art_filter@eclipse": {
-      "type": "string",
-      "value": "none"
-    },
     "wear_artist_font_opacity@split": {
       "type": "string",
       "value": "100"
@@ -7806,19 +6178,7 @@
       "type": "string",
       "value": "0"
     },
-    "wear_artist_font_italic@eclipse": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_normal_color_multi@frame": {
-      "type": "boolean",
-      "value": true
-    },
-    "ambient_album_art_opacity@depth": {
-      "type": "string",
-      "value": "55"
-    },
-    "wear_progress_gradient@halo": {
       "type": "boolean",
       "value": true
     },
@@ -7837,10 +6197,6 @@
     "wear_source_icon_scale@expressive": {
       "type": "string",
       "value": "100"
-    },
-    "wear_font_flex_optical_size@spectrum": {
-      "type": "string",
-      "value": "18"
     },
     "wear_progress_color_mode@artist": {
       "type": "string",
@@ -7886,10 +6242,6 @@
       "type": "string",
       "value": "never"
     },
-    "screen_buttons_bg_style@eclipse": {
-      "type": "string",
-      "value": "icon_exp"
-    },
     "screen_buttons_bg_style@ribbon": {
       "type": "string",
       "value": "translucent_album_exp"
@@ -7914,21 +6266,9 @@
       "type": "string",
       "value": "black"
     },
-    "wear_font_flex_roundness@aurora": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_artist_font_flex_optical_size@aurora": {
-      "type": "string",
-      "value": "18"
-    },
     "wear_internal_progress_visible@split": {
       "type": "boolean",
       "value": true
-    },
-    "wear_title_color_mode@depth": {
-      "type": "string",
-      "value": "face"
     },
     "wear_color_hue_shift@ribbon": {
       "type": "string",
@@ -7946,10 +6286,6 @@
       "type": "string",
       "value": "glow_album"
     },
-    "wear_show_up_next_pill@aurora": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_background_layers@immersive": {
       "type": "string",
       "value": "1|s.floor_ceiling|s.bottom_fade.50.black"
@@ -7962,22 +6298,6 @@
       "type": "string",
       "value": "35"
     },
-    "wear_accent_floor@spectrum": {
-      "type": "string",
-      "value": "off"
-    },
-    "wear_title_font_tracking@vinyl": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_show_up_next_pill@halo": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_progress_gradient@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_note_show_cover@frame": {
       "type": "boolean",
       "value": true
@@ -7985,10 +6305,6 @@
     "wear_clock_font_italic@carousel": {
       "type": "boolean",
       "value": false
-    },
-    "wear_title_font_opacity@depth": {
-      "type": "string",
-      "value": "100"
     },
     "wear_title_shadow_color_mode@classic": {
       "type": "string",
@@ -8010,10 +6326,6 @@
       "type": "string",
       "value": "blur"
     },
-    "wear_gestures_mode@aurora": {
-      "type": "string",
-      "value": "always"
-    },
     "wear_color_treatment@metadata": {
       "type": "string",
       "value": "expressive"
@@ -8034,10 +6346,6 @@
       "type": "string",
       "value": "steps"
     },
-    "wear_aod_show_track_info@aurora": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_artist_font_weight@metadata": {
       "type": "string",
       "value": "400"
@@ -8045,10 +6353,6 @@
     "wear_artist_text_case@chat": {
       "type": "string",
       "value": "normal"
-    },
-    "wear_metadata_show_technical@aurora": {
-      "type": "boolean",
-      "value": true
     },
     "wear_title_outline_color_mode@classic": {
       "type": "string",
@@ -8062,14 +6366,6 @@
       "type": "string",
       "value": "black"
     },
-    "album_art_dim_strength@halo": {
-      "type": "string",
-      "value": "80"
-    },
-    "wear_clock_color_mode@aurora": {
-      "type": "string",
-      "value": "white"
-    },
     "wear_album_accent_source@verse": {
       "type": "string",
       "value": "vibrant"
@@ -8077,14 +6373,6 @@
     "wear_clock_font_weight@material": {
       "type": "string",
       "value": "400"
-    },
-    "wear_track_time_font_opacity@eclipse": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_artist_color_mode@aurora": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_aod_style@chat": {
       "type": "string",
@@ -8094,29 +6382,9 @@
       "type": "string",
       "value": "blur"
     },
-    "wear_edge_progress_visible@depth": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_player_shading_style@eclipse": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_title_font_opacity@studio": {
       "type": "string",
       "value": "100"
-    },
-    "wear_aod_style@depth": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_title_outline_style@halo": {
-      "type": "string",
-      "value": "none"
-    },
-    "wear_note_cover_shape@eclipse": {
-      "type": "string",
-      "value": "circle"
     },
     "wear_track_time_font@split": {
       "type": "string",
@@ -8134,10 +6402,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_accent_floor@depth": {
-      "type": "string",
-      "value": "off"
-    },
     "wear_title_font_italic@carousel": {
       "type": "boolean",
       "value": false
@@ -8154,17 +6418,9 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_text_block_align@eclipse": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_accent_floor_color_mode@metadata": {
       "type": "string",
       "value": "album"
-    },
-    "wear_source_icon_opacity@halo": {
-      "type": "string",
-      "value": "100"
     },
     "wear_source_icon_opacity@immersive": {
       "type": "string",
@@ -8190,10 +6446,6 @@
       "type": "string",
       "value": "none"
     },
-    "wear_clock_font_weight@spectrum": {
-      "type": "string",
-      "value": "400"
-    },
     "wear_aod_show_pills@expressive": {
       "type": "boolean",
       "value": false
@@ -8210,10 +6462,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_internal_progress_visible@vinyl": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_font_flex_width@note": {
       "type": "string",
       "value": "100"
@@ -8226,22 +6474,6 @@
       "type": "boolean",
       "value": false
     },
-    "wear_track_time_font@halo": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_track_time_font@eclipse": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_artist_text_bg_color_mode@aurora": {
-      "type": "string",
-      "value": "black"
-    },
-    "wear_keep_screen_on@spectrum": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_artist_text_case@verse": {
       "type": "string",
       "value": "normal"
@@ -8250,25 +6482,13 @@
       "type": "boolean",
       "value": true
     },
-    "wear_note_cover_shape@depth": {
-      "type": "string",
-      "value": "circle"
-    },
     "wear_aod_show_track_info@split": {
       "type": "boolean",
       "value": true
     },
-    "screen_buttons_opacity@depth": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_color_modifier@material": {
       "type": "string",
       "value": "none"
-    },
-    "wear_title_centered@aurora": {
-      "type": "boolean",
-      "value": false
     },
     "wear_volume_layout@classic": {
       "type": "string",
@@ -8282,17 +6502,9 @@
       "type": "string",
       "value": "0"
     },
-    "wear_gestures_mode@depth": {
-      "type": "string",
-      "value": "always"
-    },
     "wear_title_text_bg_style@material": {
       "type": "string",
       "value": "none"
-    },
-    "wear_list_row_size@halo": {
-      "type": "string",
-      "value": "normal"
     },
     "wear_clock_opacity@studio": {
       "type": "string",
@@ -8301,14 +6513,6 @@
     "wear_metadata_show_playback@carousel": {
       "type": "boolean",
       "value": true
-    },
-    "wear_title_text_mode@eclipse": {
-      "type": "string",
-      "value": "smart"
-    },
-    "wear_artist_font_opacity@eclipse": {
-      "type": "string",
-      "value": "100"
     },
     "wear_track_time_font@classic": {
       "type": "string",
@@ -8322,17 +6526,9 @@
       "type": "boolean",
       "value": false
     },
-    "wear_font_flex_width@halo": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_edge_progress_visible@frame": {
       "type": "boolean",
       "value": true
-    },
-    "wear_title_outline_color_mode@eclipse": {
-      "type": "string",
-      "value": "black"
     },
     "wear_artist_text_bg_style@verse": {
       "type": "string",
@@ -8354,53 +6550,21 @@
       "type": "string",
       "value": "0"
     },
-    "wear_title_font_weight@spectrum": {
-      "type": "string",
-      "value": "400"
-    },
     "wear_classic_icons_visible@note": {
       "type": "boolean",
       "value": true
-    },
-    "wear_volume_color_mode@spectrum": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_aod_style@frame": {
       "type": "string",
       "value": "follow"
     },
-    "wear_screen_theme@spectrum": {
-      "type": "string",
-      "value": "default"
-    },
-    "wear_title_font_scale@depth": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_artist_outline_color_mode@halo": {
-      "type": "string",
-      "value": "black"
-    },
     "wear_title_text_case@studio": {
       "type": "string",
       "value": "normal"
     },
-    "wear_color_treatment@aurora": {
-      "type": "string",
-      "value": "expressive"
-    },
-    "wear_track_time_font_opacity@spectrum": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_title_color_mode@note": {
       "type": "string",
       "value": "face"
-    },
-    "wear_title_outline_color_mode@halo": {
-      "type": "string",
-      "value": "black"
     },
     "wear_artist_outline_color_mode@material": {
       "type": "string",
@@ -8418,10 +6582,6 @@
       "type": "string",
       "value": "stacked"
     },
-    "wear_clock_font_flex_roundness@aurora": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_quick_panel_style@poster": {
       "type": "string",
       "value": "ink"
@@ -8434,10 +6594,6 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_split_panel@depth": {
-      "type": "string",
-      "value": "blur"
-    },
     "wear_title_font_flex_width@expressive": {
       "type": "string",
       "value": "100"
@@ -8446,25 +6602,9 @@
       "type": "string",
       "value": "black"
     },
-    "wear_artist_font@vinyl": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_title_font_tracking@metadata": {
       "type": "string",
       "value": "0"
-    },
-    "wear_title_text_bg_opacity@aurora": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_normal_color_multi@depth": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_chat_show_cover@aurora": {
-      "type": "boolean",
-      "value": true
     },
     "wear_artist_font_opacity@verse": {
       "type": "string",
@@ -8474,18 +6614,6 @@
       "type": "string",
       "value": "face"
     },
-    "wear_artist_outline_color_mode@aurora": {
-      "type": "string",
-      "value": "black"
-    },
-    "always_show_time@halo": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_font_flex_optical_size@aurora": {
-      "type": "string",
-      "value": "18"
-    },
     "wear_show_source_icon@material": {
       "type": "boolean",
       "value": true
@@ -8494,41 +6622,13 @@
       "type": "string",
       "value": "400"
     },
-    "wear_track_time_font_tracking@vinyl": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_chat_show_cover@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_seek_layout@verse": {
       "type": "string",
       "value": "edge"
     },
-    "wear_clock_font_flex_width@spectrum": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_show_track_artist@material": {
       "type": "boolean",
       "value": true
-    },
-    "always_show_time@aurora": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_track_time_font_flex_grade@halo": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_track_time_font_weight@halo": {
-      "type": "string",
-      "value": "400"
-    },
-    "wear_text_block_position@aurora": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_lyrics_font_flex_grade@frame": {
       "type": "string",
@@ -8558,17 +6658,9 @@
       "type": "string",
       "value": "normal"
     },
-    "wear_seek_style@depth": {
-      "type": "string",
-      "value": "plain"
-    },
     "wear_edge_progress_visible@chat": {
       "type": "boolean",
       "value": false
-    },
-    "wear_title_shadow_style@halo": {
-      "type": "string",
-      "value": "none"
     },
     "wear_title_font_opacity@expressive": {
       "type": "string",
@@ -8594,10 +6686,6 @@
       "type": "string",
       "value": "white"
     },
-    "wear_artist_adaptive_contrast@aurora": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_clock_font_flex_optical_size@split": {
       "type": "string",
       "value": "18"
@@ -8617,14 +6705,6 @@
     "wear_font_flex_optical_size@carousel": {
       "type": "string",
       "value": "18"
-    },
-    "wear_artist_text_mode@halo": {
-      "type": "string",
-      "value": "static"
-    },
-    "wear_aod_show_clock@halo": {
-      "type": "boolean",
-      "value": true
     },
     "wear_normal_color_multi@immersive": {
       "type": "boolean",
@@ -8654,17 +6734,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_artist_text_case@aurora": {
-      "type": "string",
-      "value": "normal"
-    },
     "wear_shading_color_mode@immersive": {
       "type": "string",
       "value": "black"
-    },
-    "wear_clock_font_italic@spectrum": {
-      "type": "boolean",
-      "value": false
     },
     "wear_progress_style@studio": {
       "type": "string",
@@ -8686,17 +6758,9 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_quadrant_tap_flash@vinyl": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_metadata_show_playback@verse": {
       "type": "boolean",
       "value": true
-    },
-    "screen_buttons_shape@eclipse": {
-      "type": "string",
-      "value": "circle"
     },
     "wear_keep_screen_on@chat": {
       "type": "boolean",
@@ -8709,10 +6773,6 @@
     "wear_volume_backdrop_style@verse": {
       "type": "string",
       "value": "shared"
-    },
-    "wear_title_text_bg_style@halo": {
-      "type": "string",
-      "value": "none"
     },
     "wear_title_shadow_style@frame": {
       "type": "string",
@@ -8754,14 +6814,6 @@
       "type": "string",
       "value": "blur"
     },
-    "wear_title_font_scale@spectrum": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_artist_text_bg_style@vinyl": {
-      "type": "string",
-      "value": "none"
-    },
     "wear_font_flex_width@artist": {
       "type": "string",
       "value": "100"
@@ -8778,10 +6830,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_track_time_font_tracking@aurora": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_show_track_artist@classic": {
       "type": "boolean",
       "value": true
@@ -8789,10 +6837,6 @@
     "overlay_blur_radius@classic": {
       "type": "string",
       "value": "120"
-    },
-    "wear_artist_font_flex_roundness@aurora": {
-      "type": "string",
-      "value": "0"
     },
     "wear_title_font_flex_width@immersive": {
       "type": "string",
@@ -8818,14 +6862,6 @@
       "type": "string",
       "value": "35"
     },
-    "wear_title_adaptive_contrast@eclipse": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_font_flex_grade@depth": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_show_track_artist@expressive": {
       "type": "boolean",
       "value": true
@@ -8841,10 +6877,6 @@
     "wear_title_outline_style@frame": {
       "type": "string",
       "value": "none"
-    },
-    "wear_clock_font_weight@halo": {
-      "type": "string",
-      "value": "400"
     },
     "wear_clock_font@expressive": {
       "type": "string",
@@ -8918,14 +6950,6 @@
       "type": "string",
       "value": "edge"
     },
-    "wear_track_time_font_flex_optical_size@halo": {
-      "type": "string",
-      "value": "18"
-    },
-    "wear_seek_layout@halo": {
-      "type": "string",
-      "value": "edge"
-    },
     "wear_aod_show_track_info@poster": {
       "type": "boolean",
       "value": true
@@ -8938,10 +6962,6 @@
       "type": "boolean",
       "value": false
     },
-    "screen_buttons_curve_style@spectrum": {
-      "type": "string",
-      "value": "arc"
-    },
     "wear_title_shadow_style@studio": {
       "type": "string",
       "value": "none"
@@ -8951,10 +6971,6 @@
       "value": true
     },
     "wear_up_next_pill_style@ribbon": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_up_next_pill_style@depth": {
       "type": "string",
       "value": "follow"
     },
@@ -8978,14 +6994,6 @@
       "type": "string",
       "value": "drag"
     },
-    "wear_lyrics_font_flex_optical_size@aurora": {
-      "type": "string",
-      "value": "18"
-    },
-    "wear_artist_font_tracking@vinyl": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_track_time_font_weight@artist": {
       "type": "string",
       "value": "400"
@@ -9002,29 +7010,9 @@
       "type": "string",
       "value": "never"
     },
-    "wear_title_outline_style@depth": {
-      "type": "string",
-      "value": "none"
-    },
-    "wear_artist_font_flex_optical_size@depth": {
-      "type": "string",
-      "value": "18"
-    },
-    "wear_artist_font@eclipse": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_clock_font_flex_optical_size@vinyl": {
-      "type": "string",
-      "value": "18"
-    },
     "wear_chat_cover_shape@material": {
       "type": "string",
       "value": "circle"
-    },
-    "wear_metadata_show_cover@halo": {
-      "type": "boolean",
-      "value": true
     },
     "album_art_blur_radius@material": {
       "type": "string",
@@ -9058,10 +7046,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_metadata_show_credits@eclipse": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_font_scale@artist": {
       "type": "string",
       "value": "100"
@@ -9094,10 +7078,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_title_font@halo": {
-      "type": "string",
-      "value": "follow"
-    },
     "overlay_blur_radius@carousel": {
       "type": "string",
       "value": "35"
@@ -9110,49 +7090,17 @@
       "type": "boolean",
       "value": false
     },
-    "wear_track_time_font_scale@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
     "disable_ambient_physical_double_click": {
       "type": "boolean",
       "value": false
-    },
-    "wear_metadata_cover_shape@vinyl": {
-      "type": "string",
-      "value": "rounded"
-    },
-    "wear_lyrics_font_flex_width@vinyl": {
-      "type": "string",
-      "value": "100"
     },
     "screen_buttons_shape@metadata": {
       "type": "string",
       "value": "circle"
     },
-    "wear_aod_show_progress@depth": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_volume_layout@depth": {
-      "type": "string",
-      "value": "edge"
-    },
-    "wear_title_font_flex_optical_size@vinyl": {
-      "type": "string",
-      "value": "18"
-    },
-    "overlay_blur_radius@vinyl": {
-      "type": "string",
-      "value": "35"
-    },
     "wear_title_text_bg_color_mode@note": {
       "type": "string",
       "value": "black"
-    },
-    "wear_font_flex_optical_size@halo": {
-      "type": "string",
-      "value": "18"
     },
     "wear_classic_icons_visible@classic": {
       "type": "boolean",
@@ -9162,17 +7110,9 @@
       "type": "string",
       "value": "0"
     },
-    "wear_progress_style@halo": {
-      "type": "string",
-      "value": "solid"
-    },
     "wear_title_text_bg_color_mode@poster": {
       "type": "string",
       "value": "black"
-    },
-    "wear_metadata_cover_shape@halo": {
-      "type": "string",
-      "value": "rounded"
     },
     "wear_up_next_pill_style@studio": {
       "type": "string",
@@ -9186,10 +7126,6 @@
       "type": "string",
       "value": "black"
     },
-    "wear_album_art_source@halo": {
-      "type": "string",
-      "value": "local"
-    },
     "wear_metadata_show_playback@split": {
       "type": "boolean",
       "value": true
@@ -9198,15 +7134,7 @@
       "type": "string",
       "value": "album"
     },
-    "wear_overlay_backdrop_style@aurora": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_title_shadow_strength@poster": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_source_icon_scale@aurora": {
       "type": "string",
       "value": "100"
     },
@@ -9234,10 +7162,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_aod_intensity@halo": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_quadrant_tap_flash@split": {
       "type": "boolean",
       "value": true
@@ -9245,18 +7169,6 @@
     "wear_volume_color_mode@material": {
       "type": "string",
       "value": "follow"
-    },
-    "wear_note_show_cover@aurora": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_title_font_italic@vinyl": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_shading_color_mode@depth": {
-      "type": "string",
-      "value": "black"
     },
     "wear_font_flex_grade@artist": {
       "type": "string",
@@ -9278,14 +7190,6 @@
       "type": "string",
       "value": "#01FFBA"
     },
-    "wear_seek_layout@eclipse": {
-      "type": "string",
-      "value": "edge"
-    },
-    "wear_quick_panel_shortcut_cover@spectrum": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_split_panel@ribbon": {
       "type": "string",
       "value": "blur"
@@ -9301,14 +7205,6 @@
     "wear_source_icon_opacity@material": {
       "type": "string",
       "value": "100"
-    },
-    "wear_clock_font_scale@depth": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_font_flex_roundness@spectrum": {
-      "type": "string",
-      "value": "0"
     },
     "wear_title_font_opacity@poster": {
       "type": "string",
@@ -9326,14 +7222,6 @@
       "type": "string",
       "value": "blur"
     },
-    "wear_title_centered@eclipse": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_track_time_font_flex_roundness@eclipse": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_source_icon_scale@verse": {
       "type": "string",
       "value": "100"
@@ -9350,10 +7238,6 @@
       "type": "string",
       "value": "18"
     },
-    "wear_title_font_flex_roundness@aurora": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_text_block_align@verse": {
       "type": "string",
       "value": "follow"
@@ -9361,14 +7245,6 @@
     "wear_clock_adaptive_contrast@verse": {
       "type": "boolean",
       "value": true
-    },
-    "wear_artist_outline_style@aurora": {
-      "type": "string",
-      "value": "none"
-    },
-    "screen_buttons_shape@spectrum": {
-      "type": "string",
-      "value": "pill"
     },
     "wear_overlay_backdrop_style@note": {
       "type": "string",
@@ -9386,14 +7262,6 @@
       "type": "string",
       "value": "open_bottom"
     },
-    "wear_list_row_size@aurora": {
-      "type": "string",
-      "value": "normal"
-    },
-    "wear_clock_color_mode@vinyl": {
-      "type": "string",
-      "value": "white"
-    },
     "wear_title_text_mode@expressive": {
       "type": "string",
       "value": "marquee"
@@ -9402,14 +7270,6 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_clock_font@spectrum": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_shading_color_mode@halo": {
-      "type": "string",
-      "value": "black"
-    },
     "wear_clock_font_scale@artist": {
       "type": "string",
       "value": "100"
@@ -9417,10 +7277,6 @@
     "wear_text_block_align@artist": {
       "type": "string",
       "value": "follow"
-    },
-    "wear_accent_floor@aurora": {
-      "type": "string",
-      "value": "off"
     },
     "wear_edge_seek_enabled@material": {
       "type": "boolean",
@@ -9434,17 +7290,9 @@
       "type": "string",
       "value": "wrap5"
     },
-    "wear_up_next_pill_style@halo": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_aod_art_treatment@expressive": {
       "type": "string",
       "value": "blur"
-    },
-    "wear_carousel_card_shape@eclipse": {
-      "type": "string",
-      "value": "rounded"
     },
     "wear_aod_art_treatment@classic": {
       "type": "string",
@@ -9454,17 +7302,9 @@
       "type": "string",
       "value": "100"
     },
-    "wear_title_shadow_color_mode@depth": {
-      "type": "string",
-      "value": "black"
-    },
     "album_art_blur_radius@note": {
       "type": "string",
       "value": "35"
-    },
-    "wear_seek_marker@eclipse": {
-      "type": "string",
-      "value": "drag"
     },
     "wear_quick_panel_shortcut_cover@metadata": {
       "type": "boolean",
@@ -9485,18 +7325,6 @@
     "wear_artist_text_case@note": {
       "type": "string",
       "value": "normal"
-    },
-    "wear_album_art_fade@aurora": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_title_text_case@aurora": {
-      "type": "string",
-      "value": "normal"
-    },
-    "wear_progress_color_mode@aurora": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_artist_text_mode@frame": {
       "type": "string",
@@ -9519,14 +7347,6 @@
       "value": "edge"
     },
     "wear_artist_text_case@immersive": {
-      "type": "string",
-      "value": "normal"
-    },
-    "wear_artist_shadow_color_mode@aurora": {
-      "type": "string",
-      "value": "black"
-    },
-    "wear_title_text_case@spectrum": {
       "type": "string",
       "value": "normal"
     },
@@ -9554,57 +7374,25 @@
       "type": "string",
       "value": "18"
     },
-    "wear_title_font@vinyl": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_keep_screen_on@studio": {
       "type": "boolean",
       "value": false
-    },
-    "wear_title_font_flex_optical_size@spectrum": {
-      "type": "string",
-      "value": "18"
     },
     "wear_show_up_next_pill@verse": {
       "type": "boolean",
       "value": false
     },
-    "wear_clock_color_mode@halo": {
-      "type": "string",
-      "value": "white"
-    },
-    "wear_lyrics_font_flex_grade@depth": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_expressive_seek_mode@verse": {
       "type": "string",
       "value": "central"
-    },
-    "wear_clock_font_flex_optical_size@halo": {
-      "type": "string",
-      "value": "18"
     },
     "wear_progress_gradient@expressive": {
       "type": "boolean",
       "value": true
     },
-    "wear_text_block_align@halo": {
-      "type": "string",
-      "value": "follow"
-    },
     "screen_buttons_curve_style@verse": {
       "type": "string",
       "value": "arc"
-    },
-    "wear_aod_art_treatment@vinyl": {
-      "type": "string",
-      "value": "blur"
-    },
-    "wear_title_font_flex_width@vinyl": {
-      "type": "string",
-      "value": "100"
     },
     "wear_title_font@matejdro": {
       "type": "string",
@@ -9618,21 +7406,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_clock_font_tracking@vinyl": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_artist_shadow_style@immersive": {
       "type": "string",
       "value": "none"
-    },
-    "wear_title_outline_color_mode@vinyl": {
-      "type": "string",
-      "value": "black"
-    },
-    "wear_quadrant_tap_flash@halo": {
-      "type": "boolean",
-      "value": true
     },
     "wear_progress_gradient@material": {
       "type": "boolean",
@@ -9642,17 +7418,9 @@
       "type": "boolean",
       "value": false
     },
-    "wear_metadata_show_playback@eclipse": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_track_time_font_weight@chat": {
       "type": "string",
       "value": "400"
-    },
-    "wear_track_time_font_scale@halo": {
-      "type": "string",
-      "value": "100"
     },
     "wear_gestures_mode@artist": {
       "type": "string",
@@ -9670,17 +7438,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_track_time_font_flex_roundness@halo": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_queue_style@metadata": {
       "type": "string",
       "value": "sunset"
-    },
-    "wear_metadata_show_technical@eclipse": {
-      "type": "boolean",
-      "value": true
     },
     "wear_progress_style@metadata": {
       "type": "string",
@@ -9738,19 +7498,7 @@
       "type": "string",
       "value": "90"
     },
-    "wear_title_color_mode@eclipse": {
-      "type": "string",
-      "value": "face"
-    },
-    "wear_track_time_font_flex_grade@depth": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_aod_show_pills@metadata": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_title_font_italic@eclipse": {
       "type": "boolean",
       "value": false
     },
@@ -9762,21 +7510,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_artist_shadow_style@eclipse": {
-      "type": "string",
-      "value": "none"
-    },
     "screen_buttons_shape@ribbon": {
       "type": "string",
       "value": "circle"
-    },
-    "wear_clock_font_flex_roundness@eclipse": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_font_flex_grade@eclipse": {
-      "type": "string",
-      "value": "0"
     },
     "wear_show_track_artist@ribbon": {
       "type": "boolean",
@@ -9798,33 +7534,13 @@
       "type": "boolean",
       "value": false
     },
-    "wear_classic_icons_visible@aurora": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_album_art_source@eclipse": {
-      "type": "string",
-      "value": "local"
-    },
     "wear_artist_shadow_color_mode@verse": {
       "type": "string",
       "value": "black"
     },
-    "wear_metadata_show_playback@vinyl": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_font_flex_roundness@vinyl": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_artist_font_opacity@poster": {
       "type": "string",
       "value": "100"
-    },
-    "wear_artist_font_weight@eclipse": {
-      "type": "string",
-      "value": "400"
     },
     "wear_note_cover_shape@matejdro": {
       "type": "string",
@@ -9833,14 +7549,6 @@
     "wear_clock_font_italic@verse": {
       "type": "boolean",
       "value": false
-    },
-    "wear_accent_floor_color_mode@eclipse": {
-      "type": "string",
-      "value": "album"
-    },
-    "album_art_dim_strength@spectrum": {
-      "type": "string",
-      "value": "80"
     },
     "wear_clock_font_scale@carousel": {
       "type": "string",
@@ -9854,25 +7562,13 @@
       "type": "string",
       "value": "edge"
     },
-    "wear_normal_color_multi@halo": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_track_time_mode@ribbon": {
       "type": "string",
       "value": "never"
     },
-    "wear_aod_show_pills@depth": {
-      "type": "boolean",
-      "value": false
-    },
     "ambient_album_art_opacity@matejdro": {
       "type": "string",
       "value": "55"
-    },
-    "wear_progress_style@spectrum": {
-      "type": "string",
-      "value": "solid"
     },
     "wear_player_shading_style@chat": {
       "type": "string",
@@ -9882,15 +7578,7 @@
       "type": "string",
       "value": "face"
     },
-    "wear_aod_style@eclipse": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_clock_font@metadata": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_aod_style@spectrum": {
       "type": "string",
       "value": "follow"
     },
@@ -9906,10 +7594,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_track_time_font_italic@halo": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_keep_screen_on@immersive": {
       "type": "boolean",
       "value": false
@@ -9918,37 +7602,17 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_mini_buttons_mode@vinyl": {
-      "type": "string",
-      "value": "always"
-    },
-    "wear_title_color_mode@aurora": {
-      "type": "string",
-      "value": "face"
-    },
     "wear_color_modifier@verse": {
       "type": "string",
       "value": "none"
-    },
-    "wear_album_art_source@aurora": {
-      "type": "string",
-      "value": "local"
     },
     "wear_artist_color_mode@classic": {
       "type": "string",
       "value": "follow"
     },
-    "wear_clock_adaptive_contrast@halo": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_adaptive_contrast@studio": {
       "type": "boolean",
       "value": true
-    },
-    "wear_title_font_flex_roundness@halo": {
-      "type": "string",
-      "value": "0"
     },
     "wear_lyrics_font_flex_roundness@classic": {
       "type": "string",
@@ -9963,10 +7627,6 @@
       "value": "follow"
     },
     "wear_chat_show_cover@expressive": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_aod_show_clock@eclipse": {
       "type": "boolean",
       "value": true
     },
@@ -9998,10 +7658,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_up_next_pill_style@eclipse": {
-      "type": "string",
-      "value": "follow"
-    },
     "screen_buttons_opacity@classic": {
       "type": "string",
       "value": "100"
@@ -10017,10 +7673,6 @@
     "wear_track_time_font_flex_optical_size@matejdro": {
       "type": "string",
       "value": "18"
-    },
-    "wear_source_icon_opacity@spectrum": {
-      "type": "string",
-      "value": "100"
     },
     "wear_font_flex_grade@carousel": {
       "type": "string",
@@ -10058,17 +7710,9 @@
       "type": "string",
       "value": "100"
     },
-    "wear_seek_marker@spectrum": {
-      "type": "string",
-      "value": "drag"
-    },
     "wear_metadata_show_identifiers@ribbon": {
       "type": "boolean",
       "value": false
-    },
-    "wear_artist_font_flex_optical_size@eclipse": {
-      "type": "string",
-      "value": "18"
     },
     "wear_lyrics_font_flex_width@chat": {
       "type": "string",
@@ -10078,17 +7722,9 @@
       "type": "string",
       "value": "18"
     },
-    "wear_title_text_mode@depth": {
-      "type": "string",
-      "value": "smart"
-    },
     "ambient_album_art_opacity@poster": {
       "type": "string",
       "value": "55"
-    },
-    "wear_aod_show_track_info@spectrum": {
-      "type": "boolean",
-      "value": true
     },
     "wear_track_time_font_flex_optical_size@classic": {
       "type": "string",
@@ -10130,10 +7766,6 @@
       "type": "string",
       "value": "stacked"
     },
-    "screen_buttons_opacity@aurora": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_color_treatment@artist": {
       "type": "string",
       "value": "expressive"
@@ -10142,17 +7774,9 @@
       "type": "string",
       "value": "100"
     },
-    "wear_aod_show_pills@spectrum": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_lyrics_font_flex_optical_size@immersive": {
       "type": "string",
       "value": "18"
-    },
-    "wear_title_text_case@halo": {
-      "type": "string",
-      "value": "normal"
     },
     "haptic_feedback": {
       "type": "boolean",
@@ -10174,10 +7798,6 @@
       "type": "string",
       "value": "400"
     },
-    "wear_chat_cover_shape@aurora": {
-      "type": "string",
-      "value": "circle"
-    },
     "wear_aod_show_track_info@material": {
       "type": "boolean",
       "value": true
@@ -10186,10 +7806,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_show_up_next_pill@spectrum": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_aod_show_art@matejdro": {
       "type": "boolean",
       "value": false
@@ -10197,10 +7813,6 @@
     "album_art_filter@note": {
       "type": "string",
       "value": "none"
-    },
-    "wear_artist_text_bg_color_mode@halo": {
-      "type": "string",
-      "value": "black"
     },
     "wear_shading_color_mode@studio": {
       "type": "string",
@@ -10246,21 +7858,9 @@
       "type": "string",
       "value": "black"
     },
-    "wear_title_font@aurora": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_progress_layout@depth": {
-      "type": "string",
-      "value": "edge"
-    },
     "wear_clock_font_italic@immersive": {
       "type": "boolean",
       "value": false
-    },
-    "wear_show_track_title@spectrum": {
-      "type": "boolean",
-      "value": true
     },
     "wear_progress_layout@poster": {
       "type": "string",
@@ -10298,10 +7898,6 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_split_panel@eclipse": {
-      "type": "string",
-      "value": "blur"
-    },
     "wear_aod_show_track_info@expressive": {
       "type": "boolean",
       "value": true
@@ -10314,17 +7910,9 @@
       "type": "string",
       "value": "circle"
     },
-    "wear_artist_shadow_style@vinyl": {
-      "type": "string",
-      "value": "none"
-    },
     "wear_aod_art_treatment@split": {
       "type": "string",
       "value": "blur"
-    },
-    "wear_font@depth": {
-      "type": "string",
-      "value": "google_sans"
     },
     "wear_track_time_font_scale@verse": {
       "type": "string",
@@ -10366,10 +7954,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_clock_opacity@halo": {
-      "type": "string",
-      "value": "60"
-    },
     "wear_progress_gradient@artist": {
       "type": "boolean",
       "value": true
@@ -10382,14 +7966,6 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_track_time_font_opacity@aurora": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_clock_opacity@spectrum": {
-      "type": "string",
-      "value": "60"
-    },
     "wear_track_time_font_flex_grade@poster": {
       "type": "string",
       "value": "0"
@@ -10398,17 +7974,9 @@
       "type": "boolean",
       "value": false
     },
-    "wear_accent_floor_color_mode@halo": {
-      "type": "string",
-      "value": "album"
-    },
     "wear_quick_panel_shortcut_cover@artist": {
       "type": "boolean",
       "value": false
-    },
-    "wear_list_row_size@depth": {
-      "type": "string",
-      "value": "normal"
     },
     "wear_artist_shadow_strength@immersive": {
       "type": "string",
@@ -10422,21 +7990,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_expressive_seek_mode@eclipse": {
-      "type": "string",
-      "value": "central"
-    },
     "wear_clock_font_flex_roundness@studio": {
       "type": "string",
       "value": "0"
-    },
-    "wear_quick_panel_shortcut_cover@halo": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_title_font_flex_width@eclipse": {
-      "type": "string",
-      "value": "100"
     },
     "screen_buttons_curve_style@split": {
       "type": "string",
@@ -10462,10 +8018,6 @@
       "type": "string",
       "value": "frost"
     },
-    "wear_clock_font_italic@vinyl": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_track_time_font_flex_roundness@artist": {
       "type": "string",
       "value": "0"
@@ -10479,14 +8031,6 @@
       "value": "0"
     },
     "wear_clock_font_italic@studio": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_track_time_font_flex_width@halo": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_title_font_italic@aurora": {
       "type": "boolean",
       "value": false
     },
@@ -10518,18 +8062,6 @@
       "type": "string",
       "value": "0"
     },
-    "wear_volume_layout@aurora": {
-      "type": "string",
-      "value": "edge"
-    },
-    "wear_clock_font_scale@eclipse": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_metadata_show_cover@vinyl": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_mini_buttons_mode@carousel": {
       "type": "string",
       "value": "never"
@@ -10537,10 +8069,6 @@
     "wear_player_shading_style@note": {
       "type": "string",
       "value": "follow"
-    },
-    "wear_artist_outline_color_mode@eclipse": {
-      "type": "string",
-      "value": "black"
     },
     "wear_lyrics_font_flex_width@verse": {
       "type": "string",
@@ -10553,10 +8081,6 @@
     "wear_metadata_show_playback@chat": {
       "type": "boolean",
       "value": true
-    },
-    "screen_buttons_shape@halo": {
-      "type": "string",
-      "value": "pill"
     },
     "wear_queue_style@note": {
       "type": "string",
@@ -10574,14 +8098,6 @@
       "type": "string",
       "value": "spectrum"
     },
-    "wear_album_art_fade@depth": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_keep_screen_on@depth": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_album_art_source@studio": {
       "type": "string",
       "value": "local"
@@ -10593,14 +8109,6 @@
     "wear_expressive_seek_mode@split": {
       "type": "string",
       "value": "central"
-    },
-    "wear_internal_progress_visible@halo": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_artist_font_flex_width@aurora": {
-      "type": "string",
-      "value": "100"
     },
     "wear_player_shading_style@carousel": {
       "type": "string",
@@ -10621,10 +8129,6 @@
     "wear_carousel_card_shape@metadata": {
       "type": "string",
       "value": "rounded"
-    },
-    "wear_clock_font_scale@halo": {
-      "type": "string",
-      "value": "100"
     },
     "wear_color_hue_shift@note": {
       "type": "string",
@@ -10662,37 +8166,13 @@
       "type": "boolean",
       "value": true
     },
-    "wear_album_art_source@vinyl": {
-      "type": "string",
-      "value": "local"
-    },
     "wear_text_block_position@note": {
       "type": "string",
       "value": "follow"
     },
-    "wear_clock_adaptive_contrast@aurora": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_artist_font_flex_roundness@depth": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_artist_outline_color_mode@depth": {
-      "type": "string",
-      "value": "black"
-    },
-    "wear_track_time_mode@halo": {
-      "type": "string",
-      "value": "always"
-    },
     "wear_split_panel@material": {
       "type": "string",
       "value": "blur"
-    },
-    "wear_aod_intensity@depth": {
-      "type": "string",
-      "value": "100"
     },
     "wear_metadata_show_identifiers@verse": {
       "type": "boolean",
@@ -10706,17 +8186,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_track_time_mode@vinyl": {
-      "type": "string",
-      "value": "always"
-    },
     "wear_carousel_card_shape@note": {
       "type": "string",
       "value": "rounded"
-    },
-    "wear_player_shading_style@vinyl": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_aod_intensity@material": {
       "type": "string",
@@ -10726,41 +8198,13 @@
       "type": "string",
       "value": "solid"
     },
-    "wear_aod_color_mode@vinyl": {
-      "type": "string",
-      "value": "white"
-    },
-    "wear_screen_theme@vinyl": {
-      "type": "string",
-      "value": "default"
-    },
-    "wear_track_time_font_flex_width@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_clock_font_italic@poster": {
       "type": "boolean",
       "value": false
     },
-    "wear_source_icon_scale@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_artist_color_mode@verse": {
       "type": "string",
       "value": "follow"
-    },
-    "wear_expressive_seek_mode@vinyl": {
-      "type": "string",
-      "value": "central"
-    },
-    "wear_show_source_icon@halo": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_artist_font_flex_grade@depth": {
-      "type": "string",
-      "value": "0"
     },
     "wear_font_flex_grade@poster": {
       "type": "string",
@@ -10786,10 +8230,6 @@
       "type": "string",
       "value": "rounded"
     },
-    "album_art_blur_radius@eclipse": {
-      "type": "string",
-      "value": "35"
-    },
     "wear_show_up_next_pill@artist": {
       "type": "boolean",
       "value": false
@@ -10798,14 +8238,6 @@
       "type": "string",
       "value": "vibrant"
     },
-    "wear_font_flex_roundness@eclipse": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_font_flex_width@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_progress_color_mode@frame": {
       "type": "string",
       "value": "desaturated"
@@ -10813,10 +8245,6 @@
     "wear_show_track_artist@immersive": {
       "type": "boolean",
       "value": true
-    },
-    "wear_clock_font_tracking@halo": {
-      "type": "string",
-      "value": "0"
     },
     "wear_aod_show_pills@chat": {
       "type": "boolean",
@@ -10846,10 +8274,6 @@
       "type": "string",
       "value": "stacked"
     },
-    "album_art_blur_radius@depth": {
-      "type": "string",
-      "value": "35"
-    },
     "wear_volume_backdrop_style@matejdro": {
       "type": "string",
       "value": "shared"
@@ -10866,10 +8290,6 @@
       "type": "string",
       "value": "0"
     },
-    "wear_metadata_show_credits@vinyl": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_artist_adaptive_contrast@split": {
       "type": "boolean",
       "value": true
@@ -10877,14 +8297,6 @@
     "wear_edge_progress_visible@note": {
       "type": "boolean",
       "value": false
-    },
-    "wear_show_track_artist@halo": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_aod_show_progress@eclipse": {
-      "type": "boolean",
-      "value": true
     },
     "wear_idle_button_action": {
       "type": "string",
@@ -10899,10 +8311,6 @@
       "value": "none"
     },
     "wear_track_time_font_flex_grade@studio": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_artist_font_flex_grade@aurora": {
       "type": "string",
       "value": "0"
     },
@@ -10942,17 +8350,9 @@
       "type": "string",
       "value": "55"
     },
-    "wear_color_treatment@vinyl": {
-      "type": "string",
-      "value": "expressive"
-    },
     "album_art_dim_strength@material": {
       "type": "string",
       "value": "80"
-    },
-    "wear_title_shadow_strength@depth": {
-      "type": "string",
-      "value": "100"
     },
     "wear_clock_font_flex_roundness@immersive": {
       "type": "string",
@@ -10962,29 +8362,13 @@
       "type": "boolean",
       "value": true
     },
-    "wear_artist_font_tracking@eclipse": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_metadata_show_credits@halo": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_quick_panel_style@metadata": {
       "type": "string",
       "value": "mist"
     },
-    "wear_aod_show_pills@eclipse": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_artist_font_italic@ribbon": {
       "type": "boolean",
       "value": false
-    },
-    "wear_source_icon_opacity@depth": {
-      "type": "string",
-      "value": "100"
     },
     "wear_accent_floor@immersive": {
       "type": "string",
@@ -11006,25 +8390,13 @@
       "type": "boolean",
       "value": true
     },
-    "wear_text_block_position@eclipse": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_quick_panel_style@immersive": {
       "type": "string",
       "value": "minimal"
     },
-    "always_show_time@spectrum": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_track_time_font_flex_optical_size@carousel": {
       "type": "string",
       "value": "18"
-    },
-    "wear_metadata_show_playback@aurora": {
-      "type": "boolean",
-      "value": true
     },
     "wear_show_up_next_pill@matejdro": {
       "type": "boolean",
@@ -11070,33 +8442,13 @@
       "type": "string",
       "value": "arc"
     },
-    "wear_aod_show_clock@depth": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_screen_theme@studio": {
       "type": "string",
       "value": "default"
     },
-    "wear_artist_font_flex_width@halo": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_volume_color_mode@verse": {
       "type": "string",
       "value": "desaturated"
-    },
-    "wear_metadata_show_core@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
-    "screen_buttons_shape@vinyl": {
-      "type": "string",
-      "value": "pill"
-    },
-    "wear_artist_shadow_style@halo": {
-      "type": "string",
-      "value": "none"
     },
     "wear_lyrics_font@immersive": {
       "type": "string",
@@ -11126,10 +8478,6 @@
       "type": "string",
       "value": "0"
     },
-    "wear_lyrics_font_flex_grade@spectrum": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_title_font_tracking@immersive": {
       "type": "string",
       "value": "0"
@@ -11146,17 +8494,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_progress_gradient@depth": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_artist_font_flex_optical_size@metadata": {
       "type": "string",
       "value": "18"
-    },
-    "wear_shading_color_mode@spectrum": {
-      "type": "string",
-      "value": "black"
     },
     "wear_artist_text_bg_style@immersive": {
       "type": "string",
@@ -11177,14 +8517,6 @@
     "album_art_dim_strength@split": {
       "type": "string",
       "value": "80"
-    },
-    "wear_show_track_title@vinyl": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_lyrics_font_flex_roundness@aurora": {
-      "type": "string",
-      "value": "0"
     },
     "wear_color_modifier@metadata": {
       "type": "string",
@@ -11214,10 +8546,6 @@
       "type": "string",
       "value": "central"
     },
-    "wear_volume_color_mode@vinyl": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_player_shading_style@split": {
       "type": "string",
       "value": "follow"
@@ -11238,17 +8566,9 @@
       "type": "string",
       "value": "100"
     },
-    "album_art_filter@depth": {
-      "type": "string",
-      "value": "none"
-    },
     "screen_buttons_curve_style@expressive": {
       "type": "string",
       "value": "arc"
-    },
-    "wear_title_shadow_style@depth": {
-      "type": "string",
-      "value": "none"
     },
     "wear_artist_text_bg_opacity@note": {
       "type": "string",
@@ -11262,10 +8582,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_text_block_position@spectrum": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_artist_font@poster": {
       "type": "string",
       "value": "follow"
@@ -11273,10 +8589,6 @@
     "screen_buttons_bg_style@carousel": {
       "type": "string",
       "value": "glow_album"
-    },
-    "wear_seek_marker@halo": {
-      "type": "string",
-      "value": "drag"
     },
     "wear_font_flex_optical_size@split": {
       "type": "string",
@@ -11306,10 +8618,6 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_clock_font_flex_grade@halo": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_note_show_cover@immersive": {
       "type": "boolean",
       "value": true
@@ -11325,10 +8633,6 @@
     "wear_clock_opacity@artist": {
       "type": "string",
       "value": "60"
-    },
-    "wear_edge_seek_enabled@spectrum": {
-      "type": "boolean",
-      "value": true
     },
     "rotating_crown_sensitivity": {
       "type": "string",
@@ -11362,29 +8666,13 @@
       "type": "string",
       "value": "100"
     },
-    "wear_clock_font_tracking@spectrum": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_quick_panel_color_mode@vinyl": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_artist_font_tracking@studio": {
       "type": "string",
       "value": "0"
     },
-    "wear_track_time_font_scale@eclipse": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_seek_layout@studio": {
       "type": "string",
       "value": "edge"
-    },
-    "wear_overlay_backdrop_style@spectrum": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_track_time_font_flex_width@matejdro": {
       "type": "string",
@@ -11422,14 +8710,6 @@
       "type": "string",
       "value": "0"
     },
-    "wear_quick_panel_shortcut_cover@vinyl": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_artist_font_opacity@halo": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_track_time_font_opacity@ribbon": {
       "type": "string",
       "value": "100"
@@ -11446,14 +8726,6 @@
       "type": "string",
       "value": "blur"
     },
-    "wear_carousel_card_shape@aurora": {
-      "type": "string",
-      "value": "rounded"
-    },
-    "wear_clock_font_tracking@aurora": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_track_time_font_weight@poster": {
       "type": "string",
       "value": "400"
@@ -11466,25 +8738,9 @@
       "type": "string",
       "value": "stacked"
     },
-    "wear_title_shadow_color_mode@halo": {
-      "type": "string",
-      "value": "black"
-    },
     "wear_aod_show_progress@material": {
       "type": "boolean",
       "value": true
-    },
-    "wear_track_time_font_italic@vinyl": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_clock_font_flex_roundness@vinyl": {
-      "type": "string",
-      "value": "0"
-    },
-    "always_show_time@vinyl": {
-      "type": "boolean",
-      "value": false
     },
     "wear_clock_adaptive_contrast@material": {
       "type": "boolean",
@@ -11501,10 +8757,6 @@
     "dim_album_art@material": {
       "type": "boolean",
       "value": false
-    },
-    "wear_color_modifier@vinyl": {
-      "type": "string",
-      "value": "none"
     },
     "wear_album_art_fade@classic": {
       "type": "boolean",
@@ -11558,25 +8810,9 @@
       "type": "string",
       "value": "circle"
     },
-    "wear_artist_font_flex_width@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_album_art_fade@halo": {
-      "type": "boolean",
-      "value": true
-    },
     "overlay_blur_radius@verse": {
       "type": "string",
       "value": "35"
-    },
-    "wear_aod_intensity@spectrum": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_artist_adaptive_contrast@vinyl": {
-      "type": "boolean",
-      "value": true
     },
     "wear_text_block_position@frame": {
       "type": "string",
@@ -11602,10 +8838,6 @@
       "type": "string",
       "value": "none"
     },
-    "wear_classic_icons_visible@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_chat_cover_shape@classic": {
       "type": "string",
       "value": "circle"
@@ -11625,10 +8857,6 @@
     "wear_internal_progress_visible@artist": {
       "type": "boolean",
       "value": true
-    },
-    "wear_volume_color_mode@halo": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_metadata_show_cover@immersive": {
       "type": "boolean",
@@ -11678,21 +8906,9 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_progress_color_mode@depth": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_metadata_show_release@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_clock_font_scale@frame": {
       "type": "string",
       "value": "140"
-    },
-    "wear_artist_shadow_color_mode@eclipse": {
-      "type": "string",
-      "value": "black"
     },
     "wear_title_font@verse": {
       "type": "string",
@@ -11702,14 +8918,6 @@
       "type": "string",
       "value": "circle"
     },
-    "wear_accent_floor_color_mode@depth": {
-      "type": "string",
-      "value": "album"
-    },
-    "wear_font_flex_optical_size@eclipse": {
-      "type": "string",
-      "value": "18"
-    },
     "wear_queue_style@studio": {
       "type": "string",
       "value": "cover"
@@ -11718,29 +8926,13 @@
       "type": "string",
       "value": "0"
     },
-    "wear_aod_show_transport@eclipse": {
-      "type": "boolean",
-      "value": true
-    },
     "screen_buttons_shape@split": {
       "type": "string",
       "value": "pill_wide_small"
     },
-    "wear_metadata_cover_shape@spectrum": {
-      "type": "string",
-      "value": "rounded"
-    },
     "wear_track_time_mode@expressive": {
       "type": "string",
       "value": "always"
-    },
-    "wear_title_text_bg_opacity@depth": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_split_panel@spectrum": {
-      "type": "string",
-      "value": "blur"
     },
     "wear_metadata_show_core@chat": {
       "type": "boolean",
@@ -11758,21 +8950,9 @@
       "type": "string",
       "value": "0"
     },
-    "wear_artist_text_bg_style@aurora": {
-      "type": "string",
-      "value": "none"
-    },
     "wear_queue_color_mode@matejdro": {
       "type": "string",
       "value": "follow"
-    },
-    "album_art_dim_strength@vinyl": {
-      "type": "string",
-      "value": "80"
-    },
-    "wear_show_source_icon@vinyl": {
-      "type": "boolean",
-      "value": true
     },
     "wear_chat_show_cover@metadata": {
       "type": "boolean",
@@ -11806,14 +8986,6 @@
       "type": "string",
       "value": "blur"
     },
-    "wear_lyrics_font_flex_roundness@depth": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_title_color_mode@spectrum": {
-      "type": "string",
-      "value": "face"
-    },
     "wear_artist_adaptive_contrast@classic": {
       "type": "boolean",
       "value": true
@@ -11826,17 +8998,9 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_title_font_tracking@eclipse": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_quadrant_tap_flash@artist": {
       "type": "boolean",
       "value": true
-    },
-    "wear_title_shadow_strength@eclipse": {
-      "type": "string",
-      "value": "100"
     },
     "wear_artist_shadow_style@verse": {
       "type": "string",
@@ -11854,33 +9018,13 @@
       "type": "string",
       "value": "album"
     },
-    "wear_clock_font@vinyl": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_title_font_flex_grade@depth": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_artist_font_flex_roundness@frame": {
       "type": "string",
       "value": "0"
     },
-    "wear_title_font_italic@spectrum": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_album_accent_source@carousel": {
       "type": "string",
       "value": "balanced"
-    },
-    "screen_buttons_curve_style@vinyl": {
-      "type": "string",
-      "value": "arc"
-    },
-    "wear_quick_panel_color_mode@halo": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_normal_color_multi@expressive": {
       "type": "boolean",
@@ -11905,14 +9049,6 @@
     "wear_screen_theme@immersive": {
       "type": "string",
       "value": "default"
-    },
-    "wear_text_block_position@depth": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_artist_text_bg_color_mode@depth": {
-      "type": "string",
-      "value": "black"
     },
     "wear_keep_screen_on@metadata": {
       "type": "boolean",
@@ -11958,10 +9094,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_lyrics_font@vinyl": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_clock_font_flex_width@verse": {
       "type": "string",
       "value": "100"
@@ -11971,10 +9103,6 @@
       "value": "blur"
     },
     "wear_font_flex_width@split": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_artist_text_bg_opacity@aurora": {
       "type": "string",
       "value": "100"
     },
@@ -11998,22 +9126,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_artist_shadow_style@aurora": {
-      "type": "string",
-      "value": "none"
-    },
-    "wear_title_font_flex_grade@halo": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_quick_panel_color_mode@eclipse": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_quick_panel_color_mode@spectrum": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_progress_gradient@verse": {
       "type": "boolean",
       "value": true
@@ -12026,10 +9138,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_artist_shadow_color_mode@vinyl": {
-      "type": "string",
-      "value": "black"
-    },
     "wear_clock_opacity@expressive": {
       "type": "string",
       "value": "60"
@@ -12037,10 +9145,6 @@
     "wear_title_outline_style@poster": {
       "type": "string",
       "value": "none"
-    },
-    "wear_artist_font_italic@aurora": {
-      "type": "boolean",
-      "value": false
     },
     "wear_quick_panel_layout@note": {
       "type": "string",
@@ -12054,29 +9158,13 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_show_source_icon@depth": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_font_scale@split": {
       "type": "string",
       "value": "100"
     },
-    "wear_chat_show_cover@vinyl": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_color_modifier@ribbon": {
       "type": "string",
       "value": "none"
-    },
-    "wear_track_time_font_tracking@depth": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_quick_panel_color_mode@aurora": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_show_track_title@poster": {
       "type": "boolean",
@@ -12086,10 +9174,6 @@
       "type": "string",
       "value": "always"
     },
-    "wear_metadata_show_core@eclipse": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_lyrics_backdrop_style@verse": {
       "type": "string",
       "value": "shared"
@@ -12097,14 +9181,6 @@
     "wear_aod_show_clock@studio": {
       "type": "boolean",
       "value": true
-    },
-    "wear_color_modifier@eclipse": {
-      "type": "string",
-      "value": "none"
-    },
-    "wear_artist_text_bg_color_mode@spectrum": {
-      "type": "string",
-      "value": "black"
     },
     "wear_aod_style@immersive": {
       "type": "string",
@@ -12142,14 +9218,6 @@
       "type": "string",
       "value": "tonal"
     },
-    "dim_album_art@vinyl": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_metadata_show_technical@depth": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_quick_panel_backdrop_style@immersive": {
       "type": "string",
       "value": "shared"
@@ -12170,10 +9238,6 @@
       "type": "string",
       "value": "0"
     },
-    "overlay_blur_radius@halo": {
-      "type": "string",
-      "value": "35"
-    },
     "wear_up_next_pill_style@metadata": {
       "type": "string",
       "value": "follow"
@@ -12186,17 +9250,9 @@
       "type": "boolean",
       "value": false
     },
-    "wear_title_font_weight@aurora": {
-      "type": "string",
-      "value": "400"
-    },
     "wear_lyrics_font_flex_width@material": {
       "type": "string",
       "value": "100"
-    },
-    "wear_progress_style@aurora": {
-      "type": "string",
-      "value": "solid"
     },
     "wear_player_shading_style@verse": {
       "type": "string",
@@ -12210,10 +9266,6 @@
       "type": "string",
       "value": "none"
     },
-    "wear_clock_font_weight@aurora": {
-      "type": "string",
-      "value": "400"
-    },
     "wear_progress_style@immersive": {
       "type": "string",
       "value": "comet"
@@ -12226,37 +9278,17 @@
       "type": "boolean",
       "value": false
     },
-    "wear_artist_outline_style@halo": {
-      "type": "string",
-      "value": "none"
-    },
     "wear_artist_text_case@studio": {
       "type": "string",
       "value": "normal"
-    },
-    "wear_artist_font@depth": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_title_font_opacity@note": {
       "type": "string",
       "value": "100"
     },
-    "wear_clock_opacity@eclipse": {
-      "type": "string",
-      "value": "60"
-    },
     "wear_album_accent_source@chat": {
       "type": "string",
       "value": "balanced"
-    },
-    "wear_metadata_cover_shape@aurora": {
-      "type": "string",
-      "value": "rounded"
-    },
-    "overlay_blur_radius@aurora": {
-      "type": "string",
-      "value": "35"
     },
     "wear_progress_gradient@frame": {
       "type": "boolean",
@@ -12270,18 +9302,6 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_clock_font_flex_width@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_source_icon_opacity@eclipse": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_title_font_flex_optical_size@aurora": {
-      "type": "string",
-      "value": "18"
-    },
     "wear_artist_outline_style@studio": {
       "type": "string",
       "value": "none"
@@ -12293,18 +9313,6 @@
     "wear_source_icon_scale@studio": {
       "type": "string",
       "value": "100"
-    },
-    "wear_title_font_flex_roundness@depth": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_color_hue_shift@vinyl": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_track_time_mode@eclipse": {
-      "type": "string",
-      "value": "always"
     },
     "wear_clock_font_flex_roundness@split": {
       "type": "string",
@@ -12325,10 +9333,6 @@
     "wear_chat_show_cover@chat": {
       "type": "boolean",
       "value": true
-    },
-    "wear_artist_color_mode@depth": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_color_modifier@chat": {
       "type": "string",
@@ -12358,10 +9362,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_accent_floor@halo": {
-      "type": "string",
-      "value": "off"
-    },
     "wear_title_font_tracking@material": {
       "type": "string",
       "value": "0"
@@ -12390,10 +9390,6 @@
       "type": "string",
       "value": "off"
     },
-    "wear_source_icon_scale@halo": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_screen_theme@chat": {
       "type": "string",
       "value": "default"
@@ -12402,14 +9398,6 @@
       "type": "string",
       "value": "leaf"
     },
-    "wear_track_time_font_opacity@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_lyrics_font_flex_grade@aurora": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_overlay_backdrop_style@studio": {
       "type": "string",
       "value": "acrylic"
@@ -12417,10 +9405,6 @@
     "wear_gestures_mode@ribbon": {
       "type": "string",
       "value": "always"
-    },
-    "ambient_album_art_opacity@spectrum": {
-      "type": "string",
-      "value": "55"
     },
     "album_art_blur_radius@poster": {
       "type": "string",
@@ -12434,10 +9418,6 @@
       "type": "string",
       "value": "transparent"
     },
-    "wear_classic_icons_visible@depth": {
-      "type": "boolean",
-      "value": true
-    },
     "screen_buttons_shape@poster": {
       "type": "string",
       "value": "pill"
@@ -12449,10 +9429,6 @@
     "wear_title_shadow_strength@immersive": {
       "type": "string",
       "value": "100"
-    },
-    "wear_note_cover_shape@spectrum": {
-      "type": "string",
-      "value": "circle"
     },
     "wear_artist_font_weight@studio": {
       "type": "string",
@@ -12470,14 +9446,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_title_adaptive_contrast@aurora": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_title_font_weight@vinyl": {
-      "type": "string",
-      "value": "400"
-    },
     "wear_title_font_flex_width@artist": {
       "type": "string",
       "value": "100"
@@ -12485,10 +9453,6 @@
     "wear_quick_panel_backdrop_style@matejdro": {
       "type": "string",
       "value": "shared"
-    },
-    "wear_album_art_fade@eclipse": {
-      "type": "boolean",
-      "value": true
     },
     "wear_title_color_mode@verse": {
       "type": "string",
@@ -12502,17 +9466,9 @@
       "type": "string",
       "value": "100"
     },
-    "wear_track_time_font_flex_optical_size@spectrum": {
-      "type": "string",
-      "value": "18"
-    },
     "wear_title_font_flex_roundness@expressive": {
       "type": "string",
       "value": "0"
-    },
-    "wear_lyrics_font_flex_optical_size@depth": {
-      "type": "string",
-      "value": "18"
     },
     "wear_album_art_fade@ribbon": {
       "type": "boolean",
@@ -12525,10 +9481,6 @@
     "wear_metadata_show_identifiers@note": {
       "type": "boolean",
       "value": false
-    },
-    "ambient_album_art_opacity@vinyl": {
-      "type": "string",
-      "value": "55"
     },
     "wear_lyrics_font_flex_grade@metadata": {
       "type": "string",
@@ -12554,17 +9506,9 @@
       "type": "string",
       "value": "100"
     },
-    "wear_aod_show_progress@aurora": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_quick_panel_backdrop_style@verse": {
       "type": "string",
       "value": "shared"
-    },
-    "wear_aod_show_transport@vinyl": {
-      "type": "boolean",
-      "value": true
     },
     "wear_queue_backdrop_style@frame": {
       "type": "string",
@@ -12578,10 +9522,6 @@
       "type": "string",
       "value": "black"
     },
-    "wear_split_panel@vinyl": {
-      "type": "string",
-      "value": "blur"
-    },
     "wear_title_font_flex_optical_size@matejdro": {
       "type": "string",
       "value": "18"
@@ -12594,10 +9534,6 @@
       "type": "string",
       "value": "18"
     },
-    "wear_title_shadow_style@aurora": {
-      "type": "string",
-      "value": "none"
-    },
     "wear_title_color_mode@immersive": {
       "type": "string",
       "value": "face"
@@ -12606,41 +9542,17 @@
       "type": "string",
       "value": "400"
     },
-    "wear_source_icon_scale@spectrum": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_album_accent_source@depth": {
-      "type": "string",
-      "value": "balanced"
-    },
     "wear_track_time_mode@frame": {
       "type": "string",
       "value": "always"
-    },
-    "dim_album_art@spectrum": {
-      "type": "boolean",
-      "value": true
     },
     "wear_quick_panel_color_mode@poster": {
       "type": "string",
       "value": "follow"
     },
-    "wear_show_track_title@aurora": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_title_font_scale@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_color_modifier@expressive": {
       "type": "string",
       "value": "none"
-    },
-    "wear_gestures_mode@vinyl": {
-      "type": "string",
-      "value": "always"
     },
     "wear_title_centered@studio": {
       "type": "boolean",
@@ -12649,10 +9561,6 @@
     "wear_artist_font_flex_optical_size@ribbon": {
       "type": "string",
       "value": "18"
-    },
-    "wear_aod_show_track_info@depth": {
-      "type": "boolean",
-      "value": true
     },
     "wear_clock_font_flex_roundness@expressive": {
       "type": "string",
@@ -12678,10 +9586,6 @@
       "type": "string",
       "value": "400"
     },
-    "wear_aod_show_progress@halo": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_lyrics_color_mode@matejdro": {
       "type": "string",
       "value": "follow"
@@ -12697,14 +9601,6 @@
     "screen_buttons_shape@chat": {
       "type": "string",
       "value": "pill"
-    },
-    "wear_show_source_icon@eclipse": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_chat_cover_shape@depth": {
-      "type": "string",
-      "value": "circle"
     },
     "wear_aod_style@artist": {
       "type": "string",
@@ -12742,10 +9638,6 @@
       "type": "boolean",
       "value": false
     },
-    "wear_note_cover_shape@halo": {
-      "type": "string",
-      "value": "circle"
-    },
     "wear_clock_font_flex_width@artist": {
       "type": "string",
       "value": "100"
@@ -12770,41 +9662,17 @@
       "type": "string",
       "value": "0"
     },
-    "wear_font@eclipse": {
-      "type": "string",
-      "value": "google_sans"
-    },
     "wear_aod_show_transport@note": {
       "type": "boolean",
       "value": true
     },
-    "wear_artist_font_italic@halo": {
-      "type": "boolean",
-      "value": false
-    },
-    "album_art_blur_radius@aurora": {
-      "type": "string",
-      "value": "35"
-    },
     "wear_aod_show_track_info@chat": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_progress_style@vinyl": {
-      "type": "string",
-      "value": "solid"
-    },
-    "wear_note_show_cover@eclipse": {
       "type": "boolean",
       "value": true
     },
     "wear_color_hue_shift@chat": {
       "type": "string",
       "value": "0"
-    },
-    "wear_artist_text_case@spectrum": {
-      "type": "string",
-      "value": "normal"
     },
     "wear_artist_font_italic@expressive": {
       "type": "boolean",
@@ -12817,10 +9685,6 @@
     "wear_track_time_font_tracking@note": {
       "type": "string",
       "value": "0"
-    },
-    "wear_metadata_show_playback@halo": {
-      "type": "boolean",
-      "value": true
     },
     "wear_aod_show_progress@poster": {
       "type": "boolean",
@@ -12854,10 +9718,6 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_track_time_font_weight@vinyl": {
-      "type": "string",
-      "value": "400"
-    },
     "wear_aod_show_art@note": {
       "type": "boolean",
       "value": false
@@ -12866,21 +9726,9 @@
       "type": "string",
       "value": "spectrum"
     },
-    "wear_metadata_show_identifiers@aurora": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_track_time_font_flex_roundness@carousel": {
       "type": "string",
       "value": "0"
-    },
-    "wear_metadata_show_identifiers@vinyl": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_artist_text_bg_style@halo": {
-      "type": "string",
-      "value": "none"
     },
     "wear_clock_font_flex_optical_size@immersive": {
       "type": "string",
@@ -12889,10 +9737,6 @@
     "wear_track_time_font_tracking@studio": {
       "type": "string",
       "value": "0"
-    },
-    "wear_title_text_case@vinyl": {
-      "type": "string",
-      "value": "normal"
     },
     "wear_gestures_mode@carousel": {
       "type": "string",
@@ -12938,14 +9782,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_lyrics_font_flex_optical_size@halo": {
-      "type": "string",
-      "value": "18"
-    },
-    "wear_artist_font_flex_width@spectrum": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_title_font_flex_roundness@frame": {
       "type": "string",
       "value": "0"
@@ -12970,10 +9806,6 @@
       "type": "string",
       "value": "0"
     },
-    "wear_color_modifier@depth": {
-      "type": "string",
-      "value": "none"
-    },
     "wear_track_time_font_weight@ribbon": {
       "type": "string",
       "value": "400"
@@ -12990,10 +9822,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_quick_panel_layout@depth": {
-      "type": "string",
-      "value": "stacked"
-    },
     "wear_aod_show_track_info@frame": {
       "type": "boolean",
       "value": true
@@ -13006,17 +9834,9 @@
       "type": "string",
       "value": "white"
     },
-    "wear_edge_seek_enabled@aurora": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_metadata_show_credits@verse": {
       "type": "boolean",
       "value": true
-    },
-    "wear_progress_color_mode@spectrum": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_carousel_card_shape@split": {
       "type": "string",
@@ -13034,29 +9854,13 @@
       "type": "string",
       "value": "0"
     },
-    "wear_internal_progress_visible@depth": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_track_time_font_flex_roundness@verse": {
       "type": "string",
       "value": "0"
     },
-    "screen_buttons_opacity@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_clock_font_tracking@poster": {
       "type": "string",
       "value": "0"
-    },
-    "wear_metadata_show_credits@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_track_time_mode@depth": {
-      "type": "string",
-      "value": "always"
     },
     "wear_title_color_mode@classic": {
       "type": "string",
@@ -13065,14 +9869,6 @@
     "wear_metadata_cover_shape@immersive": {
       "type": "string",
       "value": "rounded"
-    },
-    "wear_artist_font_flex_roundness@halo": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_artist_shadow_strength@vinyl": {
-      "type": "string",
-      "value": "100"
     },
     "wear_show_up_next_pill@carousel": {
       "type": "boolean",
@@ -13118,33 +9914,13 @@
       "type": "string",
       "value": "18"
     },
-    "wear_title_font@spectrum": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_artist_outline_color_mode@vinyl": {
-      "type": "string",
-      "value": "black"
-    },
     "wear_title_font_flex_optical_size@expressive": {
       "type": "string",
       "value": "18"
     },
-    "wear_artist_font_scale@eclipse": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_artist_font_weight@expressive": {
       "type": "string",
       "value": "515"
-    },
-    "wear_metadata_show_core@halo": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_accent_floor@vinyl": {
-      "type": "string",
-      "value": "off"
     },
     "wear_lyrics_font_flex_roundness@studio": {
       "type": "string",
@@ -13158,10 +9934,6 @@
       "type": "string",
       "value": "chrome"
     },
-    "wear_edge_progress_visible@vinyl": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_artist_font_tracking@classic": {
       "type": "string",
       "value": "0"
@@ -13173,10 +9945,6 @@
     "wear_progress_color_mode@note": {
       "type": "string",
       "value": "desaturated"
-    },
-    "wear_artist_font_italic@depth": {
-      "type": "boolean",
-      "value": false
     },
     "wear_artist_outline_color_mode@studio": {
       "type": "string",
@@ -13190,10 +9958,6 @@
       "type": "string",
       "value": "0"
     },
-    "wear_title_shadow_color_mode@aurora": {
-      "type": "string",
-      "value": "black"
-    },
     "wear_track_time_font_weight@verse": {
       "type": "string",
       "value": "400"
@@ -13205,18 +9969,6 @@
     "wear_quick_panel_layout@chat": {
       "type": "string",
       "value": "stacked"
-    },
-    "wear_accent_floor_color_mode@aurora": {
-      "type": "string",
-      "value": "album"
-    },
-    "wear_source_icon_scale@eclipse": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_title_font_flex_optical_size@eclipse": {
-      "type": "string",
-      "value": "18"
     },
     "wear_font_flex_width@chat": {
       "type": "string",
@@ -13242,17 +9994,9 @@
       "type": "string",
       "value": "400"
     },
-    "wear_track_time_font_flex_optical_size@aurora": {
-      "type": "string",
-      "value": "18"
-    },
     "wear_artist_text_mode@classic": {
       "type": "string",
       "value": "static"
-    },
-    "wear_progress_gradient@vinyl": {
-      "type": "boolean",
-      "value": true
     },
     "wear_title_adaptive_contrast@expressive": {
       "type": "boolean",
@@ -13285,18 +10029,6 @@
     "wear_metadata_show_technical@ribbon": {
       "type": "boolean",
       "value": true
-    },
-    "wear_title_font@eclipse": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_artist_text_bg_color_mode@eclipse": {
-      "type": "string",
-      "value": "black"
-    },
-    "wear_progress_layout@halo": {
-      "type": "string",
-      "value": "edge"
     },
     "wear_chat_cover_shape@immersive": {
       "type": "string",
@@ -13342,14 +10074,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_track_time_font_flex_width@depth": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_track_time_font@spectrum": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_volume_layout@metadata": {
       "type": "string",
       "value": "edge_top"
@@ -13374,10 +10098,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_artist_text_mode@eclipse": {
-      "type": "string",
-      "value": "static"
-    },
     "always_select_center_action": {
       "type": "boolean",
       "value": false
@@ -13386,29 +10106,13 @@
       "type": "string",
       "value": "hour_segments_12"
     },
-    "wear_edge_seek_enabled@depth": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_lyrics_font@note": {
       "type": "string",
       "value": "follow"
     },
-    "wear_track_time_font_tracking@spectrum": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_queue_color_mode@classic": {
       "type": "string",
       "value": "follow"
-    },
-    "wear_title_adaptive_contrast@halo": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_title_font_tracking@depth": {
-      "type": "string",
-      "value": "0"
     },
     "wear_lyrics_font_flex_optical_size@metadata": {
       "type": "string",
@@ -13417,10 +10121,6 @@
     "wear_track_time_font_opacity@note": {
       "type": "string",
       "value": "100"
-    },
-    "wear_edge_seek_enabled@halo": {
-      "type": "boolean",
-      "value": true
     },
     "wear_expressive_seek_mode@note": {
       "type": "string",
@@ -13457,10 +10157,6 @@
     "wear_color_treatment@split": {
       "type": "string",
       "value": "desaturated"
-    },
-    "album_art_filter@aurora": {
-      "type": "string",
-      "value": "none"
     },
     "wear_artist_font_flex_width@material": {
       "type": "string",
@@ -13526,14 +10222,6 @@
       "type": "string",
       "value": "400"
     },
-    "wear_track_time_font_flex_width@eclipse": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_artist_font_scale@depth": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_keep_screen_on@poster": {
       "type": "boolean",
       "value": false
@@ -13558,10 +10246,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_title_text_bg_color_mode@eclipse": {
-      "type": "string",
-      "value": "black"
-    },
     "album_art_dim_strength@carousel": {
       "type": "string",
       "value": "80"
@@ -13578,10 +10262,6 @@
       "type": "string",
       "value": "always"
     },
-    "wear_clock_font_flex_grade@spectrum": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_lyrics_font_flex_optical_size@frame": {
       "type": "string",
       "value": "18"
@@ -13594,10 +10274,6 @@
       "type": "string",
       "value": "0"
     },
-    "wear_metadata_show_core@aurora": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_font_weight@poster": {
       "type": "string",
       "value": "400"
@@ -13605,10 +10281,6 @@
     "wear_text_block_position@matejdro": {
       "type": "string",
       "value": "follow"
-    },
-    "wear_queue_style@depth": {
-      "type": "string",
-      "value": "glass"
     },
     "wear_artist_outline_style@material": {
       "type": "string",
@@ -13674,10 +10346,6 @@
       "type": "boolean",
       "value": false
     },
-    "wear_aod_color_mode@depth": {
-      "type": "string",
-      "value": "white"
-    },
     "wear_aod_show_clock@ribbon": {
       "type": "boolean",
       "value": true
@@ -13714,10 +10382,6 @@
       "type": "string",
       "value": "18"
     },
-    "wear_internal_progress_visible@aurora": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_text_bg_opacity@immersive": {
       "type": "string",
       "value": "100"
@@ -13738,21 +10402,9 @@
       "type": "string",
       "value": "plain"
     },
-    "wear_artist_font_flex_roundness@vinyl": {
-      "type": "string",
-      "value": "0"
-    },
-    "dim_album_art@eclipse": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_metadata_show_release@ribbon": {
       "type": "boolean",
       "value": true
-    },
-    "screen_buttons_bg_style@spectrum": {
-      "type": "string",
-      "value": "glass"
     },
     "wear_artist_adaptive_contrast@artist": {
       "type": "boolean",
@@ -13769,10 +10421,6 @@
     "wear_background_layers@artist": {
       "type": "string",
       "value": "1|w.studio|s.crossfade"
-    },
-    "wear_title_color_mode@halo": {
-      "type": "string",
-      "value": "face"
     },
     "wear_aod_show_transport@verse": {
       "type": "boolean",
@@ -13814,23 +10462,7 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_aod_art_treatment@halo": {
-      "type": "string",
-      "value": "blur"
-    },
-    "wear_shading_color_mode@aurora": {
-      "type": "string",
-      "value": "black"
-    },
     "wear_note_show_cover@expressive": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_aod_style@halo": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_clock_adaptive_contrast@vinyl": {
       "type": "boolean",
       "value": true
     },
@@ -13846,17 +10478,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_title_font_flex_grade@aurora": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_title_text_case@note": {
       "type": "string",
       "value": "normal"
-    },
-    "overlay_blur_radius@spectrum": {
-      "type": "string",
-      "value": "35"
     },
     "wear_clock_color_modifier@note": {
       "type": "string",
@@ -13874,21 +10498,9 @@
       "type": "boolean",
       "value": false
     },
-    "wear_aod_intensity@eclipse": {
-      "type": "string",
-      "value": "100"
-    },
     "screen_buttons_shape@artist": {
       "type": "string",
       "value": "pill"
-    },
-    "wear_title_text_bg_style@vinyl": {
-      "type": "string",
-      "value": "none"
-    },
-    "wear_clock_font_flex_roundness@spectrum": {
-      "type": "string",
-      "value": "0"
     },
     "wear_lyrics_font_flex_grade@carousel": {
       "type": "string",
@@ -13914,49 +10526,21 @@
       "type": "string",
       "value": "expressive"
     },
-    "wear_title_centered@spectrum": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_volume_style@depth": {
-      "type": "string",
-      "value": "glass"
-    },
-    "wear_album_accent_source@eclipse": {
-      "type": "string",
-      "value": "balanced"
-    },
     "wear_split_panel@verse": {
       "type": "string",
       "value": "blur"
-    },
-    "wear_artist_text_mode@vinyl": {
-      "type": "string",
-      "value": "static"
     },
     "wear_track_time_font_flex_grade@material": {
       "type": "string",
       "value": "0"
     },
-    "wear_normal_color_multi@vinyl": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_note_show_cover@matejdro": {
       "type": "boolean",
       "value": true
     },
-    "wear_aod_style@vinyl": {
-      "type": "string",
-      "value": "follow"
-    },
     "dim_album_art@carousel": {
       "type": "boolean",
       "value": true
-    },
-    "wear_color_hue_shift@aurora": {
-      "type": "string",
-      "value": "0"
     },
     "wear_lyrics_font_flex_roundness@chat": {
       "type": "string",
@@ -14014,21 +10598,9 @@
       "type": "boolean",
       "value": false
     },
-    "wear_font_flex_width@aurora": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_clock_font_flex_width@halo": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_title_font_flex_grade@poster": {
       "type": "string",
       "value": "0"
-    },
-    "wear_metadata_show_core@vinyl": {
-      "type": "boolean",
-      "value": true
     },
     "wear_paused_hold": {
       "type": "string",
@@ -14042,10 +10614,6 @@
       "type": "string",
       "value": "balanced"
     },
-    "wear_lyrics_font_flex_width@spectrum": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_quick_panel_backdrop_style@classic": {
       "type": "string",
       "value": "shared"
@@ -14053,14 +10621,6 @@
     "wear_aod_show_progress@carousel": {
       "type": "boolean",
       "value": true
-    },
-    "wear_list_row_size@eclipse": {
-      "type": "string",
-      "value": "normal"
-    },
-    "wear_font_flex_grade@spectrum": {
-      "type": "string",
-      "value": "0"
     },
     "wear_quick_panel_color_mode@frame": {
       "type": "string",
@@ -14078,17 +10638,9 @@
       "type": "boolean",
       "value": true
     },
-    "wear_text_block_align@vinyl": {
-      "type": "string",
-      "value": "follow"
-    },
     "wear_gestures_mode@metadata": {
       "type": "string",
       "value": "always"
-    },
-    "wear_aod_show_clock@spectrum": {
-      "type": "boolean",
-      "value": true
     },
     "wear_metadata_show_identifiers@classic": {
       "type": "boolean",
@@ -14114,10 +10666,6 @@
       "type": "string",
       "value": "#04FFB9"
     },
-    "wear_source_icon_opacity@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_clock_color_mode@carousel": {
       "type": "string",
       "value": "white"
@@ -14125,10 +10673,6 @@
     "wear_clock_opacity@matejdro": {
       "type": "string",
       "value": "60"
-    },
-    "wear_clock_font_weight@depth": {
-      "type": "string",
-      "value": "400"
     },
     "wear_font@classic": {
       "type": "string",
@@ -14158,14 +10702,6 @@
       "type": "string",
       "value": "dash_dot"
     },
-    "wear_artist_font_flex_roundness@eclipse": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_aod_show_transport@aurora": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_artist_font_weight@frame": {
       "type": "string",
       "value": "400"
@@ -14178,17 +10714,9 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_lyrics_font_flex_roundness@eclipse": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_chat_cover_shape@studio": {
       "type": "string",
       "value": "circle"
-    },
-    "wear_artist_color_mode@spectrum": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_metadata_show_core@poster": {
       "type": "boolean",
@@ -14202,14 +10730,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_seek_marker@vinyl": {
-      "type": "string",
-      "value": "drag"
-    },
-    "wear_track_time_font_tracking@eclipse": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_normal_color_multi@studio": {
       "type": "boolean",
       "value": true
@@ -14218,17 +10738,9 @@
       "type": "string",
       "value": "60"
     },
-    "wear_artist_font_flex_optical_size@halo": {
-      "type": "string",
-      "value": "18"
-    },
     "wear_chat_show_cover@note": {
       "type": "boolean",
       "value": true
-    },
-    "wear_artist_font_flex_grade@eclipse": {
-      "type": "string",
-      "value": "0"
     },
     "wear_aod_show_transport@chat": {
       "type": "boolean",
@@ -14249,10 +10761,6 @@
     "wear_title_font_flex_optical_size@note": {
       "type": "string",
       "value": "18"
-    },
-    "wear_title_centered@depth": {
-      "type": "boolean",
-      "value": false
     },
     "wear_volume_color_mode@poster": {
       "type": "string",
@@ -14298,10 +10806,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_keep_screen_on@vinyl": {
-      "type": "boolean",
-      "value": false
-    },
     "screen_buttons_bg_style@chat": {
       "type": "string",
       "value": "glass"
@@ -14313,14 +10817,6 @@
     "dim_album_art@ribbon": {
       "type": "boolean",
       "value": true
-    },
-    "wear_carousel_card_shape@vinyl": {
-      "type": "string",
-      "value": "rounded"
-    },
-    "wear_progress_layout@spectrum": {
-      "type": "string",
-      "value": "edge"
     },
     "wear_album_art_fade@expressive": {
       "type": "boolean",
@@ -14334,14 +10830,6 @@
       "type": "string",
       "value": "0"
     },
-    "wear_mini_buttons_mode@aurora": {
-      "type": "string",
-      "value": "never"
-    },
-    "wear_aod_show_art@depth": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_text_block_position@immersive": {
       "type": "string",
       "value": "follow"
@@ -14349,10 +10837,6 @@
     "wear_seek_marker@poster": {
       "type": "string",
       "value": "drag"
-    },
-    "wear_clock_font_weight@eclipse": {
-      "type": "string",
-      "value": "400"
     },
     "dim_album_art@verse": {
       "type": "boolean",
@@ -14382,15 +10866,7 @@
       "type": "string",
       "value": "0"
     },
-    "wear_show_up_next_pill@vinyl": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_artist_shadow_color_mode@material": {
-      "type": "string",
-      "value": "black"
-    },
-    "wear_artist_shadow_color_mode@halo": {
       "type": "string",
       "value": "black"
     },
@@ -14410,29 +10886,13 @@
       "type": "string",
       "value": "18"
     },
-    "wear_overlay_backdrop_style@depth": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_artist_font_scale@halo": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_artist_font@carousel": {
       "type": "string",
       "value": "follow"
     },
-    "wear_seek_marker@aurora": {
-      "type": "string",
-      "value": "drag"
-    },
     "album_art_blur_radius@matejdro": {
       "type": "string",
       "value": "35"
-    },
-    "wear_album_art_fade@vinyl": {
-      "type": "boolean",
-      "value": true
     },
     "wear_aod_style@split": {
       "type": "string",
@@ -14445,10 +10905,6 @@
     "wear_queue_style@artist": {
       "type": "string",
       "value": "minimal"
-    },
-    "wear_track_time_font_scale@spectrum": {
-      "type": "string",
-      "value": "100"
     },
     "album_art_dim_strength@chat": {
       "type": "string",
@@ -14506,18 +10962,6 @@
       "type": "string",
       "value": "55"
     },
-    "wear_metadata_show_release@vinyl": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_aod_art_treatment@eclipse": {
-      "type": "string",
-      "value": "blur"
-    },
-    "wear_title_font_opacity@vinyl": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_seek_marker@material": {
       "type": "string",
       "value": "drag"
@@ -14534,10 +10978,6 @@
       "type": "string",
       "value": "0"
     },
-    "wear_lyrics_font_flex_grade@vinyl": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_aod_show_transport@matejdro": {
       "type": "boolean",
       "value": true
@@ -14545,10 +10985,6 @@
     "wear_mini_buttons_mode@poster": {
       "type": "string",
       "value": "never"
-    },
-    "screen_buttons_curve_style@aurora": {
-      "type": "string",
-      "value": "arc"
     },
     "dynamic_accent_color": {
       "type": "boolean",
@@ -14574,21 +11010,9 @@
       "type": "string",
       "value": "0"
     },
-    "screen_buttons_bg_style@vinyl": {
-      "type": "string",
-      "value": "outline"
-    },
     "wear_gestures_mode@verse": {
       "type": "string",
       "value": "always"
-    },
-    "wear_metadata_show_identifiers@eclipse": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_player_shading_style@spectrum": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_progress_gradient@note": {
       "type": "boolean",
@@ -14602,10 +11026,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_metadata_show_identifiers@spectrum": {
-      "type": "boolean",
-      "value": false
-    },
     "wear_title_text_mode@material": {
       "type": "string",
       "value": "marquee"
@@ -14613,10 +11033,6 @@
     "wear_artist_outline_style@verse": {
       "type": "string",
       "value": "none"
-    },
-    "wear_clock_font@halo": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_note_show_cover@poster": {
       "type": "boolean",
@@ -14670,14 +11086,6 @@
       "type": "string",
       "value": "online"
     },
-    "wear_lyrics_font@eclipse": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_title_outline_style@eclipse": {
-      "type": "string",
-      "value": "none"
-    },
     "wear_font@chat": {
       "type": "string",
       "value": "plus_jakarta_sans"
@@ -14689,10 +11097,6 @@
     "wear_list_row_size@studio": {
       "type": "string",
       "value": "normal"
-    },
-    "wear_up_next_pill_style@vinyl": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_quadrant_tap_flash@frame": {
       "type": "boolean",
@@ -14722,10 +11126,6 @@
       "type": "boolean",
       "value": true
     },
-    "wear_chat_cover_shape@spectrum": {
-      "type": "string",
-      "value": "circle"
-    },
     "wear_list_row_size@metadata": {
       "type": "string",
       "value": "normal"
@@ -14753,14 +11153,6 @@
     "wear_clock_font_flex_width@immersive": {
       "type": "string",
       "value": "100"
-    },
-    "wear_track_time_font@depth": {
-      "type": "string",
-      "value": "follow"
-    },
-    "wear_clock_font_flex_optical_size@eclipse": {
-      "type": "string",
-      "value": "18"
     },
     "wear_font_flex_roundness@matejdro": {
       "type": "string",
@@ -14802,10 +11194,6 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_source_icon_opacity@aurora": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_lyrics_font_flex_roundness@material": {
       "type": "string",
       "value": "0"
@@ -14821,10 +11209,6 @@
     "wear_accent_floor@verse": {
       "type": "string",
       "value": "standard"
-    },
-    "wear_lyrics_font_flex_width@halo": {
-      "type": "string",
-      "value": "100"
     },
     "wear_seek_layout@frame": {
       "type": "string",
@@ -14866,14 +11250,6 @@
       "type": "boolean",
       "value": false
     },
-    "wear_artist_font_italic@spectrum": {
-      "type": "boolean",
-      "value": false
-    },
-    "wear_clock_opacity@vinyl": {
-      "type": "string",
-      "value": "60"
-    },
     "wear_show_up_next_pill@classic": {
       "type": "boolean",
       "value": false
@@ -14881,18 +11257,6 @@
     "ambient_album_art_opacity@split": {
       "type": "string",
       "value": "55"
-    },
-    "wear_title_color_mode@vinyl": {
-      "type": "string",
-      "value": "face"
-    },
-    "wear_clock_font_flex_grade@aurora": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_artist_text_case@eclipse": {
-      "type": "string",
-      "value": "normal"
     },
     "wear_title_font_scale@studio": {
       "type": "string",
@@ -14905,10 +11269,6 @@
     "wear_title_font_flex_roundness@studio": {
       "type": "string",
       "value": "0"
-    },
-    "wear_volume_color_mode@aurora": {
-      "type": "string",
-      "value": "follow"
     },
     "wear_artist_font@ribbon": {
       "type": "string",
@@ -14923,10 +11283,6 @@
       "value": true
     },
     "wear_album_art_fade@immersive": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_aod_show_progress@vinyl": {
       "type": "boolean",
       "value": true
     },
@@ -14978,15 +11334,7 @@
       "type": "string",
       "value": "black"
     },
-    "wear_track_time_font_flex_roundness@vinyl": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_clock_font_flex_optical_size@classic": {
-      "type": "string",
-      "value": "18"
-    },
-    "wear_artist_font_flex_optical_size@spectrum": {
       "type": "string",
       "value": "18"
     },
@@ -15002,14 +11350,6 @@
       "type": "string",
       "value": "normal"
     },
-    "wear_track_time_font_flex_width@aurora": {
-      "type": "string",
-      "value": "100"
-    },
-    "wear_title_font_flex_width@halo": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_title_font_opacity@split": {
       "type": "string",
       "value": "100"
@@ -15022,10 +11362,6 @@
       "type": "string",
       "value": "white"
     },
-    "wear_title_font_flex_grade@spectrum": {
-      "type": "string",
-      "value": "0"
-    },
     "wear_aod_intensity@carousel": {
       "type": "string",
       "value": "100"
@@ -15033,10 +11369,6 @@
     "wear_volume_layout@matejdro": {
       "type": "string",
       "value": "ring"
-    },
-    "wear_metadata_show_cover@eclipse": {
-      "type": "boolean",
-      "value": true
     },
     "close_timeout": {
       "type": "string",
@@ -15046,17 +11378,9 @@
       "type": "string",
       "value": "follow"
     },
-    "wear_show_track_title@halo": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_font_opacity@chat": {
       "type": "string",
       "value": "100"
-    },
-    "wear_artist_font_weight@depth": {
-      "type": "string",
-      "value": "400"
     },
     "wear_note_cover_shape@metadata": {
       "type": "string",
@@ -15074,30 +11398,6 @@
       "type": "string",
       "value": "100"
     },
-    "wear_artist_shadow_color_mode@spectrum": {
-      "type": "string",
-      "value": "black"
-    },
-    "screen_buttons_bg_style@aurora": {
-      "type": "string",
-      "value": "glass"
-    },
-    "wear_artist_font_tracking@spectrum": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_screen_theme@aurora": {
-      "type": "string",
-      "value": "default"
-    },
-    "wear_artist_text_bg_style@depth": {
-      "type": "string",
-      "value": "none"
-    },
-    "wear_metadata_show_technical@halo": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_color_mode@split": {
       "type": "string",
       "value": "face"
@@ -15105,10 +11405,6 @@
     "wear_track_time_font_weight@note": {
       "type": "string",
       "value": "400"
-    },
-    "wear_color_hue_shift@spectrum": {
-      "type": "string",
-      "value": "0"
     },
     "screen_buttons_opacity@split": {
       "type": "string",
@@ -15138,10 +11434,6 @@
       "type": "string",
       "value": "0"
     },
-    "wear_aod_color_mode@aurora": {
-      "type": "string",
-      "value": "white"
-    },
     "wear_list_row_size@carousel": {
       "type": "string",
       "value": "normal"
@@ -15151,14 +11443,6 @@
       "value": "18"
     },
     "wear_clock_adaptive_contrast@metadata": {
-      "type": "boolean",
-      "value": true
-    },
-    "wear_seek_layout@depth": {
-      "type": "string",
-      "value": "edge"
-    },
-    "wear_show_track_artist@vinyl": {
       "type": "boolean",
       "value": true
     },
@@ -15182,10 +11466,6 @@
       "type": "string",
       "value": "fira_code"
     },
-    "wear_internal_progress_visible@eclipse": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_title_outline_style@artist": {
       "type": "string",
       "value": "none"
@@ -15202,10 +11482,6 @@
       "type": "string",
       "value": "expressive"
     },
-    "wear_album_art_fade@spectrum": {
-      "type": "boolean",
-      "value": true
-    },
     "wear_lyrics_font@classic": {
       "type": "string",
       "value": "follow"
@@ -15218,10 +11494,6 @@
       "type": "string",
       "value": "pastel"
     },
-    "wear_artist_font_opacity@depth": {
-      "type": "string",
-      "value": "100"
-    },
     "wear_edge_progress_visible@expressive": {
       "type": "boolean",
       "value": false
@@ -15229,10 +11501,6 @@
     "wear_show_source_icon@ribbon": {
       "type": "boolean",
       "value": true
-    },
-    "wear_note_cover_shape@aurora": {
-      "type": "string",
-      "value": "circle"
     },
     "wear_queue_style@ribbon": {
       "type": "string",
@@ -15245,10 +11513,6 @@
     "wear_source_icon_scale@immersive": {
       "type": "string",
       "value": "140"
-    },
-    "wear_show_up_next_pill@eclipse": {
-      "type": "boolean",
-      "value": false
     },
     "wear_quick_panel_color_mode@metadata": {
       "type": "string",
@@ -15281,10 +11545,6 @@
     "wear_aod_show_progress@metadata": {
       "type": "boolean",
       "value": true
-    },
-    "wear_artist_text_case@depth": {
-      "type": "string",
-      "value": "normal"
     },
     "wear_title_text_bg_color_mode@studio": {
       "type": "string",
@@ -15338,14 +11598,6 @@
       "type": "boolean",
       "value": false
     },
-    "wear_track_time_font_flex_grade@spectrum": {
-      "type": "string",
-      "value": "0"
-    },
-    "wear_aod_art_treatment@spectrum": {
-      "type": "string",
-      "value": "blur"
-    },
     "wear_title_font_italic@chat": {
       "type": "boolean",
       "value": false
@@ -15366,17 +11618,9 @@
       "type": "string",
       "value": "100"
     },
-    "overlay_blur_radius@eclipse": {
-      "type": "string",
-      "value": "35"
-    },
     "wear_title_outline_style@note": {
       "type": "string",
       "value": "none"
-    },
-    "wear_track_time_font_italic@spectrum": {
-      "type": "boolean",
-      "value": false
     },
     "wear_artist_text_bg_opacity@matejdro": {
       "type": "string",
@@ -15397,10 +11641,6 @@
     "wear_overlay_backdrop_style@carousel": {
       "type": "string",
       "value": "album"
-    },
-    "wear_classic_icons_visible@halo": {
-      "type": "boolean",
-      "value": true
     },
     "wear_title_font@immersive": {
       "type": "string",

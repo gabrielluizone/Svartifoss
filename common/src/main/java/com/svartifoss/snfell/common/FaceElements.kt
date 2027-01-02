@@ -40,10 +40,8 @@ object FaceElements {
      *  - **split** - the panel under the seam holds artist over title, sized for two lines.
      *  - **ribbon** - a portrait cover between four queue capsules; the rails show where the track
      *    sits in the queue, and the text under them is the title and the artist line.
-     *  - **depth** - the cover is the whole screen with nothing competing with it; the text on its
-     *    floor gradient is the title and the artist line.
      */
-    private val WITHOUT_TRACK_TIME: Set<String> = setOf("carousel", "split", "ribbon", "depth") +
+    private val WITHOUT_TRACK_TIME: Set<String> = setOf("carousel", "split", "ribbon") +
             SceneFaces.ALL.filterNot { it.drawsTime }.map { it.key }
 
     /**
@@ -59,8 +57,7 @@ object FaceElements {
      * block learned to stop above the bottom band.
      */
     val UP_NEXT_PILL_FACES: Set<String> = setOf(
-            "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum",
-            "material", "immersive", "depth", "artist")
+            "expressive", "poster", "studio", "material", "immersive", "artist")
 
     fun drawsUpNextPill(face: String?): Boolean = face in UP_NEXT_PILL_FACES
 
@@ -89,13 +86,13 @@ object FaceElements {
     /**
      * Faces whose awake composition draws the cover itself even when the background style hides
      * the artwork (`PlayerBackgroundStyle.hidesArtwork`): Carousel's rail, Chat's avatar, Note's
-     * disc, Ribbon's cards, Frame's card and Depth's full-bleed cover (the face *is* the cover).
+     * disc, Ribbon's cards and Frame's card, and the scenes that show it.
      * `FaceElementsContractTest` (wear) pins it. Every other face shows the cover only through the
      * backdrop, or draws its own cover only while the backdrop shows one, so a hidden background
      * leaves it no picture at all.
      */
     val COVER_UNDER_HIDDEN_BACKGROUND_FACES: Set<String> =
-            setOf("carousel", "chat", "note", "ribbon", "frame", "depth") +
+            setOf("carousel", "chat", "note", "ribbon", "frame") +
                     SceneFaces.ALL.filter { it.drawsCover }.map { it.key }
 
     /**

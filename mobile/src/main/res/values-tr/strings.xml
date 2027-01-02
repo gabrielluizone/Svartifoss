@@ -598,16 +598,10 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string-array name="wear_screen_face_entries">
         <item>Klasik</item>
         <item>Etkileyici</item>
-        <item>Vinil</item>
         <item>Poster</item>
         <item>Stüdyo</item>
-        <item>Halo</item>
-        <item>Aurora</item>
-        <item>Eclipse AMOLED</item>
-        <item>Spektrum</item>
         <item>Material</item>
         <item>Sürükleyici</item>
-        <item>Derinlik</item>
         <item>Karusel</item>
         <item>Sohbet</item>
         <item>Bölünmüş</item>
@@ -624,16 +618,10 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -669,7 +657,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
         <item>Klasik</item>
         <item>Etkileyici (çerçeveli)</item>
         <item>Material (çerçeveli)</item>
-        <item>AMOLED kontrolleri</item>
         <item>Krono (büyük saat)</item>
         <item>Dakika halkası</item>
         <item>Bazalt çerçeve</item>
@@ -690,7 +677,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

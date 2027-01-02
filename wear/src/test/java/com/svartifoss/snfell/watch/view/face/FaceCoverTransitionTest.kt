@@ -12,8 +12,8 @@ import org.junit.Test
  * phone's preview and each face's own cover window - and the failure it exists to stop is silent in
  * the usual way: a call site that writes a bare `Image` renders perfectly, ignores
  * `wear_album_art_fade`, and swaps the picture outright while everything around it eases. That was
- * the shipped state: the switch reached the host backdrop and Vinyl's mini disc and did nothing on
- * Split, Note, Chat, Metadata, Ribbon, Frame or Depth, so whether a track change animated depended
+ * the shipped state: the switch reached the host backdrop and did nothing on Split, Note, Chat,
+ * Metadata, Ribbon or Frame, so whether a track change animated depended
  * on which face the author happened to be looking at.
  *
  * A source sweep rather than a rendering assertion, for the reason

@@ -578,16 +578,10 @@
     <string-array name="wear_screen_face_entries">
         <item>Класически</item>
         <item>Експресивен</item>
-        <item>Винил</item>
         <item>Плакат</item>
         <item>Студио</item>
-        <item>Ореол</item>
-        <item>Аврора</item>
-        <item>Eclipse AMOLED</item>
-        <item>Спектър</item>
         <item>Material</item>
         <item>Потапящ</item>
-        <item>Дълбочина</item>
         <item>Въртележка</item>
         <item>Чат</item>
         <item>Разделено</item>
@@ -604,16 +598,10 @@
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -649,7 +637,6 @@
         <item>Класически</item>
         <item>Експресивен (контур)</item>
         <item>Material (контур)</item>
-        <item>AMOLED контроли</item>
         <item>Chrono (голям часовник)</item>
         <item>Минутен пръстен</item>
         <item>Базалтова рамка</item>
@@ -670,7 +657,6 @@
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

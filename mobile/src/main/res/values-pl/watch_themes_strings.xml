@@ -61,16 +61,10 @@
 
     <string name="watch_theme_face_classic">Klasyczny</string>
     <string name="watch_theme_face_expressive">Ekspresyjny</string>
-    <string name="watch_theme_face_vinyl">Winyl</string>
     <string name="watch_theme_face_poster">Plakat</string>
     <string name="watch_theme_face_studio">Studio</string>
-    <string name="watch_theme_face_halo">Halo</string>
-    <string name="watch_theme_face_aurora">Aurora</string>
-    <string name="watch_theme_face_eclipse">Eclipse AMOLED</string>
-    <string name="watch_theme_face_spectrum">Spektrum</string>
     <string name="watch_theme_face_material">Material</string>
     <string name="watch_theme_face_immersive">Immersyjny</string>
-    <string name="watch_theme_face_depth">Głębia</string>
     <string name="watch_theme_face_carousel">Karuzela</string>
     <string name="watch_theme_face_chat">Czat</string>
     <string name="watch_theme_face_split">Podział</string>

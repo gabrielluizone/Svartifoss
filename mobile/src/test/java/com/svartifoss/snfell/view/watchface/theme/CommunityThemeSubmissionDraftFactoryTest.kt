@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.watchface.theme
 
+import com.svartifoss.snfell.common.ArchivedFaces
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import java.io.File
 import org.json.JSONObject
@@ -146,13 +147,12 @@ class CommunityThemeSubmissionDraftFactoryTest {
 
     /**
      * Archival only ever hides a face from the on-device pickers - it never made a face
-     * unsubmittable on its own. Every archived face may reach the community gallery except
-     * "depth" (see [ArchivedFaces.COMMUNITY_GALLERY_EXCLUDED]), which stays refused for a
-     * rendering problem of its own, pinned separately above.
+     * unsubmittable on its own. The layouts of version 5 are kept out by
+     * [ArchivedFaces.COMMUNITY_GALLERY_EXCLUDED] instead, until the gallery knows them.
      */
     @Test
-    fun `an archived face other than depth can still be submitted`() {
-        listOf("vinyl", "halo", "aurora", "eclipse", "spectrum", "matejdro").forEach { face ->
+    fun `an archived face can still be submitted`() {
+        (ArchivedFaces.KEYS - ArchivedFaces.COMMUNITY_GALLERY_EXCLUDED).also { assertTrue(it.isNotEmpty()) }.forEach { face ->
             val result = CommunityThemeSubmissionDraftFactory.build(
                     profile(face = face),
                     "Valid name",

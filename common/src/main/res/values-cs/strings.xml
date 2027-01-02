@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">Výkres</string>
     <string name="panel_skin_stitched">Prošívání</string>
     <string name="panel_skin_pager">Pager</string>
+    <string name="scene_vinyl">Vinyl</string>
+    <string name="scene_halo">Halo</string>
+    <string name="scene_aurora">Aurora</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">Spektrum</string>
+    <string name="scene_depth">Hloubka</string>
 </resources>

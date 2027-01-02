@@ -603,16 +603,10 @@ Svartifoss — أعمدة بازلت سوداء
     <string-array name="wear_screen_face_entries">
         <item>كلاسيكي</item>
         <item>تعبيري</item>
-        <item>فينيل</item>
         <item>ملصق</item>
         <item>استوديو</item>
-        <item>هالة</item>
-        <item>شفق قطبي</item>
-        <item>كسوف AMOLED</item>
-        <item>طيف</item>
         <item>مادي</item>
         <item>غامر</item>
-        <item>عمق</item>
         <item>دوّار</item>
         <item>دردشة</item>
         <item>منقسم</item>
@@ -629,16 +623,10 @@ Svartifoss — أعمدة بازلت سوداء
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -674,7 +662,6 @@ Svartifoss — أعمدة بازلت سوداء
         <item>كلاسيكي</item>
         <item>Expressive (حدود)</item>
         <item>Material (حدود)</item>
-        <item>عناصر تحكم AMOLED</item>
         <item>Chrono (ساعة كبيرة)</item>
         <item>حلقة الدقائق</item>
         <item>إطار البازلت</item>
@@ -695,7 +682,6 @@ Svartifoss — أعمدة بازلت سوداء
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

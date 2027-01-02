@@ -599,16 +599,10 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
     <string-array name="wear_screen_face_entries">
         <item>Klassisk</item>
         <item>Uttrycksfull</item>
-        <item>Vinyl</item>
         <item>Affisch</item>
         <item>Studio</item>
-        <item>Halo</item>
-        <item>Norrsken</item>
-        <item>Eclipse AMOLED</item>
-        <item>Spektrum</item>
         <item>Material</item>
         <item>Immersiv</item>
-        <item>Djup</item>
         <item>Karusell</item>
         <item>Chatt</item>
         <item>Delad</item>
@@ -625,16 +619,10 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -670,7 +658,6 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
         <item>Klassisk</item>
         <item>Expressive (kontur)</item>
         <item>Material (kontur)</item>
-        <item>AMOLED-kontroller</item>
         <item>Chrono (stor klocka)</item>
         <item>Minutring</item>
         <item>Basaltram</item>
@@ -691,7 +678,6 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

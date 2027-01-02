@@ -11,6 +11,7 @@ import android.graphics.Paint
 import android.graphics.Shader
 import android.os.SystemClock
 import android.view.MotionEvent
+import androidx.lifecycle.Lifecycle
 import androidx.preference.PreferenceManager
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -19,9 +20,7 @@ import androidx.wear.ambient.AmbientLifecycleObserver
 import com.matejdro.wearutils.companionnotice.PhoneAppNoticeActivity
 import com.svartifoss.snfell.watch.debug.SimulatedSongReceiver
 import com.svartifoss.snfell.watch.view.MainActivity
-import com.svartifoss.snfell.watch.view.face.NowPlayingFaceListener
 import java.io.File
-import java.lang.reflect.Proxy
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -74,6 +73,36 @@ class AodDeviceScreenshotTest {
         }
     }
 
+    /** The buttons and Up Next over the cover and over black, in white and in the cover's colour. */
+    @Test
+    fun outlines() {
+        DeviceScreenshots.prepare()
+        for (face in listOf("expressive", "classic", "material")) for (cover in listOf(true, false))
+            for (tint in listOf("white", "album")) {
+                val ground = if (cover) "cover" else "black"
+                val seen = arrayOf("wear_aod_show_art" to cover, "wear_aod_color_mode" to tint)
+                shootDimmed("aod_outline_${face}_${ground}_$tint", look(face, *seen))
+                if (face != "classic") shootDimmed("aod_up_next_${face}_${ground}_$tint",
+                        look(face, *seen, "wear_aod_show_mini_buttons" to false))
+            }
+        // On the sides the buttons are over the words and the lines of the layout.
+        for (face in listOf("expressive", "classic", "material")) for (place in listOf("side_right", "side_split"))
+            shootDimmed("aod_outline_${face}_$place", look(face, "screen_buttons_curve_style" to place))
+        for (shape in listOf("cookie", "squircle", "circle"))
+            shootDimmed("aod_outline_expressive_$shape", look("expressive", "screen_buttons_shape" to shape,
+                    "wear_aod_color_mode" to "album"))
+    }
+
+    private fun shootDimmed(name: String, look: Look) {
+        look.write()
+        player { activity ->
+            dim(activity)
+            SystemClock.sleep(900)
+            DeviceScreenshots.capture(name)
+            !activity.isFinishing
+        }
+    }
+
     @Test
     fun touch() {
         DeviceScreenshots.prepare()
@@ -83,19 +112,24 @@ class AodDeviceScreenshotTest {
         val report = linkedMapOf("" to "Android ${android.os.Build.VERSION.SDK_INT}")
         for (does in listOf("auto", "wake", "buttons")) {
             look("expressive", "wear_aod_tap" to does).write()
-            player { activity ->
-                val done = activity.recordControls()
+            player(settle = 700) { activity ->
+                val was = activity.read("isMusicPlaying")
                 DeviceScreenshots.shell("input keyevent KEYCODE_SLEEP")
-                SystemClock.sleep(1_200)
+                val late = SystemClock.uptimeMillis() + 2_000
+                while (activity.read("inAmbient") != true && SystemClock.uptimeMillis() < late) {
+                    SystemClock.sleep(50)
+                }
+                SystemClock.sleep(200)
                 tapPlay(activity)
-                SystemClock.sleep(300)
-                val button = activity.read("ambientTarget")
-                report[does] = "$does: a tap on $button did $done, " +
-                        "dimmed ${activity.read("inAmbient")}, ${wakefulness()}"
+                // A player that has closed draws no answer any more.
+                val open = activity.lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED)
+                report[does] = "$does: playing $was, after a tap on ${activity.read("ambientTarget")} " +
+                        "${activity.read("isMusicPlaying")}, dimmed ${activity.read("inAmbient")}, " +
+                        "${wakefulness()}, open $open"
                 DeviceScreenshots.capture("aod_touch_$does")
                 DeviceScreenshots.shell("input keyevent KEYCODE_WAKEUP")
                 SystemClock.sleep(400)
-                button != null
+                open
             }
         }
         val file = File(context.getExternalFilesDir(null), "aod_touch.txt")
@@ -138,11 +172,11 @@ class AodDeviceScreenshotTest {
     /** The player with a song and three mini buttons. Without a phone it closes after some five
      *  seconds to show a notice, which is kept from opening. So each picture has a player of its own,
      *  and when [shoot] answers that it came too late, as on a slow emulator, it is taken again. */
-    private fun player(shoot: (MainActivity) -> Boolean) {
-        repeat(TRIES) { if (shot(shoot)) return }
+    private fun player(settle: Long = 1_800, shoot: (MainActivity) -> Boolean) {
+        repeat(TRIES) { if (shot(settle, shoot)) return }
     }
 
-    private fun shot(shoot: (MainActivity) -> Boolean): Boolean {
+    private fun shot(settle: Long, shoot: (MainActivity) -> Boolean): Boolean {
         var inTime = false
         context.getSharedPreferences("local_ui_state", Context.MODE_PRIVATE).edit()
                 .putInt("gesture_guide_version", 99).commit()
@@ -166,7 +200,7 @@ class AodDeviceScreenshotTest {
                             .putExtra("duration", 236_000L).putExtra("playing", true)
                             .putExtra("buttons", true))
                 }
-                SystemClock.sleep(1_800)
+                SystemClock.sleep(settle)
                 inTime = shoot(activity!!)
             }
         } catch (e: Throwable) {
@@ -187,21 +221,6 @@ class AodDeviceScreenshotTest {
 
     private fun MainActivity.read(field: String): Any? =
             MainActivity::class.java.getDeclaredField(field).apply { isAccessible = true }.get(this)
-
-    /** What the player is asked to do from here on. A command without a phone changes nothing that
-     *  could be read off the screen in time. */
-    private fun MainActivity.recordControls(): List<String> {
-        val done = mutableListOf<String>()
-        val listener = MainActivity::class.java.getDeclaredField("expressiveFaceListener")
-                .apply { isAccessible = true }
-        val real = listener.get(this)
-        listener.set(this, Proxy.newProxyInstance(MainActivity::class.java.classLoader,
-                arrayOf(NowPlayingFaceListener::class.java)) { _, method, arguments ->
-            done += method.name
-            method.invoke(real, *(arguments ?: emptyArray()))
-        })
-        return done
-    }
 
     private fun onMain(block: () -> Unit) =
             InstrumentationRegistry.getInstrumentation().runOnMainSync(block)

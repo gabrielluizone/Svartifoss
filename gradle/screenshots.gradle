@@ -65,6 +65,8 @@ tasks.withType(Test).configureEach {
     // Instrumented tests are not `Test` tasks, so this only touches the JVM ones.
     filter {
         includeTestsMatching '*ScreenshotTest'
+        // Keeps no picture, and asks that every layout can be drawn on every screen.
+        includeTestsMatching '*EverySceneDrawsTest'
     }
     systemProperty 'roborazzi.test.record', 'true'
     systemProperty 'screenshots.dir', outputDir.absolutePath

@@ -39,6 +39,7 @@ internal object QuickPanelFold {
         QuickPanelBlockType.SEEK -> QuickPanelGeometry.seekBlockDp(block.seekShowsBar)
         QuickPanelBlockType.TOOLS -> QuickPanelGeometry.toolsBlockDp(block.tools.size)
         QuickPanelBlockType.LYRIC -> QuickPanelGeometry.lyricBlockDp()
+        QuickPanelBlockType.OUTPUT -> ROW_DP
         QuickPanelBlockType.FAVORITES -> {
             val shown = limited(counts.starredFavorites, block.maxEntries)
             when {

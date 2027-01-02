@@ -153,8 +153,7 @@ class WatchPreviewParityTest {
     @Test
     fun everyForegroundCoverUsesTheSelectedImageTreatment() {
         val source = withoutComments(previewSource)
-        val players = listOf("Carousel", "Ribbon", "Frame", "Chat", "Metadata", "Note", "Split",
-                "Curated", "Scene")
+        val players = listOf("Carousel", "Ribbon", "Frame", "Chat", "Metadata", "Note", "Split", "Scene")
         for (player in players) {
             val body = functionBody(source, "draw${player}Player")
             assertTrue("$player bypasses the treated cover", "faceArtwork()" in body)
@@ -540,21 +539,16 @@ class WatchPreviewParityTest {
         val preview = previewSource
         val metrics = listOf(
                 "SIDE_PADDING_FRACTION",
-                "TOP_PADDING_FRACTION",
-                "BOTTOM_PADDING_FRACTION",
                 "DAY_CHIP_TEXT_SP",
                 "DAY_CHIP_HORIZONTAL_PADDING_DP",
                 "DAY_CHIP_VERTICAL_PADDING_DP",
-                "DAY_TO_MESSAGE_GAP_DP",
                 "CURRENT_BUBBLE_TITLE_SP",
                 "CURRENT_BUBBLE_ARTIST_SP",
                 "CURRENT_BUBBLE_MAX_WIDTH_DP",
                 "CURRENT_BUBBLE_HORIZONTAL_PADDING_DP",
                 "CURRENT_BUBBLE_VERTICAL_PADDING_DP",
-                "CURRENT_TO_VOICE_GAP_DP",
                 "BUBBLE_CORNER_DP",
                 "BUBBLE_TAIL_CORNER_DP",
-                "VOICE_BUBBLE_HEIGHT_DP",
                 "VOICE_BUBBLE_HORIZONTAL_PADDING_DP",
                 "AVATAR_SIZE_DP",
                 "AVATAR_TO_WAVE_GAP_DP",
@@ -564,13 +558,11 @@ class WatchPreviewParityTest {
                 "WAVE_PLAYHEAD_PULSE_HALF_CYCLE_MS",
                 "PLAY_GLYPH_SIZE_DP",
                 "PLAY_GLYPH_ICON_DP",
-                "TIME_TOP_PADDING_DP",
                 "TIME_END_PADDING_DP",
                 "TIME_TO_TICKS_GAP_DP",
                 "TIME_TEXT_SP",
                 "TICK_WIDTH_DP",
                 "TICK_HEIGHT_DP",
-                "VOICE_TO_ACTION_GAP_DP",
                 "ACTION_DIAMETER_FRACTION",
                 "ACTION_GAP_FRACTION",
                 "ACTION_MIN_DIAMETER_DP",
@@ -695,24 +687,35 @@ class WatchPreviewParityTest {
                 "FaceGeometry.Classic.SQUARE_TEXT_MARGIN_DP"))
     }
 
-    /** The Chat column keeps its fixed spacer even when CurrentMessageBubble returns no content;
-     * its timestamp also belongs between the voice bubble and the action row. */
+    /** Where the day, the messages, the time and the circles go is worked out once, in `ChatThread`:
+     * neither side may put one of them anywhere by a gap of its own. */
     @Test
-    fun chatKeepsItsStructuralGapsForEveryMetadataAndTimeState() {
+    fun chatFaceAndPreviewPlaceTheThreadByTheSameCalculation() {
         val face = repoFile(
                 "wear/src/main/java/com/svartifoss/snfell/watch/view/face/ChatFace.kt").readText()
         val preview = previewSource
+        val shared = repoFile(
+                "common/src/main/java/com/svartifoss/snfell/common/ChatThread.kt").readText()
 
-        assertTrue("Watch Chat keeps the current-to-voice spacer outside its optional bubble",
-                face.contains("Spacer(Modifier.height(FaceGeometry.Chat.CURRENT_TO_VOICE_GAP_DP.dp))"))
-        assertTrue("Watch Chat conditionally places the timestamp below the voice bubble",
-                face.contains("if (state.showTrackTime)"))
-        assertTrue("Preview must preserve that spacer when no current bubble is drawn",
-                preview.contains("var currentTop = bubbleTop - dp(CHAT_CURRENT_TO_VOICE_GAP_DP)"))
-        assertTrue("Preview must reserve the optional timestamp before the action row",
-                preview.contains("val chatTimestampHeight"))
-        assertTrue("Preview voice bubble must account for the timestamp height", preview.contains(
-                "dp(CHAT_VOICE_TO_ACTION_GAP_DP) - chatTimestampHeight"))
+        listOf("TOP_PADDING_FRACTION", "BOTTOM_PADDING_FRACTION", "DAY_TO_MESSAGE_GAP_DP",
+                "CURRENT_TO_VOICE_GAP_DP", "VOICE_BUBBLE_HEIGHT_DP", "TIME_TOP_PADDING_DP",
+                "VOICE_TO_ACTION_GAP_DP").forEach { metric ->
+            assertTrue("ChatThread must use $metric", shared.contains("geometry.$metric"))
+            listOf("watch" to face, "preview" to preview).forEach { (side, source) ->
+                assertTrue("The $side must leave $metric to ChatThread",
+                        !source.contains("FaceGeometry.Chat.$metric"))
+            }
+        }
+        listOf("watch" to face, "preview" to preview).forEach { (side, source) ->
+            assertTrue("The $side must place the thread with ChatThread",
+                    source.contains("ChatThread.of("))
+            assertTrue("The $side must place the circles with ChatThread, the always-on ones too",
+                    Regex("""\bchatCircles\(""").findAll(source).count() == 3 &&
+                            source.contains("ChatThread.circles("))
+        }
+        assertTrue("The watch shows the time only when it is on", face.contains("if (state.showTrackTime)"))
+        assertTrue("The preview reserves the time only when it is on",
+                preview.contains("time = if (chatTimeVisible)"))
     }
 
     /** Chat's waveform is a progress surface, and its compact timestamp is a right-aligned row
@@ -805,7 +808,21 @@ class WatchPreviewParityTest {
                 preview.contains("val scale = min(diameter / glyph.width, diameter / glyph.height)"))
         assertTrue(
                 "Artist text opacity must not be folded into the sibling source-icon tint",
-                functionBody(preview, "drawArtistLine").contains("diameter, color)"))
+                functionBody(preview, "drawArtistLine").contains("diameter, ink)"))
+    }
+
+    /** What a layout writes on the cover is measured where it lies on both sides, for every line. */
+    @Test
+    fun everyLineOnTheCoverIsMeasuredWhereItLies() {
+        val chrome = repoFile(
+                "wear/src/main/java/com/svartifoss/snfell/watch/view/face/FaceChrome.kt").readText()
+        for (line in listOf("TitleLineText", "ArtistLineText", "SourceIconGlyph",
+                "TrackTimeText", "PlayPauseGlyph")) {
+            assertTrue(line, functionBody(chrome, line).contains("rememberCoverLine("))
+        }
+        for (line in listOf("drawTitlePlan", "drawArtistLine", "drawTrackTimeText")) {
+            assertTrue(line, functionBody(previewSource, line).contains("OnCover("))
+        }
     }
 
     // ----------------------------------------------------------------- source

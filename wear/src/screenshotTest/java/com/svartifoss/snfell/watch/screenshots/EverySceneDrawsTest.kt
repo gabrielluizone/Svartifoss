@@ -6,12 +6,16 @@ import android.graphics.Canvas
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.svartifoss.snfell.common.CoverShape
+import com.svartifoss.snfell.common.RemadeFacesMigration
 import com.svartifoss.snfell.common.scene.SceneColors
 import com.svartifoss.snfell.common.scene.SceneCover
 import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.common.scene.SceneMoment
 import com.svartifoss.snfell.common.scene.ScenePen
 import com.svartifoss.snfell.watch.theme.watchSceneFonts
+import kotlin.math.cos
+import kotlin.math.roundToInt
+import kotlin.math.sin
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
@@ -42,6 +46,38 @@ class EverySceneDrawsTest {
 
     @Test
     fun inEveryShape() = eachScene(CoverShape.values().map { Case(450, cover(300), it) })
+
+    /** What the ground leaves bare at the edge of the glass is a black sliver, also while it moves. */
+    @Test
+    fun theGroundReachesTheEdge() {
+        val bare = mutableSetOf<String>()
+        for (key in RemadeFacesMigration.KEYS) {
+            val face = SceneFaces.of(key)!!
+            val song = face.song("Harbour Lights", "The Quiet Tides", cover(300), colors, 450 / WIDTH_DP,
+                    titleInk = null, artistInk = null, showTitle = true, showArtist = true, coverShape = null)
+            val pictures = face.scene.prepare(song, pen)
+            for (second in 0 until 24) {
+                val glass = Bitmap.createBitmap(450, 450, Bitmap.Config.ARGB_8888)
+                val now = SceneMoment().also {
+                    it.title = "Harbour Lights"
+                    it.progress = .42f
+                    it.durationMs = 228_000L
+                    it.playing = true
+                    it.flow = 1f
+                    it.seconds = second * .7f
+                    it.colors = colors
+                }
+                pen.on(Canvas(glass), 450f) { pictures.draw(pen, now) }
+                for (step in 0 until 120) {
+                    val angle = step * Math.PI / 60
+                    val x = (224.5 + 223.5 * cos(angle)).roundToInt()
+                    val y = (224.5 + 223.5 * sin(angle)).roundToInt()
+                    if (glass.getPixel(x, y) ushr 24 != 255) bare += "$key at ${step * 3} degrees"
+                }
+            }
+        }
+        check(bare.isEmpty()) { bare.joinToString("\n") }
+    }
 
     private class Case(val screen: Int, val cover: SceneCover?, val shape: CoverShape? = null) {
         override fun toString() = "$screen px, cover ${cover?.bitmap?.width}, $shape"
@@ -84,6 +120,7 @@ class EverySceneDrawsTest {
                 }
                 pen.on(canvas, case.screen.toFloat()) {
                     pictures.draw(pen, now)
+                    pictures.drawCard(pen, now)
                     pictures.drawOver(pen, now)
                     face.scene.drawAlwaysOn(pen, now)
                 }

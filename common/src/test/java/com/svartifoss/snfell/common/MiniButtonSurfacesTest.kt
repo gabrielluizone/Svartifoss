@@ -43,9 +43,21 @@ class MiniButtonSurfacesTest {
         val none = MiniButtonSurfaces.resolve("transparent", palette)
         assertEquals(Legibility.BLACK, none.iconColor(true, null, behind = pale))
         assertNull(none.iconColor(true, null, behind = BackdropBand.uniform(.02f)))
-        assertNull("a busy cover", none.iconColor(true, null, behind = BackdropBand(.5f, .03f, .9f)))
+        assertEquals("most of it pale", Legibility.BLACK,
+                none.iconColor(true, null, behind = BackdropBand(.5f, .03f, .9f, .7f)))
+        assertNull("a bright corner", none.iconColor(true, null, behind = BackdropBand(.3f, .03f, .9f, .08f)))
         assertNull("a picture", none.iconColor(false, null, behind = pale))
         assertNull(none.iconColor(true, null))
+        // A pale blue of the cover over that cover, and over a dark one.
+        val blue = none.copy(iconTintArgb = 0xFFA9C4E4.toInt())
+        val held = blue.iconColor(true, null, behind = pale)!!
+        assertTrue(Legibility.isLegibleOver(held, pale, Legibility.GLYPH))
+        assertEquals(0xFFA9C4E4.toInt(), blue.iconColor(true, null, behind = BackdropBand.uniform(.02f)))
+        // A thin outline goes with it, as faint as it was.
+        val line = none.copy(strokeArgb = 0x40FFFFFF)
+        assertEquals(0x40000000, line.on(pale).strokeArgb)
+        assertEquals(line, line.on(BackdropBand.uniform(.02f)))
+        assertEquals(line, line.on(null))
         // A fill that holds white keeps it.
         val solid = MiniButtonSurfaces.Surface(fillArgb = 0xFF202020.toInt())
         assertNull(solid.iconColor(true, null, behind = pale))

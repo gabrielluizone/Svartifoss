@@ -31,9 +31,18 @@ data class AodArtworkSpec(
         val photoFilter: AlbumArtFilter = AlbumArtFilter.NONE
 )
 
+/** The always-on screens that paint their own black over that artwork. Carousel has the cover on its
+ *  card and the others have none. */
+val AOD_STYLES_OVER_BLACK: Set<String> =
+        setOf("ribbon", "frame", "carousel", "chat", "split", "note", "artist")
+
+/** Whether the cover is seen behind what [effectiveAodStyle] draws. */
+fun AodArtworkSpec.isBehind(effectiveAodStyle: String): Boolean =
+        visible && effectiveAodStyle !in AOD_STYLES_OVER_BLACK
+
 /**
  * Resolves the independent AOD artwork controls against the effective ambient presentation.
- * Chrono, Eclipse and the scenes are guaranteed art-free here, rather than rendering/blur-processing
+ * Chrono and the scenes are guaranteed art-free here, rather than rendering/blur-processing
  * an image that their black canvases immediately cover.
  */
 fun resolveAodArtwork(
@@ -44,7 +53,7 @@ fun resolveAodArtwork(
         playerArtworkFilter: String? = null
 ): AodArtworkSpec {
     if (!showArtwork || AodStandaloneStyles.isStandalone(effectiveAodStyle) ||
-            effectiveAodStyle == "eclipse" || effectiveAodStyle in SceneFaces.KEYS) {
+            effectiveAodStyle in SceneFaces.KEYS) {
         return AodArtworkSpec(visible = false)
     }
 

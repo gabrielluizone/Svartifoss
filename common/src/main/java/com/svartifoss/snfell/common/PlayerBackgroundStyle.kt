@@ -254,11 +254,6 @@ enum class PlayerBackgroundStyle(
             "material" -> MATERIAL
             "poster" -> POSTER
             "studio" -> STUDIO
-            "vinyl" -> VINYL
-            "halo" -> HALO
-            "aurora" -> AURORA
-            "spectrum" -> SPECTRUM
-            "eclipse" -> ECLIPSE
             // A rail of sharp covers needs a quiet backdrop; the full-bleed sharp cover the
             // default would give competes with every card on screen.
             "carousel", "chat", "split" -> EXPRESSIVE

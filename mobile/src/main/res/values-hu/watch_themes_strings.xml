@@ -61,16 +61,10 @@
 
     <string name="watch_theme_face_classic">Klasszikus</string>
     <string name="watch_theme_face_expressive">Kifejező</string>
-    <string name="watch_theme_face_vinyl">Vinyl</string>
     <string name="watch_theme_face_poster">Poszter</string>
     <string name="watch_theme_face_studio">Stúdió</string>
-    <string name="watch_theme_face_halo">Halo</string>
-    <string name="watch_theme_face_aurora">Aurora</string>
-    <string name="watch_theme_face_eclipse">Eclipse AMOLED</string>
-    <string name="watch_theme_face_spectrum">Spektrum</string>
     <string name="watch_theme_face_material">Material</string>
     <string name="watch_theme_face_immersive">Magával ragadó</string>
-    <string name="watch_theme_face_depth">Mélység</string>
     <string name="watch_theme_face_carousel">Körhinta</string>
     <string name="watch_theme_face_chat">Csevegés</string>
     <string name="watch_theme_face_split">Osztott</string>
