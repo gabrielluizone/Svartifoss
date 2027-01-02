@@ -2775,8 +2775,10 @@ class MainActivity : WearCompanionWatchActivity(),
      * every treatment and with a hand-picked custom colour rather than replacing any of them.
      */
     private fun resolvedArtistTextColor(): Int {
-        val base = WatchTheme.accentForText(
-                artistAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor)
+        val base = PaletteTransforms.wordsAccent(
+                artistAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor,
+                picked = SurfaceColorTreatment.fromPreference(artistColorMode).isPicked,
+                adapts = artistAdaptiveContrast)
         if (!artistAdaptiveContrast) return base
         // A face that paints its own ground under the line (Split's panel, the bubbles of Chat) is not
         // measured on the shared backdrop: the cover that band reads is hidden behind it there.
@@ -2803,7 +2805,10 @@ class MainActivity : WearCompanionWatchActivity(),
      */
     private fun resolvedTitleTextColor(): Int? {
         val base = titleAccentColor.takeIf { it != 0 } ?: return null
-        val lifted = WatchTheme.accentForText(base)
+        val lifted = PaletteTransforms.wordsAccent(
+                base,
+                picked = SurfaceColorTreatment.fromPreference(titleColorMode).isPicked,
+                adapts = titleAdaptiveContrast)
         if (!titleAdaptiveContrast) return lifted
         if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES || screenFace == "chat") return lifted
         return when (screenFace) {

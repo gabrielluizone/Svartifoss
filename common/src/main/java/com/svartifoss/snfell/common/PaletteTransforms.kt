@@ -165,6 +165,14 @@ object PaletteTransforms {
     }
 
     /**
+     * The ink of the title or the artist in [color]: [textAccent], except for one the user [picked]
+     * with the switch that adapts it turned off. That one is drawn as it was picked, dark ones too:
+     * on a pale background they are the ones that read.
+     */
+    fun wordsAccent(color: Int, picked: Boolean, adapts: Boolean): Int =
+            if (picked && !adapts) color else textAccent(color)
+
+    /**
      * Downscale factor for the pre-API-31 software blur: shrinks from ~58% of the source at the
      * minimum radius to ~18% at the maximum, so the full slider travel produces a meaningfully
      * different blur strength. The watch's `createBlurredBitmapLegacy` and the phone preview's
