@@ -101,7 +101,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="tutorial_quick_panel_title">لوحة الإجراءات السريعة</string>
     <string name="tutorial_quick_panel_desc">انقر نقرًا مزدوجًا على وسط شاشة «يتم التشغيل الآن» لفتح لوحة من أربع خانات — ثلاثة أزرار دائرية وصف عريض تحتها. عند تركها كما هي، تعكس الخانات الأزرار التي يضعها تطبيق التشغيل في إشعاره، فتحصل على عناصر التحكم الحقيقية للإعجاب والتشغيل العشوائي والتكرار. عيّن أي إجراء لخانة، أو اضبطها على \"بلا\" لإخفائها، ضمن «الإجراءات» على الهاتف.</string>
     <string name="tutorial_gestures_title">نقرة واحدة ومزدوجة وضغط مطوّل</string>
-    <string name="tutorial_gestures_desc">تدعم كل منطقة من مناطق الحافة الأربع إجراءات منفصلة للنقرة الواحدة والنقرتين والضغط المطوّل. ويمكن تخصيص النقرة الواحدة في الوسط أيضًا؛ أما النقر المزدوج فيفتح دائمًا «الإجراءات السريعة»، بينما يفتح الضغط المطوّل محدد الواجهة أو قائمة الانتظار أو لا يفعل شيئًا بحسب «الإعدادات ← السلوك».</string>
 
     <string name="tutorial_buttons_title">الأزرار الفعلية</string>
     <string name="tutorial_buttons_desc">إذا كانت ساعتك تحتوي على أزرار جانبية، فيمكنك تعيين إجراءات النقرة الواحدة والنقرتين والضغط المطوّل لها أيضًا. وتستمر في العمل حتى عندما تكون الشاشة مطفأة.</string>
@@ -466,20 +465,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="quick_panel_default_repeat">تكرار</string>
     <string name="quick_panel_default_up_next">التالي</string>
     <string name="setting_wear_center_long_press">ضغط مطوّل على الوسط</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>تغيير واجهة الساعة</item>
-        <item>فتح قائمة الانتظار</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>لا شيء</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">التخطيط الأساسي</string>
     <string name="setting_wear_screen_face_description">اختر البنية التي تستخدمها هذه السمة. يمكن للسمات المحفوظة دمج هذا التخطيط مع الخطوط والألوان والتمويه والتظليل وAOD واللوحات الخاصة بها.</string>
     <string name="setting_wear_show_track_title">إظهار عنوان الأغنية</string>

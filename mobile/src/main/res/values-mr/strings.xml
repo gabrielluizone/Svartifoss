@@ -606,7 +606,6 @@
     <string name="tutorial_quick_panel_title">द्रुत क्रिया पॅनेल</string>
     <string name="tutorial_quick_panel_desc">आता-वाजत-असलेल्या स्क्रीनच्या मध्यभागी दोनदा टॅप करून चार स्लॉटचे पॅनेल उघडा — तीन गोल बटणे आणि त्यांच्या खाली एक रुंद रांग. काहीही बदलले नाही तर हे स्लॉट वाजणाऱ्या अॅपने स्वतःच्या नोटिफिकेशनमध्ये दिलेली बटणे प्रतिबिंबित करतात, त्यामुळे त्याचे खरे like, shuffle आणि repeat नियंत्रण मिळते. फोनवरील Actions मध्ये कोणतीही क्रिया स्लॉटला द्या किंवा ती लपवण्यासाठी \"काहीही नाही\" निवडा.</string>
     <string name="tutorial_gestures_title">एकदा, दोनदा आणि दीर्घ दाब</string>
-    <string name="tutorial_gestures_desc">चारही कडील क्षेत्रे स्वतंत्र एकदा, दोनदा आणि दीर्घ-दाब क्रियांना समर्थन देतात. मध्यभागी एकदा टॅप करणेही कॉन्फिगर करता येते; दोनदा टॅप केल्यास नेहमी Quick actions उघडतात, तर दीर्घ दाबल्यास Settings → Behavior नुसार फेस निवडक, रांग किंवा काहीही नाही उघडते.</string>
     <string name="tutorial_buttons_title">भौतिक बटणे</string>
     <string name="tutorial_buttons_desc">तुमच्या घड्याळाला बाजूची बटणे असल्यास त्यांनाही एकदा, दोनदा आणि दीर्घ-दाब क्रिया देता येतात. स्क्रीन बंद असतानाही ती काम करत राहतात.</string>
     <string name="tutorial_rotary_title">फिरणारा क्राउन</string>
@@ -907,13 +906,6 @@
     <string name="quick_panel_default_repeat">पुन्हा वाजवा</string>
     <string name="quick_panel_default_up_next">पुढे काय</string>
     <string name="setting_wear_center_long_press">मध्यभागी दीर्घ दाब</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>वॉच फेस बदला</item>
-        <item>रांग उघडा</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>काहीही नाही</item>
-    </string-array>
     <string name="setting_wear_screen_face">मूलभूत मांडणी</string>
     <string name="setting_wear_screen_face_description">या थीमने वापरायची रचना निवडा. जतन केलेल्या थीम्स ही मांडणी त्यांच्या स्वतःच्या फॉन्ट, रंग, ब्लर, शेडिंग, AOD आणि पॅनेल्ससोबत एकत्र करू शकतात.</string>
     <string name="setting_wear_show_track_title">गाण्याचे शीर्षक दाखवा</string>

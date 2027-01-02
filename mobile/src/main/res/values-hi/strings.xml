@@ -101,7 +101,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="tutorial_quick_panel_title">क्विक ऐक्शन पैनल</string>
     <string name="tutorial_quick_panel_desc">अभी चल रहे स्क्रीन के बीच में डबल-टैप करके चार स्लॉट का पैनल खोलें — तीन गोल बटन और उनके नीचे एक चौड़ी पंक्ति। बिना बदलाव के स्लॉट वही बटन दिखाते हैं जो चल रहा ऐप अपनी नोटिफ़िकेशन में देता है, इसलिए आपको उसके असली लाइक, शफ़ल और रिपीट कंट्रोल मिलते हैं। किसी स्लॉट को कोई भी ऐक्शन दें, या फ़ोन पर Actions में उसे छिपाने के लिए \"कोई नहीं\" चुनें।</string>
     <string name="tutorial_gestures_title">सिंगल, डबल और लॉन्ग प्रेस</string>
-    <string name="tutorial_gestures_desc">चारों किनारे के ज़ोन अलग-अलग सिंगल, डबल और लॉन्ग-प्रेस ऐक्शन सपोर्ट करते हैं। बीच का सिंगल टैप भी कॉन्फ़िगर किया जा सकता है; उसका डबल-टैप हमेशा Quick actions खोलता है, जबकि लॉन्ग-प्रेस Settings → Behavior के अनुसार फ़ेस पिकर, कतार या कुछ नहीं खोलता।</string>
 
     <string name="tutorial_buttons_title">फ़िज़िकल बटन</string>
     <string name="tutorial_buttons_desc">यदि आपकी घड़ी में साइड बटन हैं, तो उन्हें भी सिंगल, डबल और लॉन्ग-प्रेस ऐक्शन दिए जा सकते हैं। स्क्रीन बंद होने पर भी वे काम करते रहते हैं।</string>
@@ -462,20 +461,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="quick_panel_default_repeat">दोहराएँ</string>
     <string name="quick_panel_default_up_next">अगला</string>
     <string name="setting_wear_center_long_press">बीच में लॉन्ग-प्रेस</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>वॉच फ़ेस बदलें</item>
-        <item>कतार खोलें</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>कुछ नहीं</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">बेस लेआउट</string>
     <string name="setting_wear_screen_face_description">इस थीम द्वारा इस्तेमाल की जाने वाली संरचना चुनें। सहेजी गई थीम इस लेआउट को अपने फ़ॉन्ट, रंग, ब्लर, शेडिंग, AOD और पैनल के साथ जोड़ सकती हैं।</string>
     <string name="setting_wear_show_track_title">गाने का शीर्षक दिखाएँ</string>

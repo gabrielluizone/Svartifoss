@@ -101,7 +101,6 @@ na parang tubig sa pagitan ng bato.
     <string name="tutorial_quick_panel_title">Panel ng mabilisang action</string>
     <string name="tutorial_quick_panel_desc">I-double-tap ang gitna ng now-playing screen para magbukas ng panel na may apat na slot — tatlong bilog na button at isang malapad na row sa ilalim. Kapag hindi binago, ginagaya ng mga slot ang mga button na inilalagay ng tumutugtog na app sa notification nito, kaya makukuha mo ang tunay nitong like, shuffle at repeat controls. Magtalaga ng anumang action sa slot, o itakda ito sa \"None\" para itago, sa ilalim ng Actions sa phone.</string>
     <string name="tutorial_gestures_title">Single, double at long press</string>
-    <string name="tutorial_gestures_desc">Sinusuportahan ng apat na edge zone ang magkahiwalay na single, double at long-press action. Nako-configure rin ang single tap sa gitna; laging binubuksan ng double-tap nito ang Quick actions, habang binubuksan naman ng long-press ang face picker, queue, o wala, ayon sa Settings → Behavior.</string>
 
     <string name="tutorial_buttons_title">Mga pisikal na button</string>
     <string name="tutorial_buttons_desc">Kung may mga side button ang relo mo, maaari ka ring magtalaga rito ng single, double at long-press action. Patuloy silang gumagana kahit naka-off ang screen.</string>
@@ -462,20 +461,6 @@ Kung nararanasan mo ito, maaari mong i-enable ang opsyong ito para tuluyang i-di
     <string name="quick_panel_default_repeat">Ulitin</string>
     <string name="quick_panel_default_up_next">Susunod</string>
     <string name="setting_wear_center_long_press">Long-press sa gitna</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Palitan ang watch face</item>
-        <item>Buksan ang queue</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Wala</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Pangunahing layout</string>
     <string name="setting_wear_screen_face_description">Piliin ang istrukturang ginagamit ng theme na ito. Maaaring pagsamahin ng naka-save na theme ang layout na ito sa sarili nitong font, kulay, blur, shading, AOD at panels.</string>
     <string name="setting_wear_show_track_title">Ipakita ang title ng kanta</string>

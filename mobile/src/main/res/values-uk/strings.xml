@@ -94,7 +94,6 @@
     <string name="tutorial_quick_panel_title">Панель швидких дій</string>
     <string name="tutorial_quick_panel_desc">Двічі торкніться центру екрана відтворення, щоб відкрити панель із чотирма слотами — трьома круглими кнопками та одним широким рядком під ними. Якщо їх не змінювати, слоти відтворюють кнопки з власного сповіщення програми відтворення, тож ви отримуєте справжні елементи «подобається», перемішування й повтору. Призначте будь-яку дію слоту або встановіть «Немає», щоб приховати його, у розділі «Дії» на телефоні.</string>
     <string name="tutorial_gestures_title">Одинарне, подвійне та довге натискання</string>
-    <string name="tutorial_gestures_desc">Кожна з чотирьох крайніх зон підтримує окремі дії для одинарного, подвійного й довгого натискання. Одинарний дотик у центрі також можна налаштувати; подвійний завжди відкриває «Швидкі дії», а довгий — вибір циферблата, чергу або нічого, відповідно до Налаштування → Поведінка.</string>
 
     <string name="tutorial_buttons_title">Фізичні кнопки</string>
     <string name="tutorial_buttons_desc">Якщо годинник має бічні кнопки, їм також можна призначити дії для одинарного, подвійного й довгого натискання. Вони працюють навіть із вимкненим екраном.</string>
@@ -443,20 +442,6 @@
     <string name="quick_panel_default_repeat">Повтор</string>
     <string name="quick_panel_default_up_next">Далі</string>
     <string name="setting_wear_center_long_press">Довге натискання центру</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Змінити циферблат</item>
-        <item>Відкрити чергу</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Нічого</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Базовий макет</string>
     <string name="setting_wear_screen_face_description">Виберіть структуру цієї теми. Збережені теми можуть поєднувати цей макет із власним шрифтом, кольорами, розмиттям, затіненням, AOD і панелями.</string>
     <string name="setting_wear_show_track_title">Показувати назву пісні</string>

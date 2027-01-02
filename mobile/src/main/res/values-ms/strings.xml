@@ -94,7 +94,6 @@
     <string name="tutorial_quick_panel_title">Panel tindakan pantas</string>
     <string name="tutorial_quick_panel_desc">Ketik dua kali bahagian tengah skrin sedang dimainkan untuk membuka panel empat slot — tiga butang bulat dan satu baris lebar di bawahnya. Jika dibiarkan, slot mencerminkan butang yang aplikasi pemain letakkan dalam pemberitahuannya sendiri, jadi anda mendapat kawalan suka, rawak dan ulang sebenar aplikasi itu. Tetapkan sebarang tindakan pada slot, atau tetapkan kepada \"Tiada\" untuk menyembunyikannya, di bawah Tindakan pada telefon.</string>
     <string name="tutorial_gestures_title">Tekan sekali, dua kali &amp; lama</string>
-    <string name="tutorial_gestures_desc">Empat zon tepi masing-masing menyokong tindakan tekan sekali, dua kali dan lama yang berasingan. Ketikan sekali di tengah juga boleh dikonfigurasikan; ketikan dua kali sentiasa membuka Tindakan pantas, manakala tekan lama membuka pemilih muka, baris gilir atau tidak melakukan apa-apa mengikut Tetapan → Tingkah laku.</string>
 
     <string name="tutorial_buttons_title">Butang fizikal</string>
     <string name="tutorial_buttons_desc">Jika jam tangan mempunyai butang sisi, anda juga boleh menetapkan tindakan tekan sekali, dua kali dan lama. Ia terus berfungsi walaupun skrin dimatikan.</string>
@@ -440,20 +439,6 @@
     <string name="quick_panel_default_repeat">Ulang</string>
     <string name="quick_panel_default_up_next">Seterusnya</string>
     <string name="setting_wear_center_long_press">Tekan lama tengah</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Tukar muka jam</item>
-        <item>Buka baris gilir</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Tiada</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Susun atur asas</string>
     <string name="setting_wear_screen_face_description">Pilih struktur yang digunakan oleh tema ini. Tema disimpan boleh menggabungkan susun atur ini dengan fon, warna, kabur, lorekan, AOD dan panelnya sendiri.</string>
     <string name="setting_wear_show_track_title">Tunjukkan tajuk lagu</string>
