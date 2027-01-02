@@ -17,7 +17,7 @@ Comparação de 02/01/2027 com o guia de design do Google para Wear OS (layout a
 | O mesmo | Em todos os layouts que escrevem sobre a capa: título, artista, tempo, ícones, progresso e mini buttons somem numa capa clara, e as linhas fracas também num tom médio | Uma regra só (`CoverInk`): cada linha medida onde está. O que se lê não muda, o que está fraco fica mais forte, o que some fica escuro, e onde a capa é clara de um lado e escura do outro a letra ganha uma sombra suave. Tamanhos e desenhos iguais |
 | O mesmo | Hora do alto da tela em White sobre uma capa dessas, em todos os layouts com essa hora | Preta só nesse caso, ou com a sombra suave onde a capa mistura claro e escuro |
 
-Uma cor de relógio escolhida pelo usuário, como Gold ou Custom, fica como foi escolhida. As cenas desenham a própria hora sobre o próprio fundo e não mudam.
+Uma cor escolhida pelo usuário fica como foi escolhida: a do relógio, como Gold ou Custom, a do progresso e a da letra da música. No progresso, o que escurece é só a parte que ainda falta, e a letra da música ganha a sombra suave. Título e artista têm a própria chave, "Adapt … for contrast", e é ela que decide. As cenas desenham a própria hora sobre o próprio fundo e não mudam.
 
 ## O que já estava certo
 

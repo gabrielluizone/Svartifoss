@@ -36,6 +36,7 @@ Drawn on the watch, but not in the preview:
 - **The shared mini-button row** on Split, Verse, Metadata, Ribbon and Frame (the watch draws it over every face but Chat); and **while paused**, where the preview returned no buttons although the watch shows the stopped config's.
 - **The clock** on Verse, Metadata and Artist.
 - **The full depth of a background's gradient**, on every layout but Classic and Matejdro: the phone saw it through the alpha of the tint drawn before it (`GradientPaint`).
+- **The colour of a background layer**: the color floor and the tinted shades kept the colours of the cover that was on show when the settings were last read. They follow the song now.
 - **The progress ring while its style, layout, weight or gradient is picked** on faces whose resting ring is off but edge seek is on (Chat, Split, Note, Verse, Artist, Ribbon, Frame, Matejdro): every one of the 21 styles was the same picture.
 - **The play icon picker** previewed the playing state, where only the pause mark is drawn.
 - **Picker pictures without the user's own mini buttons and app mark**: the off-screen renderer behind the grids never received them (`WatchLookThumbnailer.setButtonIcons` / `setSourceGlyph`).
@@ -47,6 +48,7 @@ Drawn on the watch, but not in the preview:
 - **Time- or motion-based settings**: always-on night dimming and position shift, the seek marker's four modes (all drawn as during a drag), Expressive's seek mode, the cover fade.
 - **Settings the sample content cannot demonstrate**: artist overflow mode (the sample name is short), app mark size and opacity when nothing is playing (no mark to draw), artwork source (online, artist photo and custom pictures are never fetched for the preview), accent source and artist contrast correction on the sample cover, the Metadata face's file-details group, quick-panel shortcut covers without shortcut covers.
 - **Colour-treatment pickers on single-colour surfaces** (volume, quick panel, queue, lyrics, title, artist): of nine options, Follow, Expressive, Monochrome and Duotone draw the same picture, because the primary is anchored to the album and those surfaces use only the primary.
+- **Bloom and Velvet**: the phone sets the centre and the reach of their glows a little differently from the watch.
 - **Archived faces**: Aurora's miniature ignores the title's typography; Matejdro's colour treatment changes nothing.
 
 ## Before the fixes (faces sweep, shipped defaults, Pixel 3)

@@ -278,7 +278,7 @@ private fun androidx.compose.foundation.layout.BoxWithConstraintsScope.VerseBand
                     rawFraction = LyricsParser.lineProgress(
                             lines, index, state.positionMs, state.durationMs),
                     accent = accent,
-                    progressColor = Color(state.progressColor),
+                    state = state,
                     showProgress = state.showInternalProgress,
                     fontFamily = state.lyricFont,
                     screen = screen,
@@ -328,7 +328,8 @@ private fun CurrentLine(
         line: LyricLine?,
         rawFraction: Float,
         accent: Color,
-        progressColor: Color,
+        /** For the colour of the progress, and for which of the two the user picked. */
+        state: NowPlayingFaceState,
         showProgress: Boolean,
         fontFamily: FontFamily,
         screen: Dp,
@@ -340,7 +341,8 @@ private fun CurrentLine(
 ) {
     val place = rememberCoverLine()
     val quiet = place.ink(Color.White.copy(alpha = NEIGHBOUR_ALPHA), CoverInk.Size.FAINT)
-    val sung = place.letters(accent, CoverInk.Size.LARGE)
+    val sung = if (state.accentPicked) place.picked(accent, CoverInk.Size.LARGE)
+            else place.letters(accent, CoverInk.Size.LARGE)
     val color by animateColorAsState(
             targetValue = if (line == null) quiet else sung.color,
             animationSpec = tween(260),
@@ -403,10 +405,9 @@ private fun CurrentLine(
                             .then(hairline.modifier)
                             .drawBehind {
                                 drawRect(color = hairline.ink(
-                                        progressColor.copy(alpha = 0.16f), CoverInk.Size.FAINT))
+                                        Color(state.progressColor).copy(alpha = 0.16f), CoverInk.Size.FAINT))
                                 drawRect(
-                                        color = hairline.ink(
-                                                progressColor.copy(alpha = 0.85f), CoverInk.Size.LARGE),
+                                        color = hairline.played(state, .85f),
                                         topLeft = Offset.Zero,
                                         size = Size(size.width * fraction.value, size.height))
                             })
