@@ -142,6 +142,7 @@ internal object TransitScene : Scene() {
             canvas.drawCircle(LINE, y, 7f, pen.fill(BLACK))
             canvas.drawCircle(LINE, y, 7f, pen.stroke(now.ink(.8f), 1.4f))
         }
+        pen.reaches(NEXT + 8f)
         if (now.showProgress && !now.isMessage) {
             canvas.drawCircle(LINE, lerp(HERE + 12f, NEXT - 12f, now.progress ?: 0f), 3f, pen.fill(now.ink(1f)))
         }

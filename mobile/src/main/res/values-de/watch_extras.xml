@@ -37,6 +37,7 @@
         <item>Ganztägig</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
+        <item>@string/aod_shift_system</item>
         <item>Sanft</item>
         <item>Normal</item>
         <item>Weit</item>

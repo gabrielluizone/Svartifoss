@@ -129,13 +129,14 @@ internal object LaserScene : Scene() {
         if (now.showProgress && !now.isMessage) {
             val lit = litAt(now.heard)
             val step = (rowRight - rowLeft) / (LIGHTS - 1)
-            for (light in 0 until lit) canvas.drawCircle(rowLeft + light * step, ROW_Y, 1.4f, pen.fill(now.ink(.5f)))
+            for (light in 0 until LIGHTS) canvas.drawCircle(rowLeft + light * step, ROW_Y, if (light < lit) 1.4f else 1f,
+                    pen.fill(now.ink(if (light < lit) .55f else .2f)))
         }
         now.clock?.let {
             pen.clock(it, CENTER, COVER_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 162f, Lettering(SceneFont(now.titleFamily), 12f, tracking = 1.5f), now.ink(.5f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 162f, Lettering(SceneFont(now.titleFamily), 12f, tracking = 1.5f), now.titleInk, 150f, min = 12f)
         }
     }
 }

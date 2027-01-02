@@ -138,7 +138,7 @@ internal object LumenScene : Scene() {
             pen.clock(it, CENTER, 104f, Lettering(SceneFont(now.clockFamily, weight = 300), 34f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 172f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.55f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 172f, Lettering(SceneFont(now.titleFamily), 13f), now.titleInk, 150f, min = 12f)
         }
     }
 }

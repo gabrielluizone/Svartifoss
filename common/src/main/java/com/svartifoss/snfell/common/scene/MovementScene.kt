@@ -260,9 +260,11 @@ internal object MovementScene : Scene() {
             mark(pen, hour / 12f, CENTER, CENTER, 103f, if (hour % 3 == 0) 88f else 95f, now.ink(.55f), 1.2f)
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 60f, Lettering(SceneFont(now.titleFamily), 16f), now.ink(.66f), 110f)
+            pen.line(now.title, CENTER, 60f, Lettering(SceneFont(now.titleFamily), 16f), now.titleInk, 110f)
         }
         if (now.clock != null) {
+            // Under the hands, as the date window of a watch is.
+            pen.notes(CENTER, 168f)
             quietHand(pen, now, now.minuteOfDay / 720f, 54f, 2.8f)
             quietHand(pen, now, now.minuteOfDay / 60f, 83f, 2.2f)
         }
@@ -274,6 +276,8 @@ internal object MovementScene : Scene() {
             canvas.restore()
         }
         canvas.drawCircle(CENTER, CENTER, 3f, pen.fill(now.ink(1f)))
+        // The hands are the time, and nothing may stand on them.
+        pen.reaches(CENTER + 103f)
     }
 
     private fun quietHand(pen: ScenePen, now: SceneMoment, turn: Float, length: Float, half: Float) {
