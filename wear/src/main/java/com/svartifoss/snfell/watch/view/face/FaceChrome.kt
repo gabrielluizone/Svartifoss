@@ -1811,12 +1811,13 @@ internal fun AdaptiveTitleText(
     if (!LocalTrackTextSlideActive.current) {
         val slide = rememberTrackTextSlide(text, enabled = !state.ambient)
         val line = rememberCoverLine(state.titleHeld)
+        val held = line.letters(color, CoverInk.Size.LARGE)
         CompositionLocalProvider(LocalTrackTextSlideActive provides true) {
             AdaptiveTitleText(
-                    slide.text, mode, state, fontSize, line.ink(color, CoverInk.Size.LARGE),
+                    slide.text, mode, state, fontSize, held.color,
                     modifier.then(line.modifier).then(slide.modifier),
                     fontWeight, fontStyle, fontFamily, letterSpacing, lineHeight, textAlign,
-                    minFontSize, typography, maxLines, shadow, outline, backdrop, onLineCount)
+                    minFontSize, typography, maxLines, shadow ?: held.shadow, outline, backdrop, onLineCount)
         }
         return
     }
@@ -2585,8 +2586,9 @@ internal fun SourceIconGlyph(state: NowPlayingFaceState, size: Dp, tint: Color) 
     // glyph (a resized icon with a fixed gap reads as misaligned against the artist line).
     val spec = state.sourceIconTypography
     val size = if (spec.scale == 1f) size else size * spec.scale
+    // In the ink of the name beside it.
     val line = rememberCoverLine(state.artistHeld)
-    val held = line.ink(tint, CoverInk.Size.SMALL)
+    val held = line.letters(tint, CoverInk.Size.SMALL).color
     val tint = if (spec.alpha == 1f) held else held.copy(alpha = held.alpha * spec.alpha)
     Image(
             bitmap = icon,
@@ -2642,9 +2644,12 @@ internal fun ArtistLineText(
     if (!LocalTrackTextSlideActive.current) {
         val slide = rememberTrackTextSlide(text, enabled = !state.ambient)
         val line = rememberCoverLine(state.artistHeld)
+        val held = line.letters(color, CoverInk.Size.SMALL)
+        val dressed = if (held.shadow == null || state.artistShadow != null) state
+                else remember(state, held.shadow) { state.copy(artistShadow = held.shadow) }
         CompositionLocalProvider(LocalTrackTextSlideActive provides true) {
             ArtistLineText(
-                    slide.text, state, line.ink(color, CoverInk.Size.SMALL), fontSize,
+                    slide.text, dressed, held.color, fontSize,
                     modifier.then(line.modifier).then(slide.modifier), fontWeight,
                     lineHeight, letterSpacing, textAlign, mode, fontFamily)
         }
@@ -2780,9 +2785,12 @@ internal fun TitleLineText(
     if (!LocalTrackTextSlideActive.current) {
         val slide = rememberTrackTextSlide(text, enabled = !state.ambient)
         val line = rememberCoverLine(state.titleHeld)
+        val held = line.letters(color, CoverInk.Size.LARGE)
+        val dressed = if (held.shadow == null || state.titleShadow != null) state
+                else remember(state, held.shadow) { state.copy(titleShadow = held.shadow) }
         CompositionLocalProvider(LocalTrackTextSlideActive provides true) {
             TitleLineText(
-                    slide.text, state, line.ink(color, CoverInk.Size.LARGE), fontSize,
+                    slide.text, dressed, held.color, fontSize,
                     modifier.then(line.modifier).then(slide.modifier), fontWeight,
                     fontFamily, lineHeight, letterSpacing, textAlign, maxLines)
         }
@@ -2880,11 +2888,12 @@ internal fun TrackTimeText(
         fontFeatures: String? = null
 ) {
     val line = rememberCoverLine()
+    val held = line.letters(color, CoverInk.Size.SMALL)
     Text(
             // A live stream has no time to write, and every face draws this line through here, so
             // the swap is made once instead of at each of their call sites.
             text = if (state.live) state.liveLabel else text,
-            color = state.trackTimeColor(line.ink(color, CoverInk.Size.SMALL)),
+            color = state.trackTimeColor(held.color),
             fontSize = state.trackTimeTextSize(fontSize),
             fontWeight = state.trackTimeFontWeight ?: fontWeight,
             fontStyle = state.trackTimeFontStyle ?: fontStyle,
@@ -2899,7 +2908,7 @@ internal fun TrackTimeText(
             maxLines = maxLines,
             overflow = overflow,
             modifier = modifier.then(line.modifier),
-            style = LocalTextStyle.current.let {
+            style = LocalTextStyle.current.held(held).let {
                 if (fontFeatures == null) it else it.copy(fontFeatureSettings = fontFeatures)
             }
     )

@@ -18,10 +18,12 @@ import kotlin.math.max
  * glint on a lens, a logo's dot - does not decide the ink for the whole line ([TRIM_FRACTION]).
  *
  * [typical] is the middle sample: half of the band is lighter and half darker. It answers which ink
- * most of a line can be read in, where a white door in a dark wall would pull the average.
+ * most of a line can be read in, where a white door in a dark wall would pull the average. A quarter
+ * of the band is darker than [low], and a quarter lighter than [high].
  */
 data class BackdropBand(
-        val mean: Float, val darkest: Float, val lightest: Float, val typical: Float = mean
+        val mean: Float, val darkest: Float, val lightest: Float, val typical: Float = mean,
+        val low: Float = typical, val high: Float = typical
 ) {
 
     /** Whether the band is one flat colour, so its middle and its ends are the same answer. */
@@ -59,7 +61,7 @@ data class BackdropBand(
             val low = floor(TRIM_FRACTION * (n - 1)).toInt().coerceIn(0, n - 1)
             val high = ceil((1f - TRIM_FRACTION) * (n - 1)).toInt().coerceIn(low, n - 1)
             return BackdropBand((sum / n).toFloat(), sorted[low], sorted[high],
-                    (sorted[(n - 1) / 2] + sorted[n / 2]) / 2f)
+                    (sorted[(n - 1) / 2] + sorted[n / 2]) / 2f, sorted[(n - 1) / 4], sorted[(3 * n - 1) / 4])
         }
 
         /**

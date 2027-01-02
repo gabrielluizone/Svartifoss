@@ -1435,7 +1435,8 @@ class WatchPreviewView @JvmOverloads constructor(
 
         // In one ink with the mark before it, for the middle that the two stand in.
         val ink = if (!artistHeld) color else lineOnCover(color, x, baselineY,
-                minOf(textPaint.measureText(text) + diameter + gap, availWidth), CoverInk.Size.SMALL)
+                minOf(textPaint.measureText(text) + diameter + gap, availWidth), CoverInk.Size.SMALL,
+                free = artistShadowSpec.isNone)
         textPaint.color = artistAlpha(ink)
 
         if (glyph == null) {
@@ -3676,7 +3677,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val designed = ColorUtils.setAlphaComponent(
                 color, (Color.alpha(color) / own).roundToInt().coerceIn(0, 255))
         val ink = lineOnCover(designed, x, baseline, width, CoverInk.Size.LARGE,
-                lines = lines, lineHeight = lineHeight)
+                lines = lines, lineHeight = lineHeight, free = titleShadowSpec.isNone)
         return ColorUtils.setAlphaComponent(ink, titleTypographySpec.applyAlpha(Color.alpha(ink)))
     }
 
@@ -3927,10 +3928,47 @@ class WatchPreviewView @JvmOverloads constructor(
                 (top - bounds.top) / bounds.height(), (bottom - bounds.top) / bounds.height())), size)
     }
 
-    /** [onCover] for a line of [width] on [baseline], written by [textPaint] as it stands. */
+    /** [onCover] for letters. */
+    private fun lettersAt(
+            designed: Int, left: Float, top: Float, right: Float, bottom: Float, size: CoverInk.Size
+    ): CoverInk.Letters {
+        val ground = coverGround() ?: return CoverInk.Letters(designed)
+        val bounds = frameGeometry?.bounds?.takeIf { it.height() > 0f } ?: return CoverInk.Letters(designed)
+        val from = (top - bounds.top) / bounds.height()
+        val to = (bottom - bounds.top) / bounds.height()
+        // The View faces measure every line in one width, see classicBand.
+        if (faceOnCover == "classic" || faceOnCover == "matejdro") {
+            if (!titleBackdropSpec.isNone || !titleOutlineSpec.isNone) return CoverInk.Letters(designed)
+            return CoverInk.letters(designed, ground.band(TextAreas.line(from, to)), size)
+        }
+        return CoverInk.letters(designed, ground.band(TextAreas.row(
+                (left - bounds.left) / bounds.width(), (right - bounds.left) / bounds.width(), from, to)), size)
+    }
+
+    /** The ink of [lettersAt], with the soft shadow that goes with it on [textPaint]. [free] says that
+     *  the user has not chosen a shadow of their own. */
+    private fun lettersOnCover(
+            designed: Int, left: Float, top: Float, right: Float, bottom: Float, size: CoverInk.Size,
+            free: Boolean = true
+    ): Int = if (faceOnCover == null) designed
+            else holdLetters(lettersAt(designed, left, top, right, bottom, size), free)
+
+    private fun holdLetters(drawn: CoverInk.Letters, free: Boolean): Int {
+        if (free) {
+            if (drawn.shadowed) {
+                textPaint.setShadowLayer(CoverInk.SHADOW_BLUR_DP * previewDpScale, 0f, 0f, CoverInk.SHADOW)
+            } else {
+                textPaint.clearShadowLayer()
+            }
+        }
+        return drawn.ink
+    }
+
+    /** [lettersOnCover] for a line of [width] on [baseline], written by [textPaint] as it stands. */
     private fun lineOnCover(
             designed: Int, x: Float, baseline: Float, width: Float, size: CoverInk.Size,
-            align: Paint.Align = textPaint.textAlign, lines: Int = 1, lineHeight: Float = 0f
+            align: Paint.Align = textPaint.textAlign, lines: Int = 1, lineHeight: Float = 0f,
+            free: Boolean = true
     ): Int {
         if (faceOnCover == null) return designed
         val left = when (align) {
@@ -3938,8 +3976,8 @@ class WatchPreviewView @JvmOverloads constructor(
             Paint.Align.RIGHT -> x - width
             else -> x - width / 2f
         }
-        return onCover(designed, left, baseline + textPaint.ascent(), left + width,
-                baseline + lineHeight * (lines - 1) + textPaint.descent(), size)
+        return lettersOnCover(designed, left, baseline + textPaint.ascent(), left + width,
+                baseline + lineHeight * (lines - 1) + textPaint.descent(), size, free)
     }
 
     /** As the watch's `titleHeld` and `artistHeld`: a plate or an outline of the user's choice is what
@@ -3958,19 +3996,28 @@ class WatchPreviewView @JvmOverloads constructor(
             playerGround()?.band(TextAreas.line((top - geometry.bounds.top) / geometry.bounds.height(),
                     (bottom - geometry.bounds.top) / geometry.bounds.height()))
 
-    /** What they write in there where their design says white: the watch's `applyClassicInk`. */
-    private fun classicInk(band: BackdropBand?): Int =
+    /** What they write in there where their design says white: the watch's `applyClassicInk`. The
+     *  letters get their soft shadow with it, unless the user chose one ([free]). */
+    private fun classicInk(band: BackdropBand?, free: Boolean = true): Int =
             if (!titleBackdropSpec.isNone || !titleOutlineSpec.isNone) Color.WHITE
-            else CoverInk.of(Color.WHITE, band)
+            else holdLetters(CoverInk.letters(Color.WHITE, band), free)
 
-    private fun classicTitle(band: BackdropBand?): Int = titleAlpha(classicInk(band)).let {
-        if (titleAdaptiveContrast && resolvedTitleColor() != null) CoverInk.of(it, band) else it
+    private fun classicTitle(band: BackdropBand?): Int {
+        val free = titleShadowSpec.isNone && titleBackdropSpec.isNone && titleOutlineSpec.isNone
+        val ink = titleAlpha(classicInk(band, free))
+        return if (titleAdaptiveContrast && resolvedTitleColor() != null) {
+            holdLetters(CoverInk.letters(ink, band), free)
+        } else ink
     }
 
-    private fun classicArtist(band: BackdropBand?): Int = when {
-        !isPlayingShown() -> classicInk(band)
-        artistAdaptiveContrast -> CoverInk.of(artistTextColor(), band, CoverInk.Size.SMALL)
-        else -> artistTextColor()
+    private fun classicArtist(band: BackdropBand?): Int {
+        val free = artistShadowSpec.isNone && artistBackdropSpec.isNone && artistOutlineSpec.isNone
+        return when {
+            !isPlayingShown() -> classicInk(band, free)
+            artistAdaptiveContrast ->
+                holdLetters(CoverInk.letters(artistTextColor(), band, CoverInk.Size.SMALL), free)
+            else -> artistTextColor()
+        }
     }
 
     private fun sampleBackdropBand(area: TextArea): BackdropBand? =
@@ -12781,7 +12828,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     cx,
                     timeTop - timeAscent,
                     dp(CLASSIC_TRACK_TIME_SP),
-                    classicInk(classicBand(geometry, timeTop, timeTop + timeLineH)),
+                    Color.WHITE,
                     fontRegular)
         }
 
@@ -13054,7 +13101,7 @@ class WatchPreviewView @JvmOverloads constructor(
             // each line, then the outline pass and the fill, the shadow riding the paint. This
             // block used to draw bare text, so none of the six effects showed on Classic or
             // Matejdro - the default face - while the watch drew all of them.
-            applyTrackTextShadow(artistShadowSpec)
+            if (!artistShadowSpec.isNone) applyTrackTextShadow(artistShadowSpec)
             if (artistPlan.marquee) {
                 drawTrackTextBackdrop(canvas, artistBackdropSpec, classicArtistText, labelCx,
                         y - artistFm.ascent)
@@ -13093,7 +13140,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     Paint.Align.CENTER, cx, textWidth, top = y, bottom = y + titleH)
             textPaint.textAlign = titleBand.align
             // Shadow, plate and outline, as for the artist above.
-            applyTrackTextShadow(titleShadowSpec)
+            if (!titleShadowSpec.isNone) applyTrackTextShadow(titleShadowSpec)
             val titleTop = y
             plan.lines.forEachIndexed { index, line ->
                 drawTrackTextBackdrop(canvas, titleBackdropSpec, line, titleBand.x,
@@ -13132,7 +13179,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     timeBand.x,
                     y - timeFm.ascent,
                     dp(CLASSIC_TRACK_TIME_SP),
-                    classicInk(classicBand(geometry, y, y + timeLineH)),
+                    Color.WHITE,
                     fontRegular,
                     align = timeBand.align)
         }
@@ -15911,11 +15958,13 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         y += reelGap
         textPaint.textSize = dp(geo.CURRENT_SP)
-        textPaint.color = onCover(accent, cx - available / 2f, y, cx + available / 2f, y + sungLine * sung.size)
+        textPaint.color = lettersOnCover(accent, cx - available / 2f, y, cx + available / 2f,
+                y + sungLine * sung.size, CoverInk.Size.LARGE)
         sung.forEach { line ->
             canvas.drawText(line, cx, baselineUnder(y, sungLine), textPaint)
             y += sungLine
         }
+        textPaint.clearShadowLayer()
 
         // Hairline: how far through the *current line* playback is, not through the track. The
         // face's own progress indicator, which is why the edge arc defaults off here.
@@ -16102,7 +16151,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val tableFont = trackTextFontBase(title = false) ?: fontRegular
         for (row in rows) {
             textPaint.typeface = tableFont
-            fun ink(designed: Int) = onCover(designed, left, y + rowPadding, left + width,
+            fun ink(designed: Int) = lettersOnCover(designed, left, y + rowPadding, left + width,
                     y + rowHeight(row) - rowPadding, CoverInk.Size.SMALL)
             if (row.wide) {
                 // No label column: the value runs the full width and wraps, which is the whole
@@ -16132,6 +16181,7 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             y += rowHeight(row)
         }
+        textPaint.clearShadowLayer()
         textPaint.textAlign = Paint.Align.CENTER
         // FaceClock, which the watch draws on this face like on every Compose face; the miniature
         // left it out, so the clock's switch, colour and typography changed nothing here.
@@ -16572,9 +16622,9 @@ class WatchPreviewView @JvmOverloads constructor(
 
         val sentenceTop = discCy + discSize / 2f + blockGap
         val sentenceWidth = minOf(plan.lines.maxOfOrNull { textPaint.measureText(it) } ?: 0f, available)
-        val artistInk = if (!artistHeld) artistTextColor() else onCover(artistTextColor(),
-                cx - sentenceWidth / 2f, sentenceTop, cx + sentenceWidth / 2f,
-                sentenceTop + lineHeight * lineCount)
+        fun place(ink: Int) = lettersAt(ink, cx - sentenceWidth / 2f, sentenceTop, cx + sentenceWidth / 2f,
+                sentenceTop + lineHeight * lineCount, CoverInk.Size.LARGE)
+        val artistInk = if (!artistHeld) artistTextColor() else place(artistTextColor()).ink
         if (lineCount > 0) drawNoteSentence(
                 canvas,
                 plan,
@@ -16589,7 +16639,9 @@ class WatchPreviewView @JvmOverloads constructor(
                 // miniature would not show - and the tertiary substitution above must lose to an
                 // explicit choice here exactly as it does in NoteFace.noteTitleColor.
                 titleOnCover(titleAlpha(titleColor), cx, sentenceTop - fm.ascent, sentenceWidth,
-                        lineCount, lineHeight))
+                        lineCount, lineHeight),
+                // The sentence is drawn in two inks by one call, which has one shadow: the title's.
+                shadowed = titleHeld && titleShadowSpec.isNone && place(titleAlpha(titleColor)).shadowed)
 
         if (trackTimeVisible()) {
             textPaint.textAlign = Paint.Align.CENTER
@@ -16631,17 +16683,23 @@ class WatchPreviewView @JvmOverloads constructor(
             availWidth: Float,
             lineHeight: Float,
             artistColor: Int,
-            titleColor: Int
+            titleColor: Int,
+            shadowed: Boolean
     ) {
         textPaint.textSize = plan.size
         fun runs(line: String, consumed: Int): List<TextRun> {
             val split = (artistChars - consumed).coerceIn(0, line.length)
-            return listOf(
+            val runs = listOf(
                     TextRun(line.take(split), artistColor, artistTypeface(bold = true),
                             artistTypographySpec.trackingEm),
                     TextRun(line.drop(split), titleColor, titleTypeface(bold = false),
                             titleTypographySpec.trackingEm))
                     .filter { it.text.isNotEmpty() }
+            // After the typefaces, which put the user's own shadow on the paint, or none.
+            if (shadowed) {
+                textPaint.setShadowLayer(CoverInk.SHADOW_BLUR_DP * previewDpScale, 0f, 0f, CoverInk.SHADOW)
+            }
+            return runs
         }
 
         if (plan.marquee) {

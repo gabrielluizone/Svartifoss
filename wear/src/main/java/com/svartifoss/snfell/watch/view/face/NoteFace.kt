@@ -217,10 +217,10 @@ private fun NoteLine(state: NowPlayingFaceState, screen: Dp, modifier: Modifier 
     // One sentence, one place on the glass: both spans are measured where the whole of it lies.
     val titlePlace = rememberCoverLine(state.titleHeld)
     val artistPlace = rememberCoverLine(state.artistHeld)
-    val titleColor = titlePlace.ink(noteTitleColor(state), CoverInk.Size.LARGE)
+    val titleColor = titlePlace.letters(noteTitleColor(state), CoverInk.Size.LARGE).color
     val titleSpec = state.titleTypography
     val artistSpec = state.artistTypography
-    val artistColor = artistPlace.ink(Color(state.artistColor), CoverInk.Size.LARGE)
+    val artistColor = artistPlace.letters(Color(state.artistColor), CoverInk.Size.LARGE).color
             .let { it.copy(alpha = it.alpha * artistSpec.alpha) }
     // This face is one sentence, so the artist cannot take ArtistLineText - it is a span, not a
     // line. Everything the spec carries that a span can express is applied here instead; only the

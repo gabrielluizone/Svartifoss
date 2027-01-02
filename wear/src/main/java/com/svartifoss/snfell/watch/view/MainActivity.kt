@@ -2773,7 +2773,7 @@ class MainActivity : WearCompanionWatchActivity(),
         if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) return base
         return when (screenFace) {
             !in composeFaces ->
-                CoverInk.of(base, playerGround().band(classicArea(binding.textArtist)), CoverInk.Size.SMALL)
+                CoverInk.letters(base, playerGround().band(classicArea(binding.textArtist)), CoverInk.Size.SMALL).ink
             // The line settles its own colour, where it lies.
             in CoverInk.LAYOUTS -> base
             else -> sampleBackdropBand(TextAreas.ARTIST)
@@ -2794,7 +2794,7 @@ class MainActivity : WearCompanionWatchActivity(),
         if (!titleAdaptiveContrast) return lifted
         if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) return lifted
         return when (screenFace) {
-            !in composeFaces -> CoverInk.of(lifted, playerGround().band(classicArea(binding.textTitle)))
+            !in composeFaces -> CoverInk.letters(lifted, playerGround().band(classicArea(binding.textTitle))).ink
             in CoverInk.LAYOUTS -> lifted
             // Large text: WCAG asks 3:1 of a title set this size, where the artist needs 4.5:1.
             else -> sampleBackdropBand(TextAreas.TITLE)
@@ -6270,7 +6270,7 @@ class MainActivity : WearCompanionWatchActivity(),
         val onCover = titleBackdropSpec.isNone && titleOutlineSpec.isNone
         val ground = playerGround()
         fun inkOf(line: TextView): Int = if (!onCover) Color.WHITE
-        else CoverInk.of(Color.WHITE, ground.band(classicArea(line)))
+        else CoverInk.letters(Color.WHITE, ground.band(classicArea(line))).ink
         classicInk = inkOf(binding.textTitle)
         classicTimeInk = inkOf(binding.textPlaybackTime)
         classicStatusInk = inkOf(binding.textArtist)
@@ -6282,6 +6282,18 @@ class MainActivity : WearCompanionWatchActivity(),
         }
         tintClassicSourceIcon()
         applyZoneInks()
+        applyClassicTextShadows()
+    }
+
+    /** The soft shadow that a line of the View faces needs over this cover, see [CoverInk.letters]. */
+    private fun holdClassicLine(line: TextView, held: Boolean) {
+        val shadowed = held && screenFace !in composeFaces &&
+                CoverInk.letters(line.currentTextColor, playerGround().band(classicArea(line))).shadowed
+        if (shadowed) {
+            line.setShadowLayer(CoverInk.SHADOW_BLUR_DP * resources.displayMetrics.density, 0f, 0f, CoverInk.SHADOW)
+        } else {
+            line.setShadowLayer(0f, 0f, 0f, 0)
+        }
     }
 
     /** Where the words of [line] are on the screen. Before they are laid out, the middle of it. */
@@ -7444,6 +7456,7 @@ class MainActivity : WearCompanionWatchActivity(),
      */
     /** Takes the shadow, stroke and backdrop down on both lines, for ambient - see the call site. */
     private fun clearClassicTextShadows() {
+        binding.textPlaybackTime.setShadowLayer(0f, 0f, 0f, 0)
         listOf(binding.textTitle, binding.textArtist).forEach { view ->
             view.setShadowLayer(0f, 0f, 0f, 0)
             view.strokeOutlineWidthFraction = 0f
@@ -7696,7 +7709,7 @@ class MainActivity : WearCompanionWatchActivity(),
             view.textBackdropColor = backdrops[view]?.let(::resolvedBackdropColor) ?: 0
             val color = resolvedShadowColor(shadow)
             if (color == null) {
-                view.setShadowLayer(0f, 0f, 0f, 0)
+                holdClassicLine(view, held = outline.isNone && backdrops[view]?.isNone != false)
             } else {
                 view.setShadowLayer(
                         (shadow.radiusDp * density).coerceAtLeast(MIN_SHADOW_LAYER_RADIUS_PX),
@@ -7717,6 +7730,7 @@ class MainActivity : WearCompanionWatchActivity(),
                         currentAccentColor.takeIf { it != 0 })
             }
         }
+        holdClassicLine(binding.textPlaybackTime, held = titleBackdropSpec.isNone && titleOutlineSpec.isNone)
     }
 
     /** Applies the resolved awake-clock colour + font to the Classic View clock and pushes the

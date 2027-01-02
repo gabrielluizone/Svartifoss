@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.FloatState
 import androidx.compose.runtime.MutableFloatState
 import androidx.compose.runtime.getValue
@@ -34,6 +35,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.wear.compose.material3.LocalTextStyle
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.common.CoverInk
@@ -337,8 +339,9 @@ private fun CurrentLine(
 ) {
     val place = rememberCoverLine()
     val quiet = place.ink(Color.White.copy(alpha = NEIGHBOUR_ALPHA), CoverInk.Size.FAINT)
+    val sung = place.letters(accent, CoverInk.Size.LARGE)
     val color by animateColorAsState(
-            targetValue = if (line == null) quiet else place.ink(accent, CoverInk.Size.LARGE),
+            targetValue = if (line == null) quiet else sung.color,
             animationSpec = tween(260),
             label = "verseCurrentColor")
 
@@ -346,38 +349,40 @@ private fun CurrentLine(
         // Word-by-word only when this track's lyric actually carries per-word timing (most do
         // not, even synced ones - see LyricLine.words). Ambient never reaches this composable at
         // all: VerseAmbient draws its own single line, so there is no ambient branch to guard here.
-        if (line != null && line.words.isNotEmpty()) {
-            KaraokeLyricLine(
-                    words = line.words,
-                    positionMs = positionMs,
-                    lineEndMs = lineEndMs,
-                    sungColor = color,
-                    upcomingColor = quiet,
-                    fontFamily = fontFamily,
-                    fontSize = FaceGeometry.Verse.CURRENT_SP.sp,
-                    maxLines = FaceGeometry.Verse.CURRENT_MAX_LINES,
-                    modifier = Modifier.fillMaxWidth().then(place.modifier))
-        } else {
-            Text(
-                    text = rememberLyricText(
-                            line?.let { it.text.ifBlank { INSTRUMENTAL_MARKER } }
-                                    ?: INSTRUMENTAL_MARKER),
-                    color = color,
-                    fontFamily = fontFamily,
-                    inlineContent = svartifossNoteContent(color),
-                    fontSize = FaceGeometry.Verse.CURRENT_SP.sp,
-                    lineHeight = FaceGeometry.Verse.CURRENT_LINE_HEIGHT_SP.sp,
-                    // Three. Two was chosen when the band stopped at 0.72 and the block was
-                    // centred on the screen, where a third row genuinely did collide with the
-                    // running head; the band now reaches lower and the block is centred within
-                    // it, so the row it needed is there. Deliberately not more: past three the
-                    // block is deep enough that the chord narrows faster than the extra row adds,
-                    // and the neighbours start being squeezed out of a face whose whole point is
-                    // showing three lines at once.
-                    maxLines = FaceGeometry.Verse.CURRENT_MAX_LINES,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth().then(place.modifier))
+        CompositionLocalProvider(LocalTextStyle provides LocalTextStyle.current.held(sung)) {
+            if (line != null && line.words.isNotEmpty()) {
+                KaraokeLyricLine(
+                        words = line.words,
+                        positionMs = positionMs,
+                        lineEndMs = lineEndMs,
+                        sungColor = color,
+                        upcomingColor = quiet,
+                        fontFamily = fontFamily,
+                        fontSize = FaceGeometry.Verse.CURRENT_SP.sp,
+                        maxLines = FaceGeometry.Verse.CURRENT_MAX_LINES,
+                        modifier = Modifier.fillMaxWidth().then(place.modifier))
+            } else {
+                Text(
+                        text = rememberLyricText(
+                                line?.let { it.text.ifBlank { INSTRUMENTAL_MARKER } }
+                                        ?: INSTRUMENTAL_MARKER),
+                        color = color,
+                        fontFamily = fontFamily,
+                        inlineContent = svartifossNoteContent(color),
+                        fontSize = FaceGeometry.Verse.CURRENT_SP.sp,
+                        lineHeight = FaceGeometry.Verse.CURRENT_LINE_HEIGHT_SP.sp,
+                        // Three. Two was chosen when the band stopped at 0.72 and the block was
+                        // centred on the screen, where a third row genuinely did collide with the
+                        // running head; the band now reaches lower and the block is centred within
+                        // it, so the row it needed is there. Deliberately not more: past three the
+                        // block is deep enough that the chord narrows faster than the extra row adds,
+                        // and the neighbours start being squeezed out of a face whose whole point is
+                        // showing three lines at once.
+                        maxLines = FaceGeometry.Verse.CURRENT_MAX_LINES,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.fillMaxWidth().then(place.modifier))
+            }
         }
 
         // It is a progress indicator, so it answers to the progress preferences like any other:

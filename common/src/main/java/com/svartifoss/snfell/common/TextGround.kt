@@ -67,7 +67,8 @@ object TextAreas {
     fun clockWhite(face: String, cover: () -> BackdropBand?): Int =
             if (SceneFaces.of(face) != null) Legibility.WHITE
             else CoverInk.of(Legibility.WHITE,
-                    cover()?.let { if (face == "depth") GroundVeil.under(DEPTH_VEIL, it) else it })
+                    cover()?.let { if (face == "depth") GroundVeil.under(DEPTH_VEIL, it) else it },
+                    CoverInk.Size.SMALL)
 
     /** What Depth lays over the top of its cover, where the clock is. */
     private const val DEPTH_VEIL = 0x3B000000
@@ -79,7 +80,7 @@ object TextAreas {
  * in it turns black, unless a fill of its own holds it.
  */
 data class RowGround(val band: BackdropBand? = null) {
-    private val pale: Boolean get() = band != null && !CoverInk.reads(Legibility.WHITE, band)
+    private val pale: Boolean get() = band != null && CoverInk.whiteIsLost(band)
 
     /** The row as [colors] has it, as it can be seen here. */
     fun row(colors: TransportColors): TransportColors = if (!pale) colors else colors.copy(

@@ -28,7 +28,10 @@ class CoverInkTest {
         for (ground in listOf(0f, .005f, .01f)) {
             val band = BackdropBand.uniform(ground)
             for (ink in artists + Legibility.WHITE + withAlpha(Legibility.WHITE, .9f)) {
-                CoverInk.Size.entries.forEach { assertEquals(ink, CoverInk.of(ink, band, it)) }
+                CoverInk.Size.entries.forEach {
+                    assertEquals(ink, CoverInk.of(ink, band, it))
+                    assertEquals(CoverInk.Letters(ink), CoverInk.letters(ink, band, it))
+                }
             }
         }
         assertEquals("nothing measured", artists[0], CoverInk.of(artists[0], null, small))
@@ -40,34 +43,58 @@ class CoverInkTest {
         for (ground in grounds) {
             val band = BackdropBand.uniform(ground)
             for (alpha in listOf(1f, .87f, .76f, .62f)) {
-                val title = CoverInk.of(withAlpha(Legibility.WHITE, alpha), band)
-                assertTrue("title at $alpha on $ground", seen(title, ground) >= Legibility.GLYPH - .1)
-                for (artist in artists) {
-                    val ink = CoverInk.of(withAlpha(artist, alpha), band, small)
-                    assertTrue("$artist at $alpha on $ground", seen(ink, ground) >= Legibility.GLYPH - .15)
+                for (size in listOf(CoverInk.Size.LARGE, small)) for (designed in artists + Legibility.WHITE) {
+                    val drawn = CoverInk.letters(withAlpha(designed, alpha), band, size)
+                    // The soft shadow is what the letters lie on where they have one.
+                    val under = if (drawn.shadowed) minOf(ground, .10f) else ground
+                    assertTrue("$designed at $alpha on $ground", seen(drawn.ink, under) >= Legibility.GLYPH - .15)
                 }
             }
         }
     }
 
     @Test
-    fun `the artist turns dark where the title beside it does`() {
+    fun `the artist is light or dark with the title beside it`() {
         for (ground in grounds) {
             val band = BackdropBand.uniform(ground)
-            val title = CoverInk.of(Legibility.WHITE, band)
+            val title = CoverInk.letters(Legibility.WHITE, band)
             for (artist in artists) {
-                val ink = CoverInk.of(artist, band, small)
-                assertEquals("$artist on $ground", title == Legibility.WHITE,
-                        Legibility.luminance(ink) > ground)
+                val name = CoverInk.letters(artist, band, small)
+                assertEquals("$artist on $ground", title.shadowed, name.shadowed)
+                assertEquals("$artist on $ground", title.ink == Legibility.WHITE,
+                        Legibility.luminance(name.ink) > if (name.shadowed) .10f else ground)
             }
         }
     }
 
     @Test
-    fun `an ink goes by most of what is behind it`() {
-        // Black dots on yellow, and a bright corner over a night sky.
+    fun `letters keep their light ink and get a shadow where a cover is pale and dark at once`() {
+        // A sun over dark hills, black dots on yellow, and a tone in the middle.
+        for (band in listOf(BackdropBand(.35f, .05f, .9f, .3f, .06f, .8f), BackdropBand(.6f, .01f, .8f, .75f, .2f, .8f),
+                BackdropBand.uniform(.35f))) {
+            assertEquals(CoverInk.Letters(Legibility.WHITE, shadowed = true), CoverInk.letters(Legibility.WHITE, band))
+            for (artist in artists) {
+                val name = CoverInk.letters(artist, band, small)
+                assertTrue("$artist", name.shadowed && Legibility.luminance(name.ink) >= .3)
+            }
+        }
+        // A bright corner over a night sky, and a few dark letters on a pale cover, ask for none.
+        assertEquals(CoverInk.Letters(Legibility.WHITE),
+                CoverInk.letters(Legibility.WHITE, BackdropBand(.1f, .01f, .9f, .03f, .01f, .08f)))
+        assertEquals(CoverInk.Letters(Legibility.BLACK),
+                CoverInk.letters(Legibility.WHITE, BackdropBand(.7f, .1f, .9f, .8f, .6f, .85f)))
+        // Letters that are dark by design read there as they are.
+        val dark = withAlpha(Legibility.BLACK, .87f)
+        assertEquals(CoverInk.Letters(dark), CoverInk.letters(dark, BackdropBand.uniform(.35f)))
+    }
+
+    @Test
+    fun `an icon goes by most of what is behind it`() {
         assertEquals(Legibility.BLACK, CoverInk.of(Legibility.WHITE, BackdropBand(.6f, .01f, .8f, .75f)))
         assertEquals(Legibility.WHITE, CoverInk.of(Legibility.WHITE, BackdropBand(.3f, .01f, .9f, .06f)))
+        // White holds out on a middle tone, where a large shape in it reads better than in black.
+        assertEquals(Legibility.WHITE, CoverInk.of(Legibility.WHITE, BackdropBand.uniform(.38f)))
+        assertEquals(Legibility.BLACK, CoverInk.of(Legibility.WHITE, BackdropBand.uniform(.42f)))
     }
 
     @Test
@@ -104,10 +131,10 @@ class CoverInkTest {
     fun `Split is measured on its panel with the cover in it`() {
         val green = 0xFF2F7A62.toInt()
         assertEquals(green, CoverInk.splitWash(green, showsCover = false))
-        fun title(cover: Int): Int = CoverInk.of(Legibility.WHITE, BackdropBand.uniform(
+        fun title(cover: Int) = CoverInk.letters(Legibility.WHITE, BackdropBand.uniform(
                 Legibility.luminance(Legibility.composite(CoverInk.splitWash(green, true), cover)).toFloat()))
-        assertEquals("a dark cover", Legibility.WHITE, title(0xFF101010.toInt()))
-        assertEquals("a white one shines through", Legibility.BLACK, title(Legibility.WHITE))
+        assertEquals("a dark cover", CoverInk.Letters(Legibility.WHITE), title(0xFF101010.toInt()))
+        assertTrue("a white one shines through", title(Legibility.WHITE).shadowed)
     }
 
     @Test
