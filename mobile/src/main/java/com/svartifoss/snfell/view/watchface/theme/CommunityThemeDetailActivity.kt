@@ -756,6 +756,7 @@ class CommunityThemeDetailActivity : SvtfsActivity() {
         themeActionButton.strokeWidth = resources.displayMetrics.density.coerceAtLeast(1f).toInt()
         themeActionButton.strokeColor = ColorStateList.valueOf(
                 if (removing) destructiveOutline else accentOutlineOnBackground)
+        ExpressiveParts.noOutline(themeActionButton)
         themeActionButton.setTextColor(if (removing) destructiveContent else onAccent)
         themeActionButton.iconTint = ColorStateList.valueOf(
                 if (removing) destructiveContent else onAccent)

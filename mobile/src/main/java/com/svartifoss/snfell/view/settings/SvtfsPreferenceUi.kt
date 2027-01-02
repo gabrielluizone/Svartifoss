@@ -93,7 +93,7 @@ internal fun showSvtfsColorPickerDialog(
     val previewSwatch = View(ctx).apply {
         background = GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
-            cornerRadius = dp * 8f
+            cornerRadius = ctx.resources.getDimension(R.dimen.color_sample_corner)
             setColor(initialColor)
         }
         layoutParams = LinearLayout.LayoutParams(

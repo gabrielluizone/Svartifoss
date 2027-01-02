@@ -842,6 +842,7 @@ class OnlineThemesActivity : SvtfsActivity() {
         retryButton.backgroundTintList = ColorStateList.valueOf(accent)
         retryButton.strokeWidth = resources.displayMetrics.density.coerceAtLeast(1f).toInt()
         retryButton.strokeColor = ColorStateList.valueOf(accentIconOnBackground)
+        ExpressiveParts.noOutline(retryButton)
         retryButton.iconTint = ColorStateList.valueOf(onAccent)
         retryButton.setTextColor(onAccent)
         stateClearButton.setTextColor(accentTextOnBackground)

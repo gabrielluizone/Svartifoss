@@ -42,6 +42,12 @@
     <dimen name="search_result_side">16dp</dimen>
     <dimen name="badge_corner">20dp</dimen>
     <dimen name="picture_ground_corner">16dp</dimen>
+    <dimen name="chosen_picture_corner">20dp</dimen>
+    <dimen name="chosen_icon_corner">18dp</dimen>
+    <dimen name="chosen_row_corner">20dp</dimen>
+    <dimen name="chosen_option_corner">20dp</dimen>
+    <dimen name="color_sample_corner">16dp</dimen>
+    <dimen name="queue_window_corner">28dp</dimen>
     <dimen name="group_rule">2dp</dimen>
     <dimen name="group_rule_side">0dp</dimen>
 

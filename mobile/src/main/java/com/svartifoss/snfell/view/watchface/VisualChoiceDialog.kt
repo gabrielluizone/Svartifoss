@@ -82,7 +82,6 @@ internal object VisualChoiceDialog {
 
     /** What a grid cell's margins and padding take from its width; see item_visual_choice. */
     private const val CELL_SPACING_DP = 12
-    private const val CELL_CORNER_DP = 12f
     private const val HIGHLIGHT_FILL_ALPHA = 0x1F
 
     /** Tells a cell only the highlight moved, so its picture is left alone. */
@@ -297,7 +296,7 @@ internal object VisualChoiceDialog {
         }
 
         private fun cellBackground(isHighlighted: Boolean): Drawable {
-            val corner = CELL_CORNER_DP * density
+            val corner = context.resources.getDimension(R.dimen.chosen_picture_corner)
             val mask = GradientDrawable().apply {
                 cornerRadius = corner
                 setColor(Color.WHITE)
@@ -313,7 +312,7 @@ internal object VisualChoiceDialog {
 
         private fun placeholder(): Drawable = GradientDrawable().apply {
             if (element.isDisc) shape = GradientDrawable.OVAL
-            else cornerRadius = CELL_CORNER_DP * density
+            else cornerRadius = context.resources.getDimension(R.dimen.chosen_picture_corner)
             setColor(ContextCompat.getColor(context, R.color.svtfs_divider))
         }
 

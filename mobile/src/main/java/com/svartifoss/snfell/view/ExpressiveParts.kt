@@ -2,6 +2,8 @@ package com.svartifoss.snfell.view
 
 import android.content.Context
 import android.content.res.ColorStateList
+import android.graphics.drawable.Drawable
+import android.graphics.drawable.GradientDrawable
 import androidx.core.content.ContextCompat
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
@@ -61,6 +63,18 @@ internal object ExpressiveParts {
         button.setTextColor(ink)
         button.iconTint = ink
     }
+
+    /** A filled button that has an outline in the first design. */
+    fun noOutline(button: MaterialButton) {
+        if (PhoneTheme.isExpressive(button.context)) button.strokeWidth = 0
+    }
+
+    /** What lies behind the chosen one of a window's rows, or null in the first design. */
+    fun chosenRow(context: Context): Drawable? = if (!PhoneTheme.isExpressive(context)) null else
+        GradientDrawable().apply {
+            cornerRadius = context.resources.getDimension(R.dimen.chosen_row_corner)
+            setColor(ContextCompat.getColor(context, R.color.svtfs_tonal))
+        }
 
     private fun list(context: Context, color: Int) = ColorStateList.valueOf(ContextCompat.getColor(context, color))
 

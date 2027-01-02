@@ -93,7 +93,7 @@ import java.util.concurrent.TimeUnit
  */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(sdk = [35], application = WholeAppScreenshotTest.GraphApplication::class, qualifiers = "w393dp-h1500dp-xhdpi")
+@Config(sdk = [33], application = WholeAppScreenshotTest.GraphApplication::class, qualifiers = "w393dp-h1500dp-xhdpi")
 class WholeAppScreenshotTest {
 
     private val context: Context get() = ApplicationProvider.getApplicationContext()
@@ -292,6 +292,11 @@ class WholeAppScreenshotTest {
     }
 
     private fun eachDesign(variant: String, draw: () -> Unit) {
+        Runtime.getRuntime().addShutdownHook(Thread {
+            File(OUTPUT, "last_moment_$variant.txt").writeText(Thread.getAllStackTraces().entries.joinToString("\n\n") {
+                "${it.key.name}\n  " + it.value.take(40).joinToString("\n  ")
+            })
+        })
         val designs = System.getenv("SVTFS_DESIGNS").orEmpty().split(',').filter { it.isNotBlank() }
         assumeTrue("Only when asked for", designs.isNotEmpty())
         val asked = System.getenv("SVTFS_VARIANTS").orEmpty().split(',').filter { it.isNotBlank() }

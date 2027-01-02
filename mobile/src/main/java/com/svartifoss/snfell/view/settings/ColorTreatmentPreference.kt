@@ -34,6 +34,7 @@ import com.svartifoss.snfell.common.ColorModifier
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.SurfaceColorTreatment
 import com.svartifoss.snfell.common.SurfacePaletteResolver
+import com.svartifoss.snfell.view.ExpressiveParts
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.NEUTRAL_WATCH_ACCENT
 import kotlin.math.roundToInt
@@ -372,7 +373,7 @@ class ColorTreatmentPreference @JvmOverloads constructor(
                     check.imageTintList = ColorStateList.valueOf(accent)
 
                     itemView.background = if (selected) {
-                        GradientDrawable().apply {
+                        ExpressiveParts.chosenRow(context) ?: GradientDrawable().apply {
                             cornerRadius = 16 * density
                             setColor(ColorUtils.setAlphaComponent(accent, 0x24))
                             setStroke((1.5f * density).roundToInt(),

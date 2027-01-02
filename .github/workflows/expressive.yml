@@ -228,7 +228,7 @@ jobs:
           "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
           cp .github/ci/google-services.placeholder.json mobile/google-services.json
           mkdir -p build/screenshots
-          ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --tests '*WholeAppScreenshotTest' --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log
+          ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --tests '*WholeAppScreenshotTest' --continue --stacktrace --info 2>&1 | tee build/screenshots/gradle.log
       - name: Publish the pictures
         if: always()
         shell: bash

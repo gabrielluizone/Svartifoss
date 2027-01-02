@@ -197,7 +197,7 @@ class PlaybackQueueActivity : SvtfsActivity() {
         shown.applySvtfsDialogStyling()
         shown.window?.setBackgroundDrawable(GradientDrawable().apply {
             setColor(Color.BLACK)
-            cornerRadius = DIALOG_CORNER_DP * resources.displayMetrics.density
+            cornerRadius = resources.getDimension(R.dimen.queue_window_corner)
         })
     }
 
@@ -412,7 +412,7 @@ class PlaybackQueueActivity : SvtfsActivity() {
         val colour = coverColor ?: accent
         return GradientDrawable().apply {
             shape = GradientDrawable.RECTANGLE
-            cornerRadius = DIALOG_CORNER_DP * density
+            cornerRadius = resources.getDimension(R.dimen.queue_window_corner)
             gradientType = GradientDrawable.RADIAL_GRADIENT
             setGradientCenter(GLOW_CENTER_X, GLOW_CENTER_Y)
             gradientRadius = GLOW_RADIUS_DP * density
@@ -906,9 +906,6 @@ class PlaybackQueueActivity : SvtfsActivity() {
         /** Alpha above which an icon pixel counts as ink rather than anti-aliasing spill. */
         const val VISIBLE_ALPHA = 12
         const val CONTROL_GAP_DP = 4
-
-        /** dialog_bg_svtfs's corner, so the glow is cut where the dialog is. */
-        const val DIALOG_CORNER_DP = 12
         const val GLOW_CENTER_X = 0.92f
         const val GLOW_CENTER_Y = 0f
         const val GLOW_RADIUS_DP = 260

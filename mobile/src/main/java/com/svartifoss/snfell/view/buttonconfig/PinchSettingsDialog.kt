@@ -35,6 +35,7 @@ import com.svartifoss.snfell.common.PinchPreferences
 import com.svartifoss.snfell.common.PinchScope
 import com.svartifoss.snfell.databinding.ItemPinchSliderBinding
 import com.svartifoss.snfell.databinding.PopupPinchSettingsBinding
+import com.svartifoss.snfell.view.ExpressiveParts
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.styleAsBetaBadge
 import com.svartifoss.snfell.view.settings.svtfsRuntimeAccent
@@ -260,6 +261,7 @@ class PinchSettingsDialog : DialogFragment() {
         button(binding.advancedButton)
         button(binding.saveButton, filled = true)
         button(binding.cancelButton)
+        listOf(binding.testButton, binding.calibrateButton, binding.advancedButton).forEach(ExpressiveParts::tonal)
         binding.cancelButton.setTextColor(secondary)
         listOf(binding.nativeMode, binding.experimentalMode, binding.combinedMode,
                 binding.scopePlayer, binding.scopeScreen, binding.scopeAlways,
@@ -269,7 +271,7 @@ class PinchSettingsDialog : DialogFragment() {
             radio.buttonTintList = ColorStateList(arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
                     intArrayOf(readable, secondary))
             radio.background = GradientDrawable().apply {
-                cornerRadius = 12 * resources.displayMetrics.density
+                cornerRadius = resources.getDimension(R.dimen.chosen_option_corner)
                 setColor(if (radio.isChecked) androidx.core.graphics.ColorUtils.setAlphaComponent(accent, 20) else Color.TRANSPARENT)
             }
         }

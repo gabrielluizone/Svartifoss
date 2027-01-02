@@ -289,6 +289,7 @@ internal class ThemeCompareDialog(
         applyButton.backgroundTintList = ColorStateList.valueOf(if (theme.applied) surface else accent)
         applyButton.strokeWidth = if (theme.applied) dp(1) else 0
         applyButton.strokeColor = ColorStateList.valueOf(activity.getColor(R.color.svtfs_divider))
+        if (theme.applied) ExpressiveParts.tonal(applyButton)
     }
 
     /** As in the details of a community theme: the screen in front is filled with the accent. */

@@ -52,6 +52,13 @@
     <dimen name="badge_corner">10dp</dimen>
     <dimen name="picture_ground_corner">16dp</dimen>
     <!-- The line between the rows of a card that is a list. -->
+    <!-- What is chosen in a window of pictures, of icons, of rows and of colours. -->
+    <dimen name="chosen_picture_corner">12dp</dimen>
+    <dimen name="chosen_icon_corner">14dp</dimen>
+    <dimen name="chosen_row_corner">16dp</dimen>
+    <dimen name="chosen_option_corner">12dp</dimen>
+    <dimen name="color_sample_corner">8dp</dimen>
+    <dimen name="queue_window_corner">12dp</dimen>
     <dimen name="group_rule">1dp</dimen>
     <dimen name="group_rule_side">16dp</dimen>
     <dimen name="watch_stage_top">4dp</dimen>

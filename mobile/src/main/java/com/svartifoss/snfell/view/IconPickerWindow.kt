@@ -272,7 +272,7 @@ internal class IconPickerWindow(
     /** The mark of what is chosen, for a colour and for an icon. */
     private fun ring(chosen: Boolean, oval: Boolean): Drawable? = if (!chosen) null else
         GradientDrawable().apply {
-            if (oval) shape = GradientDrawable.OVAL else cornerRadius = 14f * density
+            if (oval) shape = GradientDrawable.OVAL else cornerRadius = activity.resources.getDimension(R.dimen.chosen_icon_corner)
             setColor(ColorUtils.setAlphaComponent(accentInk, 0x1F))
             setStroke((2 * density).toInt(), accentInk)
         }
