@@ -1,0 +1,9 @@
+/sdcard/landscape.mp4: 1 file pulled, 0 skipped. 48.6 MB/s (7700713 bytes in 0.151s)
+/sdcard/no_animations.mp4: 1 file pulled, 0 skipped. 78.9 MB/s (278701 bytes in 0.003s)
+/sdcard/turn.mp4: 1 file pulled, 0 skipped. 50.4 MB/s (3401711 bytes in 0.064s)
+restarting adbd as root
+/sdcard/preview.mp4: 1 file pulled, 0 skipped. 44.4 MB/s (3398719 bytes in 0.073s)
+landscape icon None
+no_animations icon (270, 959)
+turn icon (463, 803)
+preview icon (463, 803)

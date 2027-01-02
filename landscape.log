@@ -1,0 +1,13 @@
+--------- beginning of system
+01-02 05:39:15.613 W/ActivityTaskManager(  548): callingPackage for (uid=2000, pid=4944) has no WPC
+01-02 05:39:15.660 I/ActivityTaskManager(  548): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 05:39:21.407 I/ActivityTaskManager(  548): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+--------- beginning of main
+01-02 05:39:21.628 W/OpenGLRenderer( 4948): Unknown dataspace 0
+01-02 05:39:21.676 I/Choreographer( 4948): Skipped 235 frames!  The application may be doing too much work on its main thread.
+01-02 05:39:21.788 W/OpenGLRenderer( 4948): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 05:39:21.898 W/ActivityTaskManager(  548): Activity top resumed state loss timeout for ActivityRecord{182778 u0 com.svartifoss.snfell/.view.mainactivity.MainActivity t8}
+01-02 05:39:21.898 W/ActivityTaskManager(  548): Activity pause timeout for ActivityRecord{182778 u0 com.svartifoss.snfell/.view.mainactivity.MainActivity t8}
+01-02 05:39:22.195 I/OpenGLRenderer( 4948): Davey! duration=4428ms; Flags=1, FrameTimelineVsyncId=11946, IntendedVsync=73674671558, Vsync=77591338068, InputEventId=0, HandleInputStart=77615433268, AnimationStart=77615439099, PerformTraversalsStart=77615557439, DrawStart=77954448526, FrameDeadline=73691338224, FrameInterval=77604447420, FrameStartTime=16666666, SyncQueued=77955193455, SyncStart=77955395250, IssueDrawCommandsStart=77961394679, SwapBuffers=77966024994, FrameCompleted=78103511755, DequeueBufferDuration=4729, QueueBufferDuration=257149, GpuCompleted=78103511755, SwapBuffersCompleted=78082232391, DisplayPresentTime=0, CommandSubmissionCompleted=77966024994, 
+01-02 05:39:22.906 I/ActivityTaskManager(  548): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity for user 0: +7s291ms
+01-02 05:39:54.095 I/Choreographer( 4948): Skipped 36 frames!  The application may be doing too much work on its main thread.
