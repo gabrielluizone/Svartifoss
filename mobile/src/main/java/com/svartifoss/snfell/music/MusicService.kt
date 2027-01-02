@@ -57,6 +57,7 @@ import com.svartifoss.snfell.actions.OpenPlaylistAction
 import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.actions.playback.LikeAction
 import com.svartifoss.snfell.actions.playback.likeStateOf
+import com.svartifoss.snfell.actions.playback.likedByWording
 import com.svartifoss.snfell.proto.LikeState
 import com.svartifoss.snfell.actions.playback.RepeatAction
 import com.svartifoss.snfell.actions.playback.ShuffleAction
@@ -1968,17 +1969,15 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
     }
 
     /**
-     * Whether the player offers a like and what it says about this track.
-     *
-     * The notification is read before the session's button: its label is written for people, while
-     * a session's can be a name from the app's code (SoundCloud's says the opposite).
+     * Whether the player offers a like and what it says about this track, from the labels of its
+     * notification and of its session (see [likedByWording]).
      */
     private fun likeStateFor(controller: MediaController): LikeState {
         val state = controller.playbackState
         val onSession = state?.let(LikeAction::findLikeCustomAction) != null
         val inNotification = MediaNotificationActions.likedStateForSession(
                 controller.packageName, controller.sessionToken, controller.isOnlySessionOfItsPackage())
-        val worded = inNotification ?: state?.let(LikeAction::isCurrentlyLiked)
+        val worded = likedByWording(inNotification, state?.let(LikeAction::isCurrentlyLiked))
         if (onSession || inNotification != null) {
             val apps = getSharedPreferences(LIKE_WORDING_PREFS, MODE_PRIVATE)
             var changesWording = apps.getBoolean(controller.packageName, false)

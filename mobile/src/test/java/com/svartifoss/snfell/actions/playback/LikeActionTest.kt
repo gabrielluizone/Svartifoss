@@ -22,6 +22,21 @@ class LikeActionTest {
         assertFalse(isCodeName("Like"))
     }
 
+    /** YouTube Music's notification says "Like" under a track that its session calls liked. */
+    @Test
+    fun oneButtonSayingUndoIsEnough() {
+        assertTrue(likedByWording(notification = false, session = true) == true)
+        assertTrue(likedByWording(notification = true, session = false) == true)
+        assertTrue(likedByWording(notification = false, session = false) == false)
+    }
+
+    @Test
+    fun aButtonThatCannotBeReadSaysNothing() {
+        assertTrue(likedByWording(notification = false, session = null) == false)
+        assertTrue(likedByWording(notification = null, session = true) == true)
+        assertTrue(likedByWording(notification = null, session = null) == null)
+    }
+
     @Test
     fun aStateIsOnlyClaimedWhenTheAppSaysItBothWays() {
         assertTrue(likeStateOf(false, null, true) == LikeState.LIKE_UNAVAILABLE)

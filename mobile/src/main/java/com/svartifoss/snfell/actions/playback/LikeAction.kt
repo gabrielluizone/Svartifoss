@@ -47,6 +47,16 @@ internal fun isCodeName(name: CharSequence?): Boolean =
 private val CAMEL_CASE = Regex("[a-z][A-Z]")
 
 /**
+ * What a player's two buttons for the same like say together, each null when it cannot be read.
+ *
+ * "Undo like" is only ever written for a liked track, while "Like" is also written by a button whose
+ * label never changes: YouTube Music's notification says "Like" under a track whose session says
+ * "Undo like". So one of them saying "undo" settles it.
+ */
+internal fun likedByWording(notification: Boolean?, session: Boolean?): Boolean? =
+        if (notification == true || session == true) true else notification ?: session
+
+/**
  * What the watch may say about the like of a track.
  *
  * [liked] is how the button reads now, or null when there is no reading. "Like" on a button is only
