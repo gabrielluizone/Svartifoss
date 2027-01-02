@@ -67,7 +67,7 @@
             android:layout_marginStart="20dp"
             android:layout_marginTop="18dp"
             android:layout_marginEnd="20dp"
-            android:background="@drawable/dialog_bg_svtfs"
+            android:background="@drawable/tip_card"
             android:fontFamily="@font/google_sans"
             android:lineSpacingMultiplier="1.15"
             android:padding="16dp"

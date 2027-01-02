@@ -39,7 +39,7 @@
             android:maxLines="1"
             android:text="@string/online_themes_title"
             android:textColor="@color/svtfs_on_surface"
-            android:textSize="20sp"
+            android:textSize="@dimen/screen_title"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/community_gallery_submissions"
@@ -85,7 +85,7 @@
 
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/community_gallery_search_box"
-            style="@style/Widget.MaterialComponents.TextInputLayout.FilledBox.Dense"
+            style="@style/SvtfsSearchBox"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginStart="16dp"
@@ -93,10 +93,10 @@
             android:layout_marginEnd="16dp"
             android:layout_marginBottom="8dp"
             app:boxBackgroundColor="@color/svtfs_surface"
-            app:boxCornerRadiusBottomEnd="12dp"
-            app:boxCornerRadiusBottomStart="12dp"
-            app:boxCornerRadiusTopEnd="12dp"
-            app:boxCornerRadiusTopStart="12dp"
+            app:boxCornerRadiusBottomEnd="@dimen/search_corner"
+            app:boxCornerRadiusBottomStart="@dimen/search_corner"
+            app:boxCornerRadiusTopEnd="@dimen/search_corner"
+            app:boxCornerRadiusTopStart="@dimen/search_corner"
             app:boxStrokeWidth="0dp"
             app:boxStrokeWidthFocused="0dp"
             app:endIconMode="clear_text"
@@ -316,7 +316,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/community_gallery_state_clear"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
+                style="@style/SvtfsTextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
                 android:layout_marginTop="12dp"

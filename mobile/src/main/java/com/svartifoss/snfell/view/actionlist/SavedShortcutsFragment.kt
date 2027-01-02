@@ -61,6 +61,7 @@ import com.svartifoss.snfell.music.ShortcutCovers
 import com.svartifoss.snfell.music.StreamingService
 import com.svartifoss.snfell.music.StreamingShortcutLinks
 import com.svartifoss.snfell.music.StreamingShortcutRoutes
+import com.svartifoss.snfell.view.RowBlocks
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.lookup.OnlineLookup
@@ -137,7 +138,9 @@ class SavedShortcutsFragment : Fragment(R.layout.fragment_saved_shortcuts),
         recycler.adapter = dragDropManager.createWrappedAdapter(listAdapter)
         recycler.itemAnimator = DraggableItemAnimator()
         recycler.layoutManager = LinearLayoutManager(requireContext())
-        recycler.addItemDecoration(DividerItemDecoration(requireContext(), DividerItemDecoration.VERTICAL))
+        if (!RowBlocks.group(recycler)) {
+            recycler.addItemDecoration(DividerItemDecoration(requireContext(), DividerItemDecoration.VERTICAL))
+        }
         dragDropManager.attachRecyclerView(recycler)
 
         val accent = SvtfsAccent.resolve(requireContext())

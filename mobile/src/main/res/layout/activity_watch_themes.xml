@@ -43,7 +43,7 @@
             android:maxLines="1"
             android:text="@string/watch_themes_title"
             android:textColor="@color/svtfs_on_surface"
-            android:textSize="20sp"
+            android:textSize="@dimen/screen_title"
             android:textStyle="bold"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintEnd_toStartOf="@id/button_themes_view"

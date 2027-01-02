@@ -28,10 +28,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:cardBackgroundColor="@color/svtfs_surface"
-        app:cardCornerRadius="12dp"
+        app:cardCornerRadius="@dimen/card_corner"
         app:cardElevation="0dp"
         app:strokeColor="@color/svtfs_divider"
-        app:strokeWidth="1dp">
+        app:strokeWidth="@dimen/card_stroke">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -44,15 +44,10 @@
 
             <TextView
                 android:id="@+id/player_editor_face_heading"
+                style="@style/SvtfsGroupHeading"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/google_sans"
-                android:includeFontPadding="false"
-                android:text="@string/category_screen_face"
-                android:textAllCaps="true"
-                android:textColor="@color/svtfs_accent"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:text="@string/category_screen_face" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/player_editor_face_button"
@@ -97,10 +92,10 @@
         android:layout_marginTop="10dp"
         android:visibility="gone"
         app:cardBackgroundColor="@color/svtfs_surface"
-        app:cardCornerRadius="12dp"
+        app:cardCornerRadius="@dimen/card_corner"
         app:cardElevation="0dp"
         app:strokeColor="@color/svtfs_divider"
-        app:strokeWidth="1dp"
+        app:strokeWidth="@dimen/card_stroke"
         tools:visibility="visible">
 
         <LinearLayout
@@ -112,17 +107,12 @@
 
             <TextView
                 android:id="@+id/player_editor_details_heading"
+                style="@style/SvtfsGroupHeading"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginStart="12dp"
                 android:layout_marginEnd="12dp"
-                android:fontFamily="@font/google_sans"
-                android:includeFontPadding="false"
-                android:text="@string/category_wf_metadata"
-                android:textAllCaps="true"
-                android:textColor="@color/svtfs_accent"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:text="@string/category_wf_metadata" />
 
             <com.google.android.material.chip.ChipGroup
                 android:id="@+id/player_editor_detail_chips"
@@ -151,10 +141,10 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         app:cardBackgroundColor="@color/svtfs_surface"
-        app:cardCornerRadius="12dp"
+        app:cardCornerRadius="@dimen/card_corner"
         app:cardElevation="0dp"
         app:strokeColor="@color/svtfs_divider"
-        app:strokeWidth="1dp">
+        app:strokeWidth="@dimen/card_stroke">
 
         <LinearLayout
             android:layout_width="match_parent"

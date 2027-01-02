@@ -69,7 +69,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/message_secondary"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/SvtfsTextButton"
             android:layout_width="match_parent"
             android:layout_height="52dp"
             android:fontFamily="@font/google_sans"

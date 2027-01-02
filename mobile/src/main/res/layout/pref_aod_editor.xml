@@ -29,10 +29,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:cardBackgroundColor="@color/svtfs_surface"
-        app:cardCornerRadius="12dp"
+        app:cardCornerRadius="@dimen/card_corner"
         app:cardElevation="0dp"
         app:strokeColor="@color/svtfs_divider"
-        app:strokeWidth="1dp">
+        app:strokeWidth="@dimen/card_stroke">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -45,15 +45,10 @@
 
             <TextView
                 android:id="@+id/aod_editor_style_heading"
+                style="@style/SvtfsGroupHeading"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/google_sans"
-                android:includeFontPadding="false"
-                android:text="@string/category_wear_aod"
-                android:textAllCaps="true"
-                android:textColor="@color/svtfs_accent"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:text="@string/category_wear_aod" />
 
             <!-- The style names itself, so this row carries the value alone: the heading above
                  already says which screen is being chosen for. -->
@@ -138,10 +133,10 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         app:cardBackgroundColor="@color/svtfs_surface"
-        app:cardCornerRadius="12dp"
+        app:cardCornerRadius="@dimen/card_corner"
         app:cardElevation="0dp"
         app:strokeColor="@color/svtfs_divider"
-        app:strokeWidth="1dp">
+        app:strokeWidth="@dimen/card_stroke">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -154,15 +149,10 @@
 
             <TextView
                 android:id="@+id/aod_editor_elements_heading"
+                style="@style/SvtfsGroupHeading"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/google_sans"
-                android:includeFontPadding="false"
-                android:text="@string/player_section_on_screen"
-                android:textAllCaps="true"
-                android:textColor="@color/svtfs_accent"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:text="@string/player_section_on_screen" />
 
             <!-- One chip per element this ambient style can draw, built from AodEditorModel. -->
             <com.google.android.material.chip.ChipGroup
@@ -194,10 +184,10 @@
         android:layout_marginTop="10dp"
         android:visibility="gone"
         app:cardBackgroundColor="@color/svtfs_surface"
-        app:cardCornerRadius="12dp"
+        app:cardCornerRadius="@dimen/card_corner"
         app:cardElevation="0dp"
         app:strokeColor="@color/svtfs_divider"
-        app:strokeWidth="1dp"
+        app:strokeWidth="@dimen/card_stroke"
         tools:visibility="visible">
 
         <LinearLayout
@@ -211,15 +201,10 @@
 
             <TextView
                 android:id="@+id/aod_editor_artwork_heading"
+                style="@style/SvtfsGroupHeading"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/google_sans"
-                android:includeFontPadding="false"
-                android:text="@string/aod_section_artwork"
-                android:textAllCaps="true"
-                android:textColor="@color/svtfs_accent"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:text="@string/aod_section_artwork" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/aod_editor_art_treatment_button"

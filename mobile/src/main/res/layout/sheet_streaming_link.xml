@@ -61,7 +61,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/sheet_link_layout"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                style="@style/SvtfsTextField"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
@@ -86,7 +86,7 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/sheet_paste"
-                style="@style/Widget.MaterialComponents.Button.TextButton"
+                style="@style/SvtfsTextButton"
                 android:layout_width="wrap_content"
                 android:layout_height="56dp"
                 android:layout_marginStart="4dp"
@@ -126,7 +126,7 @@
 
             <com.google.android.material.textfield.TextInputLayout
                 android:id="@+id/sheet_name_layout"
-                style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
+                style="@style/SvtfsTextField"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"

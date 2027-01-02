@@ -73,7 +73,7 @@ class WhatsNewActivity : SvtfsActivity() {
     private fun inflateNotes(container: LinearLayout, wash: ColorStateList, ink: ColorStateList) {
         val inflater = LayoutInflater.from(this)
         val density = resources.displayMetrics.density
-        val divider = ContextCompat.getColor(this, R.color.svtfs_divider)
+        val divider = ContextCompat.getColor(this, R.color.svtfs_rule)
 
         WhatsNewPrompt.items(this).forEachIndexed { index, item ->
             if (index > 0) {

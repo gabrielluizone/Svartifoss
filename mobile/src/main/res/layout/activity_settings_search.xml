@@ -10,6 +10,7 @@
     android:paddingEnd="16dp">
 
     <LinearLayout
+        style="@style/SvtfsSearchBar"
         android:layout_width="match_parent"
         android:layout_height="56dp"
         android:gravity="center_vertical"

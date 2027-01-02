@@ -13,7 +13,7 @@
         android:layout_height="?attr/actionBarSize"
         android:background="?attr/svtfsPageBackground"
         app:titleTextColor="@color/svtfs_on_surface"
-        app:titleTextAppearance="@style/SvtfsToolbarTitle" />
+        app:titleTextAppearance="@style/SvtfsToolbarTitle.Screen" />
 
     <FrameLayout
         android:id="@+id/credits_list"

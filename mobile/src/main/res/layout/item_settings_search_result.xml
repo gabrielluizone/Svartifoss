@@ -5,9 +5,9 @@
     android:layout_height="wrap_content"
     android:background="?attr/selectableItemBackground"
     android:orientation="vertical"
-    android:paddingStart="8dp"
+    android:paddingStart="@dimen/search_result_side"
     android:paddingTop="14dp"
-    android:paddingEnd="8dp"
+    android:paddingEnd="@dimen/search_result_side"
     android:paddingBottom="14dp">
 
     <TextView

@@ -13,15 +13,11 @@
     android:orientation="vertical">
 
     <TextView
+        style="@style/SvtfsCaption"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="20dp"
         android:text="@string/drawer_support_heading"
-        android:textSize="11sp"
-        android:letterSpacing="0.08"
-        android:textAllCaps="true"
-        android:textColor="@color/svtfs_accent"
-        android:fontFamily="@font/google_sans"
         android:textStyle="bold" />
 
     <TextView

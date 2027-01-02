@@ -109,7 +109,7 @@
 
         <SeekBar
             android:id="@+id/queue_window_seek"
-            style="@style/Widget.AppCompat.SeekBar"
+            style="@style/SvtfsSeekBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="14dp"

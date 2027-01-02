@@ -28,6 +28,11 @@
     <color name="svtfs_fab">@color/m3_sys_color_dynamic_light_primary</color>
     <color name="svtfs_on_fab">@color/m3_sys_color_dynamic_light_on_primary</color>
     <color name="svtfs_tab_rest">@color/m3_sys_color_dynamic_light_surface_container_highest</color>
+    <color name="svtfs_quiet_button">@color/m3_sys_color_dynamic_light_secondary_container</color>
+
+    <!-- A card that is a list, in a window: what shows between two rows is the window. -->
+    <color name="svtfs_group">@color/m3_sys_color_dynamic_light_surface_bright</color>
+    <color name="svtfs_group_rule">@color/m3_sys_color_dynamic_light_surface_container_high</color>
 
     <!-- What the watch stands on, on the Watch tab. -->
     <color name="svtfs_stage">@color/m3_sys_color_dynamic_light_primary_container</color>

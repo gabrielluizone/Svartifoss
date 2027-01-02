@@ -1297,8 +1297,9 @@ class WatchThemesActivity : SvtfsActivity() {
                 // height and the same room for its name as the others. A screen reader hears it in
                 // the description.
                 card.strokeColor = if (applied) accentColor else getColor(R.color.svtfs_divider)
-                card.strokeWidth = (resources.displayMetrics.density *
-                        if (applied) APPLIED_OUTLINE_DP else OUTLINE_DP).roundToInt().coerceAtLeast(1)
+                card.strokeWidth = if (applied) {
+                    (resources.displayMetrics.density * APPLIED_OUTLINE_DP).roundToInt().coerceAtLeast(1)
+                } else resources.getDimensionPixelSize(R.dimen.card_stroke)
                 card.isSelected = applied
                 card.contentDescription = if (applied) {
                     getString(R.string.watch_theme_row_description_applied, display, description)
@@ -1351,7 +1352,6 @@ class WatchThemesActivity : SvtfsActivity() {
         /** From this text size, or under this width, two buttons side by side cut their words. */
         const val LARGE_TEXT = 1.3f
         const val SIDE_BY_SIDE_DP = 340
-        const val OUTLINE_DP = 1
         const val APPLIED_OUTLINE_DP = 2
         const val MENU_CUSTOMIZE = 1
         const val MENU_RENAME = 2

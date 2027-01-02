@@ -118,18 +118,13 @@
 
             <TextView
                 android:id="@+id/look_areas_title"
+                style="@style/SvtfsGroupHeading"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:layout_marginBottom="4dp"
                 android:accessibilityHeading="true"
-                android:fontFamily="@font/google_sans"
-                android:includeFontPadding="false"
-                android:text="@string/look_change_title"
-                android:textAllCaps="true"
-                android:textColor="@color/svtfs_accent"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:text="@string/look_change_title" />
 
             <LinearLayout
                 android:id="@+id/look_areas"
@@ -172,7 +167,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/look_keep"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/SvtfsTextButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"

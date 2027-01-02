@@ -16,6 +16,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.RowBlocks
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.SystemBars
@@ -68,6 +69,7 @@ class SettingsSearchActivity : SvtfsActivity() {
         recycler.layoutManager = LinearLayoutManager(this)
         adapter = ResultsAdapter(accent) { finishWith(it) }
         recycler.adapter = adapter
+        RowBlocks.group(recycler, RowBlocks.Place.INSET)
 
         findViewById<ImageButton>(R.id.button_back).setOnClickListener { finish() }
         clearButton.setOnClickListener { input.setText("") }

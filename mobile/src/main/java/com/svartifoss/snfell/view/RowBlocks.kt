@@ -18,6 +18,9 @@ import androidx.annotation.DimenRes
 import androidx.core.content.ContextCompat
 import androidx.core.view.children
 import androidx.recyclerview.widget.RecyclerView
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
+import com.google.android.material.shape.Shapeable
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.settings.PhoneTheme
 
@@ -47,6 +50,8 @@ object RowBlocks {
     /** What the rows lie on, which says their colour and the room beside them. */
     enum class Place(@ColorRes val rows: Int, @ColorRes val ground: Int?, @DimenRes val start: Int, @DimenRes val end: Int) {
         PAGE(R.color.svtfs_row_block, null, R.dimen.row_block_side, R.dimen.row_block_side),
+        /** A list with room beside it already. */
+        INSET(R.color.svtfs_row_block, null, R.dimen.nothing, R.dimen.nothing),
         WINDOW(R.color.svtfs_window_row_block, R.color.svtfs_window,
                 R.dimen.row_block_window_start, R.dimen.row_block_window_end)
     }
@@ -59,6 +64,9 @@ object RowBlocks {
             look.give(row, goesOnAbove = at > 0, goesOnBelow = at < rows.childCount - 1)
         }
     }
+
+    /** For rows that somebody else puts together (EditorBlocks). */
+    internal fun look(context: Context) = Look(context, R.color.svtfs_row_block)
 
     private class Blocks(
             context: Context,
@@ -110,10 +118,11 @@ object RowBlocks {
         }
     }
 
-    private class Given(val corners: Int, val chosen: Boolean, val background: Drawable)
+    private class Given(val corners: Int, val chosen: Boolean, val background: Drawable?)
 
-    private class Look(context: Context, @ColorRes color: Int) {
-        private val fill = ContextCompat.getColor(context, color)
+    internal class Look(context: Context, @ColorRes color: Int) {
+        val fill = ContextCompat.getColor(context, color)
+        val gap = context.resources.getDimensionPixelSize(R.dimen.row_block_gap)
         private val chosenFill = ContextCompat.getColor(context, R.color.svtfs_tonal)
         private val ripple = ColorStateList.valueOf(ContextCompat.getColor(context, R.color.svtfs_ripple))
         private val round = context.resources.getDimension(R.dimen.row_block_corner)
@@ -127,6 +136,12 @@ object RowBlocks {
 
             val top = if (goesOnAbove) tight else round
             val bottom = if (goesOnBelow) tight else round
+            // These two draw a shape of their own, with their colour and their ripple.
+            if (row is MaterialButton || row is MaterialCardView) {
+                (row as Shapeable).shapeAppearanceModel = EditorBlocks.corners(top, bottom)
+                row.setTag(R.id.tag_row_block, Given(corners, row.isSelected, row.background))
+                return
+            }
             val shape = GradientDrawable().apply {
                 setColor(if (row.isSelected) chosenFill else fill)
                 cornerRadii = floatArrayOf(top, top, top, top, bottom, bottom, bottom, bottom)

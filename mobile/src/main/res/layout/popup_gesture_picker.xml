@@ -129,9 +129,9 @@
             <View
                 android:id="@+id/player_controls_rule"
                 android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginHorizontal="16dp"
-                android:background="@color/svtfs_outline"
+                android:layout_height="@dimen/group_rule"
+                android:layout_marginHorizontal="@dimen/group_rule_side"
+                android:background="@color/svtfs_group_rule"
                 android:visibility="gone"
                 tools:visibility="visible" />
 
@@ -151,9 +151,9 @@
             <View
                 android:id="@+id/double_press_rule"
                 android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginHorizontal="16dp"
-                android:background="@color/svtfs_outline" />
+                android:layout_height="@dimen/group_rule"
+                android:layout_marginHorizontal="@dimen/group_rule_side"
+                android:background="@color/svtfs_group_rule" />
 
             <include
                 android:id="@+id/double_press"
@@ -170,9 +170,9 @@
             <View
                 android:id="@+id/long_press_rule"
                 android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginHorizontal="16dp"
-                android:background="@color/svtfs_outline" />
+                android:layout_height="@dimen/group_rule"
+                android:layout_marginHorizontal="@dimen/group_rule_side"
+                android:background="@color/svtfs_group_rule" />
 
             <include
                 android:id="@+id/long_press"

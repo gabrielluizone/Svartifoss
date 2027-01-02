@@ -85,7 +85,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/announcement_link"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/SvtfsTextButton"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
             android:layout_marginTop="-12dp"

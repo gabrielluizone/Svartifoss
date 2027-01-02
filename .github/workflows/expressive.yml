@@ -6,6 +6,8 @@ name: Expressive preview
 #   [base]        also those of the version before, to show that the first design did not change
 #   [size]        the release APK of both, to compare their sizes
 #   [all-screens] every list of the app in the second design, to see what is left to adapt
+#   [whole]       every screen and window drawn on the JVM in the second design, which is quicker; with
+#                 [whole-base] also in the first one, of this version and of the one before
 on:
   push:
     branches: ["claude/expressive-*"]
@@ -18,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  BASE: 297220924df91616439155ae3e60f41ae8bfb06f
+  BASE: 69890cbcfe04b852896adc3691ae8a824c9f0ae6
 
 jobs:
   plan:
@@ -26,6 +28,7 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       versions: ${{ steps.pick.outputs.versions }}
+      whole: ${{ steps.pick.outputs.whole }}
     steps:
       - id: pick
         env:
@@ -34,11 +37,19 @@ jobs:
           versions='"new"'
           case "$MESSAGE" in *"[base]"*) versions="$versions,\"base\"";; esac
           case "$MESSAGE" in *"[all-screens]"*) versions="$versions,\"all\"";; esac
+          case "$MESSAGE" in *"[no-emulator]"*) versions="";; esac
           echo "versions=[$versions]" >> "$GITHUB_OUTPUT"
+          whole=""
+          part() { whole="$whole${whole:+,}{\"version\":\"$1\",\"design\":\"$2\",\"variants\":\"$3\",\"name\":\"$1-$2-${3//,/-}\"}"; }
+          case "$MESSAGE" in *"[whole]"*) part new expressive light,dark; part new expressive land,large; part new expressive layouts;; esac
+          case "$MESSAGE" in *"[whole-base]"*)
+            for version in new base; do part $version material light,dark; part $version material land,layouts; done;; esac
+          echo "whole=[$whole]" >> "$GITHUB_OUTPUT"
 
   emulator:
     name: Emulator (${{ matrix.version }})
     needs: plan
+    if: needs.plan.outputs.versions != '[]'
     runs-on: ubuntu-latest
     timeout-minutes: 75
     strategy:
@@ -173,6 +184,56 @@ jobs:
         shell: bash
         env:
           FOLDER: ${{ github.ref_name }}/jvm-${{ matrix.version }}
+          SOURCE: build/screenshots
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TOKEN: ${{ github.token }}
+        run: *publish
+
+  whole:
+    name: Whole app (${{ matrix.part.name }})
+    needs: plan
+    if: needs.plan.outputs.whole != '[]'
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        part: ${{ fromJSON(needs.plan.outputs.whole) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.part.version == 'base' && env.BASE || github.sha }}
+          submodules: recursive
+      - name: Give the version before the same test
+        if: matrix.part.version == 'base'
+        run: |
+          git fetch -q --depth 1 origin ${{ github.sha }}
+          git checkout -q ${{ github.sha }} -- mobile/src/screenshotTest/java/com/svartifoss/snfell/screenshots/WholeAppScreenshotTest.kt
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+      - name: Draw the whole app
+        shell: bash
+        env:
+          SVTFS_DESIGNS: ${{ matrix.part.design }}
+          SVTFS_VARIANTS: ${{ matrix.part.variants }}
+        run: |
+          set -o pipefail
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
+          cp .github/ci/google-services.placeholder.json mobile/google-services.json
+          mkdir -p build/screenshots
+          ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --tests '*WholeAppScreenshotTest' --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log
+      - name: Publish the pictures
+        if: always()
+        shell: bash
+        env:
+          FOLDER: ${{ github.ref_name }}/whole-${{ matrix.part.name }}
           SOURCE: build/screenshots
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
           TOKEN: ${{ github.token }}

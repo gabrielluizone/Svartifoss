@@ -34,7 +34,7 @@
             android:includeFontPadding="false"
             android:text="@string/community_theme_submissions_title"
             android:textColor="@color/svtfs_on_surface"
-            android:textSize="20sp"
+            android:textSize="@dimen/screen_title"
             android:textStyle="bold" />
 
     </LinearLayout>

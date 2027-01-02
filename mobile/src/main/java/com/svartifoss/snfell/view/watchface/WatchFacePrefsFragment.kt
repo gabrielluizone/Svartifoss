@@ -46,6 +46,8 @@ import com.google.android.material.slider.Slider
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.EditorBlocks
+import com.svartifoss.snfell.view.ExpressiveParts
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import timber.log.Timber
@@ -1024,6 +1026,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         ).forEach { it.isEnabled = elementVisible }
 
         tintTypographyEditor(root)
+        EditorBlocks.dress(root)
     }
 
     private fun bindTypographySwitch(
@@ -1866,6 +1869,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         contrastSwitch.isEnabled = elementShown
 
         tintColorEditor(root)
+        EditorBlocks.dress(root)
     }
 
     /** Mirrors [updateAccentColorTargetDependencies]: only these two modes have a colour to pick. */
@@ -2366,6 +2370,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         if (noteKey != null) note.text = findPreference<Preference>(noteKey)?.summary
 
         tintPanelEditor(root)
+        EditorBlocks.dress(root)
     }
 
     /**
@@ -2689,6 +2694,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
 
         tintPlayerEditor(root)
+        EditorBlocks.dress(root)
         // Must run after the chips and rows are built, not only in bindPlayerEditor: those views
         // are created here on every refresh, so a sweep done before this point never reaches them.
         root.disableScrollbarsInSubtree()
@@ -4144,6 +4150,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         renderAodTapRow(root.findViewById(R.id.aod_editor_touch))
 
         tintAodEditor(root)
+        EditorBlocks.dress(root)
         // Must run after the chips are built, not only in bindAodEditor: those views are created
         // here on every refresh, so a sweep done before this point never reaches them.
         root.disableScrollbarsInSubtree()
@@ -4317,6 +4324,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 bindMiniButtonRow(rows, spec, rowColors)?.let(rows::addView)
             }
         }
+        EditorBlocks.dress(root)
 
         // Must run after the rows are built - they are created here on every refresh.
         root.disableScrollbarsInSubtree()
@@ -4525,6 +4533,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             chip.setTextColor(if (selected) selectedContent else palette.onSurface)
             chip.rippleColor = ColorStateList.valueOf(
                     ContextCompat.getColor(requireContext(), R.color.svtfs_ripple))
+            ExpressiveParts.chip(chip, selected)
         }
     }
 
@@ -4671,6 +4680,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
 
         renderBackgroundLayerList(root)
         tintBackgroundEditor(root)
+        EditorBlocks.dress(root)
     }
 
     private fun renderBackgroundLayerList(root: View) {

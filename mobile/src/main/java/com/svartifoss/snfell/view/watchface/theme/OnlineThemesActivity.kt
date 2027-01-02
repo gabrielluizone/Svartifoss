@@ -19,6 +19,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.activity.result.contract.ActivityResultContracts
+import androidx.annotation.DimenRes
 import androidx.annotation.DrawableRes
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.content.res.AppCompatResources
@@ -41,6 +42,7 @@ import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.ExpressiveParts
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.ArchivedFaces
@@ -754,6 +756,7 @@ class OnlineThemesActivity : SvtfsActivity() {
                 if (selected) selectedContent else outline)
         chip.setTextColor(content)
         chip.chipIconTint = ColorStateList.valueOf(content)
+        ExpressiveParts.chip(chip, selected)
         chip.alpha = if (chip.isEnabled) 1f else 0.45f
     }
 
@@ -767,6 +770,7 @@ class OnlineThemesActivity : SvtfsActivity() {
                 getColor(R.color.svtfs_divider))
         clearFiltersChip.setTextColor(getColor(R.color.svtfs_on_surface))
         clearFiltersChip.rippleColor = ColorStateList.valueOf(getColor(R.color.svtfs_ripple))
+        ExpressiveParts.chip(clearFiltersChip, chosen = false)
         clearFiltersChip.alpha = if (clearFiltersChip.isEnabled) 1f else 0.45f
     }
 
@@ -984,11 +988,11 @@ class OnlineThemesActivity : SvtfsActivity() {
 
     private fun shapeDrawable(
             color: Int,
-            cornerRadiusDp: Float,
+            @DimenRes corner: Int,
             strokeColor: Int? = null
     ): GradientDrawable = GradientDrawable().apply {
         shape = GradientDrawable.RECTANGLE
-        cornerRadius = cornerRadiusDp * resources.displayMetrics.density
+        cornerRadius = resources.getDimension(corner)
         setColor(color)
         strokeColor?.let {
             setStroke(resources.displayMetrics.density.coerceAtLeast(1f).toInt(), it)
@@ -1701,7 +1705,7 @@ class OnlineThemesActivity : SvtfsActivity() {
                 val failed = key in failedPreviews
                 artwork.background = shapeDrawable(
                         color = previewContainer,
-                        cornerRadiusDp = 16f)
+                        corner = R.dimen.picture_ground_corner)
                 previewPlaceholder.setImageResource(when {
                     compatibility == OnlineThemeCompatibility.UNSUPPORTED -> R.drawable.ic_watch_off
                     // Its profile names settings this build does not know, so it cannot be drawn;
@@ -1741,7 +1745,7 @@ class OnlineThemesActivity : SvtfsActivity() {
                 installedMarker.imageTintList = ColorStateList.valueOf(accentOnContainer)
                 installedMarker.background = shapeDrawable(
                         color = accentContainer,
-                        cornerRadiusDp = 10f)
+                        corner = R.dimen.badge_corner)
 
                 val statusUsesAccent = when {
                     isOpening -> {
@@ -1777,7 +1781,7 @@ class OnlineThemesActivity : SvtfsActivity() {
                     status.setTextColor(if (statusUsesAccent) accentOnContainer else secondary)
                     status.background = shapeDrawable(
                             color = statusContainer,
-                            cornerRadiusDp = 10f)
+                            corner = R.dimen.badge_corner)
                 } else {
                     status.background = null
                 }

@@ -27,7 +27,7 @@
             android:includeFontPadding="false"
             android:text="@string/setup_check"
             android:textColor="?android:attr/textColorPrimary"
-            android:textSize="24sp"
+            android:textSize="@dimen/page_title"
             android:textStyle="bold" />
 
         <TextView
@@ -62,7 +62,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/svtfs_divider" />
+        android:background="@color/svtfs_rule" />
 
     <LinearLayout
         android:layout_width="match_parent"

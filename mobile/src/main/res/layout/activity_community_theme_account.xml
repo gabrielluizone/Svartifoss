@@ -34,7 +34,7 @@
             android:includeFontPadding="false"
             android:text="@string/community_theme_account_title"
             android:textColor="@color/svtfs_on_surface"
-            android:textSize="20sp"
+            android:textSize="@dimen/screen_title"
             android:textStyle="bold" />
 
     </LinearLayout>
@@ -59,10 +59,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 app:cardBackgroundColor="@color/svtfs_surface"
-                app:cardCornerRadius="20dp"
+                app:cardCornerRadius="@dimen/card_corner_large"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/svtfs_divider"
-                app:strokeWidth="1dp">
+                app:strokeWidth="@dimen/card_stroke">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -164,10 +164,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 app:cardBackgroundColor="@color/svtfs_surface"
-                app:cardCornerRadius="16dp"
+                app:cardCornerRadius="@dimen/card_corner_medium"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/svtfs_divider"
-                app:strokeWidth="1dp">
+                app:strokeWidth="@dimen/card_stroke">
 
                 <LinearLayout
                     android:layout_width="match_parent"

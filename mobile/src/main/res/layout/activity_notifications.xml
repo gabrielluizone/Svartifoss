@@ -37,7 +37,7 @@
             android:includeFontPadding="false"
             android:text="@string/notifications_title"
             android:textColor="@color/svtfs_on_surface"
-            android:textSize="20sp"
+            android:textSize="@dimen/screen_title"
             android:textStyle="bold" />
     </LinearLayout>
 
@@ -66,15 +66,12 @@
 
             <TextView
                 android:id="@+id/notifications_header"
-                style="@style/SvtfsRowText"
+                style="@style/SvtfsQuietHeading"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="24dp"
                 android:accessibilityHeading="true"
-                android:text="@string/announcement_notification_channel"
-                android:textColor="@color/svtfs_text_secondary"
-                android:textSize="14sp"
-                android:textStyle="bold" />
+                android:text="@string/announcement_notification_channel" />
 
             <LinearLayout
                 android:id="@+id/notifications_list"
@@ -99,7 +96,7 @@
                     android:id="@+id/empty_badge"
                     android:layout_width="88dp"
                     android:layout_height="88dp"
-                    android:background="@drawable/update_status_badge_bg">
+                    android:background="@drawable/hero_badge">
 
                     <ImageView
                         android:id="@+id/empty_icon"

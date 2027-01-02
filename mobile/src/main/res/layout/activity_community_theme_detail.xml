@@ -39,7 +39,7 @@
             android:maxLines="1"
             android:text="@string/community_theme_detail_title"
             android:textColor="@color/svtfs_on_surface"
-            android:textSize="20sp"
+            android:textSize="@dimen/screen_title"
             android:textStyle="bold" />
 
 
@@ -81,7 +81,7 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
                 app:cardBackgroundColor="@color/svtfs_surface"
-                app:cardCornerRadius="20dp"
+                app:cardCornerRadius="@dimen/card_corner_large"
                 app:cardElevation="0dp"
                 app:strokeWidth="0dp">
 
@@ -220,10 +220,10 @@
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 app:cardBackgroundColor="@color/svtfs_surface"
-                app:cardCornerRadius="18dp"
+                app:cardCornerRadius="@dimen/card_corner_row"
                 app:cardElevation="0dp"
                 app:strokeColor="@color/svtfs_divider"
-                app:strokeWidth="1dp">
+                app:strokeWidth="@dimen/card_stroke">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -294,7 +294,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginTop="16dp"
-                        android:background="@color/svtfs_divider" />
+                        android:background="@color/svtfs_rule" />
 
                     <TextView
                         android:layout_width="match_parent"
@@ -537,7 +537,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="1dp"
                         android:layout_marginTop="16dp"
-                        android:background="@color/svtfs_divider" />
+                        android:background="@color/svtfs_rule" />
 
                     <!-- Text only, deliberately. There is no flag glyph in this project's icon set
                          and inventing one is how a drawing ends up subtly wrong; a labelled row is
@@ -545,7 +545,7 @@
                          they need it. -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/button_report_community_theme"
-                        style="@style/Widget.MaterialComponents.Button.TextButton"
+                        style="@style/SvtfsTextButton"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="4dp"

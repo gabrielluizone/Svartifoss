@@ -4,6 +4,7 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.view.View
 import android.widget.TextView
 import androidx.annotation.DrawableRes
 import androidx.preference.Preference
@@ -13,7 +14,9 @@ import androidx.preference.PreferenceScreen
 import androidx.preference.PreferenceViewHolder
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.quickstart.WelcomeSlideshow
+import com.svartifoss.snfell.view.IconRowLayout
 import com.svartifoss.snfell.view.Notice
+import com.svartifoss.snfell.view.RowBlocks
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.settings.OpenSourceLicenses
@@ -48,6 +51,11 @@ class CreditsActivity : SvtfsActivity() {
     }
 
     class CreditsFragment : PreferenceFragmentCompat() {
+
+        override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
+            super.onViewCreated(view, savedInstanceState)
+            RowBlocks.group(listView) { it is IconRowLayout }
+        }
 
         override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
             val context = preferenceManager.context

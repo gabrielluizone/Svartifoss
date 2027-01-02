@@ -1,0 +1,74 @@
+package com.svartifoss.snfell.view
+
+import android.content.Context
+import android.content.res.ColorStateList
+import androidx.core.content.ContextCompat
+import com.google.android.material.button.MaterialButton
+import com.google.android.material.chip.Chip
+import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.settings.PhoneTheme
+
+/**
+ * The colours of the parts that a screen paints itself, in the Material Expressive design. A screen
+ * that gives a chip or a button its colours calls these after it: what is chosen has the same colour
+ * here as in a strip of tabs or a list, and nothing has an outline. In the first design they do
+ * nothing, and the screen's own colours stay.
+ */
+internal object ExpressiveParts {
+
+    /** One of several joined buttons, of which one is [chosen]. */
+    fun choice(button: MaterialButton, chosen: Boolean) {
+        val context = button.context
+        if (!PhoneTheme.isExpressive(context)) return
+        button.strokeWidth = 0
+        button.backgroundTintList = list(context, if (chosen) R.color.svtfs_strong else R.color.svtfs_tab_rest)
+        button.setTextColor(ContextCompat.getColor(context, if (chosen) R.color.svtfs_on_strong else R.color.svtfs_text_secondary))
+    }
+
+    /** The same for a button that says by itself whether it is chosen. */
+    fun choice(button: MaterialButton) {
+        val context = button.context
+        if (!PhoneTheme.isExpressive(context)) return
+        button.strokeWidth = 0
+        button.backgroundTintList = chosenOr(context, R.color.svtfs_strong, R.color.svtfs_tab_rest)
+        button.setTextColor(chosenOr(context, R.color.svtfs_on_strong, R.color.svtfs_text_secondary))
+    }
+
+    /** A filter or an option. */
+    fun chip(chip: Chip, chosen: Boolean) {
+        val context = chip.context
+        if (!PhoneTheme.isExpressive(context)) return
+        val ink = list(context, if (chosen) R.color.svtfs_on_tonal else R.color.svtfs_text_secondary)
+        chip.chipStrokeWidth = 0f
+        chip.chipBackgroundColor = list(context, if (chosen) R.color.svtfs_tonal else R.color.svtfs_tab_rest)
+        chip.setTextColor(ink)
+        chip.chipIconTint = ink
+        // The two colours are close to each other in some palettes, so a mark says it too.
+        if (chip.isCheckable) {
+            chip.setCheckedIconResource(R.drawable.ic_check)
+            chip.checkedIconTint = ink
+            chip.isCheckedIconVisible = true
+        }
+    }
+
+    /** A button that is not the main one of its screen. */
+    fun tonal(button: MaterialButton) {
+        val context = button.context
+        if (!PhoneTheme.isExpressive(context)) return
+        button.strokeWidth = 0
+        button.backgroundTintList = enabledOr(context, R.color.svtfs_tonal, R.color.svtfs_tab_rest)
+        val ink = enabledOr(context, R.color.svtfs_on_tonal, R.color.svtfs_text_secondary)
+        button.setTextColor(ink)
+        button.iconTint = ink
+    }
+
+    private fun list(context: Context, color: Int) = ColorStateList.valueOf(ContextCompat.getColor(context, color))
+
+    private fun chosenOr(context: Context, chosen: Int, other: Int) = ColorStateList(
+            arrayOf(intArrayOf(android.R.attr.state_checked), intArrayOf()),
+            intArrayOf(ContextCompat.getColor(context, chosen), ContextCompat.getColor(context, other)))
+
+    private fun enabledOr(context: Context, enabled: Int, other: Int) = ColorStateList(
+            arrayOf(intArrayOf(-android.R.attr.state_enabled), intArrayOf()),
+            intArrayOf(ContextCompat.getColor(context, other), ContextCompat.getColor(context, enabled)))
+}

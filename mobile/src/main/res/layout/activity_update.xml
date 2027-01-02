@@ -24,7 +24,7 @@
             android:includeFontPadding="false"
             android:text="@string/update_screen_title"
             android:textColor="?android:attr/textColorPrimary"
-            android:textSize="24sp"
+            android:textSize="@dimen/page_title"
             android:textStyle="bold" />
 
         <TextView
@@ -78,7 +78,7 @@
                     android:id="@+id/status_badge"
                     android:layout_width="48dp"
                     android:layout_height="48dp"
-                    android:background="@drawable/update_status_badge_bg">
+                    android:background="@drawable/hero_badge">
 
                     <ImageView
                         android:id="@+id/status_icon"
@@ -177,7 +177,7 @@
                     android:layout_height="1dp"
                     android:layout_marginStart="50dp"
                     android:layout_marginEnd="16dp"
-                    android:background="@color/svtfs_divider" />
+                    android:background="@color/svtfs_rule" />
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -262,7 +262,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/svtfs_divider" />
+        android:background="@color/svtfs_rule" />
 
     <!-- Action bar: progress + contextual status pinned above the buttons so watch-push feedback
          is always visible without scrolling. -->

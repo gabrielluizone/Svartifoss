@@ -76,5 +76,8 @@
     <color name="svtfs_strong">@color/svtfs_accent</color>
     <color name="svtfs_on_strong">@color/svtfs_white</color>
     <color name="svtfs_tab_rest">@color/svtfs_surface</color>
+    <color name="svtfs_quiet_button">@color/svtfs_surface</color>
+    <color name="svtfs_group">@color/svtfs_divider</color>
+    <color name="svtfs_group_rule">@color/svtfs_outline</color>
     <color name="svtfs_stage">@color/svtfs_surface</color>
 </resources>

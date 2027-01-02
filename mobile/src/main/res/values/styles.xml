@@ -129,6 +129,36 @@
         <item name="android:textSize">11sp</item>
     </style>
 
+    <!-- The small heading over a part of a screen that is not a list. -->
+    <style name="SvtfsCaption" parent="">
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/svtfs_accent</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <!-- The heading of a card of an editor. -->
+    <style name="SvtfsGroupHeading" parent="SvtfsRowText">
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/svtfs_accent</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- The heading of a part of a list of cards. -->
+    <style name="SvtfsCardsHeading" parent="SvtfsRowText">
+        <item name="android:textColor">@color/svtfs_on_surface</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="SvtfsQuietHeading" parent="SvtfsRowText">
+        <item name="android:textColor">@color/svtfs_text_secondary</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
     <style name="SvtfsHomeHeading" parent="SvtfsRowText">
         <item name="android:textAllCaps">true</item>
         <item name="android:textSize">12sp</item>
@@ -152,6 +182,16 @@
     </style>
 
     <style name="SvtfsSearchField" parent="" />
+
+    <!-- The bar of a screen that is a search field. -->
+    <style name="SvtfsSearchBar" parent="" />
+
+    <style name="SvtfsSeekBar" parent="Widget.AppCompat.SeekBar" />
+
+    <style name="SvtfsOutlinedButton" parent="Widget.MaterialComponents.Button.OutlinedButton" />
+    <style name="SvtfsTextButton" parent="Widget.MaterialComponents.Button.TextButton" />
+    <style name="SvtfsTextField" parent="Widget.MaterialComponents.TextInputLayout.OutlinedBox" />
+    <style name="SvtfsSearchBox" parent="Widget.MaterialComponents.TextInputLayout.FilledBox.Dense" />
 
     <style name="SvtfsRailIcon" parent="">
         <item name="android:layout_width">24dp</item>
@@ -178,6 +218,9 @@
         <item name="android:textSize">18sp</item>
         <item name="android:gravity">center_vertical|start</item>
     </style>
+
+    <!-- The same in a screen over the main one. -->
+    <style name="SvtfsToolbarTitle.Screen" />
 
     <style name="AppTheme.NoActionBar">
         <item name="android:statusBarColor">?attr/svtfsPageBackground</item>

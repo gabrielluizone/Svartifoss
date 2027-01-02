@@ -16,10 +16,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:cardBackgroundColor="@color/svtfs_surface"
-        app:cardCornerRadius="12dp"
+        app:cardCornerRadius="@dimen/card_corner"
         app:cardElevation="0dp"
         app:strokeColor="@color/svtfs_divider"
-        app:strokeWidth="1dp">
+        app:strokeWidth="@dimen/card_stroke">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -38,16 +38,11 @@
 
                 <com.svartifoss.snfell.view.CenteredLabel
                     android:id="@+id/typography_font_heading"
+                    style="@style/SvtfsGroupHeading"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:fontFamily="@font/google_sans"
-                    android:includeFontPadding="false"
-                    android:text="@string/category_wf_typography_font"
-                    android:textAllCaps="true"
-                    android:textColor="@color/svtfs_accent"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:text="@string/category_wf_typography_font" />
 
                 <ImageButton
                     android:id="@+id/font_add"
@@ -168,10 +163,10 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="8dp"
         app:cardBackgroundColor="@color/svtfs_surface"
-        app:cardCornerRadius="12dp"
+        app:cardCornerRadius="@dimen/card_corner"
         app:cardElevation="0dp"
         app:strokeColor="@color/svtfs_divider"
-        app:strokeWidth="1dp">
+        app:strokeWidth="@dimen/card_stroke">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -243,7 +238,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/typography_weight_button"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        style="@style/SvtfsOutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="48dp"
                         android:minWidth="84dp"
@@ -255,7 +250,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/typography_italic_button"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        style="@style/SvtfsOutlinedButton"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
                         android:layout_marginStart="4dp"
@@ -270,7 +265,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/typography_size_decrease_button"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        style="@style/SvtfsOutlinedButton"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
                         android:layout_marginStart="4dp"
@@ -281,7 +276,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/typography_size_button"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        style="@style/SvtfsOutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="48dp"
                         android:minWidth="68dp"
@@ -294,7 +289,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/typography_size_increase_button"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        style="@style/SvtfsOutlinedButton"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
                         android:layout_marginStart="4dp"
@@ -305,7 +300,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/typography_opacity_button"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        style="@style/SvtfsOutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="48dp"
                         android:includeFontPadding="false"
@@ -318,7 +313,7 @@
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/typography_tracking_button"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        style="@style/SvtfsOutlinedButton"
                         android:layout_width="wrap_content"
                         android:layout_height="48dp"
                         android:includeFontPadding="false"
@@ -336,7 +331,7 @@
                          choice-type control in this editor opens. -->
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/typography_case_button"
-                        style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                        style="@style/SvtfsOutlinedButton"
                         android:layout_width="48dp"
                         android:layout_height="48dp"
                         android:layout_marginStart="4dp"

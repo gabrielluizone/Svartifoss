@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A card that is a list, in a window. Its rules let the window show. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/svtfs_group" />
+    <corners android:radius="24dp" />
+</shape>

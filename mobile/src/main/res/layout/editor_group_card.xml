@@ -28,16 +28,11 @@
 
         <TextView
             android:id="@+id/editor_group_heading"
+            style="@style/SvtfsGroupHeading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:fontFamily="@font/google_sans"
-            android:includeFontPadding="false"
             android:paddingStart="16dp"
             android:paddingEnd="16dp"
-            android:textAllCaps="true"
-            android:textColor="@color/svtfs_accent"
-            android:textSize="12sp"
-            android:textStyle="bold"
             tools:text="Progress" />
 
         <LinearLayout

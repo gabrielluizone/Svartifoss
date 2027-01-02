@@ -22,6 +22,7 @@ import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.button.MaterialButtonToggleGroup
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.ExpressiveParts
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.settings.PhoneTheme
@@ -304,6 +305,7 @@ internal class ThemeCompareDialog(
                 backgroundTintList = ColorStateList.valueOf(if (isShown) accent else surface)
                 strokeColor = ColorStateList.valueOf(if (isShown) edge else quiet)
                 setTextColor(if (isShown) SvtfsAccent.foregroundFor(accent) else text)
+                ExpressiveParts.choice(this, isShown)
             }
         }
     }

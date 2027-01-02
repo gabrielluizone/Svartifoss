@@ -20,16 +20,12 @@
 
         <com.svartifoss.snfell.view.CenteredLabel
             android:id="@+id/section_title"
+            style="@style/SvtfsCardsHeading"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:accessibilityHeading="true"
-            android:fontFamily="@font/google_sans"
-            android:includeFontPadding="false"
-            android:text="@string/quick_block_favorites"
-            android:textColor="@color/svtfs_on_surface"
-            android:textSize="15sp"
-            android:textStyle="bold" />
+            android:text="@string/quick_block_favorites" />
 
         <!-- Only the name of the order, in the accent (WatchThemesActivity) because it can be
              tapped. -->

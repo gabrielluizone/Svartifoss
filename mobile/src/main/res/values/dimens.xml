@@ -33,12 +33,31 @@
     <dimen name="section_text_start">20dp</dimen>
     <dimen name="home_heading_start">24dp</dimen>
     <dimen name="window_list_top">0dp</dimen>
+    <!-- The corners of a card in an editor, of a button that is one, of a small card, of one that is
+         a row, of a theme's and of the large one of the Showcase view. -->
     <dimen name="card_corner">12dp</dimen>
+    <dimen name="card_corner_small">14dp</dimen>
+    <dimen name="card_corner_medium">16dp</dimen>
+    <dimen name="card_corner_row">18dp</dimen>
+    <dimen name="card_corner_large">20dp</dimen>
+    <dimen name="card_corner_showcase">28dp</dimen>
     <dimen name="card_stroke">1dp</dimen>
     <dimen name="window_title">18sp</dimen>
+    <!-- The name in the bar of a screen, and the one that heads a page with no bar. -->
+    <dimen name="screen_title">20sp</dimen>
+    <dimen name="page_title">24sp</dimen>
+    <dimen name="search_corner">12dp</dimen>
+    <dimen name="search_result_side">8dp</dimen>
+    <!-- The mark and the label over the picture of a community theme. -->
+    <dimen name="badge_corner">10dp</dimen>
+    <dimen name="picture_ground_corner">16dp</dimen>
+    <!-- The line between the rows of a card that is a list. -->
+    <dimen name="group_rule">1dp</dimen>
+    <dimen name="group_rule_side">16dp</dimen>
     <dimen name="watch_stage_top">4dp</dimen>
     <dimen name="watch_stage_gap">0dp</dimen>
     <!-- Only the second design groups its rows in blocks (view/RowBlocks.kt). -->
+    <dimen name="nothing">0dp</dimen>
     <dimen name="row_block_side">0dp</dimen>
     <dimen name="row_block_window_start">0dp</dimen>
     <dimen name="row_block_window_end">0dp</dimen>

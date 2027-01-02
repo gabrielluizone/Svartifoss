@@ -65,7 +65,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/online_lookup_not_now"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/SvtfsTextButton"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
             android:fontFamily="@font/google_sans"
@@ -78,7 +78,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/online_lookup_turn_on"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/SvtfsTextButton"
             android:layout_width="wrap_content"
             android:layout_height="48dp"
             android:fontFamily="@font/google_sans"

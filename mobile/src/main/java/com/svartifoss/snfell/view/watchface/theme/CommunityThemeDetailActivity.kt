@@ -31,6 +31,7 @@ import com.google.android.material.card.MaterialCardView
 import com.google.android.material.imageview.ShapeableImageView
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.view.ExpressiveParts
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.CommunityThemeScreenshots
@@ -774,6 +775,7 @@ class CommunityThemeDetailActivity : SvtfsActivity() {
                 neutralOutline
             })
             button.setTextColor(if (selected) onAccent else accentText)
+            ExpressiveParts.choice(button, selected)
         }
         // A tappable name is the accent colour, the same as the gallery card's byline, so the two
         // screens agree about which text in front of you is a link.

@@ -18,10 +18,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         app:cardBackgroundColor="@color/svtfs_surface"
-        app:cardCornerRadius="12dp"
+        app:cardCornerRadius="@dimen/card_corner"
         app:cardElevation="0dp"
         app:strokeColor="@color/svtfs_divider"
-        app:strokeWidth="1dp">
+        app:strokeWidth="@dimen/card_stroke">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -34,15 +34,10 @@
 
             <TextView
                 android:id="@+id/background_editor_artwork_heading"
+                style="@style/SvtfsGroupHeading"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:fontFamily="@font/google_sans"
-                android:includeFontPadding="false"
-                android:text="@string/background_editor_artwork"
-                android:textAllCaps="true"
-                android:textColor="@color/svtfs_accent"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+                android:text="@string/background_editor_artwork" />
 
             <!-- Which picture, before how it is treated. The two are different questions and the
                  order says so: this one can send the phone looking one up, the rest only compose
@@ -123,10 +118,10 @@
         android:layout_height="wrap_content"
         android:layout_marginTop="10dp"
         app:cardBackgroundColor="@color/svtfs_surface"
-        app:cardCornerRadius="12dp"
+        app:cardCornerRadius="@dimen/card_corner"
         app:cardElevation="0dp"
         app:strokeColor="@color/svtfs_divider"
-        app:strokeWidth="1dp">
+        app:strokeWidth="@dimen/card_stroke">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -146,16 +141,11 @@
 
                 <TextView
                     android:id="@+id/background_editor_layers_heading"
+                    style="@style/SvtfsGroupHeading"
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:fontFamily="@font/google_sans"
-                    android:includeFontPadding="false"
-                    android:text="@string/background_editor_layers"
-                    android:textAllCaps="true"
-                    android:textColor="@color/svtfs_accent"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
+                    android:text="@string/background_editor_layers" />
 
                 <TextView
                     android:id="@+id/background_editor_layers_count"
@@ -201,7 +191,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/background_editor_add_button"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    style="@style/SvtfsOutlinedButton"
                     android:layout_width="0dp"
                     android:layout_height="48dp"
                     android:layout_weight="1"
@@ -218,7 +208,7 @@
 
                 <com.google.android.material.button.MaterialButton
                     android:id="@+id/background_editor_reset_button"
-                    style="@style/Widget.MaterialComponents.Button.OutlinedButton"
+                    style="@style/SvtfsOutlinedButton"
                     android:layout_width="wrap_content"
                     android:layout_height="48dp"
                     android:layout_marginStart="8dp"

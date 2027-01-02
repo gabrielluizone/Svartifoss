@@ -44,6 +44,8 @@ import com.matejdro.wearutils.preferences.definition.Preferences
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.NullAction
 import com.svartifoss.snfell.actions.PhoneAction
+import com.svartifoss.snfell.view.ExpressiveParts
+import com.svartifoss.snfell.view.RowBlocks
 import com.svartifoss.snfell.view.settings.PhoneTypeface
 import com.svartifoss.snfell.common.ActionsMode
 import com.svartifoss.snfell.common.FavoritesMode
@@ -187,6 +189,7 @@ class QuickPanelEditorActivity : SvtfsActivity(),
         recycler.adapter = wrappedAdapter
         recycler.itemAnimator = DraggableItemAnimator()
         recycler.layoutManager = LinearLayoutManager(this)
+        RowBlocks.group(recycler)
         dragDropManager.attachRecyclerView(recycler)
     }
 
@@ -846,6 +849,7 @@ class QuickPanelEditorActivity : SvtfsActivity(),
         chip.chipStrokeColor = ColorStateList.valueOf(
                 if (selected) selectedContent else getColor(R.color.svtfs_divider))
         chip.setTextColor(if (selected) selectedContent else getColor(R.color.svtfs_on_surface))
+        ExpressiveParts.chip(chip, selected)
         return chip
     }
 

@@ -119,7 +119,7 @@
         <!-- SeekBar -->
         <SeekBar
             android:id="@+id/detail_seek_bar"
-            style="@style/Widget.AppCompat.SeekBar"
+            style="@style/SvtfsSeekBar"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:max="1000"
@@ -157,7 +157,7 @@
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/svtfs_divider" />
+            android:background="@color/svtfs_rule" />
 
         <!-- Queue header -->
         <TextView

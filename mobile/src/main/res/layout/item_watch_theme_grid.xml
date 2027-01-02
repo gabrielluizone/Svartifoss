@@ -16,10 +16,10 @@
     android:focusable="true"
     android:foreground="?selectableItemBackground"
     app:cardBackgroundColor="@color/svtfs_surface"
-    app:cardCornerRadius="20dp"
+    app:cardCornerRadius="@dimen/card_corner_large"
     app:cardElevation="0dp"
     app:strokeColor="@color/svtfs_divider"
-    app:strokeWidth="1dp">
+    app:strokeWidth="@dimen/card_stroke">
 
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"

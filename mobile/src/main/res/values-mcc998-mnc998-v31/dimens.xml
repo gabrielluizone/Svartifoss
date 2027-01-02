@@ -29,8 +29,21 @@
     <dimen name="home_row_min_height">64dp</dimen>
 
     <dimen name="card_corner">24dp</dimen>
+    <dimen name="card_corner_small">20dp</dimen>
+    <dimen name="card_corner_medium">20dp</dimen>
+    <dimen name="card_corner_row">24dp</dimen>
+    <dimen name="card_corner_large">24dp</dimen>
+    <dimen name="card_corner_showcase">32dp</dimen>
     <dimen name="card_stroke">0dp</dimen>
     <dimen name="window_title">24sp</dimen>
+    <dimen name="screen_title">22sp</dimen>
+    <dimen name="page_title">30sp</dimen>
+    <dimen name="search_corner">28dp</dimen>
+    <dimen name="search_result_side">16dp</dimen>
+    <dimen name="badge_corner">20dp</dimen>
+    <dimen name="picture_ground_corner">16dp</dimen>
+    <dimen name="group_rule">2dp</dimen>
+    <dimen name="group_rule_side">0dp</dimen>
 
     <dimen name="watch_stage_top">20dp</dimen>
     <dimen name="watch_stage_gap">22dp</dimen>
