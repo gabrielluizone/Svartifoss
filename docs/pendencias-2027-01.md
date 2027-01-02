@@ -52,7 +52,7 @@ Passou nos testes e, quando dava, foi olhado em imagem, mas ninguém viu em um a
 - [ ] tela de progresso: tocar perto da velocidade troca a velocidade, e não pausa; os saltos de 5 e 30 segundos pegam o toque na primeira;
 - [ ] tela de volume com a barra em pé: aumentar e diminuir com o dedo, sem arrastar a barra;
 - [ ] Expressive e Material sobre uma capa quase branca sem escurecimento: título e tempo em preto;
-- [ ] Classic e Matejdro sobre uma capa clara: título, artista e ícones das bordas legíveis, e de volta ao branco na música seguinte;
+- [ ] Poster, Studio, Classic, Matejdro, Ribbon, Note e Verse sobre uma capa clara: título, artista, tempo, ícones e progresso legíveis, sem piscar na troca de música, e de volta ao branco na capa escura seguinte;
 - [ ] transição das cores ao trocar de música;
 - [ ] tela de um atalho (playlist): pílulas, botões e profundidade;
 - [ ] imagens do painel rápido com capa quadrada, redonda e outras formas;
