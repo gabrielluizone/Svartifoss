@@ -53,10 +53,11 @@ class ReadingSurveyDeviceTest {
 
     @Test fun remade() {
         val six = listOf("vinyl", "halo", "aurora", "eclipse", "spectrum", "depth")
-        survey("own", six, listOf("white", "citrus"), bare = false)
-        survey("bare", six, listOf("white", "citrus", "stairs"), bare = true)
+        overCover = true
+        survey("cover", six, listOf("white", "citrus", "stairs", "sunset"), bare = true)
     }
 
+    private var overCover = false
     private var picked = false
     private var wash: String? = null
 
@@ -103,6 +104,7 @@ class ReadingSurveyDeviceTest {
             }
             wash?.let { putString("wear_background_layers@$face", "1|w.$it|f.bold.100.album") }
             if (bare) {
+                if (overCover) putBoolean("wear_scene_ground@$face", false)
                 putString("album_art_style@$face", "cover")
                 putBoolean("dim_album_art@$face", false)
                 putInt("album_art_dim_strength", 0)

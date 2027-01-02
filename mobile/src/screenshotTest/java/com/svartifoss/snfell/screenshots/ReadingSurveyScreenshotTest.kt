@@ -47,7 +47,10 @@ class ReadingSurveyScreenshotTest {
 
     @Test fun remade() {
         sheet("remade", six, covers.take(5)) { shipped() }
-        sheet("remade_bare", six, covers.take(5)) { face -> shipped(); bare(face) }
+        sheet("remade_cover", six, covers) { face ->
+            shipped(); bare(face)
+            PreferenceManager.getDefaultSharedPreferences(context).edit().putBoolean("wear_scene_ground@$face", false).commit()
+        }
     }
 
     @Test fun paused() = sheet("paused", FACES, covers.take(4), playing = false) { face -> shipped(); bare(face) }
