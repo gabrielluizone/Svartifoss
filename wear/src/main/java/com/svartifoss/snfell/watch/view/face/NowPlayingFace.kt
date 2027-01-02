@@ -302,6 +302,8 @@ data class NowPlayingFaceState(
         val titleColor: Int? = null,
         /** The cover that this layout writes on, null on one with a ground of its own. */
         val coverGround: GroundPicture? = null,
+        /** The black over the cover behind a scene, 0 where that is dark enough. */
+        val sceneVeil: Int = 0,
         /** What lies behind the row of buttons of the layouts with one. */
         val rowGround: RowGround = RowGround(),
         /** Whether the title, and the artist, are kept readable over [coverGround]. */

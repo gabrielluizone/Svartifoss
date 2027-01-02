@@ -2,6 +2,7 @@ package com.svartifoss.snfell.common
 
 import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
+import com.svartifoss.snfell.common.scene.SceneFaces
 import kotlin.math.roundToInt
 
 /**
@@ -35,7 +36,7 @@ object CoverInk {
 
     /**
      * The layouts that write on the cover, or on a panel that lets it through. Chat and Frame have
-     * bubbles and a card with inks of their own, the scenes paint their own ground, and the archived
+     * bubbles and a card with inks of their own, the scenes keep theirs ([sceneVeil]), and the archived
      * layouts are left as they are. Chat writes the time under its bubble on the cover and asks for
      * that line itself.
      */
@@ -111,8 +112,26 @@ object CoverInk {
     fun splitWash(panel: Int, showsCover: Boolean): Int = (panel and 0x00FFFFFF) or
             (((if (showsCover) 1f - FaceGeometry.Split.PANEL_ART_ALPHA else 1f) * 255f).roundToInt() shl 24)
 
+    /**
+     * The black that [face], where it is a scene, is given over the cover somebody put behind it, or 0. A scene is drawn
+     * for a dark ground, with hairlines, lights and lettering of its own in it, and comes on black.
+     * So a pale cover behind it is darkened until all of that is seen again, and the drawing keeps
+     * its colours. A cover that is dark enough gets nothing.
+     */
+    fun sceneVeil(face: String, ground: GroundPicture): Int {
+        // One that covers the whole glass hides the cover anyway.
+        if (SceneFaces.of(face)?.coversGlass != false) return 0
+        val veils = (0..SCENE_VEIL_STEPS).map { (it * 255f / 20f).roundToInt() shl 24 }
+        return veils.firstOrNull { GroundVeil.under(it, ground.reading).typical <= SCENE_GROUND } ?: veils.last()
+    }
+
     /** How dark the floor that Immersive stands its text on gets, from the middle to the edge. */
     const val IMMERSIVE_FLOOR = .74f
+
+    /** The luminance on which the quieter lettering of a scene still reads, and the steps of a
+     *  twentieth in which its cover is taken there. */
+    private const val SCENE_GROUND = .10f
+    private const val SCENE_VEIL_STEPS = 16
 
     private const val NEUTRAL_SPREAD = 6
     private const val OPAQUE = 0xFF000000.toInt()

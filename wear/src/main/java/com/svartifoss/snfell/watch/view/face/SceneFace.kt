@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.view.face
 
+import androidx.compose.animation.animateColorAsState
 import com.svartifoss.snfell.common.CoverFrame
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.watch.theme.FetchedFonts
@@ -133,6 +134,8 @@ internal fun ScenePlayerFace(key: String, state: NowPlayingFaceState, listener: 
         Box(Modifier.fillMaxSize().describing(state, listener.takeIf { buttons == null }),
                 contentAlignment = Alignment.Center) {
             PlayerBackgroundTreatment(state)
+            val veil by animateColorAsState(Color(state.sceneVeil), label = "sceneVeil")
+            Canvas(Modifier.fillMaxSize()) { if (veil.alpha > 0f) drawRect(veil) }
             Box(Modifier.size(screen)) {
                 val clock = if (state.showClock) rememberWallClockTime() else null
                 val next = rememberNext(face, state)

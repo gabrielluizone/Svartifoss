@@ -6235,6 +6235,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     coverGround = if (screenFace in CoverInk.LAYOUTS || screenFace == "chat") {
                         CoverInk.groundOf(screenFace, ground)
                     } else null,
+                    sceneVeil = sceneVeil,
                     rowGround = if (screenFace in CoverInk.WITH_ROW) RowGround(ground.band(TextAreas.CONTROLS))
                     else RowGround(),
                     // A plate or an outline of the user's choice is what the line reads on instead.
@@ -6316,8 +6317,13 @@ class MainActivity : WearCompanionWatchActivity(),
         else small.getPixels(pixels, 0, small.width, 0, 0, small.width, small.height)
         playerGroundKey = composedBackdropKey
         playerGroundFill = fill
-        return GroundPicture(small.width, small.height, pixels).also { playerGround = it }
+        val bare = GroundPicture(small.width, small.height, pixels)
+        sceneVeil = CoverInk.sceneVeil(screenFace, bare)
+        return bare.under(sceneVeil).also { playerGround = it }
     }
+
+    /** What is laid over the cover behind a scene, settled with [playerGround]. */
+    private var sceneVeil = 0
 
     private var playerGround: GroundPicture? = null
     private var playerGroundKey: Any? = null
@@ -7269,7 +7275,8 @@ class MainActivity : WearCompanionWatchActivity(),
             val py = (y * composed.height).toInt().coerceIn(0, composed.height - 1)
             samples[count++] = AdaptiveTextContrast.relativeLuminance(composed.getPixel(px, py))
         }
-        BackdropBand.of(samples, count)
+        playerGround()
+        BackdropBand.of(samples, count)?.let { GroundVeil.under(sceneVeil, it) }
     }
 
     /** The colour a flat album fill paints, from the same triad every other surface reads. */
@@ -7319,7 +7326,7 @@ class MainActivity : WearCompanionWatchActivity(),
                         FaceGeometry.Split.PANEL_LIGHTNESS, minSat = .18f, maxSat = .62f),
                 showsCover = shown && faceState.value.splitPanelStyle == SplitPanelStyle.BLUR)
         val key = listOf(
-                art?.let { System.identityHashCode(it) }, art?.generationId, albumArtHidden, split,
+                screenFace, art?.let { System.identityHashCode(it) }, art?.generationId, albumArtHidden, split,
                 playerBackgroundStyle, filter, blurred, layers, faceState.value.frameShape, currentAccentColor,
                 resolvedSecondaryAccent(), resolvedTertiaryAccent(), colorTreatment)
         composedBackdropCache?.takeIf { !it.isRecycled && key == composedBackdropKey }?.let {

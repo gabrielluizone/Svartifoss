@@ -111,6 +111,23 @@ class CoverInkTest {
     }
 
     @Test
+    fun `a pale cover behind a scene is darkened as far as it takes and a dark one is not`() {
+        fun plain(level: Int) = GroundPicture(8, 8, IntArray(64) { 0xFF000000.toInt() or level * 0x010101 })
+        for (level in listOf(0, 20, 60, 88)) assertEquals("$level", 0, CoverInk.sceneVeil("swell", plain(level)))
+        var last = 0
+        for (level in listOf(120, 180, 255)) {
+            val veil = CoverInk.sceneVeil("swell", plain(level))
+            assertEquals("only black", 0, veil and 0x00FFFFFF)
+            assertTrue("$level", veil ushr 24 > last)
+            last = veil ushr 24
+            val under = plain(level).under(veil).reading
+            assertTrue("$level", Legibility.ratioToLuminance(Legibility.WHITE, under.typical.toDouble()) >= 6.5)
+        }
+        assertTrue("some of a white cover is left", last < 200)
+        for (face in listOf("poster", "split", "eight_bit")) assertEquals(face, 0, CoverInk.sceneVeil(face, plain(255)))
+    }
+
+    @Test
     fun `Immersive is measured on the floor it lays under its text`() {
         val pale = GroundPicture(8, 8, IntArray(64) { Legibility.WHITE })
         val floor = CoverInk.groundOf("immersive", pale)

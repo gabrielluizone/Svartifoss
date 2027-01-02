@@ -3897,8 +3897,13 @@ class WatchPreviewView @JvmOverloads constructor(
         else small.getPixels(pixels, 0, small.width, 0, 0, small.width, small.height)
         playerGroundKey = composedBackdropKey
         coverGroundFace = null
-        return GroundPicture(small.width, small.height, pixels).also { playerGroundRead = it }
+        val bare = GroundPicture(small.width, small.height, pixels)
+        sceneVeil = CoverInk.sceneVeil(face, bare)
+        return bare.under(sceneVeil).also { playerGroundRead = it }
     }
+
+    /** What is laid over the cover behind a scene, settled with [playerGround]. */
+    private var sceneVeil = 0
 
     private fun coverGround(): GroundPicture? {
         val drawn = faceOnCover ?: return null
@@ -3997,7 +4002,8 @@ class WatchPreviewView @JvmOverloads constructor(
             val py = (y * composed.height).toInt().coerceIn(0, composed.height - 1)
             samples[count++] = AdaptiveTextContrast.relativeLuminance(composed.getPixel(px, py))
         }
-        BackdropBand.of(samples, count)
+        playerGround()
+        BackdropBand.of(samples, count)?.let { GroundVeil.under(sceneVeil, it) }
     }
 
     /** Mirrors `MainActivity.flatAlbumFillColor`. */
@@ -4188,21 +4194,8 @@ class WatchPreviewView @JvmOverloads constructor(
         if (layer >= 0) canvas.restoreToCount(layer)
     }
 
-    private var ringInkRead: MeterInk? = null
-    private var ringInkKey: List<Any?>? = null
-
-    /** Read again only when the backdrop has been drawn again. */
-    private fun playerRingInk(): MeterInk? {
-        if (face in BackgroundLayerStack.SELF_BACKDROP_FACES) return null
-        val small = composedBackdrop() ?: return null
-        if (ringInkKey !== composedBackdropKey) {
-            ringInkKey = composedBackdropKey
-            val pixels = IntArray(small.width * small.height)
-            small.getPixels(pixels, 0, small.width, 0, 0, small.width, small.height)
-            ringInkRead = GroundPicture(small.width, small.height, pixels).ringInk
-        }
-        return ringInkRead
-    }
+    private fun playerRingInk(): MeterInk? =
+            if (face in BackgroundLayerStack.SELF_BACKDROP_FACES) null else playerGround()?.ringInk
 
     /** Runs [draw], a readout of [style], turned over where [ReadoutPlates] and the ground of
      *  [panel] ask for it. */
@@ -4628,6 +4621,11 @@ class WatchPreviewView @JvmOverloads constructor(
         if (demonstratedFace != "split") {
             drawBackgroundLayers(canvas, geometry)
             drawCoverFrame(canvas, geometry, demonstratedFace)
+        }
+        if (playerGround() != null && sceneVeil != 0) {
+            fillPaint.shader = null
+            fillPaint.color = sceneVeil
+            canvas.drawRect(geometry.bounds, fillPaint)
         }
         faceOnCover = demonstratedFace.takeIf { it in CoverInk.LAYOUTS }
         when (demonstratedFace) {
