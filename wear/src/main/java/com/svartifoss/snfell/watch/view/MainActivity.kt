@@ -6583,15 +6583,18 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
     private val openPhoneAudioOutputListener = Observer<Unit?> {
-        if (viewModel.musicState.value?.data?.audioOutputs == true) {
+        val state = viewModel.musicState.value?.data
+        if (state?.audioOutputs == true || state?.audioOutputList == true) {
             startMenu(showCustomList = true, customListId = CustomLists.AUDIO_OUTPUTS)
-            return@Observer
+        } else {
+            PhoneAudioOutput.open(this, ::sayContinueOnPhone)
         }
-        PhoneAudioOutput.open(this) {
-            // The switcher is on the phone, so the wrist says where to look - the same
-            // confirmation a streaming shortcut opened on the phone shows.
-            if (!isFinishing && !isDestroyed) showContinueOnPhone(this)
-        }
+    }
+
+    /** What was opened is on the phone, so the wrist says where to look - the same confirmation a
+     *  streaming shortcut opened on the phone shows. */
+    private fun sayContinueOnPhone() {
+        if (!isFinishing && !isDestroyed) showContinueOnPhone(this)
     }
 
     private val openFacePickerListener = Observer<Unit?> {
@@ -6698,8 +6701,19 @@ class MainActivity : WearCompanionWatchActivity(),
             return@registerForActivityResult
         }
 
+        if (data.getBooleanExtra(MenuActivity.RESULT_EXTRA_PAIR_OUTPUT, false)) {
+            PhoneAudioOutput.pair(this, ::sayContinueOnPhone)
+            return@registerForActivityResult
+        }
+
         val listId = data.getStringExtra(MenuActivity.RESULT_EXTRA_LIST_ID)
         val entryId = data.getStringExtra(MenuActivity.RESULT_EXTRA_ENTRY_ID)
+        if (listId == CustomLists.AUDIO_OUTPUTS &&
+                viewModel.musicState.value?.data?.audioOutputs != true) {
+            // This phone shows where the sound can go and lets nobody but the person move it.
+            PhoneAudioOutput.open(this, ::sayContinueOnPhone)
+            return@registerForActivityResult
+        }
         if (listId != null && entryId != null) {
             // Play or Shuffle when the menu showed the shortcut's own screen; as saved otherwise.
             viewModel.executeItemFromCustomMenu(

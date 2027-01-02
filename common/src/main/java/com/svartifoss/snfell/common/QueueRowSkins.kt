@@ -140,6 +140,15 @@ object QueueRowSkins {
                 panel = QueuePanelRow(skin, colors, dim, isPlaying))
     }
 
+    /** What a style without a colour of its own fills its playing row with. It shines among dark
+     *  rows, and among light ones it has to be deep instead. */
+    fun lit(accent: Int, ground: BackdropBand): Int {
+        val shining = PaletteTransforms.surfaceAccent(accent)
+        if (!RowSurface.isLight(ground)) return shining
+        val resting = QueueRowFill.Solid(RowSurface.resting(accent, ground))
+        return Legibility.over(shining, WindowColors.groundUnder(resting, ground), Legibility.GLYPH)
+    }
+
     /**
      * The skin of one row of style [token], for the playing entry or any other ([isPlaying]),
      * from the queue's resolved [accent] and its two companions, lying on [ground].
@@ -158,14 +167,7 @@ object QueueRowSkins {
     ): QueueRowSkin {
         val resting = RowSurface.resting(accent, ground)
         val raised = RowSurface.resting(accent, ground, RowSurface.RAISED)
-        // The playing row shines among dark ones. Among light ones it has to be deep instead.
-        val shining = PaletteTransforms.surfaceAccent(accent)
-        val lit = if (RowSurface.isLight(ground)) {
-            Legibility.over(shining, WindowColors.groundUnder(QueueRowFill.Solid(resting), ground),
-                    Legibility.GLYPH)
-        } else {
-            shining
-        }
+        val lit = lit(accent, ground)
         val style = QueueStyles.spec(token)
         val layoutSkin = if (style.skinned) PanelSkins.of(style.token) else null
         if (layoutSkin != null) {

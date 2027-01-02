@@ -23,6 +23,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -43,6 +44,7 @@ import androidx.compose.ui.graphics.asImageBitmap
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.selected
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -96,7 +98,11 @@ sealed interface MenuContent {
     data class Actions(val items: List<ButtonAction>) : MenuContent
 
     /** A phone-pushed custom list (playlists, search results, ...) - title + subtitle rows. */
-    data class Custom(val list: CustomListWithBitmaps) : MenuContent
+    data class Custom(
+            val list: CustomListWithBitmaps,
+            /** Whether the audio outputs end in "Pair new device", for a phone that can open it. */
+            val offersPairing: Boolean = false
+    ) : MenuContent
 }
 
 private const val SUBTITLE_ALPHA = 0.65f
@@ -130,6 +136,8 @@ fun MenuScreen(
         onHelpClick: () -> Unit,
         onEntryClick: (listId: String, entryId: String) -> Unit,
         onEntryLongClick: (listId: String, entryId: String) -> Unit,
+        /** The last row of the audio outputs, which looks for a new device on the phone. */
+        onPairClick: () -> Unit = {},
         onCenterItemChanged: (Int) -> Unit,
         onCenterConfirm: () -> Unit,
         onDetailPlay: (ShortcutPlayMode) -> Unit = {},
@@ -179,6 +187,7 @@ fun MenuScreen(
                             onHelpClick = onHelpClick,
                             onEntryClick = onEntryClick,
                             onEntryLongClick = onEntryLongClick,
+                            onPairClick = onPairClick,
                             onCenterItemChanged = onCenterItemChanged,
                             onCenterConfirm = onCenterConfirm)
                 }
@@ -217,6 +226,7 @@ private fun MenuListLayer(
         onHelpClick: () -> Unit,
         onEntryClick: (listId: String, entryId: String) -> Unit,
         onEntryLongClick: (listId: String, entryId: String) -> Unit,
+        onPairClick: () -> Unit,
         onCenterItemChanged: (Int) -> Unit,
         onCenterConfirm: () -> Unit
 ) {
@@ -285,6 +295,9 @@ private fun MenuListLayer(
                         // it to the phone player's queue; browsable rows are navigation targets
                         // and therefore do not offer either action.
                         val deletable = content.list.listId == CustomLists.SEARCH_HISTORY
+                        val outputs = content.list.listId == CustomLists.AUDIO_OUTPUTS
+                        val inUse = if (!outputs) null else MenuListLayout.outputInUse(
+                                content.list.activeEntryId, content.list.items.map { it.listItem })
 
                         itemsIndexed(content.list.items) { _, item ->
                             if (item.listItem.entryId == CustomLists.SPECIAL_ITEM_ERROR) {
@@ -297,8 +310,9 @@ private fun MenuListLayer(
                                 CustomEntryRow(
                                         item = item,
                                         theme = theme,
-                                        appIcon = content.list.listId == CustomLists.OPEN_PLAYERS ||
-                                                content.list.listId == CustomLists.AUDIO_OUTPUTS,
+                                        appIcon = outputs ||
+                                                content.list.listId == CustomLists.OPEN_PLAYERS,
+                                        chosen = if (outputs) item.listItem.entryId == inUse else null,
                                         onClick = if (alwaysPickCenter) onCenterConfirm
                                                   else { { onEntryClick(content.list.listId, item.listItem.entryId) } },
                                         onLongClick = if (deletable || queueable ||
@@ -308,6 +322,11 @@ private fun MenuListLayer(
                                             null
                                         }
                                 )
+                            }
+                        }
+                        if (content.offersPairing) {
+                            item(key = "pair") {
+                                PairRow(theme, if (alwaysPickCenter) onCenterConfirm else onPairClick)
                             }
                         }
                     }
@@ -338,6 +357,10 @@ private fun MenuListLayer(
 private fun MenuHeading(header: MenuHeader?, theme: WindowTheme) {
     if (header == null) {
         Spacer(Modifier.height(1.dp))
+        return
+    }
+    if (header == MenuHeader.AUDIO_OUTPUTS) {
+        QuestionHeading(stringResource(header.titleRes), theme)
         return
     }
     Row(
@@ -374,6 +397,31 @@ private fun MenuHeading(header: MenuHeader?, theme: WindowTheme) {
                 overflow = TextOverflow.Ellipsis)
     }
 }
+
+/** The heading of a list that asks for one answer: what it asks, in two lines and with no glyph,
+ *  since the rows under it each have their own. */
+@Composable
+private fun QuestionHeading(title: String, theme: WindowTheme) {
+    Box(
+            modifier = Modifier.fillMaxWidth().padding(bottom = 6.dp).semantics { heading() },
+            contentAlignment = Alignment.Center
+    ) {
+        Text(
+                modifier = Modifier.widthIn(max = QUESTION_WIDTH),
+                text = title,
+                color = theme.ink,
+                fontFamily = LocalWatchUiFontFamily.current,
+                fontWeight = FontWeight.Bold,
+                fontSize = 17.sp,
+                lineHeight = 20.sp,
+                textAlign = TextAlign.Center,
+                maxLines = 3,
+                overflow = TextOverflow.Ellipsis)
+    }
+}
+
+/** Narrow enough for the question to break in the middle instead of running across the glass. */
+private val QUESTION_WIDTH = 124.dp
 
 private val MenuHeader.iconRes: Int
     get() = when (this) {
@@ -557,6 +605,43 @@ private fun HelpRow(theme: WindowTheme, onClick: () -> Unit) {
             }, theme, onClick)
 }
 
+/** Under the outputs the phone knows, the way to one it does not: outlined, because it is an offer
+ *  and not one more place the sound can go. */
+@Composable
+private fun PairRow(theme: WindowTheme, onClick: () -> Unit) {
+    val skin = theme.outlinedRow
+    val ink = theme.inkOn(skin)
+    Row(
+            modifier = Modifier
+                    .fillMaxWidth()
+                    .windowRow(theme, skin)
+                    .clickable(onClick = onClick)
+                    .heightIn(min = LIST_ROW_HEIGHT)
+                    .padding(
+                            horizontal = theme.textInset,
+                            vertical = QUEUE_ARTWORK_INSET),
+            verticalAlignment = Alignment.CenterVertically
+    ) {
+        Box(Modifier.size(GLYPH_SIZE), contentAlignment = Alignment.Center) {
+            Icon(
+                    painter = painterResource(R.drawable.ic_add),
+                    contentDescription = null,
+                    tint = ink,
+                    modifier = Modifier.size(APP_ICON_SIZE))
+        }
+        Spacer(Modifier.width(10.dp))
+        Text(
+                modifier = Modifier.weight(1f),
+                text = stringResource(R.string.audio_output_pair),
+                color = ink,
+                fontFamily = LocalWatchUiFontFamily.current,
+                fontWeight = FontWeight.Bold,
+                fontSize = 15.sp,
+                maxLines = 2,
+                overflow = TextOverflow.Ellipsis)
+    }
+}
+
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun CustomEntryRow(
@@ -565,9 +650,12 @@ private fun CustomEntryRow(
         /** The picture is an app's own mark, not a cover: it is drawn as an [ActionRow] draws one,
          *  and never fills the row. */
         appIcon: Boolean,
+        /** In a list that is a single choice, whether this row is it. Null in every other one. */
+        chosen: Boolean? = null,
         onClick: () -> Unit,
         onLongClick: (() -> Unit)? = null
 ) {
+    val skin = if (chosen == true) theme.chosenRow else theme.row
     val title = item.listItem.entryTitle
     val subtitle = item.listItem.entrySubtitle.takeIf { item.listItem.hasEntrySubtitle() }
     val icon: Bitmap? = item.icon
@@ -579,11 +667,12 @@ private fun CustomEntryRow(
     val showsThumbnail = icon != null && (coverImage == null || coverStyle.coverKeepsThumbnail)
     val outline = theme.appearance.outline
     // A row filled with its cover is written over the cover's own shade.
-    val ink = if (coverImage != null) theme.inkOnCover else theme.inkOn(theme.row)
+    val ink = if (coverImage != null) theme.inkOnCover else theme.inkOn(skin)
     Row(
             modifier = Modifier
                     .fillMaxWidth()
-                    .windowRow(theme, cover = if (coverImage != null) {
+                    .then(if (chosen == null) Modifier else Modifier.semantics { selected = chosen })
+                    .windowRow(theme, skin, cover = if (coverImage != null) {
                         Modifier.coverFill(
                                 coverImage,
                                 remember(outline) { QueueOutlineShape(outline) },
@@ -640,7 +729,7 @@ private fun CustomEntryRow(
                 Text(
                         text = subtitle,
                         color = if (coverImage != null) ink.copy(alpha = SUBTITLE_ALPHA)
-                                else theme.quietInkOn(theme.row, SUBTITLE_ALPHA),
+                                else theme.quietInkOn(skin, SUBTITLE_ALPHA),
                         fontFamily = LocalWatchUiFontFamily.current,
                         fontSize = 12.sp,
                         maxLines = 1,

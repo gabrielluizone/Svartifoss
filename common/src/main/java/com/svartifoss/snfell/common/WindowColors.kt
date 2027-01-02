@@ -1,8 +1,10 @@
 package com.svartifoss.snfell.common
 
 import com.svartifoss.snfell.common.color.BackdropBand
+import com.svartifoss.snfell.common.color.ColorMath
 import com.svartifoss.snfell.common.color.Contrast
 import com.svartifoss.snfell.common.color.Legibility
+import kotlin.math.abs
 import kotlin.math.roundToInt
 
 /**
@@ -43,6 +45,36 @@ object WindowColors {
                 accent or OPAQUE, groundUnder(idle.fill, ground), Legibility.GLYPH)
         return playing.copy(fill = QueueRowFill.Solid(fill), onColor = Legibility.ink(fill))
     }
+
+    /**
+     * What is chosen in a list that is a single choice (the audio output in use), from the [playing]
+     * and [idle] rows of the queue's style.
+     *
+     * Nothing plays there, so a style that only fills its playing row gets the quieter surface of a
+     * chosen thing instead ([RowSurface.chosen]): a dark pill in the theme's colour. Where the rows
+     * at rest are nearly as dark as it is, it would be one more of them, and [marked] says it.
+     */
+    fun chosen(
+            playing: QueueRowSkin,
+            idle: QueueRowSkin,
+            accent: Int,
+            lit: Int,
+            ground: BackdropBand = BLACK_GROUND
+    ): QueueRowSkin {
+        if (playing.panel != null || playing.fill != QueueRowFill.Solid(lit)) return playing
+        val fill = RowSurface.chosen(accent, ground)
+        val rest = ColorMath.lstarFromY(groundUnder(idle.fill, ground).mean * 100.0)
+        val own = ColorMath.lstarFromY(Legibility.luminance(fill) * 100.0)
+        if (abs(own - rest) < LEAST_STEP) return marked(playing, idle, accent, lit, ground)
+        return playing.copy(fill = QueueRowFill.Solid(fill), onColor = Legibility.ink(fill))
+    }
+
+    /** A row that is an offer and not one of the list ("Pair new device"): its outline, in the
+     *  theme's [accent], over the bare [ground]. */
+    fun outlined(accent: Int, ground: BackdropBand = BLACK_GROUND): QueueRowSkin = QueueRowSkin(
+            fill = QueueRowFill.Solid(0),
+            onColor = Legibility.inkOver(ground),
+            border = QueueRowStroke(1.5f, Legibility.over(accent or OPAQUE, ground, Legibility.GLYPH)))
 
     /**
      * [skin]'s text colour over [ground].
@@ -121,4 +153,7 @@ object WindowColors {
 
     private const val OPAQUE = 0xFF000000.toInt()
     private const val QUIET_STEP = .05f
+
+    /** The least difference in tone between two rows that are to be told apart at a glance. */
+    private const val LEAST_STEP = 9.0
 }

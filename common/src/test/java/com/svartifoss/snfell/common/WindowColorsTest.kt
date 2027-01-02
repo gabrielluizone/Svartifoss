@@ -1,7 +1,9 @@
 package com.svartifoss.snfell.common
 
 import com.svartifoss.snfell.common.color.BackdropBand
+import com.svartifoss.snfell.common.color.ColorMath
 import com.svartifoss.snfell.common.color.Legibility
+import kotlin.math.abs
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNotEquals
 import org.junit.Assert.assertSame
@@ -59,6 +61,55 @@ class WindowColorsTest {
         val blend = QueueRowSkin(
                 QueueRowFill.Gradient(QueueRowFill.Direction.VERTICAL, listOf(MINT, SAGE)), BLACK)
         assertSame(blend, WindowColors.marked(blend, idle, accent = SAGE, lit = MINT))
+    }
+
+    @Test
+    fun `what is chosen is a dark pill, set apart from the rows at rest and read, on any ground`() {
+        listOf(0f, .02f, .05f, .1f, .18f, .4f, .7f, 1f).map(BackdropBand::uniform).forEach { ground ->
+            ACCENTS.forEach { accent ->
+                val rest = QueueRowSkin(
+                        QueueRowFill.Solid(RowSurface.resting(accent, ground)), WHITE)
+                val chosen = WindowColors.chosen(playing(MINT), rest, accent, MINT, ground)
+                val fill = fillOf(chosen)
+                val under = WindowColors.groundUnder(rest.fill, ground)
+                val name = "%08x on a ground of %s".format(accent, ground.mean)
+                assertTrue("$name cannot be read", Legibility.meets(chosen.onColor, fill, Legibility.TEXT))
+                val step = ColorMath.lstarFromArgb(fill) - ColorMath.lstarFromY(under.mean * 100.0)
+                assertTrue("$name is one more of the rows: $step", abs(step) >= 9.0)
+            }
+        }
+        // On the app's own black it is the theme's dark container and not the row that shines.
+        val dark = WindowColors.chosen(playing(MINT), idle, SAGE, MINT)
+        assertEquals(RowSurface.chosen(SAGE, WindowColors.BLACK_GROUND), fillOf(dark))
+    }
+
+    @Test
+    fun `among rows nearly as dark as it is, what is chosen takes the theme's colour`() {
+        val rest = QueueRowSkin(
+                QueueRowFill.Solid(RowSurface.chosen(SAGE, WindowColors.BLACK_GROUND)), WHITE)
+        assertEquals(WindowColors.marked(playing(MINT), rest, SAGE, MINT),
+                WindowColors.chosen(playing(MINT), rest, SAGE, MINT))
+    }
+
+    @Test
+    fun `a style that draws its playing row keeps its drawing for what is chosen`() {
+        val drawn = QueueRowSkin(QueueRowFill.Solid(0), SAGE, border = QueueRowStroke(3f, SAGE))
+        assertSame(drawn, WindowColors.chosen(drawn, idle, accent = SAGE, lit = MINT))
+    }
+
+    @Test
+    fun `an offer is an outline that can be seen on any ground, and nothing behind its words`() {
+        listOf(0f, .05f, .18f, .4f, .7f, 1f).map(BackdropBand::uniform).forEach { ground ->
+            ACCENTS.forEach { accent ->
+                val skin = WindowColors.outlined(accent, ground)
+                val name = "%08x on a ground of %s".format(accent, ground.mean)
+                assertEquals(QueueRowFill.Solid(0), skin.fill)
+                assertTrue("$name is lost",
+                        Legibility.isLegibleOver(skin.border!!.color, ground, Legibility.GLYPH))
+                assertTrue("$name cannot be read",
+                        Legibility.isLegibleOver(skin.onColor, ground, Legibility.TEXT))
+            }
+        }
     }
 
     @Test

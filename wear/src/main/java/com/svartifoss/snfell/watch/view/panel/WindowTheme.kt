@@ -34,7 +34,6 @@ import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.MiscPreferences
-import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.QueueAppearance
 import com.svartifoss.snfell.common.QueueRowAppearance
 import com.svartifoss.snfell.common.QueueRowFill
@@ -99,9 +98,25 @@ data class WindowTheme(
                 playing = skin(triad, active = true),
                 idle = row,
                 accent = triad.primary,
-                lit = PaletteTransforms.surfaceAccent(triad.primary),
+                lit = QueueRowSkins.lit(triad.primary, ground),
                 ground = ground)
     }
+
+    /** What is chosen in a list that is a single choice: the audio output in use. */
+    val chosenRow: QueueRowSkin = if (triad == null) {
+        NEUTRAL_MARKED_ROW
+    } else {
+        WindowColors.chosen(
+                playing = skin(triad, active = true),
+                idle = row,
+                accent = triad.primary,
+                lit = QueueRowSkins.lit(triad.primary, ground),
+                ground = ground)
+    }
+
+    /** A row that offers something beside the list's own, such as another device to pair. */
+    val outlinedRow: QueueRowSkin =
+            WindowColors.outlined(triad?.primary ?: WatchTheme.COLOR_WHITE, ground)
 
     /** Text straight on the ground. */
     val ink: Color = Color(Legibility.inkOver(ground))

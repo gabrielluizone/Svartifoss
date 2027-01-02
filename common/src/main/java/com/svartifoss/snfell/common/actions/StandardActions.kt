@@ -85,6 +85,9 @@ object StandardActions {
      */
     const val PHONE_AUDIO_OUTPUT_URI = "svartifoss://audio-output"
 
+    /** The same link, for the phone's search for a new Bluetooth device. */
+    const val PHONE_AUDIO_OUTPUT_PAIR_URI = "$PHONE_AUDIO_OUTPUT_URI/pair"
+
     /**
      * Shows the players open on the phone, to choose which one the watch controls.
      *

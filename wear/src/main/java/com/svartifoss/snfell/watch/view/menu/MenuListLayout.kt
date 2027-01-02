@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.watch.view.menu
 
 import com.svartifoss.snfell.common.CustomLists
+import com.svartifoss.snfell.proto.CustomList
 
 /**
  * What heads a list in the menu, named by what the list *is* rather than by how it was reached:
@@ -56,6 +57,14 @@ object MenuListLayout {
 
     /** The place, counted as an entry, of the row under the [actions] that opens the help. */
     fun helpIndex(actions: Int): Int = actions
+
+    /** The same for the row under the [outputs] of the phone that looks for a new device. */
+    fun pairIndex(outputs: Int): Int = outputs
+
+    /** Which of [entries] is the output in use, by its id. A phone from before it was named in
+     *  [activeEntryId] only wrote it under the name. */
+    fun outputInUse(activeEntryId: String?, entries: List<CustomList.ListEntry>): String? =
+            activeEntryId ?: entries.firstOrNull { it.hasEntrySubtitle() }?.entryId
 
     /** The entry centred at list position [centerItemIndex], or null while the heading is. */
     fun entryIndexAt(centerItemIndex: Int): Int? =

@@ -1773,7 +1773,8 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
                             list.actionsList.map { entry ->
                                 val icon = entry.entryIconPng.takeIf { entry.hasEntryIconPng() }
                                 CustomListItemWithIcon(entry, icon?.let { decodeFromPhone(it.toByteArray()) })
-                            })
+                            },
+                            list.activeEntryId.takeIf { it.isNotEmpty() })
                 }
                 // A late answer to the other question would replace the list being waited for.
                 if (answer.listId == askedListId) askedList.value = answer

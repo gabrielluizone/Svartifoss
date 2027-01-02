@@ -25,6 +25,7 @@ import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.LibraryEntry
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.proto.ShortcutPlayMode
+import com.svartifoss.snfell.watch.communication.CustomListWithBitmaps
 import com.svartifoss.snfell.watch.communication.ShortcutPlayRequest
 import com.svartifoss.snfell.watch.communication.UiOpenServiceConnection
 import com.svartifoss.snfell.watch.communication.WatchMusicService
@@ -80,6 +81,7 @@ class MenuActivity : ComponentActivity() {
         const val RESULT_EXTRA_LIST_ID = "ListId"
         const val RESULT_EXTRA_ENTRY_ID = "EntryId"
         const val RESULT_EXTRA_OPEN_HELP = "OpenHelp"
+        const val RESULT_EXTRA_PAIR_OUTPUT = "PairOutput"
     }
 
     private val viewModel: MenuViewModel by viewModels()
@@ -133,7 +135,7 @@ class MenuActivity : ComponentActivity() {
                     CustomLists.PLAYLIST_SHORTCUTS -> streamingShortcuts
                     CustomLists.OPEN_PLAYERS, CustomLists.AUDIO_OUTPUTS -> askedList
                     else -> customList
-                }?.let { MenuContent.Custom(it) }
+                }?.let { MenuContent.Custom(it, offersPairing(it)) }
             } else {
                 actions?.let { MenuContent.Actions(it) }
             }
@@ -163,6 +165,7 @@ class MenuActivity : ComponentActivity() {
                     onHelpClick = { returnHelp() },
                     onEntryClick = { listId, entryId -> returnCustomEntry(listId, entryId) },
                     onEntryLongClick = { listId, entryId -> longPressEntry(listId, entryId) },
+                    onPairClick = { returnPairing() },
                     onCenterItemChanged = { centerItemIndex = it },
                     onCenterConfirm = { confirmCenterItem() },
                     onDetailPlay = { mode -> playShortcut(mode) },
@@ -222,6 +225,10 @@ class MenuActivity : ComponentActivity() {
                 CustomLists.OPEN_PLAYERS, CustomLists.AUDIO_OUTPUTS -> viewModel.askedList.value
                 else -> viewModel.customList.value
             } ?: return
+            if (offersPairing(list) && centerItemIndex == MenuListLayout.pairIndex(list.items.size)) {
+                returnPairing()
+                return
+            }
             val entry = list.items.getOrNull(centerItemIndex)?.listItem ?: return
             returnCustomEntry(list.listId, entry.entryId)
         } else {
@@ -236,6 +243,17 @@ class MenuActivity : ComponentActivity() {
     private fun returnHelp() {
         buzz()
         setResult(RESULT_OK, Intent().putExtra(RESULT_EXTRA_OPEN_HELP, true))
+        safeFinish()
+    }
+
+    /** Only under outputs: a list that is a sentence ("No answer from the phone") offers nothing. */
+    private fun offersPairing(list: CustomListWithBitmaps): Boolean =
+            list.listId == CustomLists.AUDIO_OUTPUTS && viewModel.phoneOpensPairing &&
+                    !MenuListLayout.isOnlyMessage(list.items.map { it.listItem.entryId })
+
+    private fun returnPairing() {
+        buzz()
+        setResult(RESULT_OK, Intent().putExtra(RESULT_EXTRA_PAIR_OUTPUT, true))
         safeFinish()
     }
 
@@ -265,6 +283,18 @@ class MenuActivity : ComponentActivity() {
         // A list's own explanation ("No shortcuts yet") is not something to pick.
         if (entryId == CustomLists.SPECIAL_ITEM_ERROR) return
         buzz()
+
+        if (listId == CustomLists.AUDIO_OUTPUTS) {
+            val list = viewModel.askedList.value
+            val inUse = list?.let { asked ->
+                MenuListLayout.outputInUse(asked.activeEntryId, asked.items.map { it.listItem })
+            }
+            // Where the sound already is: seen, so the list closes and nothing has to change.
+            if (entryId == inUse) {
+                safeFinish()
+                return
+            }
+        }
 
         if (listId == CustomLists.PLAYLIST_SHORTCUTS) {
             val item = viewModel.streamingShortcuts.value?.items

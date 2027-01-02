@@ -98,6 +98,10 @@ class MenuViewModel @Inject constructor(
         addSource(phoneConnection.askedList) { value = it }
     }
 
+    /** Whether the phone app is new enough to open its search for a device - see `PhoneAudioOutput.pair`. */
+    val phoneOpensPairing: Boolean
+        get() = phoneConnection.musicState.value?.data?.audioOutputList == true
+
     private var listRequest: Job? = null
 
     /** Dedicated, persistent cache. The generic-list source is a compatibility fallback for a

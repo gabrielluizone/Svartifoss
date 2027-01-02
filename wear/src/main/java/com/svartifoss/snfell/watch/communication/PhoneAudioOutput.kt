@@ -27,12 +27,20 @@ object PhoneAudioOutput {
     private val scope = CoroutineScope(SupervisorJob() + Dispatchers.Main.immediate)
 
     /** Asks the phone to show its switcher; [onOpened] runs on the main thread if it accepted. */
-    fun open(context: Context, onOpened: () -> Unit = {}) {
+    fun open(context: Context, onOpened: () -> Unit = {}) =
+            show(context, StandardActions.PHONE_AUDIO_OUTPUT_URI, onOpened)
+
+    /** Asks the phone to look for a new Bluetooth device. Only for a phone app that says it knows
+     *  the link (`MusicState.audioOutputList`). */
+    fun pair(context: Context, onOpened: () -> Unit = {}) =
+            show(context, StandardActions.PHONE_AUDIO_OUTPUT_PAIR_URI, onOpened)
+
+    private fun show(context: Context, link: String, onOpened: () -> Unit) {
         val app = context.applicationContext
         scope.launch {
             val opened = try {
                 RemoteActivityHelper(app, ContextCompat.getMainExecutor(app)).startRemoteActivity(
-                        Intent(Intent.ACTION_VIEW, Uri.parse(StandardActions.PHONE_AUDIO_OUTPUT_URI))
+                        Intent(Intent.ACTION_VIEW, Uri.parse(link))
                                 .addCategory(Intent.CATEGORY_BROWSABLE)
                                 .setPackage(app.packageName)).await()
                 true
