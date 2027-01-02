@@ -779,17 +779,32 @@ class MainActivity : WearCompanionWatchActivity(),
     private val colorTransition = AlbumColorTransition()
     private val changingColors = mutableStateOf<AlbumFaceColors?>(null)
 
+    private fun resolvedFaceColors() = AlbumFaceColors(
+            faceState.value, progressSecondaryAccentColor, progressTertiaryAccentColor)
+
+    private fun showPlayerColors(colors: AlbumFaceColors) {
+        binding.seekBar.setPaletteColors(colors.progress, colors.progressSecondary, colors.progressTertiary)
+        if (binding.classicTextBlock.visibility == View.VISIBLE) {
+            binding.textArtist.setTextColor(colors.artist)
+            binding.textTitle.setTextColor(colors.title ?: Color.WHITE)
+            binding.ambientClock.setTextColor(colors.clock)
+        }
+    }
+
     private fun stopColorTransition() {
         colorTransition.cancel()
+        if (changingColors.value != null) showPlayerColors(resolvedFaceColors())
         changingColors.value = null
     }
 
     private fun transitionAlbumColors(from: AlbumFaceColors) {
-        val target = AlbumFaceColors(faceState.value)
+        val target = resolvedFaceColors()
         if (from == target) return
         // Do not re-run palette extraction, rebind the panels or republish artwork each frame.
         colorTransition.start { fraction ->
-            changingColors.value = if (fraction >= 1f) null else from.towards(target, fraction)
+            val visible = if (fraction >= 1f) null else from.towards(target, fraction)
+            changingColors.value = visible
+            showPlayerColors(visible ?: target)
         }
     }
 
@@ -2715,10 +2730,11 @@ class MainActivity : WearCompanionWatchActivity(),
             publishArt: Boolean = false
     ) {
         val animate = publishArt && art != null && faceState.value.albumArt != null &&
-                wearDynamicAccentEnabled && !ambientObserver.isAmbient && binding.expressiveFace.isShown &&
+                wearDynamicAccentEnabled && !ambientObserver.isAmbient &&
+                (binding.expressiveFace.isShown || binding.classicTextBlock.isShown) &&
                 lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) &&
                 Preferences.getBoolean(preferences, MiscPreferences.WEAR_ALBUM_COLOR_FADE)
-        val from = if (animate) changingColors.value ?: AlbumFaceColors(faceState.value) else null
+        val from = if (animate) changingColors.value ?: resolvedFaceColors() else null
         stopColorTransition()
         rawAccentColor = color
         secondaryColor?.let { rawSecondaryAccentColor = it }

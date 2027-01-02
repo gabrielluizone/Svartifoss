@@ -10,6 +10,8 @@ internal data class AlbumFaceColors(
         val secondary: Int,
         val tertiary: Int,
         val progress: Int,
+        val progressSecondary: Int,
+        val progressTertiary: Int,
         val artist: Int,
         val title: Int?,
         val clock: Int,
@@ -18,9 +20,10 @@ internal data class AlbumFaceColors(
         val pill: Int,
         val pillText: Int
 ) {
-    constructor(s: NowPlayingFaceState) : this(
+    constructor(s: NowPlayingFaceState, progressSecondary: Int, progressTertiary: Int) : this(
             s.accentColor, s.materialSurfaceColor, s.secondaryAccentColor, s.tertiaryAccentColor,
-            s.progressColor, s.artistColor, s.titleColor, s.clockColor, s.backdropShadingColor,
+            s.progressColor, progressSecondary, progressTertiary, s.artistColor, s.titleColor,
+            s.clockColor, s.backdropShadingColor,
             s.backgroundLayers, s.upNextPillFill, s.upNextPillTextColor)
 
     fun applyTo(s: NowPlayingFaceState) = s.copy(
@@ -45,7 +48,8 @@ internal data class AlbumFaceColors(
         return AlbumFaceColors(
                 mix(accent, target.accent), mix(surface, target.surface),
                 mix(secondary, target.secondary), mix(tertiary, target.tertiary),
-                mix(progress, target.progress), mix(artist, target.artist),
+                mix(progress, target.progress), mix(progressSecondary, target.progressSecondary),
+                mix(progressTertiary, target.progressTertiary), mix(artist, target.artist),
                 if (title != null && target.title != null) mix(title, target.title) else target.title,
                 mix(clock, target.clock), mix(shade, target.shade), background,
                 mix(pill, target.pill), mix(pillText, target.pillText))
