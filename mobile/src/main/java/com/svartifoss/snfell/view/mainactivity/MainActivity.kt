@@ -343,7 +343,10 @@ class MainActivity : WearCompanionPhoneActivity(),
         // The Watch tab is excluded outright. Its whole surface is the live preview plus the
         // appearance list, and a floating button parked over the bottom-right corner covers the
         // controls being edited - on a tab where "resume playback" is not what the user came for.
-        val hidesPlayFab = isFabFragment || currentFragment is WatchFaceFragment
+        // Settings is out for the same reason: it is a list to its very last row, and the button
+        // covered the arrow of whichever row had stopped under it, Credits among them.
+        val hidesPlayFab = isFabFragment || currentFragment is WatchFaceFragment ||
+                currentFragment is SettingsHomeFragment
         binding.fabPlay.visibility =
                 if (miniPlayerController == null && !hidesPlayFab) View.VISIBLE else View.GONE
     }
