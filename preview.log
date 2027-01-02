@@ -1,0 +1,11 @@
+--------- beginning of main
+--------- beginning of system
+01-02 05:42:24.339 I/ActivityTaskManager( 1966): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[395,636][520,800]} from uid 10108
+01-02 05:42:25.336 I/ActivityTaskManager( 1966): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10146
+01-02 05:42:25.838 W/ActivityTaskManager( 1966): Activity top resumed state loss timeout for ActivityRecord{21e2689 u0 com.svartifoss.snfell/.LauncherIconOriginal t9}
+01-02 05:42:25.838 W/ActivityTaskManager( 1966): Activity pause timeout for ActivityRecord{21e2689 u0 com.svartifoss.snfell/.LauncherIconOriginal t9}
+01-02 05:42:25.883 I/OpenGLRenderer(11425): Davey! duration=902ms; Flags=1, IntendedVsync=270866594429, Vsync=271349927743, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=271358102060, AnimationStart=271358177700, PerformTraversalsStart=271358460880, DrawStart=271679040140, SyncQueued=271679808670, SyncStart=271683116830, IssueDrawCommandsStart=271683205770, SwapBuffers=271684599140, FrameCompleted=271772047120, DequeueBufferDuration=85000, QueueBufferDuration=2423000, 
+01-02 05:42:26.052 I/Choreographer(11425): Skipped 33 frames!  The application may be doing too much work on its main thread.
+01-02 05:42:27.136 I/OpenGLRenderer(11425): Davey! duration=813ms; Flags=0, IntendedVsync=272199696068, Vsync=272616362718, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=272623578920, AnimationStart=272623635740, PerformTraversalsStart=272630224890, DrawStart=272630373360, SyncQueued=272630519840, SyncStart=272643252780, IssueDrawCommandsStart=272643431290, SwapBuffers=272939098150, FrameCompleted=273025658310, DequeueBufferDuration=33754000, QueueBufferDuration=33563000, 
+01-02 05:42:27.215 I/ActivityTaskManager( 1966): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity: +1s556ms
+01-02 05:42:50.242 I/ActivityTaskManager( 1966): START u0 {flg=0x10000000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity (has extras)} from uid 0
