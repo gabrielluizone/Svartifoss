@@ -500,9 +500,9 @@ class MainActivity : WearCompanionWatchActivity(),
 
         /** The glass is this wide where the message rests, with its corners inside it. */
         private const val MESSAGE_WIDTH_FRACTION = .68f
-        /** What is left between the song's text and the message, and how high the text may go. */
+        /** What is left between the song's text and the message, and how small the text may get. */
         private const val MESSAGE_GAP_DP = 4f
-        private const val MESSAGE_LIFT_CEILING = .06f
+        private const val MESSAGE_SMALLEST_SONG = .65f
 
         private const val SECOND_BUZZ_MS = 140L
         private const val CANNOT_BUZZ_MS = 220L
@@ -6887,43 +6887,38 @@ class MainActivity : WearCompanionWatchActivity(),
         if (message.visibility != View.VISIBLE) message.alpha = 0f
         message.visibility = View.VISIBLE
         message.animate().alpha(1f).setDuration(MESSAGE_FADE_MS).withEndAction(null).start()
-        // Its height is the text's, so how far the song has to move is known after the layout.
-        message.doOnPreDraw { liftSongAbove(message) }
+        // Its height is the text's, so how much room the song has is known after the layout.
+        message.doOnPreDraw { makeRoomFor(message) }
         handler.postDelayed(hideMessage, durationMs)
     }
 
     /**
-     * Moves the text of Classic and Matejdro up by as much as [message] would lie on it, and no
-     * further than the clock. A long title reaches down to where the message rests, and its last
-     * line was under it for as long as it was read.
+     * Draws the text of Classic and Matejdro as much smaller as it takes to end above [message]. A
+     * long title reaches down to where the message rests, and its last line was under it for as
+     * long as it was read. Smaller and not higher, because the artist is already as wide as the
+     * round glass allows at its height.
      */
-    private fun liftSongAbove(message: View) {
+    private fun makeRoomFor(message: View) {
         if (message.visibility != View.VISIBLE || binding.classicTextBlock.visibility != View.VISIBLE) return
+        val block = binding.classicMetadataBlock
         val lines = listOf(binding.classicArtistRow, binding.textTitle, binding.textPlaybackTime)
                 .filter { it.visibility == View.VISIBLE && it.height > 0 }
-        if (lines.isEmpty()) return
-        val moved = binding.classicTextBlock.translationY
+        if (lines.isEmpty() || block.height == 0) return
         val spot = Rect()
-        fun topOf(view: View): Float {
-            spot.set(0, 0, view.width, view.height)
-            binding.root.offsetDescendantRectToMyCoords(view, spot)
-            return spot.top.toFloat()
-        }
-        val anchor = binding.classicMetadataBlock.translationY
-        val covered = lines.maxOf { topOf(it) + it.height } + anchor -
-                topOf(message) + MESSAGE_GAP_DP * resources.displayMetrics.density
-        val ceiling = if (binding.ambientClock.visibility == View.VISIBLE) {
-            topOf(binding.ambientClock) + binding.ambientClock.height
-        } else {
-            binding.root.height * MESSAGE_LIFT_CEILING
-        }
-        val room = (lines.minOf(::topOf) + anchor - ceiling).coerceAtLeast(0f)
-        val lift = -covered.coerceIn(0f, room)
-        if (lift != moved) moveSong(lift)
+        binding.root.offsetDescendantRectToMyCoords(block, spot)
+        val blockTop = spot.top + block.translationY
+        val top = lines.minOf { it.top }
+        val bottom = lines.maxOf { it.bottom }
+        val room = message.top - MESSAGE_GAP_DP * resources.displayMetrics.density - blockTop - top
+        block.pivotX = block.width / 2f
+        block.pivotY = top.toFloat()
+        scaleSong((room / (bottom - top)).coerceIn(MESSAGE_SMALLEST_SONG, 1f))
     }
 
-    private fun moveSong(to: Float) {
-        binding.classicTextBlock.animate().translationY(to).setDuration(MESSAGE_FADE_MS).start()
+    /** On the inner block: the fades of the panels run on the outer one's own animator. */
+    private fun scaleSong(to: Float) {
+        binding.classicMetadataBlock.animate().scaleX(to).scaleY(to)
+                .setDuration(MESSAGE_FADE_MS).start()
     }
 
     /** What is said over the player - a tip, a notification - in the theme's own dark tone. Both
@@ -6944,11 +6939,12 @@ class MainActivity : WearCompanionWatchActivity(),
         val message = binding.playerMessage
         message.animate().cancel()
         if (atOnce) {
-            binding.classicTextBlock.animate().cancel()
-            binding.classicTextBlock.translationY = 0f
+            binding.classicMetadataBlock.animate().cancel()
+            binding.classicMetadataBlock.scaleX = 1f
+            binding.classicMetadataBlock.scaleY = 1f
             message.visibility = View.GONE
         } else if (message.visibility == View.VISIBLE) {
-            moveSong(0f)
+            scaleSong(1f)
             message.animate().alpha(0f).setDuration(MESSAGE_FADE_MS)
                     .withEndAction { message.visibility = View.GONE }.start()
         }
