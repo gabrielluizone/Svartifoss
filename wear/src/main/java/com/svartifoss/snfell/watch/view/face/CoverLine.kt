@@ -16,9 +16,7 @@ import androidx.compose.ui.layout.onGloballyPositioned
 import com.svartifoss.snfell.common.CoverInk
 import com.svartifoss.snfell.common.GroundPicture
 import com.svartifoss.snfell.common.TextArea
-import kotlin.math.max
-import kotlin.math.min
-import kotlin.math.roundToInt
+import com.svartifoss.snfell.common.TextAreas
 
 /**
  * What the layout on the screen writes on, where that is the cover itself ([CoverInk.LAYOUTS]).
@@ -32,22 +30,12 @@ internal class CoverSpot {
     var area by mutableStateOf<TextArea?>(null)
         private set
 
-    /**
-     * Takes the room of the whole row that [line] stands in the middle of, so that the mark of the
-     * app and the name beside it are written in one ink. In hundredths of the screen, so that a line
-     * that is only nudged is not measured again.
-     */
     fun put(line: LayoutCoordinates) {
         val root = line.findRootCoordinates()
         if (!line.isAttached || root.size.width == 0 || root.size.height == 0) return
         val box = root.localBoundingBoxOf(line, clipBounds = false)
-        fun hundredths(value: Float) = (value * 100f).roundToInt().coerceIn(0, 100) / 100f
-        val left = box.left / root.size.width
-        val right = box.right / root.size.width
-        val next = TextArea(
-                hundredths(min(left, 1f - right)).coerceIn(.08f, .45f),
-                hundredths(max(right, 1f - left)).coerceIn(.55f, .92f),
-                hundredths(box.top / root.size.height), hundredths(box.bottom / root.size.height))
+        val next = TextAreas.row(box.left / root.size.width, box.right / root.size.width,
+                box.top / root.size.height, box.bottom / root.size.height)
         if (next != area) area = next
     }
 }

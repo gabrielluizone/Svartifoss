@@ -3,6 +3,8 @@ package com.svartifoss.snfell.common
 import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.scene.SceneFaces
+import kotlin.math.max
+import kotlin.math.min
 import kotlin.math.roundToInt
 
 /** A part of the screen, in fractions of it. */
@@ -20,6 +22,17 @@ object TextAreas {
     /** A line of Classic or Matejdro, which lies wherever the length of the title puts it. */
     fun line(top: Float, bottom: Float): TextArea =
             TextArea(.15f, .85f, top.coerceIn(0f, .96f), bottom.coerceIn(.04f, 1f))
+
+    /**
+     * The row that a line from [left] to [right] stands in the middle of, so that the mark of the app
+     * and the name beside it are written in one ink. In hundredths, so that a line which is only
+     * nudged is not measured again.
+     */
+    fun row(left: Float, right: Float, top: Float, bottom: Float): TextArea {
+        fun hundredths(value: Float) = (value * 100f).roundToInt().coerceIn(0, 100) / 100f
+        return TextArea(hundredths(min(left, 1f - right)).coerceIn(.08f, .45f),
+                hundredths(max(right, 1f - left)).coerceIn(.55f, .92f), hundredths(top), hundredths(bottom))
+    }
 
     /** The icon of a touch zone, at the edge of the glass on the side of its [quadrant]. */
     fun zone(quadrant: Int): TextArea = when (quadrant) {
