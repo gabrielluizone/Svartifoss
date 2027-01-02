@@ -21,6 +21,7 @@ import androidx.interpolator.view.animation.FastOutSlowInInterpolator
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.withResumed
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import kotlinx.coroutines.launch
@@ -48,6 +49,22 @@ internal class OpeningAnimation {
         }
 
         val accent = SvtfsAccent.resolve(activity)
+        showOverlay(activity, background, accent, loadContent)
+    }
+
+    /** Play the same trace and finish over the current screen without replacing its content. */
+    fun preview(activity: ComponentActivity, accent: Int) {
+        if (!animationsEnabled(activity)) {
+            Notice.info(activity, R.string.dev_animations_off)
+            return
+        }
+        showOverlay(activity, PhoneTheme.background(activity), accent, null)
+    }
+
+    private fun showOverlay(
+            activity: ComponentActivity, background: Int, accent: Int, loadContent: ((ViewGroup?) -> Unit)?
+    ) {
+        val preview = loadContent == null
         val mark = activity.getDrawable(R.drawable.traco) as AnimatedVectorDrawable
         mark.setTint(accent)
         val overlay = FrameLayout(activity).apply {
@@ -56,11 +73,23 @@ internal class OpeningAnimation {
         }
         val icon = ImageView(activity).apply { setImageDrawable(mark) }
         overlay.addView(icon, FrameLayout.LayoutParams(mark.intrinsicWidth, mark.intrinsicHeight, Gravity.CENTER))
-        activity.setContentView(overlay)
+        if (preview) {
+            activity.addContentView(overlay, ViewGroup.LayoutParams(
+                    ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.MATCH_PARENT))
+            overlay.setOnClickListener { dismiss() }
+        } else activity.setContentView(overlay)
         val content = requireNotNull(activity.findViewById<ViewGroup>(android.R.id.content))
         remove = {
             mark.stop()
             content.removeView(overlay)
+        }
+
+        if (loadContent == null) {
+            overlay.doOnPreDraw {
+                mark.start()
+                overlay.postDelayed({ finish(overlay, icon, accent, drawnScale = 1f) }, 650L)
+            }
+            return
         }
 
         // Give RenderThread a fresh frame before the Watch tab starts inflating. A phone

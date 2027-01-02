@@ -82,8 +82,10 @@ object SettingsSearchIndex {
 
     fun build(context: Context): List<SettingsSearchEntry> {
         // Reads the layout being worn, as the pages do, and passes every other setting through.
-        val values = FaceScopedPreferenceDataStore(PreferenceManager.getDefaultSharedPreferences(context))
-        return parse(context, values, R.xml.settings, SettingsCatalog.SETTINGS_SECTIONS) {
+        val prefs = PreferenceManager.getDefaultSharedPreferences(context)
+        val values = FaceScopedPreferenceDataStore(prefs)
+        val sections = SettingsCatalog.searchSections(prefs.getBoolean(MiscSettingsFragment.PREF_DEV_MODE, false))
+        return parse(context, values, R.xml.settings, sections) {
             SettingsSearchDestination.Settings(it)
         } + parse(context, values, R.xml.watch_face_settings, SettingsCatalog.WATCH_SECTIONS) {
             SettingsSearchDestination.WatchFace(it)
@@ -129,6 +131,8 @@ object SettingsSearchIndex {
                                     ?.let { SettingsCatalog.sectionForCategory(sections, it) }
                             categoryDepth = parser.depth
                         } else if (key == "watch_audio_output" && !WatchAudioAccess.offered(context) ||
+                                key == "dev_open_update_screen" && !UpdateGateway.SUPPORTS_SELF_UPDATE ||
+                                key == "dev_show_rating_card" && !MiscSettingsFragment.SUPPORTS_RATING_CARD ||
                                 key == PhoneTheme.SYSTEM_COLORS_KEY && !PhoneTheme.offersSystemColors) {
                             // The page hides it on this phone.
                         } else if (key.isNotEmpty() && title.isNotEmpty()) {

@@ -45,6 +45,8 @@
     <string name="dev_show_archived">Mostrar opções arquivadas</string>
     <string name="dev_show_archived_description">Revelar esquemas e definições do relógio arquivados devido a problemas conhecidos</string>
     <string name="dev_copy_debug_info_done">Informações de depuração copiadas</string>
+    <string name="dev_open_welcome_screen">Mostrar ecrã de boas-vindas</string>
+    <string name="dev_open_welcome_screen_description">Volte a abrir o ecrã do primeiro acesso sem apagar os dados da app</string>
     <string name="dev_open_update_screen">Abrir ecrã de atualizações</string>
     <string name="dev_open_update_screen_description">Pré-visualizar o ecrã de Atualizações (banner de capa, esquema das notas de versão) sem esperar por uma versão real</string>
     <string name="dev_show_rating_card">Mostrar o cartão de avaliação</string>

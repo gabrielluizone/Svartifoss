@@ -65,6 +65,8 @@
     <string name="dev_show_archived">Show archived options</string>
     <string name="dev_show_archived_description">Reveal watch layouts and settings archived because of known issues</string>
     <string name="dev_copy_debug_info_done">Debug info copied</string>
+    <string name="dev_open_welcome_screen">Show welcome screen</string>
+    <string name="dev_open_welcome_screen_description">Reopen the first screen without clearing app data</string>
     <string name="dev_open_update_screen">Open update screen</string>
     <string name="dev_open_update_screen_description">Preview the Updates screen (cover banner, release notes layout) without waiting for a real release</string>
     <string name="dev_show_rating_card">Show the rating card</string>

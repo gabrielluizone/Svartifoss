@@ -26,7 +26,7 @@ import java.security.MessageDigest
  * never performs network access itself.
  */
 object RemoteArtworkCache {
-    private const val FOLDER = "queue_artwork"
+    internal const val FOLDER = "queue_artwork"
 
     /**
      * Enough to hold several full queues ([com.svartifoss.snfell.common.QueuePaging] caps one at

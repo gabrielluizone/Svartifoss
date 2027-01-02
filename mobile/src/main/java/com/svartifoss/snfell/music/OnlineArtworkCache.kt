@@ -31,7 +31,7 @@ import java.util.Locale
  * an entry nobody asks for again would otherwise sit on disk for as long as the cache does.
  */
 object OnlineArtworkCache {
-    private const val FOLDER = "online_artwork"
+    internal const val FOLDER = "online_artwork"
 
     private const val HIT_SUFFIX = ".jpg"
     private const val YOUTUBE_HIT_SUFFIX = ".yt.jpg"

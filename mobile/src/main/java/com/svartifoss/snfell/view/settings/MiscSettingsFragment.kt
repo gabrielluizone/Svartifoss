@@ -28,6 +28,7 @@ import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import com.svartifoss.snfell.NotificationService
 import android.content.pm.ApplicationInfo
+import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.music.WatchAudioAccess
 import com.svartifoss.snfell.setup.MusicAppsCheckActivity
@@ -41,6 +42,7 @@ import com.svartifoss.snfell.config.ConfigBackupSection
 import com.svartifoss.snfell.config.ConfigImport
 import com.svartifoss.snfell.config.DefaultConfigExport
 import com.svartifoss.snfell.config.ActionConfig
+import com.svartifoss.snfell.quickstart.WelcomeActivity
 import com.svartifoss.snfell.review.ReviewPrompt
 import com.svartifoss.snfell.update.UpdateGateway
 import com.svartifoss.snfell.config.WatchInfoProvider
@@ -61,6 +63,17 @@ import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.TitledActivity
 import com.svartifoss.snfell.view.credits.CreditsActivity
 import com.svartifoss.snfell.view.applySvtfsDialogStyling
+import com.svartifoss.snfell.view.mainactivity.OpeningAnimation
+import com.svartifoss.snfell.whatsnew.WhatsNewActivity
+import com.svartifoss.snfell.view.settings.dev.buildColorReport
+import com.svartifoss.snfell.view.settings.dev.buildControlsReport
+import com.svartifoss.snfell.view.settings.dev.buildPhoneReport
+import com.svartifoss.snfell.view.settings.dev.buildShortcutReport
+import com.svartifoss.snfell.view.settings.dev.buildStorageReport
+import com.svartifoss.snfell.view.settings.dev.openScreenOnWatch
+import com.svartifoss.snfell.view.settings.dev.previewNotices
+import com.svartifoss.snfell.view.settings.dev.previewQuickStart
+import com.svartifoss.snfell.view.settings.dev.previewWatch
 import com.svartifoss.snfell.view.settings.dev.buildAppearanceResolutionReport
 import com.svartifoss.snfell.view.settings.dev.buildDataLayerReport
 import com.svartifoss.snfell.view.settings.dev.buildMediaSessionsReport
@@ -88,7 +101,8 @@ import javax.inject.Inject
 
 class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     companion object {
-        private const val PREF_DEV_MODE = "developer_mode_enabled"
+        internal const val PREF_DEV_MODE = "developer_mode_enabled"
+        internal const val SUPPORTS_RATING_CARD = ReviewPrompt.SUPPORTED
         private const val DEV_CLICKS_REQUIRED = 7
 
         /** The system hands the audio access over just after it says the watch is linked. */
@@ -993,24 +1007,27 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     }
 
     private fun initDevSection() {
-        val buildPref = findPreference<Preference>("dev_build_info")
-        buildPref?.summary = buildShortBuildSummary()
-        buildPref?.onPreferenceClickListener = Preference.OnPreferenceClickListener {
-            showEasterEgg()
-            true
+        fun action(key: String, perform: () -> Unit) {
+            findPreference<Preference>(key)?.setOnPreferenceClickListener {
+                perform()
+                true
+            }
         }
-
-        findPreference<Preference>("dev_sync_watch")?.onPreferenceClickListener =
-            Preference.OnPreferenceClickListener {
-                forceSyncWatchSettings()
-                true
-            }
-
-        findPreference<Preference>("dev_copy_debug_info")?.onPreferenceClickListener =
-            Preference.OnPreferenceClickListener {
-                copyDebugInfoToClipboard()
-                true
-            }
+        findPreference<Preference>("dev_build_info")?.summary = buildShortBuildSummary()
+        action("dev_build_info") { showEasterEgg() }
+        action("dev_sync_watch") { forceSyncWatchSettings() }
+        action("dev_copy_debug_info") { copyDebugInfoToClipboard() }
+        action("dev_open_welcome_screen") { WelcomeActivity.preview(requireActivity()) }
+        action("dev_preview_opening") { OpeningAnimation().preview(requireActivity(), svtfsRuntimeAccent()) }
+        action("dev_preview_guide") { previewQuickStart(requireContext()) }
+        action("dev_preview_notes") { startActivity(Intent(requireContext(), WhatsNewActivity::class.java)) }
+        action("dev_preview_notices") { previewNotices(requireContext()) }
+        action("dev_watch_preview") { previewWatch(requireActivity(), watchInfoProvider.value?.watchInfo, svtfsRuntimeAccent()) }
+        action("dev_open_on_watch") { openScreenOnWatch(requireContext(), viewLifecycleOwner.lifecycleScope) }
+        action("dev_resend_controls") {
+            if (retransmitShortcutDestinations()) Notice.done(requireContext(), R.string.dev_resend_queued)
+            else Notice.error(requireContext(), R.string.dev_watch_failed)
+        }
 
         findPreference<Preference>("dev_open_update_screen")?.let { row ->
             // No in-app update screen on the Play build.
@@ -1030,75 +1047,30 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
             }
         }
 
-        findPreference<Preference>("dev_export_defaults")?.onPreferenceClickListener =
-            Preference.OnPreferenceClickListener {
-                exportDefaultConfigLauncher.launch(DefaultConfigExport.FILE_NAME)
-                true
-            }
+        action("dev_export_defaults") { exportDefaultConfigLauncher.launch(DefaultConfigExport.FILE_NAME) }
+        action("dev_disable_mode") { disableDevMode() }
 
-        findPreference<Preference>("dev_disable_mode")?.onPreferenceClickListener =
-            Preference.OnPreferenceClickListener {
-                disableDevMode()
+        fun report(key: String, read: suspend (Context) -> CharSequence) {
+            findPreference<Preference>(key)?.setOnPreferenceClickListener { row ->
+                val context = requireContext()
+                showDevReportDialog(context, viewLifecycleOwner, row.title ?: key) { read(context) }
                 true
             }
-
-        findPreference<Preference>("dev_watch_snapshot_inspector")?.onPreferenceClickListener =
-            Preference.OnPreferenceClickListener {
-                showDevReportDialog(
-                        requireContext(), getString(R.string.dev_watch_snapshot_inspector),
-                        buildWatchSnapshotReport(requireContext()))
-                true
-            }
-
-        findPreference<Preference>("dev_data_layer_inspector")?.onPreferenceClickListener =
-            Preference.OnPreferenceClickListener {
-                val title = getString(R.string.dev_data_layer_inspector)
-                lifecycleScope.launch {
-                    val report = buildDataLayerReport(requireContext(), watchInfoProvider.value)
-                    showDevReportDialog(requireContext(), title, report)
-                }
-                true
-            }
-
-        findPreference<Preference>("dev_media_sessions_inspector")?.onPreferenceClickListener =
-            Preference.OnPreferenceClickListener {
-                showDevReportDialog(
-                        requireContext(), getString(R.string.dev_media_sessions_inspector),
-                        buildMediaSessionsReport(requireContext()))
-                true
-            }
-
-        findPreference<Preference>("dev_view_phone_log")?.onPreferenceClickListener =
-            Preference.OnPreferenceClickListener {
-                val title = getString(R.string.dev_view_phone_log)
-                val context = requireContext().applicationContext
-                lifecycleScope.launch {
-                    val report = withContext(Dispatchers.IO) { buildPhoneLogReport(context) }
-                    showDevReportDialog(requireContext(), title, report)
-                }
-                true
-            }
-
-        findPreference<Preference>("dev_theme_submission_preflight")?.onPreferenceClickListener =
-            Preference.OnPreferenceClickListener {
-                val title = getString(R.string.dev_theme_submission_preflight)
-                val context = requireContext().applicationContext
-                lifecycleScope.launch {
-                    val report = withContext(Dispatchers.IO) {
-                        buildThemeSubmissionPreflightReport(context)
-                    }
-                    showDevReportDialog(requireContext(), title, report)
-                }
-                true
-            }
-
-        findPreference<Preference>("dev_appearance_resolution_inspector")?.onPreferenceClickListener =
-            Preference.OnPreferenceClickListener {
-                showDevReportDialog(
-                        requireContext(), getString(R.string.dev_appearance_resolution_inspector),
-                        buildAppearanceResolutionReport(requireContext()))
-                true
-            }
+        }
+        fun diskReport(key: String, read: (Context) -> String) {
+            report(key) { context -> withContext(Dispatchers.IO) { read(context) } }
+        }
+        diskReport("dev_watch_snapshot_inspector", ::buildWatchSnapshotReport)
+        report("dev_data_layer_inspector") { buildDataLayerReport(it, watchInfoProvider.value) }
+        report("dev_media_sessions_inspector", ::buildMediaSessionsReport)
+        diskReport("dev_view_phone_log", ::buildPhoneLogReport)
+        diskReport("dev_theme_submission_preflight", ::buildThemeSubmissionPreflightReport)
+        diskReport("dev_appearance_resolution_inspector", ::buildAppearanceResolutionReport)
+        report("dev_controls_report") { buildControlsReport(it, actionConfig) }
+        report("dev_color_report") { buildColorReport(it, svtfsRuntimeAccent()) }
+        diskReport("dev_phone_report", ::buildPhoneReport)
+        diskReport("dev_storage_report", ::buildStorageReport)
+        diskReport("dev_shortcut_report", ::buildShortcutReport)
     }
 
     /**
@@ -1146,7 +1118,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
             "?"
         }
         val buildType = if (isDebugBuild()) "debug" else "release"
-        return "v$versionName · $buildType · API ${Build.VERSION.SDK_INT}"
+        return "v$versionName · ${BuildConfig.FLAVOR} · $buildType · API ${Build.VERSION.SDK_INT}"
     }
 
     private fun buildFullDebugInfo(): String = buildString {
@@ -1156,6 +1128,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
             null
         }
         appendLine("Svartifoss ${packageInfo?.versionName ?: "?"} (${formatVersionCode(packageInfo)})")
+        appendLine("Flavor: ${BuildConfig.FLAVOR}")
         appendLine("Build type: ${if (isDebugBuild()) "debug" else "release"}")
         appendLine("Package: ${requireContext().packageName}")
         appendLine("Android SDK: ${Build.VERSION.SDK_INT} (${Build.VERSION.RELEASE})")

@@ -17,7 +17,7 @@ import java.io.File
  */
 internal object ShortcutTrackCache {
 
-    private const val FOLDER = "shortcut_tracks"
+    internal const val FOLDER = "shortcut_tracks"
     private const val MAX_FILES = 48
 
     /** A stored answer. [missing] is a recorded "this playlist cannot be listed". */

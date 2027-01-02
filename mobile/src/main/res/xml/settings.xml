@@ -796,19 +796,56 @@
             android:title="@string/dev_build_info"
             android:layout="@layout/pref_item" />
 
-
-        <Preference
-            android:key="dev_sync_watch"
-            android:icon="@drawable/ic_sync_to_watch"
-            android:title="@string/dev_sync_watch"
-            android:summary="@string/dev_sync_watch_description"
-            android:layout="@layout/pref_item" />
-
         <Preference
             android:key="dev_copy_debug_info"
             android:icon="@drawable/ic_share"
             android:title="@string/dev_copy_debug_info"
             android:summary="@string/dev_copy_debug_info_description"
+            android:layout="@layout/pref_item" />
+
+        <Preference
+            android:title="@string/dev_group_screens"
+            android:selectable="false"
+            android:persistent="false"
+            android:layout="@layout/pref_category_header" />
+
+        <Preference
+            android:key="dev_preview_opening"
+            android:icon="@drawable/ic_play_arrow"
+            android:title="@string/dev_preview_opening"
+            android:summary="@string/dev_preview_opening_description"
+            android:persistent="false"
+            android:layout="@layout/pref_item" />
+
+        <Preference
+            android:key="dev_open_welcome_screen"
+            android:icon="@drawable/ic_menu_slideshow"
+            android:title="@string/dev_open_welcome_screen"
+            android:summary="@string/dev_open_welcome_screen_description"
+            android:layout="@layout/pref_item" />
+
+        <Preference
+            android:key="dev_preview_guide"
+            android:icon="@drawable/ic_nav_tutorial"
+            android:title="@string/dev_preview_guide"
+            android:summary="@string/dev_preview_guide_description"
+            android:persistent="false"
+            android:layout="@layout/pref_item" />
+
+        <Preference
+            android:key="dev_preview_notes"
+            android:icon="@drawable/ic_licenses"
+            android:title="@string/dev_preview_notes"
+            android:summary="@string/dev_preview_notes_description"
+            android:persistent="false"
+            android:layout="@layout/pref_item" />
+
+        <Preference
+            android:key="dev_preview_notices"
+            android:icon="@drawable/ic_notice_info"
+            android:title="@string/dev_preview_notices"
+            android:summary="@string/dev_preview_notices_description"
+            android:persistent="false"
             android:layout="@layout/pref_item" />
 
         <Preference
@@ -826,10 +863,47 @@
             android:layout="@layout/pref_item" />
 
         <Preference
-            android:key="dev_export_defaults"
-            android:icon="@drawable/ic_save_as"
-            android:title="@string/dev_export_defaults"
-            android:summary="@string/dev_export_defaults_description"
+            android:title="@string/dev_group_watch"
+            android:selectable="false"
+            android:persistent="false"
+            android:layout="@layout/pref_category_header" />
+
+        <Preference
+            android:key="dev_watch_preview"
+            android:icon="@drawable/ic_watch_player"
+            android:title="@string/dev_watch_preview"
+            android:summary="@string/dev_watch_preview_description"
+            android:persistent="false"
+            android:layout="@layout/pref_item" />
+
+        <Preference
+            android:key="dev_open_on_watch"
+            android:icon="@drawable/ic_watch_arrow"
+            android:title="@string/dev_open_on_watch"
+            android:summary="@string/dev_open_on_watch_description"
+            android:persistent="false"
+            android:layout="@layout/pref_item" />
+
+        <Preference
+            android:key="dev_sync_watch"
+            android:icon="@drawable/ic_sync_to_watch"
+            android:title="@string/dev_sync_watch"
+            android:summary="@string/dev_sync_watch_description"
+            android:layout="@layout/pref_item" />
+
+        <Preference
+            android:key="dev_resend_controls"
+            android:icon="@drawable/ic_transport_controls"
+            android:title="@string/dev_resend_controls"
+            android:summary="@string/dev_resend_controls_description"
+            android:persistent="false"
+            android:layout="@layout/pref_item" />
+
+        <Preference
+            android:key="dev_data_layer_inspector"
+            android:icon="@drawable/ic_hub"
+            android:title="@string/dev_data_layer_inspector"
+            android:summary="@string/dev_data_layer_inspector_description"
             android:layout="@layout/pref_item" />
 
         <Preference
@@ -840,10 +914,57 @@
             android:layout="@layout/pref_item" />
 
         <Preference
-            android:key="dev_data_layer_inspector"
-            android:icon="@drawable/ic_hub"
-            android:title="@string/dev_data_layer_inspector"
-            android:summary="@string/dev_data_layer_inspector_description"
+            android:key="dev_controls_report"
+            android:icon="@drawable/ic_mini_buttons"
+            android:title="@string/dev_controls_report"
+            android:summary="@string/dev_controls_report_description"
+            android:persistent="false"
+            android:layout="@layout/pref_item" />
+
+        <SwitchPreferenceCompat
+            android:key="wear_dev_show_layout_bounds"
+            android:defaultValue="false"
+            android:icon="@drawable/ic_rounded_corner"
+            android:title="@string/dev_watch_layout_bounds"
+            android:summary="@string/dev_watch_layout_bounds_description"
+            android:layout="@layout/pref_item" />
+
+        <SwitchPreferenceCompat
+            android:key="wear_dev_show_player_info"
+            android:defaultValue="false"
+            android:icon="@drawable/ic_text_fields"
+            android:title="@string/dev_watch_player_info"
+            android:summary="@string/dev_watch_player_info_description"
+            android:layout="@layout/pref_item" />
+
+        <Preference
+            android:title="@string/dev_group_phone"
+            android:selectable="false"
+            android:persistent="false"
+            android:layout="@layout/pref_category_header" />
+
+        <Preference
+            android:key="dev_phone_report"
+            android:icon="@drawable/ic_phone"
+            android:title="@string/dev_phone_report"
+            android:summary="@string/dev_phone_report_description"
+            android:persistent="false"
+            android:layout="@layout/pref_item" />
+
+        <Preference
+            android:key="dev_storage_report"
+            android:icon="@drawable/ic_folder_open"
+            android:title="@string/dev_storage_report"
+            android:summary="@string/dev_storage_report_description"
+            android:persistent="false"
+            android:layout="@layout/pref_item" />
+
+        <Preference
+            android:key="dev_shortcut_report"
+            android:icon="@drawable/ic_link"
+            android:title="@string/dev_shortcut_report"
+            android:summary="@string/dev_shortcut_report_description"
+            android:persistent="false"
             android:layout="@layout/pref_item" />
 
         <Preference
@@ -861,10 +982,17 @@
             android:layout="@layout/pref_item" />
 
         <Preference
-            android:key="dev_theme_submission_preflight"
-            android:icon="@drawable/ic_playlist_add_check"
-            android:title="@string/dev_theme_submission_preflight"
-            android:summary="@string/dev_theme_submission_preflight_description"
+            android:title="@string/dev_group_appearance"
+            android:selectable="false"
+            android:persistent="false"
+            android:layout="@layout/pref_category_header" />
+
+        <Preference
+            android:key="dev_color_report"
+            android:icon="@drawable/ic_palette"
+            android:title="@string/dev_color_report"
+            android:summary="@string/dev_color_report_description"
+            android:persistent="false"
             android:layout="@layout/pref_item" />
 
         <Preference
@@ -872,6 +1000,13 @@
             android:icon="@drawable/ic_tune"
             android:title="@string/dev_appearance_resolution_inspector"
             android:summary="@string/dev_appearance_resolution_inspector_description"
+            android:layout="@layout/pref_item" />
+
+        <Preference
+            android:key="dev_theme_submission_preflight"
+            android:icon="@drawable/ic_playlist_add_check"
+            android:title="@string/dev_theme_submission_preflight"
+            android:summary="@string/dev_theme_submission_preflight_description"
             android:layout="@layout/pref_item" />
 
         <SwitchPreferenceCompat
@@ -882,20 +1017,11 @@
             android:summary="@string/dev_show_archived_description"
             android:layout="@layout/pref_item" />
 
-        <SwitchPreferenceCompat
-            android:key="wear_dev_show_layout_bounds"
-            android:defaultValue="false"
-            android:icon="@drawable/ic_rounded_corner"
-            android:title="@string/dev_watch_layout_bounds"
-            android:summary="@string/dev_watch_layout_bounds_description"
-            android:layout="@layout/pref_item" />
-
-        <SwitchPreferenceCompat
-            android:key="wear_dev_show_player_info"
-            android:defaultValue="false"
-            android:icon="@drawable/ic_text_fields"
-            android:title="@string/dev_watch_player_info"
-            android:summary="@string/dev_watch_player_info_description"
+        <Preference
+            android:key="dev_export_defaults"
+            android:icon="@drawable/ic_save_as"
+            android:title="@string/dev_export_defaults"
+            android:summary="@string/dev_export_defaults_description"
             android:layout="@layout/pref_item" />
 
         <Preference

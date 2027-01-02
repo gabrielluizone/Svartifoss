@@ -55,6 +55,12 @@ object SettingsCatalog {
                     "cat_about")
     )
 
+    internal fun searchSections(developerMode: Boolean): Map<String, Set<String>> {
+        if (!developerMode) return SETTINGS_SECTIONS
+        val data = MiscSettingsFragment.SECTION_DATA
+        return SETTINGS_SECTIONS + (data to (SETTINGS_SECTIONS.getValue(data) + "cat_developer"))
+    }
+
     /** Every category in `settings.xml`; the fragment iterates this to hide the ones not in the
      *  current section. See the class doc for why leaving one out is a bug, not an omission. */
     val SETTINGS_CATEGORIES: List<String> = listOf(
