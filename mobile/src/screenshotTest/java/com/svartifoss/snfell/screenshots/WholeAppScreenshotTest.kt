@@ -66,7 +66,6 @@ import com.svartifoss.snfell.view.watchface.theme.OnlineThemesActivity
 import com.svartifoss.snfell.view.watchface.theme.OnlineThemesRepository
 import com.svartifoss.snfell.view.watchface.theme.SubmitCommunityThemeActivity
 import com.svartifoss.snfell.view.watchface.theme.WatchThemesActivity
-import com.svartifoss.snfell.whatsnew.WhatsNewActivity
 import dagger.android.AndroidInjector
 import dagger.android.HasAndroidInjector
 import org.json.JSONObject
@@ -126,7 +125,7 @@ class WholeAppScreenshotTest {
     /** Each layout by itself, with the texts that it has: also the windows nothing here can open. */
     @Test
     fun layouts() = eachDesign("layouts") {
-        val names = File("src/main/res/layout").list().orEmpty().map { it.removeSuffix(".xml") }.sorted()
+        val names = File("src/main/res/layout").list().orEmpty().map { it.removeSuffix(".xml") }.sorted() - FALLS
         for (name in names) {
             shoot(name, HostActivity::class.java) { activity ->
                 val id = R.layout::class.java.getField(name).getInt(null)
@@ -167,7 +166,6 @@ class WholeAppScreenshotTest {
             ShadowLooper.idleMainLooper(5_000, TimeUnit.MILLISECONDS)
             null
         }
-        shoot("whats_new", WhatsNewActivity::class.java)
         shoot("search", SettingsSearchActivity::class.java) { activity ->
             activity.findViewById<android.widget.EditText>(R.id.search_input).setText("color")
             null
@@ -405,6 +403,10 @@ class WholeAppScreenshotTest {
     }
 
     private companion object {
+        /** The waterfall in these never stops, and nothing here ends while something moves. The
+         *  emulator has them. */
+        val FALLS = setOf("activity_update", "activity_whats_new", "dialog_svartifoss_easter_egg")
+
         val OUTPUT = File(System.getProperty("screenshots.dir") ?: "build/screenshots/mobile", "whole_app")
 
         val EDITORS = listOf(
