@@ -36,6 +36,7 @@ import com.h6ah4i.android.widget.advrecyclerview.utils.AbstractDraggableItemView
 import com.matejdro.wearutils.miscutils.VibratorCompat
 import com.matejdro.wearutils.preferences.definition.Preferences
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.settings.svtfsRuntimeAccent
 import com.svartifoss.snfell.actions.OpenMenuAction
 import com.svartifoss.snfell.actions.OpenPlaylistShortcutsAction
 import com.svartifoss.snfell.actions.PhoneAction
@@ -48,6 +49,7 @@ import com.svartifoss.snfell.common.QuickPanelStack
 import com.svartifoss.snfell.common.SwipeGesture
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
+import com.svartifoss.snfell.common.over
 import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.databinding.FragmentActionListBinding
@@ -179,9 +181,11 @@ class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEve
 
     fun addAction() {
         lastEditedActionPosition = -1
-        startActivityForResult(Intent(requireContext(), ActionEditorActivity::class.java),
-                REQUEST_CODE_EDIT_WINDOW)
+        startActivityForResult(editorIntent(), REQUEST_CODE_EDIT_WINDOW)
     }
+
+    private fun editorIntent() = Intent(requireContext(), ActionEditorActivity::class.java)
+            .putExtra(ActionEditorActivity.EXTRA_ACCENT, svtfsRuntimeAccent())
 
     private val actionListListener = Observer<List<IdentifiedItem<PhoneAction>>?> {
         if (it == null) {
@@ -212,7 +216,7 @@ class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEve
 
         lastEditedActionPosition = it
 
-        val intent = Intent(context, ActionEditorActivity::class.java)
+        val intent = editorIntent()
         intent.putExtra(ActionEditorActivity.EXTRA_ACTION, actions[it].item.serialize())
         startActivityForResult(intent, REQUEST_CODE_EDIT_WINDOW)
     }
@@ -328,8 +332,8 @@ class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEve
             if (phoneAction.iconTintable) {
                 // Theme-aware, not Color.BLACK: a hardcoded black icon disappears against
                 // the dark theme's circle background.
-                holder.icon.setColorFilter(
-                        ContextCompat.getColor(requireContext(), R.color.svtfs_on_surface))
+                holder.icon.setColorFilter(phoneAction.iconInk.over(
+                        ContextCompat.getColor(requireContext(), R.color.svtfs_on_surface)))
             } else {
                 holder.icon.clearColorFilter()
             }

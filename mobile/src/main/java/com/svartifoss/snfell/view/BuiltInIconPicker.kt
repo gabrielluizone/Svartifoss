@@ -2,42 +2,33 @@ package com.svartifoss.snfell.view
 
 import android.app.Activity
 import android.content.Context
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
+import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
-import android.view.LayoutInflater
-import android.view.View
-import android.view.ViewGroup
-import android.widget.EditText
-import android.widget.ImageView
-import android.widget.TextView
-import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.content.res.AppCompatResources
-import androidx.core.content.ContextCompat
-import androidx.core.view.isVisible
-import androidx.core.widget.doAfterTextChanged
 import androidx.preference.PreferenceManager
-import androidx.recyclerview.widget.GridLayoutManager
-import androidx.recyclerview.widget.RecyclerView
 import com.svartifoss.snfell.R
-import com.matejdro.wearutils.miscutils.BitmapUtils
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.SkipGlyphs
 import com.svartifoss.snfell.common.TransportGlyph
 import com.svartifoss.snfell.common.TransportGlyphs
 import com.svartifoss.snfell.common.TransportMark
 import com.svartifoss.snfell.music.StreamingShortcutRoutes
+import com.svartifoss.snfell.notifications.AppGlyphStore
 import java.text.Normalizer
 import java.util.concurrent.Executors
 import timber.log.Timber
 
 /**
- * "Change icon" first stop: a searchable grid of the app's own glyphs to pick from, with a
- * "From gallery" button falling back to the classic image-picker flow. A built-in choice is
- * delivered as a stable `android.resource://` [Uri] plus the rendered [Bitmap], so callers
- * feed it through the exact same customIconUri/CustomIconStorage pipeline a gallery image
- * uses (the storage persists the bitmap keyed by the uri, so nothing re-resolves it later).
+ * What the icon window ([IconPickerWindow]) has to choose from: the marks of the music apps, the
+ * app's own glyphs and the installed apps' icons, next to a picture from the gallery. A choice is
+ * delivered as a stable [Uri] plus the rendered [Bitmap], so callers feed it through the exact same
+ * customIconUri/CustomIconStorage pipeline a gallery image uses (the storage persists the bitmap
+ * keyed by the uri, so nothing re-resolves it later).
  *
  * The set below is deliberately not limited to transport/action glyphs - callers already used
  * it for settings-style icons (dark mode, history, bug report) before this file existed, so it
@@ -333,110 +324,65 @@ object BuiltInIconPicker {
             R.drawable.ic_haibane_renmei,
     )
 
+    /** The icon as it is when the window opens. */
+    class Now(
+            val icon: Drawable?,
+            /** A white template, which is drawn in any colour. A full-colour picture is not. */
+            val tintable: Boolean,
+            val ink: IconInk? = null,
+            /** Puts back the icon it came with. Null where that is the one it has. */
+            val restore: (() -> Unit)? = null,
+            /** Whether the caller can keep a colour. */
+            val colors: Boolean = true
+    )
+
+    /** [onChosen] gets a null icon when only the colour changed. */
     fun show(
             activity: Activity,
             accent: Int,
-            onIconPicked: (Uri, Bitmap) -> Unit,
+            now: Now,
+            onChosen: (icon: Pair<Uri, Bitmap>?, ink: IconInk?) -> Unit,
             onGalleryRequested: () -> Unit
     ) {
-        val iconTint = ContextCompat.getColor(activity, R.color.svtfs_on_surface)
-        // Read per call rather than cached: the switch lives in Settings, and this dialog is
-        // opened long after the process started. Archived icons go last so turning the switch on
-        // never reorders the grid somebody already knows.
-        val showArchived = PreferenceManager.getDefaultSharedPreferences(activity)
-                .getBoolean("dev_show_archived", false)
-        val available = if (showArchived) BUILT_IN_ICONS + ARCHIVED_ICONS else BUILT_IN_ICONS
         val names = activity.resources.getStringArray(R.array.wear_transport_icon_entries)
-        val builtIn = available.map { resId ->
-            val glyph = playbackIcons[resId]
-            if (glyph == null) ResourceIconEntry(resId, iconLabel(activity, resId))
-            else {
-                val (action, choice) = glyph
-                val style = names[TransportGlyphs.CHOICES.indexOf(choice)]
-                val label = activity.getString(action) + " " + choice.uppercase()
-                ResourceIconEntry(resId, label, activity.getString(R.string.setting_playback_icons) + " " + style)
+        fun entryOf(resId: Int): IconEntry {
+            val (action, choice) = playbackIcons[resId]
+                    ?: return ResourceIconEntry(resId, iconLabel(activity, resId))
+            val style = names[TransportGlyphs.CHOICES.indexOf(choice)]
+            val label = activity.getString(action) + " " + choice.uppercase()
+            return ResourceIconEntry(resId, label, activity.getString(R.string.setting_playback_icons) + " " + style)
+        }
+        // The music apps' own white marks, learned from their notifications. They used to be an
+        // icon's default and nowhere to be found once it had been changed.
+        val apps = AppGlyphStore.packages(activity).mapNotNull { packageName ->
+            val label = try {
+                activity.packageManager.run { getApplicationLabel(getApplicationInfo(packageName, 0)) }
+            } catch (_: PackageManager.NameNotFoundException) {
+                return@mapNotNull null
             }
+            AppGlyphStore.drawable(activity, packageName)?.let { GlyphEntry(packageName, label.toString(), it) }
+        }.sortedBy { it.searchKey }
+        // Read per call rather than cached: the switch lives in Settings, and this window is opened
+        // long after the process started.
+        val archived = if (PreferenceManager.getDefaultSharedPreferences(activity)
+                        .getBoolean("dev_show_archived", false)) ARCHIVED_ICONS else intArrayOf()
+        val (playback, more) = BUILT_IN_ICONS.drop(1).partition {
+            it in playbackIcons || activity.resources.getResourceEntryName(it).startsWith("action_")
         }
-        // The installed streaming apps are not here yet, and the dialog does not wait for them:
-        // finding them takes a second or more (see StreamingAppCatalog), and it used to be done
-        // right here, so the picker froze before it appeared. They are appended when they arrive.
-        var entries: List<IconEntry> = builtIn
-
-        lateinit var dialog: AlertDialog
-
-        fun pick(entry: IconEntry) {
-            val drawable = entry.drawable(activity) ?: return
-            // The grid applies a runtime tint, but BitmapUtils rasterizes the drawable's raw path
-            // colours. Several legacy picker resources are authored black, so they looked correct
-            // here and were then saved as an almost invisible black custom icon on the watch.
-            // Persist built-ins as monochrome white templates; every watch surface can then apply
-            // the correct contrast tint.
-            if (entry.tintable) drawable.mutate().setTint(android.graphics.Color.WHITE)
-            val bitmap = BitmapUtils.getBitmap(drawable) ?: return
-            val uri = entry.uri(activity)
-            dialog.dismiss()
-            onIconPicked(uri, bitmap)
-        }
-
-        val root = LayoutInflater.from(activity)
-                .inflate(R.layout.dialog_icon_selection, null, false)
-        val searchInput = root.findViewById<EditText>(R.id.icon_search_input)
-        val emptyView = root.findViewById<TextView>(R.id.icon_search_empty)
-        val recycler = root.findViewById<RecyclerView>(R.id.icon_grid)
-
-        val adapter = IconGridAdapter(iconTint, ::pick)
-        recycler.adapter = adapter
-        val layoutManager = GridLayoutManager(activity, MIN_SPAN_COUNT)
-        recycler.layoutManager = layoutManager
-        // The dialog's real width is only known once it has been measured, so the span count is
-        // computed from it here rather than guessed from the screen width - a phone in split
-        // screen or a narrow multi-window dialog gets fewer, correctly-sized columns instead of
-        // columns so cramped the icons touch.
-        recycler.addOnLayoutChangeListener { view, left, _, right, _, oldLeft, _, oldRight, _ ->
-            val width = right - left
-            if (width <= 0 || width == oldRight - oldLeft) return@addOnLayoutChangeListener
-            val columnWidth =
-                    (COLUMN_WIDTH_DP * view.resources.displayMetrics.density).toInt().coerceAtLeast(1)
-            layoutManager.spanCount = (width / columnWidth).coerceAtLeast(MIN_SPAN_COUNT)
-        }
-
-        fun applyFilter(query: String) {
-            val filtered = if (query.isBlank()) {
-                entries
-            } else {
-                val needle = normalizeForSearch(query)
-                entries.filter { it.searchKey.contains(needle) }
-            }
-            adapter.submit(filtered)
-            emptyView.isVisible = filtered.isEmpty()
-            recycler.isVisible = filtered.isNotEmpty()
-        }
-        applyFilter("")
-        searchInput.doAfterTextChanged { applyFilter(it?.toString().orEmpty()) }
-
-        dialog = AlertDialog.Builder(activity)
-                .setTitle(R.string.icon_selection_title)
-                .setView(root)
-                .setPositiveButton(R.string.icon_selection_gallery) { _, _ -> onGalleryRequested() }
-                .setNegativeButton(android.R.string.cancel, null)
-                .show()
-
-        // Also reaches searchInput's cursor/selection handles, which a setView() dialog's shell
-        // never styles - see SvtfsDialogStyling's own comment on why that walk is needed.
-        dialog.applySvtfsDialogStyling(accent)
-
-        StreamingAppCatalog.load(activity) { apps ->
-            if (apps.isEmpty() || !dialog.isShowing) return@load
-            entries = builtIn + apps
-            // Whatever was typed while they were being found is applied to them too.
-            applyFilter(searchInput.text?.toString().orEmpty())
-        }
+        val window = IconPickerWindow(activity, accent, now, onChosen, onGalleryRequested)
+        window.show(listOf(
+                R.string.icon_section_apps to listOf(entryOf(BUILT_IN_ICONS.first())) + apps,
+                R.string.icon_section_playback to playback.map(::entryOf),
+                R.string.icon_section_more to (more + archived.toList()).map(::entryOf)))
+        // Finding the installed streaming apps takes a second or more (see StreamingAppCatalog), so
+        // the window does not wait for them.
+        StreamingAppCatalog.load(activity) { window.append(R.string.icon_section_app_icons, it) }
     }
 
     /** Accent/case-insensitive comparison so "assao"/"ação" and "Colors"/"colors" match the same
      *  row - a label typed while searching is rarely spelled with the exact original casing or
      *  diacritics. */
-    private fun normalizeForSearch(text: String): String {
+    internal fun normalizeForSearch(text: String): String {
         val decomposed = Normalizer.normalize(text, Normalizer.Form.NFD)
         return decomposed.replace(COMBINING_MARKS, "").lowercase()
     }
@@ -522,7 +468,7 @@ object BuiltInIconPicker {
                         context.packageManager.getApplicationIcon(app.packageName)?.let { icon ->
                             AppIconEntry(app.packageName, app.label, icon)
                         }
-                    } catch (_: android.content.pm.PackageManager.NameNotFoundException) {
+                    } catch (_: PackageManager.NameNotFoundException) {
                         null
                     } catch (_: SecurityException) {
                         null
@@ -530,7 +476,7 @@ object BuiltInIconPicker {
                 }
     }
 
-    private sealed class IconEntry(
+    internal sealed class IconEntry(
             val label: String,
             /** Launcher icons carry their own colours; packaged Material glyphs are templates. */
             val tintable: Boolean,
@@ -539,16 +485,16 @@ object BuiltInIconPicker {
         /** What a search is matched against, normalised once instead of on every keystroke. */
         val searchKey: String by lazy(LazyThreadSafetyMode.NONE) { normalizeForSearch("$label $keywords") }
 
-        abstract fun drawable(context: android.content.Context): android.graphics.drawable.Drawable?
-        abstract fun uri(context: android.content.Context): Uri
+        abstract fun drawable(context: Context): Drawable?
+        abstract fun uri(context: Context): Uri
     }
 
     private class ResourceIconEntry(val resId: Int, label: String, keywords: String = "") :
             IconEntry(label, tintable = true, keywords = keywords) {
-        override fun drawable(context: android.content.Context) =
+        override fun drawable(context: Context) =
                 AppCompatResources.getDrawable(context, resId)
 
-        override fun uri(context: android.content.Context): Uri = Uri.parse(
+        override fun uri(context: Context): Uri = Uri.parse(
                 "android.resource://${context.packageName}/drawable/" +
                         context.resources.getResourceEntryName(resId))
     }
@@ -556,66 +502,26 @@ object BuiltInIconPicker {
     private class AppIconEntry(
             private val packageName: String,
             label: String,
-            private val appIcon: android.graphics.drawable.Drawable
+            private val appIcon: Drawable
     ) : IconEntry(label, tintable = false) {
         // A fresh copy for each use: the entry outlives the dialog (the catalog keeps it), and one
         // Drawable instance cannot safely belong to two views or to a later dialog's cell.
-        override fun drawable(context: android.content.Context): android.graphics.drawable.Drawable =
+        override fun drawable(context: Context): Drawable =
                 appIcon.constantState?.newDrawable(context.resources) ?: appIcon
 
         // The bitmap is copied to CustomIconStorage when selected. Its package-based URI gives
         // reselections a stable key without attempting to dereference another app's resources
         // after an update or uninstall.
-        override fun uri(context: android.content.Context): Uri = Uri.parse("app-icon://$packageName")
+        override fun uri(context: Context): Uri = Uri.parse("app-icon://$packageName")
     }
 
-    private const val MIN_SPAN_COUNT = 3
+    /** A music app's own mark, as [AppGlyphStore] keeps it. */
+    private class GlyphEntry(private val packageName: String, label: String, private val glyph: Drawable) :
+            IconEntry(label, tintable = true) {
+        override fun drawable(context: Context): Drawable =
+                glyph.constantState?.newDrawable(context.resources)?.mutate() ?: glyph
 
-    /** Target column width in dp: 40dp icon + a little breathing room either side, matching the
-     *  cell's own padding in item_icon_picker.xml. */
-    private const val COLUMN_WIDTH_DP = 76
-
-    private class IconGridAdapter(
-            private val tint: Int,
-            private val onPicked: (IconEntry) -> Unit
-    ) : RecyclerView.Adapter<IconGridAdapter.ViewHolder>() {
-
-        private var items: List<IconEntry> = emptyList()
-
-        fun submit(newItems: List<IconEntry>) {
-            val old = items
-            items = newItems
-            // The streaming apps arrive after the dialog is already on screen; adding them to the
-            // end must not reset a grid someone has started scrolling.
-            val onlyAppended = newItems.size > old.size && old.indices.all { old[it] === newItems[it] }
-            if (onlyAppended) {
-                notifyItemRangeInserted(old.size, newItems.size - old.size)
-            } else {
-                notifyDataSetChanged()
-            }
-        }
-
-        override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ViewHolder {
-            val view = LayoutInflater.from(parent.context)
-                    .inflate(R.layout.item_icon_picker, parent, false)
-            return ViewHolder(view)
-        }
-
-        override fun onBindViewHolder(holder: ViewHolder, position: Int) {
-            val entry = items[position]
-            holder.image.setImageDrawable(entry.drawable(holder.itemView.context))
-            if (entry.tintable) holder.image.setColorFilter(tint) else holder.image.clearColorFilter()
-            holder.label.text = entry.label
-            holder.itemView.contentDescription = entry.label
-            holder.itemView.setOnClickListener { onPicked(entry) }
-        }
-
-        override fun getItemCount() = items.size
-
-        class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
-            val image: ImageView = view.findViewById(R.id.icon_picker_image)
-            val label: TextView = view.findViewById(R.id.icon_picker_label)
-        }
+        override fun uri(context: Context): Uri = AppGlyphStore.uriFor(packageName)
     }
 
     /** Human labels for the transport family; remaining utility icons get a cleaned-up name

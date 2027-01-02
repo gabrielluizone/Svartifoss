@@ -72,8 +72,19 @@ internal fun Fragment.showSvtfsColorPickerDialog(
         onApply: (String) -> Unit,
         onPreviewColor: ((String) -> Unit)? = null,
         onPreviewCancelled: (() -> Unit)? = null
+) = showSvtfsColorPickerDialog(requireContext(), svtfsRuntimeAccent(), initialColor, onReset, onApply,
+        onPreviewColor, onPreviewCancelled)
+
+/** The same from a window that has no fragment. */
+internal fun showSvtfsColorPickerDialog(
+        ctx: Context,
+        accent: Int,
+        initialColor: Int,
+        onReset: () -> Unit,
+        onApply: (String) -> Unit,
+        onPreviewColor: ((String) -> Unit)? = null,
+        onPreviewCancelled: (() -> Unit)? = null
 ) {
-    val ctx = requireContext()
     val dp = ctx.resources.displayMetrics.density
     val prefs = PreferenceManager.getDefaultSharedPreferences(ctx)
     val secondary = ContextCompat.getColor(ctx, R.color.svtfs_text_secondary)
@@ -262,7 +273,6 @@ internal fun Fragment.showSvtfsColorPickerDialog(
 
     // Same runtime-accent treatment the preference dialogs get in
     // tintOpenSvtfsPreferenceDialog - this dialog is built directly, so tint it here.
-    val accent = svtfsRuntimeAccent()
     dialog.getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(accent)
     dialog.getButton(AlertDialog.BUTTON_NEGATIVE)?.setTextColor(secondary)
     dialog.getButton(AlertDialog.BUTTON_NEUTRAL)?.setTextColor(secondary)

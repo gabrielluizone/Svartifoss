@@ -5,7 +5,9 @@ import android.view.View
 import androidx.fragment.app.Fragment
 import androidx.lifecycle.lifecycleScope
 import com.svartifoss.snfell.actions.PhoneAction
+import com.svartifoss.snfell.view.actionlist.ActionEditorActivity
 import com.svartifoss.snfell.view.mainactivity.MainActivity
+import com.svartifoss.snfell.view.tintCustomContent
 
 abstract class ActionConfigFragment<T : PhoneAction> : Fragment {
     constructor(contentLayoutId: Int) : super(contentLayoutId)
@@ -16,7 +18,10 @@ abstract class ActionConfigFragment<T : PhoneAction> : Fragment {
         // Config fragments are committed asynchronously AFTER the host dialog's view tree was
         // already walked by the accent pass, so they'd otherwise keep theme-default (sage)
         // widgets - e.g. the seconds EditText's selection handles - under a custom accent.
-        (activity as? MainActivity)?.applyAccentToView(view)
+        when (val host = activity) {
+            is MainActivity -> host.applyAccentToView(view)
+            is ActionEditorActivity -> tintCustomContent(view, host.accentInk)
+        }
     }
 
     abstract fun save(action: T)

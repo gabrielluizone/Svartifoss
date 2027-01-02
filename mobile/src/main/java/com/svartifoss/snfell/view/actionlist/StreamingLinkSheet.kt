@@ -4,10 +4,8 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Bitmap
-import android.graphics.Outline
 import android.view.LayoutInflater
 import android.view.View
-import android.view.ViewOutlineProvider
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import android.widget.CompoundButton
@@ -120,7 +118,7 @@ class StreamingLinkSheet(
 
         val view = LayoutInflater.from(context).inflate(
                 if (existing != null) R.layout.sheet_edit_shortcut else R.layout.sheet_streaming_link, null)
-        roundTop(view)
+        view.clipSheetCorners()
         dialog = BottomSheetDialog(context)
         dialog.setContentView(view)
         // Hidden, not unspecified: with a text field in the window the system would otherwise raise
@@ -214,16 +212,6 @@ class StreamingLinkSheet(
         }
     }
 
-    /** The cover reaches the top corners of the sheet, so they are cut here and not only painted. */
-    private fun roundTop(sheet: View) {
-        val radius = SHEET_CORNER_DP * context.resources.displayMetrics.density
-        sheet.outlineProvider = object : ViewOutlineProvider() {
-            override fun getOutline(view: View, outline: Outline) =
-                    outline.setRoundRect(0, 0, view.width, view.height + radius.toInt(), radius)
-        }
-        sheet.clipToOutline = true
-    }
-
     private fun bindViews(view: View) {
         coverView = view.findViewById(R.id.sheet_cover)
         rootView = view.findViewById(R.id.sheet_root)
@@ -248,16 +236,7 @@ class StreamingLinkSheet(
             ViewCompat.setAccessibilityPaneTitle(view, context.getString(R.string.playlist_shortcuts_edit))
             placeInMenu.isChecked = ShortcutMenuPlanner.isInMenu(menuLinks, existing.link)
             view.findViewById<View>(R.id.sheet_menu_row).setOnClickListener { placeInMenu.toggle() }
-            // A long name takes a second line. The keyboard keeps its Done key, which a field
-            // declared as multiline would lose.
-            nameInput.setHorizontallyScrolling(false)
-            nameInput.maxLines = 2
-            view.findViewById<View>(R.id.sheet_name_edit).setOnClickListener {
-                nameInput.requestFocus()
-                nameInput.setSelection(nameInput.text?.length ?: 0)
-                (context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
-                        .showSoftInput(nameInput, InputMethodManager.SHOW_IMPLICIT)
-            }
+            nameInput.editFrom(view.findViewById(R.id.sheet_name_edit))
             return
         }
         view.findViewById<TextView>(R.id.sheet_title)
@@ -585,7 +564,6 @@ class StreamingLinkSheet(
     private companion object {
         const val LOOKUP_DEBOUNCE_MS = 400L
         const val COVER_WAIT_MS = 4_000L
-        const val SHEET_CORNER_DP = 28f
         const val HANDLE_ALPHA = 0xA6
     }
 }

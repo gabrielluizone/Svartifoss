@@ -4,31 +4,48 @@ import android.Manifest
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.ColorStateList
+import android.graphics.Color
+import android.graphics.drawable.ColorDrawable
 import android.os.Build
 import android.os.Bundle
 import android.os.PersistableBundle
-import android.widget.ImageView
+import android.view.Gravity
+import android.view.WindowManager
 import androidx.appcompat.app.AlertDialog
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import androidx.core.view.isVisible
+import androidx.lifecycle.lifecycleScope
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.PhoneAction
+import com.svartifoss.snfell.actions.PlayPlaylistShortcutAction
+import com.svartifoss.snfell.common.over
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.databinding.PopupActionEditorBinding
+import com.svartifoss.snfell.music.ShortcutArtworkStore
+import com.svartifoss.snfell.music.ShortcutCoverArt
+import com.svartifoss.snfell.music.ShortcutCovers
+import com.svartifoss.snfell.view.BuiltInIconPicker
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.applySvtfsDialogStyling
-import com.svartifoss.snfell.view.showRoundCover
+import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.actionconfigs.ActionConfigFragment
 import com.svartifoss.snfell.view.buttonconfig.ActionPickerActivity
 import com.matejdro.wearutils.miscutils.BitmapUtils
 import com.svartifoss.snfell.view.SvtfsActivity
 import dagger.android.AndroidInjection
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import javax.inject.Inject
 
 class ActionEditorActivity : SvtfsActivity() {
 
     companion object {
         const val EXTRA_ACTION = "Action"
+        const val EXTRA_ACCENT = "Accent"
         const val EXTRA_DELETING = "Deleting"
 
         const val STATE_ACTION = "Action"
@@ -43,6 +60,9 @@ class ActionEditorActivity : SvtfsActivity() {
     private lateinit var binding: PopupActionEditorBinding
 
     private var currentAction: PhoneAction? = null
+    private var coverJob: Job? = null
+    private val accent by lazy { intent.getIntExtra(EXTRA_ACCENT, SvtfsAccent.resolve(this)) }
+    internal val accentInk by lazy { SvtfsAccent.contrastSafe(accent, PhoneTheme.background(this)) }
 
     override fun onCreate(savedInstanceState: Bundle?) {
         AndroidInjection.inject(this)
@@ -50,6 +70,23 @@ class ActionEditorActivity : SvtfsActivity() {
 
         binding = PopupActionEditorBinding.inflate(layoutInflater)
         setContentView(binding.root)
+        // Keep the configuration fragment in the activity's content so Android can restore it.
+        binding.root.clipSheetCorners()
+        window.setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
+        window.setGravity(Gravity.BOTTOM or Gravity.CENTER_HORIZONTAL)
+        val width = minOf(resources.displayMetrics.widthPixels, (600 * resources.displayMetrics.density).toInt())
+        window.setLayout(width, WindowManager.LayoutParams.WRAP_CONTENT)
+        window.setSoftInputMode(WindowManager.LayoutParams.SOFT_INPUT_ADJUST_RESIZE or
+                WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN)
+        setFinishOnTouchOutside(true)
+        binding.deleteButton.isVisible = intent.hasExtra(EXTRA_ACTION)
+        with(binding.coverHeader) {
+            sheetHandle.isVisible = false
+            sheetNameInput.setHint(R.string.action_text)
+            sheetNameInput.editFrom(sheetNameEdit)
+            sheetCover.contentDescription = getString(R.string.change_icon)
+            sheetCover.setOnClickListener { swapIcon() }
+        }
 
         val currentActionBundle: PersistableBundle? = if (savedInstanceState != null) {
             savedInstanceState.getParcelable(STATE_ACTION)
@@ -67,10 +104,9 @@ class ActionEditorActivity : SvtfsActivity() {
         if (currentAction == null) {
             if (savedInstanceState == null) swapAction()
         } else {
-            populateFields()
+            populateFields(restoring = savedInstanceState != null)
         }
 
-        binding.icon.setOnClickListener { swapIcon() }
         binding.swapButton.setOnClickListener { swapAction() }
         binding.deleteButton.setOnClickListener { delete() }
         binding.okButton.setOnClickListener { save() }
@@ -79,24 +115,18 @@ class ActionEditorActivity : SvtfsActivity() {
         applyCustomAccent()
     }
 
-    /** This is a standalone activity, so it can't ride MainActivity's runtime accent walker -
-     *  the accent-colored labels resolve the currently displayed accent (dynamic album-art,
-     *  custom, or default) themselves. OK gets it too: without an explicit color it fell back
-     *  to the theme's static colorPrimary green, clashing with the resolved accent on Delete.
-     *  The name box's cursor/selection handles and box outline are the same static theme green
-     *  otherwise - SvtfsAccent.applyToEditText plus boxStrokeColor is the same pairing already
-     *  used by the shortcut editor and theme name box. */
     private fun applyCustomAccent() {
-        val color = SvtfsAccent.resolve(this)
-        binding.deleteButton.setTextColor(color)
-        binding.okButton.setTextColor(color)
-        SvtfsAccent.applyToEditText(binding.nameBox, color)
-        binding.nameBoxLayout.boxStrokeColor = color
+        binding.coverHeader.sheetNameEdit.setColorFilter(accentInk)
+        SvtfsAccent.applyToEditText(binding.coverHeader.sheetNameInput, accentInk)
+        binding.swapButton.setTextColor(accentInk)
+        binding.okButton.backgroundTintList = ColorStateList.valueOf(accent)
+        binding.okButton.setTextColor(SvtfsAccent.foregroundFor(accent))
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
         val currentAction = currentAction
         if (currentAction != null) {
+            saveConfig(currentAction)
             outState.putParcelable(STATE_ACTION, currentAction.serialize())
         }
 
@@ -106,6 +136,7 @@ class ActionEditorActivity : SvtfsActivity() {
     private fun swapAction() {
         val startIntent = Intent(this, ActionPickerActivity::class.java)
         startIntent.putExtra(ActionPickerActivity.EXTRA_DISPLAY_NONE, false)
+        startIntent.putExtra(ActionPickerActivity.EXTRA_ACCENT, accent)
         startIntent.putExtra(
                 ActionPickerActivity.EXTRA_SURFACE,
                 com.svartifoss.snfell.view.buttonconfig.ActionPickerSurface.WATCH_MENU.name)
@@ -120,6 +151,13 @@ class ActionEditorActivity : SvtfsActivity() {
         finish()
     }
 
+    private fun saveConfig(action: PhoneAction) {
+        @Suppress("UNCHECKED_CAST")
+        val config = supportFragmentManager.findFragmentById(R.id.action_config_fragment)
+                as? ActionConfigFragment<PhoneAction>
+        if (config?.view != null && action.configFragment?.isInstance(config) == true) config.save(action)
+    }
+
     fun save() {
         val currentAction = currentAction
         if (currentAction == null) {
@@ -127,7 +165,7 @@ class ActionEditorActivity : SvtfsActivity() {
             return
         }
 
-        val customTitle = binding.nameBox.text.toString()
+        val customTitle = binding.coverHeader.sheetNameInput.text.toString()
         if (customTitle.isBlank()) {
             // A cleared box is the way back to the action's own name.
             currentAction.customTitle = null
@@ -135,10 +173,7 @@ class ActionEditorActivity : SvtfsActivity() {
             currentAction.customTitle = customTitle
         }
 
-        @Suppress("UNCHECKED_CAST")
-        (supportFragmentManager.findFragmentById(R.id.action_config_fragment) as? ActionConfigFragment<PhoneAction>)
-                ?.save(currentAction)
-
+        saveConfig(currentAction)
 
         val returnIntent = Intent()
         returnIntent.putExtra(EXTRA_ACTION, currentAction.serialize())
@@ -155,14 +190,23 @@ class ActionEditorActivity : SvtfsActivity() {
     }
 
     private fun swapIcon() {
-        com.svartifoss.snfell.view.BuiltInIconPicker.show(
+        val action = currentAction ?: return
+        BuiltInIconPicker.show(
                 this,
-                com.svartifoss.snfell.view.SvtfsAccent.resolve(this),
-                onIconPicked = { uri, bitmap ->
-                    val action = currentAction ?: return@show
-                    action.customIconUri = uri
-                    iconStorage.setIcon(uri, bitmap)
-                    populateFields()
+                accent,
+                BuiltInIconPicker.Now(iconStorage[action], action.iconTintable, action.iconInk,
+                        restore = if (action.customIconUri == null && action.iconInk == null) null else ({
+                            action.customIconUri = null
+                            action.iconInk = null
+                            showArtwork(action)
+                        })),
+                onChosen = { icon, ink ->
+                    icon?.let { (uri, bitmap) ->
+                        action.customIconUri = uri
+                        iconStorage.setIcon(uri, bitmap)
+                    }
+                    action.iconInk = ink
+                    showArtwork(action)
                 },
                 onGalleryRequested = { swapIconFromGallery() }
         )
@@ -190,7 +234,7 @@ class ActionEditorActivity : SvtfsActivity() {
                     .setMessage(R.string.icon_selection_no_icon_pack)
                     .setPositiveButton(android.R.string.ok, null)
                     .show()
-                    .applySvtfsDialogStyling()
+                    .applySvtfsDialogStyling(accentInk)
         }
     }
 
@@ -206,51 +250,62 @@ class ActionEditorActivity : SvtfsActivity() {
                             REQUEST_CODE_PICK_ACTION)
                 }
                 .show()
-                .applySvtfsDialogStyling()
+                .applySvtfsDialogStyling(accentInk)
 
     }
 
 
-    private fun populateFields() {
-        val currentAction = currentAction ?: return
-
-        val cover = iconStorage.listCover(currentAction)
-        if (cover != null) {
-            binding.icon.showRoundCover(cover)
-        } else {
-            val pad = (8 * resources.displayMetrics.density).toInt()
-            binding.icon.setPadding(pad, pad, pad, pad)
-            binding.icon.background = null
-            binding.icon.scaleType = ImageView.ScaleType.FIT_CENTER
-            if (currentAction.iconTintable) {
-                // Theme-aware, not Color.BLACK - black icons vanish on the dark dialog surface.
-                binding.icon.setColorFilter(ContextCompat.getColor(this, R.color.svtfs_on_surface))
-            } else {
-                binding.icon.clearColorFilter()
+    private fun showArtwork(action: PhoneAction) {
+        coverJob?.cancel()
+        val banner = binding.coverHeader.sheetCover
+        val cover = iconStorage.listCover(action)
+        when {
+            cover != null -> banner.setImageDrawable(cover)
+            action.customIconUri != null && !action.iconTintable ->
+                banner.setImageDrawable(iconStorage[action])
+            else -> {
+                val glow = action.iconInk.over(SvtfsAccent.contrastSafe(accent, Color.BLACK), Color.BLACK)
+                banner.setImageBitmap(ShortcutCoverArt.action(iconStorage[action], glow, action.iconTintable))
             }
-            binding.icon.setImageDrawable(iconStorage[currentAction])
+        }
+        if (action !is PlayPlaylistShortcutAction || action.customIconUri != null) return
+        // Keep a chosen picture. Otherwise upgrade the watch-sized thumbnail just like Saved shortcuts.
+        coverJob = lifecycleScope.launch {
+            val large = withContext(Dispatchers.IO) {
+                if (ShortcutArtworkStore.getChosen(applicationContext, action.link) == null) {
+                    ShortcutCovers.largeForLink(applicationContext, action.link)
+                } else null
+            }
+            if (large != null) banner.setImageBitmap(large)
+        }
+    }
+
+    private fun populateFields(restoring: Boolean = false) {
+        val action = currentAction ?: return
+        showArtwork(action)
+        with(binding.coverHeader) {
+            sheetNameInput.setText(action.title)
+            sheetDetected.text = action.streamingShortcut?.subtitle
+                    ?: getString(R.string.actions_watch_menu_section)
         }
 
-        binding.nameBox.setText(currentAction.title)
-
-        val configFragmentClass = currentAction.configFragment
-        if (configFragmentClass != null) {
-            @Suppress("UNCHECKED_CAST")
-            val configFragment: ActionConfigFragment<PhoneAction> = configFragmentClass.newInstance() as ActionConfigFragment<PhoneAction>
+        val existing = supportFragmentManager.findFragmentById(R.id.action_config_fragment)
+        val configClass = action.configFragment
+        if (configClass == null) {
+            if (existing != null) supportFragmentManager.beginTransaction().remove(existing).commit()
+            return
+        }
+        @Suppress("UNCHECKED_CAST")
+        val config = if (restoring && configClass.isInstance(existing)) {
+            existing as ActionConfigFragment<PhoneAction>
+        } else {
+            val fresh = configClass.getDeclaredConstructor().newInstance() as ActionConfigFragment<PhoneAction>
             supportFragmentManager.beginTransaction()
-                    .replace(R.id.action_config_fragment, configFragment)
+                    .replace(R.id.action_config_fragment, fresh)
                     .commit()
-
-            configFragment.load(currentAction)
-
-        } else {
-            val existingFragment = supportFragmentManager.findFragmentById(R.id.action_config_fragment)
-            existingFragment?.let {
-                supportFragmentManager.beginTransaction()
-                        .remove(it)
-                        .commit()
-            }
+            fresh
         }
+        config.load(action)
     }
 
     @Deprecated("Deprecated in Java")
@@ -286,7 +341,7 @@ class ActionEditorActivity : SvtfsActivity() {
 
             currentAction.customIconUri = iconUri
             iconStorage.setIcon(iconUri, bitmap)
-            populateFields()
+            showArtwork(currentAction)
         }
 
         super.onActivityResult(requestCode, resultCode, data)

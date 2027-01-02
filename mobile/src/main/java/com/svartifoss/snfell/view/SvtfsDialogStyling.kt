@@ -59,7 +59,7 @@ internal fun AlertDialog.applySvtfsDialogStyling(
 }
 
 /** Recursively applies [accent] to the controls an AlertDialog's own shell never styles. */
-private fun tintCustomContent(view: View, accent: Int) {
+internal fun tintCustomContent(view: View, accent: Int) {
     when (view) {
         is CompoundButton -> view.buttonTintList = ColorStateList.valueOf(accent)
         // Cursor, selection handles and the focused underline, the same set MainActivity's own

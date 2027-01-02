@@ -335,6 +335,13 @@
     <string name="icon_selection_search_hint">Search icons</string>
     <string name="font_search_hint">Search fonts</string>
     <string name="icon_selection_search_empty">No icons match your search</string>
+    <string name="icon_section_apps">Your apps</string>
+    <string name="icon_section_playback">Playback</string>
+    <string name="icon_section_more">More icons</string>
+    <string name="icon_section_app_icons">App icons</string>
+    <string name="icon_color_theme">Theme color</string>
+    <string name="icon_color_adapt">Adapt to the background</string>
+    <string name="icon_color_adapt_summary">Lighter on dark surfaces, darker on light ones.</string>
     <string name="icon_selection_no_icon_pack">This feature allows you to pick custom icon for your action from
         installed icon pack.\n\nUnfortunately it appears you do not have any icon packs installed.</string>
     <string name="icon_selection_no_storage_permission">This feature allows you to pick custom icon for your action from

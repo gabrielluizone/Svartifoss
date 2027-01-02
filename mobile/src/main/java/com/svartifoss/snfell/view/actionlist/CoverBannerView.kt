@@ -4,12 +4,16 @@ import android.content.Context
 import android.graphics.Canvas
 import android.graphics.LinearGradient
 import android.graphics.Matrix
+import android.graphics.Outline
 import android.graphics.Paint
 import android.graphics.RectF
 import android.graphics.Shader
 import android.graphics.drawable.BitmapDrawable
 import android.util.AttributeSet
 import android.view.View
+import android.view.ViewOutlineProvider
+import android.view.inputmethod.InputMethodManager
+import android.widget.EditText
 import androidx.appcompat.widget.AppCompatImageView
 import androidx.core.graphics.ColorUtils
 import com.svartifoss.snfell.view.settings.PhoneTheme
@@ -76,5 +80,27 @@ class CoverBannerView @JvmOverloads constructor(
         const val FADE_DP = 176f
         const val ROWS = 3
         const val COLUMNS = 12
+    }
+}
+
+/** The artwork reaches the edges of both editors, including the rounded top corners. */
+internal fun View.clipSheetCorners() {
+    val radius = 28f * resources.displayMetrics.density
+    outlineProvider = object : ViewOutlineProvider() {
+        override fun getOutline(view: View, outline: Outline) =
+                outline.setRoundRect(0, 0, view.width, view.height + radius.toInt(), radius)
+    }
+    clipToOutline = true
+}
+
+/** Keep the Done key and allow a long name to use a second line. */
+internal fun EditText.editFrom(pencil: View) {
+    setHorizontallyScrolling(false)
+    maxLines = 2
+    pencil.setOnClickListener {
+        requestFocus()
+        setSelection(text?.length ?: 0)
+        (context.getSystemService(Context.INPUT_METHOD_SERVICE) as InputMethodManager)
+                .showSoftInput(this, InputMethodManager.SHOW_IMPLICIT)
     }
 }

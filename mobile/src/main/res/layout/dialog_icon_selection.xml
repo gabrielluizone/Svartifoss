@@ -1,75 +1,233 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Content of BuiltInIconPicker's dialog. The Svartifoss rounded shell, the title and the
-     gallery/cancel button row all still come from AlertDialog.Builder (SvtfsAlertDialogTheme
-     supplies the shell; the title and buttons are set on the builder itself), matching every
-     other hand-built Svartifoss dialog - this view is only the search box and the icon grid. -->
+<!-- The icon window: what the icon looks like on a dark and on a light surface, its color, and every
+     icon below. A tap only chooses; the button at the bottom writes. See IconPickerWindow. -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
-    android:layout_height="wrap_content"
+    android:layout_height="match_parent"
+    android:focusableInTouchMode="true"
     android:orientation="vertical">
 
-    <!-- background=null, matching activity_settings_search.xml's search field: the default
-         Material underline spans the view's full width while drawableStart indents the actual
-         text, so the bar never lines up under it - and it draws from the static theme accent,
-         not the runtime one. Dropping it removes both problems instead of insetting a drawable
-         to chase a line nothing else here needs. -->
-    <EditText
-        android:id="@+id/icon_search_input"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginStart="20dp"
-        android:layout_marginTop="4dp"
-        android:layout_marginEnd="20dp"
-        android:layout_marginBottom="6dp"
-        android:background="@null"
-        android:drawableStart="@drawable/ic_search"
-        android:drawablePadding="10dp"
-        android:drawableTint="@color/svtfs_text_secondary"
-        android:fontFamily="@font/google_sans"
+        android:layout_height="56dp"
         android:gravity="center_vertical"
-        android:hint="@string/icon_selection_search_hint"
-        android:imeOptions="actionSearch"
-        android:importantForAutofill="no"
-        android:inputType="text"
-        android:maxLines="1"
-        android:textColor="@color/svtfs_on_surface"
-        android:textColorHint="@color/svtfs_pref_summary"
-        android:textSize="15sp"
-        tools:ignore="UseAppTint,Autofill" />
+        android:orientation="horizontal"
+        android:paddingStart="4dp"
+        android:paddingEnd="4dp">
 
-    <!-- Fixed height rather than wrap_content: with ~270 icons the grid would otherwise try to
-         lay out to its full extent before the dialog clips it, so this is what actually makes it
-         scroll instead of just running off the bottom of the screen. -->
-    <FrameLayout
+        <ImageButton
+            android:id="@+id/icon_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:src="@drawable/ic_arrow_back"
+            android:tint="@color/svtfs_on_surface"
+            tools:ignore="UseAppTint" />
+
+        <EditText
+            android:id="@+id/icon_search_input"
+            android:layout_width="0dp"
+            android:layout_height="48dp"
+            android:layout_marginStart="8dp"
+            android:layout_weight="1"
+            android:background="@null"
+            android:fontFamily="@font/google_sans"
+            android:hint="@string/icon_selection_search_hint"
+            android:importantForAutofill="no"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:maxLines="1"
+            android:textColor="@color/svtfs_on_surface"
+            android:textColorHint="@color/svtfs_text_secondary"
+            android:textSize="18sp" />
+
+        <ImageButton
+            android:id="@+id/icon_gallery"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:contentDescription="@string/icon_selection_gallery"
+            android:src="@drawable/ic_menu_gallery"
+            android:tint="@color/svtfs_on_surface"
+            tools:ignore="UseAppTint" />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/icon_body"
         android:layout_width="match_parent"
-        android:layout_height="360dp">
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/icon_grid"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:paddingStart="12dp"
-            android:paddingTop="4dp"
-            android:paddingEnd="12dp"
-            android:paddingBottom="8dp"
-            android:scrollbars="vertical"
-            tools:listitem="@layout/item_icon_picker" />
-
-        <TextView
-            android:id="@+id/icon_search_empty"
+        <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_gravity="center"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="80dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:importantForAccessibility="noHideDescendants"
+                android:orientation="horizontal">
+
+                <ImageView
+                    android:id="@+id/icon_on_dark"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:padding="18dp"
+                    android:scaleType="fitCenter"
+                    tools:ignore="ContentDescription" />
+
+                <ImageView
+                    android:id="@+id/icon_on_light"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_weight="1"
+                    android:padding="18dp"
+                    android:scaleType="fitCenter"
+                    tools:ignore="ContentDescription" />
+            </LinearLayout>
+
+            <HorizontalScrollView
+                android:id="@+id/icon_colors_scroll"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:clipToPadding="false"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:id="@+id/icon_colors"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal" />
+            </HorizontalScrollView>
+
+            <LinearLayout
+                android:id="@+id/icon_adapt_row"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="?selectableItemBackground"
+                android:gravity="center_vertical"
+                android:minHeight="52dp"
+                android:orientation="horizontal"
+                android:paddingStart="20dp"
+                android:paddingEnd="16dp">
+
+                <com.svartifoss.snfell.view.CenteredTextBlock
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:fontFamily="@font/google_sans"
+                        android:includeFontPadding="false"
+                        android:text="@string/icon_color_adapt"
+                        android:textColor="@color/svtfs_on_surface"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="2dp"
+                        android:fontFamily="@font/google_sans"
+                        android:includeFontPadding="false"
+                        android:text="@string/icon_color_adapt_summary"
+                        android:textColor="@color/svtfs_text_secondary"
+                        android:textSize="12sp" />
+                </com.svartifoss.snfell.view.CenteredTextBlock>
+
+                <androidx.appcompat.widget.SwitchCompat
+                    android:id="@+id/icon_adapt"
+                    android:layout_width="wrap_content"
+                    android:layout_height="48dp"
+                    android:layout_marginStart="16dp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/icon_grid"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:fadingEdgeLength="20dp"
+                android:paddingStart="12dp"
+                android:paddingEnd="12dp"
+                android:paddingBottom="12dp"
+                android:requiresFadingEdge="vertical"
+                android:scrollbars="none" />
+
+            <TextView
+                android:id="@+id/icon_search_empty"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:fontFamily="@font/google_sans"
+                android:text="@string/icon_selection_search_empty"
+                android:textColor="@color/svtfs_text_secondary"
+                android:textSize="14sp"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/icon_restore"
+        android:layout_width="wrap_content"
+        android:layout_height="44dp"
+        android:layout_gravity="center_horizontal"
+        android:background="@drawable/bg_picker_action_quiet"
+        android:clickable="true"
+        android:focusable="true"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="12dp"
+        android:paddingEnd="12dp"
+        android:visibility="gone">
+
+        <ImageView
+            android:layout_width="18dp"
+            android:layout_height="18dp"
+            android:importantForAccessibility="no"
+            android:src="@drawable/ic_history"
+            android:tint="@color/svtfs_text_secondary"
+            tools:ignore="UseAppTint" />
+
+        <com.svartifoss.snfell.view.CenteredLabel
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
             android:fontFamily="@font/google_sans"
-            android:gravity="center"
-            android:padding="24dp"
-            android:text="@string/icon_selection_search_empty"
-            android:textColor="@color/svtfs_pref_summary"
-            android:textSize="14sp"
-            android:visibility="gone" />
+            android:maxLines="1"
+            android:text="@string/visual_choice_restore"
+            android:textColor="@color/svtfs_text_secondary"
+            android:textSize="14sp" />
+    </LinearLayout>
 
-    </FrameLayout>
-
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/icon_use"
+        style="@style/SvtfsFilledButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="10dp"
+        android:gravity="center"
+        android:text="@string/visual_choice_use"
+        app:icon="@drawable/ic_check_circle" />
 </LinearLayout>

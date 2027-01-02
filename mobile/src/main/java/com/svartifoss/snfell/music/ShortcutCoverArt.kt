@@ -125,6 +125,10 @@ object ShortcutCoverArt {
         }
     }
 
+    /** Menu actions without a photo use the same lit background as the service covers. */
+    fun action(mark: Drawable, accent: Int, tintable: Boolean): Bitmap =
+            onBlack(SIZE_PX * 2, accent, mark, accent.takeIf { tintable }, GLYPH_FRACTION)
+
     private fun cached(key: String, side: Int, draw: () -> Bitmap): Bitmap {
         if (side != SIZE_PX) return draw()
         return cache.get(key) ?: draw().also { cache.put(key, it) }

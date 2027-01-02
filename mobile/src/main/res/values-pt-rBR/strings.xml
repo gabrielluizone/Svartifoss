@@ -3076,6 +3076,13 @@
     <string name="dev_appearance_resolution_inspector_description">Para cada chave de aparência com escopo, mostra qual das quatro etapas de resolução realmente prevaleceu — valor explícito do mostrador, padrão por mostrador, global legado ou padrão da definição — e o valor retornado por cada uma</string>
     <string name="icon_selection_search_hint">Pesquisar ícones</string>
     <string name="icon_selection_search_empty">Nenhum ícone corresponde à sua pesquisa</string>
+    <string name="icon_section_apps">Seus apps</string>
+    <string name="icon_section_playback">Reprodução</string>
+    <string name="icon_section_more">Mais ícones</string>
+    <string name="icon_section_app_icons">Ícones de apps</string>
+    <string name="icon_color_theme">Cor do tema</string>
+    <string name="icon_color_adapt">Adaptar ao fundo</string>
+    <string name="icon_color_adapt_summary">Mais clara em fundos escuros, mais escura em fundos claros.</string>
     <string name="open_volume_screen">Abrir tela de volume</string>
     <string name="open_progress_screen">Abrir tela de progresso</string>
     <string name="export_config_failed_detail">Não foi possível exportar o backup: %1$s</string>

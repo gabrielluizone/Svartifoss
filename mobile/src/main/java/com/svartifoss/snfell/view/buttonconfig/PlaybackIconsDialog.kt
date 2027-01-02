@@ -184,7 +184,8 @@ class PlaybackIconsDialog : DialogFragment() {
 
     private fun pickCustom(position: Position) {
         BuiltInIconPicker.show(requireActivity(), accent,
-                onIconPicked = { uri, bitmap -> picked(position, uri, bitmap) },
+                BuiltInIconPicker.Now(null, tintable = true, colors = false),
+                onChosen = { icon, _ -> icon?.let { (uri, bitmap) -> picked(position, uri, bitmap) } },
                 onGalleryRequested = {
                     galleryKey = position.key
                     gallery.open()

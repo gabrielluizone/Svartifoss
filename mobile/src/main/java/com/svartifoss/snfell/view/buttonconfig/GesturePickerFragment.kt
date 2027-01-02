@@ -18,6 +18,7 @@ import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentContainerView
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.BuiltInIconPicker
 import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.settings.svtfsRuntimeAccent
 import com.svartifoss.snfell.actions.NullAction
@@ -42,6 +43,7 @@ import com.svartifoss.snfell.common.buttonconfig.GESTURE_DOUBLE_TAP
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_LONG_TAP
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 import com.svartifoss.snfell.common.buttonconfig.NUM_BUTTON_GESTURES
+import com.svartifoss.snfell.common.over
 import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.config.actionKeyOf
@@ -450,7 +452,7 @@ class GesturePickerFragment : DialogFragment() {
         icon = icon.mutate()
         if (isNotSet || mutableAction.iconTintable) {
             icon.setColorFilter(
-                    if (isNotSet) mutedColor else primaryColor,
+                    if (isNotSet) mutedColor else mutableAction.iconInk.over(primaryColor),
                     PorterDuff.Mode.SRC_ATOP
             )
         } else {
@@ -518,10 +520,25 @@ class GesturePickerFragment : DialogFragment() {
                 ?.currentAccentColor()
                 ?: com.svartifoss.snfell.view.SvtfsAccent.resolve(requireContext())
 
-        com.svartifoss.snfell.view.BuiltInIconPicker.show(
+        val action = displayedAction(GESTURE_SINGLE_TAP) ?: ownAction?.let(::newAction)
+        BuiltInIconPicker.show(
                 requireActivity(),
                 accent,
-                onIconPicked = { uri, bitmap -> applyPickedIcon(uri, bitmap) },
+                BuiltInIconPicker.Now(action?.let { customIconStorage[it] }, action?.iconTintable ?: true,
+                        action?.iconInk,
+                        restore = if (action?.customIconUri == null && action?.iconInk == null) null else ({
+                            changeTo(GESTURE_SINGLE_TAP, copyOf(action).apply {
+                                customIconUri = null
+                                iconInk = null
+                            })
+                        })),
+                onChosen = { icon, ink ->
+                    if (icon != null) applyPickedIcon(icon.first, icon.second)
+                    val shown = displayedAction(GESTURE_SINGLE_TAP) ?: action
+                    if (shown != null && shown.iconInk != ink) {
+                        changeTo(GESTURE_SINGLE_TAP, copyOf(shown).apply { iconInk = ink })
+                    }
+                },
                 onGalleryRequested = gallery::open
         )
     }
