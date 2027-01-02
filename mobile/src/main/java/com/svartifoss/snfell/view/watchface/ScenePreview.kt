@@ -9,6 +9,7 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.drawable.toBitmap
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.CoverTreatment
+import com.svartifoss.snfell.common.GroundPicture
 import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.TransportGlyph
@@ -25,6 +26,7 @@ import com.svartifoss.snfell.common.scene.SceneIcon
 import com.svartifoss.snfell.common.scene.SceneLine
 import com.svartifoss.snfell.common.scene.SceneMath
 import com.svartifoss.snfell.common.scene.SceneMoment
+import com.svartifoss.snfell.common.scene.ScenePage
 import com.svartifoss.snfell.common.scene.ScenePen
 import com.svartifoss.snfell.common.scene.ScenePose
 import com.svartifoss.snfell.common.scene.SceneSong
@@ -150,6 +152,30 @@ internal class ScenePreview(private val context: Context, redraw: () -> Unit) {
         canvas.restore()
     }
 
+    private var page: GroundPicture? = null
+    private var pageKey: List<Any?>? = null
+
+    /** What the words of [scene] lie on over a pale [background], see [ScenePage]. Call it after [draw]. */
+    fun pageOf(scene: Scene, background: GroundPicture): GroundPicture {
+        val shown = stage.shown?.takeIf { it.scene === scene } ?: return background
+        val key = listOf(background, shown, deal.cards.lastOrNull(), now.ground, now.details, now.showHeard,
+                now.heardInk, now.colors, now.isMessage)
+        page?.takeIf { key == pageKey }?.let { return it }
+        return ScenePage.of(background, pen) {
+            shown.pictures.draw(pen, now)
+            if (scene.deals) {
+                for (card in deal.cards) {
+                    now.card = card
+                    card.shown.pictures.drawCard(pen, now)
+                }
+                now.card = null
+            }
+        }.also {
+            page = it
+            pageKey = key
+        }
+    }
+
     /** What [write] writes lies as the thing it is written on does, where that is not straight. */
     inline fun lying(
             canvas: Canvas, scene: Scene, part: SceneLine.Part, left: Float, top: Float, size: Float, write: () -> Unit
@@ -190,9 +216,9 @@ internal class ScenePreview(private val context: Context, redraw: () -> Unit) {
     }
 
     /** The triangle a paused song has before one of its lines. All of it in pixels of [canvas]. */
-    fun drawPausedMark(canvas: Canvas, x: Float, y: Float, size: Float) =
+    fun drawPausedMark(canvas: Canvas, x: Float, y: Float, size: Float, color: Int) =
             pen.on(canvas, SceneMath.SIZE) {
-                pen.playMark(x, y, size, playing = false, color = ScenePen.WHITE)
+                pen.playMark(x, y, size, playing = false, color = color)
             }
 
     companion object {
