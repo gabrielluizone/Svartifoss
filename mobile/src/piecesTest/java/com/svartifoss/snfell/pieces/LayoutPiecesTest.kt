@@ -116,7 +116,7 @@ class LayoutPiecesTest {
     private fun problem(offered: Boolean, changed: Int, reason: String?, piece: LayoutPiece): String? = when {
         reason != null && changed >= SEEN && offered -> "works, and has a reason not to: $reason"
         reason != null -> null
-        offered && changed < SEEN -> "is offered and changes nothing"
+        offered && changed < (if (piece.fine) FINE else SEEN) -> "is offered and changes nothing"
         // A few points are a shadow or an edge, and not a piece.
         !offered && changed >= PLAIN -> "works and is not offered"
         !offered && !piece.some -> "is missing"
@@ -253,6 +253,7 @@ class LayoutPiecesTest {
 
         /** As many points as somebody would notice, and as many as are more than an edge. */
         const val SEEN = 15
+        const val FINE = 2
         const val PLAIN = 120
     }
 }

@@ -4,7 +4,6 @@ import android.graphics.LinearGradient
 import android.graphics.Shader
 import com.svartifoss.snfell.common.TextCase
 import com.svartifoss.snfell.common.TrackTimeFormat
-import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
 import com.svartifoss.snfell.common.scene.SceneMath.CENTER
@@ -229,8 +228,8 @@ internal object DeparturesScene : Scene() {
         private val times = Row(TIMES, type.time.font(FONT), type.time)
         private val next = Row(NEXT, type.title.face(FONT))
 
-        private val titleInk = type.title.ink(song.titleInk?.let { Legibility.on(it, FLAP) } ?: INK)
-        private val artistInk = type.artist.ink(song.artistInk?.let { Legibility.on(it, FLAP) } ?: song.colors.m[80])
+        private val titleInk = type.title.ink(song.titleOn(FLAP) ?: INK)
+        private val artistInk = type.artist.ink(song.artistOn(FLAP) ?: song.colors.m[80])
         private val light = song.colors.m[60]
 
         // A frame that says the same as the one before makes no new text.

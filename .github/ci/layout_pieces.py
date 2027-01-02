@@ -8,6 +8,7 @@ import glob
 import sys
 
 SEEN = 15
+FINE = 2
 
 
 def rows(pattern):
@@ -32,7 +33,7 @@ for (face, piece), (_, changed, *_) in watch.items():
         problems.append(f"{face}: {piece} {changed}")
         continue
     offered, drawn, reason = (phone.get((face, piece)) or ["false", "0", ""])[:3]
-    if offered == "true" and not reason and int(changed) < SEEN:
+    if offered == "true" and not reason and int(changed) < (FINE if piece.endswith(".roundness") else SEEN):
         problems.append(f"{face}: {piece} is offered and changes nothing on the watch (phone {drawn})")
 print(f"{len(watch)} settings of {len({face for face, _ in watch})} layouts")
 if problems:

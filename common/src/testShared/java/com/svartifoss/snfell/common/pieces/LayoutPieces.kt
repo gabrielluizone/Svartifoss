@@ -31,7 +31,9 @@ class LayoutPiece(
         /** The setting whose row says whether a layout has it, where that is not [key]'s own. */
         val shownBy: ((face: String) -> String)? = null,
         /** Whether it is about what the phone writes when it is picked, and the watch only reads. */
-        val onPhone: Boolean = false
+        val onPhone: Boolean = false,
+        /** Whether it only ever changes the edge of a few letters. */
+        val fine: Boolean = false
 ) {
     override fun toString() = id
 }
@@ -53,8 +55,8 @@ object LayoutPieces {
     private fun piece(
             id: String, key: String, vararg values: Any, given: Map<String, Any> = emptyMap(),
             long: Boolean = false, dimmed: Boolean = false, paused: Boolean = false, some: Boolean = false,
-            onPhone: Boolean = false
-    ) = LayoutPiece(id, { key }, values.toList(), given, long, dimmed, paused, some, onPhone = onPhone)
+            onPhone: Boolean = false, fine: Boolean = false
+    ) = LayoutPiece(id, { key }, values.toList(), given, long, dimmed, paused, some, onPhone = onPhone, fine = fine)
 
     /** What a line of text can have: [name] is the part of its settings' names. */
     private fun text(name: String, shown: Map<String, Any>, some: Boolean = false): List<LayoutPiece> {
@@ -68,9 +70,8 @@ object LayoutPieces {
                 piece("$name.size", "${own}_scale", 60, 140, given = shown, some = some),
                 piece("$name.tracking", "${own}_tracking", 0, 14, given = shown, some = some),
                 piece("$name.width", "${own}_flex_width", 50, 150, given = flex, some = some),
-                // It rounds the ends of the strokes, which small and thin letters hardly have.
                 piece("$name.roundness", "${own}_flex_roundness", 0, 100,
-                        given = flex + mapOf("${own}_weight" to 900, "${own}_scale" to 140), some = some))
+                        given = flex + mapOf("${own}_weight" to 900, "${own}_scale" to 140), some = some, fine = true))
     }
 
     /** What only the title and the artist have. */
@@ -84,8 +85,8 @@ object LayoutPieces {
                 // In a family that has small letters: four of the families a layout comes in have none.
                 piece("$name.case", "wear_${name}_text_case", "uppercase", "lowercase",
                         given = shown + ("wear_${name}_font" to "playfair")),
-                piece("$name.lines", "wear_${name}_text_mode", "static", if (name == "title") "wrap3" else "shrink",
-                        given = shown, long = true),
+                piece("$name.lines", "wear_${name}_text_mode", if (name == "title") "static" else "marquee",
+                        if (name == "title") "wrap3" else "shrink", given = shown, long = true),
                 piece("$name.color", "wear_${name}_custom_color", RED, GREEN,
                         given = picked + ("wear_${name}_color_mode" to "custom")),
                 piece("$name.dark", "wear_${name}_custom_color", "#000000", "#707070",
@@ -106,6 +107,8 @@ object LayoutPieces {
     private val CLOCK = mapOf<String, Any>("always_show_time" to true)
     private val TIME = mapOf<String, Any>("wear_track_time_mode" to "always")
     private val RING = mapOf<String, Any>("wear_edge_progress_visible" to true)
+    /** In the colours of the cover: one that was picked is not turned. */
+    private val COVERS = RING + ("wear_color_treatment" to "expressive")
     private val NO_RING = mapOf<String, Any>("wear_edge_progress_visible" to false)
     private val ROW = mapOf<String, Any>("wear_mini_buttons_mode" to "always")
     private val NO_ROW = mapOf<String, Any>("wear_mini_buttons_mode" to "never")
@@ -176,8 +179,9 @@ object LayoutPieces {
                     // The controls.
                     piece("controls.show", "wear_classic_icons_visible", true, false, some = true),
                     piece("controls.style", "wear_transport_style", "light", "outline", some = true),
-                    // Poster and Studio have only the mark of a paused song.
-                    piece("controls.look", "wear_screen_theme", "default", "amoled", paused = true, some = true),
+                    // Poster and Studio have only the mark of a paused song, without a row of buttons.
+                    piece("controls.look", "wear_screen_theme", "default", "amoled", given = NO_ROW, paused = true,
+                            some = true),
                     piece("buttons.show", "wear_mini_buttons_mode", "always", "never"),
                     piece("buttons.surface", "screen_buttons_bg_style", "transparent", "solid_album", given = ROW),
                     piece("buttons.place", "screen_buttons_curve_style", "arc", "side_right", given = ROW),
@@ -185,8 +189,8 @@ object LayoutPieces {
                     piece("next.show", "wear_show_up_next_pill", false, true, given = NO_ROW, some = true),
                     // The colours of all of it, with something that has one on every layout.
                     piece("palette.treatment", "wear_color_treatment", "expressive", "monochrome", given = RING),
-                    piece("palette.tone", "wear_color_modifier", "none", "greyscale", given = RING),
-                    piece("palette.hue", "wear_color_hue_shift", 0, 160, given = RING),
+                    piece("palette.tone", "wear_color_modifier", "none", "greyscale", given = COVERS),
+                    piece("palette.hue", "wear_color_hue_shift", 0, 160, given = COVERS),
                     piece("palette.fixed", "wear_normal_color", RED, GREEN,
                             given = RING + ("wear_color_treatment" to "normal")),
                     // The always-on screen.

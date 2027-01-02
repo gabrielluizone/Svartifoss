@@ -76,9 +76,9 @@ internal object TicketScene : Scene() {
         private val ink = song.colors.m[12]
         private val heading = song.type.title.lettering(TITLE, most = 1.15f)
         private val small = Lettering(song.type.time.face(LENGTH.font), LENGTH.size, LENGTH.tracking)
-        private val titleInk = song.type.title.ink(Legibility.on(song.titleInk ?: ink, paper))
+        private val titleInk = song.type.title.ink(song.titleOn(paper) ?: Legibility.on(ink, paper))
         private val artistInk = song.type.artist.ink(
-                song.artistInk?.let { Legibility.on(it, paper) } ?: faded(ink, .8f))
+                song.artistOn(paper) ?: faded(ink, .8f))
         private val title = if (song.title.isBlank()) TextFit.Fitted(heading.size, emptyList())
                 else fitted(song.type.title.said(song.title, TextCase.UPPERCASE), pen)
         private val lettering = heading.sized(title.size)
