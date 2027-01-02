@@ -295,7 +295,6 @@
     <string name="contact_developer_no_client">Ekkert tölvupóstapp uppsett. Netfangið hefur verið afritað á klippiborðið.</string>
     <string name="about_developer_title">Um forritarann</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss byrjaði sem persónulegt verkefni — ég vildi færa Music Center for Wear til nútímans miðað við það sem er mögulegt í dag, einfaldlega svo ég gæti sjálfur notað það á hverjum degi. Það heppnaðist nógu vel til að ég ákvað að deila því með öllum. Þetta er fyrsta appið mitt, og það er fátt sem toppar að sjá eitthvað sem maður byggði reynast öðrum líka gagnlegt.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

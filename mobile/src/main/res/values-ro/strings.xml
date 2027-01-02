@@ -271,7 +271,6 @@
     <string name="contact_developer_no_client">Nicio aplicație de email instalată. Adresa a fost copiată în clipboard.</string>
     <string name="about_developer_title">Despre dezvoltator</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss a început ca un proiect personal — am vrut să aduc Music Center for Wear la nivelul posibilităților de astăzi, doar pentru a-l putea folosi eu însumi zilnic. A ieșit suficient de bine încât am decis să-l împărtășesc cu toată lumea. Aceasta este prima mea aplicație, și nu există nimic asemănător cu a vedea ceva ce ai construit dovedindu-se util și pentru alți oameni.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

@@ -318,7 +318,6 @@
     <string name="contact_developer_no_client">Поштовий застосунок не встановлено. Адресу скопійовано в буфер обміну.</string>
     <string name="about_developer_title">Про розробника</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss починався як особистий проєкт — я хотів осучаснити Music Center for Wear відповідно до сьогоднішніх можливостей, просто щоб самому користуватися ним щодня. Вийшло досить добре, тож я вирішив поділитися ним з усіма. Це мій перший застосунок, і мало що зрівняється з відчуттям, коли бачиш, що створене тобою корисне й іншим людям.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

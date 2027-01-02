@@ -11,7 +11,7 @@ Wear](https://github.com/matejdro/WearMusicCenter). matejdro holds copyright on
 the inherited code, which is plain GPLv3 with no linking exception. Svartifoss
 (like WMC) links the proprietary Google Play Services (Wearable Data Layer API)
 and Firebase client libraries. `LICENSING.md` already carries a §7 additional
-permission for **Gabriel Luiz's** contributions; this request asks matejdro to
+permission for **Gabriel L. S. Silva's** contributions; this request asks matejdro to
 add the same for **his** portion, which closes the one remaining gap in the GPL
 story before the paid Play Store listing.
 

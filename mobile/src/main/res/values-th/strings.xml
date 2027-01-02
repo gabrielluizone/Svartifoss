@@ -315,7 +315,6 @@
     <string name="contact_developer_no_client">ไม่ได้ติดตั้งแอปอีเมล คัดลอกที่อยู่ไปยังคลิปบอร์ดแล้ว</string>
     <string name="about_developer_title">เกี่ยวกับนักพัฒนา</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss เริ่มต้นจากโครงการส่วนตัว — ผมอยากปรับ Music Center for Wear ให้ทันกับสิ่งที่ทำได้ในปัจจุบัน เพื่อจะได้ใช้เองทุกวัน ผลออกมาดีพอจนตัดสินใจแบ่งปันให้ทุกคน นี่คือแอปแรกของผม และไม่มีอะไรเหมือนการได้เห็นว่าสิ่งที่คุณสร้างขึ้นมีประโยชน์ต่อคนอื่นด้วย</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

@@ -269,7 +269,6 @@
     <string name="contact_developer_no_client">Tidak ada aplikasi email terpasang. Alamat disalin ke clipboard.</string>
     <string name="about_developer_title">Tentang pengembang</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss dimulai sebagai proyek pribadi — saya ingin membawa Music Center for Wear ke tingkat yang memungkinkan saat ini, hanya agar saya dapat menggunakannya sendiri setiap hari. Hasilnya cukup baik sehingga saya memutuskan untuk membagikannya kepada semua orang. Ini adalah aplikasi pertama saya, dan tidak ada yang seperti melihat sesuatu yang Anda bangun ternyata juga bermanfaat bagi orang lain.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

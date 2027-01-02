@@ -270,7 +270,6 @@
     <string name="contact_developer_no_client">Δεν υπάρχει εγκατεστημένη εφαρμογή email. Η διεύθυνση αντιγράφηκε στο πρόχειρο.</string>
     <string name="about_developer_title">Σχετικά με τον προγραμματιστή</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Το Svartifoss ξεκίνησε ως προσωπικό έργο — ήθελα να φέρω το Music Center for Wear στο σήμερα, απλώς για να μπορώ να το χρησιμοποιώ ο ίδιος κάθε μέρα. Πήγε αρκετά καλά ώστε να αποφασίσω να το μοιραστώ με όλους. Αυτή είναι η πρώτη μου εφαρμογή, και δεν υπάρχει τίποτα σαν να βλέπεις κάτι που έφτιαξες να αποδεικνύεται χρήσιμο και για άλλους ανθρώπους.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

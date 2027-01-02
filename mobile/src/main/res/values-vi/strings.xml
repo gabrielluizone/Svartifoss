@@ -328,7 +328,6 @@ Một số gói biểu tượng yêu cầu ứng dụng có quyền truy cập b
     <string name="contact_developer_no_client">Không có ứng dụng email nào được cài. Đã sao chép địa chỉ vào bảng nhớ tạm.</string>
     <string name="about_developer_title">Giới thiệu nhà phát triển</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss bắt đầu như một dự án cá nhân — tôi muốn cập nhật Music Center for Wear theo những gì có thể làm được hiện nay, đơn giản để bản thân có thể dùng mỗi ngày. Kết quả đủ tốt nên tôi quyết định chia sẻ với mọi người. Đây là ứng dụng đầu tiên của tôi, và thật khó có gì sánh với cảm giác thấy thứ mình tạo ra cũng hữu ích cho người khác.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

@@ -315,7 +315,6 @@
     <string name="contact_developer_no_client">未安裝電子郵件應用程式。地址已複製到剪貼簿。</string>
     <string name="about_developer_title">關於開發者</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss 起初是我的個人專案——我只是想讓 Music Center for Wear 跟上現今技術的可能性，好讓自己每天都能使用。成果夠不錯，所以我決定分享給所有人。這是我的第一個應用程式，看見自己做出的東西也能幫上其他人，真的沒有什麼能與之相比。</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

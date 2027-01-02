@@ -316,7 +316,6 @@
     <string name="contact_developer_no_client">Няма инсталирано приложение за имейл. Адресът е копиран в клипборда.</string>
     <string name="about_developer_title">За разработчика</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss започна като личен проект — исках да осъвременя Music Center for Wear според днешните възможности, само за да мога да го използвам всеки ден. Получи се достатъчно добре и реших да го споделя с всички. Това е първото ми приложение и няма много неща като чувството да видиш, че нещо, което си създал, е полезно и на други хора.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

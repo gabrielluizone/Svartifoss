@@ -331,7 +331,6 @@ Některé balíčky ikon vyžadují oprávnění aplikace k úložišti. Abyste 
     <string name="contact_developer_no_client">Není nainstalovaná žádná e-mailová aplikace. Adresa byla zkopírována do schránky.</string>
     <string name="about_developer_title">O vývojáři</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss začal jako osobní projekt — chtěl jsem přivést Music Center for Wear na úroveň dnešních možností, jednoduše proto, abych ho mohl sám každý den používat. Výsledek byl natolik dobrý, že jsem se rozhodl podělit se o něj se všemi. Je to moje první aplikace a jen málo věcí se vyrovná pocitu, když vidíte, že něco, co jste vytvořili, je užitečné i pro ostatní.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

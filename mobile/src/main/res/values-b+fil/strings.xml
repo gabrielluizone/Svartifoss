@@ -329,7 +329,6 @@ Kinakailangan ng ilang icon pack na may storage permission ang mga app. Kailanga
     <string name="contact_developer_no_client">Walang naka-install na email app. Kinopya ang address sa clipboard.</string>
     <string name="about_developer_title">Tungkol sa developer</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Nagsimula ang Svartifoss bilang personal na proyekto — gusto kong i-update ang Music Center for Wear ayon sa kaya na ngayon, para magamit ko lang ito araw-araw. Naging maayos ito kaya nagpasya akong ibahagi sa lahat. Ito ang una kong app, at kakaiba ang pakiramdam na makitang ang ginawa mo ay napapakinabangan din ng ibang tao.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

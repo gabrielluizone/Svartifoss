@@ -316,7 +316,6 @@
     <string name="contact_developer_no_client">Sähköpostisovellusta ei ole asennettu. Osoite kopioitiin leikepöydälle.</string>
     <string name="about_developer_title">Tietoja kehittäjästä</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss alkoi henkilökohtaisena projektina — halusin päivittää Music Center for Wearin vastaamaan tämän päivän mahdollisuuksia, jotta voisin itse käyttää sitä joka päivä. Siitä tuli niin hyvä, että päätin jakaa sen kaikille. Tämä on ensimmäinen sovellukseni, eikä mikään oikein vastaa sitä tunnetta, kun näkee oman tekemänsä olevan hyödyllinen myös muille.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

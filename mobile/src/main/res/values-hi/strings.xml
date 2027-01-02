@@ -329,7 +329,6 @@ Svartifoss — काले बेसाल्ट के स्तंभ
     <string name="contact_developer_no_client">कोई ईमेल ऐप इंस्टॉल नहीं है। पता क्लिपबोर्ड पर कॉपी किया गया।</string>
     <string name="about_developer_title">डेवलपर के बारे में</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss एक निजी प्रोजेक्ट के रूप में शुरू हुआ — मैं Music Center for Wear को आज उपलब्ध संभावनाओं के अनुसार अपडेट करना चाहता था, ताकि मैं खुद हर दिन इसका उपयोग कर सकूँ। यह इतना अच्छा बन गया कि मैंने इसे सबके साथ साझा करने का फैसला किया। यह मेरा पहला ऐप है, और अपने बनाए हुए किसी काम को दूसरे लोगों के लिए भी उपयोगी होते देखने जैसा अनुभव कुछ और नहीं है।</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

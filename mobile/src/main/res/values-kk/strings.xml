@@ -328,7 +328,6 @@ Svartifoss — Исландиядағы сарқыраманы
     <string name="contact_developer_no_client">Электрондық пошта қолданбасы орнатылмаған. Мекенжай алмасу буферіне көшірілді.</string>
     <string name="about_developer_title">Әзірлеуші туралы</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss жеке жоба ретінде басталды — Music Center for Wear қолданбасын бүгінгі мүмкіндіктерге сай жаңартып, оны күн сайын өзім қолданғым келді. Нәтижесі жеткілікті жақсы болған соң, оны бәрімен бөлісуді шештім. Бұл менің алғашқы қолданбам, әрі өзің жасаған нәрсенің басқа адамдарға да пайдалы болғанын көрудің сезімі ерекше.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

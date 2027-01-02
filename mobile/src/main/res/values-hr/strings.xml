@@ -317,7 +317,6 @@
     <string name="contact_developer_no_client">Nije instalirana aplikacija za e-poštu. Adresa je kopirana u međuspremnik.</string>
     <string name="about_developer_title">O programeru</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss je počeo kao osobni projekt — htio sam osuvremeniti Music Center for Wear prema onome što je danas moguće, samo da bih ga i sam koristio svaki dan. Ispalo je dovoljno dobro pa sam ga odlučio podijeliti sa svima. Ovo je moja prva aplikacija i malo što se može usporediti s osjećajem kada vidite da je nešto što ste napravili korisno i drugim ljudima.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

@@ -329,7 +329,6 @@ Egyes ikoncsomagok tárhelyengedélyt igényelnek az alkalmazásoktól. A funkci
     <string name="contact_developer_no_client">Nincs telepített e-mail-alkalmazás. A cím a vágólapra másolva.</string>
     <string name="about_developer_title">A fejlesztőről</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">A Svartifoss személyes projektként indult — a Music Center for Weart szerettem volna naprakésszé tenni a mai lehetőségekkel, egyszerűen azért, hogy én magam minden nap használhassam. Olyan jól sikerült, hogy úgy döntöttem, mindenkivel megosztom. Ez az első alkalmazásom, és kevés dolog fogható ahhoz, amikor látja az ember, hogy amit készített, másoknak is hasznos.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

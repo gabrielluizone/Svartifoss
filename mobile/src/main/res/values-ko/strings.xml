@@ -315,7 +315,6 @@
     <string name="contact_developer_no_client">이메일 앱이 설치되어 있지 않습니다. 주소를 클립보드에 복사했습니다.</string>
     <string name="about_developer_title">개발자 정보</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss는 개인 프로젝트로 시작했습니다. Music Center for Wear를 오늘날 가능한 수준으로 업데이트해서 제가 매일 쓰고 싶었을 뿐입니다. 결과가 충분히 좋아 모두와 공유하기로 했습니다. 제 첫 앱이며, 제가 만든 것이 다른 사람들에게도 유용하게 쓰이는 모습을 보는 것만큼 멋진 일은 없습니다.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

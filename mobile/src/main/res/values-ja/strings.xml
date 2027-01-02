@@ -315,7 +315,6 @@
     <string name="contact_developer_no_client">メールアプリがインストールされていません。アドレスをクリップボードにコピーしました。</string>
     <string name="about_developer_title">開発者について</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss は個人的なプロジェクトとして始まりました。Music Center for Wear を現在できることに合わせて最新化し、自分が毎日使えるようにしたかっただけです。十分うまく仕上がったので、みんなと共有することにしました。これは私にとって初めてのアプリで、自分が作ったものが他の人にも役立っているのを見るのは格別です。</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

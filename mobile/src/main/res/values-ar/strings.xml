@@ -333,7 +333,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="contact_developer_no_client">لا يوجد تطبيق بريد إلكتروني مثبّت. تم نسخ العنوان إلى الحافظة.</string>
     <string name="about_developer_title">حول المطوّر</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">بدأ Svartifoss كمشروع شخصي — أردت تحديث Music Center for Wear بما أصبح ممكنًا اليوم، فقط لأستخدمه بنفسي كل يوم. وكانت النتيجة جيدة بما يكفي لأن أقرر مشاركته مع الجميع. هذا أول تطبيق لي، ولا شيء يضاهي رؤية شيء صنعته يتحول إلى أداة مفيدة للآخرين أيضًا.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

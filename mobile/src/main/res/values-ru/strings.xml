@@ -272,7 +272,6 @@
     <string name="contact_developer_no_client">Почтовое приложение не установлено. Адрес скопирован в буфер обмена.</string>
     <string name="about_developer_title">О разработчике</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss начинался как личный проект — я хотел обновить Music Center for Wear до возможностей сегодняшнего дня, просто чтобы пользоваться им самому каждый день. Получилось достаточно хорошо, чтобы решить поделиться им со всеми. Это моё первое приложение, и нет ничего лучше, чем увидеть, что созданное тобой оказалось полезным и для других людей.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

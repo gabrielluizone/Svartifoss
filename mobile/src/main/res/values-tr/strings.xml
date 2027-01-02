@@ -328,7 +328,6 @@ Bazı simge paketleri uygulamaların depolama iznine sahip olmasını gerektirir
     <string name="contact_developer_no_client">Yüklü e-posta uygulaması yok. Adres panoya kopyalandı.</string>
     <string name="about_developer_title">Geliştirici hakkında</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss kişisel bir proje olarak başladı — Music Center for Wear’ı günümüzün olanaklarıyla güncellemek istedim; tek amacım onu her gün kendim kullanabilmekti. Sonuç yeterince iyi olunca herkesle paylaşmaya karar verdim. Bu benim ilk uygulamam ve yaptığınız bir şeyin başka insanlar için de yararlı olduğunu görmek gerçekten eşsiz bir his.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

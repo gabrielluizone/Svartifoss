@@ -329,7 +329,6 @@ Certains packs d’icônes exigent que les applications disposent de l’autoris
     <string name="contact_developer_no_client">Aucune application de messagerie installée. Adresse copiée dans le presse-papiers.</string>
     <string name="about_developer_title">À propos du développeur</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss a commencé comme un projet personnel — je voulais mettre Music Center for Wear au goût du jour avec les possibilités actuelles, simplement pour pouvoir l’utiliser moi-même chaque jour. Le résultat était suffisamment réussi pour que je décide de le partager avec tout le monde. C’est ma première application, et rien ne vaut le plaisir de voir que quelque chose que l’on a créé est aussi utile à d’autres personnes.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

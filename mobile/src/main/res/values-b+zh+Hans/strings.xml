@@ -269,7 +269,6 @@
     <string name="contact_developer_no_client">未安装电子邮件应用。地址已复制到剪贴板。</string>
     <string name="about_developer_title">关于开发者</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss 最初是一个个人项目——我想让 Music Center for Wear 跟上如今的技术水平，只是为了能自己每天使用它。结果做得足够好，于是我决定与大家分享。这是我的第一个应用，看到自己打造的东西对别人也有用，那种感觉无可比拟。</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

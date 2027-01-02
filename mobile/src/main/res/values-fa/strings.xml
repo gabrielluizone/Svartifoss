@@ -270,7 +270,6 @@
     <string name="contact_developer_no_client">هیچ برنامه ایمیلی نصب نشده است. آدرس در کلیپ‌بورد کپی شد.</string>
     <string name="about_developer_title">درباره توسعه‌دهنده</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss به‌عنوان یک پروژه شخصی شروع شد — می‌خواستم Music Center for Wear را با امکانات امروزی به‌روز کنم، فقط برای اینکه بتوانم خودم هر روز از آن استفاده کنم. نتیجه به اندازه کافی خوب شد که تصمیم گرفتم آن را با همه به اشتراک بگذارم. این اولین برنامه من است و هیچ چیز شبیه دیدن چیزی که ساخته‌اید نیست که برای دیگران هم مفید باشد.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

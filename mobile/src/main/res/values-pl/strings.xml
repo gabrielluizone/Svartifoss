@@ -318,7 +318,6 @@
     <string name="contact_developer_no_client">Brak zainstalowanej aplikacji e-mail. Adres skopiowano do schowka.</string>
     <string name="about_developer_title">O deweloperze</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss zaczęło się jako osobisty projekt — chciałem unowocześnić Music Center for Wear do dzisiejszych możliwości, żebym sam mógł używać go codziennie. Wyszło na tyle dobrze, że postanowiłem podzielić się nim ze wszystkimi. To moja pierwsza aplikacja i trudno porównać coś z widokiem, jak rzecz, którą zbudowałeś, okazuje się przydatna także innym.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

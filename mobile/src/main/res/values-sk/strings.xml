@@ -318,7 +318,6 @@
     <string name="contact_developer_no_client">Nie je nainštalovaná žiadna e-mailová aplikácia. Adresa bola skopírovaná do schránky.</string>
     <string name="about_developer_title">O vývojárovi</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss začal ako osobný projekt — chcel som aktualizovať Music Center for Wear podľa dnešných možností, len aby som ho mohol sám používať každý deň. Dopadlo to dosť dobre na to, aby som sa rozhodol podeliť oň so všetkými. Je to moja prvá aplikácia a nič sa nevyrovná pocitu, keď vidíte, že niečo, čo ste vytvorili, je užitočné aj pre iných.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

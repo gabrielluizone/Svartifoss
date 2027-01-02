@@ -329,7 +329,6 @@ Vissa ikonpaket kräver att appar har lagringsbehörighet. Du måste tillåta de
     <string name="contact_developer_no_client">Ingen e-postapp är installerad. Adressen kopierades till urklipp.</string>
     <string name="about_developer_title">Om utvecklaren</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">Svartifoss började som ett personligt projekt — jag ville uppdatera Music Center for Wear till vad som är möjligt i dag, helt enkelt för att kunna använda det själv varje dag. Resultatet blev tillräckligt bra för att jag skulle vilja dela det med alla. Det här är min första app, och det finns få saker som slår känslan av att se något man byggt faktiskt vara användbart även för andra.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

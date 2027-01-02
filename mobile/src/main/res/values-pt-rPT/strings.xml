@@ -330,7 +330,6 @@
     <string name="contact_developer_no_client">Nenhuma aplicação de email instalada. Endereço copiado para a área de transferência.</string>
     <string name="about_developer_title">Sobre o programador</string>
     <string name="about_developer_summary" translatable="false">Strive and Be of Good Cheer</string>
-    <string name="about_developer_dialog_title" translatable="false">Gabriel Luiz</string>
     <string name="about_developer_dialog_message">O Svartifoss começou como um projeto pessoal — queria pôr o Music Center for Wear a par do que é possível hoje, só para o poder usar eu próprio todos os dias. Correu suficientemente bem para decidir partilhá-lo com todos. Esta é a minha primeira aplicação, e não há nada como ver algo que construíste revelar-se útil também para outras pessoas.</string>
     <string name="about_developer_github" translatable="false">GitHub</string>
     <string name="about_developer_handle" translatable="false">@gabrielluizone</string>

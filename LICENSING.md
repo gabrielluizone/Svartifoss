@@ -43,9 +43,9 @@ tension:
 
 ## Additional permission under GNU GPL version 3, section 7
 
-The following additional permission is granted by **Gabriel Luiz**, copyright
+The following additional permission is granted by **Gabriel L. S. Silva**, copyright
 holder of the modifications that make up Svartifoss, and applies **only to the
-portions of Svartifoss in which Gabriel Luiz holds copyright**:
+portions of Svartifoss in which Gabriel L. S. Silva holds copyright**:
 
 > If you modify Svartifoss, or any covered work, by linking or combining it
 > with the proprietary Google Play Services and Firebase client libraries —
