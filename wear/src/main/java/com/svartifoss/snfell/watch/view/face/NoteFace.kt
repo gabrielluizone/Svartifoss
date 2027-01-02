@@ -122,7 +122,7 @@ fun NoteFace(
                         text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH),
                         state = state,
                         color = noteTitleColor(state).copy(alpha = .55f),
-                        fontFamily = state.artistFont,
+                        fontFamily = state.artistFontOfTime,
                         fontSize = 11.sp,
                         maxLines = 1,
                         modifier = Modifier.padding(top = screen * .04f)
@@ -135,7 +135,7 @@ fun NoteFace(
                     text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH),
                     state = state,
                     color = noteTitleColor(state).copy(alpha = .55f),
-                    fontFamily = state.artistFont,
+                    fontFamily = state.artistFontOfTime,
                     fontSize = 11.sp,
                     maxLines = 1,
                     modifier = Modifier

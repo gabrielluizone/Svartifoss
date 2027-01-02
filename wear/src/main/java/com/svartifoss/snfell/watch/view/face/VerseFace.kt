@@ -491,7 +491,7 @@ private fun androidx.compose.foundation.layout.BoxWithConstraintsScope.ElapsedTi
             state = state,
             color = Color.White.copy(alpha = 0.62f),
             fontSize = FaceGeometry.Verse.TIME_SP.sp,
-            fontFamily = state.artistFont,
+            fontFamily = state.artistFontOfTime,
             letterSpacing = FaceGeometry.Verse.TIME_TRACKING_EM.em,
             modifier = Modifier
                     .align(Alignment.BottomCenter)

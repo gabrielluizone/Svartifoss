@@ -350,7 +350,7 @@ private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState, isTime
                 color = if (isTime) state.trackTimeColor(value.color) else value.color,
                 style = LocalTextStyle.current.held(value),
                 letterSpacing = if (isTime) state.trackTimeLetterSpacing(TextUnit.Unspecified) else TextUnit.Unspecified,
-                fontFamily = state.trackTimeFont?.takeIf { isTime } ?: state.artistFont,
+                fontFamily = if (isTime) state.trackTimeFont ?: state.artistFontOfTime else state.artistFont,
                 fontWeight = state.trackTimeFontWeight?.takeIf { isTime },
                 fontStyle = state.trackTimeFontStyle?.takeIf { isTime },
                 fontSize = valueSize,

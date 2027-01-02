@@ -698,48 +698,50 @@ data class NowPlayingFaceState(
      * weight/slant plus the axes belonging to the family that selected it, since its variable axes
      * need a per-element instance no plain family lookup can express - see [flexFontFamily].
      */
-    val titleFont: FontFamily
-        get() {
-            if (SpecialEliteKeywordPolicy.matches(title, artist)) {
-                return SpecialEliteFamily
-            }
-            val resolved = WatchTypography.titleFontKey(titleFontKey, fontKey)
-            return if (WatchTypography.isFlexFont(resolved)) {
-                flexFontFamily(
-                        titleTypography,
-                        if (titleFontKey == WatchTypography.FLEX_FONT_KEY) {
-                            titleFlexAxes
-                        } else {
-                            flexAxes
-                        })
-            } else {
-                watchFontFamily(resolved, titleTypography)
-            }
+    val titleFont: FontFamily get() = titleFontAs(titleTypography)
+
+    private fun titleFontAs(spec: WatchTypography.TextSpec): FontFamily {
+        if (SpecialEliteKeywordPolicy.matches(title, artist)) {
+            return SpecialEliteFamily
         }
+        val resolved = WatchTypography.titleFontKey(titleFontKey, fontKey)
+        return if (WatchTypography.isFlexFont(resolved)) {
+            flexFontFamily(
+                    spec,
+                    if (titleFontKey == WatchTypography.FLEX_FONT_KEY) {
+                        titleFlexAxes
+                    } else {
+                        flexAxes
+                    })
+        } else {
+            watchFontFamily(resolved, spec)
+        }
+    }
 
     /**
      * The [FontFamily] to use for the artist line. The explicit [artistFontKey] choice falls back
      * to [fontKey]. For Google Sans Flex it bakes in [artistTypography]'s own weight/slant and
      * either its own axes or the global axes, depending on which family selection supplied Flex.
      */
-    val artistFont: FontFamily
-        get() {
-            if (SpecialEliteKeywordPolicy.matches(title, artist)) {
-                return SpecialEliteFamily
-            }
-            val resolved = WatchTypography.artistFontKey(artistFontKey, fontKey)
-            return if (WatchTypography.isFlexFont(resolved)) {
-                flexFontFamily(
-                        artistTypography,
-                        if (artistFontKey == WatchTypography.FLEX_FONT_KEY) {
-                            artistFlexAxes
-                        } else {
-                            flexAxes
-                        })
-            } else {
-                watchFontFamily(resolved, artistTypography)
-            }
+    val artistFont: FontFamily get() = artistFontAs(artistTypography)
+
+    private fun artistFontAs(spec: WatchTypography.TextSpec): FontFamily {
+        if (SpecialEliteKeywordPolicy.matches(title, artist)) {
+            return SpecialEliteFamily
         }
+        val resolved = WatchTypography.artistFontKey(artistFontKey, fontKey)
+        return if (WatchTypography.isFlexFont(resolved)) {
+            flexFontFamily(
+                    spec,
+                    if (artistFontKey == WatchTypography.FLEX_FONT_KEY) {
+                        artistFlexAxes
+                    } else {
+                        flexAxes
+                    })
+        } else {
+            watchFontFamily(resolved, spec)
+        }
+    }
 
     /** [titleTypography]'s weight as a Compose [FontWeight]. */
     val titleFontWeight: FontWeight get() = FontWeight(titleTypography.weight)
@@ -781,6 +783,15 @@ data class NowPlayingFaceState(
                 watchFontFamily(resolved, trackTimeTypography)
             }
         }
+
+    /**
+     * The title's or the artist's family for a layout that writes the time in it. Many families come
+     * finished, from the system or the phone, and take no slant from the text that is set in them.
+     */
+    val titleFontOfTime: FontFamily
+        get() = if (!trackTimeTypography.italic) titleFont else titleFontAs(titleTypography.copy(italic = true))
+    val artistFontOfTime: FontFamily
+        get() = if (!trackTimeTypography.italic) artistFont else artistFontAs(artistTypography.copy(italic = true))
 
     /** A default 400 preserves each face's own designed weight. */
     val trackTimeFontWeight: FontWeight?
