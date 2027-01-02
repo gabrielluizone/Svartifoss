@@ -1130,7 +1130,6 @@
     <string name="setting_wear_aod_intensity">नेहमी-चालू उजळपणा</string>
     <string name="setting_wear_aod_intensity_description">नेहमी-चालू डिस्प्ले किती उजळ render होतो (20–100%%). कमी म्हणजे अधिक मंद आणि कमी बॅटरी वापर. सध्या &lt;b>%1$s%%&lt;/b>.</string>
     <string name="setting_wear_aod_show_transport">नेहमी-चालू डिस्प्लेवर transport बटणे</string>
-    <string name="setting_wear_aod_show_transport_description">समर्थित visual always-on शैलींमध्ये outline केलेली previous/play/next बटणे दाखवा. स्क्रीन मंद असताना त्यांना टॅप करता येत नाही, पण टॅप केल्यावर बटण आधीच बोटाखाली असताना घड्याळ जागे होते.</string>
     <string name="setting_wear_aod_show_progress">नेहमी-चालू डिस्प्लेवर प्रगती रिंग</string>
     <string name="setting_wear_aod_show_progress_description">ambient mode मध्ये play button भोवतीची प्रगती रिंग दाखवा — तिथे स्थिती साधारण मिनिटातून एकदाच अपडेट होते</string>
     <string name="setting_wear_aod_show_pills">नेहमी-चालू डिस्प्लेवर पुढील ट्रॅक</string>

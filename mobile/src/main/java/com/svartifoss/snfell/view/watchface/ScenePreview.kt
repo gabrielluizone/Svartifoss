@@ -15,6 +15,7 @@ import com.svartifoss.snfell.common.TransportGlyph
 import com.svartifoss.snfell.common.TransportMorph
 import com.svartifoss.snfell.common.scene.AppSceneFonts
 import com.svartifoss.snfell.common.scene.Scene
+import com.svartifoss.snfell.common.scene.SceneAlwaysOn
 import com.svartifoss.snfell.common.scene.SceneClock
 import com.svartifoss.snfell.common.scene.SceneColors
 import com.svartifoss.snfell.common.scene.SceneCover
@@ -139,10 +140,11 @@ internal class ScenePreview(private val context: Context, redraw: () -> Unit) {
         canvas.restore()
     }
 
-    fun drawAlwaysOn(canvas: Canvas, scene: Scene, left: Float, top: Float, size: Float) {
+    /** Mini buttons at the bottom begin at [rowTop], a part of the height, which is 1 without them. */
+    fun drawAlwaysOn(canvas: Canvas, scene: Scene, left: Float, top: Float, size: Float, rowTop: Float) {
         canvas.save()
         canvas.translate(left, top)
-        pen.on(canvas, size) { scene.drawAlwaysOn(pen, now) }
+        SceneAlwaysOn.draw(scene, pen, canvas, size, now, rowTop)
         canvas.restore()
     }
 

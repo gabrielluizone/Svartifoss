@@ -156,7 +156,7 @@ internal object LavaScene : Scene() {
                     BAND_Y + 2f, pen.stroke(now.ink(.7f), 1.4f, round = true))
         }
         now.clock?.let {
-            pen.text(it, CENTER, 198f, Lettering(SceneFont(now.clockFamily), 26f), now.ink(.88f))
+            pen.clock(it, CENTER, 198f, Lettering(SceneFont(now.clockFamily), 26f), now.ink(.88f))
         }
     }
 }

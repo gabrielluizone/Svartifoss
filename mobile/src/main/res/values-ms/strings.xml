@@ -780,7 +780,6 @@
     <string name="setting_wear_aod_intensity">Kecerahan paparan sentiasa hidup</string>
     <string name="setting_wear_aod_intensity_description">Menentukan kecerahan paparan sentiasa hidup (20–100%%). Nilai lebih rendah lebih malap dan menggunakan kurang bateri. Kini <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Butang pengangkutan pada paparan sentiasa hidup</string>
-    <string name="setting_wear_aod_show_transport_description">Tunjukkan butang sebelumnya/main/seterusnya berbingkai dalam gaya visual paparan sentiasa hidup yang disokong. Ia tidak boleh diketuk ketika skrin malap, tetapi ketukan membangunkan jam dengan butang sudah berada di bawah jari anda.</string>
     <string name="setting_wear_aod_show_progress">Gelang kemajuan pada paparan sentiasa hidup</string>
     <string name="setting_wear_aod_show_progress_description">Tunjukkan gelang kemajuan di sekeliling butang main dalam mod ambien — kedudukan hanya dikemas kini kira-kira sekali seminit di situ</string>
     <string name="setting_wear_aod_show_pills">Seterusnya pada paparan sentiasa hidup</string>

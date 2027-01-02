@@ -780,7 +780,6 @@
     <string name="setting_wear_aod_intensity">항상 켜짐 밝기</string>
     <string name="setting_wear_aod_intensity_description">항상 켜짐 디스플레이의 밝기(20~100%%)를 설정합니다. 낮을수록 어둡고 배터리를 덜 사용합니다. 현재 <![CDATA[<b>%1$s%%</b>]]>입니다.</string>
     <string name="setting_wear_aod_show_transport">항상 켜짐 디스플레이의 재생 제어 버튼</string>
-    <string name="setting_wear_aod_show_transport_description">지원되는 시각적 항상 켜짐 스타일에서 윤곽선 이전/재생/다음 버튼을 표시합니다. 화면이 어두운 동안에는 탭할 수 없지만, 탭하면 워치가 깨어나며 손가락 아래 버튼이 바로 활성화됩니다.</string>
     <string name="setting_wear_aod_show_progress">항상 켜짐 디스플레이의 진행률 링</string>
     <string name="setting_wear_aod_show_progress_description">주변 모드에서 재생 버튼 주변에 진행률 링을 표시합니다. 이 모드에서는 위치가 약 1분에 한 번만 갱신됩니다</string>
     <string name="setting_wear_aod_show_pills">항상 켜짐 디스플레이의 다음 곡</string>

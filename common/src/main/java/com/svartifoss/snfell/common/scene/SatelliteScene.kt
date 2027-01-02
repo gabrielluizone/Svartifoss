@@ -171,7 +171,7 @@ internal object SatelliteScene : Scene() {
             canvas.drawCircle(x, y, COVER, pen.stroke(now.ink(.7f), 1.3f))
         }
         now.clock?.let {
-            pen.text(it, CENTER, CENTER + 4f, Lettering(SceneFont(now.clockFamily, 300), 38f), now.ink(.86f))
+            pen.clock(it, CENTER, CENTER + 4f, Lettering(SceneFont(now.clockFamily, 300), 38f), now.ink(.86f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, CENTER + 26f, Lettering(SceneFont(now.titleFamily), 12.5f),

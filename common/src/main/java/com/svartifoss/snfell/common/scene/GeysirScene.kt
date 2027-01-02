@@ -112,7 +112,7 @@ internal object GeysirScene : Scene() {
                     360f * now.heard.coerceIn(.01f, 1f), false, pen.stroke(now.ink(.7f), 1.6f, round = true))
         }
         now.clock?.let {
-            pen.text(it, CENTER, POOL_Y + 12f, Lettering(SceneFont(now.clockFamily), 34f), now.ink(.9f))
+            pen.clock(it, CENTER, POOL_Y + 12f, Lettering(SceneFont(now.clockFamily), 34f), now.ink(.9f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 186f, Lettering(SceneFont(now.titleFamily), 14f), now.ink(.6f), 150f, min = 12f)

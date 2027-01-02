@@ -106,6 +106,20 @@ class AmbientFaceContractTest {
         }
     }
 
+    /** A theme without a title or an artist has none on the always-on display either. Five styles
+     *  brought the hidden line back when the wrist went down, and the phone's preview did not. */
+    @Test
+    fun everyAmbientFaceLeavesOutTheLinesTheThemeHides() {
+        val lines = mapOf(
+                Regex("""\bstate\.title\b""") to "state.showTitle",
+                Regex("""\bstate\.artist\b|\bartistOrStatus\(state\)""") to "state.showArtist")
+        val offenders = ambientFaceBodies().flatMap { (name, body) ->
+            lines.filter { (line, switch) -> line.containsMatchIn(body) && !body.contains(switch) }
+                    .map { "$name: ${it.value}" }
+        }
+        assertTrue("Always-on faces that never read these: $offenders", offenders.isEmpty())
+    }
+
     /** AOD owns its colours and sizes, but the title and artist still have independent families. */
     @Test
     fun ambientTrackLinesUseTheSelectedFamilies() {

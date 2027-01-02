@@ -703,7 +703,6 @@
     <string name="setting_wear_aod_intensity">روشنایی همیشه روشن</string>
     <string name="setting_wear_aod_intensity_description">صفحه همیشه روشن چقدر روشن رندر می‌شود (۲۰ تا ۱۰۰٪). پایین‌تر تیره‌تر است و باتری کمتری مصرف می‌کند. اکنون <![CDATA[<b>%1$s٪</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">دکمه‌های انتقال روی صفحه همیشه روشن</string>
-    <string name="setting_wear_aod_show_transport_description">دکمه‌های خط‌دار قبلی/پخش/بعدی را در سبک‌های بصری همیشه روشن پشتیبانی‌شده نشان بده. وقتی صفحه تیره است قابل‌ضربه نیستند، اما یک ضربه ساعت را با دکمه از قبل زیر انگشت شما بیدار می‌کند.</string>
     <string name="setting_wear_aod_show_progress">حلقه پیشرفت روی صفحه همیشه روشن</string>
     <string name="setting_wear_aod_show_progress_description">حلقه پیشرفت اطراف دکمه پخش را در حالت محیطی نشان بده — موقعیت آنجا فقط تقریباً هر یک دقیقه به‌روزرسانی می‌شود</string>
     <string name="setting_wear_aod_show_pills">بعدی روی صفحه همیشه روشن</string>

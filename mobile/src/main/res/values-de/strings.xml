@@ -704,7 +704,6 @@
     <string name="setting_wear_aod_intensity">Always-on-Helligkeit</string>
     <string name="setting_wear_aod_intensity_description">Wie hell das Always-on-Display rendert (20–100%%). Niedriger ist dunkler und braucht weniger Akku. Aktuell <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Transport-Tasten im Always-on-Display</string>
-    <string name="setting_wear_aod_show_transport_description">Zeigt die umrissenen Zurück-/Play-/Weiter-Tasten in unterstützten visuellen Always-on-Stilen. Sie lassen sich bei gedimmtem Bildschirm nicht antippen, aber ein Tippen weckt die Uhr mit der Taste bereits unter deinem Finger.</string>
     <string name="setting_wear_aod_show_progress">Fortschrittsring im Always-on-Display</string>
     <string name="setting_wear_aod_show_progress_description">Zeigt den Fortschrittsring um die Play-Taste im Ambient-Modus — die Position aktualisiert sich dort nur etwa einmal pro Minute</string>
     <string name="setting_wear_aod_show_pills">Als Nächstes im Always-on-Display</string>

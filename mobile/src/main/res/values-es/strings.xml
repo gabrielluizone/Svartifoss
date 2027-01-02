@@ -695,7 +695,6 @@
     <string name="setting_wear_aod_intensity">Brillo siempre activo</string>
     <string name="setting_wear_aod_intensity_description">Cuán brillante se renderiza la pantalla siempre activa (20–100%%). Menor es más tenue y usa menos batería. Actualmente <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Botones de transporte en pantalla siempre activa</string>
-    <string name="setting_wear_aod_show_transport_description">Muestra los botones delineados anterior/reproducir/siguiente en los estilos visuales siempre activos compatibles. No se pueden tocar mientras la pantalla está atenuada, pero un toque despierta el reloj con el botón ya bajo tu dedo.</string>
     <string name="setting_wear_aod_show_progress">Anillo de progreso en pantalla siempre activa</string>
     <string name="setting_wear_aod_show_progress_description">Muestra el anillo de progreso alrededor del botón de reproducción en modo ambiente — la posición solo se actualiza aproximadamente una vez por minuto ahí</string>
     <string name="setting_wear_aod_show_pills">A continuación en pantalla siempre activa</string>

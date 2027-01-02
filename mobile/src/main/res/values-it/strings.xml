@@ -703,7 +703,6 @@
     <string name="setting_wear_aod_intensity">Luminosità sempre attivo</string>
     <string name="setting_wear_aod_intensity_description">Quanto luminoso viene renderizzato lo schermo sempre attivo (20–100%%). Più basso è più attenuato e usa meno batteria. Attualmente <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Pulsanti di trasporto su schermo sempre attivo</string>
-    <string name="setting_wear_aod_show_transport_description">Mostra i pulsanti contornati precedente/riproduci/successivo negli stili visivi sempre attivi supportati. Non possono essere toccati mentre lo schermo è attenuato, ma un tocco risveglia l\'orologio con il pulsante già sotto il dito.</string>
     <string name="setting_wear_aod_show_progress">Anello di progresso su schermo sempre attivo</string>
     <string name="setting_wear_aod_show_progress_description">Mostra l\'anello di progresso intorno al pulsante di riproduzione in modalità ambient — la posizione si aggiorna solo circa una volta al minuto lì</string>
     <string name="setting_wear_aod_show_pills">In coda su schermo sempre attivo</string>

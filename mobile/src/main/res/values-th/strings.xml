@@ -780,7 +780,6 @@
     <string name="setting_wear_aod_intensity">ความสว่างจอเปิดตลอดเวลา</string>
     <string name="setting_wear_aod_intensity_description">กำหนดความสว่างของจอเปิดตลอดเวลา (20–100%%) ค่าต่ำจะมืดกว่าและใช้แบตเตอรี่น้อยลง ปัจจุบัน <![CDATA[<b>%1$s%%</b>]]></string>
     <string name="setting_wear_aod_show_transport">ปุ่มควบคุมการเล่นบนจอเปิดตลอดเวลา</string>
-    <string name="setting_wear_aod_show_transport_description">แสดงปุ่มก่อนหน้า/เล่น/ถัดไปแบบเส้นขอบในสไตล์จอเปิดตลอดเวลาที่รองรับ ปุ่มแตะไม่ได้ขณะหน้าจอมืด แต่การแตะจะปลุกนาฬิกาโดยปุ่มยังอยู่ใต้ปลายนิ้วพอดี</string>
     <string name="setting_wear_aod_show_progress">วงแหวนความคืบหน้าบนจอเปิดตลอดเวลา</string>
     <string name="setting_wear_aod_show_progress_description">แสดงวงแหวนความคืบหน้ารอบปุ่มเล่นในโหมดแอมเบียนต์ — ตำแหน่งจะรีเฟรชประมาณหนึ่งครั้งต่อนาทีเท่านั้น</string>
     <string name="setting_wear_aod_show_pills">เพลงถัดไปบนจอเปิดตลอดเวลา</string>

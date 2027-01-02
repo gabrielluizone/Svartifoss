@@ -780,7 +780,6 @@
     <string name="setting_wear_aod_intensity">隨時顯示亮度</string>
     <string name="setting_wear_aod_intensity_description">設定隨時顯示的亮度（20–100%%）。數值越低越暗，也越省電。目前為 <![CDATA[<b>%1$s%%</b>]]>。</string>
     <string name="setting_wear_aod_show_transport">隨時顯示上的播放控制按鈕</string>
-    <string name="setting_wear_aod_show_transport_description">在支援的視覺隨時顯示樣式中顯示外框的上一首／播放／下一首按鈕。螢幕變暗時無法直接點按，但點一下會喚醒手錶，且按鈕仍位於手指下方。</string>
     <string name="setting_wear_aod_show_progress">隨時顯示上的進度環</string>
     <string name="setting_wear_aod_show_progress_description">在環境模式中於播放按鈕周圍顯示進度環 — 此模式下進度位置約每分鐘才更新一次</string>
     <string name="setting_wear_aod_show_pills">隨時顯示上的「接下來」</string>

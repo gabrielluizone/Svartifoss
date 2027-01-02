@@ -55,6 +55,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.layout
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.LocalConfiguration
@@ -1836,6 +1837,15 @@ private fun spectrumUnitHash(seed: Int, index: Int, salt: Int): Float {
 /** The circle around the play mark of the curated always-on screens, as a part of the screen. */
 private const val AMBIENT_CENTRE_RADIUS_FRACTION = .12f
 
+/** Raises a block in the middle of the screen until it ends above Up Next or the mini buttons. */
+private fun Modifier.aboveAmbientChrome(screen: Dp, state: NowPlayingFaceState): Modifier =
+        layout { measurable, constraints ->
+            val block = measurable.measure(constraints)
+            val lift = AmbientGeometry.centredLiftDp(
+                    screen.value, block.height.toDp().value, state.ambientShowPills, state.ambientRowTop)
+            layout(block.width, block.height) { block.place(0, -lift.dp.roundToPx()) }
+        }
+
 /** Static, burn-in-conscious AOD counterpart shared by the curated faces. */
 @Composable
 private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout) {
@@ -1895,10 +1905,11 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
             )
             // Intersect the designed width with the chord instead of subtracting the chord from
             // an already narrow column. Depth retains its existing ambient geometry.
+            val textTop = AmbientGeometry.topTextDp(screen.value,
+                    aboveRing = layout == CuratedLayout.MATERIAL && state.ambientShowTransport).dp
             val ambientInset = state.blockSafeSideInset(
                     screen,
-                    designedTop = if (centredMetadata) AMBIENT_CENTRED_TOP_FRACTION
-                            else AMBIENT_TOP_ANCHORED_TOP_FRACTION,
+                    designedTop = if (centredMetadata) AMBIENT_CENTRED_TOP_FRACTION else textTop / screen,
                     designedHeight = AMBIENT_BLOCK_HEIGHT_FRACTION)
             val metadataModifier = if (layout != CuratedLayout.DEPTH) {
                 val designedWidth = screen * if (centredMetadata) {
@@ -1910,11 +1921,13 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                 val side = (screen - textColumnWidth(screen, designedWidth, ambientInset)) / 2
                 Modifier.align(state.blockPlacement(
                                 if (centredMetadata) Alignment.Center else Alignment.TopCenter))
+                        .then(if (centredMetadata && state.textBlockPosition == TextBlockPosition.FOLLOW) {
+                            Modifier.aboveAmbientChrome(screen, state)
+                        } else Modifier)
                         .fillMaxWidth()
                         .padding(horizontal = side)
                         .padding(vertical = state.blockSafeVerticalInset(screen))
-                        .padding(top = if (centredMetadata) 0.dp else state.blockDesignedTopPadding(
-                                screen * AMBIENT_TOP_ANCHORED_TOP_FRACTION))
+                        .padding(top = if (centredMetadata) 0.dp else state.blockDesignedTopPadding(textTop))
             } else {
                 // Depth is intentionally excluded from this correction.
                 Modifier.align(state.blockPlacement(Alignment.Center))
@@ -1976,7 +1989,7 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                     Box(
                             modifier = Modifier
                                     .ambientControl(AmbientControl.PlayPause)
-                                    .size(screen * 0.30f),
+                                    .size(screen * AmbientGeometry.MATERIAL_RING_FRACTION),
                             contentAlignment = Alignment.Center
                     ) {
                         Canvas(Modifier.fillMaxSize()) {
@@ -2377,10 +2390,9 @@ private fun MaterialSideAction(
  * Where the shared curated AOD puts its two lines, for the round-screen chord only.
  *
  * The ambient variants are outline-only reductions of the awake faces and keep their geometry, so
- * these describe the same two bands: a centred pair for the layouts whose awake block is centred,
- * and one hung .20 from the top for the rest.
+ * this describes the same band: a centred pair for the layouts whose awake block is centred. Where the
+ * pair of the others hangs from the top is [AmbientGeometry.topTextDp].
  */
-private const val AMBIENT_TOP_ANCHORED_TOP_FRACTION = .20f
 private const val AMBIENT_CENTRED_TOP_FRACTION = .42f
 
 /** Two ambient lines and the gap between them. */

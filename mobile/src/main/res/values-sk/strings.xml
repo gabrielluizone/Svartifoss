@@ -783,7 +783,6 @@
     <string name="setting_wear_aod_intensity">Jas vždy zapnutého displeja</string>
     <string name="setting_wear_aod_intensity_description">Určuje jas vždy zapnutého displeja (20–100%%). Nižšia hodnota je tmavšia a spotrebuje menej batérie. Aktuálne <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Tlačidlá prehrávania na vždy zapnutom displeji</string>
-    <string name="setting_wear_aod_show_transport_description">Zobrazí obrysové tlačidlá predchádzajúce/prehrať/ďalšie v podporovaných vizuálnych štýloch vždy zapnutého displeja. Počas stlmenia obrazovky ich nemožno stlačiť, ale dotyk hodinky prebudí s tlačidlom už pod prstom.</string>
     <string name="setting_wear_aod_show_progress">Kruh priebehu na vždy zapnutom displeji</string>
     <string name="setting_wear_aod_show_progress_description">Zobrazí kruh priebehu okolo tlačidla prehrávania v ambientnom režime — poloha sa tam obnovuje len približne raz za minútu</string>
     <string name="setting_wear_aod_show_pills">Ďalej na vždy zapnutom displeji</string>

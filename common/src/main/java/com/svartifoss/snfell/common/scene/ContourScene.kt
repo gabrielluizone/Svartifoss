@@ -181,7 +181,7 @@ internal object ContourScene : Scene() {
 
     override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) {
         now.clock?.let {
-            pen.text(it, CENTER, 122f, Lettering(SceneFont(now.clockFamily, 700), 38f), now.ink(.9f))
+            pen.clock(it, CENTER, 122f, Lettering(SceneFont(now.clockFamily, 700), 38f), now.ink(.9f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 146f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.55f), 150f, min = 12f)
@@ -189,7 +189,7 @@ internal object ContourScene : Scene() {
         if (now.showProgress && !now.isMessage) {
             val from = CENTER - 50f
             pen.canvas.drawLine(from, 162f, from + 100f, 162f, pen.stroke(now.ink(.2f), 1f, round = true))
-            pen.canvas.drawLine(from, 162f, from + 100f * now.heard.coerceIn(0f, 1f), 162f, pen.stroke(now.ink(.65f), 1.4f, round = true))
+            pen.heardLine(from, from + 100f, 162f, now.heard, now.ink(.65f), 1.4f)
         }
     }
 }

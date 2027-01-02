@@ -71,7 +71,8 @@ internal fun MinuteRingAmbientFace(state: NowPlayingFaceState) {
         }
         // Read here, in the face, so the switches are visibly honoured by each one.
         AmbientTrackBlock(state, tint, intensity, screen * .66f,
-                state.ambientShowClock, state.ambientShowTrackInfo)
+                state.ambientShowClock, state.ambientShowTrackInfo,
+                Modifier.ambientRoom(state, "minute_ring", screen))
     }
 }
 
@@ -120,7 +121,8 @@ internal fun HexFrameAmbientFace(state: NowPlayingFaceState) {
             }
         }
         AmbientTrackBlock(state, tint, intensity, screen * .6f,
-                state.ambientShowClock, state.ambientShowTrackInfo)
+                state.ambientShowClock, state.ambientShowTrackInfo,
+                Modifier.ambientRoom(state, "hex_frame", screen))
     }
 }
 
@@ -135,10 +137,11 @@ private fun BoxScope.AmbientTrackBlock(
         intensity: Float,
         width: Dp,
         showClock: Boolean,
-        showTrackInfo: Boolean
+        showTrackInfo: Boolean,
+        modifier: Modifier = Modifier
 ) {
     Column(
-            modifier = Modifier
+            modifier = modifier
                     .align(state.blockPlacement(Alignment.Center))
                     .widthIn(max = width)
                     .padding(vertical = state.blockSafeVerticalInset(width)),

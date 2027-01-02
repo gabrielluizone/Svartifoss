@@ -130,7 +130,7 @@ internal object SideAScene : Scene() {
                     ARTIST_SPAN, clockwise = false).draw(pen, now.ink(.5f))
         }
         now.clock?.let {
-            pen.text(it, CENTER, CENTER + 13f, Lettering(SceneFont(now.clockFamily, 300), 40f), now.ink(.88f))
+            pen.clock(it, CENTER, CENTER + 13f, Lettering(SceneFont(now.clockFamily, 300), 40f), now.ink(.88f))
         }
     }
 }

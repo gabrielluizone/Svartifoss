@@ -802,7 +802,6 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="setting_wear_aod_intensity">Lysstyrke for alltid på-skjerm</string>
     <string name="setting_wear_aod_intensity_description">Hvor lyst alltid på-skjermen gjengis (20–100%%). Lavere er mørkere og bruker mindre batteri. Nå <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Transportknapper på alltid på-skjermen</string>
-    <string name="setting_wear_aod_show_transport_description">Vis konturknappene for forrige/spill av/neste i støttede visuelle alltid på-stiler. De kan ikke trykkes mens skjermen er dimmet, men et trykk vekker klokken med knappen allerede under fingeren.</string>
     <string name="setting_wear_aod_show_progress">Fremdriftsring på alltid på-skjermen</string>
     <string name="setting_wear_aod_show_progress_description">Vis fremdriftsringen rundt avspillingsknappen i omgivelsesmodus — posisjonen oppdateres der bare omtrent én gang i minuttet</string>
     <string name="setting_wear_aod_show_pills">Neste på alltid på-skjermen</string>

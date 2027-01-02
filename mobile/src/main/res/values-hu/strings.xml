@@ -802,7 +802,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string name="setting_wear_aod_intensity">Mindig bekapcsolt fényerő</string>
     <string name="setting_wear_aod_intensity_description">A mindig bekapcsolt kijelző fényereje (20–100%%). Az alacsonyabb érték halványabb és kevesebb akkumulátort fogyaszt. Jelenleg <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Lejátszásvezérlő gombok a mindig bekapcsolt kijelzőn</string>
-    <string name="setting_wear_aod_show_transport_description">A körvonalas előző/lejátszás/következő gombok megjelenítése a támogatott vizuális mindig bekapcsolt stílusokban. Halvány képernyőn nem koppinthatók, de egy koppintás felébreszti az órát úgy, hogy a gomb már az ujja alatt van.</string>
     <string name="setting_wear_aod_show_progress">Előrehaladási gyűrű a mindig bekapcsolt kijelzőn</string>
     <string name="setting_wear_aod_show_progress_description">Az előrehaladási gyűrű megjelenítése a lejátszásgomb körül ambient módban — ott a pozíció csak körülbelül percenként egyszer frissül</string>
     <string name="setting_wear_aod_show_pills">Következik a mindig bekapcsolt kijelzőn</string>
