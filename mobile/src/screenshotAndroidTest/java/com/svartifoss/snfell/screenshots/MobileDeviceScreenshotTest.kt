@@ -57,53 +57,28 @@ class MobileDeviceScreenshotTest {
             shell("cmd uimode night ${if (dark) "yes" else "no"}")
             SystemClock.sleep(1_000)
             val suffix = if (dark) "_dark" else ""
-
-            // The first open plays the opening animation; the later picture is the main screen.
-            val main = intentFor(MainActivity::class.java)
-            shootActivity("main_opening$suffix", main, settleMs = 600)
-            shootActivity("main$suffix", main, settleMs = 5_000)
-
-            shootCovers(suffix, covers = if (dark) 2 else SampleSong.entries.size)
+            shootLargeTheme(suffix)
             for (view in CommunityGalleryView.values()) {
                 PreferenceManager.getDefaultSharedPreferences(context).edit()
                         .putString(CommunityGalleryView.WATCH_THEMES_PREFERENCE_KEY, view.preferenceValue)
                         .commit()
                 shootActivity("themes_${view.preferenceValue}$suffix",
                         intentFor(WatchThemesActivity::class.java), settleMs = 5_000)
+                note("themes_${view.preferenceValue}$suffix")
             }
-            shootLargeTheme(suffix)
-            for (view in CommunityGalleryView.values()) {
-                PreferenceManager.getDefaultSharedPreferences(context).edit()
-                        .putString(CommunityGalleryView.PREFERENCE_KEY, view.preferenceValue)
-                        .commit()
-                shootActivity("community_${view.preferenceValue}$suffix",
-                        intentFor(OnlineThemesActivity::class.java), settleMs = 9_000)
-            }
-            shootSettingsData(suffix)
-            shootIconWindows(suffix)
-            shootBell(suffix)
-            shootWelcome(suffix, photos = WELCOME_PHOTOS)
-            shootActivity("quick_start$suffix", intentFor(QuickStartActivity::class.java))
-            shootActivity("whats_new$suffix", intentFor(WhatsNewActivity::class.java))
-            shootActivity("settings_search$suffix", intentFor(SettingsSearchActivity::class.java))
-            shootActivity("credits$suffix", intentFor(CreditsActivity::class.java))
         }
-        // Large text on a narrow screen: a third more text, and a denser screen, which leaves
-        // fewer dp across. The words must still fit and stay clear of the buttons.
-        shell("cmd uimode night yes")
-        shell("settings put system font_scale 1.3")
-        shell("wm density 520")
-        SystemClock.sleep(2_000)
-        shootWelcome("_large", photos = 2)
-        shootActivity("credits_large", intentFor(CreditsActivity::class.java))
-        shootActivity("themes_large", intentFor(WatchThemesActivity::class.java), settleMs = 5_000)
-        shootLargeTheme("_large")
-        shell("wm density reset")
-        shell("settings put system font_scale 1.0")
-        shell("cmd uimode night no")
-        // No check on DeviceScreenshots.failures: a first-run redirect is a picture worth having,
-        // not a broken build. The `__failed` pictures show what was on screen instead.
         DeviceScreenshots.failures.forEach { android.util.Log.w("Screenshots", it) }
+    }
+
+    private fun note(what: String) = android.util.Log.w("Screenshots", "$what at ${SystemClock.uptimeMillis() / 1000} s")
+
+    /** Frames drawn while nothing is touched, and how long each takes. */
+    private fun frames(what: String) {
+        shell("dumpsys gfxinfo com.svartifoss.snfell reset")
+        SystemClock.sleep(4_000)
+        shell("dumpsys gfxinfo com.svartifoss.snfell").lineSequence()
+                .filter { "Total frames" in it || "50th percentile:" in it || "90th percentile:" in it || "Janky frames:" in it }
+                .forEach { android.util.Log.w("Screenshots", "$what: ${it.trim()}") }
     }
 
     /** The Watch tab on the first [covers] sample covers, turned with the button beside the watch,
@@ -152,7 +127,10 @@ class MobileDeviceScreenshotTest {
                 }
                 shell("input tap ${card.centerX()} ${card.centerY()}")
                 SystemClock.sleep(3_000)
+                note("opened$suffix")
                 DeviceScreenshots.capture(name)
+                note("captured$suffix")
+                frames("open$suffix")
                 for ((button, picture) in listOf(R.id.compare_surface_aod to "aod",
                         R.id.compare_surface_quick_panel to "quick_panel",
                         R.id.compare_surface_player to null)) {
@@ -168,6 +146,8 @@ class MobileDeviceScreenshotTest {
                 shell("input swipe $right $y $left $y 900")
                 SystemClock.sleep(2_000)
                 DeviceScreenshots.capture("theme_open_next$suffix")
+                note("next$suffix")
+                frames("next$suffix")
                 scenario.onActivity { compareWindow(it)?.findViewById<View>(R.id.compare_cover)?.performClick() }
                 SystemClock.sleep(2_000)
                 DeviceScreenshots.capture("theme_open_cover$suffix")
