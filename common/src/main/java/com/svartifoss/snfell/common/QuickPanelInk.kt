@@ -122,6 +122,19 @@ object QuickPanelInk {
     }
 
     /**
+     * [legible], for an ink that writes the row's words as well as its icon. An ink with a hue (the
+     * accent of Neon, Terminal's green) has to read as small text there, 4.5:1. It was held to an
+     * icon's 3:1, which is where an accent on a pale panel stopped: dark enough to make out the
+     * icon, and too faint for the words beside it. White and black keep the icon's ratio, because
+     * for them the answer is the other one, and a style would change ink on a mid-tone it reads on.
+     */
+    fun label(ink: Int, fill: Int, under: Int): Int =
+            legible(ink, fill, under, if (isNeutral(ink)) Legibility.GLYPH else Legibility.TEXT)
+
+    private fun isNeutral(ink: Int): Boolean =
+            (ink shr 16 and 0xFF) == (ink and 0xFF) && (ink shr 8 and 0xFF) == (ink and 0xFF)
+
+    /**
      * [ink] kept legible on a capsule of [fill] (any alpha, 0 for none) drawn over [under], keeping
      * its hue and chroma - unchanged when it already reads there ([Legibility.on]). Glyph contrast
      * by default (WCAG 3:1, icons and large labels). White and black have no hue to keep, so one
@@ -129,8 +142,7 @@ object QuickPanelInk {
      */
     fun legible(ink: Int, fill: Int, under: Int, minRatio: Double = Legibility.GLYPH): Int {
         val behind = Legibility.composite(fill, under or BLACK)
-        val neutral = (ink shr 16 and 0xFF) == (ink and 0xFF) && (ink shr 8 and 0xFF) == (ink and 0xFF)
-        return if (neutral && !Legibility.meets(ink or BLACK, behind, minRatio)) Legibility.ink(behind)
+        return if (isNeutral(ink) && !Legibility.meets(ink or BLACK, behind, minRatio)) Legibility.ink(behind)
                 else Legibility.on(ink, behind, minRatio)
     }
 }

@@ -9436,7 +9436,7 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun upNextPillTint(): Int {
         val designed = designedUpNextPillTint()
         if (upNextPillStyle == "follow" || upNextPillStyle == "gradient_album") return designed
-        return QuickPanelInk.legible(designed, upNextPillFillColor(), quickPanelBackdropColor())
+        return QuickPanelInk.label(designed, upNextPillFillColor(), quickPanelBackdropColor())
     }
 
     private fun designedUpNextPillTint(): Int = PanelSkins.of(upNextPillStyle)
@@ -9514,14 +9514,14 @@ class MainActivity : WearCompanionWatchActivity(),
 
     /**
      * Icon/text colour for the inactive quick-panel chrome: the style's own ink, kept legible on
-     * the row it actually sits on - its fill over the backdrop ([QuickPanelInk.legible]). Every
+     * the row it actually sits on - its fill over the backdrop ([QuickPanelInk.label]). Every
      * style keeps its look where its ink reads; a white glyph on a near-clear capsule over a light
      * backdrop (Spotlight, Horizon, a pale cover's Gradient) is darkened until it does.
      */
     private fun quickPanelInactiveTint(): Int {
         val designed = designedQuickPanelInactiveTint()
         val fill = quickPanelRowFill() ?: return designed
-        return QuickPanelInk.legible(designed, fill, quickPanelBackdropColor())
+        return QuickPanelInk.label(designed, fill, quickPanelBackdropColor())
     }
 
     private fun designedQuickPanelInactiveTint(): Int = PanelSkins.of(quickPanelStyle)

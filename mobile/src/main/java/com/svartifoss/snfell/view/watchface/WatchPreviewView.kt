@@ -10258,7 +10258,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val designed = designedUpNextRowSkin(accent)
         // Mirrors the watch's upNextPillTint: the pill's ink on its fill over the panel backdrop.
         if (upNextPillStyle == "gradient_album") return designed
-        return designed.copy(onColor = QuickPanelInk.legible(
+        return designed.copy(onColor = QuickPanelInk.label(
                 designed.onColor, designed.fill, quickPanelBackdropTone()))
     }
 
@@ -10537,8 +10537,11 @@ class WatchPreviewView @JvmOverloads constructor(
         val placed = if (style !in QUICK_STYLES_ON_THE_GROUND) designed else designed.copy(
                 fill = RowSurface.mark(designed.fill, ground),
                 strokeColor = RowSurface.mark(designed.strokeColor, ground))
-        return placed.copy(onColor = QuickPanelInk.legible(
-                placed.onColor, placed.fill, quickPanelBackdropTone()))
+        // A button that is on holds an icon alone; the rest carry the row's words too.
+        val behind = quickPanelBackdropTone()
+        return placed.copy(onColor =
+                if (active) QuickPanelInk.legible(placed.onColor, placed.fill, behind)
+                else QuickPanelInk.label(placed.onColor, placed.fill, behind))
     }
 
     private fun quickPanelRowCornerDp(style: String): Float = when (style) {
