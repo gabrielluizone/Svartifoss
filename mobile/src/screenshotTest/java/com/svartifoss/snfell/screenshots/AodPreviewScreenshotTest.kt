@@ -91,6 +91,23 @@ class AodPreviewScreenshotTest {
         shootPreview("aod_preview_buttons_expressive_bare")
     }
 
+    /** Chat awake, with the circles where its always-on screen has them too. */
+    @Test
+    fun chatCircles() {
+        val awake = WatchPreviewView.PreviewSurface.PLAYER
+        val always = "wear_mini_buttons_mode" to "always"
+        val clock = "always_show_time" to true
+        for (watchDp in listOf(192, 233)) {
+            set("chat", clock, "wear_mini_buttons_mode" to "never")
+            shootPreview("preview_chat_${watchDp}_own", awake, watchDp)
+            set("chat", clock, always, "wear_aod_show_mini_buttons" to true)
+            shootPreview("preview_chat_${watchDp}_buttons", awake, watchDp)
+            shootPreview("preview_chat_${watchDp}_buttons_aod", watchDp = watchDp)
+            set("chat", clock, always, "wear_text_block_position" to "top")
+            shootPreview("preview_chat_${watchDp}_buttons_top", awake, watchDp)
+        }
+    }
+
     @Test
     @Config(qualifiers = "w393dp-h1700dp-xhdpi")
     fun settings() {
@@ -108,8 +125,15 @@ class AodPreviewScreenshotTest {
         }
     }
 
-    private fun shootPreview(name: String) = open(PreviewActivity::class.java) { activity ->
-        capture(activity.findViewById(PreviewActivity.PREVIEW), name)
+    private fun shootPreview(
+            name: String, surface: WatchPreviewView.PreviewSurface = WatchPreviewView.PreviewSurface.AOD,
+            watchDp: Int = 233
+    ) = open(PreviewActivity::class.java) { activity ->
+        val preview = activity.findViewById<WatchPreviewView>(PreviewActivity.PREVIEW)
+        preview.setDeviceProfile(true, watchDp * 2, watchDp * 2, 2f)
+        preview.showPreviewSurface(surface)
+        settle()
+        capture(preview, name)
     }
 
     private fun capture(view: View, name: String) =

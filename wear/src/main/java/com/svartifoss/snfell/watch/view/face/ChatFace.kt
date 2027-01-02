@@ -50,9 +50,12 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.Layout
+import androidx.compose.ui.layout.layoutId
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -65,8 +68,8 @@ import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.ColorMatrix
 import com.svartifoss.snfell.common.AdaptiveTextContrast
-import com.svartifoss.snfell.common.AmbientGeometry
 import com.svartifoss.snfell.common.AodMiniButtons
+import com.svartifoss.snfell.common.ChatThread
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.MiniButtonSurfaces
@@ -140,54 +143,75 @@ fun ChatFace(
         // two round actions below sit on top and take their own.
         CenterGestureRegion(listener, touchScale = state.centerTouchScale, size = screen * FaceGeometry.Chat.CENTER_REGION_FRACTION)
 
-        Column(
-                modifier = Modifier
-                        .fillMaxSize()
-                        // Wide side padding: bubbles are rectangles on a round screen, so their
-                        // corners are the first thing the bezel eats. Once the thread has been
-                        // raised or grounded that fixed .09 stops being enough - the chord at the
-                        // top and bottom of the glass is far narrower than at the centre this was
-                        // tuned for - so the measured answer takes over as a floor above it. Chat
-                        // offers the vertical control only: a bubble's side is who is speaking,
-                        // not a preference, so the band never moves horizontally.
-                        .padding(horizontal = maxOf(
-                                screen * SIDE_PADDING_FRACTION,
-                                state.blockSafeSideInset(
-                                        screen,
-                                        designedTop = CHAT_THREAD_TOP_FRACTION,
-                                        designedHeight = CHAT_THREAD_HEIGHT_FRACTION)))
-                        .padding(vertical = state.blockSafeVerticalInset(screen))
-                        .padding(
-                                top = screen * FaceGeometry.Chat.TOP_PADDING_FRACTION,
-                                bottom = screen * FaceGeometry.Chat.BOTTOM_PADDING_FRACTION),
-                horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally),
-                // Bottom-anchored, so the newest message is always the one at a fixed place and
-                // older ones drift up and out - a thread, not a list that grows downward off-screen.
-                verticalArrangement = state.blockVerticalArrangement(Arrangement.Bottom)
-        ) {
-            // Just the day chip, the current track and its voice note. The thread used to draw
-            // past tracks above these, but on a 192dp screen every past bubble came straight out
-            // of the two elements that matter, and neither could then be the size the design
-            // wants. Looking further back is what the queue button below is for.
-            DayChip(incoming)
-            Spacer(Modifier.height(FaceGeometry.Chat.DAY_TO_MESSAGE_GAP_DP.dp))
-
-            // The current track's own text. It has to be here: the voice bubble below shows a
-            // cover and a waveform but names nothing. Sent as an outgoing bubble like the voice
-            // note under it - same sender, two messages.
-            CurrentMessageBubble(state = state, color = outgoing)
-            Spacer(Modifier.height(FaceGeometry.Chat.CURRENT_TO_VOICE_GAP_DP.dp))
-
-            VoiceBubble(
-                    state = state,
-                    bubbleColor = outgoing,
-                    accent = accent,
-                    screen = screen,
-                    coverShape = coverShape,
-                    showCover = showCover)
-
-            Spacer(Modifier.height(FaceGeometry.Chat.VOICE_TO_ACTION_GAP_DP.dp))
-            ChatActionRow(state = state, listener = listener, accent = accent, screen = screen)
+        // Wide side padding: bubbles are rectangles on a round screen, so their corners are the
+        // first thing the bezel eats. Once the thread has been raised or grounded that fixed .09
+        // stops being enough - the chord at the top and bottom of the glass is far narrower than at
+        // the centre this was tuned for - so the measured answer takes over as a floor above it.
+        // Chat offers the vertical control only: a bubble's side is who is speaking, not a
+        // preference, so the band never moves horizontally.
+        val side = maxOf(
+                screen * SIDE_PADDING_FRACTION,
+                state.blockSafeSideInset(
+                        screen,
+                        designedTop = CHAT_THREAD_TOP_FRACTION,
+                        designedHeight = CHAT_THREAD_HEIGHT_FRACTION))
+        // One circle per configured mini button; the face's own pair only when there are none.
+        val circles = chatCircles(screen, if (state.miniButtons.isEmpty()) 2 else state.miniButtons.size)
+        // Just the day chip, the current track and its voice note. The thread used to draw past
+        // tracks above these, but on a 192dp screen every past bubble came straight out of the two
+        // elements that matter, and neither could then be the size the design wants. Looking
+        // further back is what the queue button below is for. Where each of them goes is worked out
+        // in ChatThread, for the miniature too.
+        Layout(
+                modifier = Modifier.fillMaxSize().padding(horizontal = side),
+                content = {
+                    Box(Modifier.layoutId(ThreadPart.DAY)) { DayChip(incoming) }
+                    // The current track's own text. It has to be here: the voice bubble below shows
+                    // a cover and a waveform but names nothing. Sent as an outgoing bubble like the
+                    // voice note under it - same sender, two messages.
+                    Box(Modifier.layoutId(ThreadPart.MESSAGE)) {
+                        CurrentMessageBubble(state = state, color = outgoing)
+                    }
+                    Box(Modifier.layoutId(ThreadPart.VOICE)) {
+                        VoiceBubble(
+                                state = state,
+                                bubbleColor = outgoing,
+                                accent = accent,
+                                coverShape = coverShape,
+                                showCover = showCover)
+                    }
+                    if (state.showTrackTime) {
+                        Box(Modifier.layoutId(ThreadPart.TIME)) { MessageTime(state, accent) }
+                    }
+                    Box(Modifier.layoutId(ThreadPart.ACTIONS)) {
+                        ChatActionRow(state = state, listener = listener, accent = accent, circles = circles)
+                    }
+                }
+        ) { parts, constraints ->
+            val loose = constraints.copy(minWidth = 0, minHeight = 0)
+            fun part(which: ThreadPart) = parts.firstOrNull { it.layoutId == which }
+            val day = part(ThreadPart.DAY)!!.measure(loose)
+            val message = part(ThreadPart.MESSAGE)!!.measure(loose)
+            val time = part(ThreadPart.TIME)?.measure(loose)
+            val actions = part(ThreadPart.ACTIONS)!!.measure(loose.copy(maxWidth = screen.roundToPx()))
+            val thread = ChatThread.of(
+                    screen = screen.value, circles = circles, day = day.height.toDp().value,
+                    message = message.height.toDp().value, time = time?.height?.toDp()?.value ?: 0f,
+                    clock = state.showClock, position = state.textBlockPosition)
+            val voice = part(ThreadPart.VOICE)!!.measure(Constraints.fixed(
+                    constraints.maxWidth, thread.voiceHeight.dp.roundToPx()))
+            val width = constraints.maxWidth
+            layout(width, constraints.maxHeight) {
+                thread.day?.let { day.place((width - day.width) / 2, it.dp.roundToPx()) }
+                message.place(0, thread.message.dp.roundToPx())
+                voice.place(0, thread.voice.dp.roundToPx())
+                time?.place(
+                        if (thread.timeInRow) (width - time.width) / 2
+                        else width - time.width - FaceGeometry.Chat.TIME_END_PADDING_DP.dp.roundToPx(),
+                        thread.time.dp.roundToPx())
+                actions.place((width - actions.width) / 2,
+                        (circles.centre(0) - thread.lift).dp.roundToPx() - touchOf(circles).roundToPx() / 2)
+            }
         }
 
         FaceClock(
@@ -198,9 +222,8 @@ fun ChatFace(
     }
 }
 
-/** Bubble and action sizes. The current track's bubble is the screen's subject, so it is the
- *  largest element on it. */
-private val CURRENT_BUBBLE_HEIGHT = FaceGeometry.Chat.VOICE_BUBBLE_HEIGHT_DP.dp
+/** What [ChatFace] lays out. */
+private enum class ThreadPart { DAY, MESSAGE, VOICE, TIME, ACTIONS }
 
 /** Bubble rounding. Softer than a card but well short of a stadium: at the full half-height the
  *  bubble stops reading as a bubble and starts reading as a pill. The tail corner - the one facing
@@ -363,12 +386,8 @@ private fun ChatBubble(
 }
 
 /**
- * The current track as a voice message: avatar, waveform, play glyph - and, *below* the bubble and
- * right-aligned, the elapsed time and the delivered ticks.
- *
- * Those two sit outside the bubble because that is where a chat puts them: the timestamp and the
- * read receipt belong to the message, not to its contents, and inside they were competing with the
- * waveform for the same band. Outside they also stop constraining the bubble's height.
+ * The current track as a voice message: avatar, waveform, play glyph. It is as tall as [ChatThread]
+ * has room for.
  *
  * The bubble is deliberately NOT a tap target. The gesture already belongs to the centre of the
  * screen, and making it clickable would swallow the taps meant for [CenterGestureRegion]
@@ -379,83 +398,82 @@ private fun VoiceBubble(
         state: NowPlayingFaceState,
         bubbleColor: Color,
         accent: Color,
-        screen: Dp,
         coverShape: CoverShape,
         showCover: Boolean
 ) {
-    Column(modifier = Modifier.fillMaxWidth(), horizontalAlignment = Alignment.End) {
-        Box(
-                modifier = Modifier
-                        .fillMaxWidth()
-                        .height(CURRENT_BUBBLE_HEIGHT)
-                        .clip(RoundedCornerShape(
-                                topStart = BUBBLE_CORNER,
-                                topEnd = BUBBLE_TAIL_CORNER,
-                                bottomEnd = BUBBLE_CORNER,
-                                bottomStart = BUBBLE_CORNER))
-                        .background(bubbleColor)
-                        .padding(horizontal = FaceGeometry.Chat.VOICE_BUBBLE_HORIZONTAL_PADDING_DP.dp)
+    Box(
+            modifier = Modifier
+                    .fillMaxSize()
+                    .clip(RoundedCornerShape(
+                            topStart = BUBBLE_CORNER,
+                            topEnd = BUBBLE_TAIL_CORNER,
+                            bottomEnd = BUBBLE_CORNER,
+                            bottomStart = BUBBLE_CORNER))
+                    .background(bubbleColor)
+                    .padding(horizontal = FaceGeometry.Chat.VOICE_BUBBLE_HORIZONTAL_PADDING_DP.dp)
+    ) {
+        Row(
+                modifier = Modifier.fillMaxSize(),
+                verticalAlignment = Alignment.CenterVertically
         ) {
-            Row(
-                    modifier = Modifier.fillMaxSize(),
-                    verticalAlignment = Alignment.CenterVertically
-            ) {
-                // Hiding the avatar is a layout choice, not a shape: the waveform's own weight(1f)
-                // already claims whatever width a hidden avatar and its gap would have taken, so
-                // nothing else here has to change to make room for it.
-                if (showCover) {
-                    Avatar(
-                            state = state,
-                            art = state.albumArt,
-                            accent = accent,
-                            shape = coverShape,
-                            size = FaceGeometry.Chat.AVATAR_SIZE_DP.dp)
-                    Spacer(Modifier.width(FaceGeometry.Chat.AVATAR_TO_WAVE_GAP_DP.dp))
-                }
-                // Centred in what is left, with nothing stacked under it - that stacking is what
-                // used to push the waveform above the bubble's midline by half a line of text.
-                Box(
-                        modifier = Modifier.weight(1f).fillMaxHeight(),
-                        contentAlignment = Alignment.Center
-                ) {
-                    // The waveform *is* this face's progress indicator, so it takes the resolved
-                    // progress colour rather than the raw accent - the progress colour treatment
-                    // reached every other face and was dropped here. It stays drawn regardless of
-                    // showInternalProgress for the reason Expressive's cookie ring does: it is
-                    // structural, not an optional overlay. Without it the voice bubble is a blank
-                    // capsule and the composition stops reading as a message at all.
-                    Waveform(
-                            progress = state.progress,
-                            playing = state.playing,
-                            played = Color(state.progressColor),
-                            remaining = Color.White.copy(alpha = .35f))
-                }
-                Spacer(Modifier.width(FaceGeometry.Chat.WAVE_TO_GLYPH_GAP_DP.dp))
-                // Display-only: it mirrors playback state so the bubble reads as a voice note, but
-                // the gesture that changes it is the centre tap.
-                PlayGlyph(state)
-            }
-        }
-
-        if (state.showTrackTime) {
-            Row(
-                    modifier = Modifier.padding(
-                            top = FaceGeometry.Chat.TIME_TOP_PADDING_DP.dp,
-                            end = FaceGeometry.Chat.TIME_END_PADDING_DP.dp),
-                    verticalAlignment = Alignment.CenterVertically
-            ) {
-                TrackTimeText(
-                        text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED),
+            // Hiding the avatar is a layout choice, not a shape: the waveform's own weight(1f)
+            // already claims whatever width a hidden avatar and its gap would have taken, so
+            // nothing else here has to change to make room for it.
+            if (showCover) {
+                Avatar(
                         state = state,
-                        color = Color.White.copy(alpha = .60f),
-                        fontFamily = state.artistFont,
-                        fontSize = FaceGeometry.Chat.TIME_TEXT_SP.sp,
-                        maxLines = 1
-                )
-                Spacer(Modifier.width(FaceGeometry.Chat.TIME_TO_TICKS_GAP_DP.dp))
-                DoubleTick(if (state.playing) accent else Color.White.copy(alpha = .35f))
+                        art = state.albumArt,
+                        accent = accent,
+                        shape = coverShape,
+                        size = FaceGeometry.Chat.AVATAR_SIZE_DP.dp)
+                Spacer(Modifier.width(FaceGeometry.Chat.AVATAR_TO_WAVE_GAP_DP.dp))
             }
+            // Centred in what is left, with nothing stacked under it - that stacking is what
+            // used to push the waveform above the bubble's midline by half a line of text.
+            Box(
+                    modifier = Modifier.weight(1f).fillMaxHeight(),
+                    contentAlignment = Alignment.Center
+            ) {
+                // The waveform *is* this face's progress indicator, so it takes the resolved
+                // progress colour rather than the raw accent - the progress colour treatment
+                // reached every other face and was dropped here. It stays drawn regardless of
+                // showInternalProgress for the reason Expressive's cookie ring does: it is
+                // structural, not an optional overlay. Without it the voice bubble is a blank
+                // capsule and the composition stops reading as a message at all.
+                Waveform(
+                        progress = state.progress,
+                        playing = state.playing,
+                        played = Color(state.progressColor),
+                        remaining = Color.White.copy(alpha = .35f))
+            }
+            Spacer(Modifier.width(FaceGeometry.Chat.WAVE_TO_GLYPH_GAP_DP.dp))
+            // Display-only: it mirrors playback state so the bubble reads as a voice note, but
+            // the gesture that changes it is the centre tap.
+            PlayGlyph(state)
         }
+    }
+}
+
+/**
+ * The elapsed time and the delivered ticks, below the voice bubble.
+ *
+ * They sit outside it because that is where a chat puts them: the timestamp and the read receipt
+ * belong to the message, not to its contents, and inside they were competing with the waveform for
+ * the same band. Outside they also stop constraining the bubble's height.
+ */
+@Composable
+private fun MessageTime(state: NowPlayingFaceState, accent: Color) {
+    Row(verticalAlignment = Alignment.CenterVertically) {
+        TrackTimeText(
+                text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED),
+                state = state,
+                color = Color.White.copy(alpha = .60f),
+                fontFamily = state.artistFont,
+                fontSize = FaceGeometry.Chat.TIME_TEXT_SP.sp,
+                maxLines = 1
+        )
+        Spacer(Modifier.width(FaceGeometry.Chat.TIME_TO_TICKS_GAP_DP.dp))
+        DoubleTick(if (state.playing) accent else Color.White.copy(alpha = .35f))
     }
 }
 
@@ -601,16 +619,14 @@ private fun ChatActionRow(
         state: NowPlayingFaceState,
         listener: NowPlayingFaceListener,
         accent: Color,
-        screen: Dp
+        circles: ChatThread.Circles
 ) {
     val buttons = state.miniButtons
-    // One circle per configured mini button; the face's own pair only when there are none.
-    val count = if (buttons.isEmpty()) 2 else buttons.size
-    val gap = screen * ACTION_GAP_FRACTION
-    val diameter = actionDiameter(screen, count)
+    val gap = circles.gap.dp
+    val diameter = circles.diameter.dp
     // The circle can shrink below a comfortable finger, but what it answers to cannot: the touch
     // area keeps 48 dp and takes the extra out of the gap, so the circles sit where they did.
-    val touch = maxOf(diameter, MIN_TOUCH_TARGET)
+    val touch = touchOf(circles)
     val inset = (touch - diameter) / 2f
     val touchGap = maxOf(0.dp, gap - (touch - diameter))
     // Worked out against the button's own fill rather than assumed dark. The buttons are painted in
@@ -621,17 +637,14 @@ private fun ChatActionRow(
     } else {
         Color.White
     }
+    // A circle in the middle of three hangs lower than the other two, which follow the glass.
+    fun lowered(index: Int) = Modifier.padding(top = (circles.centre(index) - circles.centre(0)).dp)
     Row(
-            modifier = Modifier
-                    .fillMaxWidth()
-                    .then(
-                            if (buttons.isEmpty()) Modifier
-                            // The group opacity preference belongs to the mini buttons, not to
-                            // this face's own controls.
-                            else Modifier.alpha(state.miniButtonsAlpha.coerceIn(0f, 1f))
-                    ),
-            horizontalArrangement = Arrangement.Center,
-            verticalAlignment = Alignment.CenterVertically
+            // The group opacity preference belongs to the mini buttons, not to this face's own
+            // controls.
+            modifier = if (buttons.isEmpty()) Modifier
+                    else Modifier.alpha(state.miniButtonsAlpha.coerceIn(0f, 1f)),
+            verticalAlignment = Alignment.Top
     ) {
         if (buttons.isEmpty()) {
             FaceTapTarget(
@@ -660,15 +673,17 @@ private fun ChatActionRow(
         } else {
             buttons.forEachIndexed { index, button ->
                 if (index > 0) Spacer(Modifier.width(touchGap))
-                MiniButtonCircle(
-                        button = button,
-                        surface = state.miniButtonSurface,
-                        faceAccent = accent,
-                        onFaceAccent = onAccent,
-                        diameter = diameter,
-                        touch = touch,
-                        behind = state.glassBehind,
-                        listener = listener)
+                Box(lowered(index)) {
+                    MiniButtonCircle(
+                            button = button,
+                            surface = state.miniButtonSurface,
+                            faceAccent = accent,
+                            onFaceAccent = onAccent,
+                            diameter = diameter,
+                            touch = touch,
+                            behind = state.glassBehind,
+                            listener = listener)
+                }
             }
         }
     }
@@ -685,6 +700,15 @@ private fun actionDiameter(screen: Dp, count: Int): Dp = minOf(
                 FaceGeometry.Chat.ACTION_MAX_DESIGNED_DIAMETER_DP.dp),
         (screen * (1f - SIDE_PADDING_FRACTION * 2f) - screen * ACTION_GAP_FRACTION * (count - 1)) / count
 ).coerceAtLeast(MIN_ACTION_DIAMETER)
+
+/** The circles where the glass has room for them, on the player and the always-on screen alike. */
+@Composable
+private fun chatCircles(screen: Dp, count: Int): ChatThread.Circles = ChatThread.circles(
+        screen.value, count, actionDiameter(screen, count).value, (screen * ACTION_GAP_FRACTION).value,
+        LocalConfiguration.current.isScreenRound)
+
+/** What a circle answers to, which can be more than it is drawn at. */
+private fun touchOf(circles: ChatThread.Circles): Dp = maxOf(circles.diameter.dp, MIN_TOUCH_TARGET)
 
 /**
  * One configured mini button drawn as one of this face's circles.
@@ -770,20 +794,18 @@ private fun BoxScope.AmbientActionRow(state: NowPlayingFaceState, screen: Dp) {
     if (buttons.isEmpty()) return
     val intensity = state.ambientIntensity.coerceIn(.2f, 1f)
     val tint = Color(state.ambientTint)
-    val diameter = actionDiameter(screen, buttons.size)
-    val gap = screen * ACTION_GAP_FRACTION
-    val designed = screen * (1f - FaceGeometry.Chat.BOTTOM_PADDING_FRACTION) -
-            maxOf(diameter, MIN_TOUCH_TARGET) / 2f
-    val centre = AmbientGeometry.circleRowCentreDp(screen.value, diameter.value, gap.value, buttons.size,
-            designed.value, LocalConfiguration.current.isScreenRound).dp
+    val circles = chatCircles(screen, buttons.size)
+    val diameter = circles.diameter.dp
     val outlined = AodMiniButtons.hasOutline(state.miniButtonSurface)
     Row(
-            modifier = Modifier.align(Alignment.TopCenter).offset(y = centre - diameter / 2f),
-            horizontalArrangement = Arrangement.spacedBy(gap)
+            modifier = Modifier.align(Alignment.TopCenter)
+                    .offset(y = circles.centre(0).dp - diameter / 2f),
+            horizontalArrangement = Arrangement.spacedBy(circles.gap.dp)
     ) {
-        buttons.forEach { button ->
+        buttons.forEachIndexed { index, button ->
             Box(
                     modifier = Modifier
+                            .padding(top = (circles.centre(index) - circles.centre(0)).dp)
                             .ambientControl(AmbientControl.Mini(button.slotCode))
                             .size(diameter)
                             .then(if (!outlined) Modifier else Modifier.border(
