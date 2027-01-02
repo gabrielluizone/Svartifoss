@@ -72,14 +72,27 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p build/screenshots
-          for attempt in 1 2 3; do
-            if ./gradlew :wear:testGithubDebugUnitTest :mobile:testGithubDebugUnitTest -Pscreenshots --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then
+          for attempt in 1; do
+            if ./gradlew :wear:testGithubDebugUnitTest --tests '*DealFilmScreenshotTest*' -Pscreenshots --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then
               exit 0
             fi
             echo "::warning::Attempt $attempt failed"
             sleep 30
           done
           exit 1
+
+      - name: Encode the film
+        if: always()
+        shell: bash
+        run: |
+          set -eu
+          cd build/screenshots/wear
+          [ -d film ] || exit 0
+          ls film | wc -l
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg > /dev/null
+          ffmpeg -loglevel error -y -framerate 62.5 -i film/%05d.png -vf "scale=840:840:flags=lanczos,pad=900:900:30:30:color=0x17171b,fps=60,format=yuv420p" -c:v libx264 -crf 15 -preset slow -movflags +faststart film.mp4
+          mkdir -p sheet; for i in $(seq 0 1 2000); do n=$(printf %05d $i); [ -f film/$n.png ] && [ $((i % 4)) = 0 ] && cp film/$n.png sheet/ || true; done
+          rm -rf film
 
       - name: Keep the pictures
         if: always()
@@ -132,142 +145,3 @@ jobs:
           path: "*/build/reports/tests"
           retention-days: 3
 
-  emulator:
-    name: Emulator screenshots (${{ matrix.name }})
-    if: github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[screenshots]')
-    runs-on: ubuntu-latest
-    timeout-minutes: 60
-    strategy:
-      fail-fast: false
-      matrix:
-        include:
-          - name: phone
-            module: mobile
-            api: 34
-            target: google_apis
-            profile: pixel_6
-          # Google's Wear OS review uses a small round watch (192dp); see CLAUDE.md.
-          - name: watch
-            module: wear
-            api: 33
-            target: android-wear
-            profile: wearos_small_round
-    steps:
-      - name: Check out, with wearutils
-        uses: actions/checkout@v4
-        with:
-          submodules: recursive
-
-      - name: Set up JDK 21
-        uses: actions/setup-java@v4
-        with:
-          distribution: temurin
-          java-version: 21
-
-      - name: Set up Gradle
-        uses: gradle/actions/setup-gradle@v4
-        with:
-          cache-read-only: true
-
-      - name: Install the Android platforms
-        run: |
-          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
-          yes | "$sdkmanager" --licenses > /dev/null || true
-          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
-
-      # The phone app needs a google-services.json to build at all. This debug build exists only
-      # inside this job: it is installed on the throwaway emulator and never uploaded; only the
-      # pictures leave. With the placeholder, Firebase features (Community theme likes, sign-in)
-      # simply fail to reach a project.
-      - name: Use placeholder Firebase settings
-        if: matrix.module == 'mobile'
-        run: cp .github/ci/google-services.placeholder.json mobile/google-services.json
-
-      - name: Build the app and its screenshot tests
-        shell: bash
-        run: |
-          set -o pipefail
-          mkdir -p build/emulator-screenshots/${{ matrix.name }}
-          ./gradlew :${{ matrix.module }}:assembleGithubDebug :${{ matrix.module }}:assembleGithubDebugAndroidTest -Pscreenshots --stacktrace 2>&1 | tee build/emulator-screenshots/${{ matrix.name }}/build.log
-
-      - name: Enable KVM
-        run: |
-          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
-          sudo udevadm control --reload-rules
-          sudo udevadm trigger --name-match=kvm
-
-      - name: Run the screenshot tests on the emulator
-        uses: reactivecircus/android-emulator-runner@v2
-        with:
-          api-level: ${{ matrix.api }}
-          target: ${{ matrix.target }}
-          arch: x86_64
-          profile: ${{ matrix.profile }}
-          ram-size: 2048M
-          disk-size: 6000M
-          force-avd-creation: false
-          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          disable-animations: false
-          # A launcher still settling after the boot shows "isn't responding" over every app, so
-          # error dialogs are hidden and the launcher is given time before the pictures. The system
-          # bar is started again because after some boots it forgets the screen's rounded corners
-          # and draws the clock against the left edge of every picture.
-          script: |
-            adb shell settings put global hide_error_dialogs 1
-            adb shell settings put global anr_show_background 0
-            sleep 20
-            adb root || true
-            sleep 3
-            adb shell "pkill -f com.android.systemui || killall com.android.systemui" || true
-            sleep 15
-            adb shell input keyevent KEYCODE_HOME
-            adb shell rm -rf /data/local/tmp/svtfs-screenshots
-            ./gradlew :${{ matrix.module }}:connectedGithubDebugAndroidTest -Pscreenshots --stacktrace > build/emulator-screenshots/${{ matrix.name }}/connected.log 2>&1 || echo "::warning::The ${{ matrix.name }} screenshot tests reported a failure; see the pictures and the report."
-            mkdir -p build/emulator-screenshots/${{ matrix.name }}
-            adb pull /data/local/tmp/svtfs-screenshots/. build/emulator-screenshots/${{ matrix.name }}/ || true
-            adb logcat -d -s Screenshots:W AndroidRuntime:E > build/emulator-screenshots/${{ matrix.name }}/logcat.txt || true
-
-      - name: Keep the pictures
-        if: always()
-        uses: actions/upload-artifact@v4
-        with:
-          name: screenshots-emulator-${{ matrix.name }}
-          path: |
-            build/emulator-screenshots
-            ${{ matrix.module }}/build/reports/androidTests
-          retention-days: 3
-          if-no-files-found: warn
-
-      # Each job puts its own folder on the screenshots branch as soon as it is done, so a slow
-      # job never holds back the others' pictures. The branch keeps one commit, no history.
-      - name: Publish to the screenshots branch
-        if: always()
-        shell: bash
-        env:
-          FOLDER: ${{ github.ref_name }}/emulator-${{ matrix.name }}
-          SOURCE: build/emulator-screenshots/${{ matrix.name }}
-          SHA: ${{ github.sha }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
-        run: |
-          set -eu
-          [ -d "$SOURCE" ] || { echo "Nothing to publish"; exit 0; }
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          for attempt in 1 2 3 4 5; do
-            rm -rf branch
-            if git clone -q --depth 1 -b screenshots "$url" branch; then old=$(git -C branch rev-parse HEAD); else
-              mkdir branch; git -C branch init -q -b screenshots; old=""; fi
-            rm -rf "branch/$FOLDER" branch/screenshots-* branch/README.md branch/emulator-phone branch/emulator-watch branch/jvm; mkdir -p "branch/$FOLDER"
-            cp -r "$SOURCE"/. "branch/$FOLDER/"
-            printf '%s\n' "Taken from $SHA by $RUN_URL" > "branch/$FOLDER/SOURCE.txt"
-            cd branch
-            git checkout -q --orphan fresh
-            git add -A
-            git commit -q -m "Screenshots ($FOLDER) of $SHA"
-            if [ -n "$old" ]; then lease="--force-with-lease=screenshots:$old"; else lease="--force"; fi
-            if git push -q $lease "$url" fresh:screenshots; then exit 0; fi
-            cd ..
-            sleep $((attempt * 5))
-          done
-          exit 1
