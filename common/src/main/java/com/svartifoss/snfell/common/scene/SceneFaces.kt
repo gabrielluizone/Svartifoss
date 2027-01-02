@@ -168,6 +168,9 @@ object SceneFaces {
     private val SONG = setOf(SceneLine.Part.TITLE, SceneLine.Part.ARTIST)
     private val UPPERCASE = TextCase.UPPERCASE.preferenceValue
 
+    /** The always-on screen as drawn has the time alone under the glass. With the title it is smaller. */
+    private val HOUR_ALONE = mapOf(MiscPreferences.WEAR_AOD_SHOW_TRACK_INFO.key to "false")
+
     /** In the order they were approved in, which is the one the pickers have. */
     val ALL: List<SceneFace> = listOf(
             SceneFace("basalt", R.string.scene_basalt, font = "space_grotesk",
@@ -264,7 +267,7 @@ object SceneFaces {
                 GeysirScene
             },
             SceneFace(dressed = true, key = "hourglass", label = R.string.scene_hourglass, font = "cormorant_garamond",
-                    titleWeight = 600, artistWeight = 500, clockWeight = 600, drawsTime = false) { HourglassScene },
+                    titleWeight = 600, artistWeight = 500, clockWeight = 600, drawsTime = false, own = HOUR_ALONE) { HourglassScene },
             SceneFace(dressed = true, grounded = true, key = "sonar", label = R.string.scene_sonar, font = "oxanium", clockFont = "share_tech_mono",
                     timeFont = "share_tech_mono", titleWeight = 600, hasCoverWindow = true,
                     own = mapOf(MiscPreferences.WEAR_ARTIST_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue)) {
@@ -280,7 +283,7 @@ object SceneFaces {
                 RoseWindowScene
             },
             SceneFace(dressed = true, key = "lava", label = R.string.scene_lava, font = "shrikhand", clockFont = "dm_sans", clockWeight = 500,
-                    drawsTime = false, drawsCover = false) { LavaScene },
+                    drawsTime = false, drawsCover = false, own = HOUR_ALONE) { LavaScene },
             SceneFace(dressed = true, grounded = true, key = "neon_sign", label = R.string.scene_neon_sign, font = "pacifico", clockFont = "monoton",
                     timeFont = "dm_sans", drawsCover = false,
                     own = mapOf(

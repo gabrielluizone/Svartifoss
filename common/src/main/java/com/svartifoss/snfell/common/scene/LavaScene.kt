@@ -158,7 +158,12 @@ internal object LavaScene : Scene() {
             pen.heardLine(CENTER - band / 2f, CENTER + band / 2f, BAND_Y + 2f, now.heard, now.ink(.7f), 1.4f)
         }
         now.clock?.let {
-            pen.clockAtTheFoot(it, CENTER, 198f, Lettering(SceneFont(now.clockFamily), 26f), now.ink(.88f), top = 22f)
+            val named = now.showTitle
+            pen.clockAtTheFoot(it, CENTER, if (named) 191f else 198f,
+                    Lettering(SceneFont(now.clockFamily), if (named) 18f else 26f), now.ink(.88f), top = 22f)
+        }
+        if (now.showTitle) {
+            pen.line(now.title, CENTER, 205f, Lettering(SceneFont(now.titleFamily), 12.5f), now.titleInk, 110f, min = 12f)
         }
     }
 }
