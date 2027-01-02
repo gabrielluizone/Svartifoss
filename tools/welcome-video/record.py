@@ -1,0 +1,115 @@
+"""Records the first open of the phone app on an emulator: python3 record.py <out> <case...>."""
+import re, subprocess, sys, time, pathlib
+
+PKG = "com.svartifoss.snfell"
+OUT = pathlib.Path(sys.argv[1]); OUT.mkdir(parents=True, exist_ok=True)
+API = int(subprocess.run(["adb", "shell", "getprop", "ro.build.version.sdk"], capture_output=True, text=True).stdout)
+
+def sh(cmd, timeout=90):
+    try:
+        return subprocess.run(["adb", "shell", cmd], capture_output=True, text=True, timeout=timeout).stdout
+    except subprocess.TimeoutExpired:
+        print("timeout", cmd); return ""
+
+def scales(animator):
+    sh(f"settings put global animator_duration_scale {animator}")
+    for name in ("window_animation_scale", "transition_animation_scale"):
+        sh(f"settings put global {name} {1 if animator else 0}")
+
+def size():
+    m = re.findall(r"(\d+)x(\d+)", sh("wm size"))[-1]
+    return int(m[0]), int(m[1])
+
+def icon():
+    w, h = size()
+    sh("input keyevent KEYCODE_HOME"); time.sleep(2)
+    sh(f"input swipe {w//2} {int(h*.85)} {w//2} {int(h*.15)} 250"); time.sleep(3)
+    for _ in range(10):
+        sh("rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml")
+        dump = sh("cat /sdcard/u.xml")
+        m = re.search(r'text="Svartifoss"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', dump)
+        if m:
+            a, b, c, d = map(int, m.groups())
+            if d < h - 20: return (a + c) // 2, (b + d) // 2
+        sh(f"input swipe {w//2} {int(h*.75)} {w//2} {int(h*.35)} 400"); time.sleep(1.5)
+    return None
+
+def record(name, seconds, during, tap_icon=True):
+    sh(f"am force-stop {PKG}"); sh(f"pm clear {PKG}"); time.sleep(1)
+    at = icon() if tap_icon else None
+    print(name, "icon", at)
+    if at is None:
+        sh("input keyevent KEYCODE_HOME"); time.sleep(2)
+    sh("logcat -c")
+    rec = subprocess.Popen(["adb", "shell", "screenrecord", "--bit-rate", "16000000", "--time-limit", str(seconds), f"/sdcard/{name}.mp4"])
+    time.sleep(1.5)
+    if at: sh(f"input tap {at[0]} {at[1]}")
+    else: sh(f"am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {PKG}/.view.mainactivity.MainActivity")
+    during()
+    try: rec.wait(seconds + 30)
+    except subprocess.TimeoutExpired: rec.kill()
+    time.sleep(1)
+    subprocess.run(["adb", "pull", f"/sdcard/{name}.mp4", str(OUT / f"{name}.mp4")])
+    sh(f"rm -f /sdcard/{name}.mp4")
+    (OUT / f"{name}.png").write_bytes(subprocess.run(["adb", "exec-out", "screencap", "-p"], capture_output=True).stdout)
+    (OUT / f"{name}.log").write_text(sh("logcat -d -v time -s AndroidRuntime:E WelcomeIntro:V ActivityTaskManager:I Choreographer:I OpenGLRenderer:I"))
+
+def night(on): sh(f"cmd uimode night {'yes' if on else 'no'}"); time.sleep(1.5)
+def nothing(): pass
+
+CASES = {}
+def case(f): CASES[f.__name__] = f; return f
+
+@case
+def light_real():
+    night(False); scales(1); record("light_real", 12, nothing)
+@case
+def light_slow():
+    night(False); scales(5); record("light_slow", 25, nothing)
+@case
+def dark_slow():
+    night(True); scales(5); record("dark_slow", 25, nothing); night(False)
+@case
+def dark_real():
+    night(True); scales(1); record("dark_real", 12, nothing); night(False)
+@case
+def narrow_large():
+    w, h = size()
+    sh("settings put system font_scale 1.3"); sh("wm density 400"); time.sleep(3); scales(5)
+    record("narrow_large", 25, nothing, tap_icon=False)
+    sh("wm density reset"); sh("wm density 320"); sh("settings put system font_scale 1.0"); time.sleep(3)
+@case
+def landscape():
+    scales(5); sh("settings put system accelerometer_rotation 0"); sh("settings put system user_rotation 1"); time.sleep(3)
+    record("landscape", 25, nothing, tap_icon=False)
+    sh("settings put system user_rotation 0"); time.sleep(3)
+@case
+def tablet():
+    sh("wm size 1600x2560"); sh("wm density 320"); time.sleep(4); scales(5)
+    record("tablet", 25, nothing, tap_icon=False)
+    sh("wm size 720x1600"); time.sleep(3)
+@case
+def skip():
+    w, h = size()
+    def tap(): time.sleep(7); sh(f"input tap {w//2} {h//3}")
+    scales(5); record("skip", 20, tap)
+@case
+def leave_and_return():
+    def go():
+        time.sleep(7); sh("input keyevent KEYCODE_HOME"); time.sleep(3)
+        sh(f"am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {PKG}/.view.mainactivity.MainActivity")
+    scales(5); record("leave_and_return", 22, go)
+@case
+def turn():
+    def go(): time.sleep(7); sh("settings put system user_rotation 1")
+    sh("settings put system accelerometer_rotation 0"); scales(5); record("turn", 20, go)
+    sh("settings put system user_rotation 0"); time.sleep(3)
+@case
+def no_animations():
+    scales(0); record("no_animations", 10, nothing); scales(1)
+
+sh("wm size 720x1600"); sh("wm density 320"); time.sleep(5)
+sh("settings put global hide_error_dialogs 1")
+for name in sys.argv[2:]:
+    try: CASES[name]()
+    except Exception as e: print("FAILED", name, repr(e))

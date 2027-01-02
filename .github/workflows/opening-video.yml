@@ -1,0 +1,106 @@
+name: Opening video
+on:
+  push:
+    branches: ["claude/welcome-intro-video"]
+permissions:
+  contents: write
+concurrency:
+  group: opening-video
+  cancel-in-progress: true
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+      - name: Install the Android platforms
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
+      - run: cp .github/ci/google-services.placeholder.json mobile/google-services.json
+      - run: ./gradlew :mobile:assembleGithubDebug --stacktrace
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opening-apk
+          path: mobile/build/outputs/apk/github/debug/*.apk
+          retention-days: 1
+  record:
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - api: 29
+            target: google_apis
+          - api: 31
+            target: google_apis
+          - api: 34
+            target: google_apis
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: opening-apk
+          path: apk
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: ${{ matrix.api }}
+          target: ${{ matrix.target }}
+          arch: x86_64
+          profile: pixel_3
+          cores: 4
+          ram-size: 3072M
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          script: |
+            sleep 15
+            adb install -r -t "$(ls apk/*.apk | head -n 1)"
+            python3 tools/welcome-video/record.py out $(cat tools/welcome-video/cases.txt) > record.log 2>&1 || true
+            mkdir -p out && cp record.log out/record.log
+      - name: Publish to the screenshots branch
+        if: always()
+        shell: bash
+        env:
+          FOLDER: ${{ github.ref_name }}/api-${{ matrix.api }}
+          SOURCE: out
+          SHA: ${{ github.sha }}
+        run: |
+          set -eu
+          [ -d "$SOURCE" ] || { echo "Nothing to publish"; exit 0; }
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          for attempt in 1 2 3 4 5 6 7 8; do
+            rm -rf branch
+            git clone -q --depth 1 -b screenshots "$url" branch
+            old=$(git -C branch rev-parse HEAD)
+            rm -rf "branch/$FOLDER"; mkdir -p "branch/$FOLDER"
+            cp -r "$SOURCE"/. "branch/$FOLDER/"
+            echo "$SHA" > "branch/$FOLDER/SOURCE.txt"
+            cd branch
+            git checkout -q --orphan fresh
+            git add -A
+            git commit -q -m "Opening video ($FOLDER) of $SHA"
+            if git push -q --force-with-lease=screenshots:$old "$url" fresh:screenshots; then exit 0; fi
+            cd ..
+            sleep $((attempt * 5))
+          done
+          exit 1
