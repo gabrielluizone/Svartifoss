@@ -60,8 +60,8 @@ object RemadeFacesMigration {
         if (face !in KEYS) return false
         val definition = FaceScopedPreferences.SCOPED_DEFINITIONS_BY_KEY[setting] ?: return false
         val text = value.toString()
-        return text == definition.defaultValue.toString() && setting !in NEVER_SEEDED || text in SEEDED[setting].orEmpty() ||
-                text in SEEDED_ON[face]?.get(setting).orEmpty()
+        return text == definition.defaultValue.toString() && setting !in NEVER_SEEDED ||
+                text in SEEDED[setting].orEmpty() || text in SEEDED_ON[face]?.get(setting).orEmpty()
     }
 
     /** The stored keys of [all] that go. */

@@ -141,7 +141,7 @@ internal object HaloScene : Scene() {
         val inner = mix(song.colors.m[70], WHITE, .1f)
         val middle = mix(song.colors.s[80], WHITE, .45f)
         val outer = song.colors.t[70]
-        return pen.dots(song.scale * .75f, SIZE, SIZE) { x, y ->
+        return pen.dots(song.scale * .6f, SIZE, SIZE) { x, y ->
             val from = hypot(x - CENTER, y - SUN_Y) - RING
             val rise = smooth(-4.5f, 0f, from)
             val aside = abs(x - CENTER)

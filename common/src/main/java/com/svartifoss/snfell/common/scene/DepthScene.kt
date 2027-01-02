@@ -14,6 +14,7 @@ import com.svartifoss.snfell.common.scene.SceneMath.lerp
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.BLACK
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
 import kotlin.math.PI
+import kotlin.math.ceil
 import kotlin.math.cos
 import kotlin.math.sin
 
@@ -28,12 +29,27 @@ internal object DepthScene : Scene() {
     private const val SHEETS = 5
     private const val AROUND = 2f * PI.toFloat()
     private const val STEPS = 120
+    private const val SPARE = 1.13f
 
     /** The size of each opening, from the front sheet to the one that lies on the cover. */
     private val OPENING = floatArrayOf(74f, 60.5f, 55f, 49.5f, 44.5f)
 
     /** The height of the middle of each. */
     private val MIDDLE = floatArrayOf(84f, 94.5f, 95.5f, 96.3f, 97f)
+
+    /**
+     * The part of the glass the picture of each sheet is of: what may be seen of it through the
+     * opening in front of it once both have drifted, and a margin.
+     */
+    private class Room(val left: Float, val top: Float, val width: Float, val height: Float)
+
+    private val ROOM = Array(SHEETS) { sheet ->
+        if (sheet == 0) Room(0f, 0f, SIZE, SIZE) else {
+            val tall = ceil(OPENING[sheet - 1] * 1.08f * SPARE)
+            val wide = ceil(tall * 1.1f)
+            Room(CENTER - wide, MIDDLE[sheet - 1] - tall, wide * 2f, tall * 2f)
+        }
+    }
 
     /** How far a sheet drifts, as a part of what the front one does. */
     fun driftOf(sheet: Int): Float = 1f - sheet / SHEETS.toFloat()
@@ -102,7 +118,8 @@ internal object DepthScene : Scene() {
                 val drift = driftOf(sheet)
                 canvas.save()
                 canvas.translate(x * drift, y * drift)
-                pen.picture(sheets[sheet])
+                val room = ROOM[sheet]
+                pen.picture(sheets[sheet], room.left, room.top, room.width, room.height)
                 canvas.restore()
             }
             if (now.isMessage) return
@@ -134,14 +151,15 @@ internal object DepthScene : Scene() {
      * One sheet with its opening and the shadow it throws into it. Only the front one covers the
      * whole glass. The ones behind it end a little past the opening in front of them.
      */
-    private fun sheet(song: SceneSong, pen: ScenePen, edges: Array<Path>, sheet: Int): Bitmap = pen.paint(song.scale) {
+    private fun sheet(song: SceneSong, pen: ScenePen, edges: Array<Path>, sheet: Int): Bitmap = pen.paint(
+            song.scale, ROOM[sheet].width, ROOM[sheet].height) {
+        canvas.translate(-ROOM[sheet].left, -ROOM[sheet].top)
         val depth = sheet / (SHEETS - 1f)
         if (sheet > 0) {
-            // What stays visible of it once the sheets in front have drifted, and a margin.
             canvas.save()
-            canvas.scale(1.13f, 1.13f, CENTER, MIDDLE[sheet - 1])
+            canvas.scale(SPARE, SPARE, CENTER, MIDDLE[sheet - 1])
             canvas.clipPath(edges[sheet - 1])
-            canvas.scale(1f / 1.13f, 1f / 1.13f, CENTER, MIDDLE[sheet - 1])
+            canvas.scale(1f / SPARE, 1f / SPARE, CENTER, MIDDLE[sheet - 1])
         }
         canvas.save()
         canvas.translate(1.6f, 3.4f)
