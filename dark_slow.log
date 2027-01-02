@@ -1,0 +1,17 @@
+--------- beginning of system
+01-02 05:17:12.272 I/ActivityTaskManager(  549): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[415,715][512,892]} with LAUNCH_MULTIPLE from uid 10169 (BAL_ALLOW_ALLOWLISTED_COMPONENT) result code=0
+01-02 05:17:12.586 W/ActivityTaskManager(  549): takeTaskSnapshot: taskId=10 not found or not visible
+01-02 05:17:20.772 I/ActivityTaskManager(  549): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-02 05:17:21.280 W/ActivityTaskManager(  549): Activity top resumed state loss timeout for ActivityRecord{829a58c u0 com.svartifoss.snfell/.LauncherIconOriginal t10}
+01-02 05:17:21.286 W/ActivityTaskManager(  549): Activity pause timeout for ActivityRecord{829a58c u0 com.svartifoss.snfell/.LauncherIconOriginal t10}
+--------- beginning of main
+01-02 05:17:21.424 W/OpenGLRenderer( 8425): Unknown dataspace 0
+01-02 05:17:21.504 I/Choreographer( 8425): Skipped 399 frames!  The application may be doing too much work on its main thread.
+01-02 05:17:21.623 W/OpenGLRenderer( 8425): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 05:17:22.353 W/ActivityTaskManager(  549): Launch timeout has expired, giving up wake lock!
+01-02 05:17:22.586 I/OpenGLRenderer( 8425): Davey! duration=7602ms; Flags=1, FrameTimelineVsyncId=61427, IntendedVsync=199294572519, Vsync=205944572253, InputEventId=0, HandleInputStart=205960008792, AnimationStart=205960015415, PerformTraversalsStart=205960150617, DrawStart=206715193357, FrameDeadline=199311239185, FrameInterval=205959528937, FrameStartTime=16666666, SyncQueued=206716064153, SyncStart=206716282179, IssueDrawCommandsStart=206744922353, SwapBuffers=206750813047, FrameCompleted=206897030053, DequeueBufferDuration=3656, QueueBufferDuration=226533, GpuCompleted=206897030053, SwapBuffersCompleted=206870879684, DisplayPresentTime=0, CommandSubmissionCompleted=206750813047, 
+01-02 05:17:23.605 I/Choreographer( 8425): Skipped 124 frames!  The application may be doing too much work on its main thread.
+01-02 05:17:23.861 I/ActivityTaskManager(  549): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity for user 0: +11s590ms
+01-02 05:17:23.874 I/OpenGLRenderer( 8425): Davey! duration=2280ms; Flags=1, FrameTimelineVsyncId=65239, IntendedVsync=205994572251, Vsync=208061238835, InputEventId=0, HandleInputStart=208061743608, AnimationStart=208061748267, PerformTraversalsStart=208061751944, DrawStart=208237171581, FrameDeadline=206011238917, FrameInterval=208061353691, FrameStartTime=16666666, SyncQueued=208253882118, SyncStart=208281050577, IssueDrawCommandsStart=208281137158, SwapBuffers=208285423866, FrameCompleted=208302120914, DequeueBufferDuration=611851, QueueBufferDuration=7762282, GpuCompleted=208302120914, SwapBuffersCompleted=208295265838, DisplayPresentTime=0, CommandSubmissionCompleted=208285423866, 
+01-02 05:17:39.164 I/Choreographer( 8425): Skipped 33 frames!  The application may be doing too much work on its main thread.
+01-02 05:17:50.939 I/Choreographer( 8425): Skipped 32 frames!  The application may be doing too much work on its main thread.
