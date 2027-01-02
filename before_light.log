@@ -1,0 +1,7 @@
+--------- beginning of main
+--------- beginning of system
+01-02 07:41:42.804 I/ActivityTaskManager( 1954): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity} from uid 2000
+01-02 07:41:44.299 I/Choreographer(11294): Skipped 36 frames!  The application may be doing too much work on its main thread.
+01-02 07:41:44.542 I/ActivityTaskManager( 1954): Displayed com.svartifoss.snfell/.view.mainactivity.MainActivity: +1s721ms
+01-02 07:41:44.824 I/Choreographer(11294): Skipped 30 frames!  The application may be doing too much work on its main thread.
+01-02 07:41:45.113 I/ActivityTaskManager( 1954): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10148
