@@ -289,6 +289,59 @@
 
     </PreferenceCategory>
 
+    <!-- The newest look of Wear OS for the watch's lists. Global: it is how the windows behave, and
+         no theme carries it. The parts grey out with the switch that brings them. -->
+    <PreferenceCategory
+        android:key="cat_watch_windows"
+        android:title="@string/category_watch_windows"
+        android:layout="@layout/pref_category_header">
+
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:defaultValue="false"
+            android:key="wear_windows_expressive"
+            android:icon="@drawable/ic_watch"
+            android:title="@string/setting_wear_windows_expressive"
+            android:summary="@string/setting_wear_windows_expressive_description"
+            android:layout="@layout/pref_switch_item" />
+
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:defaultValue="true"
+            android:dependency="wear_windows_expressive"
+            android:key="wear_windows_scroll_bar"
+            android:icon="@drawable/ic_more_vert"
+            android:title="@string/setting_wear_windows_scroll_bar"
+            android:summary="@string/setting_wear_windows_scroll_bar_description"
+            android:layout="@layout/pref_switch_item" />
+
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:defaultValue="true"
+            android:dependency="wear_windows_expressive"
+            android:key="wear_windows_clock"
+            android:icon="@drawable/ic_clock"
+            android:title="@string/setting_wear_windows_clock"
+            android:summary="@string/setting_wear_windows_clock_description"
+            android:layout="@layout/pref_switch_item" />
+
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:defaultValue="true"
+            android:dependency="wear_windows_expressive"
+            android:key="wear_windows_edge_button"
+            android:icon="@drawable/ic_plus"
+            android:title="@string/setting_wear_windows_edge_button"
+            android:summary="@string/setting_wear_windows_edge_button_description"
+            android:layout="@layout/pref_switch_item" />
+
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:defaultValue="true"
+            android:dependency="wear_windows_expressive"
+            android:key="wear_windows_back_to_top"
+            android:icon="@drawable/ic_arrow_upward"
+            android:title="@string/setting_wear_windows_back_to_top"
+            android:summary="@string/setting_wear_windows_back_to_top_description"
+            android:layout="@layout/pref_switch_item" />
+
+    </PreferenceCategory>
+
     <PreferenceCategory
         android:key="cat_watch_feedback"
         android:title="@string/category_watch_feedback"

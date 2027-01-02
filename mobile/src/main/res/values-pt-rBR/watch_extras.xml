@@ -43,4 +43,16 @@
         <item>Mais amplo</item>
         <item>O mais amplo</item>
     </string-array>
+
+    <string name="category_watch_windows">Listas no relógio</string>
+    <string name="setting_wear_windows_expressive">Listas Material 3 Expressive</string>
+    <string name="setting_wear_windows_expressive_description">O visual mais novo do Wear OS para a fila, o menu e as outras listas. Ligue e desligue as partes abaixo.</string>
+    <string name="setting_wear_windows_scroll_bar">Barra de rolagem em três partes</string>
+    <string name="setting_wear_windows_scroll_bar_description">Uma barra mais curta e mais grossa, que mostra quanto da lista está na tela.</string>
+    <string name="setting_wear_windows_clock">Relógio em uma pílula</string>
+    <string name="setting_wear_windows_clock_description">O relógio sai enquanto você rola e volta quando você para, em qualquer ponto da lista.</string>
+    <string name="setting_wear_windows_edge_button">Carregar mais na borda</string>
+    <string name="setting_wear_windows_edge_button_description">No fim da fila, o botão cresce da parte de baixo da tela e encolhe quando você rola de volta.</string>
+    <string name="setting_wear_windows_back_to_top">Voltar ao topo</string>
+    <string name="setting_wear_windows_back_to_top_description">Uma seta no fim das listas longas leva você de volta à primeira linha.</string>
 </resources>

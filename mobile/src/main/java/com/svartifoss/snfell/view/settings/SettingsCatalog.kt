@@ -40,6 +40,7 @@ object SettingsCatalog {
             MiscSettingsFragment.SECTION_WATCH to setOf(
                     "cat_watch_navigation",
                     "cat_rotary_input",
+                    "cat_watch_windows",
                     "cat_watch_feedback",
                     "cat_action_list",
                     "cat_notifications"),
@@ -68,6 +69,7 @@ object SettingsCatalog {
             "cat_appearance",
             "cat_watch_navigation",
             "cat_rotary_input",
+            "cat_watch_windows",
             "cat_watch_feedback",
             "cat_action_list",
             "cat_notifications",

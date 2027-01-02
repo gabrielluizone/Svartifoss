@@ -73,4 +73,16 @@
         <item>wider</item>
         <item>widest</item>
     </string-array>
+
+    <string name="category_watch_windows">Lists on the watch</string>
+    <string name="setting_wear_windows_expressive">Material 3 Expressive lists</string>
+    <string name="setting_wear_windows_expressive_description">The newest look of Wear OS for the queue, the menu and the other lists. Turn the parts on and off below.</string>
+    <string name="setting_wear_windows_scroll_bar">Scroll bar in three pieces</string>
+    <string name="setting_wear_windows_scroll_bar_description">A shorter and thicker bar that shows how much of the list is on screen.</string>
+    <string name="setting_wear_windows_clock">Clock on a pill</string>
+    <string name="setting_wear_windows_clock_description">The clock leaves while you scroll and comes back when you stop, anywhere in the list.</string>
+    <string name="setting_wear_windows_edge_button">Load more at the edge</string>
+    <string name="setting_wear_windows_edge_button_description">At the end of the queue, the button grows from the bottom of the screen and shrinks as you scroll back.</string>
+    <string name="setting_wear_windows_back_to_top">Back to top</string>
+    <string name="setting_wear_windows_back_to_top_description">An arrow at the end of long lists takes you back to the first row.</string>
 </resources>

@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.view.settings
 
+import com.svartifoss.snfell.common.ExpressiveWindows
+import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.music.PlaybackNotificationPolicy
 
 /**
@@ -15,6 +17,9 @@ internal object SettingsSearchTargetResolver {
     /** What the app's accent is made of, while the system does not give it. */
     val OWN_ACCENT_ROWS = setOf(
             "dynamic_accent_color", "desaturated_color", "accent_follows_watch", "custom_accent_color")
+
+    /** The parts of the look of the watch's lists, which count only while that look is on. */
+    private val WINDOW_PARTS = ExpressiveWindows.PARTS.map { it.key }
 
     fun resolve(
             key: String,
@@ -36,6 +41,9 @@ internal object SettingsSearchTargetResolver {
                 "enable_notification_popup"
             key == "wear_volume_haptics" &&
                     !readBoolean("haptic_feedback", true) -> "haptic_feedback"
+            key in WINDOW_PARTS &&
+                    !readBoolean(MiscPreferences.WEAR_WINDOWS_EXPRESSIVE.key, false) ->
+                MiscPreferences.WEAR_WINDOWS_EXPRESSIVE.key
             key == "auto_start_apps_blacklist" &&
                     readString("auto_start_mode", "OFF") == "OFF" -> "auto_start_mode"
             else -> null
