@@ -37,6 +37,9 @@ Passou nos testes e, quando dava, foi olhado em imagem, mas ninguém viu em um a
 - [ ] curtida certa em uma música já curtida no YouTube Music;
 - [ ] pinça dupla, gesto de braço e pausa ao tirar do pulso, agora que os sensores ligam fora da tela principal (`SensorCalls`);
 - [ ] sair só pela borda esquerda;
+- [ ] tela de progresso: tocar perto da velocidade troca a velocidade, e não pausa; os saltos de 5 e 30 segundos pegam o toque na primeira;
+- [ ] tela de volume com a barra em pé: aumentar e diminuir com o dedo, sem arrastar a barra;
+- [ ] Expressive e Material sobre uma capa quase branca sem escurecimento: título e tempo em preto;
 - [ ] transição das cores ao trocar de música;
 - [ ] tela de um atalho (playlist): pílulas, botões e profundidade;
 - [ ] imagens do painel rápido com capa quadrada, redonda e outras formas;
