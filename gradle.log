@@ -1,0 +1,113 @@
+Starting a Gradle Daemon (subsequent builds will be faster)
+> Task :common:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :common:protobufDummy UP-TO-DATE
+> Task :common:extractDebugProto
+> Task :wearutils:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :wearutils:preBuild UP-TO-DATE
+> Task :wearutils:preDebugBuild UP-TO-DATE
+> Task :wearutils:generateDebugResValues
+> Task :wearutils:generateDebugResources
+> Task :wearutils:packageDebugResources
+> Task :wearutils:processDebugNavigationResources
+> Task :wearutils:javaPreCompileDebug
+> Task :common:extractProto
+> Task :common:preBuild UP-TO-DATE
+> Task :common:preDebugBuild UP-TO-DATE
+> Task :common:generateDebugResValues
+> Task :common:generateDebugResources
+> Task :wearutils:parseDebugLocalResources
+> Task :common:packageDebugResources
+> Task :common:processDebugNavigationResources
+> Task :mobile:preBuild UP-TO-DATE
+> Task :mobile:preGithubDebugBuild UP-TO-DATE
+> Task :common:javaPreCompileDebug
+> Task :wearutils:generateDebugRFile
+> Task :common:parseDebugLocalResources
+> Task :mobile:compileGithubDebugAidl
+> Task :mobile:checkKotlinGradlePluginConfigurationErrors SKIPPED
+> Task :common:generateDebugRFile
+> Task :mobile:dataBindingMergeDependencyArtifactsGithubDebug
+> Task :mobile:generateGithubDebugResValues
+> Task :mobile:handleGithubDebugMicroApk
+> Task :mobile:generateGithubDebugResources
+> Task :mobile:injectCrashlyticsMappingFileIdGithubDebug
+> Task :mobile:injectCrashlyticsVersionControlInfoGithubDebug
+> Task :mobile:processGithubDebugGoogleServices
+> Task :mobile:mergeGithubDebugResources
+> Task :mobile:packageGithubDebugResources
+> Task :mobile:processGithubDebugNavigationResources
+> Task :mobile:generateGithubDebugBuildConfig
+> Task :common:writeDebugAarMetadata
+> Task :wearutils:writeDebugAarMetadata
+> Task :common:compileDebugLibraryResources
+> Task :mobile:parseGithubDebugLocalResources
+> Task :mobile:checkGithubDebugAarMetadata
+> Task :mobile:dataBindingGenBaseClassesGithubDebug
+> Task :mobile:compileGithubDebugNavigationResources
+> Task :mobile:mapGithubDebugSourceSetPaths
+> Task :mobile:createGithubDebugCompatibleScreenManifests
+> Task :common:extractDeepLinksDebug
+> Task :mobile:extractDeepLinksGithubDebug
+> Task :wearutils:extractDeepLinksDebug
+> Task :wearutils:processDebugManifest
+> Task :common:processDebugManifest
+> Task :wearutils:compileDebugLibraryResources
+> Task :mobile:javaPreCompileGithubDebug
+> Task :mobile:processGithubDebugMainManifest
+> Task :mobile:processGithubDebugManifest
+> Task :mobile:preGithubDebugUnitTestBuild UP-TO-DATE
+> Task :mobile:processGithubDebugManifestForPackage
+> Task :mobile:javaPreCompileGithubDebugUnitTest
+> Task :common:mergeDebugShaders
+> Task :common:compileDebugShaders NO-SOURCE
+> Task :common:generateDebugAssets UP-TO-DATE
+> Task :common:mergeDebugAssets
+> Task :mobile:mergeGithubDebugShaders
+> Task :mobile:compileGithubDebugShaders NO-SOURCE
+> Task :mobile:generateGithubDebugAssets UP-TO-DATE
+> Task :wearutils:mergeDebugShaders
+> Task :wearutils:compileDebugShaders NO-SOURCE
+> Task :wearutils:generateDebugAssets UP-TO-DATE
+> Task :wearutils:mergeDebugAssets
+> Task :mobile:mergeGithubDebugAssets
+> Task :mobile:processGithubDebugUnitTestManifest
+> Task :mobile:processGithubDebugResources
+> Task :mobile:packageGithubDebugUnitTestForUnitTest
+> Task :mobile:generateGithubDebugUnitTestConfig
+
+> Task :wearutils:compileDebugKotlin
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/companionnotice/WearCompanionPhoneActivity.kt:12:8 'class RemoteIntent : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/companionnotice/WearCompanionPhoneActivity.kt:96:13 'class RemoteIntent : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/coroutines/LiveData.kt:22:17 This is a delicate API and its use requires care. Make sure you fully read and understand documentation of the declaration that is marked as a delicate API.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/messages/MessagingUtils.kt:9:8 'class GoogleApiClient : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/messages/MessagingUtils.kt:10:8 'interface MessageApi : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/messages/MessagingUtils.kt:23:37 'class GoogleApiClient : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/messages/MessagingUtils.kt:24:35 'static field NodeApi: NodeApi' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/messages/MessagingUtils.kt:25:9 Condition is always 'false'.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/messages/MessagingUtils.kt:33:42 'class GoogleApiClient : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/messages/MessagingUtils.kt:34:14 'static field NodeApi: NodeApi' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/messages/MessagingUtils.kt:39:17 Condition is always 'true'.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/messages/MessagingUtils.kt:102:40 'class GoogleApiClient : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/messages/MessagingUtils.kt:105:22 'static field MessageApi: MessageApi' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/messages/MessagingUtils.kt:116:22 'class GoogleApiClient : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/messages/MessagingUtils.kt:119:27 'interface SendMessageResult : Any, Result' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/messages/MessagingUtils.kt:123:22 'static field MessageApi: MessageApi' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/preferencesync/PreferencePusher.kt:5:8 'class GoogleApiClient : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/preferencesync/PreferencePusher.kt:7:8 'interface DataApi : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/preferencesync/PreferencePusher.kt:40:45 'class GoogleApiClient : Any' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/preferencesync/PreferencePusher.kt:40:152 'interface DataItemResult : Any, Result' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/preferencesync/PreferencePusher.kt:44:25 'static field DataApi: DataApi' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/tasker/TaskerPreferenceDisplayActivity.kt:48:27 'fun get(p0: String!): Any?' is deprecated. Deprecated in Java.
+
+> Task :wearutils:compileDebugJavaWithJavac
+Note: Some input files use or override a deprecated API.
+Note: Recompile with -Xlint:deprecation for details.
+Note: /home/runner/work/Svartifoss/Svartifoss/wearutils/src/main/java/com/matejdro/wearutils/lifecycle/SingleLiveEvent.java uses unchecked or unsafe operations.
+Note: Recompile with -Xlint:unchecked for details.
+
+> Task :wearutils:processDebugJavaRes
+> Task :wearutils:bundleLibRuntimeToJarDebug
+> Task :wearutils:bundleLibCompileToJarDebug
+> Task :wearutils:createFullJarDebug
+> Task :common:extractIncludeDebugProto
+> Task :common:generateDebugProto
