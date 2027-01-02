@@ -171,9 +171,11 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
     }
 
     /** White marks on both bars, because the screen is dark in the light theme too, except while the
-     *  light theme's opening still covers it. */
+     *  light theme's opening draws its strokes. They turn white before the logo leaves, and show up
+     *  with the photo: the system lays the whole window out again for it, and in the middle of the
+     *  way up that held the logo for a moment. */
     private fun markBars() {
-        val dark = intro?.coversPhoto == true && !PhoneTheme.isDark(this)
+        val dark = intro?.traces == true && !PhoneTheme.isDark(this)
         if (dark == darkMarks) return
         darkMarks = dark
         WindowCompat.getInsetsController(window, root).apply {

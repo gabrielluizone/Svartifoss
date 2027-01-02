@@ -53,7 +53,7 @@ class WelcomeIntroMotionTest {
     private val from = MarkPlace(540f, 1200f, 2.1f)
     private val home = MarkPlace(349f, 186f, 0.577f)
 
-    private fun logo(ms: Int) = from.towards(home, WelcomeIntroMotion.at(ms.toFloat()).rise)
+    private fun logo(ms: Long) = from.towards(home, WelcomeIntroMotion.at(ms.toFloat()).rise)
 
     @Test
     fun theWayUpIsOneGesture() {
@@ -63,7 +63,7 @@ class WelcomeIntroMotionTest {
         }
         val fastest = speed.indices.maxByOrNull { speed[it] }!!
         // It gets faster once and slower once: no second push, and no stop in between.
-        for (ms in 1 until end) {
+        for (ms in 1 until speed.size) {
             val change = speed[ms] - speed[ms - 1]
             assertTrue("a second push at $ms ms", if (ms <= fastest) change > -0.02f else change < 0.02f)
         }

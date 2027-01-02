@@ -83,11 +83,11 @@ internal class WelcomeIntroView(context: Context, curtain: Int, private val acce
         super.dispatchDraw(canvas)
         val place = place ?: return
         if (frame.outline <= 0f || place.unit <= 0f) return
-        val reach = ceil(MarkPlace.REACH * place.unit).toInt() + 1
+        val reach = reachOf(place)
         // On whole pixels, with what is left over inside the picture, so it is never resampled.
         val left = floor(place.x).toInt() - reach
         val top = floor(place.y).toInt() - reach
-        val picture = draw(place, left, top, 2 * reach + 1)
+        val picture = draw(frame, place, left, top, 2 * reach + 1)
         val whiteAt = { down: Float -> WelcomeIntroMotion.white(frame.curtain, light, down) }
         if (whiteAt(0f) == whiteAt(1f)) {
             ink.color = ColorUtils.blendARGB(accent, Color.WHITE, whiteAt(0f))
@@ -107,8 +107,19 @@ internal class WelcomeIntroView(context: Context, curtain: Int, private val acce
         }
     }
 
+    /** Draws the logo at [place] once where nobody sees it. The first time takes the longest, and
+     *  while the strokes move there is time for it. */
+    fun prepare(place: MarkPlace) {
+        if (place.unit <= 0f) return
+        val reach = reachOf(place)
+        draw(WelcomeIntroMotion.at(WelcomeIntroMotion.CLOSE_MS + 50f), place,
+                floor(place.x).toInt() - reach, floor(place.y).toInt() - reach, 2 * reach + 1)
+    }
+
+    private fun reachOf(place: MarkPlace) = ceil(MarkPlace.REACH * place.unit).toInt() + 1
+
     /** The logo at [place], in a picture whose corner is at [left] and [top]. */
-    private fun draw(place: MarkPlace, left: Int, top: Int, side: Int): Bitmap {
+    private fun draw(frame: WelcomeIntroFrame, place: MarkPlace, left: Int, top: Int, side: Int): Bitmap {
         // The first one is the largest: the logo only gets smaller.
         val picture = this.picture?.takeIf { it.width >= side }
                 ?: Bitmap.createBitmap(side, side, Bitmap.Config.ALPHA_8).also {

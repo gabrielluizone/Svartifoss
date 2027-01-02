@@ -171,12 +171,12 @@ def install(which):
     subprocess.run(["adb", "uninstall", PKG]); subprocess.run(["adb", "install", "-t", f"apk/{which}.apk"]); time.sleep(3)
 
 def sixty(which, dark, name):
-    """Fifty times slower than life, so that every frame of a 60 fps video is one the app drew."""
+    """Sixty times slower than life, so that every frame of a 60 fps video is one the app drew."""
     def run():
         install(which); night(dark); sh("wm size 720x1600"); sh("wm density 320"); time.sleep(5)
         scales(1); record("warm", 12, nothing, tap_icon=False)  # the code is compiled and cached by then
         (OUT / "warm.mp4").unlink(missing_ok=True); (OUT / "warm.png").unlink(missing_ok=True)
-        scales(50); record(name, 176, nothing, tap_icon=False)
+        scales(60); record(name, 178, nothing, tap_icon=False)
         scales(1); night(False); sh("wm size 540x1200"); sh("wm density 240"); time.sleep(3)
     return run
 for which in ("before", "after"):

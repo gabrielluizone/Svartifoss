@@ -51,20 +51,32 @@ jobs:
         include:
           - api: 29
             target: google_apis
-            part: w1
-            cases: before_light after_light
-          - api: 29
-            target: google_apis
-            part: w2
+            part: x1
             cases: after_light before_light
           - api: 29
             target: google_apis
-            part: f
-            cases: frames_before frames_after
+            part: x2
+            cases: after_light before_light
+          - api: 29
+            target: google_apis
+            part: x3
+            cases: after_light
           - api: 31
             target: google_apis
-            part: w1
+            part: x1
             cases: after_dark before_dark
+          - api: 29
+            target: google_apis
+            part: f
+            cases: frames_after frames_before frames_after
+          - api: 29
+            target: google_apis
+            part: y
+            cases: skip press turn leave_and_return preview_own
+          - api: 34
+            target: google_apis
+            part: y
+            cases: skip press turn light_slow
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

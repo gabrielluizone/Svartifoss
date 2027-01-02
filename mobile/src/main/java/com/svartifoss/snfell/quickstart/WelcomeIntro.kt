@@ -57,6 +57,9 @@ internal class WelcomeIntro(
     /** Whether the buttons can be seen, so that a touch on one of them is meant for it. */
     val showsActions get() = frame.actions > 0f
 
+    /** Whether the strokes of the opening are still moving, and nothing else has begun. */
+    val traces get() = !moving && !over
+
     /** Whether the opening's background still covers most of the photo. */
     val coversPhoto get() = frame.curtain > 0.5f
 
@@ -129,6 +132,7 @@ internal class WelcomeIntro(
      *  system's animations are set to. */
     private fun waitForStrokes(ms: Long) {
         stopClock()
+        view.prepare(openingPlace())
         view.postDelayed(goWithoutPhoto, WelcomeIntroMotion.LONGEST_TRACE_MS)
         clock = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = ms.coerceIn(0L, WelcomeIntroMotion.TRACE_MS)
