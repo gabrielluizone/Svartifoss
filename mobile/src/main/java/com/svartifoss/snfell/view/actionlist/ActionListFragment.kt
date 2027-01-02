@@ -70,7 +70,8 @@ class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEve
     }
 
     private val viewModel: ActionListViewModel by viewModels { viewModelFactory }
-    private lateinit var binding: FragmentActionListBinding
+    private var _binding: FragmentActionListBinding? = null
+    private val binding get() = checkNotNull(_binding)
     private lateinit var listItemAdapter: ListItemAdapter
     private lateinit var adapter: RecyclerView.Adapter<ListItemHolder>
     private lateinit var dragDropManager: RecyclerViewDragDropManager
@@ -108,7 +109,7 @@ class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEve
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        binding = FragmentActionListBinding.inflate(layoutInflater, container, false)
+        _binding = FragmentActionListBinding.inflate(layoutInflater, container, false)
         return binding.root
     }
 
@@ -172,6 +173,7 @@ class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEve
     override fun onDestroyView() {
         dragDropManager.release()
         binding.recycler.adapter = null
+        _binding = null
         super.onDestroyView()
     }
 
@@ -493,7 +495,7 @@ class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEve
                 Notice.info(requireContext(), getString(R.string.add_menu_already, newAction.title))
             } else if (lastEditedActionPosition < 0) {
                 viewModel.addAction(newAction)
-                binding.recycler.scrollToPosition(viewModel.actions.value.orEmpty().lastIndex)
+                _binding?.recycler?.scrollToPosition(viewModel.actions.value.orEmpty().lastIndex)
             } else {
                 viewModel.actionEditFinished(newAction, lastEditedActionPosition)
             }

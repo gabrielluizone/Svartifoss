@@ -92,7 +92,8 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
 
     internal fun refreshAssignments() = viewModel.refresh()
 
-    private lateinit var binding: FragmentButtonConfigBinding
+    private var _binding: FragmentButtonConfigBinding? = null
+    private val binding get() = checkNotNull(_binding)
     internal val viewModel: ButtonConfigViewModel by viewModels { viewModelFactory }
 
     @Inject
@@ -165,8 +166,19 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        binding = FragmentButtonConfigBinding.inflate(layoutInflater, container, false)
+        _binding = FragmentButtonConfigBinding.inflate(layoutInflater, container, false)
         return binding.root
+    }
+
+    override fun onDestroyView() {
+        swipeGestureRows.clear()
+        screenButtonRows.clear()
+        physicalButtonRows.clear()
+        doublePinchTile = null
+        armGestureTile = null
+        watchInfo = null
+        _binding = null
+        super.onDestroyView()
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {

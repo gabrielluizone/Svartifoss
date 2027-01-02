@@ -106,7 +106,8 @@ class GesturePickerFragment : DialogFragment() {
     }
 
     private var setsPlaybackButtons: Boolean = false
-    private lateinit var binding: PopupGesturePickerBinding
+    private var _binding: PopupGesturePickerBinding? = null
+    private val binding get() = checkNotNull(_binding)
     private lateinit var baseButtonInfo: ButtonInfo
     private lateinit var buttonName: String
     private var supportsLongPress: Boolean = false
@@ -193,9 +194,15 @@ class GesturePickerFragment : DialogFragment() {
     }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
-        binding = PopupGesturePickerBinding.inflate(inflater, container, false)
+        _binding = PopupGesturePickerBinding.inflate(inflater, container, false)
 
         return binding.root
+    }
+
+    override fun onDestroyView() {
+        buttons = emptyArray()
+        _binding = null
+        super.onDestroyView()
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -567,6 +574,7 @@ class GesturePickerFragment : DialogFragment() {
             anyActionChanged = anyActionChanged || action != actions[gesture]
 
             actions[gesture] = action
+            if (_binding == null) return
             updateButton(buttons[gesture], displayedAction(gesture))
             showPlayerControls()
         }
