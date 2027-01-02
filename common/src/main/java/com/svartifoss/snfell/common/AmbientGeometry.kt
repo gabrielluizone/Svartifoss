@@ -29,9 +29,9 @@ object AmbientGeometry {
     private const val PILL_WIDTH_FRACTION = .88f
 
     /**
-     * Lower than the awake pill, which has to be tall enough for a finger. Nothing is pressed here,
-     * and the height given up is what lets the whole outline sit on a round screen without its top
-     * edge moving up into the transport row.
+     * Lower than the awake pill, which has to be tall enough for a finger. Where a tap counts here,
+     * it has the room a finger needs around it, and the height given up is what lets the whole
+     * outline sit on a round screen without its top edge moving up into the transport row.
      */
     private const val PILL_HEIGHT_FRACTION = .21f
     private const val PILL_MIN_HEIGHT_DP = 40f
@@ -43,7 +43,7 @@ object AmbientGeometry {
     /** Half of the opening the ring has at the bottom when nothing is there, in degrees. */
     private const val RING_OPENING_DEGREES = 40f
 
-    /** Clear space between the ends of the ring and the pill's upper edge. */
+    /** Clear space between the ends of the ring and the upper edge of what is below it. */
     private const val RING_TO_PILL_GAP_DP = 5f
 
     /** Clear space on each side between a line of text and the ring around it. */
@@ -64,21 +64,40 @@ object AmbientGeometry {
         return min(designed, 2f * (sqrt(max(0f, reach * reach - below * below)) + corner))
     }
 
-    /** Where the ring starts, clockwise from three o'clock. It is symmetric about the bottom. */
-    fun ringStartDegrees(screenDp: Float, pillShown: Boolean): Float =
-            90f + ringOpening(screenDp, pillShown)
+    /**
+     * Where the ring starts, clockwise from three o'clock. It is symmetric about the bottom.
+     *
+     * @param rowTop where a row of mini buttons begins, as a part of the height, or 1 without one.
+     */
+    fun ringStartDegrees(screenDp: Float, pillShown: Boolean, rowTop: Float = 1f): Float =
+            90f + ringOpening(screenDp, pillShown, rowTop)
 
-    fun ringSweepDegrees(screenDp: Float, pillShown: Boolean): Float =
-            360f - 2f * ringOpening(screenDp, pillShown)
+    fun ringSweepDegrees(screenDp: Float, pillShown: Boolean, rowTop: Float = 1f): Float =
+            360f - 2f * ringOpening(screenDp, pillShown, rowTop)
 
-    /** With the pill on screen the ring stops above it. It used to run on behind its corners. */
-    private fun ringOpening(screenDp: Float, pillShown: Boolean): Float {
-        if (!pillShown) return RING_OPENING_DEGREES
+    /** With something below it the ring stops above that. It used to run on behind the pill. */
+    private fun ringOpening(screenDp: Float, pillShown: Boolean, rowTop: Float): Float {
+        if (!pillShown && rowTop >= 1f) return RING_OPENING_DEGREES
         val radius = screenDp * (.5f - RING_INSET_FRACTION)
-        val lowest = screenDp * (.5f - PILL_BOTTOM_FRACTION) -
-                pillHeightDp(screenDp) - RING_TO_PILL_GAP_DP
+        val pillTop = if (pillShown) 1f - PILL_BOTTOM_FRACTION - pillHeightDp(screenDp) / screenDp else 1f
+        val lowest = screenDp * (min(pillTop, rowTop) - .5f) - RING_TO_PILL_GAP_DP
         val below = Math.toDegrees(asin((lowest / radius).coerceIn(0f, 1f)).toDouble()).toFloat()
         return max(RING_OPENING_DEGREES, 90f - below)
+    }
+
+    /**
+     * The middle of a row of [count] circles, [diameterDp] large and [gapDp] apart, that a layout
+     * draws [designedDp] from the top. On a [round] screen it is raised until the outer ones keep
+     * [EDGE_MARGIN_DP] of dark glass.
+     */
+    fun circleRowCentreDp(
+            screenDp: Float, diameterDp: Float, gapDp: Float, count: Int, designedDp: Float,
+            round: Boolean = true
+    ): Float {
+        if (!round) return designedDp
+        val reach = screenDp / 2f - EDGE_MARGIN_DP - diameterDp / 2f
+        val outermost = (count - 1) / 2f * (diameterDp + gapDp)
+        return min(designedDp, screenDp / 2f + sqrt(max(0f, reach * reach - outermost * outermost)))
     }
 
     /**

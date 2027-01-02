@@ -1,5 +1,7 @@
 package com.svartifoss.snfell.view.watchface
 
+import com.svartifoss.snfell.common.ActivityVisibility
+import com.svartifoss.snfell.common.AodTap
 import com.svartifoss.snfell.common.AppearanceNumericRanges
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
@@ -51,14 +53,13 @@ class AodEditorModelTest {
     }
 
     @Test
-    fun `the first tap is offered where the watch lets the app have it`() {
+    fun `the tap can be chosen where the watch lets the app have it`() {
         assertFalse(AodEditorModel.touchReachesPlayer(33))
         assertTrue(AodEditorModel.touchReachesPlayer(34))
         assertTrue(AodEditorModel.touchReachesPlayer(36))
         // A watch that never said which Wear OS it runs is not told that it cannot.
         assertTrue(AodEditorModel.touchReachesPlayer(null))
-        // Somebody who taps to see the time must not pause the music.
-        assertEquals(false, MiscPreferences.WEAR_AOD_TOUCH.defaultValue)
+        assertEquals(AodTap.AUTOMATIC.token, MiscPreferences.WEAR_AOD_TAP.defaultValue)
     }
 
     @Test
@@ -139,6 +140,17 @@ class AodEditorModelTest {
     }
 
     @Test
+    fun `the mini buttons go with the theme's own and with every style`() {
+        assertEquals(AodValueSpec.Toggle(false),
+                AodEditorModel.specFor(MiscPreferences.WEAR_AOD_SHOW_MINI_BUTTONS.key)?.value)
+        (AodEditorModel.VISUAL_STYLES + AodEditorModel.ARTLESS_STYLES + "classic").forEach {
+            assertTrue(it, AodEditorModel.appliesToStyle(AodControl.SHOW_MINI_BUTTONS, it))
+        }
+        assertTrue(AodEditorModel.hasMiniButtons(ActivityVisibility.PAUSED))
+        assertFalse(AodEditorModel.hasMiniButtons(ActivityVisibility.NEVER))
+    }
+
+    @Test
     fun `only the style-gated controls are swept by the screen`() {
         // The sweep in updateAodDetailVisibility writes isVisible for exactly this set. The custom
         // tint swatch must stay out of it: its visibility belongs to initAccentColorTarget, and a
@@ -157,7 +169,7 @@ class AodEditorModelTest {
     @Test
     fun `every element renders as a chip and every chip has a short label`() {
         val elements = AodEditorModel.specsFor(AodSlot.ELEMENT)
-        assertEquals(6, elements.size)
+        assertEquals(7, elements.size)
         elements.forEach { spec ->
             assertTrue("${spec.key} must be a toggle", spec.value is AodValueSpec.Toggle)
             assertNotNull(

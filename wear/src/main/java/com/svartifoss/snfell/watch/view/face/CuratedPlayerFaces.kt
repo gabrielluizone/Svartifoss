@@ -1829,6 +1829,9 @@ private fun spectrumUnitHash(seed: Int, index: Int, salt: Int): Float {
     return (value ushr 8) / 16_777_215f
 }
 
+/** The circle around the play mark of the curated always-on screens, as a part of the screen. */
+private const val AMBIENT_CENTRE_RADIUS_FRACTION = .12f
+
 /** Static, burn-in-conscious AOD counterpart shared by the curated faces. */
 @Composable
 private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout) {
@@ -1853,9 +1856,9 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                             playedColor = tint.copy(alpha = .68f * intensity),
                             baseWidth = stroke,
                             startAngle = AmbientGeometry.ringStartDegrees(
-                                    screen.value, state.ambientShowPills),
+                                    screen.value, state.ambientShowPills, state.ambientRowTop),
                             totalSweep = AmbientGeometry.ringSweepDegrees(
-                                    screen.value, state.ambientShowPills),
+                                    screen.value, state.ambientShowPills, state.ambientRowTop),
                             topLeft = Offset(inset, inset),
                             arcSize = Size(size.width - inset * 2, size.height - inset * 2)
                     )
@@ -1870,7 +1873,8 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                                 // only in ambient would introduce a control that does not exist.
                                 CuratedLayout.DEPTH
                         )) {
-                    drawCircle(tint.copy(alpha = .42f * intensity), radius = size.minDimension * .12f,
+                    drawCircle(tint.copy(alpha = .42f * intensity),
+                            radius = size.minDimension * AMBIENT_CENTRE_RADIUS_FRACTION,
                             style = Stroke(1.5.dp.toPx()))
                 }
             }
@@ -1954,19 +1958,20 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                                 // AOD deliberately flattens even artwork to the configured
                                 // low-emission tint; awake mode preserves full-colour artwork.
                                 tint = tint.copy(alpha = .5f * intensity),
-                                modifier = Modifier.size(30.dp)
+                                modifier = Modifier.ambientControl(AmbientControl.Previous).size(30.dp)
                         )
                     } else {
                         Icon(
                                 painter = painterResource(commonR.drawable.action_skip_prev),
                                 contentDescription = null,
                                 tint = tint.copy(alpha = .5f * intensity),
-                                modifier = Modifier.size(30.dp)
+                                modifier = Modifier.ambientControl(AmbientControl.Previous).size(30.dp)
                         )
                     }
                     Spacer(modifier = Modifier.width(14.dp))
                     Box(
                             modifier = Modifier
+                                    .ambientControl(AmbientControl.PlayPause)
                                     .size(screen * 0.30f),
                             contentAlignment = Alignment.Center
                     ) {
@@ -2011,14 +2016,14 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                                 bitmap = state.rightActionIcon,
                                 contentDescription = null,
                                 tint = tint.copy(alpha = .5f * intensity),
-                                modifier = Modifier.size(30.dp)
+                                modifier = Modifier.ambientControl(AmbientControl.Next).size(30.dp)
                         )
                     } else {
                         Icon(
                                 painter = painterResource(commonR.drawable.action_skip_next),
                                 contentDescription = null,
                                 tint = tint.copy(alpha = .5f * intensity),
-                                modifier = Modifier.size(30.dp)
+                                modifier = Modifier.ambientControl(AmbientControl.Next).size(30.dp)
                         )
                     }
                 }
@@ -2026,14 +2031,19 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                             CuratedLayout.POSTER,
                             CuratedLayout.STUDIO,
                             // Eclipse (true-black AMOLED) and Immersive keep their ambient screen
-                            // free of a static centre play/pause: it is display-only in AOD (input
-                            // is dead there), and a frozen icon just clutters their minimal identity.
+                            // free of a centre play/pause: a mark that stands there for hours
+                            // clutters the one thing they are for.
                             CuratedLayout.ECLIPSE,
                             CuratedLayout.IMMERSIVE
                     )) {
-                Icon(painterResource(if (state.playing) commonR.drawable.action_pause else commonR.drawable.action_play),
-                        null, tint = tint.copy(alpha = .66f * intensity), modifier = Modifier.align(Alignment.Center)
-                        .size(screen * .09f))
+                // As large as the circle around the mark, which is what the finger aims at.
+                Box(Modifier.align(Alignment.Center)
+                        .ambientControl(AmbientControl.PlayPause)
+                        .size(screen * AMBIENT_CENTRE_RADIUS_FRACTION * 2f),
+                        contentAlignment = Alignment.Center) {
+                    Icon(painterResource(if (state.playing) commonR.drawable.action_pause else commonR.drawable.action_play),
+                            null, tint = tint.copy(alpha = .66f * intensity), modifier = Modifier.size(screen * .09f))
+                }
             }
         }
         // Every curated layout offers the pill, not just Material. Nothing else is anchored to the

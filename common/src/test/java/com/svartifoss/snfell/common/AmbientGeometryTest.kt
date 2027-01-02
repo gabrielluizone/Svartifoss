@@ -69,6 +69,36 @@ class AmbientGeometryTest {
     }
 
     @Test
+    fun `the ring ends above a row of mini buttons`() {
+        screens.forEach { screen ->
+            val radius = screen * (.5f - AmbientGeometry.RING_INSET_FRACTION)
+            val start = Math.toRadians(AmbientGeometry.ringStartDegrees(screen, pillShown = false,
+                    rowTop = .7f).toDouble())
+            assertTrue("$screen dp", radius * sin(start) < screen * .2f - 2f)
+        }
+        // A row below the ring changes nothing about it.
+        assertEquals(AmbientGeometry.ringStartDegrees(200f, pillShown = false),
+                AmbientGeometry.ringStartDegrees(200f, pillShown = false, rowTop = .95f), .001f)
+    }
+
+    @Test
+    fun `a row of circles is raised until the outer ones are on the glass`() {
+        screens.forEach { screen ->
+            for (count in 1..3) {
+                val diameter = screen * .2f
+                val gap = screen * .05f
+                val centre = AmbientGeometry.circleRowCentreDp(screen, diameter, gap, count, screen * .86f)
+                val outermost = hypot((count - 1) / 2f * (diameter + gap), centre - screen / 2f) + diameter / 2f
+                assertTrue("$count on $screen dp reach $outermost",
+                        outermost <= screen / 2f - AmbientGeometry.EDGE_MARGIN_DP + .01f)
+            }
+            assertEquals(screen * .7f, AmbientGeometry.circleRowCentreDp(
+                    screen, screen * .2f, screen * .05f, 1, screen * .7f), .01f)
+        }
+        assertEquals(190f, AmbientGeometry.circleRowCentreDp(200f, 40f, 10f, 3, 190f, round = false), 0f)
+    }
+
+    @Test
     fun `text inside the ring stops short of it`() {
         val width = AmbientGeometry.widthInsideRing(.42f, .58f)
         val chord = 2f * kotlin.math.sqrt(.34f * .34f - .08f * .08f)

@@ -1,6 +1,8 @@
 package com.svartifoss.snfell.res
 
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.AodLayouts
+import com.svartifoss.snfell.common.ArchivedFaces
 import com.svartifoss.snfell.common.scene.SceneFaces
 import java.io.File
 import org.junit.Assert.assertEquals
@@ -84,7 +86,7 @@ class WatchPreviewParityTest {
                 "wear_aod_shift" to
                         "How far the whole always-on panel hops between refreshes. A still " +
                                 "miniature never refreshes.",
-                "wear_aod_touch" to
+                "wear_aod_tap" to
                         "What a tap on the dimmed screen does. Nobody taps a miniature.",
                 "wear_keep_screen_on" to
                         "Holds the display against the inactivity timeout; draws nothing.",
@@ -195,8 +197,10 @@ class WatchPreviewParityTest {
         val dispatch = whenBranchLiterals("drawAodSurface", "style")
         assertTrue("Could not read the preview's AOD dispatch", dispatch.size > 5)
 
-        val offered = stringArray("wear_aod_style_values")
-        assertTrue("wear_aod_style_values should not be empty", offered.isNotEmpty())
+        val listed = stringArray("wear_aod_style_values")
+        assertTrue("wear_aod_style_values should not be empty", listed.isNotEmpty())
+        // AppearanceOptionCatalog adds the layouts to that list.
+        val offered = listed + AodLayouts.KEYS
 
         val missing = offered
                 // "follow" is resolved to a concrete style before the dispatch, and "classic" is
@@ -209,6 +213,19 @@ class WatchPreviewParityTest {
                     missing.sorted().joinToString("\n  ") +
                     "\nAdd them to the when in WatchPreviewView.drawAodSurface.")
         }
+    }
+
+    /** A theme can have the always-on screen of any layout that is in the pickers, or of the one
+     *  that lends it its own. */
+    @Test
+    fun everyLayoutHasItsAlwaysOnScreenOffered() {
+        val offered = stringArray("wear_aod_style_values") + AodLayouts.KEYS
+        assertEquals("offered twice", offered.size, offered.toSet().size)
+        assertEquals("always-on screens of no layout", emptySet<String>(),
+                AodLayouts.KEYS.toSet() - ThemeAppearance.ALLOWED_BASE_FACES)
+        val current = ThemeAppearance.ALLOWED_BASE_FACES - ArchivedFaces.KEYS
+        assertEquals("layouts whose always-on screen cannot be chosen", emptySet<String>(),
+                current.filterNot { (AodLayouts.SHARED[it] ?: it) in offered }.toSet())
     }
 
     /**
