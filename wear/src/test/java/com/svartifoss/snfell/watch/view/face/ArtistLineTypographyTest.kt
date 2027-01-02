@@ -80,25 +80,16 @@ class ArtistLineTypographyTest {
                 "MetadataTable" to "table body font",
                 "MetadataRow" to "table body font",
 
-                // --- Two artist lines the helper cannot express, which apply the spec by hand
-                // instead. Both are checked separately below.
-                "CurrentMessageBubble" to "start-aligned bubble; applies the spec inline",
+                // --- The artist line the helper cannot express, which applies the spec by hand
+                // instead. It is checked separately below.
                 "NoteLine" to "one sentence as an AnnotatedString; applies the spec to its span",
 
                 // --- The helper itself.
                 "ArtistLineText" to "the shared helper"
         )
 
-        /** The two inline sites, and every property each has to carry to stand in for the helper. */
+        /** The inline site, and every property it has to carry to stand in for the helper. */
         val INLINE_ARTIST_SITES = mapOf(
-                "ChatFace.kt" to listOf(
-                        "state.artistFont",
-                        "state.artistFontStyle",
-                        "state.artistFontWeight",
-                        "state.artistLetterSpacing",
-                        "artistSpec.scaled",
-                        "artistSpec.alpha",
-                        "artistSpec.case"),
                 "NoteFace.kt" to listOf(
                         "state.artistFont",
                         "state.artistFontStyle",
@@ -140,14 +131,14 @@ class ArtistLineTypographyTest {
     }
 
     /**
-     * The two hand-rolled sites have to keep carrying the whole spec.
+     * The hand-rolled site has to keep carrying the whole spec.
      *
-     * They are the ones most likely to rot, because they look finished while missing a property -
-     * Chat's bubble already read the family, slant and size and dropped the weight, tracking and
-     * opacity, and looked entirely reasonable doing it.
+     * It is the one most likely to rot, because it looks finished while missing a property -
+     * Chat's bubble, once a second one, read the family, slant and size and dropped the weight,
+     * tracking and opacity, and looked entirely reasonable doing it.
      */
     @Test
-    fun theInlineArtistSitesStillApplyTheWholeSpec() {
+    fun theInlineArtistSiteStillAppliesTheWholeSpec() {
         val missing = mutableListOf<String>()
         INLINE_ARTIST_SITES.forEach { (fileName, required) ->
             val text = faceSources().first { it.name == fileName }.readText()
