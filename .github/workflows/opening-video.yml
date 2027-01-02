@@ -44,24 +44,16 @@ jobs:
         include:
           - api: 34
             target: google_apis
-            part: a
-            cases: dark_slow light_slow
-          - api: 34
+            part: r
+            cases: dark_real_1 dark_real_2 dark_real_3 dark_real_4 dark_real_5
+          - api: 35
             target: google_apis
-            part: e
-            cases: own_slow preview
-          - api: 29
+            part: r
+            cases: dark_real_1 dark_real_2 dark_real_3 dark_real_4 dark_real_5
+          - api: 36
             target: google_apis
-            part: e
-            cases: own_slow preview
-          - api: 31
-            target: google_apis
-            part: a
-            cases: dark_slow
-          - api: 33
-            target: google_apis
-            part: a
-            cases: dark_slow light_slow
+            part: r
+            cases: dark_real_1 dark_real_2 dark_real_3 dark_real_4 dark_real_5
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

@@ -141,6 +141,12 @@ def turn():
 def no_animations():
     scales(0); record("no_animations", 10, nothing); scales(1)
 
+def real(n, dark):
+    def run():
+        night(dark); scales(1); record(f"{'dark' if dark else 'light'}_real_{n}", 9, nothing); night(False)
+    return run
+for n in range(1, 6): CASES[f"dark_real_{n}"] = real(n, True); CASES[f"light_real_{n}"] = real(n, False)
+
 sh("wm size 540x1200"); sh("wm density 240"); time.sleep(5)
 sh("settings put global hide_error_dialogs 1")
 for name in sys.argv[2:]:
