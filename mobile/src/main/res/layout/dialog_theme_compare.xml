@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- One watch theme as large as the phone allows, with the ones beside it to swipe to: its name,
+     which screen of the watch is shown, and the button that applies it. Nothing else here changes
+     the watch. layout-land puts the watch beside the words. See ThemeCompareDialog. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/compare_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <!-- The back arrow stands where the one of Watch themes does. -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="56dp"
+        android:layout_marginStart="8dp"
+        android:layout_marginEnd="8dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/compare_back"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:contentDescription="@string/back"
+            android:padding="12dp"
+            android:src="@drawable/ic_arrow_back"
+            android:tint="@color/svtfs_on_surface"
+            tools:ignore="UseAppTint" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="1dp"
+            android:layout_weight="1" />
+
+        <ImageButton
+            android:id="@+id/compare_favorite"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:contentDescription="@string/watch_theme_favorite_add"
+            android:padding="12dp"
+            android:src="@drawable/ic_star_border"
+            android:tint="@color/svtfs_on_surface"
+            tools:ignore="UseAppTint" />
+
+        <ImageButton
+            android:id="@+id/compare_more"
+            android:layout_width="48dp"
+            android:layout_height="48dp"
+            android:background="?selectableItemBackgroundBorderless"
+            android:contentDescription="@string/watch_theme_more_options"
+            android:padding="12dp"
+            android:src="@drawable/ic_more_vert"
+            android:tint="@color/svtfs_on_surface"
+            tools:ignore="UseAppTint" />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/compare_stage"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipChildren="false"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <!-- As tall as the watch, set in code: the words follow right under it. -->
+        <androidx.viewpager2.widget.ViewPager2
+            android:id="@+id/compare_pager"
+            android:layout_width="match_parent"
+            android:layout_height="240dp"
+            android:clipChildren="false" />
+
+        <!-- One line, smaller for a long name, so the watch above stays put from one theme to the next. -->
+        <TextView
+            android:id="@+id/compare_name"
+            android:layout_width="match_parent"
+            android:layout_height="34dp"
+            android:layout_marginTop="12dp"
+            android:accessibilityLiveRegion="polite"
+            android:fontFamily="@font/google_sans"
+            android:gravity="center"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:textColor="@color/svtfs_on_surface"
+            android:textSize="22sp"
+            android:textStyle="bold"
+            app:autoSizeMaxTextSize="22sp"
+            app:autoSizeMinTextSize="12sp"
+            app:autoSizeTextType="uniform"
+            tools:text="Midnight Poster" />
+
+        <TextView
+            android:id="@+id/compare_description"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/google_sans"
+            android:gravity="center_horizontal"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:textColor="@color/svtfs_text_secondary"
+            android:textSize="14sp"
+            tools:text="Custom theme · Poster layout" />
+
+        <TextView
+            android:id="@+id/compare_position"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="5dp"
+            android:ellipsize="end"
+            android:fontFamily="@font/google_sans"
+            android:gravity="center_horizontal"
+            android:includeFontPadding="false"
+            android:maxLines="1"
+            android:paddingStart="24dp"
+            android:paddingEnd="24dp"
+            android:textColor="@color/svtfs_text_secondary"
+            android:textSize="13sp"
+            tools:text="3 of 42 · in use" />
+
+    </LinearLayout>
+
+    <include layout="@layout/view_theme_surfaces" />
+
+    <!-- The same button as "Create theme": filled with the accent, and quiet once the theme is on
+         (both set in code). -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/compare_apply"
+        style="@style/SvtfsFilledButton"
+        android:layout_width="match_parent"
+        android:layout_height="52dp"
+        android:layout_marginStart="16dp"
+        android:layout_marginTop="14dp"
+        android:layout_marginEnd="16dp"
+        android:layout_marginBottom="12dp"
+        android:gravity="center"
+        android:insetTop="0dp"
+        android:insetBottom="0dp"
+        android:text="@string/color_picker_apply"
+        android:textSize="15sp" />
+
+</LinearLayout>

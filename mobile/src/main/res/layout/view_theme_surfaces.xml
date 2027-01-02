@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Which screen of the watch the large preview of a theme shows, the same choices and the same look
+     as in the details of a community theme. The player's neighbours are the two screens a theme
+     changes most; the row scrolls to the rest. -->
+<HorizontalScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/compare_surface_scroll"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content"
+    android:layout_gravity="center_horizontal"
+    android:clipToPadding="false"
+    android:overScrollMode="never"
+    android:paddingStart="16dp"
+    android:paddingEnd="16dp"
+    android:scrollbars="none">
+
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/compare_surfaces"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/compare_surface_player"
+            style="@style/SvtfsCommunityDetailSurfaceButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="@string/community_theme_detail_surface_player" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/compare_surface_aod"
+            style="@style/SvtfsCommunityDetailSurfaceButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="@string/community_theme_detail_surface_aod" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/compare_surface_quick_panel"
+            style="@style/SvtfsCommunityDetailSurfaceButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="@string/community_theme_detail_surface_quick_panel" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/compare_surface_volume"
+            style="@style/SvtfsCommunityDetailSurfaceButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="@string/community_theme_detail_surface_volume" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/compare_surface_progress"
+            style="@style/SvtfsCommunityDetailSurfaceButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="@string/community_theme_detail_surface_progress" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/compare_surface_queue"
+            style="@style/SvtfsCommunityDetailSurfaceButton"
+            android:layout_width="wrap_content"
+            android:layout_height="48dp"
+            android:text="@string/community_theme_detail_surface_queue" />
+
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+</HorizontalScrollView>

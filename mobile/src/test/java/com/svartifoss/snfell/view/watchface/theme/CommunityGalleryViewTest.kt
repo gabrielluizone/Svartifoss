@@ -63,6 +63,64 @@ class CommunityGalleryViewTest {
         assertEquals(2, CommunityGalleryView.MOSAIC.spanCount(viewportWidthDp = 360, fontScale = 1.3f))
     }
 
+    @Test
+    fun `watch themes keep two to a row on a narrow phone and with large text`() {
+        assertEquals(2, CommunityGalleryView.GRID.watchThemeSpanCount(393, 1f))
+        assertEquals(2, CommunityGalleryView.GRID.watchThemeSpanCount(320, 1f))
+        assertEquals(2, CommunityGalleryView.GRID.watchThemeSpanCount(360, 1.3f))
+        assertEquals(1, CommunityGalleryView.GRID.watchThemeSpanCount(320, 1.3f))
+        assertEquals(3, CommunityGalleryView.MOSAIC.watchThemeSpanCount(320, 1f))
+        assertEquals(3, CommunityGalleryView.MOSAIC.watchThemeSpanCount(360, 1.3f))
+        assertEquals(1, CommunityGalleryView.LIST.watchThemeSpanCount(393, 1f))
+        assertEquals(1, CommunityGalleryView.SHOWCASE.watchThemeSpanCount(393, 1f))
+    }
+
+    /** The list's pictures are not scaled, so what the cards keep beside the watch has to add up. */
+    @Test
+    fun `watch themes are drawn as wide as each card shows them`() {
+        val column = (393 - 14) / 2f
+        assertEquals(column - 38, CommunityGalleryView.GRID.watchThemePictureDp(column), .01f)
+        assertEquals(80f, CommunityGalleryView.LIST.watchThemePictureDp(379f), .01f)
+        assertEquals(300f, CommunityGalleryView.SHOWCASE.watchThemePictureDp(379f), .01f)
+        assertEquals(1f, CommunityGalleryView.GRID.watchThemePictureDp(0f), .01f)
+        mapOf(CommunityGalleryView.GRID to 38, CommunityGalleryView.SHOWCASE to 50,
+                CommunityGalleryView.MOSAIC to 22).forEach { (view, inset) ->
+            val layout = watchThemeLayout(view)
+            val card = Regex("layout_margin(?:Start|End)?=\"(\\d+)dp\"").findAll(
+                    layout.substringBefore("<androidx.constraintlayout"))
+                    .map { it.groupValues[1].toInt() }.toList()
+            val picture = Regex("layout_margin(?:Start|End)=\"(\\d+)dp\"").findAll(
+                    layout.substringAfter("@+id/theme_icon").substringBefore("/>"))
+                    .map { it.groupValues[1].toInt() }.toList()
+            val sides = card.sum() * (if (card.size == 1) 2 else 1) + picture.sum()
+            assertEquals("$view", inset, sides)
+        }
+    }
+
+    @Test
+    fun `watch themes remember a view of their own`() {
+        assertFalse(CommunityGalleryView.PREFERENCE_KEY == CommunityGalleryView.WATCH_THEMES_PREFERENCE_KEY)
+    }
+
+    /** As for the gallery: one holder binds the four cards of Watch themes. */
+    @Test
+    fun `every card of watch themes declares the views the shared holder binds`() {
+        val required = listOf("theme_card", "theme_icon", "theme_name", "theme_subtitle",
+                "theme_favorite", "theme_more")
+        CommunityGalleryView.values().forEach { view ->
+            val layout = watchThemeLayout(view)
+            required.forEach { id ->
+                assertTrue("$view should declare @+id/$id", layout.contains("@+id/$id\""))
+            }
+        }
+    }
+
+    private fun watchThemeLayout(view: CommunityGalleryView): String {
+        val name = if (view == CommunityGalleryView.LIST) "item_watch_theme"
+                else "item_watch_theme_${view.preferenceValue}"
+        return File(resourceDirectory(), "layout/$name.xml").readText()
+    }
+
     /**
      * One holder binds every view, and it reads these ids with non-null types, so a card layout
      * that dropped one would crash the gallery the moment that view was picked.

@@ -1,10 +1,14 @@
 package com.svartifoss.snfell.screenshots
 
+import android.graphics.Rect
 import android.os.SystemClock
+import android.view.View
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.preference.PreferenceManager
+import androidx.recyclerview.widget.RecyclerView
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.playback.ShuffleAction
 import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.notifications.Announcement
@@ -32,8 +36,8 @@ import org.junit.runner.RunWith
 
 /**
  * The real phone app on an emulator, `SvartifossApp` and all: the opening and main screen, the
- * theme library, Community themes in each of its four views (live catalogue from GitHub Pages),
- * the welcome screen with each of its photos, the quick guide, What's new, Settings search, Settings'
+ * theme library in each of its four views and a theme of it opened large, Community themes in each
+ * of its four views (live catalogue from GitHub Pages), the welcome screen with each of its photos, the quick guide, What's new, Settings search, Settings'
  * Data & support, the icon window, a menu action's window, the bell's window and Credits, in light and then dark, and the welcome screen once more with large
  * text on a narrow screen. Run by the emulator
  * workflow; pictures are pulled from [DeviceScreenshots.DIR].
@@ -57,7 +61,14 @@ class MobileDeviceScreenshotTest {
             shootActivity("main_opening$suffix", main, settleMs = 600)
             shootActivity("main$suffix", main, settleMs = 5_000)
 
-            shootActivity("themes$suffix", intentFor(WatchThemesActivity::class.java), settleMs = 4_000)
+            for (view in CommunityGalleryView.values()) {
+                PreferenceManager.getDefaultSharedPreferences(context).edit()
+                        .putString(CommunityGalleryView.WATCH_THEMES_PREFERENCE_KEY, view.preferenceValue)
+                        .commit()
+                shootActivity("themes_${view.preferenceValue}$suffix",
+                        intentFor(WatchThemesActivity::class.java), settleMs = 5_000)
+            }
+            shootLargeTheme(suffix)
             for (view in CommunityGalleryView.values()) {
                 PreferenceManager.getDefaultSharedPreferences(context).edit()
                         .putString(CommunityGalleryView.PREFERENCE_KEY, view.preferenceValue)
@@ -82,12 +93,71 @@ class MobileDeviceScreenshotTest {
         SystemClock.sleep(2_000)
         shootWelcome("_large", photos = 2)
         shootActivity("credits_large", intentFor(CreditsActivity::class.java))
+        shootActivity("themes_large", intentFor(WatchThemesActivity::class.java), settleMs = 5_000)
+        shootLargeTheme("_large")
         shell("wm density reset")
         shell("settings put system font_scale 1.0")
         shell("cmd uimode night no")
         // No check on DeviceScreenshots.failures: a first-run redirect is a picture worth having,
         // not a broken build. The `__failed` pictures show what was on screen instead.
         DeviceScreenshots.failures.forEach { android.util.Log.w("Screenshots", it) }
+    }
+
+    /** Watch themes by touch, in its first view: a tap opens a theme large, the quick panel and the
+     *  always-on screen of the same theme, and a swipe to the next one. */
+    private fun shootLargeTheme(suffix: String) {
+        val name = "theme_open$suffix"
+        try {
+            PreferenceManager.getDefaultSharedPreferences(context).edit()
+                    .putString(CommunityGalleryView.WATCH_THEMES_PREFERENCE_KEY,
+                            CommunityGalleryView.DEFAULT.preferenceValue)
+                    .commit()
+            ActivityScenario.launch<WatchThemesActivity>(intentFor(WatchThemesActivity::class.java)).use { scenario ->
+                SystemClock.sleep(4_000)
+                var card = Rect()
+                var screen = Rect()
+                scenario.onActivity { activity ->
+                    val list = activity.findViewById<RecyclerView>(R.id.theme_list)
+                    card = (0 until list.childCount).firstNotNullOf {
+                        list.getChildAt(it).findViewById<View>(R.id.theme_card)?.onScreen()
+                    }
+                    screen = activity.window.decorView.onScreen()
+                }
+                shell("input tap ${card.centerX()} ${card.centerY()}")
+                SystemClock.sleep(3_000)
+                DeviceScreenshots.capture(name)
+                for ((button, picture) in listOf(R.id.compare_surface_aod to "aod",
+                        R.id.compare_surface_quick_panel to "quick_panel",
+                        R.id.compare_surface_player to null)) {
+                    var at: Rect? = null
+                    scenario.onActivity { at = compareWindow(it)?.findViewById<View>(button)?.onScreen() }
+                    shell("input tap ${at!!.centerX()} ${at!!.centerY()}")
+                    SystemClock.sleep(1_500)
+                    picture?.let { DeviceScreenshots.capture("theme_open_$it$suffix") }
+                }
+                val y = screen.height() * 2 / 5
+                val right = screen.width() * 4 / 5
+                val left = screen.width() / 5
+                shell("input swipe $right $y $left $y 250")
+                SystemClock.sleep(2_000)
+                DeviceScreenshots.capture("theme_open_next$suffix")
+            }
+        } catch (e: Throwable) {
+            DeviceScreenshots.capture("${name}__failed")
+            DeviceScreenshots.failures += "$name: ${e.javaClass.simpleName}: ${e.message}"
+        }
+    }
+
+    /** The content of the large preview, which is a window of its own. */
+    private fun compareWindow(activity: WatchThemesActivity): View? {
+        val dialog = WatchThemesActivity::class.java.getDeclaredField("compare")
+                .apply { isAccessible = true }.get(activity) ?: return null
+        return dialog.javaClass.getDeclaredField("root").apply { isAccessible = true }.get(dialog) as View
+    }
+
+    private fun View.onScreen(): Rect {
+        val at = IntArray(2).also { getLocationOnScreen(it) }
+        return Rect(at[0], at[1], at[0] + width, at[1] + height)
     }
 
     /** Settings, Data & support, opened as a search result for its About rows, so the rows with
