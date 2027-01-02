@@ -33,11 +33,11 @@ summary: The purpose and current authority level of documentation already presen
 | `docs/wear-modernization-plan.md` | historical roadmap with many implemented phases: proxy media session, Tiles, complication, Compose screens/faces |
 | `docs/spotify-integration-assessment.md` | recorded closed assessment of direct Spotify integration under current quota/access terms |
 
-## Shelved store material
+## Store material
 
-`docs/play-console-*.md` and `fastlane/metadata/` were prepared for a Play Store attempt that was shelved. They are not current distribution or package-identity requirements. In particular, any proposal for a separate watch package conflicts with the live Data Layer identity invariant.
+`docs/play-console-*.md` holds the texts and answers of the Google Play listing, which is live, and `docs/play-publishing.md` says how a bundle gets there. `fastlane/metadata/` is from an earlier attempt. Neither sets package-identity requirements. In particular, any proposal for a separate watch package conflicts with the live Data Layer identity invariant.
 
-The F-Droid repository formerly under `docs/fdroid/` is retired. GitHub Releases is the active distribution channel.
+The F-Droid repository formerly under `docs/fdroid/` is retired. Google Play and GitHub Releases are the active channels.
 
 ## Infrastructure documentation
 

@@ -9,12 +9,13 @@ Requested from comments on r/WearOS, December 2026. What is done, what is not, a
 - Glass, playback and mini buttons: see below.
 - Like, watch half: `LikeStatus`, `LikeLook`, optimistic drawing that goes back, messages, a question before a blind press removes a like.
 
+- Like, phone half: while the player's words do not say whether the song is liked, the player's own picture goes along as `MusicState.likeButton` and the watch draws it (2027-01-02).
+- A card about the always-on screen in the phone's help.
+
 ## Not done
 
-1. **Like button picture.** `MusicState.likeButton` would let the watch show the player's own picture while the state is not known. The phone does not send it yet.
-2. **Gestures.** A card about the always-on screen in the phone guide.
-3. **Glass for the volume, the quick panel and the Up Next pill.** They still have their own styles only.
-4. **Checks.** Large font and 192 dp for the lesson, the help and the messages. Lit pixels after the change.
+1. **Glass for the volume, the quick panel and the Up Next pill.** They still have their own styles only. An idea, waiting for the owner.
+2. **Checks.** Large font and 192 dp for the lesson, the help and the messages. Lit pixels after the change.
 
 ## Glass
 

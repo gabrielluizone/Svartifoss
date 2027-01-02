@@ -81,6 +81,8 @@ Submitting a theme is a separate author journey requiring linked Google identity
 
 ## 8. Updating
 
+On Google Play, Play updates both apps. The rest is the GitHub build's own updater.
+
 1. The phone checks GitHub Releases at a throttled interval when update checks are enabled.
 2. Exact asset names identify `mobile-release.apk` and `wear-release.apk`.
 3. The phone validates and installs its own APK through `PackageInstaller`.

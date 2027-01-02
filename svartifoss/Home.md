@@ -85,7 +85,7 @@ Read [System architecture](02-architecture/system-architecture.md) for the full 
 | Property | Current source-tree value |
 | --- | --- |
 | Platforms | Android phone and Wear OS watch |
-| Distribution | Sideloaded APKs from GitHub Releases; built-in updater after initial install |
+| Distribution | Google Play (one paid listing for both devices) and free APKs on GitHub Releases, which update themselves |
 | Application ID | `com.svartifoss.snfell` on both APKs |
 | Phone SDK range | minimum 23, target 36 |
 | Watch SDK range | minimum 26, target 35; compiled against API 36.1 |

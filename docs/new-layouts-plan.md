@@ -1,15 +1,15 @@
 # New layouts plan
 
-> **Status: approved on 2026-12-26, all 20 layouts are in the app. Stage 7 is open.** The owner saw 20 drawings and approved all of them. This file says how they get into the app and in what order.
+> **Status: approved on 2026-12-26, all 20 layouts are in the app, and more were drawn on the same base since (`CLAUDE.md` has them). Open: battery and late frames on the real watch, and what of stage 7 waits for the release.** The owner saw 20 drawings and approved all of them. This file says how they get into the app and in what order.
 
 | Stage | What | Status |
 | --- | --- | --- |
-| 1 | The shared drawing base, and Basalt from end to end | done in a cloud session, seen on the Wear OS emulator. Pending: battery and late frames on the real watch, and the owner's look |
-| 2 | Satellite, Lunar, Stars, Kaleido | done in a cloud session, seen on the Wear OS emulator. Pending: the real watch, and the owner's look |
-| 3 | Movement, Cassette, Acoustic, Tuner | drawn and wired in a cloud session, equal to the drawings in every state. Pending: a look on the Wear OS emulator, their own tests (`SceneFacesTest` covers them), the real watch, and the owner's look |
-| 4 | Transit, Wheel, Bento | done, compared with the drawings in every state in the phone app, and seen in the watch app with a song playing, both on the emulator. Pending: the real watch, and the owner's look |
-| 5 | Text as picture, first half: Swell, Side A, Countdown, Ticket | done, compared with the drawings in every state and in six languages in the phone app, and seen in the watch app with a song playing, both on the emulator. Pending: the real watch, and the owner's look |
-| 6 | Text as picture, second half: Cutout, Encore, Departures, 8-bit | done, compared with the drawings in every state and in six languages in the phone app, and seen in the watch app with a song playing and with a message, both on the emulator. Pending: the real watch, and the owner's look |
+| 1 | The shared drawing base, and Basalt from end to end | done in a cloud session, seen on the Wear OS emulator. Pending: battery and late frames on the real watch |
+| 2 | Satellite, Lunar, Stars, Kaleido | done in a cloud session, seen on the Wear OS emulator. Pending: the real watch |
+| 3 | Movement, Cassette, Acoustic, Tuner | done, equal to the drawings in every state (`SceneFacesTest`). Pending: the real watch |
+| 4 | Transit, Wheel, Bento | done, compared with the drawings in every state in the phone app, and seen in the watch app with a song playing, both on the emulator. Pending: the real watch |
+| 5 | Text as picture, first half: Swell, Side A, Countdown, Ticket | done, compared with the drawings in every state and in six languages in the phone app, and seen in the watch app with a song playing, both on the emulator. Pending: the real watch |
+| 6 | Text as picture, second half: Cutout, Encore, Departures, 8-bit | done, compared with the drawings in every state and in six languages in the phone app, and seen in the watch app with a song playing and with a message, both on the emulator. Pending: the real watch |
 | 7 | Community gallery, order in the pickers, documentation, battery and memory of all 20 | the profile script and `CLAUDE.md` are done. The new layouts come first in every list. The gallery and the public counts wait for the release of 5.0, battery for the real watch |
 
 ## 0. How to use this document

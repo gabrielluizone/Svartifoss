@@ -8,11 +8,9 @@ Written on 2026-12-28 to start a new session that implements [shared-layout-piec
 
 ## Where things stand
 
-`master` is at `d9ab8f2e`, pushed to GitHub. Both apps were installed on the Pixel 3 and the TicWatch Pro 5 with that work. 3,131 JVM tests and 61 publisher tests passed, as reported by the session that made the last two commits.
+Stage 1 and the first half of stage 2 are in the app. Stage 3 waits for the owner's choice from a numbered image, and the rest has not been started (2027-01-02).
 
-Already shared: the "8-bit" artwork filter (`CoverPixels`), picture treatments in one place (`CoverTreatment`, including blur and repaint of a paused song), cover outlines (`CoverShape`, `CoverShapePaths`), panel, queue and seek skins (`common/.../panel/`), glass (`common/.../glass/`), the background stack (`BackgroundLayerStack`) and `SceneClock`. Bento's tiles are now a translucent veil, so a chosen background shows behind them.
-
-Not yet seen by the owner on a device, so ask before building on top of them: the line that says how to cancel an edge seek, the ring no longer flashing on cancel, the Acoustic rosette lighting diamond, upper triangle, lower triangle, the translucent Bento tiles and a filter change reaching the watch during a song.
+Already shared: the "8-bit" artwork filter (`CoverPixels`), picture treatments in one place (`CoverTreatment`, including blur and repaint of a paused song), cover outlines (`CoverShape`, `CoverShapePaths`), Cookie's lobes and Lunar's phase (`Lobes`, `MoonPhase`), a cover shape for every layout (`CoverCut`), the rosette and barcode meters, panel, queue and seek skins (`common/.../panel/`), glass (`common/.../glass/`), the background stack (`BackgroundLayerStack`) and `SceneClock`. Bento's tiles are a translucent veil, so a chosen background shows behind them.
 
 ## Order of work
 

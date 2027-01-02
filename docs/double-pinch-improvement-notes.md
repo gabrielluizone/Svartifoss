@@ -1,6 +1,8 @@
-# Double pinch: improvement work in progress (handoff notes)
+# Double pinch: how the second version was found
 
-Written 2026-11-14 at the end of an investigation session, for the next session to continue. **No project source file was changed in that session.** The only new files are this document and the simulation scripts in `scripts/pinch-sim/` (untracked, uncommitted). Read `docs/ticwatch-double-pinch.md` and the *One-handed hand gesture* part of `CLAUDE.md` first; this file only adds what was learned and decided since.
+> **Status: built on 2026-12-22** (roadmap E2), with the owner's decisions: it listens on any watch screen, listening with the screen off is an option, and the calibrated detector may take 150 to 350 ms to confirm. How it works today is in [ticwatch-double-pinch.md](ticwatch-double-pinch.md) and in `CLAUDE.md`. This file stays for what only it has: what was measured on the watch, why the first version failed, and the simulation the new detector came from.
+
+Written 2026-11-14 at the end of an investigation session.
 
 ## The request
 
@@ -26,7 +28,7 @@ The owner (in Portuguese): the "pinça dupla" feature must be improved as far as
 4. **Coverage:** nothing outside the player. Not the queue, menu or lyrics screens, and not the watch face while music plays.
 5. **The calibrated ("experimental") detector is structurally weak.** Its high-pass has a 0.12 s time constant (1.33 Hz), so ordinary arm movement passes almost whole and the only defence is a hard veto on instantaneous gyro magnitude at 0.15 to 0.3 rad/s, which also vetoes real pinches made with a wrist that is not rigid. The fitter picks the most conservative threshold that recognises the most attempts, which sits just under the calibration pinches, and everyday pinches are weaker. There is no isolation rule, so a rhythmic train of impulses pairs up.
 
-## Design decided (not built yet)
+## The design, as it was decided
 
 1. **One process-scoped gesture centre on the watch** replacing the per-activity controller. It owns the subscriptions, and separates *arming* (sensor registered) from *dispatch* (an action runs). Fed by activity lifecycle, display state, `WatchMusicService` alive, preferences and the button configs.
 2. **A scope setting**, new synced key `wear_pinch_scope` (global, in `EXPORTABLE`, not scoped): `player` (today), `screen` (whenever the watch screen is on while the session service is alive, including the watch face) and `always` (screen off too, using the wake-up sensor `0x926` and a short wakelock around the send). Proposed default `screen`; that changes behaviour for existing users and is the owner's call. An internal `app` level (any Svartifoss screen) is the cap for the IMU detector, because outside our own activities there is no `onUserInteraction`, so a screen tap cannot be told from a pinch.
@@ -68,18 +70,3 @@ Last benchmark (6 simulated wrists per strength, calibration done holding the wr
 Weak pinches (0.6x) fail calibration in every variant: at 52 Hz they do not rise above tremor and sensor noise. Recall while walking or shifting the arm is zero **on purpose**: an earlier variant without the sway veto reached 0.3 to 0.5 there but fired 1.5 to 6 times a minute while walking. In an earlier run with a gentler mix and calibration done with the arm rigid, the shipping detector calibrated for 6 of 16 wrists and then recognised about 0.6 of pairs with the arm still and none in any other posture.
 
 Variants that were tried and dropped: plain threshold crossings without the envelope (ringing read as a train); an isolation floor of half the trigger (resting noise broke it, recall under 0.5); a background factor of 3.0 (too high once the envelope is smoothed); magnitude only, without the direction (`f4`, clearly worse on medium pinches).
-
-## Next steps, in order
-
-1. Port `f3` to `common/.../ExperimentalPinch.kt` with a deterministic Kotlin generator in the tests; label those tests as simulation, never as accuracy.
-2. Build the gesture centre, the scope policy and the event merger as pure functions with JVM tests, then wire `MainActivity`, `WatchMusicService`, `SvartifossWatchApp` and `PinchCalibrationActivity`.
-3. Rewrite `MobvoiPinchEventFilter.acceptLive` around the event timestamp and extend `MobvoiPinchEventFilterTest`.
-4. Phone: mode and scope in `PinchSettingsDialog`, the new key in `MiscPreferences.EXPORTABLE`, the hint strings, 44 locales on each side.
-5. Update `docs/ticwatch-double-pinch.md`, the `CLAUDE.md` section and `CHANGELOG.md` in the same change.
-6. **The wrist test is the only real validation.** Ask before installing on his devices. Then, with the watch on his wrist: read the file log for `Mobvoi double pinch received` against what he did, measure the cold start (pinch right after raising the wrist, with and without keep-warm), and record one raw calibration session to re-tune the constants above against real data. A debug-only dump of the raw capture to `cacheDir` would allow that.
-
-## Open decisions for the owner
-
-- Default scope: `screen` (proposed) or keep `player`.
-- Whether the sensor may stay registered with the screen off outside the `always` scope (removes the cold start; hub power cost unknown).
-- Whether the roughly 150 to 350 ms confirmation delay of the calibrated detector is acceptable.

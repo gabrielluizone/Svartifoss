@@ -52,9 +52,9 @@ The optional author photo is selected through the system photo picker, decoded a
 
 ## Distribution
 
-Svartifoss is currently **sideload-only**. GitHub Releases is the single distribution channel; the old self-hosted F-Droid repository is retired, and Play Console documents in `docs/` are drafts from a shelved attempt.
+Svartifoss has two channels, built from one codebase as the `play` and `github` flavors. **Google Play** has one paid listing that installs the phone app and the watch app and keeps both updated; that build carries no updater of its own. **GitHub Releases** has free APKs. The old self-hosted F-Droid repository is retired.
 
-Initial installation is manual. Later releases can be installed with the built-in updater. Release assets must retain their exact names, and both APKs must remain signed with the same long-lived certificate.
+On GitHub the first installation is manual, and later releases can be installed with the built-in updater. Release assets must retain their exact names, and both APKs must remain signed with the same long-lived certificate.
 
 > [!warning] Signing is part of connectivity
 > A mismatched certificate is not only an update problem. The Wearable Data Layer routes between matching package identities signed as one application family; the phone and watch can silently stop seeing each other if identity or signing diverges.

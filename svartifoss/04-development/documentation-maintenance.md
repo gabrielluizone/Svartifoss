@@ -30,7 +30,7 @@ Documentation is part of Svartifoss's product and compatibility surface. The rep
 
 - Preserve design records as explanations of decisions.
 - Add clear status/amendment blocks rather than rewriting history into a fictional original plan.
-- Do not cite `docs/play-console-*.md` or `fastlane/` as current distribution.
+- `docs/play-console-*.md` are the texts and answers given to the Play Console. Check them against the app before a release; they are not generated from it.
 - Check current code before repeating counts, quotas, defaults, versions, or feature availability.
 
 ## Maintaining this vault

@@ -5,8 +5,11 @@ design, navigation, system integration, and native platform surfaces (Tiles,
 Complications, system media) — without discarding recent work or breaking the
 app's carefully-tuned input model.
 
-> Status: planning. Nothing here is built yet. Each phase is independently
-> shippable.
+> Status (2027-01-02): phases 0 to 2 are in the app, with the watch on target SDK
+> 35: the media session, the Tiles, the complications and the ambient observer.
+> New screens are written in Compose, and the player itself stays on views
+> (phase 3, a decision of the owner). Section 1 describes the app before all of
+> this. Target 36 waits for a Wear OS 6 watch (roadmap E3).
 >
 > **Decisions confirmed (2026-06-23):** target SDK **34**; Compose UI rewrite
 > (Phase 3) is an **optional long-term goal, deferred** — the priority is

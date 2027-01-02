@@ -1,6 +1,6 @@
 # Svartifoss 5 roadmap
 
-Written on 2026-12-22 from a read-only review of 4.4.4 (`455d6bcb`). This file holds what the review found, what the owner decided and what is done, so that none of it depends on a chat. Update the *Status* column in the same commit as the work.
+Written on 2026-12-22 from a read-only review of 4.4.4 (`455d6bcb`). This file holds what the review found, what the owner decided and what is done, so that none of it depends on a chat. Update the *Status* column in the same commit as the work. What is still open, here and in every other document, is listed once in [pendencias-2027-01.md](pendencias-2027-01.md).
 
 The goal of 5.0 is optimization and delivery to the person who installs the app: it works in the first minutes, it costs less battery, and it takes less space. Release is planned for 2027.
 
@@ -92,7 +92,7 @@ Order is by what the person installing the app gains, then by risk.
 
 ### G. New features
 
-Chosen by the owner on 2026-12-22. The theme is a watch that knows what is playing and what its wearer is doing. Not in 5.0 unless time is left: marking a moment, a weekly summary, and choosing the audio output on the watch.
+Chosen by the owner on 2026-12-22. The theme is a watch that knows what is playing and what its wearer is doing. Not in 5.0 unless time is left: marking a moment and a weekly summary.
 
 | # | Work | Status |
 | --- | --- | --- |
@@ -103,7 +103,7 @@ Chosen by the owner on 2026-12-22. The theme is a watch that knows what is playi
 | G5 | Pause when the watch comes off the wrist, and stop listening for gestures while it is off (`Wrist.kt` on the watch) | done; the gestures were seen to stop on a TicWatch Pro 5 with a simulated sensor (2026-12-23), the pause on a real wrist was not |
 | G6 | The sleep timer lowers the volume before it pauses, then an option to pause on falling asleep | both halves done (`music/SleepFade.kt`, `watch/input/FallingAsleep.kt`, off by default); neither the whole fade nor a night of sleep tried on a device |
 | G7 | Hold a button to move through the track (`HoldSeek.kt` on the watch) | done, seen on a TicWatch Pro 5 and a Pixel 3 (2026-12-23) |
-| G8 | Change the phone's audio output from the watch, Android 15 and newer | built and tested on an Android 15 emulator (2026-12-24) with a stand-in player; not tried on a phone or a watch |
+| G8 | Choose the phone's audio output on the watch (`music/PhoneAudioOutputs.kt`, `ConnectedAudioOutputs.kt`) | done (2027-01-02): a list on the watch on every phone, in the look of Android's own selector, with Pair new device at its end. On Android 15 with the access a pick moves the sound; elsewhere it opens the switcher on the phone. The Android 15 half was tried on an emulator with a stand-in player; the rest was not tried on a device |
 | G9 | One set of controls for playing and stopped (`SharedControls.kt`), and picking a player starts it | written and unit tested (2026-12-24), not seen on a device |
 
 ### H. The owner's corrections (2026-12-24 and 25)
@@ -128,9 +128,9 @@ First checked on an Android 15 emulator. Phone checks began with GitHub debug `8
 
 | # | Work | Status |
 | --- | --- | --- |
-| I1 | The shared drawing base, and Basalt | done and seen on the Wear OS emulator. Pending: the real watch |
-| I2 | The other 19, in five stages | stages 2 and 3 are in the app: Satellite, Lunar, Stars, Kaleido, Movement, Cassette, Acoustic and Tuner. Pending: the real watch, and the other 11 |
-| I3 | Community gallery, order in the pickers, documentation, battery and memory of all 20 | open |
+| I1 | The shared drawing base, and Basalt | done. Pending: battery and late frames on the real watch |
+| I2 | The other 19, in five stages | all in the app. More layouts were drawn on the same base after them (ten first, then one for each kind of music). Pending: battery and late frames on the real watch |
+| I3 | Community gallery, order in the pickers, documentation, battery and memory of all of them | order, documentation and memory done. The gallery and the public counts wait for the release, battery for the real watch |
 
 ### F. Before the launch
 
@@ -235,7 +235,7 @@ Android lets an app move another app's sound since API 35, with `MediaRouter2.ge
 1. `CompanionDeviceManager.associate` with `DEVICE_PROFILE_WATCH` ([profile](https://developer.android.com/reference/android/companion/AssociationRequest#DEVICE_PROFILE_WATCH)). The person picks their watch in a system dialog. The dialog describes everything a watch profile may be given (calendar, phone, SMS, contacts), although the role only grants what the app declares in its manifest, and this app declares none of those.
 2. The *Change media output* special access, which belongs to that role from API 35 ([roles.xml](https://android.googlesource.com/platform/packages/modules/Permission/+/refs/heads/main/PermissionController/res/xml/roles.xml)).
 
-Built that way (`PhoneAudioOutputs.kt`, `WatchAudioAccess.kt`): the list travels to the watch and a pick travels back. Older phones, and phones without the access, keep opening the switcher on the phone.
+Built that way (`PhoneAudioOutputs.kt`, `CompanionLink.kt`): the list travels to the watch and a pick travels back. Since 2027-01-02 older phones, and phones without the access, send a list too, of what is connected (`ConnectedAudioOutputs.kt`), and there a pick opens the switcher on the phone.
 
 What the emulator showed on 2026-12-24, with the app itself and a stand-in player that offers one network speaker: linking the watch turns the access on at once, with nothing to switch on by hand. With the phone asleep, the list had the phone and the speaker, the sound moved to the speaker and back, and a pick that no longer exists was reported as failed. Three things the platform does that are easy to miss:
 
@@ -245,15 +245,11 @@ What the emulator showed on 2026-12-24, with the app itself and a stand-in playe
 
 Not known yet: the window with a watch that is really paired (the emulator has none, so only the window itself was seen), the list on a watch, whether every player offers its routes to a proxy router, Bluetooth outputs, and how Play reviews an app that asks for the watch profile.
 
-## Where the work stopped on 2026-12-25
+## Known and left as it is
 
-- **Next** — Check the system splash on a phone running Android 12 or newer. In system dark mode Android starts on black before it can read the app settings. Check the handoff from the system icon to the filled note with a custom accent.
-- **Pixel 3 launch.** Android 10 keeps the launcher visible until the app can read True Black. In the latest GitHub debug cold start, the first frame appeared at 1.90 s with a black background. The Watch tab appeared around 3.9 s after launch. Laying out the page while the strokes move reduced the longest gap between recorded frames during tracing from 544 ms to 99 ms across two cold starts. The main thread still spends about a second building the page. Measure a release build separately.
-- **Dark theme.** On the Pixel 3, switching from Clearly White to Just Black with True Black on showed Settings within a few seconds. The Android 15 emulator stayed black for nine seconds when its system theme changed under memory pressure. That case remains open.
-- **Still to check in H.** Try the automatic appearance update prompt, the fade behind the three navigation buttons over a list, and wallpaper colours in dark mode with and without True Black.
-- **Other device checks left.** Dismiss a notice by dragging it, start a player with Switch player, try one set of controls, finish setup with a connected watch, and check the sleep timer's fade, pausing on falling asleep, the first-run tips and audio output.
+- **Pixel 3 launch.** Android 10 keeps the launcher visible until the app can read True Black. In a GitHub debug cold start on 2026-12-25, the first frame appeared at 1.90 s with a black background, and the Watch tab around 3.9 s after launch. The main thread spends about a second building the page. A release build was not measured.
+- **Dark theme.** The Android 15 emulator stayed black for nine seconds when its system theme changed under memory pressure. Not seen on a phone.
 - **Trade-offs of the 4.4.4 watch fixes to look at again:** Chat and the always-on screen ignore the system's font size, and below 225 dp the Tiles lost their heading and the media Tile its caption.
-- **App text** is written in English only until F1.
 - **Building in a fresh clone** needs `mobile/google-services.json`, which is not in the repository. With `.github/ci/google-services.placeholder.json` in its place the unit tests run, but the APK must not be used.
 
 ## Looked at and left out

@@ -89,7 +89,7 @@ The static public community catalogue is not served from Firestore.
 
 ## GitHub
 
-- GitHub Releases is the APK distribution and update source.
+- GitHub Releases is the source of the free APKs and of their updates. Google Play distributes the other build.
 - GitHub Pages serves the landing page, privacy policy, moderator page shell, and static theme catalogue.
 - GitHub Actions runs the trusted theme publisher on a schedule or manual dispatch.
 

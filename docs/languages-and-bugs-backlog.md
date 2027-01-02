@@ -1,6 +1,6 @@
 # Languages and bugs backlog
 
-Snapshot taken on 2026-12-24 from Play Console and the Firebase Console, to be worked through later. Shares are percentages of active users. Re-check the consoles before acting, because an item may have been fixed since.
+Snapshot taken on 2026-12-24 from Play Console and the Firebase Console, to be worked through later. Updated on 2027-01-02 for the two rare freezes and the strings. Shares are percentages of active users. Re-check the consoles before acting, because an item may have been fixed since.
 
 | Source | Period | Covers |
 | --- | --- | --- |
@@ -42,13 +42,9 @@ As decided for 5.0, new text is written only in `values/` (English) and translat
 
 ### Strings that exist only in English
 
-About 128 entries on the phone and 25 on the watch.
+On 2027-01-02: about 430 on the phone, 70 on the watch and 50 in `common`, in most languages. Brazilian Portuguese is ahead: about 200 on the phone are left there. `lintVital` names each one (`MissingTranslation`). 66 texts that no screen showed left every language that day, so none of them has to be translated.
 
-- Phone: setup check (`setup_*`), music apps check (`music_apps_*`), track buttons (`track_buttons_*`, `setting_track_buttons*`), shared controls, the switch that lets the music app decide (`player_controls_*`), hand gestures (`pinch_*`, `arm_*`), pause off wrist and asleep (`setting_pause_*`), watch audio output (`setting_watch_audio_output*`), unfinished items (`unfinished_*`), saved shortcuts (`shortcut_*`), True Black (`setting_true_black*`), colors from the wallpaper (`setting_system_colors*`), the look now and after a reset (`face_update_*`, `look_change_*`, `reset_appearance_nothing`), and a few new entries in the guide, Home (`home_element_*`) and online lookups.
-- Watch: first-run hints (`hint_*`), pinch calibration test (`pinch_cal_*`), the open players and audio output menus.
-- Both: the names of the new layouts (`scene_*`), once in `common`.
-
-Arrays whose items are all `@string/` references need no translation of their own.
+The names of the new layouts (`scene_*`) are in `common`, once for both apps. Arrays whose items are all `@string/` references need no translation of their own.
 
 ### Reworded English strings with outdated translations
 

@@ -1,83 +1,92 @@
-# O que falta fazer (sessão de 01/01/2027)
+# O que falta fazer
 
-Passagem de trabalho para a próxima IA. Tudo o que está descrito aqui está na `master`. Leia antes o `CLAUDE.md`, que traz as regras do projeto. As listas no estilo Material 3 Expressive são outra frente, com documento próprio: [listas-expressive.md](listas-expressive.md).
+Lista única do que está em aberto para a 5.0, atualizada em 02/01/2027. Junta o que estava espalhado em outros documentos (o [roteiro da 5.0](svartifoss-5-roadmap.md), o plano das listas Expressive, os planos dos layouts novos, do vidro e da pinça dupla). Tudo o que está escrito aqui como pronto está na `master`. Leia antes o `CLAUDE.md`, que traz as regras do projeto.
 
-## Comece por aqui
-
-**Tudo compila e as suítes passam.** O fluxo **Tests** do GitHub compila os três módulos e roda os testes de `common`, `wear` e `mobile`. Na primeira compilação apareceram um erro em `WatchPreviewView.kt` e um teste de `ScrollBarShapeTest` que falhava; os dois estão corrigidos. O que falta é ver nos aparelhos o que a seção 2 lista. As telas que dá para abrir sem aparelho saem como imagens no fluxo **Screenshots** (branch `screenshots`).
+**Os testes passam.** O fluxo **Tests** do GitHub compila os três módulos e roda os testes de `common`, `wear` e `mobile`. O fluxo **Screenshots** faz imagens das telas que dá para abrir sem aparelho (branch `screenshots`).
 
 Para compilar no notebook: uma compilação por vez, com as outras sessões e compilações fechadas. São 15 GB de memória, e duas compilações juntas derrubam a máquina.
 
-## O que já foi feito
+## 1. Esperando uma escolha do Snafell
 
-**O que o Codex tinha deixado pela metade**, terminado e enviado:
+Nada aqui começa sem a resposta dele.
 
-- menos memória no telefone e no relógio;
-- volume pela coroa nos passos reais do telefone ou do fone, com resposta na hora (`VolumeLevels`, `VolumeHold`), conferido nos dois aparelhos;
-- cores que mudam junto com a capa;
-- opção de sair do app só pela borda esquerda;
-- tela de créditos com imagens alinhadas e a cor de destaque do app;
-- músicas de um atalho com as pílulas e a profundidade da fila;
-- imagens do painel rápido no formato de capa do tema.
+- **Cabeçalho de Watch themes, Notifications e da busca dos Ajustes**, encontrado na revisão de 01/01.
+- **Deslocar a imagem do always-on contra marcas na tela.** O sistema já faz isso nos relógios que precisam, e o Google pede que os apps não façam. O app ainda desloca a sua.
+- **Material dos blocos do Bento** (cinza liso, translúcido, vidro ou fundo desfocado), etapa 3 de [shared-pieces-handoff.md](shared-pieces-handoff.md). Primeiro uma imagem com as opções numeradas.
+- **Opções que a prévia não consegue mostrar**, em [preview-honesty](preview-honesty/README.md): esconder, explicar ou deixar como estão. A principal: Show Up Next pill não faz nada enquanto os mini botões aparecem.
 
-**Pedidos novos**, escritos mas ainda não vistos em nenhum aparelho:
+## 2. Conferir nos aparelhos
 
-- **Botão escuro quando selecionado**, no painel rápido do Expressive e dos outros estilos claros (`RowSurface.active` e `RowSurface.chosen`).
-- **Curtida que aparecia como não apertada.** A notificação do YouTube Music diz "Like" mesmo numa música curtida, enquanto a sessão diz "Undo like". Agora basta um dos dois dizer que está curtida (`likedByWording`).
-- **Cor dos ícones**, com uma variante para fundo escuro e outra para fundo claro (`common/IconInk`, `PhoneAction.iconInk`, campos `iconColor` e `iconColorAdapts` em `actions.proto`).
-- **Janela nova de ícones** em tela cheia (`IconPickerWindow`): prévia em fundo escuro e claro, cores, ícones em grupos, os ícones que os apps usam nas notificações primeiro, e "Restaurar padrão".
-- **Janela nova das ações de Menu on watch**, no estilo de Saved shortcuts (`ActionEditorActivity`).
+Passou nos testes e, quando dava, foi olhado em imagem, mas ninguém viu em um aparelho.
 
-## O que falta
+**Saída de áudio**
 
-### 1. Tela de saída de áudio (pedido ainda não começado)
+- [ ] no Pixel 3 (Android 10): Audio output abre a lista no relógio, com a saída em uso marcada, e escolher outra abre o seletor do celular;
+- [ ] com um fone Bluetooth conectado: o nome e o ícone certos;
+- [ ] Pair new device abre o Bluetooth no celular;
+- [ ] num Android 15 com o acesso ligado: escolher já muda o som, sem tocar no celular.
 
-O pedido veio com uma imagem do Google como modelo, "Select audio output":
+**Celular bloqueado** (Android 12 ou mais novo)
 
-- título centralizado em duas linhas, sem o disco com ícone que as outras listas têm;
-- a saída em uso como uma pílula escura na cor do tema (`RowSurface.chosen`), com ícone, nome e "Current" embaixo;
-- as outras como as pílulas da fila, cada uma com o ícone do seu tipo (telefone, fone, fone sem fio, caixa de som, TV, relógio, carro), tirados de `icons/`;
-- por último, uma pílula só com contorno, "+ Pair new device".
+- [ ] Ajustes → Apps → Commands with the phone locked mostra o relógio pareado, liga e desliga;
+- [ ] com ele ligado e o celular parado e bloqueado por um bom tempo, uma ação do menu do relógio funciona.
 
-Onde mexer:
+**Relógio**
 
-- Telefone: `PhoneAudioOutputs` e `MusicService.answerAudioOutputs`/`onAudioOutputSelected`. A saída em uso pode ir em `CustomList.activeEntryId`.
-- Relógio: `MenuScreen` (`MenuHeading`, `CustomEntryRow`), `MenuListLayout`, `MenuActivity`. A linha "Pair new device" precisa de um índice para o botão físico, como `MenuListLayout.helpIndex`.
-- Use a linha marcada do tema (`WindowTheme.markedRow`) nos temas que têm desenho próprio, e a pílula escura nos estilos lisos.
-
-Um cuidado: hoje a lista só existe no Android 15 com o papel de app de relógio. O Pixel 3 de teste tem Android 10, e nele o relógio só abre a tela do telefone. Para a lista aparecer ali também:
-
-- o telefone lista o que está conectado com `AudioManager.getDevices` e descobre a saída em uso com `MediaRouter.getSelectedRoute`;
-- a escolha abre o seletor do telefone, porque o Android 10 não deixa um app mudar a saída de outro;
-- isso precisa de um campo novo em `MusicState` e em `MusicStateDedupe`, para que versões antigas do app continuem como estão;
-- "Pair new device" abre as configurações de Bluetooth por `AudioOutputSwitcherActivity`.
-
-### 2. Conferir nos aparelhos
-
-Nada desta lista foi visto em uma tela ainda:
-
+- [ ] o ícone de curtir do próprio player, num app que não diz se a música está curtida;
+- [ ] curtida certa em uma música já curtida no YouTube Music;
+- [ ] pinça dupla, gesto de braço e pausa ao tirar do pulso, agora que os sensores ligam fora da tela principal (`SensorCalls`);
 - [ ] sair só pela borda esquerda;
 - [ ] transição das cores ao trocar de música;
-- [ ] tela de créditos;
 - [ ] tela de um atalho (playlist): pílulas, botões e profundidade;
 - [ ] imagens do painel rápido com capa quadrada, redonda e outras formas;
-- [ ] prévia do Expressive no telefone;
-- [ ] janela das ações de Menu on watch;
-- [ ] janela de ícones: a grade não pode mudar de colunas, e "Restaurar padrão" tem de trazer o ícone original de volta;
-- [ ] cores dos ícones em temas claros e escuros, no telefone e no relógio;
 - [ ] botões selecionados escuros no painel rápido;
-- [ ] curtida certa em uma música já curtida no YouTube Music.
+- [ ] os layouts novos: bateria e fluidez (`FrameTimes`, na versão de depuração);
+- [ ] o volume baixando antes do timer, e a pausa ao dormir.
 
-### 3. Acabamentos
+**Listas Material 3 Expressive** (Ajustes → Behavior → Lists on the watch, desligadas de fábrica), em movimento:
 
-- Feito: as cores em Playback icons, as notas no `CLAUDE.md` e as três suítes no código final.
-- Os textos novos estão em inglês e em português do Brasil, menos os nomes das cores dos ícones (`icon_color_red` e as outras quatro), só em inglês. As outras línguas ficam para a passada única antes da 5.0.
+- [ ] o fim de uma fila com mais de 20 músicas: a seta, o botão crescendo e as barras enquanto carrega;
+- [ ] o relógio na pílula no meio da lista, sobre fundos claros e escuros;
+- [ ] o menu, com a confirmação pelo botão da coroa;
+- [ ] a barra no painel rápido e nas letras;
+- [ ] no celular, a prévia em cima das chaves.
 
-### 4. Limpeza nos aparelhos de teste
+**Celular**
+
+- [ ] tela de créditos;
+- [ ] janela das ações de Menu on watch;
+- [ ] janela de ícones: a grade não pode mudar de colunas, e Restaurar padrão tem de trazer o ícone original de volta;
+- [ ] cores dos ícones em temas claros e escuros, no celular e no relógio;
+- [ ] a abertura em um Android 12 ou mais novo, do ícone do sistema até a nota, com uma cor de destaque própria;
+- [ ] as cores do papel de parede no tema escuro, com e sem True Black;
+- [ ] a verificação da instalação até o fim, com o relógio conectado;
+- [ ] um aviso do Firebase, com uma campanha de verdade.
+
+## 3. Antes de publicar a 5.0
+
+- **Traduções.** Uma passada só, nos 44 idiomas, quando tudo estiver pronto. Até lá os textos novos entram só em inglês. A lista do que mudou sai do comando no [roteiro](svartifoss-5-roadmap.md#rules-while-50-is-in-progress).
+- **Política de privacidade e formulários da Play**, com o que a 5.0 passou a pedir: item F3 do roteiro.
+- **Revisão da Play para o relógio**, em telas de 192 dp e 227 dp: item F2.
+- **Galeria da comunidade**: os layouts novos e as contagens públicas esperam a versão sair.
+- **Só com um relógio com Wear OS 6**: mirar na API 36 (item E3), que muda o always-on de todas as telas.
+- **Baseline Profile**: gravar de novo com o código final ([baseline-profile.md](baseline-profile.md)).
+
+## 4. Ideias para depois
+
+Nenhuma está começada, e todas dependem de o Snafell querer.
+
+- **Listas**: botões redondos que mudam de forma quando pressionados; linhas que deslizam para a esquerda e mostram a ação do toque longo; as telas novas de confirmação, como "Continue no celular"; o botão da borda também em See songs.
+- **Vidro** no volume, no painel rápido e na pílula Up Next ([aod-gestures-like-glass.md](aod-gestures-like-glass.md)).
+- **Peças que se encaixam**: mais medidores, superfícies, textos e movimentos de um layout em qualquer outro ([shared-layout-pieces.md](shared-layout-pieces.md), etapas 2 a 4).
+- **Tocar na prévia para editar** aquela parte ([watch-tab-redesign-plan.md](watch-tab-redesign-plan.md), fase 5).
+- **Apps de música** ([streaming-app-interop.md](streaming-app-interop.md)): pedir ao Spotify e ao Amazon Music que aceitem o Svartifoss (6.2), tocar as curtidas do SoundCloud pela biblioteca dele (6.3), buscar com o celular bloqueado (6.6), trocar os logotipos que vão no app por símbolos neutros (6.8).
+- **Imagens das outras telas** nos temas da comunidade ([theme-screenshots-plan.md](theme-screenshots-plan.md)).
+
+## 5. Limpeza nos aparelhos de teste
 
 - Pixel: desinstalar o player de teste `perf.svartifoss.fixture`.
 - Relógio: apagar `/data/local/tmp/svt-crown-turn.jar`.
-- Os dois estão com compilações de depuração da variante `play`, com a correção do volume e sem os pedidos novos. Instalar a versão mais recente quando compilar.
 
 ## Medidas de memória, antes e depois
 

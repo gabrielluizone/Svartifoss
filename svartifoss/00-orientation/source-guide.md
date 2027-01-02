@@ -18,7 +18,7 @@ Svartifoss has unusually rich repository guidance, but not every document descri
 2. **`CLAUDE.md`** records architectural invariants and the reasons behind many non-obvious implementations.
 3. **Maintained public documents**—`README.md`, `CHANGELOG.md`, `docs/index.html`, and the privacy policy—describe releases and public commitments.
 4. **Design records** explain why a feature took its current shape, even when their filenames still say “plan.”
-5. **Draft store material and archived files** are historical context, not current distribution policy.
+5. **Archived files** are historical context. The Play Console texts in `docs/` are working material, checked by hand before each release.
 
 When two sources disagree, first ask whether one describes a release and the other the current working tree. The current checkout may be ahead of the latest released APK.
 
@@ -44,8 +44,9 @@ The more detailed [Source-of-truth matrix](../05-reference/source-of-truth-matri
 - `docs/online-themes-plan.md` is a design record for a feature that shipped, not an unimplemented proposal. Theme updates remain unbuilt.
 - `docs/theme-screenshots-plan.md` amends the earlier community-theme preview decision and describes the shipped author-photo path.
 - `docs/wear-modernization-plan.md` began as a roadmap; the media-session mirror, Tiles, complication, and Compose screens it proposes now exist.
-- `docs/play-console-*.md` files are retained drafts from a shelved store attempt.
-- `fastlane/` contains store-listing metadata for a possible future attempt; it is not evidence that Svartifoss is currently on the Play Store.
+- `docs/play-console-*.md` and `docs/play-publishing.md` belong to the Google Play listing, which is live.
+- `fastlane/` contains store-listing metadata from an earlier attempt.
+- `docs/pendencias-2027-01.md` (Portuguese) is the one list of what is still open.
 - The retired `docs/fdroid/` repository must not be treated as a current channel.
 
 ## Public-writing rule

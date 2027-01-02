@@ -69,7 +69,7 @@ The watch reports its version through optional `WatchInfo` fields so the phone c
 
 ## Distribution truth
 
-GitHub Releases is the current channel. The F-Droid repository is retired; Play Console and Fastlane content is retained planning material. Publishing a release is the moment existing clients can discover it, so asset/signing mistakes are immediately user-visible.
+Releases go to Google Play (`docs/play-publishing.md`) and to GitHub Releases, whose built-in updater only the `github` flavor has. The F-Droid repository is retired. Publishing a release is the moment existing clients can discover it, so asset/signing mistakes are immediately user-visible.
 
 ## Related notes
 

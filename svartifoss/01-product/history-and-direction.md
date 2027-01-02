@@ -38,7 +38,7 @@ New watch UI should generally prefer Compose, but a wholesale rewrite is not ass
 ## Deliberate non-directions
 
 - The retired F-Droid repository is not to be revived accidentally.
-- The shelved split Play Store listing is not the current product model.
+- A Play listing split in two packages is not the product model: one listing covers both devices, under one package name.
 - Spotify Web API/App Remote integration is recorded as a closed assessment under current quota constraints; playlist links and Android media contracts remain the practical path.
 - Community-theme updates are not implemented. Installing records provenance so a future revision can be detected, but local edits are never silently overwritten.
 - Comments and a live per-card backend were intentionally excluded from the community gallery to keep moderation and cost bounded.
