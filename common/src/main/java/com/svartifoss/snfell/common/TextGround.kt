@@ -14,10 +14,6 @@ data class TextArea(val left: Float, val right: Float, val top: Float, val botto
  */
 object TextAreas {
 
-    /** The layouts that write over a row of buttons across the middle of the screen. */
-    private val OVER_CONTROLS =
-            TransportRow.faces + TransportRow.EXPRESSIVE + TransportRow.MATERIAL
-
     /** The clock of the player, at the top of every layout but the scenes. */
     val CLOCK = TextArea(.35f, .65f, .02f, .15f)
 
@@ -33,45 +29,21 @@ object TextAreas {
         else -> TextArea(.86f, .98f, .43f, .57f)
     }
 
-    /** The layouts that write in the middle of the cover, with nothing of their own between them. */
-    private val IN_THE_MIDDLE = setOf("poster", "studio")
+    /** The title of a layout that is not one of the [CoverInk.LAYOUTS], as wide as they differ. */
+    val TITLE = TextArea(.10f, .90f, .54f, .70f)
 
-    /** The layouts whose row of buttons and time have a [TextGround] too. */
-    val WITH_ROW = setOf(TransportRow.EXPRESSIVE, TransportRow.MATERIAL)
+    /** The artist under it. */
+    val ARTIST = TextArea(.10f, .90f, .68f, .84f)
 
-    /** The layouts whose title and artist have a [TextGround]. */
-    val WITH_GROUND = WITH_ROW + IN_THE_MIDDLE
-
-    private val MIDDLE_TITLE = TextArea(.14f, .86f, .38f, .53f)
-    private val MIDDLE_ARTIST = TextArea(.20f, .80f, .53f, .65f)
-    private val LOW_TITLE = TextArea(.10f, .90f, .54f, .70f)
-    private val LOW_ARTIST = TextArea(.10f, .90f, .68f, .84f)
-    private val HIGH_TITLE = TextArea(.20f, .80f, .16f, .28f)
-    private val HIGH_ARTIST = TextArea(.20f, .80f, .26f, .36f)
-
-    /** The row of Expressive and Material, the time under it and the mini buttons round that. */
+    /** The row of buttons across the middle of Expressive, Material, Now playing and KitKat. */
     val CONTROLS = TextArea(.08f, .92f, .38f, .62f)
-    val TIME = TextArea(.35f, .65f, .68f, .76f)
-    val MINI_BUTTONS = TextArea(.12f, .88f, .72f, .95f)
 
-    /**
-     * The title of [face]. Away from [OVER_CONTROLS] most layouts write low, over the cover, and the
-     * area is as wide as they differ. The ones [IN_THE_MIDDLE] follow the [position] that the user
-     * gave the text.
-     */
-    fun title(face: String, position: TextBlockPosition = TextBlockPosition.FOLLOW): TextArea =
-            pick(face, position, HIGH_TITLE, MIDDLE_TITLE, LOW_TITLE)
-
-    /** The artist of [face], under the title. */
-    fun artist(face: String, position: TextBlockPosition = TextBlockPosition.FOLLOW): TextArea =
-            pick(face, position, HIGH_ARTIST, MIDDLE_ARTIST, LOW_ARTIST)
-
-    private fun pick(face: String, position: TextBlockPosition, high: TextArea, middle: TextArea,
-            low: TextArea): TextArea = when {
-        face in OVER_CONTROLS -> high
-        face !in IN_THE_MIDDLE || position == TextBlockPosition.BOTTOM -> low
-        position == TextBlockPosition.TOP -> high
-        else -> middle
+    /** The mini buttons, which are all drawn in one ink wherever the theme puts them. */
+    fun miniButtons(placement: MiniButtonPlacement): TextArea = when (placement.axis) {
+        MiniButtonPlacement.Axis.LEFT_RAIL -> TextArea(.03f, .22f, .22f, .78f)
+        MiniButtonPlacement.Axis.RIGHT_RAIL -> TextArea(.78f, .97f, .22f, .78f)
+        MiniButtonPlacement.Axis.SPLIT_RAILS -> TextArea(.05f, .95f, .30f, .70f)
+        else -> TextArea(.12f, .88f, .72f, .95f)
     }
 
     /**
@@ -81,7 +53,7 @@ object TextAreas {
      */
     fun clockWhite(face: String, cover: () -> BackdropBand?): Int =
             if (SceneFaces.of(face) != null) Legibility.WHITE
-            else AdaptiveTextContrast.designedWhite(
+            else CoverInk.of(Legibility.WHITE,
                     cover()?.let { if (face == "depth") GroundVeil.under(DEPTH_VEIL, it) else it })
 
     /** What Depth lays over the top of its cover, where the clock is. */
@@ -89,51 +61,29 @@ object TextAreas {
 }
 
 /**
- * What lies behind the title, the artist, the time and the buttons of Expressive and Material, and
- * behind the title and the artist of Poster and Studio, which were drawn for a dark ground: in white,
- * and the quiet lines in some seven tenths of their colour. Over a cover
- * that nothing darkens the white can be gone and the quiet lines are the first to be lost, so each
- * keeps its design only as far as it can be read. A part that is null is left as it was drawn.
+ * What lies behind the row of buttons of Expressive, Material, Now playing and KitKat. The row has
+ * icons, lines and fills of its own, so it is settled as one: where white is lost, all that is light
+ * in it turns black, unless a fill of its own holds it.
  */
-data class TextGround(
-        val title: BackdropBand? = null,
-        val artist: BackdropBand? = null,
-        val time: BackdropBand? = null,
-        val controls: BackdropBand? = null
-) {
-    /** Whether what is behind the row is too light for white. */
-    private val paleRow: Boolean get() = AdaptiveTextContrast.designedWhite(controls) == Legibility.BLACK
+data class RowGround(val band: BackdropBand? = null) {
+    private val pale: Boolean get() = band != null && !CoverInk.reads(Legibility.WHITE, band)
 
-    /** What the title is written in where the design says white. */
-    val titleInk: Int get() = AdaptiveTextContrast.designedWhite(title)
-
-    /** The opacity of an artist in [ink] that the design wants at [designed]. */
-    fun artistAlpha(ink: Int, designed: Float): Float =
-            artist?.let { WindowColors.quietAlpha(ink, designed, it) } ?: designed
-
-    /** The time, which the design wants in white at [designed]. */
-    fun timeInk(designed: Float): Int {
-        val ink = AdaptiveTextContrast.designedWhite(time)
-        val alpha = time?.let { WindowColors.quietAlpha(ink, designed, it) } ?: designed
-        return (ink and 0x00FFFFFF) or ((alpha.coerceIn(0f, 1f) * 255f).roundToInt() shl 24)
-    }
-
-    /** The row as [colors] has it, its light icons and lines turned black where nothing holds them. */
-    fun row(colors: TransportColors): TransportColors = if (!paleRow) colors else colors.copy(
+    /** The row as [colors] has it, as it can be seen here. */
+    fun row(colors: TransportColors): TransportColors = if (!pale) colors else colors.copy(
             ink = held(colors.ink, colors.fill), sideInk = held(colors.sideInk, colors.sideFill),
             line = held(colors.line, 0), sideLine = held(colors.sideLine, 0))
 
     private fun held(ink: Int, fill: Int): Int {
         if (ink ushr 24 == 0) return ink
-        val under = GroundVeil.under(fill, controls ?: return ink)
-        return if (AdaptiveTextContrast.isLost(ink, under)) Legibility.BLACK else ink
+        val under = GroundVeil.under(fill, band ?: return ink)
+        return if (CoverInk.reads(ink, under)) ink else Legibility.BLACK
     }
 
     /** The played part of the ring, in the colour of the progress. */
-    fun ring(color: Int): Int = controls?.takeIf { paleRow }
+    fun ring(color: Int): Int = band?.takeIf { pale }
             ?.let { Legibility.over(color, it, Legibility.GLYPH) } ?: color
 
     /** The rest of it, drawn in white at [alpha]. */
-    fun ringRest(alpha: Float): Int = (if (paleRow) Legibility.BLACK else Legibility.WHITE) and 0x00FFFFFF or
+    fun ringRest(alpha: Float): Int = (if (pale) Legibility.BLACK else Legibility.WHITE) and 0x00FFFFFF or
             ((alpha * 255f).roundToInt() shl 24)
 }

@@ -27,6 +27,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.common.AdaptiveTextContrast
+import com.svartifoss.snfell.common.CoverInk
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.ColorHarmony
 import com.svartifoss.snfell.common.CoverShape
@@ -213,10 +214,14 @@ private fun NoteLine(state: NowPlayingFaceState, screen: Dp, modifier: Modifier 
     val showTitle = state.showTitle && state.title.isNotEmpty()
     if (!showArtist && !showTitle) return
 
-    val titleColor = noteTitleColor(state)
+    // One sentence, one place on the glass: both spans are measured where the whole of it lies.
+    val titlePlace = rememberCoverLine(state.titleHeld)
+    val artistPlace = rememberCoverLine(state.artistHeld)
+    val titleColor = titlePlace.ink(noteTitleColor(state), CoverInk.Size.LARGE)
     val titleSpec = state.titleTypography
     val artistSpec = state.artistTypography
-    val artistColor = Color(state.artistColor).copy(alpha = artistSpec.alpha)
+    val artistColor = artistPlace.ink(Color(state.artistColor), CoverInk.Size.LARGE)
+            .let { it.copy(alpha = it.alpha * artistSpec.alpha) }
     // This face is one sentence, so the artist cannot take ArtistLineText - it is a span, not a
     // line. Everything the spec carries that a span can express is applied here instead; only the
     // *size* is deliberately left to the title's scale, because "Artist: Title" is set as a single
@@ -285,6 +290,8 @@ private fun NoteLine(state: NowPlayingFaceState, screen: Dp, modifier: Modifier 
                     .fillMaxWidth()
                     .padding(horizontal = (screen * inset - screen * NOTE_TEXT_INSET)
                             .coerceAtLeast(0.dp))
+                    .then(titlePlace.modifier)
+                    .then(artistPlace.modifier)
     )
 }
 

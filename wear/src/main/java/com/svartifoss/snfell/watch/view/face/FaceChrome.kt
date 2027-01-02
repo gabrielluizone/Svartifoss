@@ -100,6 +100,7 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
+import com.svartifoss.snfell.common.CoverInk
 import com.svartifoss.snfell.common.RoundScreenText
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.common.TransportColors
@@ -1809,9 +1810,11 @@ internal fun AdaptiveTitleText(
     // had already swapped.
     if (!LocalTrackTextSlideActive.current) {
         val slide = rememberTrackTextSlide(text, enabled = !state.ambient)
+        val line = rememberCoverLine(state.titleHeld)
         CompositionLocalProvider(LocalTrackTextSlideActive provides true) {
             AdaptiveTitleText(
-                    slide.text, mode, state, fontSize, color, modifier.then(slide.modifier),
+                    slide.text, mode, state, fontSize, line.ink(color, CoverInk.Size.LARGE),
+                    modifier.then(line.modifier).then(slide.modifier),
                     fontWeight, fontStyle, fontFamily, letterSpacing, lineHeight, textAlign,
                     minFontSize, typography, maxLines, shadow, outline, backdrop, onLineCount)
         }
@@ -2084,21 +2087,13 @@ internal fun titleTextColor(state: NowPlayingFaceState, designed: Color): Color 
     return Color(chosen).copy(alpha = designed.alpha)
 }
 
-/** The white of a title, as far as it can be read over this cover: see [TextGround]. */
-internal val NowPlayingFaceState.titleInk: Color
-    get() = textGround?.let { Color(it.titleInk) } ?: Color.White
-
-/** The buttons of Expressive or Material ([face]) the same way. Glass has an ink of its own. */
+/** The buttons of [face] as they can be seen over this cover. Glass has an ink of its own. */
 @Composable
 internal fun NowPlayingFaceState.rowColors(face: String): TransportColors {
     val colors = transportColors(face)
     val glazed = TransportRow.sheet(face, transportStyle) ?: TransportRow.glass(face, transportStyle)
-    return if (glazed != null) colors else textGround?.row(colors) ?: colors
+    return if (glazed != null) colors else rowGround.row(colors)
 }
-
-/** The same of a time that the face draws in white at [designed]. */
-internal fun NowPlayingFaceState.timeInk(designed: Float): Color =
-        textGround?.let { Color(it.timeInk(designed)) } ?: Color.White.copy(alpha = designed)
 
 /**
  * Where this face's block of track text should line up, given what the face itself composed.
@@ -2590,7 +2585,9 @@ internal fun SourceIconGlyph(state: NowPlayingFaceState, size: Dp, tint: Color) 
     // glyph (a resized icon with a fixed gap reads as misaligned against the artist line).
     val spec = state.sourceIconTypography
     val size = if (spec.scale == 1f) size else size * spec.scale
-    val tint = if (spec.alpha == 1f) tint else tint.copy(alpha = tint.alpha * spec.alpha)
+    val line = rememberCoverLine(state.artistHeld)
+    val held = line.ink(tint, CoverInk.Size.SMALL)
+    val tint = if (spec.alpha == 1f) held else held.copy(alpha = held.alpha * spec.alpha)
     Image(
             bitmap = icon,
             contentDescription = null,
@@ -2601,7 +2598,7 @@ internal fun SourceIconGlyph(state: NowPlayingFaceState, size: Dp, tint: Color) 
             // opacity is applied through alpha instead.
             colorFilter = if (state.sourceIconTemplate) ColorFilter.tint(tint) else null,
             alpha = if (state.sourceIconTemplate) 1f else spec.alpha,
-            modifier = Modifier.size(size).clip(RoundedCornerShape(size * .27f))
+            modifier = line.modifier.size(size).clip(RoundedCornerShape(size * .27f))
     )
     Spacer(Modifier.width(size * .33f))
 }
@@ -2644,9 +2641,11 @@ internal fun ArtistLineText(
 ) {
     if (!LocalTrackTextSlideActive.current) {
         val slide = rememberTrackTextSlide(text, enabled = !state.ambient)
+        val line = rememberCoverLine(state.artistHeld)
         CompositionLocalProvider(LocalTrackTextSlideActive provides true) {
             ArtistLineText(
-                    slide.text, state, color, fontSize, modifier.then(slide.modifier), fontWeight,
+                    slide.text, state, line.ink(color, CoverInk.Size.SMALL), fontSize,
+                    modifier.then(line.modifier).then(slide.modifier), fontWeight,
                     lineHeight, letterSpacing, textAlign, mode, fontFamily)
         }
         return
@@ -2780,9 +2779,11 @@ internal fun TitleLineText(
 ) {
     if (!LocalTrackTextSlideActive.current) {
         val slide = rememberTrackTextSlide(text, enabled = !state.ambient)
+        val line = rememberCoverLine(state.titleHeld)
         CompositionLocalProvider(LocalTrackTextSlideActive provides true) {
             TitleLineText(
-                    slide.text, state, color, fontSize, modifier.then(slide.modifier), fontWeight,
+                    slide.text, state, line.ink(color, CoverInk.Size.LARGE), fontSize,
+                    modifier.then(line.modifier).then(slide.modifier), fontWeight,
                     fontFamily, lineHeight, letterSpacing, textAlign, maxLines)
         }
         return
@@ -2878,11 +2879,12 @@ internal fun TrackTimeText(
         overflow: TextOverflow = TextOverflow.Clip,
         fontFeatures: String? = null
 ) {
+    val line = rememberCoverLine()
     Text(
             // A live stream has no time to write, and every face draws this line through here, so
             // the swap is made once instead of at each of their call sites.
             text = if (state.live) state.liveLabel else text,
-            color = state.trackTimeColor(color),
+            color = state.trackTimeColor(line.ink(color, CoverInk.Size.SMALL)),
             fontSize = state.trackTimeTextSize(fontSize),
             fontWeight = state.trackTimeFontWeight ?: fontWeight,
             fontStyle = state.trackTimeFontStyle ?: fontStyle,
@@ -2896,7 +2898,7 @@ internal fun TrackTimeText(
             textAlign = state.blockTextAlign(textAlign),
             maxLines = maxLines,
             overflow = overflow,
-            modifier = modifier,
+            modifier = modifier.then(line.modifier),
             style = LocalTextStyle.current.let {
                 if (fontFeatures == null) it else it.copy(fontFeatureSettings = fontFeatures)
             }
@@ -3228,7 +3230,10 @@ internal fun PlayPauseGlyph(
 ) {
     if (!state.showControls) return
     val tokens = state.screenTheme.tokens
-    PlayPauseIcon(state, tint.copy(alpha = tokens.iconAlpha), size * tokens.iconScale, modifier)
+    val line = rememberCoverLine()
+    PlayPauseIcon(
+            state, line.ink(tint.copy(alpha = tokens.iconAlpha), CoverInk.Size.LARGE),
+            size * tokens.iconScale, modifier.then(line.modifier))
 }
 
 /**

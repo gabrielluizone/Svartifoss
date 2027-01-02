@@ -84,7 +84,7 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
                         if (state.showArtist && state.artist.isNotBlank()) state.artistTypography.scale else 0f),
                 timeDp = state.trackTimeTypography.scaled(TransportRow.TIME_LINE_DP),
                 timeTextWidthDp = timeWidth, glanceRows = state.glanceTimeRows)
-        val colors = state.transportColors(face)
+        val colors = state.rowColors(face)
         PlayerBackgroundTreatment(state)
         FaceClock(visible = state.showClock, color = Color(state.clockColor),
                 fontFamily = state.clockFont, typography = state.clockTypography)
@@ -126,12 +126,13 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
         }
         if (state.showInternalProgress) {
             val progress = rememberDrawnProgress(state.progress, label = "transportProgress")
+            val line = rememberCoverLine()
             Canvas(Modifier.absoluteOffset(x = screen * layout.barOffset, y = screen * (layout.timeline - .5f))
-                    .width(screen * layout.barWidth).height(8.dp)) {
+                    .width(screen * layout.barWidth).height(8.dp).then(line.modifier)) {
                 val left = Offset(0f, center.y)
                 val head = Offset(size.width * progress.value.coerceIn(0f, 1f), center.y)
-                val tint = Color(state.progressColor)
-                drawLine(Color.White.copy(alpha = .38f), left, Offset(size.width, center.y), 1.dp.toPx())
+                val tint = line.played(state.progressColor)
+                drawLine(line.toCome(.38f), left, Offset(size.width, center.y), 1.dp.toPx())
                 drawLine(tint, left, head, 1.5.dp.toPx())
                 drawCircle(tint.copy(alpha = .32f), 4.dp.toPx(), head)
                 drawCircle(tint, 2.dp.toPx(), head)
