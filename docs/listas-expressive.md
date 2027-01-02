@@ -12,7 +12,9 @@ Situação em 1º de janeiro de 2027. A opção fica em Configurações → Comp
 
 ## Falta terminar
 
-1. **Compilar e testar.** Quando esta nota foi escrita, o código ainda não tinha sido compilado. Ele está na branch `expressive-lists` e só vai para a `master` depois que os testes passarem. Para saber se já foi, procure "Material 3 Expressive bar" em `git log origin/master`. Se estiver lá, a branch pode ser apagada.
+1. **Compilar e testar, antes de qualquer outra coisa.** O código entrou na `master` sem ter sido compilado nem testado, por decisão do dono. O último commit antes dele é `cb4f4f93`.
+   - Rodar `./gradlew :common:testDebugUnitTest :wear:testGithubDebugUnitTest :mobile:testGithubDebugUnitTest` e corrigir o que aparecer. O GitHub também roda os testes a cada envio, na aba Actions, em "Tests".
+   - Os arquivos com mais chance de erro são `ExpressiveChrome.kt`, que é novo, e `QueueScreen.kt`, onde a lista virou uma função usada com e sem o botão da borda.
 2. **Juntar com a outra sessão.** A pasta principal tinha mudanças sem commit, e `MenuScreen.kt` foi alterado nas duas. Faça o commit delas antes do `git pull`.
 3. **Instalar e olhar no relógio.** Nada foi visto na tela. Com a opção ligada, conferir:
    - o fim de uma fila com mais de 20 músicas: a seta, o botão crescendo e as barras enquanto carrega;
