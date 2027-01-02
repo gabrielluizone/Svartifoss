@@ -382,6 +382,7 @@ class QuickPanelEditorActivity : SvtfsActivity(),
             QuickPanelBlockType.TOOLS -> block.tools.joinToString(" · ", transform = ::toolName)
             QuickPanelBlockType.FAVORITES -> favoritesSummary(block)
             QuickPanelBlockType.LYRIC -> getString(R.string.quick_summary_lyric)
+            QuickPanelBlockType.OUTPUT -> getString(R.string.quick_summary_output)
             QuickPanelBlockType.ACTIONS -> when {
                 block.actionsMode == ActionsMode.BUTTON ->
                     getString(R.string.quick_summary_actions_button)
@@ -533,6 +534,7 @@ class QuickPanelEditorActivity : SvtfsActivity(),
 
             QuickPanelBlockType.HEADER,
             QuickPanelBlockType.LYRIC,
+            QuickPanelBlockType.OUTPUT,
             QuickPanelBlockType.UP_NEXT -> Unit
         }
     }

@@ -96,6 +96,8 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         private const val SCREENS_CLOSED_AFTER_MS = 1_500L
         private const val VISIBILITY_RETRY_MS = 3_000L
         private const val VISIBILITY_ATTEMPTS = 3
+
+        private const val AUDIO_OUTPUT_ANSWER_MS = 4_000L
     }
 
     val musicState = ListenableLiveData<Resource<MusicState>>()
@@ -171,6 +173,10 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
 
     /** The phone's answer to [requestList], or null until the latest request has one. */
     val askedList = MutableLiveData<CustomListWithBitmaps?>()
+
+    /** The phone's answer to [requestAudioOutput]: the output in use, null while it is not known. */
+    val audioOutput = MutableLiveData<CustomListItemWithIcon?>()
+    private var audioOutputAnswers = 0
     private var askedListId = CustomLists.OPEN_PLAYERS
 
     /**
@@ -778,6 +784,17 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         askedList.value = null
         sendToPhone(if (listId == CustomLists.AUDIO_OUTPUTS) CommPaths.MESSAGE_AUDIO_OUTPUTS
                 else CommPaths.MESSAGE_OPEN_PLAYERS)
+    }
+
+    /**
+     * Asks where the sound comes out. The name known until now stays up meanwhile, and goes when
+     * nobody answers: a phone app from before the question, or one that is not running.
+     */
+    suspend fun requestAudioOutput() {
+        val before = audioOutputAnswers
+        sendToPhone(CommPaths.MESSAGE_REQUEST_AUDIO_OUTPUT)
+        delay(AUDIO_OUTPUT_ANSWER_MS)
+        if (audioOutputAnswers == before) audioOutput.value = null
     }
 
     /** [name] is one of "like"/"shuffle"/"repeat" - see MusicService.onMessageReceived on the phone. */
@@ -1757,10 +1774,10 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         sendToPhone(CommPaths.MESSAGE_REQUEST_SHORTCUT_TRACKS, request.toByteArray())
     }
 
-    private fun showAskedList(payload: ByteArray) {
+    private fun readList(payload: ByteArray, show: (CustomListWithBitmaps) -> Unit) {
         scope?.launch {
             try {
-                val answer = withContext(Dispatchers.Default) {
+                show(withContext(Dispatchers.Default) {
                     val list = CustomList.parseFrom(payload)
                     CustomListWithBitmaps(
                             list.listTimestamp,
@@ -1770,9 +1787,7 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
                                 CustomListItemWithIcon(entry, icon?.let { decodeFromPhone(it.toByteArray()) })
                             },
                             list.activeEntryId.takeIf { it.isNotEmpty() })
-                }
-                // A late answer to the other question would replace the list being waited for.
-                if (answer.listId == askedListId) askedList.value = answer
+                })
             } catch (e: CancellationException) {
                 throw e
             } catch (e: Exception) {
@@ -1802,7 +1817,15 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
                 Timber.w(e, "Could not parse the shortcut's songs")
             }
 
-            CommPaths.MESSAGE_OPEN_PLAYERS_LIST -> showAskedList(event.data)
+            // A late answer to the other question would replace the list being waited for.
+            CommPaths.MESSAGE_OPEN_PLAYERS_LIST -> readList(event.data) {
+                if (it.listId == askedListId) askedList.value = it
+            }
+
+            CommPaths.MESSAGE_AUDIO_OUTPUT_IN_USE -> readList(event.data) {
+                audioOutputAnswers++
+                audioOutput.value = it.items.firstOrNull()
+            }
 
             CommPaths.MESSAGE_TRACK_METADATA -> try {
                 trackMetadata.postValue(TrackMetadata.parseFrom(event.data))

@@ -72,6 +72,7 @@ internal object WatchCommandDelivery {
                 // phone and then shown on the watch as "phone unavailable" - an error about a
                 // panel that was merely opened.
                 command.path != CommPaths.MESSAGE_REQUEST_SLEEP_TIMER &&
+                command.path != CommPaths.MESSAGE_REQUEST_AUDIO_OUTPUT &&
                 // Nobody pressed anything, so a refused start must not put an error on the watch
                 // of somebody asleep. While music plays the service is there to hear it.
                 command.path != CommPaths.MESSAGE_ASLEEP

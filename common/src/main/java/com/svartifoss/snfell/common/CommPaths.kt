@@ -180,6 +180,15 @@ interface CommPaths {
         /** Watch -> phone: where the phone's sound can go. No payload; answered on
          *  [MESSAGE_OPEN_PLAYERS_LIST] with a list of [CustomLists.AUDIO_OUTPUTS]. */
         const val MESSAGE_AUDIO_OUTPUTS = "/Messages/AudioOutputs"
+
+        /** Watch -> phone: the output in use alone, for the quick panel that names it. No payload;
+         *  answered on [MESSAGE_AUDIO_OUTPUT_IN_USE]. Unlike [MESSAGE_AUDIO_OUTPUTS] it never makes
+         *  the phone look for devices. */
+        const val MESSAGE_REQUEST_AUDIO_OUTPUT = "/Messages/AudioOutputRequest"
+
+        /** Phone -> watch: a `CustomList` of [CustomLists.AUDIO_OUTPUTS] with the output in use, or
+         *  with nothing when the phone cannot tell which one that is. */
+        const val MESSAGE_AUDIO_OUTPUT_IN_USE = "/Messages/AudioOutputInUse"
         const val MESSAGE_PLAY_FROM_SEARCH = "/Messages/PlayFromSearch"
 
         /**
