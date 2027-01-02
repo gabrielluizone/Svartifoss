@@ -534,11 +534,22 @@ class WatchPreviewView @JvmOverloads constructor(
     private val fontRegular: Typeface? = WatchFontCatalog.bundledTypeface(context, R.font.google_sans_regular)
     private val fontBold: Typeface? = WatchFontCatalog.bundledTypeface(context, R.font.google_sans_bold)
 
+    // A preview with a live cover or a plain background may never need either demo image.
     private var sampleArt: Bitmap? = null
-    private var sampleArtBlurred: Bitmap? = null
-    private var sampleOverlayArtBlurred: Bitmap? = null
+        get() = field ?: sampleCover(alternate = false)?.also { field = it }
     private var sampleAlternateArt: Bitmap? = null
+        get() = field ?: sampleCover(alternate = true)?.also { field = it }
+    private var sampleArtBlurred: Bitmap? = null
+        get() = field ?: sampleArt?.let { sampleBlur(it, false, albumBlurRadius) }?.also { field = it }
+    private var sampleOverlayArtBlurred: Bitmap? = null
     private var sampleAlternateArtBlurred: Bitmap? = null
+        get() = field ?: sampleAlternateArt?.let { sampleBlur(it, true, albumBlurRadius) }?.also { field = it }
+
+    private fun sampleCover(alternate: Boolean): Bitmap? {
+        val size = min(width, height)
+        if (size <= 0) return null
+        return sampleArtwork.obtain(SampleArtKey(size, alternate)) { buildSampleArt(size, alternate) }
+    }
 
     /**
      * An in-memory profile supplied by the online gallery. It deliberately never materializes into
@@ -1635,6 +1646,7 @@ class WatchPreviewView @JvmOverloads constructor(
             displayHeightPx: Int = 0,
             density: Float = 1f
     ) {
+        screenGeometry = null
         deviceRound = round
         val size = PreviewWatchSize.from(displayWidthPx, displayHeightPx, density)
         deviceWidthDp = size.widthDp
@@ -2051,8 +2063,8 @@ class WatchPreviewView @JvmOverloads constructor(
 
 
         if (albumBlurRadius != previousAlbumBlur || overlayArtRadius() != previousOverlayBlur) {
-            rebuildSampleBlurs()
-            blurLiveArt()
+            clearSampleBlurs()
+            clearLiveBlurs()
         }
         // The live accent is extracted once per bitmap, so a changed accent *source* would
         // otherwise not show until the track changed - the preview would keep reporting the colour
@@ -2225,6 +2237,7 @@ class WatchPreviewView @JvmOverloads constructor(
      * one is.
      */
     internal fun copyLiveContentFrom(source: WatchPreviewView) {
+        screenGeometry = null
         deviceRound = source.deviceRound
         deviceWidthDp = source.deviceWidthDp
         deviceHeightDp = source.deviceHeightDp
@@ -2306,6 +2319,9 @@ class WatchPreviewView @JvmOverloads constructor(
         nowPlayingSource = null
         rebuildLiveArt()
         extractLiveAccent()
+        sampleArt = null
+        sampleAlternateArt = null
+        clearSampleBlurs()
         composedBackdropCache = null
         if (scenePreview.isInitialized()) scenes.clearArtwork()
         if (glassPreview.isInitialized()) glass.clearArtwork()
@@ -2313,6 +2329,7 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     private fun rebuildLiveArt() {
+        composedBackdropKey = null
         faceArt = null
         faceArtSource = null
         panelBlurSource = null
@@ -2320,15 +2337,12 @@ class WatchPreviewView @JvmOverloads constructor(
         pixelArt = null
         pixelSource = null
         recycleOwned(liveArt)
-        recycleOwned(liveArtBlurred)
+        clearLiveBlurs()
         // The frosted copy is derived from liveArt, so it dies with it.
         recycleOwned(frostedPreviewArt)
         frostedPreviewArt = null
         frostedPreviewSource = null
-        recycleOwned(liveOverlayArtBlurred)
         liveArt = null
-        liveArtBlurred = null
-        liveOverlayArtBlurred = null
         liveArtSource = nowPlayingSource
         val source = nowPlayingSource ?: return
         val size = min(width, height)
@@ -2336,7 +2350,6 @@ class WatchPreviewView @JvmOverloads constructor(
             return // onSizeChanged() rebuilds once measured
         }
         liveArt = centerCrop(source, size)
-        blurLiveArt()
     }
 
     /**
@@ -2351,18 +2364,12 @@ class WatchPreviewView @JvmOverloads constructor(
                 overlayBlurRadius
             }
 
-    /** Blurs the cover for the background and for the overlays, once when both ask for the same. */
-    private fun blurLiveArt() {
+    /** Generate each blur only if the current surface actually draws it. */
+    private fun clearLiveBlurs() {
         recycleOwned(liveArtBlurred)
         recycleOwned(liveOverlayArtBlurred)
-        val art = liveArt
-        val overlayRadius = overlayArtRadius()
-        liveArtBlurred = art?.let { blurArtwork(it, albumBlurRadius) }
-        liveOverlayArtBlurred = if (overlayRadius == albumBlurRadius) {
-            liveArtBlurred
-        } else {
-            art?.let { blurArtwork(it, overlayRadius) }
-        }
+        liveArtBlurred = null
+        liveOverlayArtBlurred = null
     }
 
     /** Center-crops [source] into a size×size square, like the watch's centerCrop ImageView. */
@@ -2466,8 +2473,11 @@ class WatchPreviewView @JvmOverloads constructor(
         return result
     }
 
-    private fun displayedBlurredArt(): Bitmap? =
-            if (usesSyntheticGalleryMedia()) sampleArtBlurred else liveArtBlurred ?: sampleArtBlurred
+    private fun displayedBlurredArt(): Bitmap? {
+        if (usesSyntheticGalleryMedia()) return sampleArtBlurred
+        val cover = liveArt ?: return sampleArtBlurred
+        return liveArtBlurred ?: blurArtwork(cover, albumBlurRadius).also { liveArtBlurred = it }
+    }
 
     private var panelBlurSource: Bitmap? = null
     private var panelBlurRadius = 0
@@ -2492,9 +2502,16 @@ class WatchPreviewView @JvmOverloads constructor(
         else -> blurredPanel(displayedArt(), albumBlurRadius)
     }
 
-    private fun displayedOverlayBlurredArt(): Bitmap? =
-            if (usesSyntheticGalleryMedia()) sampleOverlayArtBlurred
-            else liveOverlayArtBlurred ?: sampleOverlayArtBlurred
+    private fun displayedOverlayBlurredArt(): Bitmap? {
+        val radius = overlayArtRadius()
+        if (radius == albumBlurRadius) return displayedBlurredArt()
+        val cover = liveArt
+        if (usesSyntheticGalleryMedia() || cover == null) {
+            return sampleOverlayArtBlurred ?: sampleArt?.let { sampleBlur(it, false, radius) }
+                    ?.also { sampleOverlayArtBlurred = it }
+        }
+        return liveOverlayArtBlurred ?: blurArtwork(cover, radius).also { liveOverlayArtBlurred = it }
+    }
 
     private fun displayedSourceArt(): Bitmap? =
             if (usesSyntheticGalleryMedia()) sampleArt else nowPlayingSource ?: sampleArt
@@ -2675,18 +2692,11 @@ class WatchPreviewView @JvmOverloads constructor(
 
     override fun onSizeChanged(w: Int, h: Int, oldw: Int, oldh: Int) {
         super.onSizeChanged(w, h, oldw, oldh)
-        val size = min(w, h)
-        if (size <= 0) return
-        // Shared with every other preview of this size and never recycled here - the old ones
-        // are dropped, not freed, because another preview may still be drawing them.
-        sampleArt = sampleArtwork.obtain(SampleArtKey(size, alternate = false)) {
-            buildSampleArt(size, alternate = false)
-        }
-        sampleAlternateArt = sampleArtwork.obtain(SampleArtKey(size, alternate = true)) {
-            buildSampleArt(size, alternate = true)
-        }
-        // The cover itself is cut again below, at the new size.
-        rebuildSampleBlurs()
+        screenGeometry = null
+        if (min(w, h) == min(oldw, oldh)) return
+        sampleArt = null
+        sampleAlternateArt = null
+        clearSampleBlurs()
         if (demoMiniButtonIcons.isEmpty()) {
             demoMiniButtonIcons = sharedDemoMiniButtonIcons.ifEmpty {
                 buildDemoMiniButtonIcons().also { sharedDemoMiniButtonIcons = it }
@@ -2735,12 +2745,10 @@ class WatchPreviewView @JvmOverloads constructor(
         return source.copy(source.config ?: Bitmap.Config.ARGB_8888, false) ?: blurred
     }
 
-    /** The sample's blurs, which are shared (see onSizeChanged). [blurLiveArt] makes this view's. */
-    private fun rebuildSampleBlurs() {
-        val overlayRadius = overlayArtRadius()
-        sampleArtBlurred = sampleArt?.let { sampleBlur(it, alternate = false, albumBlurRadius) }
-        sampleAlternateArtBlurred = sampleAlternateArt?.let { sampleBlur(it, alternate = true, albumBlurRadius) }
-        sampleOverlayArtBlurred = sampleArt?.let { sampleBlur(it, alternate = false, overlayRadius) }
+    private fun clearSampleBlurs() {
+        sampleArtBlurred = null
+        sampleAlternateArtBlurred = null
+        sampleOverlayArtBlurred = null
     }
 
     /** [sample] blurred at [radius], shared like the sample itself. */
@@ -2762,7 +2770,7 @@ class WatchPreviewView @JvmOverloads constructor(
         if (frostedPreviewSource === base && frostedPreviewRadius == albumBlurRadius) {
             frostedPreviewArt?.takeIf { !it.isRecycled }?.let { return it }
         }
-        val frosted = if (base === sampleArt) {
+        val frosted = if (base !== liveArt) {
             // Every gallery card frosting the sample at one radius would otherwise make its own.
             sampleArtwork.obtain(SampleArtKey(base.width, alternate = false,
                     blurRadius = albumBlurRadius, frosted = true)) {
@@ -3796,7 +3804,7 @@ class WatchPreviewView @JvmOverloads constructor(
     /** Everything that decides how the backdrop looks. */
     private fun composedKey(w: Int, h: Int): List<Any?> = listOf(
             displayedArt()?.let { System.identityHashCode(it) },
-            displayedBlurredArt()?.let { System.identityHashCode(it) },
+            albumBlurRadius,
             artStyle, artFilter, focusedPreference, backgroundLayers, face, coverShapeValue,
             albumAccent(), albumSecondaryAccent(), albumTertiaryAccent(), w, h, deviceRound)
 
@@ -4007,15 +4015,8 @@ class WatchPreviewView @JvmOverloads constructor(
 
         drawDeviceShadow(canvas, geometry)
 
-        val clip = Path().apply {
-            if (geometry.round) {
-                addCircle(geometry.cx, geometry.cy, geometry.radius, Path.Direction.CW)
-            } else {
-                addRoundRect(geometry.bounds, dp(10f), dp(10f), Path.Direction.CW)
-            }
-        }
         canvas.save()
-        canvas.clipPath(clip)
+        canvas.clipPath(screenClip)
 
         when (surface) {
             PreviewSurface.PLAYER, PreviewSurface.MINI_BUTTONS ->
@@ -4062,7 +4063,11 @@ class WatchPreviewView @JvmOverloads constructor(
             isPlayingShown() || focusedPreference == MiscPreferences.WEAR_PROGRESS_STYLE.key ||
                     focusedPreference == MiscPreferences.WEAR_SEEK_LAYOUT.key)
 
+    private var screenGeometry: PreviewGeometry? = null
+    private val screenClip = Path()
+
     private fun previewGeometry(): PreviewGeometry {
+        screenGeometry?.let { return it }
         val viewMin = min(width, height).toFloat()
         val margin = viewMin * PREVIEW_MARGIN
         val availableWidth = (width - margin * 2f).coerceAtLeast(1f)
@@ -4080,7 +4085,15 @@ class WatchPreviewView @JvmOverloads constructor(
                 radius = min(bounds.width(), bounds.height()) / 2f,
                 dpScale = scale,
                 round = deviceRound != false
-        )
+        ).also { geometry ->
+            screenClip.rewind()
+            if (geometry.round) {
+                screenClip.addCircle(geometry.cx, geometry.cy, geometry.radius, Path.Direction.CW)
+            } else {
+                screenClip.addRoundRect(bounds, 10f * scale, 10f * scale, Path.Direction.CW)
+            }
+            screenGeometry = geometry
+        }
     }
 
     // --- One element at a time, for a style picker's cells ----------------------------------------

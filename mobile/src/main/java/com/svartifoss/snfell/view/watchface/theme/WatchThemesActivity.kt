@@ -114,7 +114,6 @@ class WatchThemesActivity : SvtfsActivity() {
         defaultPrefs = PreferenceManager.getDefaultSharedPreferences(this)
         favorites = ThemeFavorites(defaultPrefs)
         lastUsed = ThemeRecency.timestamps(this)
-        repository.captureActive(defaultPrefs)
         accentColor = SvtfsAccent.contrastSafe(this, SvtfsAccent.resolve(this))
 
         preview = findViewById(R.id.theme_preview)
@@ -153,8 +152,11 @@ class WatchThemesActivity : SvtfsActivity() {
             layoutManager = LinearLayoutManager(this@WatchThemesActivity)
             adapter = this@WatchThemesActivity.adapter
         }
+        pictures?.trackScroll(themeList)
+        (themeList.itemAnimator as? androidx.recyclerview.widget.SimpleItemAnimator)
+                ?.supportsChangeAnimations = false
         ItemTouchHelper(FavoriteDrag()).attachToRecyclerView(themeList)
-        refreshScreen()
+        // onResume reads the library on the first visit as well as after editing.
         // Fetched once per screen visit, not per row: this is a Firestore read, and every custom
         // row shares the same name. Rows show "Custom theme" until it resolves (or forever, if
         // nobody is signed in or hasn't claimed a name), then refreshScreen() re-binds them.
@@ -172,6 +174,7 @@ class WatchThemesActivity : SvtfsActivity() {
     override fun onResume() {
         super.onResume()
         if (::repository.isInitialized) {
+            pictures?.pause(false)
             repository.captureActive(defaultPrefs)
             lastUsed = ThemeRecency.timestamps(this)
             // Anything can have been edited while another screen was in front; the old pictures
@@ -181,7 +184,14 @@ class WatchThemesActivity : SvtfsActivity() {
         }
     }
 
+    override fun onStop() {
+        pictures?.pause(true)
+        pictures?.trim()
+        super.onStop()
+    }
+
     override fun onDestroy() {
+        pictures?.stopTracking(themeList)
         pictures?.release()
         pictures = null
         super.onDestroy()
@@ -731,10 +741,12 @@ class WatchThemesActivity : SvtfsActivity() {
             is ThemeRow.Theme -> row.key
         }
 
-        /** [key]'s picture has been drawn; rebinds the row showing it. */
+        private val pictureUpdate = Any()
+
+        /** A finished thumbnail changes only the image, not the row's listeners and labels. */
         fun redraw(key: String) {
             val index = rows.indexOfFirst { (it as? ThemeRow.Theme)?.key == key }
-            if (index >= 0) notifyItemChanged(index)
+            if (index >= 0) notifyItemChanged(index, pictureUpdate)
         }
 
         /** The favorites on screen, in the order on screen. */
@@ -777,6 +789,16 @@ class WatchThemesActivity : SvtfsActivity() {
         }
 
         override fun getItemCount(): Int = rows.size
+
+        override fun onBindViewHolder(
+                holder: RecyclerView.ViewHolder, position: Int, payloads: MutableList<Any>
+        ) {
+            if (holder is ThemeHolder && payloads.isNotEmpty() && payloads.all { it === pictureUpdate }) {
+                val row = rows[position] as? ThemeRow.Theme
+                if (row != null && holder.updatePicture(row.key)) return
+            }
+            onBindViewHolder(holder, position)
+        }
 
         override fun onBindViewHolder(holder: RecyclerView.ViewHolder, position: Int) {
             when (val row = rows[position]) {
@@ -824,7 +846,29 @@ class WatchThemesActivity : SvtfsActivity() {
             val title: TextView = view.findViewById(R.id.section_title)
         }
 
+        override fun onViewRecycled(holder: RecyclerView.ViewHolder) {
+            (holder as? ThemeHolder)?.releasePicture()
+        }
+
         private inner class ThemeHolder(view: View) : RecyclerView.ViewHolder(view) {
+            private var pictureKey: String? = null
+
+            fun releasePicture() {
+                pictureKey?.let { pictures?.cancelLook(it, this) }
+                pictureKey = null
+                icon.setImageDrawable(null)
+            }
+
+            fun updatePicture(key: String): Boolean {
+                if (key != pictureKey) return false
+                val picture = pictures?.picture(key) ?: return false
+                icon.setImageBitmap(picture)
+                icon.imageTintList = null
+                icon.background = null
+                icon.setPadding(0, 0, 0, 0)
+                return true
+            }
+
             private val card: MaterialCardView = view.findViewById(R.id.theme_card)
             private val icon: ImageView = view.findViewById(R.id.theme_icon)
             private val name: TextView = view.findViewById(R.id.theme_name)
@@ -920,14 +964,10 @@ class WatchThemesActivity : SvtfsActivity() {
                     applied: Boolean,
                     profile: () -> WatchThemeProfile?
             ) {
+                if (pictureKey != key) releasePicture()
+                pictureKey = key
                 val renderer = pictures
-                val picture = renderer?.picture(key)
-                if (picture != null) {
-                    icon.setImageBitmap(picture)
-                    icon.imageTintList = null
-                    icon.background = null
-                    icon.setPadding(0, 0, 0, 0)
-                } else {
+                if (!updatePicture(key)) {
                     val inset = (GLYPH_PADDING_DP * resources.displayMetrics.density).roundToInt()
                     icon.setImageResource(R.drawable.ic_player_theme)
                     icon.setBackgroundResource(R.drawable.circle_icon_bg)
@@ -935,7 +975,7 @@ class WatchThemesActivity : SvtfsActivity() {
                     icon.imageTintList = ColorStateList.valueOf(
                             if (applied) accentColor else getColor(R.color.svtfs_on_surface))
                 }
-                if (renderer != null && !renderer.isFresh(key)) renderer.request(key, profile)
+                if (renderer != null && !renderer.isFresh(key)) renderer.request(key, this, profile)
             }
 
             private fun bindCommon(

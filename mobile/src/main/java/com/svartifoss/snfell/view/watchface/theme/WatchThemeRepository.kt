@@ -331,6 +331,7 @@ class WatchThemeRepository(context: Context) {
         const val LIBRARY_SCHEMA = 1
         private const val LIBRARY_PREFS = "watch_theme_library"
         private const val LIBRARY_JSON = "library_json"
+        @Volatile private var lastLibrary: ParsedLibrary? = null
         private const val LEGACY_PHASE_ONE_CINEMA_ID = "09ea139e-8e25-443d-a065-09e8d10da102"
         private const val MAX_NAME_LENGTH = MAX_THEME_NAME_LENGTH
         /** Leaves ample room below the Wear Data Layer's 100 KiB per-item ceiling. */
@@ -1195,10 +1196,24 @@ class WatchThemeRepository(context: Context) {
             val activeProfileId: String?
     )
 
+    // SharedPreferences returns the same String until a write replaces it. Share the parsed
+    // profiles across the editor, preview and library without keeping either object alive.
+    private class ParsedLibrary(raw: String, state: LibraryState) {
+        private val source = java.lang.ref.WeakReference(raw)
+        private val profiles = java.lang.ref.WeakReference(state.profiles)
+        private val activeId = state.activeProfileId
+
+        fun read(raw: String): LibraryState? {
+            if (source.get() !== raw) return null
+            return profiles.get()?.let { LibraryState(it, activeId) }
+        }
+    }
+
     private fun loadState(): LibraryState {
         val raw = libraryPrefs.getString(LIBRARY_JSON, null) ?: return LibraryState(emptyList(), null)
+        lastLibrary?.read(raw)?.let { return it }
         return try {
-            parseState(JSONObject(raw), null)
+            parseState(JSONObject(raw), null).also { lastLibrary = ParsedLibrary(raw, it) }
         } catch (_: JSONException) {
             LibraryState(emptyList(), null)
         }
@@ -1277,7 +1292,7 @@ class WatchThemeRepository(context: Context) {
         }
         val active = json.optString("activeProfileId", "")
                 .takeIf { id -> profiles.any { it.id == id } }
-        return LibraryState(profiles, active)
+        return LibraryState(java.util.Collections.unmodifiableList(profiles), active)
     }
 
     private fun parseProfile(json: JSONObject): WatchThemeProfile? {
@@ -1299,7 +1314,7 @@ class WatchThemeRepository(context: Context) {
                 createdAt = json.optLong("createdAt", 0L).coerceAtLeast(0L),
                 updatedAt = json.optLong("updatedAt", 0L).coerceAtLeast(0L),
                 revision = json.optInt("revision", 1).coerceAtLeast(1),
-                settings = settings,
+                settings = java.util.Collections.unmodifiableMap(settings),
                 publishedTheme = parsePublishedThemeSource(json.optJSONObject("publishedTheme")))
     }
 

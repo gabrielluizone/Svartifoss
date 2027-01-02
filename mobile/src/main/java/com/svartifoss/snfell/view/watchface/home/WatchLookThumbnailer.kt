@@ -6,7 +6,9 @@ import android.graphics.Canvas
 import android.os.Handler
 import android.os.Looper
 import android.util.LruCache
+import android.view.Choreographer
 import android.view.View
+import androidx.recyclerview.widget.RecyclerView
 import com.svartifoss.snfell.view.watchface.PreviewButtonIcons
 import com.svartifoss.snfell.view.watchface.PreviewElement
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
@@ -34,8 +36,8 @@ import kotlin.math.roundToInt
  *    the docked preview before it is stored, so a picture and the result of picking it come from
  *    the same code. Handed to the caller only; a picker keeps its pictures while it is open.
  *
- * Rendering stays on the main thread - a View is not safe to draw anywhere else - one picture per
- * posted message, so a long strip or grid never holds a frame. Nothing is written to disk or
+ * A View has to draw on the main thread. Start at most one picture after each frame, and
+ * pause while scrolling. Nothing is written to disk or
  * uploaded, and the moderation upload path is not involved.
  *
  * The renderer runs in the preview's moderation mode, which fixes the clock and the animation
@@ -49,7 +51,11 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
         fun onThumbnail(key: String, thumbnail: Bitmap)
     }
 
-    private class Job(val draw: () -> Bitmap?, val onDrawn: (Bitmap) -> Unit)
+    private class Job(
+            val draw: () -> Bitmap?,
+            val onDrawn: (Bitmap) -> Unit,
+            val owner: Any? = null
+    )
 
     /** One size for every consumer; an ImageView scales it down, so the renderer is laid out once. */
     val sizePx: Int = (sizeDp * context.resources.displayMetrics.density).roundToInt()
@@ -61,23 +67,47 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
         layout(0, 0, sizePx, sizePx)
     }
 
+    // Stale pictures stay visible until replaced and count against the same byte budget.
+    private val stale = HashSet<String>()
     private val cache = object : LruCache<String, Bitmap>(CACHE_BYTES) {
-        override fun sizeOf(key: String, value: Bitmap): Int = value.byteCount
+        override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
+        override fun entryRemoved(evicted: Boolean, key: String, oldValue: Bitmap, newValue: Bitmap?) {
+            stale.remove(key)
+        }
     }
-
-    /**
-     * Pictures that are out of date but still shown until their replacement is drawn. Without
-     * them a new song would blank every tile at once and fill the strip back in one by one.
-     */
-    private val stale = HashMap<String, Bitmap>()
 
     private val handler = Handler(Looper.getMainLooper())
     private val pending = LinkedHashMap<String, Job>()
+    private val frames = Choreographer.getInstance()
+    private val afterFrame = Choreographer.FrameCallback { handler.post(::drawNext) }
     private var draining = false
     private var released = false
 
     /** True while a list of these pictures is moving under a finger or a fling - see [hold]. */
     private var held = false
+    private var scrolling = false
+    private var paused = false
+    private val scrollListener = object : RecyclerView.OnScrollListener() {
+        override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
+            scrolling = newState != RecyclerView.SCROLL_STATE_IDLE
+            if (!scrolling) scheduleNext()
+        }
+    }
+
+    fun trackScroll(list: RecyclerView) {
+        list.addOnScrollListener(scrollListener)
+        scrollListener.onScrollStateChanged(list, list.scrollState)
+    }
+
+    fun stopTracking(list: RecyclerView) {
+        list.removeOnScrollListener(scrollListener)
+        scrolling = false
+    }
+
+    fun pause(paused: Boolean) {
+        this.paused = paused
+        if (!paused) scheduleNext()
+    }
 
     /** True once a look has put a theme on [renderer], which a choice must take off again. */
     private var lookApplied = false
@@ -94,19 +124,20 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
     private var deviceDensity = 1f
 
     /** The picture to show for [key]: the current one, or the out-of-date one until it is replaced. */
-    fun picture(key: String): Bitmap? = cache.get(key) ?: stale[key]
+    fun picture(key: String): Bitmap? = cache.get(key)
 
     /** Whether [key]'s picture is up to date; if not, [request] it. */
-    fun isFresh(key: String): Boolean = cache.get(key) != null
+    fun isFresh(key: String): Boolean = key !in stale && cache.get(key) != null
 
     /**
-     * Queues the picture of the look [key] unless a current one exists or one is already queued.
+     * Queues at most one picture per [key], owned by the most recently bound row.
      * [profile] is read only when its turn comes, so the theme is drawn as it is then, not as it
      * was when it was asked for.
      */
-    fun request(key: String, profile: () -> WatchThemeProfile?) {
-        if (released || cache.get(key) != null || key in pending) return
+    fun request(key: String, owner: Any? = null, profile: () -> WatchThemeProfile?) {
+        if (released || isFresh(key)) return
         pending[key] = Job(
+                owner = owner,
                 draw = { profile()?.let(::renderLook) },
                 onDrawn = { picture ->
                     stale.remove(key)
@@ -145,12 +176,13 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
             companions: Map<String, Any?> = emptyMap(),
             element: PreviewElement,
             widthPx: Int,
+            owner: Any,
             onDrawn: (Bitmap) -> Unit
     ) {
         if (released) return
         val jobKey = choiceKey(key, value)
-        if (jobKey in pending) return
         pending[jobKey] = Job(
+                owner = owner,
                 draw = { renderElement(key, value, companions, element, widthPx) },
                 onDrawn = onDrawn)
         scheduleNext()
@@ -190,9 +222,15 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
         if (!holding) scheduleNext()
     }
 
+    /** A row recycled during a fling no longer needs a picture. */
+    fun cancelLook(key: String, owner: Any) {
+        // RecyclerView may have rebound a replacement holder before recycling the old one.
+        if (pending[key]?.owner === owner) pending.remove(key)
+    }
+
     /** Forgets a queued choice that scrolled away before its turn came. */
-    fun cancelChoice(key: String, value: String) {
-        pending.remove(choiceKey(key, value))
+    fun cancelChoice(key: String, value: String, owner: Any) {
+        cancelLook(choiceKey(key, value), owner)
     }
 
     /** Forgets every queued choice; the picker that asked for them has closed. */
@@ -202,12 +240,11 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
 
     /** Marks [key]'s picture out of date; it stays on screen until the next [request] replaces it. */
     fun invalidate(key: String) {
-        cache.remove(key)?.let { stale[key] = it }
+        if (cache.get(key) != null) stale.add(key)
     }
 
     fun invalidateAll() {
-        cache.snapshot().forEach { (key, picture) -> stale[key] = picture }
-        cache.evictAll()
+        stale.addAll(cache.snapshot().keys)
     }
 
     /**
@@ -292,6 +329,7 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
     /** Stops drawing and forgets every picture; the owner is going away. */
     fun release() {
         released = true
+        frames.removeFrameCallback(afterFrame)
         handler.removeCallbacksAndMessages(null)
         pending.clear()
         cache.evictAll()
@@ -300,14 +338,14 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
     }
 
     private fun scheduleNext() {
-        if (draining || held || pending.isEmpty()) return
+        if (released || draining || held || scrolling || paused || pending.isEmpty()) return
         draining = true
-        handler.post(::drawNext)
+        frames.postFrameCallback(afterFrame)
     }
 
     private fun drawNext() {
         draining = false
-        if (released || held) return
+        if (released || held || scrolling || paused) return
         val next = pending.entries.firstOrNull() ?: return
         pending.remove(next.key)
         next.value.draw()?.let(next.value.onDrawn)
@@ -390,11 +428,9 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
         /** A look is shown at 78dp on Home; a picker's grid cell needs a little more. */
         const val THUMBNAIL_DP = 112f
 
-        /** Room for every built-in layout and a full library of saved themes at a phone's density. */
-        const val CACHE_BYTES = 24 * 1024 * 1024
-
-        /** What is kept of it out of sight: at least six pictures, more than the strip shows. */
-        const val BACKGROUND_BYTES = 4 * 1024 * 1024
+        /** Keep the visible rows and a few screens on either side, at most 8 MiB total. */
+        const val CACHE_BYTES = 8 * 1024 * 1024
+        const val BACKGROUND_BYTES = 2 * 1024 * 1024
 
         const val CHOICE_PREFIX = "choice:"
     }

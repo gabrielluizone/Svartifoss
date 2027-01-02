@@ -5,6 +5,7 @@ import android.app.Dialog
 import android.content.res.ColorStateList
 import android.content.res.Configuration
 import android.graphics.Bitmap
+import android.util.LruCache
 import android.graphics.Color
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
@@ -186,6 +187,8 @@ internal object VisualChoiceDialog {
             pictures.hold(false)
             attached.forEach(live::detach)
             attached.clear()
+            grid.adapter = null
+            pager.adapter = null
         }
 
         private fun dp(value: Int) = (value * density).roundToInt()
@@ -331,12 +334,15 @@ internal object VisualChoiceDialog {
             }
 
             override fun onBindViewHolder(page: Page, index: Int) {
-                if (attached.add(page.preview)) live.attach(page.preview)
                 val value = values[index]
                 page.preview.showPreference(key, pictureValue(value), companions(value))
             }
 
-            override fun onViewRecycled(page: Page) {
+            override fun onViewAttachedToWindow(page: Page) {
+                if (attached.add(page.preview)) live.attach(page.preview)
+            }
+
+            override fun onViewDetachedFromWindow(page: Page) {
                 if (attached.remove(page.preview)) live.detach(page.preview)
             }
         }
@@ -350,7 +356,9 @@ internal object VisualChoiceDialog {
         ) : RecyclerView.Adapter<Cell>() {
 
             /** This picker's pictures, by value; dropped with it. */
-            private val drawn = HashMap<String, Bitmap>()
+            private val drawn = object : LruCache<String, Bitmap>(6 * 1024 * 1024) {
+                override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
+            }
 
             override fun getItemCount() = values.size
 
@@ -380,6 +388,7 @@ internal object VisualChoiceDialog {
 
             override fun onBindViewHolder(cell: Cell, index: Int) {
                 val value = values[index]
+                cell.value?.takeIf { it != value }?.let { pictures.cancelChoice(key, pictureValue(it), cell) }
                 cell.value = value
                 cell.itemView.contentDescription = labels[index]
                 showHighlight(cell, index == current)
@@ -390,10 +399,9 @@ internal object VisualChoiceDialog {
                 }
                 cell.picture.setImageDrawable(placeholder())
                 pictures.requestElement(
-                        key, pictureValue(value), companions(value), element, pictureWidth) { bitmap ->
-                    drawn[value] = bitmap
-                    val at = values.indexOf(value)
-                    if (at >= 0) notifyItemChanged(at)
+                        key, pictureValue(value), companions(value), element, pictureWidth, cell) { bitmap ->
+                    drawn.put(value, bitmap)
+                    if (cell.value == value) cell.picture.setImageBitmap(bitmap)
                 }
             }
 
@@ -404,8 +412,9 @@ internal object VisualChoiceDialog {
 
             override fun onViewRecycled(cell: Cell) {
                 // A cell scrolled away before its turn: its picture is not needed any more.
-                cell.value?.takeIf { it !in drawn }
-                        ?.let { pictures.cancelChoice(key, pictureValue(it)) }
+                cell.value?.let { pictures.cancelChoice(key, pictureValue(it), cell) }
+                cell.value = null
+                cell.picture.setImageDrawable(null)
             }
 
             private fun showHighlight(cell: Cell, isHighlighted: Boolean) {

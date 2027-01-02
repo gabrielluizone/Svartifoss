@@ -706,8 +706,10 @@ class WatchFaceFragment : Fragment() {
         val adapter = looksAdapter ?: return
         if (looksList !== list) {
             looksList?.layoutManager?.onSaveInstanceState()?.let { looksListState = it }
+            looksList?.let { thumbnailer?.stopTracking(it) }
             looksList?.adapter = null
             looksList = list
+            thumbnailer?.trackScroll(list)
         }
         if (list.layoutManager == null) {
             list.layoutManager = LinearLayoutManager(list.context, RecyclerView.HORIZONTAL, false)
@@ -1384,6 +1386,7 @@ class WatchFaceFragment : Fragment() {
 
     override fun onStart() {
         super.onStart()
+        thumbnailer?.pause(false)
         tickHandler.removeCallbacks(trimThumbnails)
         if (parentFragmentManager.findFragmentById(R.id.fragment_container) === this) {
             (activity as? TitledActivity)?.updateActivityTitle(getString(R.string.nav_watch_face))
@@ -1423,6 +1426,7 @@ class WatchFaceFragment : Fragment() {
         // The dialog holds a view that would outlive this fragment's view tree, and it is fed by
         // the ticker being torn down here, so it cannot be left standing.
         fullScreenPreview = null
+        pickerPreviews.clear()
         // Unanswered, so it is asked again when the tab is rebuilt.
         trackDetailsQuestion?.dismiss()
         trackDetailsQuestion = null
@@ -1436,6 +1440,7 @@ class WatchFaceFragment : Fragment() {
         tabMediator = null
         binding.watchPager.adapter = null
         pagerAttached = false
+        looksList?.let { thumbnailer?.stopTracking(it) }
         looksList?.adapter = null
         looksList = null
         looksListState = null
@@ -1445,6 +1450,8 @@ class WatchFaceFragment : Fragment() {
         thumbnailer = null
         thumbnailArtwork = null
         artworkReleased = false
+        customBackdrop = null
+        customBackdropKey = null
         miniButtonsLoadJob?.cancel()
         miniButtonsLoadJob = null
         unregisterMediaCallback()

@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.util.AttributeSet
+import android.util.LruCache
 import android.util.TypedValue
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -184,8 +185,9 @@ class ColorTreatmentPreference @JvmOverloads constructor(
         /** The value the dialog has selected; stored only on OK when there is a picture. */
         private var chosen: String? = null
 
-        /** Pictures already drawn while this dialog is open, so going back to one is instant. */
-        private val drawn = HashMap<String, Bitmap>()
+        private val drawn = object : LruCache<String, Bitmap>(4 * 1024 * 1024) {
+            override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
+        }
 
         private var previewView: ImageView? = null
         private var rowsAdapter: RowsAdapter? = null
@@ -287,7 +289,9 @@ class ColorTreatmentPreference @JvmOverloads constructor(
         }
 
         override fun onDestroyView() {
+            previewView?.setImageDrawable(null)
             previewView = null
+            drawn.evictAll()
             rowsAdapter = null
             super.onDestroyView()
         }
@@ -302,12 +306,15 @@ class ColorTreatmentPreference @JvmOverloads constructor(
 
         private fun showPicture(value: String) {
             val picture = previewView ?: return
+            // Only the final selection is visible when several rows are tapped in one frame.
+            pref.previewRenderer?.cancel()
             drawn[value]?.let {
                 picture.setImageBitmap(it)
                 return
             }
             pref.previewRenderer?.render(pref.key, value) { bitmap ->
-                drawn[value] = bitmap
+                if (previewView !== picture) return@render
+                drawn.put(value, bitmap)
                 // A later tap may have moved on before this one was drawn.
                 if (chosen == value) previewView?.setImageBitmap(bitmap)
             }

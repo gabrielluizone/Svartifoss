@@ -102,6 +102,8 @@ internal class WatchLooksAdapter(
         }
     }
 
+    override fun onViewRecycled(holder: TileHolder) = holder.releasePicture()
+
     inner class TileHolder(view: View) : RecyclerView.ViewHolder(view) {
         private val thumbnail: ImageView = view.findViewById(R.id.watch_look_thumbnail)
         private val icon: ImageView = view.findViewById(R.id.watch_look_icon)
@@ -149,7 +151,17 @@ internal class WatchLooksAdapter(
             bindColors(tile)
         }
 
+        private var pictureKey: String? = null
+
+        fun releasePicture() {
+            pictureKey?.let { thumbnailer.cancelLook(it, this) }
+            pictureKey = null
+            thumbnail.setImageDrawable(null)
+        }
+
         fun bindThumbnail(tile: WatchLookTile) {
+            if (pictureKey != tile.look.key) releasePicture()
+            pictureKey = tile.look.key
             val look = tile.look
             if (look is WatchLook.Community) {
                 thumbnail.setImageDrawable(emptyWatch())
@@ -164,7 +176,7 @@ internal class WatchLooksAdapter(
                 thumbnail.setImageDrawable(emptyWatch())
             }
             if (!thumbnailer.isFresh(look.key)) {
-                thumbnailer.request(look.key) { profileFor(look) }
+                thumbnailer.request(look.key, this) { profileFor(look) }
             }
         }
 
