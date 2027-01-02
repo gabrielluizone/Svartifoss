@@ -53,6 +53,7 @@ Passou nos testes e, quando dava, foi olhado em imagem, mas ninguém viu em um a
 - [ ] tela de volume com a barra em pé: aumentar e diminuir com o dedo, sem arrastar a barra;
 - [ ] Expressive e Material sobre uma capa quase branca sem escurecimento: título e tempo em preto;
 - [ ] transição das cores ao trocar de música;
+- [ ] Instant, ao trocar de música: a foto de cima sai inteira e sem engasgo, a de baixo fica, voltar traz a foto de volta, e várias trocas seguidas não deixam foto parada;
 - [ ] tela de um atalho (playlist): pílulas, botões e profundidade;
 - [ ] imagens do painel rápido com capa quadrada, redonda e outras formas;
 - [ ] botões selecionados escuros no painel rápido;

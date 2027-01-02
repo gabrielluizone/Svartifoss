@@ -150,10 +150,21 @@ def turn():
 def no_animations():
     scales(0); record("no_animations", 10, nothing); scales(1)
 
+def reinstall():
+    """As on a phone that has just installed it: nothing of the app is compiled or cached."""
+    import glob
+    subprocess.run(["adb", "uninstall", PKG]); subprocess.run(["adb", "install", "-t", glob.glob("apk/*.apk")[0]]); time.sleep(3)
+
+def fresh(n):
+    def run():
+        reinstall(); scales(1); record(f"fresh_real_{n}", 9, nothing, tap_icon=n % 2 == 1)
+    return run
+
 def real(n, dark):
     def run():
         night(dark); scales(1); record(f"{'dark' if dark else 'light'}_real_{n}", 9, nothing); night(False)
     return run
+for n in range(1, 6): CASES[f"fresh_real_{n}"] = fresh(n)
 for n in range(1, 6): CASES[f"dark_real_{n}"] = real(n, True); CASES[f"light_real_{n}"] = real(n, False)
 
 sh("wm size 540x1200"); sh("wm density 240"); time.sleep(5)

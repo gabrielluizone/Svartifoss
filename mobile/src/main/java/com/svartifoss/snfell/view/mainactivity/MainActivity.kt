@@ -119,9 +119,13 @@ class MainActivity : WearCompanionPhoneActivity(),
     private companion object {
         const val STATE_WAITING_FOR_WELCOME = "waitingForWelcome"
 
-        /** How long the first frame gets to reach the screen where Android does not say that it has
-         *  (before Android 10), and how long it is waited for where it does. */
-        const val FIRST_FRAME_MS = 100L
+        /** After this window's first frame is drawn, the system still has to show it, which takes a
+         *  busy phone a while. The launcher's own animation is opening the window meanwhile. */
+        const val FIRST_FRAME_SHOWS_MS = 300L
+
+        /** Android says that the frame is drawn from version 10 on. Before that, and if it never
+         *  says so, this is long enough. */
+        const val FIRST_FRAME_DRAWN_MS = 100L
         const val FIRST_FRAME_AT_MOST_MS = 1_500L
 
         /** Fallback refresh for a player that moves the active entry without publishing a new
@@ -394,9 +398,9 @@ class MainActivity : WearCompanionPhoneActivity(),
         val open = Runnable { lifecycleScope.launch { lifecycle.withResumed { launchWelcome() } } }
         decor.doOnPreDraw {
             if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-                decor.viewTreeObserver.registerFrameCommitCallback { decor.postOnAnimation(open) }
+                decor.viewTreeObserver.registerFrameCommitCallback { decor.postDelayed(open, FIRST_FRAME_SHOWS_MS) }
                 decor.postDelayed(open, FIRST_FRAME_AT_MOST_MS)
-            } else decor.postDelayed(open, FIRST_FRAME_MS)
+            } else decor.postDelayed(open, FIRST_FRAME_DRAWN_MS + FIRST_FRAME_SHOWS_MS)
         }
     }
 

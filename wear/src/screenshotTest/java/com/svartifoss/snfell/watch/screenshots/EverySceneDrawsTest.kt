@@ -84,6 +84,7 @@ class EverySceneDrawsTest {
                 }
                 pen.on(canvas, case.screen.toFloat()) {
                     pictures.draw(pen, now)
+                    pictures.drawCard(pen, now)
                     pictures.drawOver(pen, now)
                     face.scene.drawAlwaysOn(pen, now)
                 }
