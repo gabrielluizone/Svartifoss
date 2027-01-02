@@ -238,10 +238,10 @@ internal object VinylScene : Scene() {
             canvas.restore()
         }
         now.clock?.let {
-            pen.text(it, DISC_X, DISC_Y + 10f, Lettering(SceneFont(now.clockFamily), 29f), now.ink(.88f))
+            pen.clock(it, DISC_X, DISC_Y + 10f, Lettering(SceneFont(now.clockFamily), 29f), now.ink(.88f), room = 74f)
         }
         if (now.showTitle) {
-            pen.line(now.title, DISC_X, 180f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.6f), 128f, min = 12f)
+            pen.line(now.title, DISC_X, 180f, Lettering(SceneFont(now.titleFamily), 13f), now.titleInk, 128f, min = 12f)
         }
     }
 

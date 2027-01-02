@@ -42,8 +42,8 @@ class ControlsDeviceScreenshotTest {
     @Test
     fun controls() {
         DeviceScreenshots.prepare()
-        // The first open of a new install hands over to the welcome screen.
-        inMain("first") {}
+        // The first opens of a new install hand over to the welcome screen and to its setup.
+        repeat(2) { inMain("first") {} }
         look("light", dark = false)
         look("dark", dark = true)
         look("true_black", dark = true, "app_true_black" to true)
@@ -72,6 +72,9 @@ class ControlsDeviceScreenshotTest {
             scenario.press(R.id.long_press)
             SystemClock.sleep(3_000)
             DeviceScreenshots.capture("controls_${name}_hold_choices")
+            onPicker { it.findViewById<RecyclerView>(R.id.recycler).scrollToPosition(0) }
+            SystemClock.sleep(1_000)
+            DeviceScreenshots.capture("controls_${name}_hold_choices_top")
         }
     }
 
@@ -90,6 +93,17 @@ class ControlsDeviceScreenshotTest {
             openCentre(scenario)
             report += "Opened again: ${scenario.holdInWindow()}"
         }
+        inControls("controls_no_action") { scenario ->
+            openCentre(scenario)
+            scenario.press(R.id.long_press)
+            SystemClock.sleep(3_000)
+            if (!pick(context.getString(R.string.no_action))) return@inControls
+            scenario.press(R.id.ok_button)
+            SystemClock.sleep(1_200)
+            openCentre(scenario)
+            DeviceScreenshots.capture("controls_hold_no_action")
+            report += "With no action: ${scenario.holdInWindow()}"
+        }
         inSettings("settings_hold_each_state") { report += "In Settings: ${it.holdInSettings()}" }
         inSettings("settings_hold_both_states") { scenario ->
             scenario.onActivity { activity -> activity.holdRow()?.performClick() }
@@ -97,6 +111,7 @@ class ControlsDeviceScreenshotTest {
             DeviceScreenshots.capture("settings_hold_choices")
             if (!pick("Increase volume")) return@inSettings
             report += "Picked in Settings: ${scenario.holdInSettings()}"
+            DeviceScreenshots.capture("settings_hold_both_states")
         }
         inControls("controls_after_settings") { scenario ->
             openCentre(scenario)
@@ -165,10 +180,12 @@ class ControlsDeviceScreenshotTest {
 
     private fun MainActivity.holdRow(): View? {
         val title = getString(R.string.setting_wear_center_long_press)
-        fun View.row(): View? = when {
-            this is RecyclerView -> (0 until childCount).map(::getChildAt).firstOrNull { it.says(title) }
-            this is android.view.ViewGroup -> (0 until childCount).firstNotNullOfOrNull { getChildAt(it).row() }
-            else -> null
+        // The pages of Settings are in a list of their own, so the innermost list is the one.
+        fun View.row(): View? {
+            if (this !is android.view.ViewGroup) return null
+            val children = (0 until childCount).map(::getChildAt)
+            return children.firstNotNullOfOrNull { it.row() }
+                    ?: if (this is RecyclerView) children.firstOrNull { it.says(title) } else null
         }
         return window.decorView.row()
     }
@@ -197,13 +214,15 @@ class ControlsDeviceScreenshotTest {
         DeviceScreenshots.capture(name)
     }
 
-    private fun inMain(name: String, use: (ActivityScenario<MainActivity>) -> Unit) {
+    private fun inMain(name: String, again: Boolean = true, use: (ActivityScenario<MainActivity>) -> Unit) {
         try {
             ActivityScenario.launch<MainActivity>(intentFor(MainActivity::class.java)).use { scenario ->
                 SystemClock.sleep(2_500)
                 use(scenario)
             }
         } catch (e: Throwable) {
+            // Another screen can come over this one while the phone is still settling.
+            if (again) return inMain(name, again = false, use = use)
             DeviceScreenshots.capture("${name}__failed")
             DeviceScreenshots.failures += "$name: ${e.javaClass.simpleName}: ${e.message}"
         }

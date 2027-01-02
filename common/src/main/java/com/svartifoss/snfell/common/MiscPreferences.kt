@@ -298,10 +298,11 @@ object MiscPreferences {
     val WEAR_AOD_NIGHT_DIM: PreferenceDefinition<String> =
             SimplePreferenceDefinition("wear_aod_night_dim", AodNightDim.OFF.token)
 
-    /** How far the always-on display moves its content to avoid burn-in: "gentle", "standard" (the
-     *  historical distance) or "wide". Global - see [AodShift]. */
+    /** How far the always-on display moves its content to avoid burn-in, besides what the system does:
+     *  "system" (not at all), "gentle", "standard" (what it always did before 5.0) and wider ones.
+     *  Global - see [AodShift]. */
     val WEAR_AOD_SHIFT: PreferenceDefinition<String> =
-            SimplePreferenceDefinition("wear_aod_shift", AodShift.STANDARD.token)
+            SimplePreferenceDefinition("wear_aod_shift", AodShift.SYSTEM.token)
 
     /** What a tap on the dimmed screen does: "auto", "wake", "buttons" or "player" - see [AodTap].
      *  Global: it is how somebody uses the watch, not how a layout looks. */
@@ -310,6 +311,13 @@ object MiscPreferences {
 
     /** Show the clock on the always-on display. */
     val WEAR_AOD_SHOW_CLOCK: PreferenceDefinition<Boolean> = SimplePreferenceDefinition("wear_aod_show_clock", true)
+
+    /** The date beside that clock, see [AodClockNotes]. */
+    val WEAR_AOD_SHOW_DATE: PreferenceDefinition<Boolean> = SimplePreferenceDefinition("wear_aod_show_date", false)
+
+    /** The battery of the watch beside that clock. */
+    val WEAR_AOD_SHOW_BATTERY: PreferenceDefinition<Boolean> =
+            SimplePreferenceDefinition("wear_aod_show_battery", false)
 
     /** Show the track title/artist on the always-on display. */
     val WEAR_AOD_SHOW_TRACK_INFO: PreferenceDefinition<Boolean> =
@@ -325,8 +333,8 @@ object MiscPreferences {
     val WEAR_AOD_CUSTOM_COLOR: PreferenceDefinition<String> =
             SimplePreferenceDefinition("wear_aod_custom_color", "")
 
-    /** Show the outlined prev / play-pause / next row on the expressive AOD. Off = only text
-     *  and clock, for the leanest always-on screen. */
+    /** Show previous, play and next on the always-on display, where the layout has them or at its
+     *  foot ([AodTransportRow]). Off = only text and clock, for the leanest always-on screen. */
     val WEAR_AOD_SHOW_TRANSPORT: PreferenceDefinition<Boolean> =
             SimplePreferenceDefinition("wear_aod_show_transport", true)
 
@@ -1834,7 +1842,7 @@ object MiscPreferences {
             WEAR_SHADING_COLOR_MODE, WEAR_SHADING_CUSTOM_COLOR, WEAR_SHOW_SOURCE_ICON,
             VOLUME_OVERLAY_TIMEOUT, ROTARY_DEADZONE, AMBIENT_ALBUM_ART_OPACITY,
             WEAR_AOD_STYLE, WEAR_AOD_SHOW_ART, WEAR_AOD_ART_TREATMENT,
-            WEAR_AOD_SHOW_CLOCK, WEAR_AOD_SHOW_TRACK_INFO,
+            WEAR_AOD_SHOW_CLOCK, WEAR_AOD_SHOW_DATE, WEAR_AOD_SHOW_BATTERY, WEAR_AOD_SHOW_TRACK_INFO,
             WEAR_AOD_COLOR_MODE, WEAR_AOD_CUSTOM_COLOR, WEAR_AOD_SHOW_TRANSPORT, WEAR_AOD_SHOW_PROGRESS,
             WEAR_AOD_SHOW_PILLS, WEAR_AOD_SHOW_MINI_BUTTONS, WEAR_AOD_INTENSITY,
             WEAR_CLOCK_COLOR_MODE, WEAR_CLOCK_CUSTOM_COLOR, WEAR_CLOCK_OPACITY, WEAR_CLOCK_FONT,

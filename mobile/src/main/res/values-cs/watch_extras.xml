@@ -37,6 +37,7 @@
         <item>Celý den</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
+        <item>@string/aod_shift_system</item>
         <item>Jemný</item>
         <item>Běžný</item>
         <item>Široký</item>

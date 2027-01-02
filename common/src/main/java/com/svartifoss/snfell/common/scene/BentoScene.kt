@@ -109,7 +109,7 @@ internal object BentoScene : Scene() {
             pen.clock(it, CENTER, CENTER + 8f, Lettering(SceneFont(now.clockFamily), 54f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 176f, Lettering(SceneFont(now.titleFamily), 16f), now.ink(.66f), 160f,
+            pen.line(now.title, CENTER, 176f, Lettering(SceneFont(now.titleFamily), 16f), now.titleInk, 160f,
                     min = SceneMath.LEAST_TITLE)
         }
     }

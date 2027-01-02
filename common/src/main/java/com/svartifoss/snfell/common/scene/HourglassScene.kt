@@ -181,7 +181,7 @@ internal object HourglassScene : Scene() {
             }, pen.stroke(now.ink(.75f), 1.3f))
         }
         now.clock?.let {
-            pen.clock(it, CENTER, 200f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.9f))
+            pen.clockAtTheFoot(it, CENTER, 200f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.9f), top = 25f)
         }
     }
 }

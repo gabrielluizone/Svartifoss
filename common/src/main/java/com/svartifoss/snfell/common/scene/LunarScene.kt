@@ -192,7 +192,7 @@ internal object LunarScene : Scene() {
             pen.clock(it, CENTER, MOON_Y + 11f, Lettering(SceneFont(now.clockFamily), 32f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 180f, Lettering(SceneFont(now.titleFamily), 17f), now.ink(.66f), 156f,
+            pen.line(now.title, CENTER, 180f, Lettering(SceneFont(now.titleFamily), 17f), now.titleInk, 156f,
                     min = 12f)
         }
     }

@@ -37,6 +37,7 @@
         <item>Cijeli dan</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
+        <item>@string/aod_shift_system</item>
         <item>Blag</item>
         <item>Uobičajen</item>
         <item>Širok</item>

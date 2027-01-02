@@ -287,7 +287,7 @@ internal object CutoutScene : Scene() {
         if (!now.showTitle || now.isMessage) {
             now.clock?.let { pen.clock(it, CENTER, CENTER + 18f, Lettering(face, 54f), now.ink(.88f)) }
             if (now.showTitle) {
-                pen.line(now.title, CENTER, CENTER + 46f, Lettering(SceneFont(now.titleFamily), 16f), now.ink(.66f),
+                pen.line(now.title, CENTER, CENTER + 46f, Lettering(SceneFont(now.titleFamily), 16f), now.titleInk,
                         160f, SceneMath.LEAST_TITLE)
             }
             return
@@ -299,7 +299,9 @@ internal object CutoutScene : Scene() {
                 for (shape in lockup.shapes) pen.canvas.drawPath(shape, pen.stroke(now.ink(.9f), 1.2f, round = true))
             }
         }
-        now.clock?.let { pen.clock(it, CENTER, 22f, Lettering(face, 16f), now.ink(.88f)) }
+        now.clock?.let {
+            pen.clock(it, CENTER, 22f, Lettering(face, 16f), now.ink(.88f), place = ScenePen.Notes.ALONG_GLASS)
+        }
     }
 
     /** How high capital letters are, in parts of their size. */

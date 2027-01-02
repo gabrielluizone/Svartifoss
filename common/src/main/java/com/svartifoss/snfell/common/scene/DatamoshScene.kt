@@ -140,7 +140,7 @@ internal object DatamoshScene : Scene() {
             pen.clock(it, CENTER, 100f, Lettering(SceneFont(now.clockFamily), 28f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 150f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 150f, Lettering(SceneFont(now.titleFamily), 12f), now.titleInk, 150f, min = 12f)
         }
         if (now.showProgress && !now.isMessage) {
             pen.heardLine(CENTER - 60f, CENTER + 60f, 170f, now.heard, now.ink(.6f), 1.6f)
