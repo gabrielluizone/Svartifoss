@@ -82,7 +82,11 @@ import com.svartifoss.snfell.proto.ShortcutPlayMode
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.view.compose.CurvedClock
 import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
+import com.svartifoss.snfell.watch.util.WindowPieces
+import com.svartifoss.snfell.watch.view.compose.BACK_TO_TOP_KEY
+import com.svartifoss.snfell.watch.view.compose.BackToTopRow
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
+import com.svartifoss.snfell.watch.view.compose.rememberBackToTop
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
 import com.svartifoss.snfell.watch.view.panel.LocalGround
 import com.svartifoss.snfell.watch.view.panel.WindowGround
@@ -202,6 +206,7 @@ fun ShortcutDetailContent(
     val controlBackground = Modifier.queueRowSurface(controlSkin, CONTROL_OUTLINE)
     val headingInset = ShortcutDetailGeometry.sideInset(screen).dp - QUEUE_LIST_SIDE_PADDING
 
+    val backToTop = rememberBackToTop(listState)
     Box(Modifier.fillMaxSize().background(Color.Black)) {
         if (detail.cover == null) WindowGround(theme) else ShortcutBackdrop(glow)
         ScalingLazyColumn(
@@ -309,6 +314,11 @@ fun ShortcutDetailContent(
                     itemsIndexed(tracks.rows, key = { index, _ -> "track-$index" }) { _, row ->
                         TrackRow(row, rows, onSurface) { onPlayTrack(row) }
                     }
+                    if (WindowPieces.current.offersBackToTop(tracks.rows.size)) {
+                        item(key = BACK_TO_TOP_KEY) {
+                            BackToTopRow(Color(colors.heading), backToTop)
+                        }
+                    }
                 }
             }
         }
@@ -318,7 +328,8 @@ fun ShortcutDetailContent(
         val clockVisible by remember { derivedStateOf { !listState.canScrollBackward } }
         // A cover's backdrop is always dark at the rim, whatever the theme's ground is.
         CompositionLocalProvider(LocalGround provides rows.ground) {
-            CurvedClock(visible = clockVisible, fontWeight = FontWeight.Bold)
+            CurvedClock(
+                    visible = clockVisible, fontWeight = FontWeight.Bold, list = listState)
 
             // A scrolling page says so, the way the queue and the menu do (Wear OS quality
             // guideline WO-V8). This was the one scrolling screen without it, and the one Google's

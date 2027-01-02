@@ -81,6 +81,7 @@ import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.wear.compose.foundation.lazy.AutoCenteringParams
 import androidx.wear.compose.foundation.lazy.ScalingLazyColumn
 import androidx.wear.compose.foundation.lazy.ScalingLazyListState
 import androidx.wear.compose.foundation.lazy.itemsIndexed
@@ -115,14 +116,19 @@ import com.svartifoss.snfell.watch.theme.LocalWatchTrackTextStyles
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.util.WatchMotion
+import com.svartifoss.snfell.watch.util.WindowPieces
 import com.svartifoss.snfell.watch.view.compose.CurvedClock
+import com.svartifoss.snfell.watch.view.compose.BACK_TO_TOP_KEY
+import com.svartifoss.snfell.watch.view.compose.BackToTopRow
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
+import com.svartifoss.snfell.watch.view.compose.EdgeButtonList
 import com.svartifoss.snfell.watch.view.compose.EqualizerBars
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
 import com.svartifoss.snfell.watch.view.compose.LobesShape
 import com.svartifoss.snfell.watch.view.compose.SuperellipseShape
 import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
 import com.svartifoss.snfell.watch.view.compose.moonShadow
+import com.svartifoss.snfell.watch.view.compose.rememberBackToTop
 import com.svartifoss.snfell.watch.view.compose.trackMarquee
 import com.svartifoss.snfell.watch.view.panel.LocalGround
 import com.svartifoss.snfell.watch.view.panel.MeasuredBackdrop
@@ -911,6 +917,8 @@ private fun QueueList(
         }
     }
 
+    val pieces = WindowPieces.current
+    val backToTop = rememberBackToTop(listState)
     Box(Modifier.fillMaxSize()) {
         // Under the rows, so the line passes behind every cover and through the gaps between
         // them - the stations sit on it rather than it being drawn over their artwork.
@@ -924,10 +932,8 @@ private fun QueueList(
                     stationX = metrics.stationCenter,
                     colors = routeColors)
         }
-        when {
-            items == null && !loadTimedOut -> QueueLoadingIndicator(accentColor)
-            items.isNullOrEmpty() -> QueueEmptyMessage()
-            else -> ScalingLazyColumn(
+        val list: @Composable (Dp) -> Unit = { foot ->
+            if (items != null) ScalingLazyColumn(
                     modifier = Modifier.fillMaxSize(),
                     state = listState,
                     // Extra top padding leaves room for the curved clock at the top bezel.
@@ -935,7 +941,9 @@ private fun QueueList(
                             start = QUEUE_LIST_SIDE_PADDING,
                             end = QUEUE_LIST_SIDE_PADDING,
                             top = 36.dp,
-                            bottom = 26.dp),
+                            bottom = foot),
+                    // A button at the foot needs the list to end where its last row does.
+                    autoCentering = if (pieces.edgeButton) null else AutoCenteringParams(),
                     verticalArrangement = Arrangement.spacedBy(appearance.spacingDp.dp),
                     // Same fix as MenuScreen: the old overload (no rotary param) is a deprecated
                     // compatibility shim whose legacy touch path is why swipes weren't scrolling.
@@ -973,7 +981,10 @@ private fun QueueList(
                             lateCovers = lateCovers
                     )
                 }
-                if (canLoadMore) {
+                if (pieces.offersBackToTop(items.size)) {
+                    item(key = BACK_TO_TOP_KEY) { BackToTopRow(accentColor, backToTop) }
+                }
+                if (canLoadMore && !pieces.edgeButton) {
                     item(key = LOAD_MORE_KEY) {
                         LoadMoreRow(
                                 accentColor = accentColor,
@@ -987,12 +998,24 @@ private fun QueueList(
                 }
             }
         }
+        when {
+            items == null && !loadTimedOut -> QueueLoadingIndicator(accentColor)
+            items.isNullOrEmpty() -> QueueEmptyMessage()
+            pieces.edgeButton -> EdgeButtonList(
+                    listState = listState,
+                    label = if (canLoadMore) stringResource(R.string.queue_load_more) else null,
+                    loading = loadingMore,
+                    accent = accentColor,
+                    onClick = onLoadMore,
+                    list = list)
+            else -> list(26.dp)
+        }
 
         // Fades out as the user scrolls down (centerItemIndex > 0 means the header is no longer
         // the center item) so it doesn't overlap the list content. derivedStateOf so this scope
         // only recomposes when the boolean flips, not on every center-item change while scrolling.
         val clockVisible by remember { derivedStateOf { listState.centerItemIndex == 0 } }
-        CurvedClock(visible = clockVisible)
+        CurvedClock(visible = clockVisible, list = listState)
 
         CurvedScrollIndicator(listState)
     }

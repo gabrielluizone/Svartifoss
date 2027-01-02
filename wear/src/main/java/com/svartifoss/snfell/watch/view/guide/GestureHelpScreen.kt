@@ -37,7 +37,11 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.view.compose.CurvedClock
 import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
+import com.svartifoss.snfell.watch.util.WindowPieces
+import com.svartifoss.snfell.watch.view.compose.BACK_TO_TOP_KEY
+import com.svartifoss.snfell.watch.view.compose.BackToTopRow
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
+import com.svartifoss.snfell.watch.view.compose.rememberBackToTop
 import com.svartifoss.snfell.watch.view.panel.WindowSurface
 import com.svartifoss.snfell.watch.view.panel.WindowTheme
 
@@ -57,6 +61,7 @@ internal fun GestureHelpScreen(
     }) { isBackground ->
         if (isBackground) return@SwipeToDismissBox
         val listState = rememberScalingLazyListState(initialCenterItemIndex = 0)
+        val backToTop = rememberBackToTop(listState)
         WindowSurface(theme) {
             ScalingLazyColumn(
                     modifier = Modifier.fillMaxSize(),
@@ -86,10 +91,13 @@ internal fun GestureHelpScreen(
                     HelpText(stringResource(R.string.guide_change_on_phone), 11f,
                             theme.ink.copy(alpha = .6f), modifier = Modifier.padding(top = 8.dp))
                 }
+                if (WindowPieces.current.offersBackToTop(sections.sumOf { it.lines.size })) {
+                    item(key = BACK_TO_TOP_KEY) { BackToTopRow(theme.accent, backToTop) }
+                }
             }
             // The clock sits where the rows pass at the top, so it shows with the list at rest.
             val clockVisible by remember { derivedStateOf { listState.centerItemIndex <= 1 } }
-            CurvedClock(visible = clockVisible)
+            CurvedClock(visible = clockVisible, list = listState)
             CurvedScrollIndicator(listState)
         }
     }

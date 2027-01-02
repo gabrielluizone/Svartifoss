@@ -1,5 +1,8 @@
 package com.svartifoss.snfell.watch.view
 
+import com.svartifoss.snfell.common.ScrollBarShape
+import com.svartifoss.snfell.common.WindowFx
+import com.svartifoss.snfell.watch.util.WindowPieces
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -192,6 +195,7 @@ class CircularQuickActionsScrollView @JvmOverloads constructor(
         val range = scrollRange()
         indicator?.update(
                 fraction = quickActionScrollFraction(scrollY, range),
+                share = ScrollBarShape.size(height.toFloat(), (height + range).toFloat()),
                 scrollable = range > 0,
                 show = showIndicator
         )
@@ -223,7 +227,10 @@ class QuickActionsScrollIndicatorView @JvmOverloads constructor(
     }
     private val indicatorBounds = RectF()
     private var scrollFraction = 0f
+    private var visibleShare = ScrollBarShape.MAX_SIZE
     private var scrollable = false
+    private val pieces = ScrollBarShape()
+    private val piecesPaint = Paint(Paint.ANTI_ALIAS_FLAG)
     private val fadeOut = Runnable {
         animate().cancel()
         animate().alpha(0f).setDuration(INDICATOR_FADE_MS).start()
@@ -236,8 +243,9 @@ class QuickActionsScrollIndicatorView @JvmOverloads constructor(
         importantForAccessibility = IMPORTANT_FOR_ACCESSIBILITY_NO
     }
 
-    internal fun update(fraction: Float, scrollable: Boolean, show: Boolean) {
+    internal fun update(fraction: Float, share: Float, scrollable: Boolean, show: Boolean) {
         this.scrollFraction = fraction.coerceIn(0f, 1f)
+        this.visibleShare = share
         this.scrollable = scrollable
         if (!scrollable) {
             hideImmediately()
@@ -267,6 +275,12 @@ class QuickActionsScrollIndicatorView @JvmOverloads constructor(
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         if (!scrollable) return
+        if (WindowPieces.current.scrollBar) {
+            pieces.lay(scrollFraction, visibleShare, min(width, height) / density)
+            WindowFx.scrollBar(canvas, pieces, width / 2f, height / 2f, density, Color.WHITE, 1f,
+                    layoutDirection == LAYOUT_DIRECTION_RTL, piecesPaint)
+            return
+        }
 
         val strokeInset = trackPaint.strokeWidth / 2f + 2f * density
         val side = min(width, height).toFloat() - strokeInset * 2f

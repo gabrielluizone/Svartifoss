@@ -49,7 +49,11 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.ThemeSections
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.view.compose.CurvedClock
+import com.svartifoss.snfell.watch.util.WindowPieces
+import com.svartifoss.snfell.watch.view.compose.BACK_TO_TOP_KEY
+import com.svartifoss.snfell.watch.view.compose.BackToTopRow
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
+import com.svartifoss.snfell.watch.view.compose.rememberBackToTop
 import com.svartifoss.snfell.watch.view.panel.WindowSurface
 import com.svartifoss.snfell.watch.view.panel.WindowTheme
 import com.svartifoss.snfell.watch.view.panel.windowRow
@@ -126,6 +130,7 @@ private fun FaceList(
         FacePickerRows.openingRow(rows, selectedFace)?.let { listState.scrollToItem(it) }
     }
 
+    val backToTop = rememberBackToTop(listState)
     Box(Modifier.fillMaxSize()) {
         ScalingLazyColumn(
                 modifier = Modifier.fillMaxSize(),
@@ -164,11 +169,14 @@ private fun FaceList(
                     }
                 }
             }
+            if (WindowPieces.current.offersBackToTop(rows.size)) {
+                item(key = BACK_TO_TOP_KEY) { BackToTopRow(theme.accent, backToTop) }
+            }
         }
 
         // The clock sits where the rows pass at the top, so it shows with the list at rest there.
         val clockVisible by remember { derivedStateOf { listState.centerItemIndex <= 1 } }
-        CurvedClock(visible = clockVisible)
+        CurvedClock(visible = clockVisible, list = listState)
         CurvedScrollIndicator(listState)
     }
 }

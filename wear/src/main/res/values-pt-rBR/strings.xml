@@ -206,4 +206,6 @@
     <string name="no_phone_app_button">Abrir no celular</string>
     <string name="github_page_opened">Abriu no celular</string>
     <string name="github_page_opening_failed">Não foi possível abrir no celular</string>
+
+    <string name="list_back_to_top">Voltar ao topo</string>
 </resources>

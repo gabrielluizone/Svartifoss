@@ -49,6 +49,7 @@ import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.watch.theme.GoogleSansFamily
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.util.WatchMotion
+import com.svartifoss.snfell.watch.util.WindowPieces
 import com.svartifoss.snfell.watch.view.panel.groundInk
 import kotlinx.coroutines.delay
 import java.text.SimpleDateFormat
@@ -99,8 +100,15 @@ internal fun CurvedClock(
         visible: Boolean,
         contentAlpha: Float = 1f,
         /** Regular on the list screens; a screen that sets its own heading in bold matches it. */
-        fontWeight: FontWeight = FontWeight.Normal
+        fontWeight: FontWeight = FontWeight.Normal,
+        /** The list it is over. With it the clock can stand on a pill and follow the scroll by
+         *  itself, when the windows are set to that - see [PillClock]. */
+        list: ScalingLazyListState? = null
 ) {
+    if (list != null && WindowPieces.current.clock) {
+        PillClock(rememberWindowScroll(list), fontWeight)
+        return
+    }
     val clockAlpha = animateFloatAsState(
             targetValue = if (visible) contentAlpha.coerceIn(0f, 1f) else 0f,
             animationSpec = tween(durationMillis = 200),
@@ -191,6 +199,10 @@ private const val FACE_CLOCK_SP = FaceGeometry.Classic.CLOCK_SP
  */
 @Composable
 internal fun BoxScope.CurvedScrollIndicator(listState: ScalingLazyListState) {
+    if (WindowPieces.current.scrollBar) {
+        SegmentedScrollBar(rememberWindowScroll(listState))
+        return
+    }
     CurvedScrollIndicatorArc(scrolling = listState.isScrollInProgress) {
         val total = listState.layoutInfo.totalItemsCount
         if (total <= 1) {
@@ -211,6 +223,10 @@ internal fun BoxScope.CurvedScrollIndicator(listState: ScalingLazyListState) {
  */
 @Composable
 internal fun BoxScope.CurvedScrollIndicator(scrollState: ScrollState) {
+    if (WindowPieces.current.scrollBar) {
+        SegmentedScrollBar(rememberWindowScroll(scrollState))
+        return
+    }
     CurvedScrollIndicatorArc(scrolling = scrollState.isScrollInProgress) {
         val end = scrollState.maxValue
         // Int.MAX_VALUE until the first measure: with no range yet there is nothing to show.

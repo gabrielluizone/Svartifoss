@@ -17,6 +17,7 @@ import com.svartifoss.snfell.common.logging.ReleaseLogcatTree
 import com.svartifoss.snfell.watch.util.ErrorsOnlyExceptionWearTree
 import com.svartifoss.snfell.watch.util.FrontActivity
 import com.svartifoss.snfell.watch.util.WatchMotion
+import com.svartifoss.snfell.watch.util.WindowPieces
 import com.svartifoss.snfell.watch.view.queue.releaseBlurredCovers
 import com.svartifoss.snfell.watch.view.shortcut.ShortcutGlow
 import dagger.hilt.android.HiltAndroidApp
@@ -75,6 +76,7 @@ class SvartifossWatchApp : android.app.Application() {
         // well as the phone's source copy before any screen resolves the active face.
         MatejdroArtistAutosizeMigration.repair(preferences)
         PreferencesBus.value = preferences
+        WindowPieces.start()
 
         // Recover missing durable settings on first install or after a message-only update.
         val scope = CoroutineScope(SupervisorJob() + Dispatchers.Default)

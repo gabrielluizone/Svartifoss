@@ -308,4 +308,6 @@
     <string name="no_phone_app_button">Open on phone</string>
     <string name="github_page_opened">Opened on phone</string>
     <string name="github_page_opening_failed">Could not open on phone</string>
+
+    <string name="list_back_to_top">Back to top</string>
 </resources>

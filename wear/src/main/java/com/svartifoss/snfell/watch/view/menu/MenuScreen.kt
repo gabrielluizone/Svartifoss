@@ -68,9 +68,13 @@ import com.svartifoss.snfell.watch.communication.CustomListWithBitmaps
 import com.svartifoss.snfell.watch.config.ButtonAction
 import com.svartifoss.snfell.watch.theme.LocalWatchUiFontFamily
 import com.svartifoss.snfell.watch.view.compose.CurvedClock
+import com.svartifoss.snfell.watch.util.WindowPieces
+import com.svartifoss.snfell.watch.view.compose.BACK_TO_TOP_KEY
+import com.svartifoss.snfell.watch.view.compose.BackToTopRow
 import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
 import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
+import com.svartifoss.snfell.watch.view.compose.rememberBackToTop
 import com.svartifoss.snfell.watch.view.panel.WindowSurface
 import com.svartifoss.snfell.watch.view.panel.WindowTheme
 import com.svartifoss.snfell.watch.view.panel.windowRow
@@ -229,6 +233,12 @@ private fun MenuListLayer(
             }
         }
 
+        val rows = when (content) {
+            null -> 0
+            is MenuContent.Actions -> content.items.size
+            is MenuContent.Custom -> content.list.items.size
+        }
+        val backToTop = rememberBackToTop(listState)
         val header = when (content) {
             null -> null
             is MenuContent.Actions -> MenuHeader.ACTIONS
@@ -302,6 +312,10 @@ private fun MenuListLayer(
                         }
                     }
                 }
+                // After every entry: the crown's button confirms by place, and finds none here.
+                if (WindowPieces.current.offersBackToTop(rows)) {
+                    item(key = BACK_TO_TOP_KEY) { BackToTopRow(theme.accent, backToTop) }
+                }
             }
         }
 
@@ -311,7 +325,7 @@ private fun MenuListLayer(
         val clockVisible by remember {
             derivedStateOf { listState.centerItemIndex <= MenuListLayout.LEADING_ROWS }
         }
-        CurvedClock(visible = clockVisible || content == null)
+        CurvedClock(visible = clockVisible || content == null, list = listState)
         CurvedScrollIndicator(listState)
     }
 }
