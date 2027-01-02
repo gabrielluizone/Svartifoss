@@ -1,0 +1,14 @@
+--------- beginning of system
+01-02 05:54:05.990 I/ActivityTaskManager(  540): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[415,715][512,892]} with LAUNCH_MULTIPLE from uid 10169 (BAL_ALLOW_ALLOWLISTED_COMPONENT) result code=0
+01-02 05:54:11.553 I/ActivityTaskManager(  540): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+--------- beginning of main
+01-02 05:54:11.851 W/OpenGLRenderer( 5561): Unknown dataspace 0
+01-02 05:54:12.028 I/Choreographer( 5561): Skipped 278 frames!  The application may be doing too much work on its main thread.
+01-02 05:54:12.042 W/ActivityTaskManager(  540): Activity top resumed state loss timeout for ActivityRecord{d827cfd u0 com.svartifoss.snfell/.LauncherIconOriginal t8}
+01-02 05:54:12.042 W/ActivityTaskManager(  540): Activity pause timeout for ActivityRecord{d827cfd u0 com.svartifoss.snfell/.LauncherIconOriginal t8}
+01-02 05:54:12.881 I/Choreographer( 5561): Skipped 30 frames!  The application may be doing too much work on its main thread.
+01-02 05:54:13.553 W/OpenGLRenderer( 5561): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 05:54:14.105 I/ActivityTaskManager(  540): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity for user 0: +8s139ms
+01-02 05:54:14.167 I/OpenGLRenderer( 5561): Davey! duration=1682ms; Flags=1, FrameTimelineVsyncId=18315, IntendedVsync=70035667393, Vsync=70535667373, InputEventId=0, HandleInputStart=70548977027, AnimationStart=70548980642, PerformTraversalsStart=70548982966, DrawStart=71435353208, FrameDeadline=70052334059, FrameInterval=70548721195, FrameStartTime=16666666, SyncQueued=71469697551, SyncStart=71470067092, IssueDrawCommandsStart=71620799100, SwapBuffers=71629760773, FrameCompleted=71718758686, DequeueBufferDuration=2824, QueueBufferDuration=153840, GpuCompleted=71718758686, SwapBuffersCompleted=71710907880, DisplayPresentTime=0, CommandSubmissionCompleted=71629760773, 
+01-02 05:54:14.323 I/Choreographer( 5561): Skipped 46 frames!  The application may be doing too much work on its main thread.
+01-02 05:54:17.795 I/ActivityTaskManager(  540): Activity reported stop, but no longer stopping: ActivityRecord{b23fb9a u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
