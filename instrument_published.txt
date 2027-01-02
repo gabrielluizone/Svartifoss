@@ -1,0 +1,8 @@
+
+com.svartifoss.snfell.watch.screenshots.CustomizedLayoutsDeviceTest:.
+
+Time: 127.637
+
+OK (1 test)
+
+
