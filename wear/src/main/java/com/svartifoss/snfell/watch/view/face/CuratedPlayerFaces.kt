@@ -83,6 +83,7 @@ import com.svartifoss.snfell.common.CenterTouchSize
 import com.svartifoss.snfell.common.PaletteTransforms
 import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.Text
+import com.svartifoss.snfell.common.TextGround
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.TextBlockPosition
 import com.svartifoss.snfell.common.TransportColors
@@ -2151,8 +2152,9 @@ private fun BoxScope.MaterialComposition(
     }
 
     val discSize = screen * FaceGeometry.Material.DISC
-    val colors = state.transportColors(TransportRow.MATERIAL)
+    val colors = state.rowColors(TransportRow.MATERIAL)
     val own = sheet == null && state.transportStyle !in TransportColors.styles
+    val ground = state.textGround ?: TextGround()
     val glass = TransportRow.glass(TransportRow.MATERIAL, state.transportStyle)?.takeIf { shown }
     val glassTints = remember(glass, state.accentColor) {
         glass?.let { GlassRowTints(it.tone, state.accentColor) }
@@ -2209,7 +2211,8 @@ private fun BoxScope.MaterialComposition(
                 // ring on Expressive, so it remains present independently of the optional extra
                 // progress indicators used by the other curated layouts.
                 drawArc(
-                        color = if (sheet == null) Color.White.copy(alpha = 0.18f) else Color(colors.ringRest),
+                        color = if (sheet != null) Color(colors.ringRest)
+                                else Color(ground.ringRest(.18f)),
                         startAngle = -90f,
                         sweepAngle = 360f,
                         useCenter = false,
@@ -2218,7 +2221,7 @@ private fun BoxScope.MaterialComposition(
                         style = Stroke(width = stroke)
                 )
                 drawArc(
-                        color = Color(if (sheet == null) state.progressColor else colors.ring),
+                        color = Color(if (sheet == null) ground.ring(state.progressColor) else colors.ring),
                         startAngle = -90f,
                         sweepAngle = progress() * 360f,
                         useCenter = false,

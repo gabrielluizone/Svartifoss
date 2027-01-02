@@ -100,7 +100,9 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import com.svartifoss.snfell.common.RoundScreenText
 import com.svartifoss.snfell.common.R as commonR
+import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportGlyphs
+import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.TransportMorph
 import com.svartifoss.snfell.common.TextBlockAlign
 import com.svartifoss.snfell.common.TextBlockPosition
@@ -2065,6 +2067,14 @@ internal fun titleTextColor(state: NowPlayingFaceState, designed: Color): Color 
 /** The white of a title, as far as it can be read over this cover: see [TextGround]. */
 internal val NowPlayingFaceState.titleInk: Color
     get() = textGround?.let { Color(it.titleInk) } ?: Color.White
+
+/** The buttons of Expressive or Material ([face]) the same way. Glass has an ink of its own. */
+@Composable
+internal fun NowPlayingFaceState.rowColors(face: String): TransportColors {
+    val colors = transportColors(face)
+    val glazed = TransportRow.sheet(face, transportStyle) ?: TransportRow.glass(face, transportStyle)
+    return if (glazed != null) colors else textGround?.row(colors) ?: colors
+}
 
 /** The same of a time that the face draws in white at [designed]. */
 internal fun NowPlayingFaceState.timeInk(designed: Float): Color =

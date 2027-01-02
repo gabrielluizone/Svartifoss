@@ -5357,7 +5357,8 @@ class MainActivity : WearCompanionWatchActivity(),
                 }
             }
         }
-        surface.iconColor(screenButtonIconTintable[slotCode] ?: true, screenButtonIconInk[slotCode])
+        surface.iconColor(screenButtonIconTintable[slotCode] ?: true, screenButtonIconInk[slotCode],
+                behind = miniButtonGround)
                 ?.let(button::setColorFilter)
 
         (button.background as? GradientDrawable)?.let { applyButtonShape(it, heightPx, density) }
@@ -6125,7 +6126,14 @@ class MainActivity : WearCompanionWatchActivity(),
         updateGlass()
         if (!overlayActive) binding.seekBar.ground = playerRingGround()
         applyClassicInk()
-        if (!inAmbient) textGround().let { ground -> updateFaceState { it.copy(textGround = ground) } }
+        if (inAmbient) return
+        val ground = textGround()
+        updateFaceState { it.copy(textGround = ground) }
+        val underButtons = ground?.let { sampleBackdropBand(TextAreas.MINI_BUTTONS) }
+        if (underButtons != miniButtonGround) {
+            miniButtonGround = underButtons
+            styleScreenButtons()
+        }
     }
 
     /** What the View faces write in where their design says white: see [applyClassicInk]. */
@@ -7199,7 +7207,11 @@ class MainActivity : WearCompanionWatchActivity(),
             else TextGround(
                     title = if (titleBackdropSpec.isNone && titleOutlineSpec.isNone) titleBand() else null,
                     artist = if (artistAdaptiveContrast && artistBackdropSpec.isNone) artistBand() else null,
-                    time = sampleBackdropBand(TextAreas.TIME))
+                    time = sampleBackdropBand(TextAreas.TIME),
+                    controls = sampleBackdropBand(TextAreas.CONTROLS))
+
+    /** What the mini buttons of those two lie on, null on every other layout. */
+    private var miniButtonGround: BackdropBand? = null
 
     /**
      * The resolved shadow for one element, or null when it draws nothing.

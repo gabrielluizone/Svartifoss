@@ -70,6 +70,7 @@ import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.TextBlockPosition
+import com.svartifoss.snfell.common.TextGround
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportRow
@@ -153,7 +154,8 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                 typography = state.clockTypography
         )
 
-        val colors = state.transportColors(TransportRow.EXPRESSIVE)
+        val colors = state.rowColors(TransportRow.EXPRESSIVE)
+        val ground = state.textGround ?: TextGround()
         val glass = TransportRow.glass(TransportRow.EXPRESSIVE, state.transportStyle)
                 ?.takeIf { state.showControls }
         val glassTints = remember(glass, surfaceAccent) {
@@ -294,8 +296,8 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     cookieSize = metrics.cookie,
                     ringStroke = metrics.ringStroke,
                     colors = colors,
-                    ringColor = Color(if (sheet == null) state.progressColor else colors.ring),
-                    ringRest = if (sheet == null) Color.White.copy(alpha = 0.30f) else Color(colors.ringRest),
+                    ringColor = Color(if (sheet == null) ground.ring(state.progressColor) else colors.ring),
+                    ringRest = Color(if (sheet == null) ground.ringRest(.30f) else colors.ringRest),
                     iconAlpha = expressiveIconAlpha,
                     iconScale = themeTokens.iconScale,
                     glass = glass,

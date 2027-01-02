@@ -50,6 +50,26 @@ class TextGroundTest {
     }
 
     @Test
+    fun `the buttons stay white until nothing holds them`() {
+        val own = TransportColors(0x1AFFFFFF, Legibility.WHITE, 0, Legibility.WHITE, sideLine = Legibility.WHITE)
+        listOf(TextGround(), TextGround(controls = black), TextGround(controls = BackdropBand(.5f, .05f, .9f))).forEach {
+            assertEquals(own, it.row(own))
+            assertEquals(0xFFDDE6EE.toInt(), it.ring(0xFFDDE6EE.toInt()))
+            assertEquals(0x2EFFFFFF, it.ringRest(.18f))
+        }
+        val pale = TextGround(controls = white)
+        val turned = pale.row(own)
+        assertEquals(Legibility.BLACK, turned.ink)
+        assertEquals(Legibility.BLACK, turned.sideInk)
+        assertEquals(Legibility.BLACK, turned.sideLine)
+        assertEquals("no line stays no line", 0, turned.line)
+        assertTrue(Legibility.ratioToLuminance(pale.ring(0xFFDDE6EE.toInt()), .9) >= Legibility.GLYPH - .05)
+        // A button with a fill of its own holds its icon whatever the cover is like.
+        val dark = TransportColors(0xFF202024.toInt(), Legibility.WHITE, 0xFF202024.toInt(), Legibility.WHITE)
+        assertEquals(dark, pale.row(dark))
+    }
+
+    @Test
     fun `the colours are measured where the layout writes`() {
         // As far down as the phone and the watch draw them: see ExpressivePreviewText.
         listOf("expressive", "material", "now_playing", "kitkat").forEach { face ->
