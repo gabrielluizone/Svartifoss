@@ -167,9 +167,11 @@ private fun BoxScope.FrameHeaderRow(state: NowPlayingFaceState, screen: Dp, cont
         if (!state.showTrackTime) return@Row
         val time = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH)
         // Beside a long name the whole readout was cut in the middle of the length. There it gives
-        // up the length, and then its place.
+        // up the length, then a larger size than its own, and then its place.
+        val short = TrackTimeFormat.withoutLength(time)
+        val larger = maxOf(1f, state.trackTimeTypography.scale)
         FirstThatFits(Modifier.weight(1f)) {
-            listOf(time, TrackTimeFormat.withoutLength(time)).distinct().forEach { text ->
+            listOf(time to 1f, short to 1f, short to larger).distinct().forEach { (text, smaller) ->
                 TrackTimeText(
                         text = text,
                         state = state,
@@ -177,7 +179,7 @@ private fun BoxScope.FrameHeaderRow(state: NowPlayingFaceState, screen: Dp, cont
                         // reads against the card itself rather than against a filled chip.
                         color = Color.White.copy(alpha = .62f),
                         fontFamily = state.artistFont,
-                        fontSize = FaceGeometry.Frame.TRACK_TIME_TEXT_SIZE_SP.sp,
+                        fontSize = (FaceGeometry.Frame.TRACK_TIME_TEXT_SIZE_SP / smaller).sp,
                         textAlign = TextAlign.End)
             }
         }

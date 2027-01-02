@@ -14,6 +14,15 @@ import com.svartifoss.snfell.common.color.Legibility
  */
 class AdaptiveTextContrastTest {
 
+    /** A hidden cover is a black field, unless a pale page was laid over it. */
+    @Test
+    fun aHiddenCoverUnderAPalePageIsMeasured() {
+        val page = BackdropBand.uniform(.8f)
+        val hidden = PlayerBackgroundStyle.HIDDEN
+        assertEquals(page, AdaptiveTextContrast.backdropBand(hidden, covered = true) { page })
+        assertEquals(BackdropBand.uniform(0f), AdaptiveTextContrast.backdropBand(hidden) { page })
+    }
+
     /** The case the feature exists for: a dark accent on a dark cover was unreadable. */
     @Test
     fun aDarkColourOnADarkBackgroundIsLifted() {

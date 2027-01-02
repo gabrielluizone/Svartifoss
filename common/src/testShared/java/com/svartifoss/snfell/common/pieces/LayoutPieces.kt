@@ -89,8 +89,9 @@ object LayoutPieces {
                         if (name == "title") "wrap3" else "shrink", given = shown, long = true),
                 piece("$name.color", "wear_${name}_custom_color", RED, GREEN,
                         given = picked + ("wear_${name}_color_mode" to "custom")),
+                // The tone of the theme, which some layouts come with, makes a dark colour light.
                 piece("$name.dark", "wear_${name}_custom_color", "#000000", "#707070",
-                        given = picked + ("wear_${name}_color_mode" to "custom")),
+                        given = picked + mapOf("wear_${name}_color_mode" to "custom", "wear_${name}_color_modifier" to "none")),
                 piece("$name.tone", "wear_${name}_color_modifier", "none", "greyscale",
                         given = picked + ("wear_${name}_color_mode" to "expressive")),
                 piece("$name.shadow", "wear_${name}_shadow_style", "none", "neon",
@@ -179,9 +180,9 @@ object LayoutPieces {
                     // The controls.
                     piece("controls.show", "wear_classic_icons_visible", true, false, some = true),
                     piece("controls.style", "wear_transport_style", "light", "outline", some = true),
-                    // Poster and Studio have only the mark of a paused song, without a row of buttons.
-                    piece("controls.look", "wear_screen_theme", "default", "amoled", given = NO_ROW, paused = true,
-                            some = true),
+                    // Poster and Studio have only the play mark, which comes switched off.
+                    piece("controls.look", "wear_screen_theme", "default", "minimal",
+                            given = mapOf("wear_classic_icons_visible" to true), some = true),
                     piece("buttons.show", "wear_mini_buttons_mode", "always", "never"),
                     piece("buttons.surface", "screen_buttons_bg_style", "transparent", "solid_album", given = ROW),
                     piece("buttons.place", "screen_buttons_curve_style", "arc", "side_right", given = ROW),

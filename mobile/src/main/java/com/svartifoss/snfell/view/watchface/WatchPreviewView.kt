@@ -110,6 +110,7 @@ import com.svartifoss.snfell.common.WindowColors
 import com.svartifoss.snfell.common.OverlayBackdropTextures
 import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.PaletteTransforms
+import com.svartifoss.snfell.common.arePale
 import com.svartifoss.snfell.common.over
 import com.svartifoss.snfell.common.glass.GlassBehind
 import com.svartifoss.snfell.common.glass.GlassCut
@@ -3942,7 +3943,9 @@ class WatchPreviewView @JvmOverloads constructor(
         val style = PlayerBackgroundStyle.fromPreference(artStyle)
         val pixels = IntArray(small.width * small.height)
         // Split has its panel even where its cover is hidden, and that is in the picture already.
-        if (style.hidesArtwork && face != "split") pixels.fill(style.flatAlbumFill?.let(::flatAlbumFillColor) ?: Color.BLACK)
+        // So is a pale colour that was picked for the background.
+        if (style.hidesArtwork && face != "split" && !backgroundLayers.arePale)
+            pixels.fill(style.flatAlbumFill?.let(::flatAlbumFillColor) ?: Color.BLACK)
         else small.getPixels(pixels, 0, small.width, 0, 0, small.width, small.height)
         playerGroundKey = composedBackdropKey
         coverGroundFace = null
@@ -4098,7 +4101,8 @@ class WatchPreviewView @JvmOverloads constructor(
             PlayerBackgroundStyle.fromPreference(artStyle),
             flatFillLuminance = { slot ->
                 AdaptiveTextContrast.relativeLuminance(flatAlbumFillColor(slot))
-            }) {
+            },
+            covered = backgroundLayers.arePale) {
         val composed = composedBackdrop() ?: return@backdropBand null
         val samples = FloatArray(BackdropBand.COLUMNS * BackdropBand.ROWS)
         var count = 0
@@ -15620,15 +15624,17 @@ class WatchPreviewView @JvmOverloads constructor(
             textPaint.typeface = trackTimeTypeface(trackTextFamily(title = false), false)
             textPaint.letterSpacing = trackTimeTypographySpec.trackingEm
             val room = frameTimeRoom - dp(FaceGeometry.Frame.TIME_GAP_DP)
-            val time = listOf(timeText(), TrackTimeFormat.withoutLength(timeText()))
-                    .firstOrNull { textPaint.measureText(it) <= room }.orEmpty()
+            val short = TrackTimeFormat.withoutLength(timeText())
+            val larger = maxOf(1f, trackTimeTypographySpec.scale)
+            val (time, smaller) = listOf(timeText() to 1f, short to 1f, short to larger)
+                    .firstOrNull { (text, part) -> textPaint.measureText(text) / part <= room } ?: ("" to 1f)
             textPaint.letterSpacing = 0f
             drawTrackTimeText(
                     canvas,
                     time,
                     card.right - contentInset,
-                    rowTop + rowHeight / 2f - (metrics.ascent + metrics.descent) / 2f,
-                    timeSize,
+                    rowTop + rowHeight / 2f - (metrics.ascent + metrics.descent) / smaller / 2f,
+                    timeSize / smaller,
                     0x9EFFFFFF.toInt(),
                     trackTextFamily(title = false)
             )
