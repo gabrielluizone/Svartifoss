@@ -165,6 +165,8 @@ class WindowContrastScreenshotTest {
             } },
             Window("shortcuts") { Themed(look) { Menu(MenuContent.Custom(shortcuts(look.art)), it) } },
             Window("players") { Themed(look) { Menu(MenuContent.Custom(players()), it) } },
+            Window("outputs") { Themed(look) { Menu(
+                    MenuContent.Custom(outputs(), offersPairing = true), it) } },
             Window("menu") { Themed(look) { Menu(MenuContent.Actions(actions()), it) } },
             Window("help") { Themed(look) {
                 GestureHelpScreen(listOf(GuidePage("The player", emptyList(),
@@ -435,6 +437,9 @@ class WindowContrastScreenshotTest {
     private fun players() = CustomListWithBitmaps(1L, CustomLists.OPEN_PLAYERS, listOf(
             entry("1", "Symfonium", "Playing"), entry("2", "YouTube Music", "Paused"),
             entry("3", "Poweramp", null)), activeEntryId = "1")
+
+    private fun outputs() = CustomListWithBitmaps(1L, CustomLists.AUDIO_OUTPUTS, listOf(
+            entry("1", "Galaxy Buds2", "Current"), entry("2", "Phone", null)), activeEntryId = "1")
 
     private fun actions() = listOf("Volume up", "Back 10 seconds", "Close").map {
         ButtonAction(it, androidx.core.content.ContextCompat.getDrawable(
