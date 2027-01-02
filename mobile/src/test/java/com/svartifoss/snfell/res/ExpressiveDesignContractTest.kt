@@ -58,6 +58,14 @@ class ExpressiveDesignContractTest {
     }
 
     @Test
+    fun `no layout colours a box by the platform's attribute`() {
+        // Material's box draws its mark over itself, and the platform then paints both the same.
+        for (layout in folders("layout").flatMap { it.listFiles().orEmpty().toList() }) {
+            assertFalse(layout.name, "android:buttonTint=" in layout.readText())
+        }
+    }
+
+    @Test
     fun `it exists only with the colours of the system`() {
         for (folder in expressive) {
             val parts = folder.name.split('-')

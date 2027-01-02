@@ -29,7 +29,6 @@
             android:id="@+id/section_checkbox"
             android:layout_width="48dp"
             android:layout_height="48dp"
-            android:buttonTint="@color/svtfs_accent"
             android:clickable="true"
             android:focusable="true"
             android:importantForAccessibility="yes" />

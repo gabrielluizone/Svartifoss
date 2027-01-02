@@ -229,7 +229,11 @@ class WholeAppScreenshotTest {
         window("color") { showSvtfsColorPickerDialog(it, SvtfsAccent.resolve(it), Color.rgb(200, 90, 60), {}, {}) }
         window("pinch") { PinchSettingsDialog().show(it.supportFragmentManager, "pinch") }
         window("track_buttons") { TrackButtonsDialog.show(it) }
-        window("link") { StreamingLinkSheet(it, onConfirmed = { _, _, _ -> }).show() }
+        window("link") {
+            StreamingLinkSheet(it, onConfirmed = { _, _, _ -> }).show()
+            settle()
+            latestDialog()?.findViewById<android.widget.CheckBox>(R.id.sheet_place_in_menu)?.isChecked = true
+        }
         window("link_edit") {
             StreamingLinkSheet(it, existing = SHORTCUTS[0], onConfirmed = { _, _, _ -> }).show()
         }
