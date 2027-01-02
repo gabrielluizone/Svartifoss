@@ -97,6 +97,8 @@
 
 ### Changed
 
+- **The photos of Instant change hands with the song.** The photo on top slides away with the name on it, and the next one, which was lying under it, is now on top. Going back brings the photo back, already developed. No two songs in a row lie at the same angle, on the watch and in the phone's preview. With the cover animation off, one photo simply takes the place of the other.
+- **What is written on something tilted is tilted with it.** In Instant the song's name stood level on a crooked photo. It now lies and sways as the photo does. So do the name on Lamplight's note, the clock on its sleeve on the always-on screen and the message on an empty Ticket.
 - **A button that is on turns dark.** In Expressive and the other light panel looks, Like, Shuffle and Repeat stayed light when they were on, beside light ones that were off.
 - **A new window for the actions in the watch menu.** Tapping one under Actions → Menu on watch opens the same sheet as Saved shortcuts, with its picture on top.
 - **Much less memory.** On a Pixel 3 the phone app uses half the memory in the background (357 MB before, 171 MB now) and 41% less while you edit the watch. On a TicWatch Pro 5 the player uses 9% less, and less of the processor.

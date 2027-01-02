@@ -1,11 +1,14 @@
 package com.svartifoss.snfell.screenshots
 
+import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.os.Looper
 import android.view.ContextThemeWrapper
 import android.view.View
+import android.view.ViewGroup
 import androidx.preference.PreferenceManager
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
@@ -20,9 +23,12 @@ import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
 import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.Shadows.shadowOf
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 import java.io.File
+import java.util.concurrent.TimeUnit
 
 /** The sample covers, and the same layouts on each of them. */
 @RunWith(AndroidJUnit4::class)
@@ -108,6 +114,35 @@ class SampleCoversScreenshotTest {
         save(sheet, "sample_surfaces")
     }
 
+    /** The preview of Instant as the sample cover is turned: one photo leaves and the next is on top. */
+    @Test
+    fun theNextPhotoIsDealt() {
+        wear("instant", preview(WATCH))
+        val activity = Robolectric.buildActivity(Activity::class.java).setup().get()
+        val preview = WatchPreviewView(ContextThemeWrapper(activity, R.style.AppTheme))
+        activity.setContentView(preview, ViewGroup.LayoutParams(WATCH, WATCH))
+        val looper = shadowOf(Looper.getMainLooper())
+        fun frames(count: Int, each: (Bitmap) -> Unit = {}) = repeat(count) {
+            looper.idleFor(16, TimeUnit.MILLISECONDS)
+            each(picture(preview, WATCH))
+            // The pictures of a song are made on a thread of their own.
+            Thread.sleep(8)
+        }
+        frames(60)
+        assertTrue(preview.isShown)
+        SampleSongChoice.choose(context, SampleSong.entries[1])
+        preview.showChosenSample()
+        val film = ArrayList<Bitmap>()
+        frames(90) { film += it }
+        val shown = film.indices.step(8).map { film[it] }.take(12)
+        val sheet = Bitmap.createBitmap(WATCH * 6, WATCH * 2, Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(sheet)
+        shown.forEachIndexed { index, picture ->
+            canvas.drawBitmap(picture, (index % 6 * WATCH).toFloat(), (index / 6 * WATCH).toFloat(), null)
+        }
+        save(sheet, "deal_preview")
+    }
+
     private fun wear(face: String, preview: WatchPreviewView) {
         PreferenceManager.getDefaultSharedPreferences(context).edit()
                 .putString("wear_screen_face", face).commit()
@@ -134,7 +169,7 @@ class SampleCoversScreenshotTest {
         const val COVER = 480
         const val WATCH = 420
         const val SMALL = 300
-        val FACES = listOf("classic", "expressive", "satellite", "instant")
+        val FACES = listOf("classic", "expressive", "satellite", "instant", "lamplight")
         val MANY_FACES = listOf("classic", "expressive", "material", "vinyl", "halo", "satellite",
                 "instant", "contour", "hoarfrost", "saddle", "carousel", "split")
     }

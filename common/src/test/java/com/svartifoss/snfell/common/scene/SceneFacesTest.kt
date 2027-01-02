@@ -12,6 +12,8 @@ import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.TextBlockPlacementSupport
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.TransportRow
+import kotlin.math.cos
+import kotlin.math.sin
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNotNull
@@ -209,6 +211,54 @@ class SceneFacesTest {
                         }
                     }
                 }
+            }
+        }
+    }
+
+    /**
+     * What is written on a photo, a note or a ticket that lies askew turns with it, and the corners of
+     * its room have to stay on the glass. Only these three have such text: a new one is added here.
+     */
+    @Test
+    fun `text on a thing that lies askew turns with it and stays on the glass`() {
+        val askew = mutableSetOf<String>()
+        val pose = ScenePose()
+        SceneFaces.ALL.forEach { face ->
+            moments().forEach { now ->
+                val lines = face.scene.lines(now).map { Triple(it.part, it, it.y - it.size * .7f) } +
+                        listOfNotNull(face.scene.block(now)).map {
+                            val line = SceneLine(SceneLine.Part.TITLE, y = it.bottom, size = it.title, color = 0,
+                                    width = it.width * SceneBlock.ARTIST_WIDTH, top = it.top, x = it.x)
+                            Triple(line.part, line, it.top)
+                        }
+                for ((part, line, top) in lines) {
+                    if (!face.scene.lies(part, now, pose)) continue
+                    askew += face.key
+                    assertTrue("${face.key}: $part is turned by ${pose.turn}",
+                            kotlin.math.abs(pose.turn) in 1f..SceneDeal.MOST + 1f)
+                    // The room of a block has empty corners, as everywhere else.
+                    if (face.scene.block(now) != null) continue
+                    val angle = Math.toRadians(pose.turn.toDouble())
+                    for (x in listOf(line.x - line.width / 2f, line.x + line.width / 2f)) for (y in listOf(top, line.y)) {
+                        val right = (x - pose.x) * cos(angle) - (y - pose.y) * sin(angle) + pose.x
+                        val down = (x - pose.x) * sin(angle) + (y - pose.y) * cos(angle) + pose.y
+                        val far = kotlin.math.hypot(right - SceneMath.CENTER, down - SceneMath.CENTER)
+                        assertTrue("${face.key}: $part reaches $far", far <= SceneMath.RADIUS - 3f)
+                    }
+                }
+            }
+        }
+        assertEquals(setOf("instant", "lamplight", "ticket"), askew)
+    }
+
+    @Test
+    fun `a layout that deals its songs writes their names on the cards`() {
+        SceneFaces.ALL.forEach { face ->
+            assertEquals(face.key, face.key == "instant", face.scene.deals)
+            val now = moments().first { !it.isMessage }
+            face.scene.onCard.forEach { part ->
+                assertTrue("${face.key}: $part", face.scene.lines(now).any { it.part == part })
+                assertTrue("${face.key}: $part", face.scene.lies(part, now, ScenePose()))
             }
         }
     }
