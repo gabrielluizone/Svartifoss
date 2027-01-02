@@ -12,6 +12,7 @@ import android.graphics.RadialGradient
 import android.graphics.RectF
 import android.graphics.Shader
 import androidx.core.graphics.ColorUtils
+import com.svartifoss.snfell.view.watchface.SharedArtworkCache
 import java.util.Random
 import kotlin.math.PI
 import kotlin.math.abs
@@ -32,6 +33,14 @@ internal object SampleCovers {
 
     /** No larger than this, which is about what a music service sends; a larger view scales it up. */
     const val MAX_PX = 720
+
+    /** Side of a cover that is shown small: in a row of the queue, or on [SampleCoverButton]. */
+    private const val SMALL_PX = 192
+
+    private val smallCovers = SharedArtworkCache<SampleSong, Bitmap> { !it.isRecycled }
+
+    /** [song]'s cover for a small place. It is shared, so nobody may recycle it. */
+    fun small(song: SampleSong): Bitmap = smallCovers.obtain(song) { draw(song, SMALL_PX) }
 
     fun draw(song: SampleSong, sizePx: Int): Bitmap {
         val size = sizePx.coerceIn(1, MAX_PX)

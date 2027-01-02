@@ -282,9 +282,6 @@ class WatchPreviewView @JvmOverloads constructor(
         /** Side of the sample cover its colours are read from. */
         const val SAMPLE_COLORS_PX = 256
 
-        /** Side of the cover of another sample song in a row of the queue. */
-        const val SAMPLE_ROW_PX = 192
-
         /** The demo mini-button glyphs, identical for every preview - see [buildDemoMiniButtonIcons]. */
         @Volatile
         var sharedDemoMiniButtonIcons: List<PreviewActionIcon> = emptyList()
@@ -580,13 +577,10 @@ class WatchPreviewView @JvmOverloads constructor(
     private val sampleRowCovers = HashMap<SampleArtKey, Bitmap>()
 
     private fun sampleRowCover(song: SampleSong, blurred: Boolean): Bitmap {
-        val sharp = SampleArtKey(SAMPLE_ROW_PX, song)
-        val cover = sampleRowCovers.getOrPut(sharp) {
-            sampleArtwork.obtain(sharp) { SampleCovers.draw(song, SAMPLE_ROW_PX) }
-        }
+        val cover = sampleRowCovers.getOrPut(SampleArtKey(0, song)) { SampleCovers.small(song) }
         if (!blurred) return cover
         val radius = overlayArtRadius()
-        return sampleRowCovers.getOrPut(sharp.copy(blurRadius = radius)) { sampleBlur(cover, song, radius) }
+        return sampleRowCovers.getOrPut(SampleArtKey(cover.width, song, radius)) { sampleBlur(cover, song, radius) }
     }
 
     private fun forgetSampleArt() {
@@ -2254,11 +2248,12 @@ class WatchPreviewView @JvmOverloads constructor(
         invalidate()
     }
 
-    fun setNowPlaying(art: Bitmap?, title: String?, artist: String?) {
+    /** [fromSample] says that a sample song was on show over this one, so the colours fade back. */
+    fun setNowPlaying(art: Bitmap?, title: String?, artist: String?, fromSample: Boolean = false) {
         nowPlayingTitle = title?.takeIf { it.isNotBlank() }
         nowPlayingArtist = artist?.takeIf { it.isNotBlank() }
         if (art !== nowPlayingSource) {
-            changeCover(fade = art != null && nowPlayingSource != null) {
+            changeCover(fade = art != null && (nowPlayingSource != null || fromSample)) {
                 nowPlayingSource = art
                 rebuildLiveArt()
                 extractLiveAccent()
