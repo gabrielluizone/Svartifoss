@@ -16204,7 +16204,12 @@ class WatchPreviewView @JvmOverloads constructor(
         val wrappedLine = dp(geo.WRAPPED_VALUE_SP * geo.VALUE_LINE_HEIGHT)
         val rowPadding = dp(geo.ROW_PADDING_DP)
         fun rowHeight(row: PreviewMetadataRow) =
-                2f * rowPadding + if (row.wide) wrappedLine * row.lines else valueLine
+                2f * rowPadding + when {
+                    row.wide -> wrappedLine * row.lines
+                    row.playbackPosition -> maxOf(valueLine * trackTimeTypographySpec.scale,
+                            dp(geo.LABEL_SP * geo.VALUE_LINE_HEIGHT))
+                    else -> valueLine
+                }
 
         val showsClock = alwaysShowTime || clockPreviewForced()
         val header = (if (art != null) coverSide + screen * geo.COVER_GAP_FRACTION else 0f) +
@@ -16264,20 +16269,26 @@ class WatchPreviewView @JvmOverloads constructor(
                             baselineUnder(y + rowPadding + index * wrappedLine, wrappedLine), textPaint)
                 }
             } else {
+                val line = rowHeight(row) - 2f * rowPadding
                 textPaint.textSize = dp(geo.LABEL_SP)
                 textPaint.letterSpacing = geo.LABEL_TRACKING_EM
                 textPaint.color = ink(labelColor)
                 textPaint.textAlign = Paint.Align.RIGHT
                 canvas.drawText(ellipsize(row.label, labelRight - left), labelRight,
-                        baselineUnder(y + rowPadding, valueLine), textPaint)
+                        baselineUnder(y + rowPadding, line), textPaint)
 
-                if (row.playbackPosition) textPaint.typeface = trackTimeTypeface(tableFont)
                 textPaint.textSize = dp(geo.VALUE_SP)
                 textPaint.letterSpacing = 0f
                 textPaint.color = ink(valueColor)
+                if (row.playbackPosition) {
+                    textPaint.typeface = trackTimeTypeface(tableFont)
+                    textPaint.textSize = trackTimeTypographySpec.scaled(dp(geo.VALUE_SP))
+                    textPaint.letterSpacing = trackTimeTypographySpec.trackingEm
+                    textPaint.alpha = trackTimeTypographySpec.applyAlpha(textPaint.alpha)
+                }
                 textPaint.textAlign = Paint.Align.LEFT
                 canvas.drawText(ellipsize(row.value, valueWidth), valueLeft,
-                        baselineUnder(y + rowPadding, valueLine), textPaint)
+                        baselineUnder(y + rowPadding, line), textPaint)
             }
             y += rowHeight(row)
         }
