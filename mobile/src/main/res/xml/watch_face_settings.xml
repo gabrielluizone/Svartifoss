@@ -1692,7 +1692,7 @@
         <ListPreference
             android:key="wear_aod_shift"
             android:icon="@drawable/ic_open_with"
-            android:defaultValue="standard"
+            android:defaultValue="system"
             android:title="@string/setting_wear_aod_shift"
             android:summary="%s"
             android:entries="@array/wear_aod_shift_entries"
@@ -1774,6 +1774,24 @@
             android:icon="@drawable/ic_history"
             android:title="@string/setting_wear_aod_show_clock"
             android:summary="@string/setting_wear_aod_show_clock_description"
+            android:layout="@layout/pref_switch_item" />
+
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:defaultValue="false"
+            android:key="wear_aod_show_date"
+            android:icon="@drawable/ic_history"
+            android:dependency="wear_aod_show_clock"
+            android:title="@string/setting_wear_aod_show_date"
+            android:summary="@string/setting_wear_aod_show_date_description"
+            android:layout="@layout/pref_switch_item" />
+
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:defaultValue="false"
+            android:key="wear_aod_show_battery"
+            android:icon="@drawable/ic_history"
+            android:dependency="wear_aod_show_clock"
+            android:title="@string/setting_wear_aod_show_battery"
+            android:summary="@string/setting_wear_aod_show_battery_description"
             android:layout="@layout/pref_switch_item" />
 
         <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx

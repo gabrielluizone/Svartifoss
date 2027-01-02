@@ -794,23 +794,22 @@ object FaceGeometry {
         const val BAND_CENTER = .5f
 
         /**
-         * The always-on variant: the running head and the current line alone.
+         * The always-on variant: the song and who plays it, in the place of the words.
          *
-         * The display refreshes about once a minute, so the neighbouring lines would be wrong most
-         * of the time and are dropped along with the hairline. The block is shorter than the awake
-         * reel, so it asks `RoundScreenText` about its own depth rather than the band's.
+         * The display refreshes about once a minute, and the line that was sung when it did would stand
+         * there long after it. The block is shorter than the awake reel, so it asks `RoundScreenText`
+         * about its own depth rather than the band's.
          */
         object Ambient {
             const val BAND_TOP = 0.34f
             const val BAND_BOTTOM = 0.66f
-            const val TITLE_SP = 10f
-            const val TITLE_ALPHA = 0.45f
-            const val TITLE_TRACKING_EM = 0.16f
-            const val TITLE_TO_LINE_GAP_DP = 10f
-            const val LINE_SP = 15f
-            const val LINE_HEIGHT_SP = 19f
-            const val LINE_ALPHA = 0.85f
-            const val LINE_MAX_LINES = 3
+            const val TITLE_SP = 17f
+            const val TITLE_LINE_HEIGHT_SP = 21f
+            const val TITLE_ALPHA = 0.85f
+            const val TITLE_MAX_LINES = 2
+            const val TITLE_TO_ARTIST_GAP_DP = 4f
+            const val ARTIST_SP = 12f
+            const val ARTIST_ALPHA = 0.6f
         }
     }
 

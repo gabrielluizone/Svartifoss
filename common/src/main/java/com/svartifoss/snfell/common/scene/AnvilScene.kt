@@ -157,15 +157,13 @@ internal object AnvilScene : Scene() {
         val canvas = pen.canvas
         canvas.drawCircle(CENTER, COVER_Y, COVER + 9f, pen.stroke(now.ink(.18f), 1f))
         if (now.showProgress && !now.isMessage) {
-            val sweep = now.heard.coerceIn(0f, 1f) * 360f
-            canvas.drawArc(CENTER - GROOVE, CENTER - GROOVE, CENTER + GROOVE, CENTER + GROOVE, -90f, sweep, false,
-                    pen.stroke(now.ink(.5f), 1.4f, round = true))
+            pen.heardArc(CENTER, CENTER, GROOVE, now.heard, now.ink(.55f), 1.4f)
         }
         now.clock?.let {
             pen.clock(it, CENTER, COVER_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 165f, Lettering(SceneFont(now.titleFamily), 12f, tracking = 1.5f), now.ink(.5f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 165f, Lettering(SceneFont(now.titleFamily), 12f, tracking = 1.5f), now.titleInk, 150f, min = 12f)
         }
     }
 }

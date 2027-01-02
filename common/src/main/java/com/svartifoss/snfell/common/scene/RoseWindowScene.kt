@@ -144,10 +144,10 @@ internal object RoseWindowScene : Scene() {
             canvas.drawPath(petals[petal], pen.stroke(now.ink(if (petal < lit) .6f else .22f), if (petal < lit) 1.2f else .9f))
         }
         now.clock?.let {
-            pen.clock(it, CENTER, WINDOW_Y + 8f, Lettering(SceneFont(now.clockFamily), 20f), now.ink(.88f))
+            pen.clock(it, CENTER, WINDOW_Y + 8f, Lettering(SceneFont(now.clockFamily), 20f), now.ink(.88f), room = 74f)
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 190f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.55f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 190f, Lettering(SceneFont(now.titleFamily), 13f), now.titleInk, 150f, min = 12f)
         }
     }
 }

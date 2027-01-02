@@ -238,10 +238,10 @@ internal object HaloScene : Scene() {
             canvas.drawCircle(CENTER + RING * cos(at), SUN_Y + RING * sin(at), 3f, pen.fill(now.ink(.9f)))
         }
         now.clock?.let {
-            pen.text(it, CENTER, SUN_Y + 16f, Lettering(SceneFont(now.clockFamily, 300), 40f), now.ink(.88f))
+            pen.clock(it, CENTER, SUN_Y + 16f, Lettering(SceneFont(now.clockFamily, 300), 40f), now.ink(.88f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 168f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.6f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 168f, Lettering(SceneFont(now.titleFamily), 13f), now.titleInk, 150f, min = 12f)
         }
     }
 }

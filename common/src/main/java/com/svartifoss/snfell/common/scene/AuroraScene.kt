@@ -309,10 +309,10 @@ internal object AuroraScene : Scene() {
         }
         canvas.restore()
         now.clock?.let {
-            pen.text(it, CENTER, 101f, Lettering(SceneFont(now.clockFamily, 300), 40f), now.ink(.88f))
+            pen.clock(it, CENTER, 101f, Lettering(SceneFont(now.clockFamily, 300), 40f), now.ink(.88f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 178f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.6f), 140f, min = 12f)
+            pen.line(now.title, CENTER, 178f, Lettering(SceneFont(now.titleFamily), 13f), now.titleInk, 140f, min = 12f)
         }
     }
 }

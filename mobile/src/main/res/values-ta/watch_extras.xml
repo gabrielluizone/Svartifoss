@@ -37,6 +37,7 @@
         <item>நாள் முழுவதும்</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
+        <item>@string/aod_shift_system</item>
         <item>மென்மையான</item>
         <item>வழக்கமான</item>
         <item>அகலமான</item>
