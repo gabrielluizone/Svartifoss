@@ -25,7 +25,9 @@ import com.matejdro.wearutils.lifecycle.Resource
 import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.pieces.LayoutKits
 import com.svartifoss.snfell.common.pieces.LayoutPieces
+import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.proto.CustomList
 import com.svartifoss.snfell.proto.MusicState
 import com.svartifoss.snfell.watch.communication.CustomListItemWithIcon
@@ -64,7 +66,48 @@ class LayoutPiecesDeviceTest {
     @Test fun part8() = sweep(8)
     @Test fun part9() = sweep(9)
 
-    private fun sweep(part: Int) {
+    /** The layouts that are not drawn by a scene, as [LayoutKits] have them. */
+    @Test fun customized() = onDevice {
+        LayoutPieces.facesOf(ThemeAppearance.ALLOWED_BASE_FACES).filterNot { it in SceneFaces.KEYS }.forEach { face ->
+            runCatching {
+                seen.clear()
+                song = null
+                wear(face, emptyMap())
+                ActivityScenario.launch<MainActivity>(DeviceScreenshots.intentFor(MainActivity::class.java)).use { scenario ->
+                    lateinit var player: MainActivity
+                    scenario.onActivity {
+                        player = it
+                        it.lifecycleScope.coroutineContext[Job]!!.children.first().cancel()
+                    }
+                    play(long = false)
+                    SystemClock.sleep(1_500)
+                    val strip = Bitmap.createBitmap(SIZE * LayoutKits.ALL.size, SIZE, Bitmap.Config.ARGB_8888)
+                    LayoutKits.ALL.forEachIndexed { at, (name, kit) ->
+                        val picture = picture(player, face, kit, long = name == "largest", dim = false)
+                        Canvas(strip).drawBitmap(picture, (at * SIZE).toFloat(), 0f, null)
+                    }
+                    keep("custom_$face.png") { file ->
+                        file.outputStream().use { strip.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                    }
+                }
+            }.onFailure { android.util.Log.w("Screenshots", "customized $face", it) }
+        }
+    }
+
+    private fun sweep(part: Int) = onDevice {
+        LayoutPieces.facesOf(ThemeAppearance.ALLOWED_BASE_FACES)
+                .filterIndexed { index, _ -> index % PARTS == part }
+                .forEach { face ->
+                    val report = StringBuilder()
+                    runCatching { survey(face, report) }.onFailure {
+                        android.util.Log.w("Screenshots", "pieces of $face", it)
+                        report.append("$face\t-\tfailed\t${it.javaClass.simpleName}\n")
+                    }
+                    keep("pieces_watch_$face.tsv") { it.writeText(report.toString()) }
+                }
+    }
+
+    private fun onDevice(work: () -> Unit) {
         DeviceScreenshots.prepare()
         for (scale in listOf("animator_duration_scale", "transition_animation_scale", "window_animation_scale"))
             DeviceScreenshots.shell("settings put global $scale 0")
@@ -80,16 +123,7 @@ class LayoutPiecesDeviceTest {
                 Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null), true)
         ship()
         try {
-            LayoutPieces.facesOf(ThemeAppearance.ALLOWED_BASE_FACES)
-                    .filterIndexed { index, _ -> index % PARTS == part }
-                    .forEach { face ->
-                        val report = StringBuilder()
-                        runCatching { survey(face, report) }.onFailure {
-                            android.util.Log.w("Screenshots", "pieces of $face", it)
-                            report.append("$face\t-\tfailed\t${it.javaClass.simpleName}\n")
-                        }
-                        keep("pieces_watch_$face.tsv") { it.writeText(report.toString()) }
-                    }
+            work()
         } finally {
             instrumentation.removeMonitor(notice)
         }
