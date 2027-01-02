@@ -102,11 +102,15 @@ object FaceElements {
      * Whether the artwork filter (`album_art_filter`) has a picture to act on: always while the
      * background shows the cover, and on a background that hides it only for a face that draws
      * the cover anyway. Offered elsewhere, the filter's thirty choices drew thirty identical
-     * pictures - on the watch as well as in its picker.
+     * pictures - on the watch as well as in its picker. [ground] is the layout's own ground
+     * (`wear_scene_ground`), which hides the background as well where there is one.
      */
-    fun artworkFilterApplies(face: String?, backgroundStyle: String?): Boolean =
-            !PlayerBackgroundStyle.fromPreference(backgroundStyle).hidesArtwork ||
+    fun artworkFilterApplies(face: String?, backgroundStyle: String?, ground: Boolean = false): Boolean =
+            !PlayerBackgroundStyle.fromPreference(backgroundStyle).hidesArtwork && !groundCovers(face, ground) ||
                     face in COVER_UNDER_HIDDEN_BACKGROUND_FACES
+
+    /** Whether [face] lies on a ground of its own, [ground] being its setting, with the background behind it. */
+    fun groundCovers(face: String?, ground: Boolean): Boolean = ground && face in SceneFaces.GROUNDED
 
     /** Layouts that show the time of day with hands, so that nothing about its text applies to them. */
     private val WITHOUT_CLOCK_TEXT: Set<String> =

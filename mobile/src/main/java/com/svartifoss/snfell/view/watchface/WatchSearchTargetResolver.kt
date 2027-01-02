@@ -239,11 +239,17 @@ internal object WatchSearchTargetResolver {
                     MiscPreferences.WEAR_MINI_BUTTONS_MODE.key)
         }
 
+        // A layout's own ground hides the background and how far it is blurred.
+        val ground = readBoolean(
+                MiscPreferences.WEAR_SCENE_GROUND.key, MiscPreferences.WEAR_SCENE_GROUND.defaultValue)
+        if (key == MiscPreferences.ALBUM_ART_BLUR_RADIUS.key && FaceElements.groundCovers(face, ground)) {
+            return redirect(WatchFacePrefsFragment.SECTION_STYLE, MiscPreferences.WEAR_SCENE_GROUND.key)
+        }
         // No cover on screen, no filter - see FaceElements.artworkFilterApplies.
         if (key == MiscPreferences.ALBUM_ART_FILTER.key &&
                 !FaceElements.artworkFilterApplies(face, readString(
                         MiscPreferences.ALBUM_ART_STYLE.key,
-                        MiscPreferences.ALBUM_ART_STYLE.defaultValue))) {
+                        MiscPreferences.ALBUM_ART_STYLE.defaultValue), ground)) {
             return redirect(WatchFacePrefsFragment.SECTION_BACKGROUND,
                     MiscPreferences.ALBUM_ART_STYLE.key)
         }

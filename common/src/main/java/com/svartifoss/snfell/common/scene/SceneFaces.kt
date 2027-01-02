@@ -52,7 +52,7 @@ class SceneFace internal constructor(
          * background to be seen: a layout is never all there is on the glass.
          */
         val dressed: Boolean = false,
-        /** Whether, of those, it has a ground to switch off. Lava and Hourglass lie on the background. */
+        /** Whether it has a ground to switch off. Lava and Hourglass, for two, lie on the background. */
         val grounded: Boolean = false,
         /**
          * The text it draws by itself, as a part of its picture. Every setting of a text reaches it all
@@ -253,7 +253,8 @@ object SceneFaces {
                             MiscPreferences.WEAR_ARTIST_TEXT_CASE.key to TextCase.UPPERCASE.preferenceValue,
                             // Its letters are as wide as they are high, and would cut most of a menu.
                             MiscPreferences.WEAR_FONT_ALL_SCREENS.key to "false")) { EightBitScene },
-            SceneFace("kaleido", R.string.scene_kaleido, font = "outfit", titleWeight = 600, tintsHeard = false) { KaleidoScene },
+            SceneFace("kaleido", R.string.scene_kaleido, font = "outfit", titleWeight = 600, tintsHeard = false,
+                    grounded = true) { KaleidoScene },
             SceneFace("cookie", R.string.scene_cookie, font = AppSceneFonts.GOOGLE_SANS, titleWeight = 700,
                     drawsCover = false, background = PlayerBackgroundStyle.COVER, hasButtons = true, hasCoverWindow = true,
                     // It has a shade of its own, where its text is.
@@ -279,7 +280,7 @@ object SceneFaces {
                 RoseWindowScene
             },
             SceneFace(dressed = true, key = "lava", label = R.string.scene_lava, font = "shrikhand", clockFont = "dm_sans", clockWeight = 500,
-                    drawsTime = false) { LavaScene },
+                    drawsTime = false, drawsCover = false) { LavaScene },
             SceneFace(dressed = true, grounded = true, key = "neon_sign", label = R.string.scene_neon_sign, font = "pacifico", clockFont = "monoton",
                     timeFont = "dm_sans", drawsCover = false,
                     own = mapOf(
@@ -292,7 +293,8 @@ object SceneFaces {
             },
             SceneFace(dressed = true, grounded = true, key = "contour", label = R.string.scene_contour, font = "overpass", clockFont = "space_mono",
                     timeFont = "space_mono", titleWeight = 800, drawsCover = false) { ContourScene },
-            SceneFace(dressed = true, grounded = true, key = "enso", label = R.string.scene_enso, font = "instrument_serif") { EnsoScene },
+            SceneFace(dressed = true, grounded = true, key = "enso", label = R.string.scene_enso, font = "instrument_serif",
+                    drawsCover = false) { EnsoScene },
             // The twenty the owner chose on 2026-12-31, one for each kind of music. Each has its ground
             // and its extras to switch off, and takes the chosen cover shape and filter; what they
             // draw takes the cover's colours and moves with the song.
@@ -383,7 +385,8 @@ object SceneFaces {
     /** The ones whose extras can be switched off, see [SceneFace.dressed]. */
     val DRESSED: Set<String> = ALL.filter { it.dressed }.map { it.key }.toSet()
 
-    /** The ones whose own ground can be switched off, see [SceneFace.grounded]. */
+    /** The ones whose own ground can be switched off, see [SceneFace.grounded]. Until it is, the chosen
+     *  background is behind it, so the phone switches it off for a background that is picked. */
     val GROUNDED: Set<String> = ALL.filter { it.grounded }.map { it.key }.toSet()
 
     /**
