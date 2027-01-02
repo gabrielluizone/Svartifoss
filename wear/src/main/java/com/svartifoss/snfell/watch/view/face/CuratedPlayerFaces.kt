@@ -800,12 +800,22 @@ internal fun artistOrStatusColor(state: NowPlayingFaceState, alpha: Float): Colo
     return ink.copy(alpha = state.textGround?.artistAlpha(ink.toArgb(), alpha) ?: alpha)
 }
 
+/** What plays and pauses over the Up Next of the always-on screen, which keeps its distance to it. */
+private fun ambientPlay(state: NowPlayingFaceState, layout: CuratedLayout): AmbientGeometry.Play =
+        if (state.ambientShowTransport && layout == CuratedLayout.MATERIAL) AmbientGeometry.Play.RING
+        else AmbientGeometry.Play.NONE
+
+/** Where Up Next begins there, in dp from the top, or null without it. */
+private fun ambientPillTop(screen: Dp, state: NowPlayingFaceState, layout: CuratedLayout): Float? =
+        if (state.ambientShowPills) AmbientGeometry.pillTopDp(screen.value, ambientPlay(state, layout))
+        else null
+
 /** Raises a block in the middle of the screen until it ends above Up Next or the mini buttons. */
-private fun Modifier.aboveAmbientChrome(screen: Dp, state: NowPlayingFaceState): Modifier =
+private fun Modifier.aboveAmbientChrome(screen: Dp, state: NowPlayingFaceState, pillTop: Float?): Modifier =
         layout { measurable, constraints ->
             val block = measurable.measure(constraints)
             val lift = AmbientGeometry.centredLiftDp(
-                    screen.value, block.height.toDp().value, state.ambientShowPills, state.ambientRowTop)
+                    screen.value, block.height.toDp().value, pillTop, state.ambientRowTop)
             layout(block.width, block.height) { block.place(0, -lift.dp.roundToPx()) }
         }
 
@@ -818,6 +828,7 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
         val screen = maxWidth
         val showsRing = layout != CuratedLayout.MATERIAL &&
                 state.ambientShowTransport && state.ambientShowProgress
+        val pillTop = ambientPillTop(screen, state, layout)
         Canvas(Modifier.fillMaxSize()) {
             // The host's optional ambient artwork stays visible behind all of them.
             if (showsRing) {
@@ -830,9 +841,9 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                         playedColor = tint.copy(alpha = .68f * intensity),
                         baseWidth = stroke,
                         startAngle = AmbientGeometry.ringStartDegrees(
-                                screen.value, state.ambientShowPills, state.ambientRowTop),
+                                screen.value, pillTop, state.ambientRowTop),
                         totalSweep = AmbientGeometry.ringSweepDegrees(
-                                screen.value, state.ambientShowPills, state.ambientRowTop),
+                                screen.value, pillTop, state.ambientRowTop),
                         topLeft = Offset(inset, inset),
                         arcSize = Size(size.width - inset * 2, size.height - inset * 2)
                 )
@@ -860,7 +871,7 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
             val metadataModifier = Modifier.align(state.blockPlacement(
                             if (centredMetadata) Alignment.Center else Alignment.TopCenter))
                     .then(if (centredMetadata && state.textBlockPosition == TextBlockPosition.FOLLOW) {
-                        Modifier.aboveAmbientChrome(screen, state)
+                        Modifier.aboveAmbientChrome(screen, state, pillTop)
                     } else Modifier)
                     .fillMaxWidth()
                     .padding(horizontal = side)
@@ -978,7 +989,8 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
         // bottom in any of them, and the ring opens wider while the pill is there, so the one
         // placement clears the centre glyph, the ring and the centred metadata alike.
         if (state.ambientShowPills) {
-            AmbientUpNextPill(state = state, screen = screen, tint = tint, intensity = intensity)
+            AmbientUpNextPill(state = state, screen = screen, tint = tint, intensity = intensity,
+                    play = ambientPlay(state, layout))
         }
     }
 }

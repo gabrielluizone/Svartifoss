@@ -65,7 +65,7 @@ class ArtistLineTypographyTest {
                 "ImmersiveComposition" to "TrackTimeText's authored family",
                 "PosterComposition" to "TrackFooter's authored family",
                 "StudioComposition" to "TrackFooter's authored family",
-                "VoiceBubble" to "TrackTimeText's authored family",
+                "MessageTime" to "TrackTimeText's authored family",
                 "NoteFace" to "TrackTimeText's authored family",
                 "ElapsedTime" to "TrackTimeText's authored family",
                 // Frame's header row holds the chip *and* the time. The chip's artist line goes

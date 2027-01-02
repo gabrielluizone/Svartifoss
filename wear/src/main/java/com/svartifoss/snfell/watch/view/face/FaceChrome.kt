@@ -1376,33 +1376,35 @@ private fun upNextPillWidth(screen: Dp, height: Dp, designed: Dp): Dp {
  * is for the host to say ([AmbientControls]). The hairline outline and two short text lines keep the
  * emitted pixel budget low.
  *
- * It sits lower on the glass than any text does, so its size comes from [AmbientGeometry]: the
- * outline has to stay whole on a round screen, with the margin an always-on screen keeps. It also
- * places itself, because the size is only right at that height.
+ * It places itself, by what plays and pauses over it: see [AmbientGeometry.pillTopDp]. A round glass
+ * cuts its lower corners, and its words stop before that.
  */
 @Composable
 internal fun BoxScope.AmbientUpNextPill(
         state: NowPlayingFaceState,
         screen: Dp,
         tint: Color,
-        intensity: Float
+        intensity: Float,
+        play: AmbientGeometry.Play
 ) {
     val alpha = intensity.coerceIn(.2f, 1f)
     val label = stringResource(R.string.quick_action_up_next)
     val title = state.upNextTitle.takeIf(String::isNotBlank)
             ?: stringResource(R.string.queue_empty)
     val detail = state.upNextArtist.takeIf(String::isNotBlank)?.let { "$title · $it" } ?: title
-    val round = LocalConfiguration.current.isScreenRound
+    val top = AmbientGeometry.pillTopDp(screen.value, play)
+    val wordsEnd = AmbientGeometry.pillWordsEndDp(
+            screen.value, top, LocalConfiguration.current.isScreenRound)
 
     Row(
             modifier = Modifier
-                    .align(Alignment.BottomCenter)
-                    .padding(bottom = screen * AmbientGeometry.PILL_BOTTOM_FRACTION)
+                    .align(Alignment.TopCenter)
+                    .padding(top = top.dp)
                     .ambientControl(AmbientControl.UpNext)
-                    .size(width = AmbientGeometry.pillWidthDp(screen.value, round).dp,
+                    .size(width = AmbientGeometry.pillWidthDp(screen.value).dp,
                             height = AmbientGeometry.pillHeightDp(screen.value).dp)
                     .border(1.25.dp, tint.copy(alpha = .42f * alpha), RoundedCornerShape(50))
-                    .padding(horizontal = 12.dp),
+                    .padding(start = AmbientGeometry.PILL_PADDING_DP.dp, end = wordsEnd.dp),
             verticalAlignment = Alignment.CenterVertically
     ) {
         // AOD deliberately never publishes or paints album bitmaps: the monochrome queue glyph
@@ -1411,9 +1413,9 @@ internal fun BoxScope.AmbientUpNextPill(
                 painter = painterResource(R.drawable.ic_queue_music),
                 contentDescription = null,
                 tint = tint.copy(alpha = .68f * alpha),
-                modifier = Modifier.size(20.dp)
+                modifier = Modifier.size(24.dp)
         )
-        Column(Modifier.padding(start = 8.dp).weight(1f)) {
+        Column(Modifier.padding(start = 10.dp).weight(1f)) {
             Text(
                     text = label,
                     color = tint.copy(alpha = .58f * alpha),
