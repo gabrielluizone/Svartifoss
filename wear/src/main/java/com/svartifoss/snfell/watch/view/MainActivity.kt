@@ -2774,9 +2774,9 @@ class MainActivity : WearCompanionWatchActivity(),
         val base = WatchTheme.accentForText(
                 artistAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor)
         if (!artistAdaptiveContrast) return base
-        // A face that paints its own ground under the line (Split's panel) is not measured on the
-        // shared backdrop: the cover that band reads is hidden behind the panel there.
-        if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) return base
+        // A face that paints its own ground under the line (Split's panel, the bubbles of Chat) is not
+        // measured on the shared backdrop: the cover that band reads is hidden behind it there.
+        if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES || screenFace == "chat") return base
         return when (screenFace) {
             !in composeFaces ->
                 CoverInk.letters(CoverInk.lifted(base, sampleBackdropBand(TextAreas.artist(screenFace)),
@@ -2801,7 +2801,7 @@ class MainActivity : WearCompanionWatchActivity(),
         val base = titleAccentColor.takeIf { it != 0 } ?: return null
         val lifted = WatchTheme.accentForText(base)
         if (!titleAdaptiveContrast) return lifted
-        if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) return lifted
+        if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES || screenFace == "chat") return lifted
         return when (screenFace) {
             !in composeFaces -> CoverInk.letters(lifted, playerGround().band(classicArea(binding.textTitle))).ink
             in CoverInk.LAYOUTS ->

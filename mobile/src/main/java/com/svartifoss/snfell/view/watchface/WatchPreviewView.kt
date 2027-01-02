@@ -3835,7 +3835,7 @@ class WatchPreviewView @JvmOverloads constructor(
         if (!artistAdaptiveContrast) return base
         // Mirrors the watch: Split's panel, not the shared backdrop, is under its artist line, and a
         // layout that writes on the cover settles the colour where the line lies (see onCover).
-        if (face in BackgroundLayerStack.SELF_BACKDROP_FACES) return base
+        if (face in BackgroundLayerStack.SELF_BACKDROP_FACES || face == "chat") return base
         val cover = sampleBackdropBand(TextAreas.artist(face))
         if (face in CoverInk.LAYOUTS) return CoverInk.lifted(base, cover, CoverInk.Size.SMALL)
         return cover?.let { AdaptiveTextContrast.adapt(base, it, Legibility.TEXT) } ?: base
@@ -3853,7 +3853,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val base = accentForText(
                 resolveTint(titleColorMode, titleCustomColor, false, titleColorModifier))
         if (!titleAdaptiveContrast) return base
-        if (face in BackgroundLayerStack.SELF_BACKDROP_FACES) return base
+        if (face in BackgroundLayerStack.SELF_BACKDROP_FACES || face == "chat") return base
         val cover = sampleBackdropBand(TextAreas.title(face))
         if (face in CoverInk.LAYOUTS) return CoverInk.lifted(base, cover, CoverInk.Size.LARGE)
         // Large text: 3:1, as on the watch's resolvedTitleTextColor.
@@ -15647,7 +15647,9 @@ class WatchPreviewView @JvmOverloads constructor(
                 textPaint.typeface = titleTypeface(bold = true)
                 textPaint.textSize = titleSize
                 textPaint.textAlign = Paint.Align.LEFT
-                textPaint.color = titleAlpha(Color.WHITE)
+                textPaint.color = titleAlpha(Color.WHITE).let {
+                    if (titleHeld) CoverInk.onPanel(it, outgoing) else it
+                }
                 // TitleLineText draws the title's plate and outline in the bubble on the watch;
                 // bare text here left both out of the miniature.
                 val titleBaseline = lineY - textPaint.fontMetrics.ascent
@@ -15664,7 +15666,9 @@ class WatchPreviewView @JvmOverloads constructor(
                 drawArtistLine(
                         canvas, artistText, textLeft,
                         lineY - artistAscent, maxContent,
-                        ColorUtils.setAlphaComponent(artistTextColor(), 0xB3),
+                        ColorUtils.setAlphaComponent(artistTextColor(), 0xB3).let {
+                            if (artistHeld) CoverInk.onPanel(it, outgoing, CoverInk.Size.SMALL) else it
+                        },
                         dp(CHAT_ARTIST_SP), align = Paint.Align.LEFT)
             }
         }

@@ -93,6 +93,10 @@ object CoverInk {
         }
     }
 
+    /** The same on a [panel] of the layout's own, such as the bubbles of Chat, whatever the cover is. */
+    fun onPanel(designed: Int, panel: Int, size: Size = Size.LARGE): Int = letters(
+            designed, BackdropBand.uniform(Legibility.luminance(panel or OPAQUE).toFloat()), size).ink
+
     /**
      * Whether a dark ink is the one for a line in [solid]: over a cover that is pale along all of it,
      * or where the line is dark by design, as the title of Note is over a light cover, and reads. In

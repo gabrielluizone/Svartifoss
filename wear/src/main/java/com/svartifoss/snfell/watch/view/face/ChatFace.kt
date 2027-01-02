@@ -295,7 +295,9 @@ private fun CurrentMessageBubble(state: NowPlayingFaceState, color: Color) {
                             // custom colour and the adaptive-contrast option all inert on this
                             // face. titleTextColor keeps the face's designed colour when the user
                             // has not chosen one.
-                            color = titleTextColor(state, Color.White),
+                            color = titleTextColor(state, Color.White).let {
+                                if (state.titleHeld) Color(CoverInk.onPanel(it.toArgb(), color.toArgb())) else it
+                            },
                             fontSize = FaceGeometry.Chat.CURRENT_BUBBLE_TITLE_SP.sp,
                             fontWeight = FontWeight.Bold
                     )
@@ -316,8 +318,10 @@ private fun CurrentMessageBubble(state: NowPlayingFaceState, color: Color) {
                                 text = artistSpec.case.apply(artist),
                                 // Same: the artist colour mode reaches every other face and was
                                 // dropped here. The face's own .70f alpha is preserved.
-                                color = Color(state.artistColor)
-                                        .copy(alpha = .70f * artistSpec.alpha),
+                                color = Color(state.artistColor).copy(alpha = .70f).let {
+                                    if (!state.artistHeld) it
+                                    else Color(CoverInk.onPanel(it.toArgb(), color.toArgb(), CoverInk.Size.SMALL))
+                                }.let { it.copy(alpha = it.alpha * artistSpec.alpha) },
                                 fontFamily = state.artistFont,
                                 fontStyle = state.artistFontStyle,
                                 fontWeight = state.artistFontWeight,

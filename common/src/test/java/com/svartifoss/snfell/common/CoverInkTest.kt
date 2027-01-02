@@ -127,6 +127,17 @@ class CoverInkTest {
     }
 
     @Test
+    fun `the name in a bubble reads on the bubble and not on the cover`() {
+        for (bubble in listOf(0xFF356E5E, 0xFF55346B, 0xFF7B7030, 0xFF2F3A78, 0xFF6B3530).map { it.toInt() }) {
+            val ground = Legibility.luminance(bubble).toFloat()
+            for (artist in artists + 0xFF2F7A62.toInt() + 0xFF101418.toInt()) {
+                val name = CoverInk.onPanel(withAlpha(artist, .7f), bubble, small)
+                assertTrue("$artist on $bubble", seen(name, ground) >= Legibility.GLYPH)
+            }
+        }
+    }
+
+    @Test
     fun `a colour starts from its lighter tone and never from a darker one`() {
         val blue = 0xFF4A5BD0.toInt()
         assertTrue(Legibility.luminance(CoverInk.lifted(blue, BackdropBand.uniform(.05f), small)) >
