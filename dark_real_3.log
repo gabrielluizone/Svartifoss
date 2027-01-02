@@ -1,0 +1,7 @@
+--------- beginning of system
+01-02 06:10:06.531 I/ActivityTaskManager(  580): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[15,816][117,969]} with LAUNCH_MULTIPLE from uid 10179 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+--------- beginning of main
+01-02 06:10:15.316 I/Choreographer( 5442): Skipped 292 frames!  The application may be doing too much work on its main thread.
+01-02 06:10:15.623 I/ActivityTaskManager(  580): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} with LAUNCH_MULTIPLE from uid 10209 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-02 06:10:16.530 W/ActivityTaskManager(  580): Launch timeout has expired, giving up wake lock!
+01-02 06:10:16.678 I/Choreographer( 1246): Skipped 37 frames!  The application may be doing too much work on its main thread.
