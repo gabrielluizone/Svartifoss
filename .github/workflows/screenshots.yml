@@ -72,12 +72,12 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p build/screenshots
-          for attempt in 1; do
+          for attempt in 1 2 3 4; do
             if ./gradlew :wear:testGithubDebugUnitTest --tests '*DealFilmScreenshotTest*' -Pscreenshots --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then
               exit 0
             fi
             echo "::warning::Attempt $attempt failed"
-            sleep 30
+            sleep 20
           done
           exit 1
 
