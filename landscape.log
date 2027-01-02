@@ -1,0 +1,12 @@
+--------- beginning of system
+--------- beginning of main
+01-02 05:28:23.193 I/ActivityTaskManager( 1954): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} from uid 0
+01-02 05:28:26.867 I/ActivityTaskManager( 1954): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity} from uid 2000
+01-02 05:28:28.205 I/ActivityTaskManager( 1954): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10146
+01-02 05:28:28.414 I/Choreographer( 8614): Skipped 43 frames!  The application may be doing too much work on its main thread.
+01-02 05:28:28.716 W/ActivityTaskManager( 1954): Activity top resumed state loss timeout for ActivityRecord{df7ee48 u0 com.svartifoss.snfell/.view.mainactivity.MainActivity t7}
+01-02 05:28:28.717 W/ActivityTaskManager( 1954): Activity pause timeout for ActivityRecord{df7ee48 u0 com.svartifoss.snfell/.view.mainactivity.MainActivity t7}
+01-02 05:28:28.720 I/OpenGLRenderer( 8614): Davey! duration=1026ms; Flags=1, IntendedVsync=197395854769, Vsync=198112521407, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=198118720250, AnimationStart=198118764070, PerformTraversalsStart=198118982770, DrawStart=198243853160, SyncQueued=198244317870, SyncStart=198246046160, IssueDrawCommandsStart=198246084920, SwapBuffers=198246588490, FrameCompleted=198424576110, DequeueBufferDuration=35000, QueueBufferDuration=235000, 
+01-02 05:28:31.617 I/ActivityTaskManager( 1954): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity: +1s868ms
+01-02 05:29:09.147 I/Choreographer( 8614): Skipped 44 frames!  The application may be doing too much work on its main thread.
+01-02 05:29:09.188 I/OpenGLRenderer( 8614): Davey! duration=776ms; Flags=0, IntendedVsync=238111949542, Vsync=238845282846, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=238851378400, AnimationStart=238851414370, PerformTraversalsStart=238851620300, DrawStart=238851667850, SyncQueued=238851893220, SyncStart=238855760920, IssueDrawCommandsStart=238855980050, SwapBuffers=238874091590, FrameCompleted=238891953020, DequeueBufferDuration=3987000, QueueBufferDuration=4962000, 

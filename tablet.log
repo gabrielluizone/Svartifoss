@@ -1,0 +1,10 @@
+--------- beginning of main
+--------- beginning of system
+01-02 05:29:44.839 I/ActivityTaskManager( 1954): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} from uid 0
+01-02 05:29:48.632 I/ActivityTaskManager( 1954): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity} from uid 2000
+01-02 05:29:50.337 I/ActivityTaskManager( 1954): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10146
+01-02 05:29:50.471 I/Choreographer(11273): Skipped 34 frames!  The application may be doing too much work on its main thread.
+01-02 05:29:50.723 I/OpenGLRenderer(11273): Davey! duration=821ms; Flags=1, IntendedVsync=279595269056, Vsync=280161935700, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=280175306200, AnimationStart=280175337180, PerformTraversalsStart=280176197760, DrawStart=280349623290, SyncQueued=280350162410, SyncStart=280360659120, IssueDrawCommandsStart=280360724030, SwapBuffers=280362203370, FrameCompleted=280427282290, DequeueBufferDuration=170000, QueueBufferDuration=920000, 
+01-02 05:29:52.020 I/OpenGLRenderer(11273): Davey! duration=961ms; Flags=0, IntendedVsync=280762124761, Vsync=281212124743, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=281223855300, AnimationStart=281223909750, PerformTraversalsStart=281225301310, DrawStart=281225427200, SyncQueued=281225553380, SyncStart=281225970250, IssueDrawCommandsStart=281226012990, SwapBuffers=281633362520, FrameCompleted=281723940350, DequeueBufferDuration=637000, QueueBufferDuration=22229000, 
+01-02 05:29:52.185 I/ActivityTaskManager( 1954): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity: +2s95ms
+01-02 05:29:52.249 I/Choreographer(11273): Skipped 32 frames!  The application may be doing too much work on its main thread.
