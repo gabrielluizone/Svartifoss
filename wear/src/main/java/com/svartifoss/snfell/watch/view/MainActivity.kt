@@ -2779,10 +2779,13 @@ class MainActivity : WearCompanionWatchActivity(),
         if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) return base
         return when (screenFace) {
             !in composeFaces ->
-                CoverInk.letters(base, playerGround().band(classicArea(binding.textArtist)), CoverInk.Size.SMALL).ink
+                CoverInk.letters(CoverInk.lifted(base, sampleBackdropBand(TextAreas.artist(screenFace)),
+                        CoverInk.Size.SMALL), playerGround().band(classicArea(binding.textArtist)),
+                        CoverInk.Size.SMALL).ink
             // The line settles its own colour, where it lies.
-            in CoverInk.LAYOUTS -> base
-            else -> sampleBackdropBand(TextAreas.ARTIST)
+            in CoverInk.LAYOUTS ->
+                CoverInk.lifted(base, sampleBackdropBand(TextAreas.artist(screenFace)), CoverInk.Size.SMALL)
+            else -> sampleBackdropBand(TextAreas.artist(screenFace))
                     ?.let { AdaptiveTextContrast.adapt(base, it, Legibility.TEXT) } ?: base
         }
     }
@@ -2801,9 +2804,10 @@ class MainActivity : WearCompanionWatchActivity(),
         if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) return lifted
         return when (screenFace) {
             !in composeFaces -> CoverInk.letters(lifted, playerGround().band(classicArea(binding.textTitle))).ink
-            in CoverInk.LAYOUTS -> lifted
+            in CoverInk.LAYOUTS ->
+                CoverInk.lifted(lifted, sampleBackdropBand(TextAreas.title(screenFace)), CoverInk.Size.LARGE)
             // Large text: WCAG asks 3:1 of a title set this size, where the artist needs 4.5:1.
-            else -> sampleBackdropBand(TextAreas.TITLE)
+            else -> sampleBackdropBand(TextAreas.title(screenFace))
                     ?.let { AdaptiveTextContrast.adapt(lifted, it, Legibility.GLYPH) } ?: lifted
         }
     }
@@ -6264,7 +6268,7 @@ class MainActivity : WearCompanionWatchActivity(),
                         CoverInk.groundOf(screenFace, ground)
                     } else null,
                     sceneVeil = sceneVeil,
-                    rowGround = if (screenFace in CoverInk.WITH_ROW) RowGround(ground.band(TextAreas.CONTROLS))
+                    rowGround = if (screenFace in CoverInk.WITH_ROW) RowGround.on(ground)
                     else RowGround(),
                     // A plate or an outline of the user's choice is what the line reads on instead.
                     titleHeld = titleBackdropSpec.isNone && titleOutlineSpec.isNone &&
@@ -7271,12 +7275,11 @@ class MainActivity : WearCompanionWatchActivity(),
                             ?: currentAccentColor.takeIf { it != 0 }
                             ?: defaultSeekBarColor)
             "custom" -> CoverInk.Letters(parseHexColorOrNull(clockCustomColor) ?: Color.WHITE)
-            "dynamic" -> CoverInk.Letters(dynamicClockInk())
+            "dynamic" -> TextAreas.clock(screenFace, dynamicClockInk(), ::clockBand)
             else -> FixedInk.of(clockColorMode)?.let { CoverInk.Letters(it) }
                     ?: TextAreas.clock(screenFace, Color.WHITE, ::clockBand)
         }
-        val alpha = (clockOpacity.coerceIn(10, 100) / 100f * 255f).roundToInt()
-        return letters.copy(ink = ColorUtils.setAlphaComponent(letters.ink, alpha))
+        return letters.copy(ink = letters.at(clockOpacity.coerceIn(10, 100) / 100f))
     }
 
     /**
@@ -7317,7 +7320,7 @@ class MainActivity : WearCompanionWatchActivity(),
             samples[count++] = AdaptiveTextContrast.relativeLuminance(composed.getPixel(px, py))
         }
         playerGround()
-        BackdropBand.of(samples, count)?.let { GroundVeil.under(sceneVeil, it) }
+        BackdropBand.of(samples, count, BackdropBand.ROWS)?.let { GroundVeil.under(sceneVeil, it) }
     }
 
     /** The colour a flat album fill paints, from the same triad every other surface reads. */

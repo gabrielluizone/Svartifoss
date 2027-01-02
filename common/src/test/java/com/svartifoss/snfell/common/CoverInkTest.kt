@@ -86,6 +86,53 @@ class CoverInkTest {
         // Letters that are dark by design read there as they are.
         val dark = withAlpha(Legibility.BLACK, .87f)
         assertEquals(CoverInk.Letters(dark), CoverInk.letters(dark, BackdropBand.uniform(.35f)))
+        // On a dark one they are turned over, though black would still pass there as a large shape.
+        assertEquals(Legibility.WHITE, CoverInk.letters(Legibility.BLACK, BackdropBand.uniform(.12f)).ink)
+    }
+
+    @Test
+    fun `one end of a line on another ground is enough for the shadow`() {
+        // Three quarters of both are alike, and a letter or two lie on a hill or on the sun.
+        val hill = BackdropBand(.5f, .05f, .6f, .6f, .5f, .6f, darkPart = .06f, lightPart = .6f)
+        assertEquals(CoverInk.Letters(Legibility.WHITE, shadowed = true), CoverInk.letters(Legibility.WHITE, hill, small))
+        val arch = BackdropBand(.2f, .06f, .9f, .08f, .07f, .1f, darkPart = .07f, lightPart = .9f)
+        assertTrue(CoverInk.letters(artists[3], arch, small).shadowed)
+        // Read off a picture, the parts are the columns of the line.
+        val cover = GroundPicture(7, 1, IntArray(7) { if (it == 3) Legibility.WHITE else Legibility.BLACK })
+        val line = cover.band(0f, 1f, 0f, 1f)
+        assertEquals(0f, line.high, .01f)
+        assertEquals(1f, line.lightPart, .01f)
+        assertEquals(0f, line.darkPart, .01f)
+    }
+
+    @Test
+    fun `a line that gets the shadow is nearly solid, but for one that is meant to be faint`() {
+        val middle = BackdropBand.uniform(.35f)
+        val quiet = withAlpha(Legibility.WHITE, .6f)
+        assertTrue(CoverInk.letters(quiet, middle, small).ink ushr 24 >= 0xE0)
+        assertEquals(quiet ushr 24, CoverInk.letters(quiet, middle, CoverInk.Size.FAINT).ink ushr 24)
+        // The clock's opacity is the user's, so a faint one stays faint.
+        val clock = CoverInk.letters(Legibility.WHITE, middle, small)
+        assertEquals(.9f, (clock.at(.6f) ushr 24) / 255f, .01f)
+        assertEquals(.3f, (clock.at(.2f) ushr 24) / 255f, .01f)
+        assertEquals(.6f, (CoverInk.Letters(Legibility.WHITE).at(.6f) ushr 24) / 255f, .01f)
+    }
+
+    @Test
+    fun `two colours in one sentence go the same way`() {
+        val pink = BackdropBand.uniform(.38f)
+        assertTrue(CoverInk.letters(artists[0], pink).shadowed)
+        val beside = CoverInk.letters(artists[0], pink, lead = Legibility.BLACK)
+        assertTrue(!beside.shadowed && Legibility.luminance(beside.ink) < .1)
+    }
+
+    @Test
+    fun `a colour starts from its lighter tone and never from a darker one`() {
+        val blue = 0xFF4A5BD0.toInt()
+        assertTrue(Legibility.luminance(CoverInk.lifted(blue, BackdropBand.uniform(.05f), small)) >
+                Legibility.luminance(blue))
+        assertEquals(blue, CoverInk.lifted(blue, white, small))
+        assertEquals(blue, CoverInk.lifted(blue, null, small))
     }
 
     @Test

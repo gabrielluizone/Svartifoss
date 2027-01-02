@@ -32,7 +32,7 @@ class GroundPicture(val width: Int, val height: Int, private val pixels: IntArra
         BackdropBand.forEachSamplePoint(left, right, top, bottom) { x, y ->
             samples[count++] = Legibility.luminance(colorAt(x, y)).toFloat()
         }
-        return BackdropBand.of(samples, count) ?: WindowColors.BLACK_GROUND
+        return BackdropBand.of(samples, count, BackdropBand.ROWS) ?: WindowColors.BLACK_GROUND
     }
 
     /** Where a window writes: everything but the rim, which a round watch keeps text away from. */

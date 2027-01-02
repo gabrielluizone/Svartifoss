@@ -59,11 +59,12 @@ internal class CoverLine(
         return Color(CoverInk.of(designed.toArgb(), ground.band(area), size))
     }
 
-    /** Letters, which a soft shadow holds where no ink reads from end to end. */
-    fun letters(designed: Color, size: CoverInk.Size): CoverLetters {
+    /** Letters, which a soft shadow holds where no ink reads from end to end. [lead] is the colour
+     *  that they share a sentence with, see [CoverInk.letters]. */
+    fun letters(designed: Color, size: CoverInk.Size, lead: Color = designed): CoverLetters {
         val area = spot.area
         if (ground == null || area == null) return CoverLetters(designed, null)
-        val drawn = CoverInk.letters(designed.toArgb(), ground.band(area), size)
+        val drawn = CoverInk.letters(designed.toArgb(), ground.band(area), size, lead.toArgb())
         return CoverLetters(Color(drawn.ink), shadow.takeIf { drawn.shadowed })
     }
 }

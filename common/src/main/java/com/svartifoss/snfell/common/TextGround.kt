@@ -42,14 +42,22 @@ object TextAreas {
         else -> TextArea(.86f, .98f, .43f, .57f)
     }
 
-    /** The title of a layout that is not one of the [CoverInk.LAYOUTS], as wide as they differ. */
-    val TITLE = TextArea(.10f, .90f, .54f, .70f)
+    /**
+     * About where [face] writes its title, for the tone that a colour of the cover starts from. Away
+     * from the layouts with a row of buttons under it most write low, and the area is as wide as they
+     * differ. The [CoverInk.LAYOUTS] measure the line itself after that.
+     */
+    fun title(face: String): TextArea =
+            if (face in CoverInk.WITH_ROW) TextArea(.20f, .80f, .16f, .28f) else TextArea(.10f, .90f, .54f, .70f)
 
-    /** The artist under it. */
-    val ARTIST = TextArea(.10f, .90f, .68f, .84f)
+    /** The artist of [face], under the title. */
+    fun artist(face: String): TextArea =
+            if (face in CoverInk.WITH_ROW) TextArea(.20f, .80f, .26f, .36f) else TextArea(.10f, .90f, .68f, .84f)
 
     /** The row of buttons across the middle of Expressive, Material, Now playing and KitKat. */
-    val CONTROLS = TextArea(.08f, .92f, .38f, .62f)
+    val PLAY = TextArea(.38f, .62f, .38f, .62f)
+    val PREVIOUS = TextArea(.10f, .32f, .42f, .58f)
+    val NEXT = TextArea(.68f, .90f, .42f, .58f)
 
     /** The mini buttons, which are all drawn in one ink wherever the theme puts them. */
     fun miniButtons(placement: MiniButtonPlacement): TextArea = when (placement.axis) {
@@ -67,9 +75,9 @@ object TextAreas {
      */
     fun clock(face: String, designed: Int, cover: () -> BackdropBand?): CoverInk.Letters =
             if (SceneFaces.of(face) != null) CoverInk.Letters(designed)
-            else CoverInk.letters(designed,
-                    cover()?.let { if (face == "depth") GroundVeil.under(DEPTH_VEIL, it) else it },
-                    CoverInk.Size.SMALL)
+            else cover()?.let { if (face == "depth") GroundVeil.under(DEPTH_VEIL, it) else it }.let {
+                CoverInk.letters(CoverInk.lifted(designed, it, CoverInk.Size.SMALL), it, CoverInk.Size.SMALL)
+            }
 
     /** What Depth lays over the top of its cover, where the clock is. */
     private const val DEPTH_VEIL = 0x3B000000
@@ -77,28 +85,50 @@ object TextAreas {
 
 /**
  * What lies behind the row of buttons of Expressive, Material, Now playing and KitKat. The row has
- * icons, lines and fills of its own, so it is settled as one: where white is lost, all that is light
- * in it turns black, unless a fill of its own holds it.
+ * icons, lines and fills of its own. Where white is lost on any part of it and black is not, all that
+ * is light in it turns black, unless a fill of its own holds it. Over a cover where neither reads from
+ * end to end, a sun between two hills, the play button and the two beside it each have their own.
  */
-data class RowGround(val band: BackdropBand? = null) {
-    private val pale: Boolean get() = band != null && CoverInk.whiteIsLost(band)
+data class RowGround(
+        val play: BackdropBand? = null, val previous: BackdropBand? = null, val next: BackdropBand? = null
+) {
+    private val sides = listOfNotNull(previous, next)
+    private val together = (sides + listOfNotNull(play)).let { row ->
+        row.any(CoverInk::whiteIsLost) && row.all { CoverInk.reads(Legibility.BLACK, it, Legibility.TEXT) }
+    }
+    private val paleMiddle = together || play != null && CoverInk.whiteIsLost(play)
+    private val paleSides = together ||
+            sides.any(CoverInk::whiteIsLost) && sides.all { CoverInk.reads(Legibility.BLACK, it) }
 
     /** The row as [colors] has it, as it can be seen here. */
-    fun row(colors: TransportColors): TransportColors = if (!pale) colors else colors.copy(
-            ink = held(colors.ink, colors.fill), sideInk = held(colors.sideInk, colors.sideFill),
-            line = held(colors.line, 0), sideLine = held(colors.sideLine, 0))
+    fun row(colors: TransportColors): TransportColors = if (!paleMiddle && !paleSides) colors else colors.copy(
+            ink = middle(colors.ink, colors.fill), line = middle(colors.line, 0),
+            sideInk = side(colors.sideInk, colors.sideFill), sideLine = side(colors.sideLine, 0))
 
-    private fun held(ink: Int, fill: Int): Int {
-        if (ink ushr 24 == 0) return ink
-        val under = GroundVeil.under(fill, band ?: return ink)
-        return if (CoverInk.reads(ink, under)) ink else Legibility.BLACK
+    private fun middle(ink: Int, fill: Int) = if (paleMiddle) held(ink, fill, listOfNotNull(play)) else ink
+
+    private fun side(ink: Int, fill: Int) = if (paleSides) held(ink, fill, sides) else ink
+
+    /** Kept is what its own [fill] holds, and what is dark already. */
+    private fun held(ink: Int, fill: Int, behind: List<BackdropBand>): Int {
+        val keeps = behind.all {
+            val under = GroundVeil.under(fill, it)
+            CoverInk.reads(ink, under) && (fill ushr 24 != 0 || Legibility.luminance(ink) < under.typical)
+        }
+        return if (ink ushr 24 == 0 || keeps) ink else Legibility.BLACK
     }
 
-    /** The played part of the ring, in the colour of the progress. */
-    fun ring(color: Int): Int = band?.takeIf { pale }
+    /** The played part of the ring round the play button, in the colour of the progress. */
+    fun ring(color: Int): Int = play?.takeIf { paleMiddle }
             ?.let { Legibility.over(color, it, Legibility.GLYPH) } ?: color
 
     /** The rest of it, drawn in white at [alpha]. */
-    fun ringRest(alpha: Float): Int = (if (pale) Legibility.BLACK else Legibility.WHITE) and 0x00FFFFFF or
+    fun ringRest(alpha: Float): Int = (if (paleMiddle) Legibility.BLACK else Legibility.WHITE) and 0x00FFFFFF or
             ((alpha * 255f).roundToInt() shl 24)
+
+    companion object {
+        /** What [ground] has behind the row. */
+        fun on(ground: GroundPicture): RowGround = RowGround(
+                ground.band(TextAreas.PLAY), ground.band(TextAreas.PREVIOUS), ground.band(TextAreas.NEXT))
+    }
 }

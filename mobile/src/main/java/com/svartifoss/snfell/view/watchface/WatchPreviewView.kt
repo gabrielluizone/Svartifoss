@@ -3835,9 +3835,10 @@ class WatchPreviewView @JvmOverloads constructor(
         if (!artistAdaptiveContrast) return base
         // Mirrors the watch: Split's panel, not the shared backdrop, is under its artist line, and a
         // layout that writes on the cover settles the colour where the line lies (see onCover).
-        if (face in BackgroundLayerStack.SELF_BACKDROP_FACES || face in CoverInk.LAYOUTS) return base
-        return sampleBackdropBand(TextAreas.ARTIST)
-                ?.let { AdaptiveTextContrast.adapt(base, it, Legibility.TEXT) } ?: base
+        if (face in BackgroundLayerStack.SELF_BACKDROP_FACES) return base
+        val cover = sampleBackdropBand(TextAreas.artist(face))
+        if (face in CoverInk.LAYOUTS) return CoverInk.lifted(base, cover, CoverInk.Size.SMALL)
+        return cover?.let { AdaptiveTextContrast.adapt(base, it, Legibility.TEXT) } ?: base
     }
 
     /**
@@ -3852,10 +3853,11 @@ class WatchPreviewView @JvmOverloads constructor(
         val base = accentForText(
                 resolveTint(titleColorMode, titleCustomColor, false, titleColorModifier))
         if (!titleAdaptiveContrast) return base
-        if (face in BackgroundLayerStack.SELF_BACKDROP_FACES || face in CoverInk.LAYOUTS) return base
+        if (face in BackgroundLayerStack.SELF_BACKDROP_FACES) return base
+        val cover = sampleBackdropBand(TextAreas.title(face))
+        if (face in CoverInk.LAYOUTS) return CoverInk.lifted(base, cover, CoverInk.Size.LARGE)
         // Large text: 3:1, as on the watch's resolvedTitleTextColor.
-        return sampleBackdropBand(TextAreas.TITLE)
-                ?.let { AdaptiveTextContrast.adapt(base, it, Legibility.GLYPH) } ?: base
+        return cover?.let { AdaptiveTextContrast.adapt(base, it, Legibility.GLYPH) } ?: base
     }
 
     // --- Ink on the cover ---------------------------------------------------------------------------
@@ -3914,7 +3916,8 @@ class WatchPreviewView @JvmOverloads constructor(
 
     /** [onCover] for letters. */
     private fun lettersAt(
-            designed: Int, left: Float, top: Float, right: Float, bottom: Float, size: CoverInk.Size
+            designed: Int, left: Float, top: Float, right: Float, bottom: Float, size: CoverInk.Size,
+            lead: Int = designed
     ): CoverInk.Letters {
         val ground = coverGround() ?: return CoverInk.Letters(designed)
         val bounds = frameGeometry?.bounds?.takeIf { it.height() > 0f } ?: return CoverInk.Letters(designed)
@@ -3923,10 +3926,10 @@ class WatchPreviewView @JvmOverloads constructor(
         // The View faces measure every line in one width, see classicBand.
         if (faceOnCover == "classic" || faceOnCover == "matejdro") {
             if (!titleBackdropSpec.isNone || !titleOutlineSpec.isNone) return CoverInk.Letters(designed)
-            return CoverInk.letters(designed, ground.band(TextAreas.line(from, to)), size)
+            return CoverInk.letters(designed, ground.band(TextAreas.line(from, to)), size, lead)
         }
         return CoverInk.letters(designed, ground.band(TextAreas.row(
-                (left - bounds.left) / bounds.width(), (right - bounds.left) / bounds.width(), from, to)), size)
+                (left - bounds.left) / bounds.width(), (right - bounds.left) / bounds.width(), from, to)), size, lead)
     }
 
     /** The ink of [lettersAt], with the soft shadow that goes with it on [textPaint]. [free] says that
@@ -3973,7 +3976,7 @@ class WatchPreviewView @JvmOverloads constructor(
 
     /** What lies behind the row of buttons of the layouts with one, as the watch's `rowGround` has it. */
     private fun rowGround(): RowGround =
-            RowGround(if (face in CoverInk.WITH_ROW) playerGround()?.band(TextAreas.CONTROLS) else null)
+            playerGround()?.takeIf { face in CoverInk.WITH_ROW }?.let(RowGround::on) ?: RowGround()
 
     /** What lies behind a line of Classic or Matejdro from [top] to [bottom] of the canvas. */
     private fun classicBand(geometry: PreviewGeometry, top: Float, bottom: Float): BackdropBand? =
@@ -4034,7 +4037,7 @@ class WatchPreviewView @JvmOverloads constructor(
             samples[count++] = AdaptiveTextContrast.relativeLuminance(composed.getPixel(px, py))
         }
         playerGround()
-        BackdropBand.of(samples, count)?.let { GroundVeil.under(sceneVeil, it) }
+        BackdropBand.of(samples, count, BackdropBand.ROWS)?.let { GroundVeil.under(sceneVeil, it) }
     }
 
     /** Mirrors `MainActivity.flatAlbumFillColor`. */
@@ -13347,12 +13350,12 @@ class WatchPreviewView @JvmOverloads constructor(
                 }
             }
             "custom" -> CoverInk.Letters(parseHexOrNull(clockCustomColor) ?: Color.WHITE)
-            "dynamic" -> CoverInk.Letters(clockBand()?.let(Legibility::inkOver) ?: Color.WHITE)
+            "dynamic" -> TextAreas.clock(
+                    face, clockBand()?.let(Legibility::inkOver) ?: Color.WHITE, ::clockBand)
             else -> FixedInk.of(clockColorMode)?.let { CoverInk.Letters(it) }
                     ?: TextAreas.clock(face, Color.WHITE, ::clockBand)
         }
-        val alpha = (clockOpacity.coerceIn(10, 100) / 100f * 255f).toInt()
-        val chosen = ColorUtils.setAlphaComponent(letters.ink, alpha)
+        val chosen = letters.at(clockOpacity.coerceIn(10, 100) / 100f)
         return letters.copy(
                 ink = sceneLine?.takeIf { it.part == SceneLine.Part.CLOCK }?.clockIn(chosen) ?: chosen)
     }
@@ -16663,9 +16666,13 @@ class WatchPreviewView @JvmOverloads constructor(
 
         val sentenceTop = discCy + discSize / 2f + blockGap
         val sentenceWidth = minOf(plan.lines.maxOfOrNull { textPaint.measureText(it) } ?: 0f, available)
-        fun place(ink: Int) = lettersAt(ink, cx - sentenceWidth / 2f, sentenceTop, cx + sentenceWidth / 2f,
-                sentenceTop + lineHeight * lineCount, CoverInk.Size.LARGE)
-        val artistInk = if (!artistHeld) artistTextColor() else place(artistTextColor()).ink
+        fun place(ink: Int, lead: Int = ink) = lettersAt(ink, cx - sentenceWidth / 2f, sentenceTop,
+                cx + sentenceWidth / 2f, sentenceTop + lineHeight * lineCount, CoverInk.Size.LARGE, lead)
+        // One sentence, so the artist goes the way of the title.
+        val artistInk = artistTextColor().let {
+            if (!artistHeld) it
+            else place(it, if (titleHeld && showTrackTitle) titleAlpha(titleColor) else it).ink
+        }
         if (lineCount > 0) drawNoteSentence(
                 canvas,
                 plan,

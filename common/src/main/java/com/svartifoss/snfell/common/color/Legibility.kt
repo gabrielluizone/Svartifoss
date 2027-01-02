@@ -19,11 +19,14 @@ import kotlin.math.max
  *
  * [typical] is the middle sample: half of the band is lighter and half darker. It answers which ink
  * most of a line can be read in, where a white door in a dark wall would pull the average. A quarter
- * of the band is darker than [low], and a quarter lighter than [high].
+ * of the band is darker than [low], and a quarter lighter than [high]. A line of text runs along the
+ * band, so [darkPart] and [lightPart] tell of a seventh of its length, a letter or two: the darkest
+ * and the lightest of them. They follow [low] and [high] where nobody read the band in parts.
  */
 data class BackdropBand(
         val mean: Float, val darkest: Float, val lightest: Float, val typical: Float = mean,
-        val low: Float = typical, val high: Float = typical
+        val low: Float = typical, val high: Float = typical,
+        val darkPart: Float = low, val lightPart: Float = high
 ) {
 
     /** Whether the band is one flat colour, so its middle and its ends are the same answer. */
@@ -48,9 +51,11 @@ data class BackdropBand(
 
         /**
          * The band described by luminance [samples] (any order), or null when there are none.
-         * The samples are not modified.
+         * The samples are not modified. Where they come in columns of [perPart], as
+         * [forEachSamplePoint] gives them with [ROWS], the darkest and the lightest column are read
+         * as well.
          */
-        fun of(samples: FloatArray, count: Int = samples.size): BackdropBand? {
+        fun of(samples: FloatArray, count: Int = samples.size, perPart: Int = 0): BackdropBand? {
             val n = count.coerceAtMost(samples.size)
             if (n <= 0) return null
             val sorted = samples.copyOf(n)
@@ -60,8 +65,13 @@ data class BackdropBand(
             for (i in 0 until n) sum += sorted[i]
             val low = floor(TRIM_FRACTION * (n - 1)).toInt().coerceIn(0, n - 1)
             val high = ceil((1f - TRIM_FRACTION) * (n - 1)).toInt().coerceIn(low, n - 1)
-            return BackdropBand((sum / n).toFloat(), sorted[low], sorted[high],
+            val band = BackdropBand((sum / n).toFloat(), sorted[low], sorted[high],
                     (sorted[(n - 1) / 2] + sorted[n / 2]) / 2f, sorted[(n - 1) / 4], sorted[(3 * n - 1) / 4])
+            if (perPart <= 0 || n % perPart != 0) return band
+            val parts = (0 until n step perPart).map { start ->
+                (start until start + perPart).sumOf { samples[it].coerceIn(0f, 1f).toDouble() }.toFloat() / perPart
+            }
+            return band.copy(darkPart = parts.min(), lightPart = parts.max())
         }
 
         /**

@@ -64,7 +64,8 @@ object GroundVeil {
         fun through(luminance: Float) =
                 luminance(channel(luminance) * (1.0 - alpha) + tone * alpha)
         return BackdropBand(through(band.mean), through(band.darkest), through(band.lightest),
-                through(band.typical), through(band.low), through(band.high))
+                through(band.typical), through(band.low), through(band.high),
+                through(band.darkPart), through(band.lightPart))
     }
 
     /** The grey, from 0 to 1 as the canvas mixes it, of a relative luminance, and the way back. */

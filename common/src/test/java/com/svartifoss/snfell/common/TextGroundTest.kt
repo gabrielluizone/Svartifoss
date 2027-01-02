@@ -79,12 +79,13 @@ class TextGroundTest {
     @Test
     fun `the buttons stay white until nothing holds them`() {
         val own = TransportColors(0x1AFFFFFF, Legibility.WHITE, 0, Legibility.WHITE, sideLine = Legibility.WHITE)
-        listOf(RowGround(), RowGround(black), RowGround(BackdropBand(.3f, .05f, .9f, .1f))).forEach {
+        val corner = BackdropBand(.3f, .05f, .9f, .1f)
+        listOf(RowGround(), RowGround(black, black, black), RowGround(corner, corner, black)).forEach {
             assertEquals(own, it.row(own))
             assertEquals(0xFFDDE6EE.toInt(), it.ring(0xFFDDE6EE.toInt()))
             assertEquals(0x2EFFFFFF, it.ringRest(.18f))
         }
-        val pale = RowGround(white)
+        val pale = RowGround(white, white, white)
         val turned = pale.row(own)
         assertEquals(Legibility.BLACK, turned.ink)
         assertEquals(Legibility.BLACK, turned.sideInk)
@@ -94,5 +95,20 @@ class TextGroundTest {
         // A button with a fill of its own holds its icon whatever the cover is like.
         val dark = TransportColors(0xFF202024.toInt(), Legibility.WHITE, 0xFF202024.toInt(), Legibility.WHITE)
         assertEquals(dark, pale.row(dark))
+    }
+
+    @Test
+    fun `a play button on the sun turns without the two on the hills beside it`() {
+        val own = TransportColors(0, Legibility.WHITE, 0, Legibility.WHITE)
+        val hill = BackdropBand.uniform(.05f)
+        val middle = RowGround(play = white, previous = hill, next = hill)
+        assertEquals(Legibility.BLACK, middle.row(own).ink)
+        assertEquals(Legibility.WHITE, middle.row(own).sideInk)
+        assertEquals("the other way about", own.copy(sideInk = Legibility.BLACK),
+                RowGround(play = hill, previous = white, next = white).row(own))
+        // Black can be read on a middle tone too, and then the three are kept alike.
+        val sky = BackdropBand.uniform(.25f)
+        assertEquals(own.copy(ink = Legibility.BLACK, sideInk = Legibility.BLACK), RowGround(white, sky, sky).row(own))
+        assertEquals("one side alone is not turned", own, RowGround(hill, white, hill).row(own))
     }
 }

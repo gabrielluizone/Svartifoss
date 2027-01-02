@@ -41,7 +41,12 @@ object CoverInk {
     }
 
     /** The [ink] of some letters, and whether they need the soft shadow as well. */
-    data class Letters(val ink: Int, val shadowed: Boolean = false)
+    data class Letters(val ink: Int, val shadowed: Boolean = false) {
+        /** The ink at the [opacity] the user gave the line, which is a little more where the cover
+         *  takes some of it away. */
+        fun at(opacity: Float): Int = (ink and 0x00FFFFFF) or
+                (((if (shadowed) opacity * 1.5f else opacity).coerceIn(0f, 1f) * 255f).roundToInt() shl 24)
+    }
 
     /**
      * The layouts that write on the cover, or on a panel that lets it through. Chat and Frame have
@@ -67,21 +72,46 @@ object CoverInk {
     fun whiteIsLost(band: BackdropBand, size: Size = Size.LARGE): Boolean = band.typical > size.white
 
     /** An icon or a line of [designed] over [band], which is null where nothing was measured. */
-    fun of(designed: Int, band: BackdropBand?, size: Size = Size.LARGE): Int =
-            if (band == null || designed ushr 24 == 0) designed
-            else settled(designed, band, size, light = !whiteIsLost(band, size))
+    fun of(designed: Int, band: BackdropBand?, size: Size = Size.LARGE): Int {
+        if (band == null || designed ushr 24 == 0) return designed
+        val darkByDesign = Legibility.luminance(designed or OPAQUE) < band.typical && reads(designed, band, size.ratio)
+        return settled(designed, band, size, light = !darkByDesign && !whiteIsLost(band, size))
+    }
 
-    /** Letters of [designed] over [band]. */
-    fun letters(designed: Int, band: BackdropBand?, size: Size = Size.LARGE): Letters {
-        if (band == null || designed ushr 24 == 0) return Letters(designed)
-        val solid = designed or OPAQUE
-        return when {
-            band.low > Size.LARGE.white -> Letters(settled(designed, band, size, light = false))
-            band.high <= Size.SMALL.white -> Letters(settled(designed, band, size, light = true))
-            // Dark by design, as the title of Note is over a light cover.
-            Legibility.luminance(solid) < band.typical && reads(solid, band) -> Letters(designed)
-            else -> Letters(settled(designed, SHADED, size, light = true), shadowed = true)
+    /**
+     * Letters of [designed] over [band]. Two colours in one sentence go the same way: [lead] is the
+     * one that says which.
+     */
+    fun letters(designed: Int, band: BackdropBand?, size: Size = Size.LARGE, lead: Int = designed): Letters = when {
+        band == null || designed ushr 24 == 0 -> Letters(designed)
+        goesDark(lead or OPAQUE, band, size) -> Letters(settled(designed, band, size, light = false))
+        band.high <= Size.SMALL.white && band.lightPart <= size.white ->
+            Letters(settled(designed, band, size, light = true))
+        else -> settled(designed, SHADED, size, light = true).let { ink ->
+            val least = if (size == Size.FAINT) 0 else SHADED_ALPHA
+            Letters((ink and 0x00FFFFFF) or (maxOf(ink ushr 24, least) shl 24), shadowed = true)
         }
+    }
+
+    /**
+     * Whether a dark ink is the one for a line in [solid]: over a cover that is pale along all of it,
+     * or where the line is dark by design, as the title of Note is over a light cover, and reads. In
+     * both, black has to be readable in the darkest part as well, or a letter or two would be gone.
+     */
+    private fun goesDark(solid: Int, band: BackdropBand, size: Size): Boolean {
+        val darkest = minOf(band.low, band.darkPart).toDouble()
+        if (Legibility.ratioToLuminance(Legibility.BLACK, darkest) < Legibility.TEXT) return false
+        return (band.typical > Size.LARGE.white && band.low > PALE) ||
+                (Legibility.luminance(solid) < darkest && Legibility.ratioToLuminance(solid, darkest) >= size.ratio)
+    }
+
+    /**
+     * What a line in a colour of the cover starts from: [base], or the lighter tone of it that the
+     * [cover] as a whole asks for. The darker one is for [letters] to find, where the line lies.
+     */
+    fun lifted(base: Int, cover: BackdropBand?, size: Size): Int {
+        val adapted = Legibility.over(base, cover ?: return base, size.ratio)
+        return if (Legibility.luminance(adapted) > Legibility.luminance(base)) adapted else base
     }
 
     private fun settled(designed: Int, band: BackdropBand, size: Size, light: Boolean): Int {
@@ -95,7 +125,8 @@ object CoverInk {
     private fun neutral(solid: Int, band: BackdropBand, light: Boolean): Int {
         val best = if (light) Legibility.WHITE else Legibility.BLACK
         fun ratio(ink: Int) = Legibility.ratioToLuminance(ink, band.typical.toDouble())
-        return if (ratio(solid) >= minOf(Legibility.GLYPH, ratio(best))) solid else best
+        val sided = if (light) Legibility.luminance(solid) >= band.typical else Legibility.luminance(solid) <= band.typical
+        return if (sided && ratio(solid) >= minOf(Legibility.GLYPH, ratio(best))) solid else best
     }
 
     /**
@@ -105,7 +136,6 @@ object CoverInk {
      * to reach what a title does.
      */
     private fun coloured(solid: Int, band: BackdropBand, ratio: Double, light: Boolean): Int {
-        if (light && Legibility.luminance(solid) < band.typical && reads(solid, band, ratio)) return solid
         val best = if (light) Legibility.WHITE else Legibility.BLACK
         val hard = if (light) band.lightest else band.darkest
         fun reaches(ground: Float) = Legibility.ratioToLuminance(best, ground.toDouble()) >= ratio
@@ -154,11 +184,16 @@ object CoverInk {
     const val IMMERSIVE_FLOOR = .74f
 
     /** The soft shadow of [letters]: its colour and how far it runs, in dp. */
-    const val SHADOW: Int = 0xE6000000.toInt()
+    const val SHADOW: Int = 0xF2000000.toInt()
     const val SHADOW_BLUR_DP = 2.5f
 
-    /** What letters with that shadow lie on, as far as their colour is concerned. */
-    private val SHADED = BackdropBand.uniform(.10f)
+    /** What letters with that shadow lie on, as far as their colour is concerned, and the least they
+     *  are made visible: what shines through them is the cover that they are held against. */
+    private val SHADED = BackdropBand.uniform(.13f)
+    private const val SHADED_ALPHA = 0xE6
+
+    /** What three quarters of a line have to be lighter than, for black to be its ink. */
+    private const val PALE = .35f
 
     /** The luminance on which the quieter lettering of a scene still reads, and the steps of a
      *  twentieth in which its cover is taken there. */
