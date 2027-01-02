@@ -162,6 +162,12 @@
 ### Fixed
 
 - **The preview looks the same on every phone.** Without a paired watch, or enlarged to the whole screen, the texts of the preview were measured by the phone's screen, so lines broke in other places and moved away from the ring.
+- **The title reads on a white cover.** On Classic and Matejdro, a very pale cover with no shading left the white title, track time and “Playback stopped” with almost nothing behind them to read against. They turn black there, in the phone's preview too, and go back to white with the next cover.
+- **Tips no longer cover the song.** The tips and short messages on the watch rest lower, the longest one is shorter, and on Classic and Matejdro the song moves up to make room while one is shown.
+- **Small words in the quick panel are easier to read.** Neon, Terminal, Rail and the album outline wrote their labels in a color that was only strong enough for the icon.
+- **The queue window comes back to the song that plays.** Leaving it and returning with the played tracks shown put the list back at its very first row.
+- **Nothing floats over Settings.** The round play button covered the arrow of some rows, Credits among them. Every screen of the phone app now has the same back arrow.
+
 - **Volume and progress you can see on a light theme.** Over a pale cover or a light background the bar stayed pale and was lost on it. It now measures what is under it and turns dark there, keeping the color of the cover, in every volume and progress style and layout, in the panels over the player, on their own screens and in the preview. The time, the percentage and the icons follow, and a dark cover no longer gives a bar too dark for black. The meters that a layout draws in its own brass, neon or parchment get a quiet strip under them where the background would swallow them. The ring round the player follows where the whole cover is light.
 - **Aurora, Spectrum, Candy, Prism and Chrome fill the volume arc.** Their blend was drawn at a fraction of its strength, on the watch and in the preview, so the level could barely be told from the track.
 - **Leather and Paper follow a round watch.** The seam of the Leather background and the fine line of Paper were drawn as a square, so a round screen showed four loose pieces of them. They go around the glass now, and stay square on a square watch. The waves of Tidal run past the sides instead of ending in a cut corner, and have the same bends on the watch as in the preview.

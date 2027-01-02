@@ -793,7 +793,7 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.seekBar.setPaletteColors(colors.progress, colors.progressSecondary, colors.progressTertiary)
         if (binding.classicTextBlock.visibility == View.VISIBLE) {
             binding.textArtist.setTextColor(colors.artist)
-            binding.textTitle.setTextColor(colors.title ?: Color.WHITE)
+            binding.textTitle.setTextColor(colors.title ?: classicInk)
             binding.ambientClock.setTextColor(colors.clock)
         }
     }
@@ -1947,6 +1947,7 @@ class MainActivity : WearCompanionWatchActivity(),
                 setClassicArtist(it.data?.displayArtist())
             } else {
                 setStatusMessageOnArtistLine(getString(R.string.playback_stopped))
+                artistLineIsStatus = false
             }
             // After the artist colour is set: a template source icon is tinted to whatever colour
             // the artist line now shows, so it follows the per-track palette instead of a stale
@@ -2859,7 +2860,7 @@ class MainActivity : WearCompanionWatchActivity(),
         // album - did nothing on these two faces until the watch had dozed and woken again, while
         // every Compose face picked it up here through `titleColor`. White is the face's own.
         // In ambient the block below re-applies the always-on tint over this.
-        binding.textTitle.setTextColor(resolvedTitleTextColor() ?: Color.WHITE)
+        binding.textTitle.setTextColor(resolvedTitleTextColor() ?: classicInk)
         // The "album" shadow colour is accent-derived, so it is recomputed here rather than beside
         // the preference read - the same rule the clock's appearance follows further down.
         applyClassicTextShadows()
@@ -3110,10 +3111,11 @@ class MainActivity : WearCompanionWatchActivity(),
 
     /**
      * "Playback Stopped"/"Error" reuse the artist line, but they're status messages, not an
-     * artist name - they should always read in plain white, never the dynamic accent color.
+     * artist name - they should always read in the plain ink, never the dynamic accent color.
      */
     private fun setStatusMessageOnArtistLine(message: String) {
-        binding.textArtist.setTextColor(getColor(android.R.color.white))
+        artistLineIsStatus = true
+        binding.textArtist.setTextColor(classicInk)
         setClassicArtist(message)
     }
 
@@ -6119,6 +6121,33 @@ class MainActivity : WearCompanionWatchActivity(),
 
     /**
      * What the player's own ring lies on where all of that is light: a pale cover that nothing
+        applyClassicInk()
+    }
+
+    /** What the View faces write in where their design says white: see [applyClassicInk]. */
+    private var classicInk = Color.WHITE
+    private var artistLineIsStatus = false
+
+    /**
+     * Settles the white of Classic and Matejdro - the title left on its own colour, the time and
+     * the "Playback stopped" line - against the cover behind them. On a pale cover with no shading
+     * there was nothing left of it. Called with the background, because it changes with the same
+     * things. A plate or an outline of the user's choice is what the text reads on instead.
+     */
+    private fun applyClassicInk() {
+        if (inAmbient || screenFace in composeFaces) return
+        classicInk = if (!titleBackdropSpec.isNone || !titleOutlineSpec.isNone) Color.WHITE
+        else AdaptiveTextContrast.designedWhite(sampleBackdropBand(
+                FaceGeometry.Classic.TEXT_BAND_LEFT, FaceGeometry.Classic.TEXT_BAND_RIGHT,
+                FaceGeometry.Classic.TEXT_BAND_TOP, FaceGeometry.Classic.TEXT_BAND_BOTTOM))
+        binding.textPlaybackTime.setTextColor(classicInk)
+        if (changingColors.value == null) {
+            binding.textTitle.setTextColor(resolvedTitleTextColor() ?: classicInk)
+        }
+        if (artistLineIsStatus) {
+            binding.textArtist.setTextColor(classicInk)
+            applyClassicSourceIcon()
+        }
      * darkens, on which a ring in the cover's colours is pale too. Null anywhere else, and the ring
      * is drawn as its style has it.
      */
@@ -7786,10 +7815,11 @@ class MainActivity : WearCompanionWatchActivity(),
                     // White is the classic face's own designed title colour, so it is what the
                     // "face default" mode resolves to here - same contract as the Compose faces,
                     // which each keep their own literal.
-                    binding.textTitle.setTextColor(resolvedTitleTextColor() ?: Color.WHITE)
+                    binding.textTitle.setTextColor(resolvedTitleTextColor() ?: classicInk)
+                    binding.textPlaybackTime.setTextColor(classicInk)
                     binding.textArtist.setTextColor(
                             if (!isMusicPlaying && classicArtistText.isNotEmpty()) {
-                                Color.WHITE
+                                classicInk
                             } else {
                                 resolvedArtistTextColor()
                             }

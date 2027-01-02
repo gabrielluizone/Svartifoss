@@ -3732,6 +3732,14 @@ class WatchPreviewView @JvmOverloads constructor(
         return AdaptiveTextContrast.adapt(base, band, Legibility.GLYPH)
     }
 
+    /** What Classic and Matejdro write in where their design says white, as the watch's
+     *  `applyClassicInk` settles it. */
+    private fun classicInk(): Int =
+            if (!titleBackdropSpec.isNone || !titleOutlineSpec.isNone) Color.WHITE
+            else AdaptiveTextContrast.designedWhite(sampleBackdropBand(
+                    FaceGeometry.Classic.TEXT_BAND_LEFT, FaceGeometry.Classic.TEXT_BAND_RIGHT,
+                    FaceGeometry.Classic.TEXT_BAND_TOP, FaceGeometry.Classic.TEXT_BAND_BOTTOM))
+
     /** The band the title sits on, matching the watch's `titleBand`. */
     private fun titleBand(): BackdropBand? = sampleBackdropBand(0.10f, 0.90f, 0.54f, 0.70f)
 
@@ -12516,13 +12524,14 @@ class WatchPreviewView @JvmOverloads constructor(
                     titleAnchorShift(totalH, artistH, titleH, titleVisible)
         }
 
-        // Artist (or the "Playback Stopped" status in white while paused).
+        val plainInk = classicInk()
+        // Artist (or the "Playback Stopped" status in the plain ink while paused).
         if (artistPlan != null) {
             textPaint.typeface = classicArtistTypeface
             textPaint.letterSpacing = artistTypographySpec.trackingEm
             textPaint.textSize = artistPlan.size
             textPaint.textAlign = Paint.Align.CENTER
-            val rawArtistColor = if (isPlayingShown()) artistColor else Color.WHITE
+            val rawArtistColor = if (isPlayingShown()) artistColor else plainInk
             // textArtist's alpha remains in effect for status copy on the watch, while its sibling
             // ImageView uses only the independent source-icon opacity. Keep those two axes apart.
             textPaint.color = artistAlpha(rawArtistColor)
@@ -12596,7 +12605,7 @@ class WatchPreviewView @JvmOverloads constructor(
         if (titleVisible) {
             textPaint.typeface = classicTitleTypeface
             textPaint.letterSpacing = titleTypographySpec.trackingEm
-            textPaint.color = titleAlpha(Color.WHITE)
+            textPaint.color = titleAlpha(plainInk)
             textPaint.textSize = plan.size
             val titleBand = blockLine(
                     Paint.Align.CENTER, cx, textWidth, top = y, bottom = y + titleH)
@@ -12641,7 +12650,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     timeBand.x,
                     y - timeFm.ascent,
                     dp(CLASSIC_TRACK_TIME_SP),
-                    Color.WHITE,
+                    plainInk,
                     fontRegular,
                     align = timeBand.align)
         }
