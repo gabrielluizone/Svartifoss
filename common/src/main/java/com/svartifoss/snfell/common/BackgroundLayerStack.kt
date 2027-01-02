@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.color.Legibility
 
 /**
  * The ordered stack of treatments drawn between the artwork and a face's own content.
@@ -485,6 +486,20 @@ sealed interface ResolvedBackgroundLayer {
             val color: Int
     ) : ResolvedBackgroundLayer
 }
+
+/**
+ * Whether one of these lays a light colour over the background. A shading in black or in a colour of
+ * the cover is always close to black, so this is one the user picked, for a pale page: what is written
+ * lies on that, also where the cover is hidden and the ground would be black without it.
+ */
+val List<ResolvedBackgroundLayer>.arePale: Boolean
+    get() = any {
+        it is ResolvedBackgroundLayer.Shade && it.strength > 0f &&
+                Legibility.luminance(it.color or (0xFF shl 24)) > DARK_SHADE_LUMINANCE
+    }
+
+/** No shading that is not picked is lighter than this. */
+private const val DARK_SHADE_LUMINANCE = .03
 
 /**
  * Decodes [this] into drawable layers, asking [shadeColor]/[floorColor] for the tints.

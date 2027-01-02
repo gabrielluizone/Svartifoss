@@ -299,6 +299,20 @@ class BackgroundLayerStackTest {
                 resolved)
     }
 
+    /** A shading in black or in a colour of the cover is as good as black, and a wash or a floor is a glow. */
+    @Test
+    fun onlyAShadingInALightColourMakesThePagePale() {
+        fun shade(color: Long, strength: Float = 1f) =
+                ResolvedBackgroundLayer.Shade(PlayerShadingStyle.FULL_FILTER, strength, color.toInt())
+        assertFalse(emptyList<ResolvedBackgroundLayer>().arePale)
+        assertFalse(listOf(shade(0xFF000000), shade(0xFF14213D)).arePale)
+        assertFalse(listOf(shade(0xFFF4E8D0, strength = 0f)).arePale)
+        assertFalse(listOf(
+                ResolvedBackgroundLayer.Wash(PlayerBackgroundStyle.POSTER, 1f),
+                ResolvedBackgroundLayer.Floor(AccentFloorStyle.FLOOD, 1f, 0xFFF4E8D0.toInt())).arePale)
+        assertTrue(listOf(shade(0xFF000000), shade(0xFFF4E8D0)).arePale)
+    }
+
     private fun implicit(
             background: PlayerBackgroundStyle = PlayerBackgroundStyle.COVER,
             dimEnabled: Boolean = true,

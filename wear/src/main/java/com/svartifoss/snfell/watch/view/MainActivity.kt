@@ -118,6 +118,7 @@ import com.svartifoss.snfell.common.CenterButton
 import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
+import com.svartifoss.snfell.common.arePale
 import com.svartifoss.snfell.common.over
 import com.svartifoss.snfell.common.glass.GlassLook
 import com.svartifoss.snfell.common.glass.GlassStyle
@@ -6430,8 +6431,10 @@ class MainActivity : WearCompanionWatchActivity(),
     /** What the player lies on, read small: [composedBackdrop], or what hides the cover. */
     private fun playerGround(): GroundPicture {
         val small = composedBackdrop()
-        // Split has its panel even where its cover is hidden, and that is in the picture already.
-        val fill = if (playerBackgroundStyle.hidesArtwork && screenFace != "split") hiddenGroundColor() else null
+        // Split has its panel even where its cover is hidden, and that is in the picture already. So is a
+        // pale colour that was picked for the background.
+        val fill = if (playerBackgroundStyle.hidesArtwork && screenFace != "split" && !playerBackgroundLayers().arePale)
+            hiddenGroundColor() else null
         playerGround?.takeIf { playerGroundKey == composedBackdropKey && playerGroundFill == fill }?.let { return it }
         val pixels = IntArray(small.width * small.height)
         if (fill != null) pixels.fill(fill)
@@ -7395,7 +7398,8 @@ class MainActivity : WearCompanionWatchActivity(),
             playerBackgroundStyle,
             flatFillLuminance = { slot ->
                 AdaptiveTextContrast.relativeLuminance(flatAlbumFillColor(slot))
-            }) {
+            },
+            covered = playerBackgroundLayers().arePale) {
         val composed = composedBackdrop()
         val samples = FloatArray(BackdropBand.COLUMNS * BackdropBand.ROWS)
         var count = 0
@@ -7466,7 +7470,7 @@ class MainActivity : WearCompanionWatchActivity(),
         val size = COMPOSED_BACKDROP_PX
         val bitmap = composedBackdropCache?.takeIf { !it.isRecycled }
                 ?: Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-        bitmap.eraseColor(Color.BLACK)
+        bitmap.eraseColor(if (playerBackgroundStyle.hidesArtwork) hiddenGroundColor() else Color.BLACK)
         val canvas = Canvas(bitmap)
         if (art != null && shown) {
             val paint = android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG).apply {

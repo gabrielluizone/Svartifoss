@@ -108,9 +108,11 @@ object AdaptiveTextContrast {
     fun backdropBand(
             style: PlayerBackgroundStyle,
             flatFillLuminance: (AlbumFillSlot) -> Float? = { null },
+            /** Whether a layer covers that field in a light colour, which is then what is measured. */
+            covered: Boolean = false,
             measuredBand: () -> BackdropBand?
     ): BackdropBand? = when {
-        !style.hidesArtwork -> measuredBand()
+        !style.hidesArtwork || covered -> measuredBand()
         else -> BackdropBand.uniform(
                 style.flatAlbumFill?.let(flatFillLuminance) ?: HIDDEN_BACKDROP_LUMINANCE)
     }
