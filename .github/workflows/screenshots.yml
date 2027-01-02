@@ -155,7 +155,7 @@ jobs:
           - name: watch6
             module: wear
             api: 36
-            target: android-wear
+            target: android-wear-signed
             profile: wearos_small_round
     steps:
       - name: Check out, with wearutils
