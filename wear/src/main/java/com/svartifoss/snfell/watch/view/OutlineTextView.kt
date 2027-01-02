@@ -247,7 +247,8 @@ class OutlineTextView : AppCompatTextView {
     }
 
     private fun applySmartTextSize() {
-        val availableWidth = (width - paddingLeft - paddingRight).toFloat()
+        val availableWidth = WatchTextSize.room((width - paddingLeft - paddingRight).toFloat(),
+                slanted = typeface?.isItalic == true || paint.textSkewX != 0f)
         if (availableWidth <= 0) {
             return
         }

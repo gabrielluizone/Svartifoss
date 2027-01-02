@@ -186,7 +186,7 @@
 
 ### Fixed
 
-- **Large and wide letters stay in their room.** With a large size or a wide font, titles ran into the buttons or past the glass on Classic, Matejdro, Verse, Note and Immersive, the time left its plate on some drawn layouts, and a long word could be broken in two. The text now gets smaller first. On the watch, the last line of a long name in spaced letters lost its beginning, and only the first line of an outlined title had its outline.
+- **Large and wide letters stay in their room.** With a large size or a wide font, titles ran into the buttons or past the glass on Classic, Matejdro, Verse, Note and Immersive, the time left its plate on some drawn layouts, and a long word could be broken in two. The text now gets smaller first, and a slanted letter at the edge is not cut. On the watch, the last line of a long name in spaced letters lost its beginning, and only the first line of an outlined title had its outline.
 - **The weight of a font is the same on the watch as in the preview.** A heavy or a light title was drawn in the font's usual weight on most layouts of the watch.
 - **A text color is the one you picked.** A dark title or artist was always made lighter, and on a theme with a tone, such as Note's Pastel, black came out light grey. Turn off the contrast switch below the color to have it drawn exactly as it is over any cover.
 - **Frame keeps the track time at every size.** Beside a long artist name a larger time disappeared. It now takes the largest size that fits.

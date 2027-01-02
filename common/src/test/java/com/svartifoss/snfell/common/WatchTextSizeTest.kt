@@ -41,4 +41,10 @@ class WatchTextSizeTest {
                 WatchTextSize.shrinkFloor(15f, 12f) * scale,
                 WatchTextSize.shrinkFloor(15f * scale, 12f * scale), 1e-3f)
     }
+
+    @Test
+    fun `slanted letters have a little room past their width`() {
+        assertEquals(100f, WatchTextSize.room(100f, slanted = false), 0f)
+        assertTrue(WatchTextSize.room(100f, slanted = true) in 90f..98f)
+    }
 }
