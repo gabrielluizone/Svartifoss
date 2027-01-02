@@ -58,6 +58,7 @@ class ArtistLineTypographyTest {
                 "ChronoAmbientFace" to "AOD variant",
                 "MetadataAmbient" to "AOD variant",
                 "SplitAmbient" to "AOD variant",
+                "VerseAmbient" to "AOD variant",
 
                 // --- Playback time, not the artist. These pass the artist family as the family
                 // *that face authored* for its time readout; TrackTimeText then lets
