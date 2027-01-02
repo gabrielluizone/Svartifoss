@@ -1,0 +1,21 @@
+--------- beginning of system
+01-02 05:27:46.501 W/ActivityTaskManager(  548): callingPackage for (uid=2000, pid=7118) has no WPC
+01-02 05:27:46.755 I/ActivityTaskManager(  548): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 05:27:47.273 W/ActivityTaskManager(  548): takeTaskSnapshot: taskId=9 not found or not visible
+--------- beginning of main
+01-02 05:27:47.936 I/OpenGLRenderer(  909): Davey! duration=705ms; Flags=1, FrameTimelineVsyncId=49661, IntendedVsync=159641319536, Vsync=159857986194, InputEventId=0, HandleInputStart=159914105435, AnimationStart=159914106027, PerformTraversalsStart=159917744841, DrawStart=160283352755, FrameDeadline=159657986202, FrameInterval=159869394443, FrameStartTime=16666666, SyncQueued=160283799508, SyncStart=160309431398, IssueDrawCommandsStart=160309467125, SwapBuffers=160325662781, FrameCompleted=160372463852, DequeueBufferDuration=2474, QueueBufferDuration=106047, GpuCompleted=160372463852, SwapBuffersCompleted=160330984253, DisplayPresentTime=0, CommandSubmissionCompleted=160325662781, 
+01-02 05:27:48.173 I/Choreographer( 1177): Skipped 32 frames!  The application may be doing too much work on its main thread.
+01-02 05:27:55.850 I/ActivityTaskManager(  548): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-02 05:27:56.290 W/OpenGLRenderer( 7130): Unknown dataspace 0
+01-02 05:27:56.348 W/ActivityTaskManager(  548): Activity top resumed state loss timeout for ActivityRecord{df47d09 u0 com.svartifoss.snfell/.view.mainactivity.MainActivity t9}
+01-02 05:27:56.348 W/ActivityTaskManager(  548): Activity pause timeout for ActivityRecord{df47d09 u0 com.svartifoss.snfell/.view.mainactivity.MainActivity t9}
+01-02 05:27:56.553 I/Choreographer( 7130): Skipped 351 frames!  The application may be doing too much work on its main thread.
+01-02 05:27:56.757 W/ActivityTaskManager(  548): Launch timeout has expired, giving up wake lock!
+01-02 05:27:58.639 W/OpenGLRenderer( 7130): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 05:27:59.196 I/ActivityTaskManager(  548): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity for user 0: +12s688ms
+01-02 05:27:59.208 I/OpenGLRenderer( 7130): Davey! duration=1221ms; Flags=1, FrameTimelineVsyncId=54323, IntendedVsync=170524652434, Vsync=170774652424, InputEventId=0, HandleInputStart=170786476806, AnimationStart=170786482777, PerformTraversalsStart=170786486985, DrawStart=171579054872, FrameDeadline=170541319100, FrameInterval=170779206179, FrameStartTime=16666666, SyncQueued=171606199643, SyncStart=171607449193, IssueDrawCommandsStart=171616485141, SwapBuffers=171633985516, FrameCompleted=171747614256, DequeueBufferDuration=3907, QueueBufferDuration=8761596, GpuCompleted=171747540970, SwapBuffersCompleted=171747614256, DisplayPresentTime=0, CommandSubmissionCompleted=171633985516, 
+01-02 05:27:59.244 I/Choreographer( 7130): Skipped 41 frames!  The application may be doing too much work on its main thread.
+01-02 05:28:14.066 I/Choreographer( 7130): Skipped 36 frames!  The application may be doing too much work on its main thread.
+01-02 05:28:19.941 I/Choreographer( 1177): Skipped 88 frames!  The application may be doing too much work on its main thread.
+01-02 05:28:20.089 I/ActivityTaskManager(  548): Activity reported stop, but no longer stopping: ActivityRecord{b1b0986 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t7} STOPPED
+01-02 05:28:25.913 I/Choreographer( 7130): Skipped 34 frames!  The application may be doing too much work on its main thread.
