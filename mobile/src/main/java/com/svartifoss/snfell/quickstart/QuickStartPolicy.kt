@@ -22,13 +22,14 @@ object QuickStartPolicy {
     }
 
     /**
-     * @param seen whether the guide was already shown, or ruled out, on this install
+     * @param seen true once shown or ruled out, false for a pending welcome after setup or a
+     *        data reset, null on an older installation with no marker
      * @param isUpdateInstall whether the OS says this install has been updated at least once
      *        (`lastUpdateTime` later than `firstInstallTime`); false for a fresh install
      */
-    fun decide(seen: Boolean, isUpdateInstall: Boolean): Action = when {
-        seen -> Action.NOTHING
-        isUpdateInstall -> Action.REMEMBER
+    fun decide(seen: Boolean?, isUpdateInstall: Boolean): Action = when {
+        seen == true -> Action.NOTHING
+        seen == null && isUpdateInstall -> Action.REMEMBER
         else -> Action.SHOW
     }
 }

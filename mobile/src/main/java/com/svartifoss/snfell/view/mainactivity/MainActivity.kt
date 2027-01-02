@@ -42,6 +42,7 @@ import com.svartifoss.snfell.notifications.AnnouncementStore
 import com.svartifoss.snfell.notifications.InAppMessages
 import com.svartifoss.snfell.review.ReviewPrompt
 import com.svartifoss.snfell.quickstart.QuickStartPrompt
+import com.svartifoss.snfell.quickstart.WelcomeActivity
 import com.svartifoss.snfell.support.DrawerSupportSection
 import com.svartifoss.snfell.view.ActivityResultReceiver
 import com.svartifoss.snfell.view.CoverAccent
@@ -111,6 +112,8 @@ class MainActivity : WearCompanionPhoneActivity(),
         TitledActivity, ActivityResultReceiver, HasAndroidInjector, SystemBars.Handled {
 
     private companion object {
+        const val STATE_WAITING_FOR_WELCOME = "waitingForWelcome"
+
         /** Fallback refresh for a player that moves the active entry without publishing a new
          *  PlaybackState. The controller callback normally beats this. */
         const val QUEUE_SELECTION_SETTLE_MS = 300L
@@ -136,6 +139,13 @@ class MainActivity : WearCompanionPhoneActivity(),
 
     private lateinit var binding: ActivityMainBinding
     private val opening = OpeningAnimation()
+
+    private var waitingForWelcome = false
+    private val welcomeLauncher = registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult()) {
+        waitingForWelcome = false
+        startMain(freshLaunch = true, afterWelcome = true)
+    }
 
     private var currentFragment: Fragment? = null
 
@@ -344,6 +354,27 @@ class MainActivity : WearCompanionPhoneActivity(),
         AndroidInjection.inject(this)
         super.onCreate(savedInstanceState)
 
+        // Restored launchers already have an activity result pending, including after rotation.
+        waitingForWelcome = savedInstanceState?.getBoolean(STATE_WAITING_FOR_WELCOME) == true
+        if (waitingForWelcome) return
+        if (QuickStartPrompt.shouldOpen(this)) {
+            waitingForWelcome = true
+            if (!UpdateGateway.SUPPORTS_SELF_UPDATE) {
+                com.svartifoss.snfell.whatsnew.WhatsNewPrompt.recordFreshInstall(this)
+            }
+            welcomeLauncher.launch(Intent(this, WelcomeActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
+            return
+        }
+        startMain(freshLaunch = savedInstanceState == null, afterWelcome = false)
+    }
+
+    override fun onSaveInstanceState(outState: Bundle) {
+        outState.putBoolean(STATE_WAITING_FOR_WELCOME, waitingForWelcome)
+        super.onSaveInstanceState(outState)
+    }
+
+    private fun startMain(freshLaunch: Boolean, afterWelcome: Boolean) {
         // Covers users who open the app without playing music (MusicService has the same
         // throttled check for the reverse case).
         lifecycleScope.launch {
@@ -354,7 +385,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         // screen used everywhere else, now reporting "you're current" plus its release notes,
         // instead of leaving the update a silent, undiscoverable fact. (No-op on the Play build,
         // which has no in-app update screen.)
-        if (UpdateGateway.consumePostUpdateWelcome(this)) {
+        if (UpdateGateway.consumePostUpdateWelcome(this) && !afterWelcome) {
             UpdateGateway.openUpdateScreen(this)
         }
 
@@ -371,17 +402,13 @@ class MainActivity : WearCompanionPhoneActivity(),
         // a button that raises the card. Inert in the github build.
         ReviewPrompt.attach(this)
 
-        // A new install: a few pages on how the phone app and the watch work, once, before the
-        // setup check (see showNotificationServiceWarning). Updates get the greeting above instead.
-        QuickStartPrompt.attach(this)
-
         // The developer's messages that appear inside the app, over this screen.
         InAppMessages.attach(this)
 
         // Opened by a tap on an announcement in the notification shade.
-        if (savedInstanceState == null) NotificationsActivity.openTapped(this, intent)
+        if (freshLaunch) NotificationsActivity.openTapped(this, intent)
 
-        opening.show(this, savedInstanceState == null) { behindSplash ->
+        opening.show(this, freshLaunch && !afterWelcome) { behindSplash ->
             createContent(behindSplash)
             // The legacy splash defers inflation until after onResume.
             if (behindSplash != null) {
@@ -1667,8 +1694,6 @@ class MainActivity : WearCompanionPhoneActivity(),
      */
     private fun showNotificationServiceWarning() {
         if (NotificationService.isEnabled(this)) return
-        // The quick start comes first and ends at the setup check itself; this waits for it.
-        if (QuickStartPrompt.isDue(this)) return
 
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
         if (prefs.getBoolean(NOTIFICATION_ACCESS_PROMPTED_PREF, false)) return
@@ -1684,7 +1709,7 @@ class MainActivity : WearCompanionPhoneActivity(),
     /** The setup check says the same about the watch, so while it still has something to ask this
      *  dialog would only be a second voice. */
     override fun onWatchAppInstalledResult(watchAppInstalled: Boolean) {
-        if (NotificationService.isEnabled(this)) super.onWatchAppInstalledResult(watchAppInstalled)
+        if (!waitingForWelcome && NotificationService.isEnabled(this)) super.onWatchAppInstalledResult(watchAppInstalled)
     }
 
     override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {

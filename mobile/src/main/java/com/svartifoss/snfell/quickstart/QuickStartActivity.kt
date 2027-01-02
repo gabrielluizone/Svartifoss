@@ -56,7 +56,9 @@ class QuickStartActivity : SvtfsActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_quick_start)
 
-        setupPending = !NotificationService.isEnabled(this)
+        setupPending = if (intent.hasExtra(EXTRA_PREVIEW_PENDING)) {
+            intent.getBooleanExtra(EXTRA_PREVIEW_PENDING, false)
+        } else !NotificationService.isEnabled(this)
         pages = QuickStartPages.pages(setupPending)
         accent = SvtfsAccent.resolve(this)
         val textAccent = SvtfsAccent.contrastSafe(accent, PhoneTheme.background(this), minimumContrast = 4.5)
@@ -112,7 +114,7 @@ class QuickStartActivity : SvtfsActivity() {
     }
 
     private fun finishGuide() {
-        if (setupPending) {
+        if (setupPending && !intent.hasExtra(EXTRA_PREVIEW_PENDING)) {
             PreferenceManager.getDefaultSharedPreferences(this)
                     .edit { putBoolean(NOTIFICATION_ACCESS_PROMPTED_PREF, true) }
             startActivity(Intent(this, SetupCheckActivity::class.java))
@@ -172,6 +174,13 @@ class QuickStartActivity : SvtfsActivity() {
     }
 
     companion object {
+        private const val EXTRA_PREVIEW_PENDING = "preview_setup_pending"
+
+        fun preview(context: Context, setupPending: Boolean) {
+            context.startActivity(Intent(context, QuickStartActivity::class.java)
+                    .putExtra(EXTRA_PREVIEW_PENDING, setupPending))
+        }
+
         fun open(context: Context) = context.startActivity(Intent(context, QuickStartActivity::class.java))
     }
 }

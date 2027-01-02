@@ -68,6 +68,12 @@ object WhatsNewPrompt {
         }
     }
 
+    /** A data reset keeps the package update date. The new user already has a first screen. */
+    fun recordFreshInstall(context: Context) {
+        val info = packageInfo(context) ?: return
+        remember(context.getSharedPreferences(PREFS, Context.MODE_PRIVATE), PackageInfoCompat.getLongVersionCode(info))
+    }
+
     private suspend fun consider(activity: AppCompatActivity) {
         val info = packageInfo(activity) ?: return
         val currentVersionCode = PackageInfoCompat.getLongVersionCode(info)

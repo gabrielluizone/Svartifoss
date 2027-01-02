@@ -36,6 +36,7 @@ import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.preference.PreferenceManager
 import com.google.android.material.button.MaterialButton
+import com.svartifoss.snfell.NotificationService
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.config.ConfigImport
 import com.svartifoss.snfell.view.Notice
@@ -124,12 +125,18 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
                 glass(R.id.welcome_restore_glass, density))
         findViewById<MaterialButton>(R.id.welcome_start).setOnClickListener { openQuickStart() }
         findViewById<MaterialButton>(R.id.welcome_restore).setOnClickListener {
-            restoreLauncher.launch(arrayOf("application/json", "*/*"))
+            if (intent.getBooleanExtra(EXTRA_PREVIEW, false)) {
+                Notice.info(this, R.string.dev_preview_restore)
+            } else restoreLauncher.launch(arrayOf("application/json", "*/*"))
         }
         findViewById<View>(R.id.welcome_scroll).setOnScrollChangeListener { _, _, _, _, _ -> refreshGlass() }
-        // Back leaves the app at the welcome screen. Only the two actions lead into setup.
-        onBackPressedDispatcher.addCallback(this) { moveTaskToBack(true) }
+        // Back from a developer preview returns to Settings. First access stays at the welcome screen.
+        if (!intent.getBooleanExtra(EXTRA_PREVIEW, false)) {
+            QuickStartPrompt.markSeen(this)
+            onBackPressedDispatcher.addCallback(this) { moveTaskToBack(true) }
+        }
         findViewById<View>(R.id.welcome_scrim).background = scrim()
+        reveal()
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { runSlideshow() }
@@ -193,7 +200,7 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
     }
 
     private suspend fun runSlideshow() {
-        if (photos.isEmpty()) return reveal()
+        if (photos.isEmpty()) return
         if (shown == null) show(index, first = true)
         else startDrift(shown!!)
         if (!WelcomeSlideshow.rotates(photos.size, animate)) return
@@ -211,11 +218,7 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
      */
     private suspend fun show(at: Int, first: Boolean) {
         val photo = photos[at]
-        val decoded = decode(photo)
-        if (decoded == null) {
-            if (first) reveal()
-            return
-        }
+        val decoded = decode(photo) ?: return
         val incoming = if (shown === front) back else front
         val outgoing = shown
         incoming.setImageBitmap(decoded.photo)
@@ -239,8 +242,7 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         shown = incoming
         refreshGlass()
         startDrift(incoming)
-        if (first) reveal()
-        else if (outgoing != null && outgoing !== incoming) outgoing.postDelayed({
+        if (outgoing != null && outgoing !== incoming) outgoing.postDelayed({
             // The photo that left keeps no bitmap it no longer shows.
             if (shown !== outgoing) {
                 outgoing.setImageDrawable(null)
@@ -262,7 +264,7 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         }
     }
 
-    /** The logo and then the column rise into place once the first photo is up. */
+    /** The logo and actions appear immediately while the first photo decodes. */
     private fun reveal() {
         if (brand.alpha == 1f && body.alpha == 1f) return
         if (!animate) {
@@ -273,10 +275,10 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         val rise = 24 * resources.displayMetrics.density
         brand.translationY = -rise / 2
         body.translationY = rise
-        brand.animate().alpha(1f).translationY(0f).setStartDelay(REVEAL_DELAY_MS)
+        brand.animate().alpha(1f).translationY(0f)
                 .setDuration(REVEAL_MS).setInterpolator(FastOutSlowInInterpolator()).start()
         // The glass shows the photo behind wherever the button is, so it follows the rise.
-        body.animate().alpha(1f).translationY(0f).setStartDelay(REVEAL_DELAY_MS + REVEAL_STAGGER_MS)
+        body.animate().alpha(1f).translationY(0f)
                 .setDuration(REVEAL_MS).setInterpolator(FastOutSlowInInterpolator())
                 .setUpdateListener { refreshGlass() }.start()
     }
@@ -340,7 +342,13 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
     }
 
     private fun openQuickStart() {
-        startActivity(Intent(this, QuickStartActivity::class.java))
+        if (intent.getBooleanExtra(EXTRA_PREVIEW, false)) {
+            QuickStartActivity.preview(this, !NotificationService.isEnabled(this))
+        } else {
+            // MainActivity waits for the whole guide, even when it ends via Back or Skip.
+            startActivity(Intent(this, QuickStartActivity::class.java)
+                    .addFlags(Intent.FLAG_ACTIVITY_FORWARD_RESULT))
+        }
         finish()
     }
 
@@ -374,11 +382,12 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
 
     companion object {
         private const val STATE_INDEX = "welcome_photo"
+        private const val EXTRA_PREVIEW = "welcome_preview"
 
         /** The column's widest, so the lines stay readable on a tablet or a phone on its side. */
         private const val MAX_COLUMN_DP = 460
 
-        private const val FIRST_FADE_MS = 900L
+        private const val FIRST_FADE_MS = 350L
 
         /** Both panes of glass: a pill, shaded about as much as the photo around them (see
          *  [SCRIM_STOPS]) with a light white veil. Measured on the six photos, white labels keep a
@@ -395,15 +404,14 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         private val SCRIM_STOPS = floatArrayOf(0f, 0.34f, 0.56f, 0.80f, 1f)
         private const val SCRIM_RGB = 0x05070A
         private val SCRIM_ALPHAS = floatArrayOf(0f, 0f, 0.55f, 0.52f, 0.24f)
-        private const val REVEAL_DELAY_MS = 250L
-        private const val REVEAL_STAGGER_MS = 120L
-        private const val REVEAL_MS = 650L
+        private const val REVEAL_MS = 350L
 
-        /** Opens the welcome screen over [activity], fading in. */
-        fun open(activity: Activity) {
+        /** Only a developer preview is presented over an existing screen. */
+        fun preview(activity: Activity) {
             val options = ActivityOptionsCompat.makeCustomAnimation(
                     activity, android.R.anim.fade_in, android.R.anim.fade_out)
-            activity.startActivity(Intent(activity, WelcomeActivity::class.java), options.toBundle())
+            val intent = Intent(activity, WelcomeActivity::class.java).putExtra(EXTRA_PREVIEW, true)
+            activity.startActivity(intent, options.toBundle())
         }
     }
 }

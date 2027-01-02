@@ -115,21 +115,21 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:fontFamily="@font/google_sans"
+                    android:includeFontPadding="false"
                     android:shadowColor="#80000000"
                     android:shadowRadius="24"
                     android:text="@string/welcome_headline"
                     android:textColor="#FFFFFFFF"
                     android:textSize="34sp"
-                    android:textStyle="bold"
-                    android:lineSpacingMultiplier="1.05" />
+                    android:textStyle="bold" />
 
                 <TextView
                     android:id="@+id/welcome_subtitle"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="10dp"
+                    android:layout_marginTop="4dp"
                     android:fontFamily="@font/google_sans"
-                    android:lineSpacingMultiplier="1.15"
+                    android:includeFontPadding="false"
                     android:shadowColor="#80000000"
                     android:shadowRadius="16"
                     android:text="@string/welcome_lede"
@@ -143,7 +143,7 @@
                     android:id="@+id/welcome_buttons"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:layout_marginTop="28dp"
+                    android:layout_marginTop="20dp"
                     android:layout_marginBottom="24dp"
                     android:orientation="horizontal">
 

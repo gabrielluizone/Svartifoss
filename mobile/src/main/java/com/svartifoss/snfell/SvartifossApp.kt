@@ -23,6 +23,7 @@ import com.svartifoss.snfell.notifications.AnnouncementNotifications
 import com.svartifoss.snfell.logging.TimberCrashlytics
 import com.svartifoss.snfell.music.PlaylistShortcutStorage
 import com.svartifoss.snfell.music.ShortcutArtworkStore
+import com.svartifoss.snfell.quickstart.QuickStartPrompt
 import com.matejdro.wearutils.logging.FileLogger
 import dagger.android.AndroidInjector
 import dagger.android.DispatchingAndroidInjector
@@ -89,6 +90,8 @@ class SvartifossApp : Application(), HasAndroidInjector {
         // Nothing here is repairable - a device that lies about SDK_INT crashes inside AndroidX,
         // not inside our code - so this only makes the next such report say so on its own.
         PlatformApiProbe.runAndReport()
+
+        QuickStartPrompt.beforeDefaults(this)
 
         // Before anything below reads, migrates or sends a setting: on a new install this writes
         // the ones everything else starts from, and until a watch has reported its buttons it is
