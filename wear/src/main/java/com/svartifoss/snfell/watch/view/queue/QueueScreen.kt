@@ -106,6 +106,7 @@ import com.svartifoss.snfell.common.QueueRowShape
 import com.svartifoss.snfell.common.QueueRowSkin
 import com.svartifoss.snfell.common.QueuePanelRow
 import com.svartifoss.snfell.common.QueueRowSkins
+import com.svartifoss.snfell.common.WindowColors
 import com.svartifoss.snfell.common.panel.SkinPen
 import com.svartifoss.snfell.common.QueueShape
 import com.svartifoss.snfell.common.QueueShortcutLink
@@ -135,6 +136,8 @@ import com.svartifoss.snfell.watch.view.panel.MeasuredBackdrop
 import com.svartifoss.snfell.watch.view.panel.ScreenBackdrop
 import com.svartifoss.snfell.watch.view.panel.groundInk
 import com.svartifoss.snfell.watch.view.panel.onGround
+import com.svartifoss.snfell.watch.view.panel.quiet
+import com.svartifoss.snfell.watch.view.panel.quietGroundInk
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.collectLatest
@@ -1053,7 +1056,7 @@ private fun QueueHeader(
         if (!artist.isNullOrBlank()) {
             Text(
                     text = artist,
-                    color = groundInk().copy(alpha = QueueRowLayout.HEADER_ARTIST_ALPHA),
+                    color = quietGroundInk(QueueRowLayout.HEADER_ARTIST_ALPHA),
                     style = LocalWatchTrackTextStyles.current.artist,
                     fontSize = QueueRowLayout.HEADER_ARTIST_SP.sp,
                     textAlign = TextAlign.Center,
@@ -1255,7 +1258,9 @@ private fun QueueRow(
                 artist = item.subtitle,
                 onRow = onRow,
                 modifier = Modifier.weight(1f),
-                marquee = item.isPlaying && marquee.value)
+                marquee = item.isPlaying && marquee.value,
+                quietOnRow = if (coverImage != null) onRow.copy(alpha = SUBTITLE_ALPHA)
+                        else onRow.quiet(SUBTITLE_ALPHA, WindowColors.groundUnder(skin.fill, ground)))
 
         if (item.isPlaying) {
             Spacer(Modifier.width(8.dp))
@@ -1271,7 +1276,8 @@ internal fun QueueTrackText(
         artist: String?,
         onRow: Color,
         modifier: Modifier = Modifier,
-        marquee: Boolean = false
+        marquee: Boolean = false,
+        quietOnRow: Color = onRow.copy(alpha = SUBTITLE_ALPHA)
 ) {
     val largeFont = LocalDensity.current.fontScale > 1f
     val scrolls = marquee && !largeFont
@@ -1293,7 +1299,7 @@ internal fun QueueTrackText(
         if (!artist.isNullOrBlank()) {
             Text(
                     text = artist,
-                    color = onRow.copy(alpha = SUBTITLE_ALPHA),
+                    color = quietOnRow,
                     style = LocalWatchTrackTextStyles.current.artist,
                     fontSize = QueueRowLayout.SUBTITLE_SP.sp,
                     maxLines = if (largeFont) 2 else 1,
@@ -1574,7 +1580,7 @@ private fun QueueHistoryCaption(accentColor: Color) {
         )
         Text(
                 text = stringResource(R.string.queue_history_fallback_reason),
-                color = groundInk().copy(alpha = 0.55f),
+                color = quietGroundInk(0.55f),
                 fontFamily = LocalWatchUiFontFamily.current,
                 fontSize = 11.sp,
                 textAlign = TextAlign.Center,
@@ -1659,7 +1665,7 @@ private fun QueueEmptyMessage() {
         Spacer(Modifier.height(8.dp))
         Text(
                 text = stringResource(R.string.queue_empty),
-                color = groundInk().copy(alpha = 0.65f),
+                color = quietGroundInk(0.65f),
                 fontFamily = LocalWatchUiFontFamily.current,
                 fontSize = 13.sp,
                 textAlign = TextAlign.Center

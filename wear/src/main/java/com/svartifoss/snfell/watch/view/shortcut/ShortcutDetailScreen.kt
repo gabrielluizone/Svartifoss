@@ -76,6 +76,7 @@ import androidx.wear.compose.material3.Icon
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.R as commonR
+import com.svartifoss.snfell.common.QueueRowLayout
 import com.svartifoss.snfell.common.QueueRowOutline
 import com.svartifoss.snfell.common.WindowColors
 import com.svartifoss.snfell.proto.ShortcutPlayMode
@@ -95,6 +96,7 @@ import com.svartifoss.snfell.watch.view.panel.windowRow
 import com.svartifoss.snfell.watch.view.queue.QUEUE_LIST_SIDE_PADDING
 import com.svartifoss.snfell.watch.view.queue.QueueTrackText
 import com.svartifoss.snfell.watch.view.queue.queueRowSurface
+import com.svartifoss.snfell.watch.view.panel.quiet
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import kotlin.math.roundToInt
@@ -512,6 +514,7 @@ private fun ShortcutHeading(
 /** What the page holds below the pill: the byline and description a public preview gave. */
 @Composable
 private fun ShortcutAbout(creator: String?, description: String?, ink: Color) {
+    val ground = LocalGround.current
     val font = LocalWatchUiFontFamily.current
     Column(
             modifier = Modifier.fillMaxWidth().padding(horizontal = 6.dp),
@@ -520,7 +523,7 @@ private fun ShortcutAbout(creator: String?, description: String?, ink: Color) {
         if (!creator.isNullOrBlank()) {
             Text(
                     text = creator,
-                    color = ink.copy(alpha = .72f),
+                    color = ink.quiet(.72f, ground),
                     fontFamily = font,
                     fontWeight = FontWeight.Bold,
                     fontSize = 12.sp,
@@ -532,7 +535,7 @@ private fun ShortcutAbout(creator: String?, description: String?, ink: Color) {
             if (!creator.isNullOrBlank()) Spacer(Modifier.height(3.dp))
             Text(
                     text = description,
-                    color = ink.copy(alpha = .6f),
+                    color = ink.quiet(.6f, ground),
                     fontFamily = font,
                     fontSize = 11.sp,
                     lineHeight = 14.sp,
@@ -703,7 +706,8 @@ private fun TrackRow(
                     .padding(horizontal = theme.textInset, vertical = 3.dp),
             contentAlignment = Alignment.CenterStart
     ) {
-        QueueTrackText(row.title, row.artist, onRow)
+        QueueTrackText(row.title, row.artist, onRow,
+                quietOnRow = theme.quietInkOn(theme.row, QueueRowLayout.SUBTITLE_ALPHA))
     }
 }
 

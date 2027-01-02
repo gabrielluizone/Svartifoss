@@ -415,7 +415,7 @@ private fun MenuEmptyState(header: MenuHeader?, message: String, theme: WindowTh
         Spacer(Modifier.height(6.dp))
         Text(
                 text = message,
-                color = theme.ink.copy(alpha = .78f),
+                color = theme.quietInk(.78f),
                 fontFamily = LocalWatchUiFontFamily.current,
                 fontSize = 13.sp,
                 textAlign = TextAlign.Center,
@@ -428,7 +428,7 @@ private fun MenuEmptyState(header: MenuHeader?, message: String, theme: WindowTh
 private fun MenuMessageRow(text: String, theme: WindowTheme) {
     Text(
             text = text,
-            color = theme.ink.copy(alpha = .6f),
+            color = theme.quietInk(.6f),
             fontFamily = LocalWatchUiFontFamily.current,
             fontSize = 12.sp,
             textAlign = TextAlign.Center,
@@ -535,7 +535,7 @@ private fun ActionRow(action: ButtonAction, theme: WindowTheme, onClick: () -> U
             subtitle?.let {
                 Text(
                         text = subtitle,
-                        color = ink.copy(alpha = SUBTITLE_ALPHA),
+                        color = theme.quietInkOn(theme.row, SUBTITLE_ALPHA),
                         fontFamily = LocalWatchUiFontFamily.current,
                         fontSize = 12.sp,
                         // The name of an app. Only the reason a like is missing is a sentence.
@@ -639,7 +639,8 @@ private fun CustomEntryRow(
             if (!subtitle.isNullOrBlank()) {
                 Text(
                         text = subtitle,
-                        color = ink.copy(alpha = SUBTITLE_ALPHA),
+                        color = if (coverImage != null) ink.copy(alpha = SUBTITLE_ALPHA)
+                                else theme.quietInkOn(theme.row, SUBTITLE_ALPHA),
                         fontFamily = LocalWatchUiFontFamily.current,
                         fontSize = 12.sp,
                         maxLines = 1,

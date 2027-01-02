@@ -216,7 +216,7 @@ private fun PickerHeader(phoneConnected: Boolean, showFavoriteHint: Boolean, the
             Spacer(Modifier.height(3.dp))
             Text(
                     text = stringResource(note),
-                    color = theme.ink.copy(alpha = .55f),
+                    color = theme.quietInk(.55f),
                     fontFamily = LocalWatchUiFontFamily.current,
                     fontSize = 10.sp,
                     textAlign = TextAlign.Center
@@ -302,7 +302,7 @@ private fun FaceRow(
                         text = stringResource(
                                 R.string.face_picker_custom_base,
                                 stringResource(faceLabelRes(option.baseFace))),
-                        color = onSurface.copy(alpha = .6f),
+                        color = theme.quietInkOn(skin, .6f),
                         fontFamily = LocalWatchUiFontFamily.current,
                         fontSize = 10.sp,
                         maxLines = 2,

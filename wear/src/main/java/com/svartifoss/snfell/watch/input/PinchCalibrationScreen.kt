@@ -214,7 +214,7 @@ private fun MenuView(
                 Text(
                         text = state.message.text,
                         color = when (state.message.tone) {
-                            MessageTone.NEUTRAL -> theme.ink.copy(alpha = .8f)
+                            MessageTone.NEUTRAL -> theme.quietInk(.8f)
                             MessageTone.SUCCESS -> theme.accent
                             MessageTone.ERROR -> theme.onGround(ERROR)
                         },
@@ -228,7 +228,7 @@ private fun MenuView(
                 item {
                     Text(
                             text = detail,
-                            color = theme.ink.copy(alpha = .6f),
+                            color = theme.quietInk(.6f),
                             fontFamily = FONT,
                             fontSize = 11.sp,
                             lineHeight = 14.sp,
@@ -325,7 +325,7 @@ private fun CaptureView(state: CalibrationUiState, theme: WindowTheme, trace: Si
                         maxSize = 11.sp,
                         minSize = 10.sp,
                         maxLines = 2,
-                        color = theme.ink.copy(alpha = .7f),
+                        color = theme.quietInk(.7f),
                         lineHeightRatio = 14f / 11f,
                         fontFamily = FONT)
                 Spacer(Modifier.height(6.dp))
@@ -365,7 +365,7 @@ private fun TestView(state: CalibrationUiState, theme: WindowTheme, trace: Signa
                         maxSize = 11.sp,
                         minSize = 10.sp,
                         maxLines = 2,
-                        color = theme.ink.copy(alpha = .7f),
+                        color = theme.quietInk(.7f),
                         fontFamily = FONT)
             }
         }
@@ -517,7 +517,7 @@ private fun Caption(theme: WindowTheme, text: String) {
             maxSize = 11.sp,
             minSize = 10.sp,
             maxLines = 1,
-            color = theme.ink.copy(alpha = .6f),
+            color = theme.quietInk(.6f),
             fontWeight = FontWeight.Medium,
             letterSpacing = .6.sp,
             fontFamily = FONT)

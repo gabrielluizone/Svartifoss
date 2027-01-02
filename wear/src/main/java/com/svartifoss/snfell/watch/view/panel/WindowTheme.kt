@@ -146,6 +146,12 @@ data class WindowTheme(
     fun iconInkOn(skin: QueueRowSkin, ink: IconInk?): Color =
             Color(ink.over(WindowColors.rowInk(skin, ground), flatFill(skin)))
 
+    /** [ink] and [inkOn] for a quieter line, no fainter than it can be read there. */
+    fun quietInk(alpha: Float): Color = ink.quiet(alpha, ground)
+
+    fun quietInkOn(skin: QueueRowSkin, alpha: Float): Color =
+            inkOn(skin).quiet(alpha, WindowColors.groundUnder(skin.fill, ground))
+
     /** Text over a cover that fills its row, which is darkened for it whatever the ground is. */
     val inkOnCover: Color get() = Color(Legibility.WHITE)
 

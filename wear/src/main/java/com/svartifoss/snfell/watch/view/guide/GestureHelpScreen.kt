@@ -84,12 +84,12 @@ internal fun GestureHelpScreen(
                     }
                     items(section.lines) { HelpRow(it, theme) }
                     section.note?.let { note ->
-                        item { HelpText(note, 12f, theme.ink.copy(alpha = .75f)) }
+                        item { HelpText(note, 12f, theme.quietInk(.75f)) }
                     }
                 }
                 item {
                     HelpText(stringResource(R.string.guide_change_on_phone), 11f,
-                            theme.ink.copy(alpha = .6f), modifier = Modifier.padding(top = 8.dp))
+                            theme.quietInk(.6f), modifier = Modifier.padding(top = 8.dp))
                 }
                 if (WindowPieces.current.offersBackToTop(sections.sumOf { it.lines.size })) {
                     item(key = BACK_TO_TOP_KEY) { BackToTopRow(theme.accent, backToTop) }
@@ -120,7 +120,7 @@ private fun HelpRow(line: GuideLine, theme: WindowTheme) = Row(
                 fontSize = 14.sp)
         Text(
                 text = line.gesture,
-                color = theme.ink.copy(alpha = .65f),
+                color = theme.quietInk(.65f),
                 fontFamily = LocalWatchUiFontFamily.current,
                 fontSize = 11.sp)
     }

@@ -22,6 +22,15 @@ class WindowColorsTest {
     private fun fillOf(skin: QueueRowSkin) = (skin.fill as QueueRowFill.Solid).color
 
     @Test
+    fun `a quiet line keeps its transparency on black and gives some up on a mid tone`() {
+        assertEquals(.6f, WindowColors.quietAlpha(WHITE, .6f, WindowColors.BLACK_GROUND), 0f)
+        val middle = WindowColors.quietAlpha(WHITE, .6f, BackdropBand.uniform(.14f))
+        assertTrue(middle > .8f && middle <= 1f)
+        // Dark ink on a light ground works the same way.
+        assertEquals(.65f, WindowColors.quietAlpha(BLACK, .65f, BackdropBand.uniform(.9f)), 0f)
+    }
+
+    @Test
     fun `the marked row is the theme's colour and not a lighter one`() {
         val marked = WindowColors.marked(playing(MINT), idle, accent = SAGE, lit = MINT)
         assertEquals(SAGE, fillOf(marked))

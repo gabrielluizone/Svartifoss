@@ -10707,7 +10707,8 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.typeface = watchUiTypeface(bold = false)
         textPaint.textSize = dp(QueueRowLayout.HEADER_ARTIST_SP)
         textPaint.color = ColorUtils.setAlphaComponent(
-                ink, (QueueRowLayout.HEADER_ARTIST_ALPHA * 255f).roundToInt())
+                ink, (WindowColors.quietAlpha(ink, QueueRowLayout.HEADER_ARTIST_ALPHA, ground) * 255f)
+                        .roundToInt())
         canvas.drawText(ellipsize(displayArtist(), geometry.radius * 1.45f),
                 geometry.cx, geometry.bounds.top + dp(52f), textPaint)
 
@@ -10863,7 +10864,9 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.typeface = watchUiTypeface(bold = false)
         textPaint.textSize = QueueRowLayout.SUBTITLE_SP * unit
         textPaint.color = ColorUtils.setAlphaComponent(
-                onColor, (QueueRowLayout.SUBTITLE_ALPHA * 255f).roundToInt())
+                onColor, (WindowColors.quietAlpha(onColor, QueueRowLayout.SUBTITLE_ALPHA,
+                        WindowColors.groundUnder(skin.fill, panelReading(PreviewSurface.QUEUE))) * 255f)
+                        .roundToInt())
         canvas.drawText(ellipsize(subtitle, room), left, baselineUnder(textTop + titleLine), textPaint)
     }
 

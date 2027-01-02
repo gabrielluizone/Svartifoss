@@ -26,6 +26,7 @@ import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.OverlayBackdrop
 import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.WindowColors
+import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
 
 /**
@@ -62,6 +63,14 @@ val LocalGroundPicture = compositionLocalOf<GroundPicture?> { null }
 @Composable
 @ReadOnlyComposable
 internal fun groundInk(): Color = Color(Legibility.inkOver(LocalGround.current))
+
+/** [groundInk] for a quieter line, no fainter than it can be read - see [WindowColors.quietAlpha]. */
+@Composable
+@ReadOnlyComposable
+internal fun quietGroundInk(alpha: Float): Color = groundInk().quiet(alpha, LocalGround.current)
+
+internal fun Color.quiet(alpha: Float, under: BackdropBand): Color =
+        copy(alpha = WindowColors.quietAlpha(toArgb(), alpha, under))
 
 /** [color] as text on the ground, moved in tone only as far as it has to be read there. */
 @Composable

@@ -1,7 +1,9 @@
 package com.svartifoss.snfell.common
 
 import com.svartifoss.snfell.common.color.BackdropBand
+import com.svartifoss.snfell.common.color.Contrast
 import com.svartifoss.snfell.common.color.Legibility
+import kotlin.math.roundToInt
 
 /**
  * The colours of a watch window that is neither the player nor one of its panels: the actions menu
@@ -82,6 +84,25 @@ object WindowColors {
             Legibility.withTone(fill, if (Legibility.prefersDarkInk(fill)) 12.0 else 97.0),
             fill, Legibility.TEXT)
 
+    /**
+     * The transparency of a quieter line written in [ink] over [under]: [alpha], or as much more as
+     * it takes to be read there. A subtitle at two thirds of white is quiet on black and gone on a
+     * mid tone, where white itself has little to spare.
+     */
+    fun quietAlpha(ink: Int, alpha: Float, under: BackdropBand): Float {
+        val solid = ink or OPAQUE
+        // The part of the ground that the ink has least to stand out from.
+        val beside = if (Legibility.luminance(solid) >= under.mean) under.lightest else under.darkest
+        var visible = alpha
+        while (visible < 1f) {
+            val veil = (ink and 0x00FFFFFF) or ((visible * 255f).roundToInt() shl 24)
+            val seen = GroundVeil.under(veil, BackdropBand.uniform(beside)).mean
+            if (Contrast.ratioOfYs(seen * 100.0, beside * 100.0) >= Legibility.TEXT) return visible
+            visible += QUIET_STEP
+        }
+        return 1f
+    }
+
     /** What is behind the text of a row filled with [fill] that lies on [ground]. */
     fun groundUnder(fill: QueueRowFill, ground: BackdropBand): BackdropBand {
         val stops = when (fill) {
@@ -99,4 +120,5 @@ object WindowColors {
     private fun isOpaque(color: Int) = (color ushr 24) == 0xFF
 
     private const val OPAQUE = 0xFF000000.toInt()
+    private const val QUIET_STEP = .05f
 }
