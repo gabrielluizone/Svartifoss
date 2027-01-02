@@ -220,6 +220,8 @@ class PlaybackQueueActivity : SvtfsActivity() {
         shownCover = null
         views.cover.setImageResource(R.drawable.ic_music_note)
         queue = emptyList()
+        // The list is filled again on the way back, and has to find the playing track again.
+        scrolledFor = null
         adapter.releaseImages()
         super.onStop()
     }
