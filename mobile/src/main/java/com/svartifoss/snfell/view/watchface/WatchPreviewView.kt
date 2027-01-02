@@ -49,6 +49,9 @@ import com.svartifoss.snfell.music.WatchCoverPicture
 import com.svartifoss.snfell.view.animationsEnabled
 import com.svartifoss.snfell.view.settings.WatchFontCatalog
 import com.svartifoss.snfell.view.settings.UserFontStore
+import com.svartifoss.snfell.view.watchface.sample.SampleCovers
+import com.svartifoss.snfell.view.watchface.sample.SampleSong
+import com.svartifoss.snfell.view.watchface.sample.SampleSongChoice
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeProfile
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeValue
 import com.svartifoss.snfell.common.CenterTapFeedback
@@ -217,7 +220,7 @@ import com.svartifoss.snfell.view.NEUTRAL_WATCH_ACCENT
 
 /**
  * Live miniature of the watch's now-playing screen, driving the "Watch face" customization tab.
- * Renders a sample track over procedurally generated album art, honoring the active-player
+ * Renders a sample track over a cover drawn by the app ([SampleCovers]), honoring the active-player
  * preference keys the watch reads. It switches contextually between the active player, AOD,
  * volume/seek overlays, quick panel, queue and mini-button demonstration so every visual Watch
  * preference has an immediate phone-side representation.
@@ -251,7 +254,7 @@ class WatchPreviewView @JvmOverloads constructor(
      *  [frosted] for the frosted-rim composition of the sharp cover. */
     private data class SampleArtKey(
             val size: Int,
-            val alternate: Boolean,
+            val song: SampleSong,
             val blurRadius: Int? = null,
             val frosted: Boolean = false
     )
@@ -273,6 +276,15 @@ class WatchPreviewView @JvmOverloads constructor(
 
         val liveColors = PreviewColorCache<Bitmap>()
 
+        /** The colours of each sample cover. They are read once, whatever size it is drawn at. */
+        val sampleColors = PreviewColorCache<SampleSong>()
+
+        /** Side of the sample cover its colours are read from. */
+        const val SAMPLE_COLORS_PX = 256
+
+        /** Side of the cover of another sample song in a row of the queue. */
+        const val SAMPLE_ROW_PX = 192
+
         /** The demo mini-button glyphs, identical for every preview - see [buildDemoMiniButtonIcons]. */
         @Volatile
         var sharedDemoMiniButtonIcons: List<PreviewActionIcon> = emptyList()
@@ -280,21 +292,11 @@ class WatchPreviewView @JvmOverloads constructor(
         /** WatchTheme.ACCENT_DEFAULT on the wear side - the static "neutral" accent. */
         const val ACCENT_NEUTRAL = NEUTRAL_WATCH_ACCENT
 
-        /** Fixed "palette-extracted" accent of the generated sample art below. */
-        const val SAMPLE_ALBUM_ACCENT = 0xFFD98E76.toInt()
-        /** Other colours physically painted by [buildSampleArt], used by multi-colour styles. */
-        const val SAMPLE_ALBUM_SECONDARY = 0xFF6E3B33.toInt()
-        const val SAMPLE_ALBUM_TERTIARY = 0xFF241B2F.toInt()
-
         const val SPECTRUM_REFERENCE_DP = 192f
 
         /** LyricsScreen.LINE_SPACING_DP - the gap between lyric lines on the watch. */
         const val LYRIC_LINE_SPACING_DP = 11f
         const val SAMPLE_PROGRESS = 0.35f
-
-        /** The time that goes with it, 1:07 of 3:12. */
-        const val SAMPLE_SONG_POSITION_MS = 67_000L
-        const val SAMPLE_SONG_DURATION_MS = 192_000L
 
         /** The moment of a scene that its still pictures show, with everything in motion. */
         const val SAMPLE_SCENE_SECONDS = 2.3f
@@ -302,9 +304,6 @@ class WatchPreviewView @JvmOverloads constructor(
         /** Letters grow evenly with their size here, so one measure of a text does for all of them. */
         const val MEASURED_TEXT_SIZE = 100f
         const val SAMPLE_VOLUME = 0.65f
-
-        /** The sample track's length (3:12), for the progress styles that draw it. */
-        const val SAMPLE_DURATION_MS = 192_000L
 
         /** A deliberately non-personal time for the Firestore moderation thumbnail. */
         const val MODERATION_PREVIEW_CLOCK = "10:09"
@@ -545,21 +544,74 @@ class WatchPreviewView @JvmOverloads constructor(
     private val fontRegular: Typeface? = WatchFontCatalog.bundledTypeface(context, R.font.google_sans_regular)
     private val fontBold: Typeface? = WatchFontCatalog.bundledTypeface(context, R.font.google_sans_bold)
 
+    /** What is shown where there is no live song: the one chosen for every preview, see [useSample]. */
+    private var sampleSong = SampleSongChoice.current(context)
+
+    /** Keeps one sample song whatever is chosen, for a picture that must be the same for everyone. */
+    private var fixedSample: SampleSong? = null
+
     // A preview with a live cover or a plain background may never need either demo image.
     private var sampleArt: Bitmap? = null
-        get() = field ?: sampleCover(alternate = false)?.also { field = it }
-    private var sampleAlternateArt: Bitmap? = null
-        get() = field ?: sampleCover(alternate = true)?.also { field = it }
+        get() = field ?: sampleCover(sampleSong)?.also { field = it }
+    private var sampleNextArt: Bitmap? = null
+        get() = field ?: sampleCover(sampleSong.next)?.also { field = it }
     private var sampleArtBlurred: Bitmap? = null
-        get() = field ?: sampleArt?.let { sampleBlur(it, false, albumBlurRadius) }?.also { field = it }
+        get() = field ?: sampleArt?.let { sampleBlur(it, sampleSong, albumBlurRadius) }?.also { field = it }
     private var sampleOverlayArtBlurred: Bitmap? = null
-    private var sampleAlternateArtBlurred: Bitmap? = null
-        get() = field ?: sampleAlternateArt?.let { sampleBlur(it, true, albumBlurRadius) }?.also { field = it }
+    private var sampleNextArtBlurred: Bitmap? = null
+        get() = field ?: sampleNextArt?.let { sampleBlur(it, sampleSong.next, albumBlurRadius) }?.also { field = it }
 
-    private fun sampleCover(alternate: Boolean): Bitmap? {
-        val size = min(width, height)
+    private fun sampleCover(song: SampleSong): Bitmap? {
+        val size = min(min(width, height), SampleCovers.MAX_PX)
         if (size <= 0) return null
-        return sampleArtwork.obtain(SampleArtKey(size, alternate)) { buildSampleArt(size, alternate) }
+        return sampleArtwork.obtain(SampleArtKey(size, song)) { SampleCovers.draw(song, size) }
+    }
+
+    /** Takes [song] as the sample. Every setting read and every cover change passes here. */
+    private fun useSample(song: SampleSong) {
+        if (song == sampleSong) return
+        sampleSong = song
+        forgetSampleArt()
+        // Whatever was made from the old sample goes the way it does when a live cover changes.
+        rebuildLiveArt()
+    }
+
+    /** The covers of the other sample songs in the queue, small, and held while this view shows them. */
+    private val sampleRowCovers = HashMap<SampleArtKey, Bitmap>()
+
+    private fun sampleRowCover(song: SampleSong, blurred: Boolean): Bitmap {
+        val sharp = SampleArtKey(SAMPLE_ROW_PX, song)
+        val cover = sampleRowCovers.getOrPut(sharp) {
+            sampleArtwork.obtain(sharp) { SampleCovers.draw(song, SAMPLE_ROW_PX) }
+        }
+        if (!blurred) return cover
+        val radius = overlayArtRadius()
+        return sampleRowCovers.getOrPut(sharp.copy(blurRadius = radius)) { sampleBlur(cover, song, radius) }
+    }
+
+    private fun forgetSampleArt() {
+        sampleArt = null
+        sampleNextArt = null
+        clearSampleBlurs()
+    }
+
+    private fun sampleReading(needSeed: Boolean = false): PreviewColorCache.Reading {
+        val accent = AlbumAccentSource.fromPreference(albumAccentSource)
+        return sampleColors.read(sampleSong, SAMPLE_COLORS_PX, square = false, accent = accent, needSeed = needSeed) {
+            val picture = SampleCovers.draw(sampleSong, SAMPLE_COLORS_PX)
+            PreviewColorCache.Reading(WatchAlbumColors.read(picture, accent),
+                    if (needSeed) AlbumSeedExtraction.seedOf(picture) else null, needSeed)
+                    .also { picture.recycle() }
+        }
+    }
+
+    /** Where the sample song is, [SAMPLE_PROGRESS] of the way through. */
+    private val samplePositionMs: Long get() = (sampleSong.durationMs * SAMPLE_PROGRESS).toLong()
+
+    /** Shows [song] and no other, whichever sample this phone's previews are on. */
+    internal fun fixSampleSong(song: SampleSong) {
+        fixedSample = song
+        readPreferenceSnapshot()
     }
 
     /**
@@ -1762,6 +1814,7 @@ class WatchPreviewView @JvmOverloads constructor(
 
     private fun readPreferenceSnapshot() {
         stopColorTransition()
+        useSample(fixedSample ?: SampleSongChoice.current(context))
         val previousAlbumBlur = albumBlurRadius
         val previousOverlayBlur = overlayArtRadius()
 
@@ -2161,20 +2214,23 @@ class WatchPreviewView @JvmOverloads constructor(
         if (nowPlayingSource != null) extractLiveAccent()
     }
 
-    /** The seed the Material You treatment reads; null for the sample media, which seeds from
-     *  [rawAlbumAccent] the way the watch does when no seed was extracted. */
+    /** The seed the Material You treatment reads; null where [rawAlbumAccent] is the seed, as on a
+     *  watch that read none. */
     private fun rawMaterialSeed(): Int? =
-            if (usesSyntheticGalleryMedia() || liveAccent == null || !seedSourceIsBalanced()) null
-            else liveMaterialSeed
+            when {
+                !seedSourceIsBalanced() -> null
+                showsSampleCover() -> if (materialSeedWanted()) sampleReading(needSeed = true).seed else null
+                else -> liveMaterialSeed
+            }
 
     /**
-     * The live cover's Material seed for the treatment picker, read now if nothing needed it
-     * before - the picker draws a Material You row whatever is currently selected. Null with no
-     * live cover.
+     * The Material seed of the cover on show for the treatment picker, read now if nothing needed
+     * it before - the picker draws a Material You row whatever is currently selected.
      */
-    fun currentMaterialSeed(): Int? {
-        if (usesSyntheticGalleryMedia() || liveAccent == null || !seedSourceIsBalanced()) return null
-        return readLiveMaterialSeed()
+    fun currentMaterialSeed(): Int? = when {
+        !seedSourceIsBalanced() -> null
+        showsSampleCover() -> sampleReading(needSeed = true).seed
+        else -> readLiveMaterialSeed()
     }
 
     /**
@@ -2202,24 +2258,47 @@ class WatchPreviewView @JvmOverloads constructor(
         nowPlayingTitle = title?.takeIf { it.isNotBlank() }
         nowPlayingArtist = artist?.takeIf { it.isNotBlank() }
         if (art !== nowPlayingSource) {
-            val fade = art != null && nowPlayingSource != null && isShown && isAttachedToWindow &&
-                    windowVisibility == VISIBLE && surface == PreviewSurface.PLAYER &&
-                    !moderationPreviewMode && !usesSyntheticGalleryMedia() &&
-                    prefs.getBoolean(MiscPreferences.WEAR_ALBUM_COLOR_FADE.key, true)
-            val from = if (fade) globalTriad() else null
-            stopColorTransition()
-            nowPlayingSource = art
-            rebuildLiveArt()
-            extractLiveAccent()
-            if (from != null) {
-                val target = globalTriad()
-                if (from != target) colorTransition.start { fraction ->
-                    changingTriad = if (fraction >= 1f) null else AlbumColorMotion.blend(from, target, fraction)
-                    invalidate()
-                }
+            changeCover(fade = art != null && nowPlayingSource != null) {
+                nowPlayingSource = art
+                rebuildLiveArt()
+                extractLiveAccent()
             }
         }
         invalidate()
+    }
+
+    /**
+     * Turns to the sample song chosen for every preview ([SampleSongChoice]), as if the song had
+     * changed: cover, title, artist, time, colours and the next song together. A live song given
+     * to [setNowPlaying] still covers it, so whoever shows a sample over one takes that off too.
+     */
+    fun showChosenSample() {
+        changeCover(fade = true) {
+            nowPlayingSource = null
+            nowPlayingTitle = null
+            nowPlayingArtist = null
+            useSample(fixedSample ?: SampleSongChoice.current(context))
+            rebuildLiveArt()
+            extractLiveAccent()
+        }
+        invalidate()
+    }
+
+    /** Runs [change], which puts another cover on show, and lets the colours follow it softly. */
+    private inline fun changeCover(fade: Boolean, change: () -> Unit) {
+        val fades = fade && isShown && isAttachedToWindow &&
+                windowVisibility == VISIBLE && surface == PreviewSurface.PLAYER &&
+                !moderationPreviewMode && !usesSyntheticGalleryMedia() &&
+                prefs.getBoolean(MiscPreferences.WEAR_ALBUM_COLOR_FADE.key, true)
+        val from = if (fades) globalTriad() else null
+        stopColorTransition()
+        change()
+        if (from == null) return
+        val target = globalTriad()
+        if (from != target) colorTransition.start { fraction ->
+            changingTriad = if (fraction >= 1f) null else AlbumColorMotion.blend(from, target, fraction)
+            invalidate()
+        }
     }
 
     /**
@@ -2328,8 +2407,8 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun previewTrackTime(drawn: TrackTimeFormat.Count): String {
         val live = themeProfile == null && liveDurationMs > 0
         return TrackTimeFormat.readout(timeCount,
-                if (live) livePositionMs.coerceAtLeast(0) else SAMPLE_SONG_POSITION_MS,
-                if (live) liveDurationMs else SAMPLE_SONG_DURATION_MS, drawn)
+                if (live) livePositionMs.coerceAtLeast(0) else samplePositionMs,
+                if (live) liveDurationMs else sampleSong.durationMs, drawn)
     }
 
     /** Mirrors the watch's WEAR_TRACK_TIME_MODE handling against the shown playing state. */
@@ -2347,9 +2426,7 @@ class WatchPreviewView @JvmOverloads constructor(
         nowPlayingSource = null
         rebuildLiveArt()
         extractLiveAccent()
-        sampleArt = null
-        sampleAlternateArt = null
-        clearSampleBlurs()
+        forgetSampleArt()
         composedBackdropCache = null
         if (scenePreview.isInitialized()) scenes.clearArtwork()
         if (glassPreview.isInitialized()) glass.clearArtwork()
@@ -2457,6 +2534,9 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun usesSyntheticGalleryMedia(): Boolean =
             themeProfile != null && !themeProfileUsesLocalArtwork
 
+    /** Whether the cover on show, and with it every album colour, is the sample song's. */
+    private fun showsSampleCover(): Boolean = usesSyntheticGalleryMedia() || nowPlayingSource == null
+
     /** Gallery cards and moderation previews remain deterministic. A detail page may opt in to
      * the current cover only; its other media fields still use the bundled sample below. */
     private var faceArtSource: Bitmap? = null
@@ -2535,7 +2615,7 @@ class WatchPreviewView @JvmOverloads constructor(
         if (radius == albumBlurRadius) return displayedBlurredArt()
         val cover = liveArt
         if (usesSyntheticGalleryMedia() || cover == null) {
-            return sampleOverlayArtBlurred ?: sampleArt?.let { sampleBlur(it, false, radius) }
+            return sampleOverlayArtBlurred ?: sampleArt?.let { sampleBlur(it, sampleSong, radius) }
                     ?.also { sampleOverlayArtBlurred = it }
         }
         return liveOverlayArtBlurred ?: blurArtwork(cover, radius).also { liveOverlayArtBlurred = it }
@@ -2722,36 +2802,13 @@ class WatchPreviewView @JvmOverloads constructor(
         super.onSizeChanged(w, h, oldw, oldh)
         screenGeometry = null
         if (min(w, h) == min(oldw, oldh)) return
-        sampleArt = null
-        sampleAlternateArt = null
-        clearSampleBlurs()
+        forgetSampleArt()
         if (demoMiniButtonIcons.isEmpty()) {
             demoMiniButtonIcons = sharedDemoMiniButtonIcons.ifEmpty {
                 buildDemoMiniButtonIcons().also { sharedDemoMiniButtonIcons = it }
             }
         }
         rebuildLiveArt()
-    }
-
-    /** Procedural "album cover": a warm two-tone gradient with soft color blobs, tuned so
-     *  [SAMPLE_ALBUM_ACCENT] reads as its natural palette accent. */
-    private fun buildSampleArt(size: Int, alternate: Boolean): Bitmap {
-        val bmp = Bitmap.createBitmap(size, size, Bitmap.Config.ARGB_8888)
-        val c = Canvas(bmp)
-        val p = Paint(Paint.ANTI_ALIAS_FLAG)
-        val start = if (alternate) 0xFF214C55.toInt() else 0xFF6E3B33.toInt()
-        val end = if (alternate) 0xFF35234F.toInt() else 0xFF241B2F.toInt()
-        p.shader = LinearGradient(0f, 0f, size.toFloat(), size.toFloat(),
-                start, end, Shader.TileMode.CLAMP)
-        c.drawRect(0f, 0f, size.toFloat(), size.toFloat(), p)
-        p.shader = null
-        p.color = if (alternate) 0x6674B9C4 else 0x66B86450
-        c.drawCircle(size * (if (alternate) 0.30f else 0.68f), size * 0.30f, size * 0.34f, p)
-        p.color = if (alternate) 0x556950A4 else 0x558A4A5E.toInt()
-        c.drawCircle(size * (if (alternate) 0.73f else 0.25f), size * 0.75f, size * 0.40f, p)
-        p.color = if (alternate) 0x3387DED5 else 0x33E8B08A
-        c.drawCircle(size * 0.45f, size * 0.5f, size * 0.22f, p)
-        return bmp
     }
 
     /**
@@ -2775,14 +2832,15 @@ class WatchPreviewView @JvmOverloads constructor(
 
     private fun clearSampleBlurs() {
         sampleArtBlurred = null
-        sampleAlternateArtBlurred = null
+        sampleNextArtBlurred = null
         sampleOverlayArtBlurred = null
+        sampleRowCovers.clear()
     }
 
-    /** [sample] blurred at [radius], shared like the sample itself. */
-    private fun sampleBlur(sample: Bitmap, alternate: Boolean, radius: Int): Bitmap =
-            sampleArtwork.obtain(SampleArtKey(sample.width, alternate, blurRadius = radius)) {
-                blurArtwork(sample, radius)
+    /** [song]'s [cover] blurred at [radius], shared like the cover itself. */
+    private fun sampleBlur(cover: Bitmap, song: SampleSong, radius: Int): Bitmap =
+            sampleArtwork.obtain(SampleArtKey(cover.width, song, blurRadius = radius)) {
+                blurArtwork(cover, radius)
             }
 
     /**
@@ -2800,7 +2858,7 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         val frosted = if (base !== liveArt) {
             // Every gallery card frosting the sample at one radius would otherwise make its own.
-            sampleArtwork.obtain(SampleArtKey(base.width, alternate = false,
+            sampleArtwork.obtain(SampleArtKey(base.width, sampleSong,
                     blurRadius = albumBlurRadius, frosted = true)) {
                 FrostedEdges.compose(base, albumBlurRadius.toFloat())
             }
@@ -2854,7 +2912,8 @@ class WatchPreviewView @JvmOverloads constructor(
             if (hex.isBlank()) null else try { Color.parseColor(hex) } catch (ignored: Exception) { null }
 
     private fun rawAlbumAccent(): Int =
-            if (usesSyntheticGalleryMedia()) SAMPLE_ALBUM_ACCENT else liveAccent ?: SAMPLE_ALBUM_ACCENT
+            if (showsSampleCover()) sampleReading().colors?.primary ?: ACCENT_NEUTRAL
+            else liveAccent ?: ACCENT_NEUTRAL
 
     /**
      * The face-wide palette, mirroring `MainActivity.applyAccentColor` on the watch. Both sides
@@ -2893,8 +2952,7 @@ class WatchPreviewView @JvmOverloads constructor(
             }
 
     /** Real secondary/tertiary cover swatches, run through the face-wide treatment. A monochromatic
-     * live cover falls back to a same-hue tone (see [rawSecondaryAccent]); the generated sample uses
-     * colours actually present in [buildSampleArt]. */
+     * cover falls back to a same-hue tone (see [rawSecondaryAccent]). */
     private fun albumSecondaryAccent(): Int = globalTriad().secondary
 
     private fun albumTertiaryAccent(): Int = globalTriad().tertiary
@@ -2902,11 +2960,36 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun sameHueTone(color: Int, lightness: Float): Int =
             PaletteTransforms.sameHueTone(color, lightness)
 
+    /**
+     * Whether the sample song goes by its own name. It does wherever its cover is shown, except
+     * under a live song that has no cover of its own, and never over somebody else's cover.
+     */
+    private fun showsSampleSong(): Boolean = showsSampleCover() &&
+            (themeProfile != null || nowPlayingTitle == null && nowPlayingArtist == null)
+
     private fun songTitle(): String = nowPlayingTitle?.takeIf { themeProfile == null }
-            ?: context.getString(R.string.preview_sample_title)
+            ?: if (showsSampleSong()) sampleSong.title else context.getString(R.string.preview_sample_title)
 
     private fun songArtist(): String = nowPlayingArtist?.takeIf { themeProfile == null }
-            ?: context.getString(R.string.preview_sample_artist)
+            ?: if (showsSampleSong()) sampleSong.artist else context.getString(R.string.preview_sample_artist)
+
+    private fun nextSongTitle(): String =
+            if (showsSampleSong()) sampleSong.next.title else context.getString(R.string.preview_sample_next_title)
+
+    private fun nextSongArtist(): String =
+            if (showsSampleSong()) sampleSong.next.artist else context.getString(R.string.preview_sample_artist)
+
+    /** A row of the queue. [sample] is the other sample song it stands for, which has its own cover. */
+    private class QueuedSong(val title: String, val artist: String, val sample: SampleSong? = null)
+
+    /** The song [offset] places after the one on show, or before it. */
+    private fun queuedSong(offset: Int): QueuedSong = when {
+        offset == 0 -> QueuedSong(displayTitle(), displayArtist())
+        showsSampleSong() -> sampleSong.after(offset).let {
+            QueuedSong(it.title, if (showTrackArtist) it.artist else "", it)
+        }
+        else -> QueuedSong(context.getString(R.string.preview_sample_title), displayArtist())
+    }
 
     private fun displayTitle(): String {
         if (!showTrackTitle) return ""
@@ -3667,17 +3750,13 @@ class WatchPreviewView @JvmOverloads constructor(
 
     private fun onLightTrack(color: Int): Int = meterInk?.lit(color, LIGHT_TRACK) ?: color
 
-    private fun rawSecondaryAccent(): Int = when {
-        usesSyntheticGalleryMedia() -> SAMPLE_ALBUM_SECONDARY
-        liveAccent != null -> liveSecondaryAccent ?: sameHueTone(liveAccent!!, .42f)
-        else -> SAMPLE_ALBUM_SECONDARY
-    }
+    private fun rawSecondaryAccent(): Int =
+            (if (showsSampleCover()) sampleReading().colors?.secondary else liveSecondaryAccent)
+                    ?: sameHueTone(rawAlbumAccent(), .42f)
 
-    private fun rawTertiaryAccent(): Int = when {
-        usesSyntheticGalleryMedia() -> SAMPLE_ALBUM_TERTIARY
-        liveAccent != null -> liveTertiaryAccent ?: sameHueTone(liveAccent!!, .68f)
-        else -> SAMPLE_ALBUM_TERTIARY
-    }
+    private fun rawTertiaryAccent(): Int =
+            (if (showsSampleCover()) sampleReading().colors?.tertiary else liveTertiaryAccent)
+                    ?: sameHueTone(rawAlbumAccent(), .68f)
 
     /** The raw (untreated) album accent triple currently driving this preview, with the same
      *  sample-art fallback used when nothing's playing - exposed so the color-treatment picker's
@@ -3686,18 +3765,16 @@ class WatchPreviewView @JvmOverloads constructor(
     fun currentAlbumAccents(): Triple<Int, Int, Int> =
             Triple(rawAlbumAccent(), rawSecondaryAccent(), rawTertiaryAccent())
 
-    /** The live cover's background colour, read by the Backdrop color treatment; null for the
-     *  sample media, where that treatment leads with [rawAlbumAccent] as the watch does without one. */
+    /** The cover's background colour, read by the Backdrop color treatment. */
     private fun rawBackdrop(): Int? =
-            if (usesSyntheticGalleryMedia() || liveAccent == null) null else liveBackdrop
+            if (showsSampleCover()) sampleReading().colors?.backdrop else liveBackdrop
 
     /** [rawBackdrop], for the treatment picker's swatches. */
     fun currentBackdrop(): Int? = rawBackdrop()
 
-    /** The live cover's most colourful part, read by the Highlight color treatment; null for the
-     *  sample media, like [rawBackdrop]. */
+    /** The cover's most colourful part, read by the Highlight color treatment. */
     private fun rawHighlight(): Int? =
-            if (usesSyntheticGalleryMedia() || liveAccent == null) null else liveHighlight
+            if (showsSampleCover()) sampleReading().colors?.highlight else liveHighlight
 
     /** [rawHighlight], for the treatment picker's swatches. */
     fun currentHighlight(): Int? = rawHighlight()
@@ -4341,7 +4418,7 @@ class WatchPreviewView @JvmOverloads constructor(
         drawQueueRow(canvas, rect, appearance, layout,
                 QueueRowSkins.resolve(queueStyle, true, accent, queueSecondaryAccent(),
                         queueTertiaryAccent(), ground),
-                unit, true, QueueShape.node(0), displayTitle(), displayArtist(), route, dp)
+                unit, true, QueueShape.node(0), queuedSong(0), route, dp)
     }
 
     private fun upNextRowSizeDp(): SizeF {
@@ -4486,7 +4563,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 // Square's inset isn't shown while demonstrating the fade duration specifically -
                 // that preview only needs the blurred backdrop, same as plain Blur.
                 val first = if (blurred) sampleArtBlurred else sampleArt
-                val second = if (blurred) sampleAlternateArtBlurred else sampleAlternateArt
+                val second = if (blurred) sampleNextArtBlurred else sampleNextArt
                 drawFadeDemonstration(
                         canvas, first, second, geometry.bounds,
                         resolveAlbumArtFilter(artFilter, backgroundStyle))
@@ -6072,7 +6149,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 geometry.bounds.right - inset, geometry.bounds.bottom - inset)
         strokePaint.shader = null
         strokePaint.pathEffect = null
-        ProgressFx.minutes(canvas, ring, -90f, 360f, progressFraction(), SAMPLE_DURATION_MS,
+        ProgressFx.minutes(canvas, ring, -90f, 360f, progressFraction(), sampleSong.durationMs,
                 stroke, ambientColor(tint, .78f), ambientColor(tint, .22f), strokePaint)
         drawChronoAod(canvas, geometry, dp)
     }
@@ -7026,8 +7103,7 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.typeface = titleTypeface(bold = false)
         textPaint.textSize = dp(13f)
         textPaint.color = ambientColor(resolvedAodTint(), .82f)
-        val nextDetail = context.getString(R.string.preview_sample_next_title) + " · " +
-                context.getString(R.string.preview_sample_artist)
+        val nextDetail = nextSongTitle() + " · " + nextSongArtist()
         canvas.drawText(
                 ellipsize(nextDetail, bounds.right - dp(12f) - textLeft),
                 textLeft,
@@ -10266,7 +10342,7 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.typeface = watchUiTypeface(bold = false)
         textPaint.textSize = dp(9f)
         textPaint.color = ColorUtils.setAlphaComponent(rowSkin.onColor, 0xB3)
-        val rowSubtitle = context.getString(R.string.preview_sample_title)
+        val rowSubtitle = nextSongTitle()
         canvas.drawText(ellipsize(rowSubtitle, rowWidth - dp(56f)),
                 rowRect.left + dp(37f), rowY + dp(11f), textPaint)
         textPaint.textAlign = Paint.Align.CENTER
@@ -10743,12 +10819,6 @@ class WatchPreviewView @JvmOverloads constructor(
         canvas.drawText(ellipsize(displayArtist(), geometry.radius * 1.45f),
                 geometry.cx, geometry.bounds.top + dp(52f), textPaint)
 
-        val titles = listOf(
-                context.getString(R.string.preview_sample_title),
-                displayTitle(),
-                context.getString(R.string.preview_sample_title)
-        )
-        val subtitles = listOf(displayArtist(), displayArtist(), displayArtist())
         val (appearance, layout) = queueRowPlan()
         val unit = dp(1f) * QUEUE_PREVIEW_ROW_SCALE
         val availableWidth = dp(queueRowWidthDp())
@@ -10759,7 +10829,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val secondary = queueSecondaryAccent()
         val tertiary = queueTertiaryAccent()
         val route = if (appearance.style.route) QueueRowSkins.routeColors(accent, ground) else null
-        val rows = titles.indices.map { index ->
+        val rows = List(3) { index ->
             val y = firstCenter + index * (rowHeight + spacing)
             RectF(geometry.cx - availableWidth / 2f, y - rowHeight / 2f,
                     geometry.cx + availableWidth / 2f, y + rowHeight / 2f)
@@ -10786,8 +10856,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     canvas, rect, appearance, layout,
                     QueueRowSkins.resolve(
                             queueStyle, active, accent, secondary, tertiary, ground),
-                    unit, active, QueueShape.node(offset), titles[index], subtitles[index],
-                    route, dp)
+                    unit, active, QueueShape.node(offset), queuedSong(offset), route, dp)
             if (layer >= 0) canvas.restoreToCount(layer)
         }
         textPaint.textAlign = Paint.Align.CENTER
@@ -10856,10 +10925,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 drawQueueRow(canvas, row, appearance, layout,
                         QueueRowSkins.resolve(
                                 queueStyle, offset == 0, accent, secondary, tertiary, ground),
-                        unit, offset == 0, QueueShape.node(offset),
-                        if (index % 2 == 0) context.getString(R.string.preview_sample_title)
-                        else displayTitle(),
-                        displayArtist(), route, dp)
+                        unit, offset == 0, QueueShape.node(offset), queuedSong(offset), route, dp)
             }
         }
         places.arrow?.let { top ->
@@ -10926,8 +10992,7 @@ class WatchPreviewView @JvmOverloads constructor(
             unit: Float,
             active: Boolean,
             node: QueueShape.Node,
-            title: String,
-            subtitle: String,
+            song: QueuedSong,
             route: QueueRouteColors?,
             dp: (Float) -> Float
     ) {
@@ -10935,8 +11000,9 @@ class WatchPreviewView @JvmOverloads constructor(
         val panel = skin.panel
         val pen = drawQueueRowSurface(canvas, rect, outline, skin, unit)
         if (appearance.style.fillsWithCover) {
-            drawQueueCover(canvas, queueOutlinePath(outline, rect, unit), rect)
+            drawQueueCover(canvas, queueOutlinePath(outline, rect, unit), rect, song.sample)
         }
+        val cover = song.sample?.let { sampleRowCover(it, blurred = false) } ?: displayedArt()
         drawQueueRowBorder(canvas, rect, outline, skin, unit)
         if (route != null && active) {
             // The playing row's capsule is opaque, so it carries its own stretch of the line.
@@ -10959,10 +11025,10 @@ class WatchPreviewView @JvmOverloads constructor(
                 rect.centerY() + coverSize / 2f)
         val leadsWithCover = route != null || appearance.style.drawsThumbnail
         if (route != null) {
-            drawPreviewStation(canvas, coverBox, node, appearance.coverCorners, route, unit)
+            drawPreviewStation(canvas, coverBox, node, appearance.coverCorners, route, unit, cover)
         } else if (appearance.style.drawsThumbnail) {
-            drawThumbnail(canvas, coverBox, appearance.coverCorners)
-            if (panel != null && pen != null && displayedArt() != null) {
+            drawThumbnail(canvas, coverBox, appearance.coverCorners, cover)
+            if (panel != null && pen != null && cover != null) {
                 panel.cover(pen, coverBox, Path(CoverShapePaths.path(appearance.coverCorners, coverBox)))
             }
         }
@@ -10987,14 +11053,14 @@ class WatchPreviewView @JvmOverloads constructor(
         val titleLine = naturalLineHeight()
         val textTop = rect.centerY() - (titleLine + subtitleLine) / 2f
         textPaint.color = onColor
-        canvas.drawText(ellipsize(title, room), left, baselineUnder(textTop), textPaint)
+        canvas.drawText(ellipsize(song.title, room), left, baselineUnder(textTop), textPaint)
         textPaint.typeface = watchUiTypeface(bold = false)
         textPaint.textSize = QueueRowLayout.SUBTITLE_SP * unit
         textPaint.color = ColorUtils.setAlphaComponent(
                 onColor, (WindowColors.quietAlpha(onColor, QueueRowLayout.SUBTITLE_ALPHA,
                         WindowColors.groundUnder(skin.fill, panelReading(PreviewSurface.QUEUE))) * 255f)
                         .roundToInt())
-        canvas.drawText(ellipsize(subtitle, room), left, baselineUnder(textTop + titleLine), textPaint)
+        canvas.drawText(ellipsize(song.artist, room), left, baselineUnder(textTop + titleLine), textPaint)
     }
 
     /** The row's fill. A layout's queue is its skin's drawing, as on the watch, and the pen that
@@ -11142,7 +11208,8 @@ class WatchPreviewView @JvmOverloads constructor(
             node: QueueShape.Node,
             corners: CoverCorners,
             colors: QueueRouteColors,
-            unit: Float
+            unit: Float,
+            cover: Bitmap?
     ) {
         val now = node == QueueShape.Node.NOW
         fillPaint.style = Paint.Style.FILL
@@ -11153,7 +11220,7 @@ class WatchPreviewView @JvmOverloads constructor(
             fillPaint.color = colors.halo
             canvas.drawPath(CoverShapePaths.path(corners, halo), fillPaint)
         }
-        drawThumbnail(canvas, box, corners)
+        drawThumbnail(canvas, box, corners, cover)
         strokePaint.style = Paint.Style.STROKE
         strokePaint.shader = null
         strokePaint.pathEffect = null
@@ -11205,12 +11272,12 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     /** The cover fill of the Cover styles: the art clipped to the row's outline under the same
-     *  scrim the watch lays over it ([QueueRowSkins.coverScrim]). */
-    private fun drawQueueCover(canvas: Canvas, outline: Path, rect: RectF) {
-        val art = if (queueStyle == "cover_blur") {
-            displayedOverlayBlurredArt() ?: displayedArt()
-        } else {
-            displayedArt()
+     *  scrim the watch lays over it ([QueueRowSkins.coverScrim]). [sample] as in [QueuedSong]. */
+    private fun drawQueueCover(canvas: Canvas, outline: Path, rect: RectF, sample: SampleSong?) {
+        val art = when {
+            sample != null -> sampleRowCover(sample, blurred = queueStyle == "cover_blur")
+            queueStyle == "cover_blur" -> displayedOverlayBlurredArt() ?: displayedArt()
+            else -> displayedArt()
         } ?: return
         val saved = canvas.save()
         canvas.clipPath(outline)
@@ -11251,7 +11318,7 @@ class WatchPreviewView @JvmOverloads constructor(
     /**
      * The queue's resolved accent.
      *
-     * Was `liveAccent ?: SAMPLE_ALBUM_ACCENT` - the raw album colour, which meant the miniature
+     * Was the raw album colour, which meant the miniature
      * showed a queue the global treatment, modifier and hue shift had never touched, matching a
      * watch that was itself ignoring them. Both sides go through the shared resolver now.
      */
@@ -11901,7 +11968,7 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             "minutes" -> {
                 ProgressFx.minutes(canvas, ringRect, layoutStart, layoutSweep,
-                        progressFraction(), SAMPLE_DURATION_MS, baseStroke,
+                        progressFraction(), sampleSong.durationMs, baseStroke,
                         progressColor, 0x33FFFFFF, strokePaint)
                 return
             }
@@ -13312,8 +13379,7 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.textSize = dp(12f)
         textPaint.color = ColorUtils.setAlphaComponent(onColor, 0xE6)
         val text = ellipsize(
-                context.getString(R.string.preview_sample_next_title) + " · " +
-                        context.getString(R.string.preview_sample_artist),
+                nextSongTitle() + " · " + nextSongArtist(),
                 width - dp(52f))
         canvas.drawText(text, textLeft, centerY + dp(12f), textPaint)
     }
@@ -14099,8 +14165,8 @@ class WatchPreviewView @JvmOverloads constructor(
         title = songTitle()
         artist = songArtist()
         progress = progressFraction()
-        positionMs = if (timed) livePositionMs.coerceAtLeast(0) else SAMPLE_SONG_POSITION_MS
-        durationMs = if (timed) liveDurationMs else SAMPLE_SONG_DURATION_MS
+        positionMs = if (timed) livePositionMs.coerceAtLeast(0) else samplePositionMs
+        durationMs = if (timed) liveDurationMs else sampleSong.durationMs
         playing = isPlayingShown()
         showTitle = showTrackTitle || SceneLine.Part.TITLE in scene.fixed
         showArtist = showTrackArtist
@@ -14111,9 +14177,9 @@ class WatchPreviewView @JvmOverloads constructor(
         details = this@WatchPreviewView.sceneDetails
         countdownDrain = this@WatchPreviewView.countdownDrain
         showButtons = playerControlsVisible && screenThemeSpec().iconAlpha > 0f
-        next = if (scene.key in SceneFaces.SHOWS_NEXT) scenes.nextOf(sampleAlternateArt, coverTreatment) else null
-        nextTitle = context.getString(R.string.preview_sample_next_title)
-        previousTitle = context.getString(R.string.preview_sample_title)
+        next = if (scene.key in SceneFaces.SHOWS_NEXT) scenes.nextOf(sampleNextArt, coverTreatment) else null
+        nextTitle = nextSongTitle()
+        previousTitle = queuedSong(-1).title
         marks = scenes.marksOf(
                 TransportGlyphs.resolve(TransportMark.PLAY, playIconChoice, scene.key),
                 TransportGlyphs.resolve(TransportMark.PAUSE, pauseIconChoice, scene.key))
@@ -15801,7 +15867,7 @@ class WatchPreviewView @JvmOverloads constructor(
             // The already-translated generic artist sample rather than a new string: on a real
             // track the composer is very often the performer, and a name needs no invention.
             add(R.string.preview_metadata_composer,
-                    resources.getString(R.string.preview_sample_artist))
+                    songArtist())
         }
         if (playback) {
             add(R.string.preview_metadata_output,
@@ -17393,20 +17459,12 @@ class WatchPreviewView @JvmOverloads constructor(
                 val barW = fieldW / (bars * 1.72f)
                 val gap = (fieldW - bars * barW) / (bars - 1)
                 val fraction = progressFraction()
-                val spectrumTitle = if (themeProfile != null) {
-                    context.getString(R.string.preview_sample_title)
-                } else {
-                    nowPlayingTitle ?: context.getString(R.string.preview_sample_title)
-                }
-                val spectrumArtist = if (themeProfile != null) {
-                    context.getString(R.string.preview_sample_artist)
-                } else {
-                    nowPlayingArtist ?: context.getString(R.string.preview_sample_artist)
-                }
+                val spectrumTitle = songTitle()
+                val spectrumArtist = songArtist()
                 val spectrumDuration = if (themeProfile != null) {
-                    192_000L
+                    sampleSong.durationMs
                 } else {
-                    liveDurationMs.takeIf { it > 0L } ?: 192_000L
+                    liveDurationMs.takeIf { it > 0L } ?: sampleSong.durationMs
                 }
                 val spectrumSeed = spectrumPreviewTrackSeed(
                         spectrumTitle, spectrumArtist, spectrumDuration)

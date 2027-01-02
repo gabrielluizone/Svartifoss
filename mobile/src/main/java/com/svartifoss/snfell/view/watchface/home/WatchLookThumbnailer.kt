@@ -28,8 +28,8 @@ import kotlin.math.roundToInt
  *
  * Two kinds of picture:
  *
- *  - a **look** ([request]): a whole theme from a profile, on the cover that is playing, with the
- *    sample title. Kept in an in-memory cache, since the theme strip shows the same ones for as
+ *  - a **look** ([request]): a whole theme from a profile, on the cover that is playing or on the
+ *    sample song chosen for every preview, so that all of them are compared on one cover. Kept in an in-memory cache, since the theme strip shows the same ones for as
  *    long as the tab is open;
  *  - a **choice** ([requestChoice]): the active theme with one value changed, on the screen that
  *    value belongs to - the candidate mechanism the editors already use to paint a picked value on
@@ -248,7 +248,18 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
     }
 
     /**
-     * The cover now playing, or null for the bundled sample. A different picture makes every
+     * The sample song chosen for the previews is another one. Returns whether pictures went out of
+     * date, which they do where nothing playing covers the sample. The renderer finds the song by
+     * itself the next time it draws.
+     */
+    fun sampleChanged(): Boolean {
+        if (artwork != null) return false
+        invalidateAll()
+        return true
+    }
+
+    /**
+     * The cover now playing, or null for the chosen sample song. A different picture makes every
      * look stale, because each one shows that theme on this cover.
      */
     fun setArtwork(art: Bitmap?): Boolean {

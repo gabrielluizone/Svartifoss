@@ -38,6 +38,7 @@ import com.svartifoss.snfell.view.MusicLoadingBarsView
 import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.watchface.WatchPreviewView
+import com.svartifoss.snfell.view.watchface.sample.SampleSong
 import java.io.ByteArrayOutputStream
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -694,6 +695,7 @@ class SubmitCommunityThemeActivity : SvtfsActivity() {
         val offscreenPreview = WatchPreviewView(this).apply {
             setThemeProfile(profile)
             setModerationPreviewMode(true)
+            fixSampleSong(SampleSong.FIRST)
         }
         val size = MODERATION_PREVIEW_PIXELS
         val spec = View.MeasureSpec.makeMeasureSpec(size, View.MeasureSpec.EXACTLY)
