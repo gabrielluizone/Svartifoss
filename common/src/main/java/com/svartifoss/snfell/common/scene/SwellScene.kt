@@ -79,7 +79,9 @@ internal object SwellScene : Scene() {
 
             roll(level, 4.2f * now.flow, 0f, now.seconds)
             val sea = sea(pen)
-            canvas.drawPath(sea, now.heardInk?.let(pen::fill) ?: pen.shade(water))
+            pen.through(now.heardInk)
+            canvas.drawPath(sea, pen.shade(water))
+            pen.through(null)
             stretch.setScale(1f, SIZE - level)
             stretch.postTranslate(0f, level)
             depth.setLocalMatrix(stretch)

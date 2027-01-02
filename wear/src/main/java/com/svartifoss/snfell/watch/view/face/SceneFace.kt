@@ -691,23 +691,36 @@ private fun SceneText(
         }
         SceneLine.Part.CLOCK -> {
             val text = now.clock.orEmpty()
-            WithPausedMark(line, now, spec.scaled(size.value), place) {
-                Text(text = text, color = Color(line.clockIn(state.clockColor)), fontSize = spec.scaled(size.value).sp,
-                        fontFamily = sceneFont(face, line.part, text, line.size, state), maxLines = 1,
+            val family = sceneFont(face, line.part, text, line.size, state)
+            val fitted = size.value * fitOf(text, family, line, spec, size.value, scale)
+            WithPausedMark(line, now, spec.scaled(fitted), place) {
+                Text(text = text, color = Color(line.clockIn(state.clockColor)), fontSize = spec.scaled(fitted).sp,
+                        fontFamily = family, maxLines = 1,
                         letterSpacing = if (spec.trackingEm == 0f) TextUnit.Unspecified else spec.trackingEm.em)
             }
         }
         SceneLine.Part.TIME -> {
             val text = line.text ?: faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH)
-            WithPausedMark(line, now, spec.scaled(size.value), place) {
+            val family = sceneFont(face, line.part, text, line.size, state)
+            val fitted = size.value * fitOf(text, family, line, spec, size.value, scale)
+            WithPausedMark(line, now, spec.scaled(fitted), place) {
                 // Its own family is given here at its real weight, which the setting alone is not.
                 TrackTimeText(
                         text = text, state = state.copy(trackTimeFontKey = null),
-                        color = Color(line.color), fontSize = size, textAlign = align,
-                        fontFamily = sceneFont(face, line.part, text, line.size, state), fontFeatures = "tnum")
+                        color = Color(line.color), fontSize = fitted.sp, textAlign = align,
+                        fontFamily = family, fontFeatures = "tnum")
             }
         }
     }
+}
+
+/** What is left of the [size] of a clock or a time to stay in the room of its [line]. */
+@Composable
+private fun fitOf(
+        text: String, family: FontFamily, line: SceneLine, spec: WatchTypography.TextSpec, size: Float, scale: Float
+): Float {
+    val letters = rememberLetters(family, spec)
+    return line.fit(letters.measureText(text) * spec.scaled(size) / letters.textSize, scale)
 }
 
 /**

@@ -4,6 +4,7 @@ import android.graphics.Bitmap
 import android.graphics.BlurMaskFilter
 import android.graphics.Canvas
 import android.graphics.ColorFilter
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.PorterDuff
@@ -111,6 +112,7 @@ class ScenePen(val fonts: SceneFonts) {
     private val box = RectF()
     private val glows = SparseArray<Shader>()
     private val tints = SparseArray<ColorFilter>()
+    private val gels = SparseArray<ColorFilter>()
 
     /** Draws on [canvas], whose screen is [width] pixels wide and starts at its corner. */
     inline fun on(canvas: Canvas, width: Float, draw: () -> Unit) {
@@ -157,6 +159,29 @@ class ScenePen(val fonts: SceneFonts) {
         style = Paint.Style.FILL
         color = faded(BLACK, alpha)
         this.shader = shader
+    }
+
+    /**
+     * What is painted from here on is seen through [color], until this is called with null: the
+     * lights and darks of a cover stay, in that colour alone. For a cover that is itself what shows
+     * how far the song is, in the colour chosen for that.
+     */
+    fun through(color: Int?) {
+        paint.colorFilter = color?.let { ink ->
+            gels[ink] ?: ColorMatrixColorFilter(FloatArray(20).also { matrix ->
+                for (channel in 0..2) {
+                    val part = (ink shr (16 - 8 * channel) and 0xFF) / 255f
+                    matrix[channel * 5] = part * .31f
+                    matrix[channel * 5 + 1] = part * .62f
+                    matrix[channel * 5 + 2] = part * .12f
+                    matrix[channel * 5 + 4] = part * 82f
+                }
+                matrix[18] = 1f
+            }).also {
+                if (gels.size() >= 8) gels.clear()
+                gels.put(ink, it)
+            }
+        }
     }
 
     /**

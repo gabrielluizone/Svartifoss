@@ -11,7 +11,7 @@ import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.LauncherIconController
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
-import com.svartifoss.snfell.common.OwnProgressMigration
+import com.svartifoss.snfell.common.KeptLookMigration
 import com.svartifoss.snfell.common.RemadeFacesMigration
 import com.svartifoss.snfell.common.logging.ReleaseLogcatTree
 import com.svartifoss.snfell.config.ActionConfig
@@ -122,8 +122,8 @@ class SvartifossApp : Application(), HasAndroidInjector {
                 PreferenceManager.getDefaultSharedPreferences(this))
         RemadeFacesMigration.run(PreferenceManager.getDefaultSharedPreferences(this))
         try {
-            if (OwnProgressMigration.run(PreferenceManager.getDefaultSharedPreferences(this))) {
-                WatchThemeRepository(this).keepOwnProgress()
+            if (KeptLookMigration.run(PreferenceManager.getDefaultSharedPreferences(this))) {
+                WatchThemeRepository(this).keepLooks()
             }
         } catch (e: RuntimeException) {
             Timber.w(e, "Could not keep the progress of the saved themes")

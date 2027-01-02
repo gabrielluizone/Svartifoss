@@ -102,7 +102,9 @@ internal object CassetteScene : Scene() {
             val canvas = pen.canvas
             canvas.save()
             canvas.translate(x, Y)
-            canvas.drawCircle(0f, 0f, radius, if (ink == null) pen.shade(tape) else pen.fill(ink))
+            pen.through(ink)
+            canvas.drawCircle(0f, 0f, radius, pen.shade(tape))
+            pen.through(null)
             canvas.drawCircle(0f, 0f, HUB, pen.fill(BLACK))
             canvas.drawCircle(0f, 0f, HUB - 3.2f, pen.stroke(PLASTIC, 2.6f))
             canvas.rotate(turned)
