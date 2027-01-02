@@ -24,7 +24,7 @@ This arrangement separates **input and host lifecycle** from **face composition*
 
 `classic`, `expressive`, `vinyl`, `poster`, `studio`, `halo`, `aurora`, `eclipse`, `spectrum`, `material`, `immersive`, `depth`, `carousel`, `chat`, `split`, `note`, `verse`, `metadata`, `ribbon`, and `frame`.
 
-Six—Vinyl, Halo, Aurora, Eclipse, Spectrum, and Depth—are archived and hidden from ordinary selection. They remain recognized for saved preferences, imports, published data compatibility, and the developer option that reveals archived choices. The normal catalogue therefore offers fourteen current faces from this source snapshot.
+Vinyl, Halo, Aurora, Eclipse, Spectrum, and Depth were archived until they were drawn again as scenes, under the same keys. Only Matejdro is archived now: recognized for saved preferences and imports, and shown by the developer option that reveals archived choices. The layouts of version 5 (`SceneFaces.KEYS`) are registered there too.
 
 ## Composition versus treatment
 

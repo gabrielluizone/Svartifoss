@@ -250,6 +250,10 @@ Check that the player is in front before each run, and write the numbers in this
 
 Always-on mode is turned off on the owner's watch. Check it on the phone's preview first, then ask for it to be turned on for the look at the end of a stage.
 
+## 7.1 The six that came back (2027-01-02)
+
+Vinyl, Halo, Aurora, Eclipse, Spectrum and Depth were drawn again as scenes under their old keys, so stage 7 opens them together with the others. Their old versions could be submitted to the gallery until then (all but Depth). Before stage 7 publishes the rules, look for an approved theme with one of these base layouts. They are out of `firestore.rules`, the publisher, the moderator page and the shared fixture since; the rules are published with stage 7, not before.
+
 ## 8. Risks
 
 | Risk | What is done about it |

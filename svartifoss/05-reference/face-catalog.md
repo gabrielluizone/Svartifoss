@@ -31,18 +31,22 @@ These are in-app now-playing layouts—not Wear OS system watch faces. The autho
 | `ribbon` | Ribbon | central portrait cover framed by queue-art rails |
 | `frame` | Frame | rounded tonal card with artist, title, and wide cover crop |
 
+## Layouts drawn once for both apps
+
+`SceneFaces.ALL` lists them. Six of them have the keys of layouts that used to be archived and were drawn again from nothing:
+
+| Key | Name | Architectural character |
+| --- | --- | --- |
+| `vinyl` | Vinyl | turntable seen from above, with the cover as the label and the arm as the progress |
+| `halo` | Halo | the cover as a low winter sun inside a ring of ice light, with a bright spot as the progress |
+| `aurora` | Aurora | northern lights made of the cover's columns over a ridge of the song's own |
+| `eclipse` | Eclipse | the song on a black moon, the cover as the corona around it |
+| `spectrum` | Spectrum | analyzer bars that are windows to the cover |
+| `depth` | Depth | sheets of cut paper with the cover at the bottom |
+
 ## Archived compatibility faces
 
-| Key | Name | Preserved characteristic |
-| --- | --- | --- |
-| `vinyl` | Vinyl | record-inspired curated composition |
-| `halo` | Halo | halo/glow artwork treatment |
-| `aurora` | Aurora | album-colored atmospheric treatment |
-| `eclipse` | Eclipse | true-black AMOLED-oriented face |
-| `spectrum` | Spectrum | animated per-track bar field |
-| `depth` | Depth | three-layer parallax composition |
-
-Archived faces remain valid identifiers so older stored scopes, imports, and profiles can be interpreted. A developer option can reveal them, but normal public selection excludes them.
+Only `matejdro` is archived, on purpose: it is the homage to the app this one came from. An archived face remains a valid identifier so older stored scopes, imports, and profiles can be interpreted. A developer option reveals it, but normal public selection excludes it.
 
 ## Shared interaction contract
 
