@@ -28,6 +28,7 @@
     <color name="svtfs_fab">@color/m3_sys_color_dynamic_light_primary</color>
     <color name="svtfs_on_fab">@color/m3_sys_color_dynamic_light_on_primary</color>
     <color name="svtfs_tab_rest">@color/m3_sys_color_dynamic_light_surface_container_highest</color>
+    <color name="svtfs_card_rest">@color/m3_sys_color_dynamic_light_surface_container_highest</color>
     <color name="svtfs_quiet_button">@color/m3_sys_color_dynamic_light_secondary_container</color>
     <color name="svtfs_clear_button">@color/m3_sys_color_dynamic_light_secondary_container</color>
 

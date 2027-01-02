@@ -129,7 +129,8 @@ internal object EditorBlocks {
             row is HorizontalScrollView -> {
                 row.updatePaddingRelative(start = px(12), end = px(12))
                 (row.getChildAt(0) as? ViewGroup)?.children?.filterIsInstance<MaterialButton>()?.forEach { button ->
-                    if (button.isCheckable) ExpressiveParts.choice(button) else ExpressiveParts.tonal(button)
+                    if (button.isCheckable) ExpressiveParts.choiceByState(button, onCard = true)
+                    else ExpressiveParts.tonal(button)
                     // A square one has room for its mark only.
                     if (button.layoutParams.width > 0) button.setPaddingRelative(0, 0, 0, 0)
                 }

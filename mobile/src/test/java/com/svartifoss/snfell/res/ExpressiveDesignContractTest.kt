@@ -94,7 +94,7 @@ class ExpressiveDesignContractTest {
     fun `texts and marks can be read whatever the wallpaper is`() {
         val inks = listOf("svtfs_on_surface", "svtfs_text_secondary", "svtfs_pref_summary", "svtfs_nav_inactive", "svtfs_accent")
         val grounds = listOf("svtfs_background", "svtfs_surface", "svtfs_row_block", "svtfs_window",
-                "svtfs_window_row_block", "svtfs_bar", "svtfs_tonal", "svtfs_tab_rest")
+                "svtfs_window_row_block", "svtfs_bar", "svtfs_tonal", "svtfs_tab_rest", "svtfs_card_rest")
         val pairs = inks.flatMap { ink -> grounds.map { ink to it } } + listOf(
                 "svtfs_on_tonal" to "svtfs_tonal", "svtfs_on_strong" to "svtfs_strong", "svtfs_on_fab" to "svtfs_fab",
                 "controls_watch_ink" to "controls_watch_glass", "controls_watch_ink" to "svtfs_background")

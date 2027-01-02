@@ -776,7 +776,7 @@ class CommunityThemeDetailActivity : SvtfsActivity() {
                 neutralOutline
             })
             button.setTextColor(if (selected) onAccent else accentText)
-            ExpressiveParts.choice(button, selected)
+            ExpressiveParts.choice(button, selected, onCard = true)
         }
         // A tappable name is the accent colour, the same as the gallery card's byline, so the two
         // screens agree about which text in front of you is a link.

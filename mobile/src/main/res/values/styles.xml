@@ -162,6 +162,9 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <!-- The name of a screen, in a bar of a fixed height. -->
+    <style name="SvtfsBarTitle" parent="" />
+
     <style name="SvtfsHelpHeading" parent="">
         <item name="android:layout_marginStart">20dp</item>
         <item name="android:layout_marginBottom">2dp</item>

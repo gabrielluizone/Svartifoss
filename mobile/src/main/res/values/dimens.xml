@@ -49,6 +49,7 @@
     <dimen name="window_screen_title">18sp</dimen>
     <dimen name="page_title">24sp</dimen>
     <dimen name="search_corner">12dp</dimen>
+    <dimen name="search_list_top">0dp</dimen>
     <dimen name="search_result_side">8dp</dimen>
     <!-- The mark and the label over the picture of a community theme. -->
     <dimen name="badge_corner">10dp</dimen>

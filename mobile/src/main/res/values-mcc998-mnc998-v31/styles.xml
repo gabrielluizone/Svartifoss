@@ -180,6 +180,12 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <!-- Larger here, so with large text a long name ends in dots and not in half a line. -->
+    <style name="SvtfsBarTitle" parent="">
+        <item name="android:ellipsize">end</item>
+        <item name="android:maxLines">1</item>
+    </style>
+
     <style name="SvtfsHelpHeading" parent="SvtfsCardsHeading">
         <item name="android:layout_marginStart">32dp</item>
         <item name="android:layout_marginBottom">8dp</item>

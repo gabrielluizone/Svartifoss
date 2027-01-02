@@ -26,6 +26,8 @@
     <color name="svtfs_fab">@color/m3_sys_color_dynamic_dark_primary</color>
     <color name="svtfs_on_fab">@color/m3_sys_color_dynamic_dark_on_primary</color>
     <color name="svtfs_tab_rest">@color/m3_sys_color_dynamic_dark_surface_container_high</color>
+    <!-- The same on a card, which has the colour above: the page shows through it. -->
+    <color name="svtfs_card_rest">@color/m3_sys_color_dynamic_dark_surface</color>
     <color name="svtfs_quiet_button">@color/m3_sys_color_dynamic_dark_secondary_container</color>
     <color name="svtfs_clear_button">@color/m3_sys_color_dynamic_dark_secondary_container</color>
 

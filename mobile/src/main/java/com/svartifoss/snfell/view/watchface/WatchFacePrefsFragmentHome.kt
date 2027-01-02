@@ -168,7 +168,7 @@ private fun LinearLayout.addHomeRow(
         text = title
         setTextColor(palette.onSurface)
         // The disc takes room that a name in large letters needs more than the value does.
-        if (PhoneTheme.isExpressive(context)) updateLayoutParams<LinearLayout.LayoutParams> { weight = 1.3f }
+        if (PhoneTheme.isExpressive(context)) updateLayoutParams<LinearLayout.LayoutParams> { weight = 1.6f }
     }
     addView(row)
     return row

@@ -20,7 +20,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  BASE: 1ffb2fc325db13d89f50e49dec55c9c15fd80e37
+  BASE: f6450349a59cfd305f9c9782631195d85df0711a
 
 jobs:
   plan:
@@ -221,8 +221,6 @@ jobs:
         env:
           SVTFS_DESIGNS: ${{ matrix.part.design }}
           SVTFS_VARIANTS: ${{ matrix.part.variants }}
-          # Robolectric rewrites a class of Play services in a way that Java does not accept.
-          JAVA_TOOL_OPTIONS: -XX:-BytecodeVerificationRemote
         run: |
           set -o pipefail
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
@@ -230,6 +228,8 @@ jobs:
           "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
           cp .github/ci/google-services.placeholder.json mobile/google-services.json
           mkdir -p build/screenshots
+          # Robolectric rewrites a class of Play services in a way that Java does not accept.
+          export JAVA_TOOL_OPTIONS="-XX:+UnlockDiagnosticVMOptions -XX:-BytecodeVerificationRemote"
           ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --tests '*WholeAppScreenshotTest' --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log
       - name: Publish the pictures
         if: always()

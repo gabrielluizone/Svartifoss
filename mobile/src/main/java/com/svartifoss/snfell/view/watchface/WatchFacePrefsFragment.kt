@@ -4544,7 +4544,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             chip.setTextColor(if (selected) selectedContent else palette.onSurface)
             chip.rippleColor = ColorStateList.valueOf(
                     ContextCompat.getColor(requireContext(), R.color.svtfs_ripple))
-            ExpressiveParts.chip(chip, selected)
+            ExpressiveParts.chip(chip, selected, onCard = true)
         }
     }
 

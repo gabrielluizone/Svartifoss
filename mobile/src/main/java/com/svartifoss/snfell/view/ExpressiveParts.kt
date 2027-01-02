@@ -18,38 +18,41 @@ import com.svartifoss.snfell.view.settings.PhoneTheme
  */
 internal object ExpressiveParts {
 
-    /** One of several joined buttons, of which one is [chosen]. */
-    fun choice(button: MaterialButton, chosen: Boolean) {
+    /** One of several joined buttons, of which one is [chosen]. [onCard] when they lie on a card. */
+    fun choice(button: MaterialButton, chosen: Boolean, onCard: Boolean = false) {
         val context = button.context
         if (!PhoneTheme.isExpressive(context)) return
         button.strokeWidth = 0
-        button.backgroundTintList = list(context, if (chosen) R.color.svtfs_strong else R.color.svtfs_tab_rest)
+        button.backgroundTintList = list(context, if (chosen) R.color.svtfs_strong else rest(onCard))
         button.setTextColor(ContextCompat.getColor(context, if (chosen) R.color.svtfs_on_strong else R.color.svtfs_text_secondary))
     }
 
     /** The same for a button that says by itself whether it is chosen. */
-    fun choice(button: MaterialButton) {
+    fun choice(button: MaterialButton) = choiceByState(button, onCard = false)
+
+    fun choiceByState(button: MaterialButton, onCard: Boolean) {
         val context = button.context
         if (!PhoneTheme.isExpressive(context)) return
         button.strokeWidth = 0
-        button.backgroundTintList = chosenOr(context, R.color.svtfs_strong, R.color.svtfs_tab_rest)
+        button.backgroundTintList = chosenOr(context, R.color.svtfs_strong, rest(onCard))
         button.setTextColor(chosenOr(context, R.color.svtfs_on_strong, R.color.svtfs_text_secondary))
     }
 
     /** A filter or an option. */
-    fun chip(chip: Chip, chosen: Boolean) {
+    fun chip(chip: Chip, chosen: Boolean, onCard: Boolean = false) {
         val context = chip.context
         if (!PhoneTheme.isExpressive(context)) return
         val ink = list(context, if (chosen) R.color.svtfs_on_tonal else R.color.svtfs_text_secondary)
         chip.chipStrokeWidth = 0f
-        chip.chipBackgroundColor = list(context, if (chosen) R.color.svtfs_tonal else R.color.svtfs_tab_rest)
+        chip.chipBackgroundColor = list(context, if (chosen) R.color.svtfs_tonal else rest(onCard))
         chip.setTextColor(ink)
         chip.chipIconTint = ink
         // The two colours are close to each other in some palettes, so a mark says it too.
         if (chip.isCheckable) {
             chip.setCheckedIconResource(R.drawable.ic_check)
-            chip.checkedIconTint = ink
+            // Shown first: a chip gives no colour to a mark that it does not show.
             chip.isCheckedIconVisible = true
+            chip.checkedIconTint = ink
         }
     }
 
@@ -75,6 +78,8 @@ internal object ExpressiveParts {
             cornerRadius = context.resources.getDimension(R.dimen.chosen_row_corner)
             setColor(ContextCompat.getColor(context, R.color.svtfs_tonal))
         }
+
+    private fun rest(onCard: Boolean) = if (onCard) R.color.svtfs_card_rest else R.color.svtfs_tab_rest
 
     private fun list(context: Context, color: Int) = ColorStateList.valueOf(ContextCompat.getColor(context, color))
 

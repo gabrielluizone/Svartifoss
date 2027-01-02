@@ -76,6 +76,7 @@
     <color name="svtfs_strong">@color/svtfs_accent</color>
     <color name="svtfs_on_strong">@color/svtfs_white</color>
     <color name="svtfs_tab_rest">@color/svtfs_surface</color>
+    <color name="svtfs_card_rest">@color/svtfs_surface</color>
     <color name="svtfs_quiet_button">@color/svtfs_surface</color>
     <color name="svtfs_clear_button">@android:color/transparent</color>
     <color name="svtfs_group">@color/svtfs_divider</color>

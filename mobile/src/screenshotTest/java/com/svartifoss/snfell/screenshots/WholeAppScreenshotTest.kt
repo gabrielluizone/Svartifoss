@@ -103,6 +103,7 @@ class WholeAppScreenshotTest {
     private val context: Context get() = ApplicationProvider.getApplicationContext()
     private val prefs get() = PreferenceManager.getDefaultSharedPreferences(context)
     private lateinit var folder: File
+    private lateinit var design: String
     private val failures = mutableListOf<String>()
 
     @Test
@@ -299,7 +300,8 @@ class WholeAppScreenshotTest {
         val asked = System.getenv("SVTFS_VARIANTS").orEmpty().split(',').filter { it.isNotBlank() }
         assumeTrue("Not this one", asked.isEmpty() || variant in asked)
         for (design in designs) {
-            prefs.edit().clear().putString("app_design", design).commit()
+            prefs.edit().clear().commit()
+            this.design = design
             QuickStartPrompt.markSeen(context)
             PlaylistShortcutStorage.save(context, SHORTCUTS)
             folder = File(OUTPUT, "${design}_$variant").apply { mkdirs() }
@@ -313,6 +315,8 @@ class WholeAppScreenshotTest {
             name: String, type: Class<A>, intent: () -> Intent = { Intent(context, type) },
             before: () -> Unit = {}, then: (A) -> Dialog? = { null }) {
         HostActivity.next = null
+        // Each time: the first screen that needs the controls brings in the settings of a new install.
+        prefs.edit().putString("app_design", design).commit()
         File(folder, "progress.txt").appendText("$name ${System.currentTimeMillis() / 1000}\n")
         // Google Play services has no device here, and its thread gives up. Crashlytics, which the
         // first screen starts, would end the whole run for that.
