@@ -166,7 +166,7 @@ internal object PenzanceScene : Scene() {
             pen.clock(it, CENTER, 102f, Lettering(SceneFont(now.clockFamily), 28f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 160f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 140f, min = 12f)
+            pen.line(now.title, CENTER, 160f, Lettering(SceneFont(now.titleFamily), 12f), now.titleInk, 140f, min = 12f)
         }
     }
 }

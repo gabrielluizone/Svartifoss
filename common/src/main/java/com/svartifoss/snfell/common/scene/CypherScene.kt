@@ -149,7 +149,7 @@ internal object CypherScene : Scene() {
             pen.clock(it, CENTER, 100f, Lettering(SceneFont(now.clockFamily), 34f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 150f, Lettering(SceneFont(now.titleFamily), 15f), now.ink(.5f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 150f, Lettering(SceneFont(now.titleFamily), 15f), now.titleInk, 150f, min = 12f)
         }
         if (now.showProgress && !now.isMessage) {
             pen.heardLine(CENTER - LINE, CENTER + LINE, 170f, now.heard, now.ink(.55f), 1.6f)

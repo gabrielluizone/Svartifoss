@@ -70,6 +70,9 @@ import com.svartifoss.snfell.common.ActivityVisibility
 import com.svartifoss.snfell.common.AmbientGeometry
 import com.svartifoss.snfell.common.AmbientRoom
 import com.svartifoss.snfell.common.AodArtTreatment
+import com.svartifoss.snfell.common.AodClockArc
+import com.svartifoss.snfell.common.AodClockNotes
+import com.svartifoss.snfell.common.AodTransportRow
 import com.svartifoss.snfell.common.AodStandaloneStyles
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.BitmapBlur
@@ -312,6 +315,12 @@ class WatchPreviewView @JvmOverloads constructor(
 
         /** A deliberately non-personal time for the Firestore moderation thumbnail. */
         const val MODERATION_PREVIEW_CLOCK = "10:09"
+
+        /** A day for it, for the same reason: 10 October 2026. */
+        const val MODERATION_PREVIEW_DATE = 1_791_633_600_000L
+
+        /** How full the watch in the preview is. */
+        const val PREVIEW_BATTERY = 82
 
         const val TERMINAL_GREEN = 0xFF33FF66.toInt()
         const val LIGHT_ON = 0xFF111111.toInt()
@@ -889,6 +898,8 @@ class WatchPreviewView @JvmOverloads constructor(
     private var aodArtTreatment = AodArtTreatment.BLUR
     private var ambientArtOpacity = 55
     private var aodShowClock = true
+    private var aodShowDate = false
+    private var aodShowBattery = false
     private var aodShowTrackInfo = true
 
     private var volumeStyle = "glass"
@@ -2111,6 +2122,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 readString("wear_aod_art_treatment", AodArtTreatment.BLUR.preferenceValue))
         ambientArtOpacity = readInt("ambient_album_art_opacity", 55).coerceIn(20, 100)
         aodShowClock = readBoolean("wear_aod_show_clock", true)
+        aodShowDate = readBoolean("wear_aod_show_date", false)
+        aodShowBattery = readBoolean("wear_aod_show_battery", false)
         aodShowTrackInfo = readBoolean("wear_aod_show_track_info", true)
 
         volumeStyle = readString("wear_volume_style", "glass")
@@ -6036,7 +6049,7 @@ class WatchPreviewView @JvmOverloads constructor(
         // Immersive besides - as the same screen: picking Chat, Split, Note or Verse in the
         // always-on picker changed nothing the miniature could show.
         val rowTop = aodRowTop(geometry, dp)
-        val place = AmbientRoom.of(style, rowTop, textBlockPosition)
+        val place = AmbientRoom.of(style, rowTop, textBlockPosition, notes = !aodClockNotes(style).isEmpty)
         // The lines and words of the layout end at the mini buttons, and the cover does not.
         val layer = if (overCover && aodMiniIcons().isNotEmpty()) canvas.saveLayer(geometry.bounds, null) else null
         canvas.save()
@@ -6068,11 +6081,100 @@ class WatchPreviewView @JvmOverloads constructor(
 
         drawAodMiniButtons(canvas, geometry, dp, style,
                 if (overCover) AodButtonPart.OUTLINE else AodButtonPart.OUTLINE_ON_BLACK)
+        if (aodTransportRowShown()) drawAodTransportRow(canvas, geometry, dp, overCover)
 
         // Some styles have a large clock of their own. The host's small one is above every other
         // face, whatever that face paints.
         if (aodShowClock && !AodStandaloneStyles.hasOwnClock(style)) {
-            drawAmbientClock(canvas, geometry.cx, geometry.bounds.top + dp(20f), dp)
+            val baseline = geometry.bounds.top + dp(20f)
+            drawAmbientClock(canvas, geometry.cx, baseline, dp)
+            drawAodClockSides(canvas, geometry, baseline, style)
+        }
+    }
+
+    /** What stands by the time there, see [AodClockNotes]: the host's `syncAmbientExtras`. */
+    private fun aodClockNotes(style: String): AodClockNotes {
+        if (!aodShowClock) return AodClockNotes.NONE
+        // Every other screen with the name of the song writes "Paused" in the place of the artist.
+        val saysPaused = !AodStandaloneStyles.hasOwnClock(style) && style != "metadata" && aodShowTrackInfo
+        return AodClockNotes.of(
+                paused = !isPlayingShown() && !saysPaused,
+                showDate = aodShowDate,
+                now = if (moderationPreviewMode) java.util.Date(MODERATION_PREVIEW_DATE) else java.util.Date(),
+                battery = if (aodShowBattery) PREVIEW_BATTERY else null)
+    }
+
+    private val aodClockArc = AodClockArc()
+
+    /** The date and the battery beside the small clock, right after that was drawn. */
+    private fun drawAodClockSides(canvas: Canvas, geometry: PreviewGeometry, baseline: Float, style: String) {
+        val notes = aodClockNotes(style)
+        if (notes.isEmpty) return
+        aodClockArc.draw(canvas, notes, geometry.cx, geometry.cy, baseline,
+                textPaint.measureText(previewClockText()), textPaint.textSize * AodClockArc.SIZE, fontRegular,
+                ambientColor(resolvedAodTint(), .55f), geometry.round,
+                reach = geometry.radius - AmbientGeometry.EDGE_MARGIN_DP * geometry.dpScale)
+    }
+
+    /** The same as one line over the large clock of Chrono and the two like it. Its foot is at [baseline]. */
+    private fun drawAodNotesOverClock(
+            canvas: Canvas, geometry: PreviewGeometry, baseline: Float, dp: (Float) -> Float, style: String
+    ) {
+        val notes = aodClockNotes(style)
+        if (notes.isEmpty) return
+        val said = notes.lines.first()
+        textPaint.style = Paint.Style.FILL
+        textPaint.typeface = fontRegular
+        textPaint.textSize = dp(11f)
+        textPaint.color = ambientColor(resolvedAodTint(), .55f)
+        val bars = if (!notes.paused) 0f else if (said.isEmpty()) dp(6f) else dp(11f)
+        var left = geometry.cx - (bars + textPaint.measureText(said)) / 2f
+        if (notes.paused) {
+            fillPaint.shader = null
+            fillPaint.color = textPaint.color
+            for (at in listOf(0f, dp(3.8f))) {
+                canvas.drawRect(left + at, baseline - dp(8f), left + at + dp(2.2f), baseline, fillPaint)
+            }
+            left += bars
+        }
+        textPaint.textAlign = Paint.Align.LEFT
+        canvas.drawText(said, left, baseline, textPaint)
+        textPaint.textAlign = Paint.Align.CENTER
+    }
+
+    /** Whether previous, play and next are at the foot of that screen, see [AodTransportRow]. */
+    private fun aodTransportRowShown(): Boolean = AodTransportRow.isShown(
+            effectiveAodStyle(), aodShowTransport, aodShowPills, miniButtons = aodMiniIcons().isNotEmpty())
+
+    /** Mirrors `AmbientTransportRow`. */
+    private fun drawAodTransportRow(
+            canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float, overCover: Boolean
+    ) {
+        val screenDp = geometry.radius * 2f / geometry.dpScale
+        val radius = dp(AodTransportRow.diameterDp(screenDp)) / 2f
+        val size = radius * 2f * AodTransportRow.GLYPH_FRACTION
+        val tint = resolvedAodTint()
+        val alpha = (255f * AodMiniButtons.ICON_ALPHA * aodIntensity / 100f).toInt().coerceIn(0, 255)
+        for (index in 0 until AodTransportRow.COUNT) {
+            val x = geometry.cx - geometry.radius + dp(AodTransportRow.centreXDp(screenDp, index))
+            val y = geometry.cy - geometry.radius + dp(AodTransportRow.centreYDp(screenDp, index, geometry.round))
+            if (!overCover) {
+                fillPaint.shader = null
+                fillPaint.color = Color.BLACK
+                canvas.drawCircle(x, y, radius, fillPaint)
+            }
+            configureAmbientStroke(dp, AodMiniButtons.OUTLINE_DP)
+            strokePaint.color = ambientColor(tint, AodMiniButtons.OUTLINE_ALPHA)
+            canvas.drawCircle(x, y, radius - strokePaint.strokeWidth / 2f, strokePaint)
+            when (index) {
+                AodTransportRow.PREVIOUS -> drawActionIcon(canvas, quadrantIcons[ScreenQuadrant.LEFT],
+                        commonR.drawable.action_skip_prev, x, y, size, tint, alpha, forceTint = true)
+                AodTransportRow.NEXT -> drawActionIcon(canvas, quadrantIcons[ScreenQuadrant.RIGHT],
+                        commonR.drawable.action_skip_next, x, y, size, tint, alpha, forceTint = true)
+                else -> drawIcon(canvas,
+                        if (isPlayingShown()) commonR.drawable.action_pause else commonR.drawable.action_play,
+                        x, y, size, tint, alpha)
+            }
         }
     }
 
@@ -6102,6 +6204,7 @@ class WatchPreviewView @JvmOverloads constructor(
     /** Where that row begins, as a part of the height, or 1 without one. */
     private fun aodRowTop(geometry: PreviewGeometry, dp: (Float) -> Float): Float {
         val diameter = geometry.radius * 2f
+        if (aodTransportRowShown()) return AodTransportRow.topFraction(diameter / geometry.dpScale, geometry.round)
         return miniRowTopY(aodBottomRow(), geometry.radius, geometry.cy, dp)
                 ?.let { (it - geometry.cy) / diameter + .5f } ?: 1f
     }
@@ -6375,7 +6478,9 @@ class WatchPreviewView @JvmOverloads constructor(
             textPaint.textSize = dp(40f)
             textPaint.color = ambientColor(resolvedAodTint(), .92f)
             val fm = textPaint.fontMetrics
-            canvas.drawText(time, geometry.cx, geometry.cy - dp(8f) - (fm.ascent + fm.descent) / 2f, textPaint)
+            val baseline = geometry.cy - dp(8f) - (fm.ascent + fm.descent) / 2f
+            canvas.drawText(time, geometry.cx, baseline, textPaint)
+            drawAodNotesOverClock(canvas, geometry, baseline - dp(37f), dp, effectiveAodStyle())
         }
         if (aodShowTrackInfo && showTrackTitle) {
             textPaint.typeface = titleTypeface(bold = true)
@@ -6780,7 +6885,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val screenDp = geometry.radius * 2f / geometry.dpScale
         val play = if (aodShowTransport && !centeredMetadata) AmbientGeometry.Play.RING
                 else AmbientGeometry.Play.NONE
-        val pillTop = if (aodPillShown()) AmbientGeometry.pillTopDp(screenDp, play) else null
+        val pillTop = if (aodPillShown()) AmbientGeometry.pill(screenDp, play, geometry.round).top else null
 
         if (aodShowTrackInfo) {
             textPaint.typeface = titleTypeface(bold = true)
@@ -7213,66 +7318,53 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     /**
-     * Ambient Verse: the running head and the current line alone.
+     * Ambient Verse: the song and who plays it, and none of its words.
      *
-     * Mirrors `VerseAmbient`, including what it does *not* do: it paints no backdrop of its own,
-     * so the AOD artwork controls still reach this face in ambient exactly as they do awake. The
-     * neighbouring lines and the hairline are gone - at a once-a-minute refresh they would be
-     * wrong most of the time - which is why the block is measured over its own shallower band.
+     * Mirrors `VerseAmbient`. Like the face, it paints no black of its own, so the AOD artwork
+     * controls still reach it in ambient exactly as they do awake.
      */
     private fun drawVerseAod(
             canvas: Canvas,
             geometry: PreviewGeometry,
             dp: (Float) -> Float
     ) {
+        if (!aodShowTrackInfo) return
         val geo = FaceGeometry.Verse.Ambient
-        val screen = geometry.radius * 2f
         val tint = resolvedAodTint()
         val inset = RoundScreenText.sideInsetFor(geo.BAND_TOP, geo.BAND_BOTTOM)
-        val available = screen * (1f - 2f * inset)
-
+        val available = geometry.radius * 2f * (1f - 2f * inset)
         textPaint.style = Paint.Style.FILL
         textPaint.textAlign = Paint.Align.CENTER
 
-        val headShown = aodShowTrackInfo && showTrackTitle
-        textPaint.typeface = titleTypeface(bold = false)
+        textPaint.typeface = titleTypeface(bold = true)
         textPaint.textSize = dp(geo.TITLE_SP)
-        textPaint.letterSpacing = geo.TITLE_TRACKING_EM
-        val headFm = textPaint.fontMetrics
-        val headHeight = if (headShown) {
-            headFm.descent - headFm.ascent + dp(geo.TITLE_TO_LINE_GAP_DP)
-        } else {
-            0f
-        }
+        val titleFm = textPaint.fontMetrics
+        val lineHeight = dp(geo.TITLE_LINE_HEIGHT_SP)
+        val lines = if (showTrackTitle) splitLines(displayTitle(), available, geo.TITLE_MAX_LINES) else emptyList()
 
-        // The words themselves, in the lyrics typeface rather than the track one, as on the face.
-        textPaint.typeface = lyricTypeface()
-        textPaint.letterSpacing = 0f
-        textPaint.textSize = dp(geo.LINE_SP)
-        val lineHeight = dp(geo.LINE_HEIGHT_SP)
-        val lines = splitLines(
-                context.getString(R.string.preview_verse_current), available, geo.LINE_MAX_LINES)
-        val lyricFm = textPaint.fontMetrics
-        var y = geometry.cy - (headHeight + lines.size * lineHeight) / 2f
+        val artistShown = showTrackArtist || !isPlayingShown()
+        textPaint.typeface = artistTypeface(bold = false)
+        textPaint.textSize = dp(geo.ARTIST_SP)
+        val artistFm = textPaint.fontMetrics
+        val gap = if (artistShown && lines.isNotEmpty()) dp(geo.TITLE_TO_ARTIST_GAP_DP) else 0f
+        val artistHeight = if (artistShown) artistFm.descent - artistFm.ascent else 0f
+        var top = geometry.cy - (lines.size * lineHeight + gap + artistHeight) / 2f
 
-        if (headShown) {
-            textPaint.typeface = titleTypeface(bold = false)
-            textPaint.textSize = dp(geo.TITLE_SP)
-            textPaint.letterSpacing = geo.TITLE_TRACKING_EM
-            textPaint.color = ambientColor(tint, geo.TITLE_ALPHA)
-            canvas.drawText(
-                    ellipsize(displayTitle().uppercase(), available),
-                    geometry.cx, y - headFm.ascent, textPaint)
-            y += headHeight
-            textPaint.letterSpacing = 0f
+        textPaint.typeface = titleTypeface(bold = true)
+        textPaint.textSize = dp(geo.TITLE_SP)
+        textPaint.color = ambientColor(tint, geo.TITLE_ALPHA)
+        lines.forEach { line ->
+            canvas.drawText(ellipsize(line, available), geometry.cx,
+                    top + (lineHeight - (titleFm.descent - titleFm.ascent)) / 2f - titleFm.ascent, textPaint)
+            top += lineHeight
         }
-        textPaint.typeface = lyricTypeface()
-        textPaint.textSize = dp(geo.LINE_SP)
-        textPaint.color = ambientColor(tint, geo.LINE_ALPHA)
-        lines.forEachIndexed { index, line ->
-            canvas.drawText(
-                    ellipsize(line, available), geometry.cx,
-                    y + index * lineHeight - lyricFm.ascent, textPaint)
+        if (artistShown) {
+            textPaint.typeface = artistTypeface(bold = false)
+            textPaint.textSize = dp(geo.ARTIST_SP)
+            textPaint.color = ambientColor(tint, geo.ARTIST_ALPHA)
+            canvas.drawText(ellipsize(
+                    if (isPlayingShown()) displayArtist() else context.getString(R.string.preview_playback_stopped),
+                    available), geometry.cx, top + gap - artistFm.ascent, textPaint)
         }
         resetTrackTextPaint()
     }
@@ -7350,10 +7442,10 @@ class WatchPreviewView @JvmOverloads constructor(
     ) {
         if (!aodPillShown()) return
         val screenDp = geometry.radius * 2f / geometry.dpScale
-        val width = dp(AmbientGeometry.pillWidthDp(screenDp))
-        val height = dp(AmbientGeometry.pillHeightDp(screenDp))
-        val top = AmbientGeometry.pillTopDp(screenDp, play)
-        val centerY = geometry.cy - geometry.radius + dp(top) + height / 2f
+        val pill = AmbientGeometry.pill(screenDp, play, geometry.round)
+        val width = dp(pill.width)
+        val height = dp(pill.height)
+        val centerY = geometry.cy - geometry.radius + dp(pill.top) + height / 2f
         val bounds = RectF(
                 geometry.cx - width / 2f,
                 centerY - height / 2f,
@@ -7364,17 +7456,17 @@ class WatchPreviewView @JvmOverloads constructor(
         strokePaint.color = ambientColor(resolvedAodTint(), .42f)
         canvas.drawRoundRect(bounds, height / 2f, height / 2f, strokePaint)
 
-        val iconX = bounds.left + dp(AmbientGeometry.PILL_PADDING_DP + 12f)
+        val iconX = bounds.left + dp(pill.iconStart + pill.icon / 2f)
         // The watch's AmbientUpNextPill uses the queue-music glyph, not playlist-play.
         drawIcon(
                 canvas,
                 R.drawable.ic_queue_music,
                 iconX,
                 centerY,
-                dp(24f),
+                dp(pill.icon),
                 ambientColor(resolvedAodTint(), .68f)
         )
-        val textLeft = iconX + dp(22f)
+        val textLeft = iconX + dp(pill.icon / 2f + pill.gap)
         textPaint.textAlign = Paint.Align.LEFT
         textPaint.typeface = fontBold
         textPaint.textSize = dp(11f)
@@ -7386,8 +7478,7 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.color = ambientColor(resolvedAodTint(), .82f)
         val nextDetail = nextSongTitle() + " · " + nextSongArtist()
         canvas.drawText(
-                ellipsize(nextDetail, bounds.right - dp(AmbientGeometry.pillWordsEndDp(
-                        screenDp, top, geometry.round)) - textLeft),
+                ellipsize(nextDetail, bounds.right - dp(pill.wordsEnd) - textLeft),
                 textLeft,
                 centerY + dp(12f),
                 textPaint
@@ -14769,6 +14860,8 @@ class WatchPreviewView @JvmOverloads constructor(
         now.seconds = 0f
         now.decorated = false
         now.clock = if (aodShowClock) previewClockText() else null
+        now.clockNotes = aodClockNotes(key)
+        now.showTransport = aodShowTransport
         now.showTitle = aodShowTrackInfo && now.showTitle
         now.showArtist = aodShowTrackInfo && showTrackArtist
         now.showProgress = aodShowProgress

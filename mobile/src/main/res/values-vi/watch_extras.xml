@@ -37,6 +37,7 @@
         <item>Cả ngày</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
+        <item>@string/aod_shift_system</item>
         <item>Nhẹ</item>
         <item>Thường</item>
         <item>Rộng</item>

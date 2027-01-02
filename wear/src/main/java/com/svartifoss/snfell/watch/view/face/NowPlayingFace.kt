@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.watch.view.face
 
 import com.svartifoss.snfell.common.CoverInk
+import com.svartifoss.snfell.common.AodClockNotes
 import com.svartifoss.snfell.common.CoverShape
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
@@ -482,6 +483,17 @@ data class NowPlayingFaceState(
         /** Whether a row of mini buttons is at the bottom in ambient mode
          *  (MiscPreferences.WEAR_AOD_SHOW_MINI_BUTTONS). */
         val ambientRow: Boolean = false,
+        /** Where the row of previous, play and next at the foot of the screen begins in ambient mode,
+         *  as a part of the height, or null without it. For a layout that has no buttons of its own,
+         *  and never with the mini buttons. See [AmbientExtras]. */
+        val ambientTransportTop: Float? = null,
+        /** Whether the cover is seen behind what the face draws in ambient mode. */
+        val ambientCoverBehind: Boolean = false,
+        /** The date, the battery and the paused mark that stand by the time in ambient mode. A face
+         *  with a large clock writes them over it. */
+        val ambientClockNotes: AodClockNotes = AodClockNotes.NONE,
+        /** The host's small clock in ambient mode, where something stands beside it. */
+        val ambientSmallClock: AmbientSmallClock? = null,
         /**
          * The cover as the always-on artwork controls resolved it, for a face that draws it
          * inside its own composition instead of relying on the host's full-screen ambient
@@ -667,8 +679,9 @@ data class NowPlayingFaceState(
     val showsPausedStatus: Boolean
         get() = artistIsStatus && !titleIsStatus && !playing && !idle
 
-    /** Where that row begins, as a part of the height, or 1 without one. */
-    val ambientRowTop: Float get() = if (ambientRow) miniButtonsTopFraction else 1f
+    /** Where the row at the foot of the always-on screen begins, the mini buttons or the playback
+     *  buttons, as a part of the height, or 1 without one. */
+    val ambientRowTop: Float get() = if (ambientRow) miniButtonsTopFraction else ambientTransportTop ?: 1f
 
     /**
      * The [FontFamily] to use for the track title. The explicit [titleFontKey] choice applies,

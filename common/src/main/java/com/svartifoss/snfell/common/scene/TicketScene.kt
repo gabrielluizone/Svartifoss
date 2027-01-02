@@ -187,6 +187,7 @@ internal object TicketScene : Scene() {
                     SceneMath.LEAST_TITLE)
         }
         canvas.restore()
+        pen.reaches(CENTER + 20f + 40f)
         now.clock?.let {
             pen.clock(it, CENTER, 66f, Lettering(SceneFont(now.clockFamily), 42f, 1f), now.ink(.9f))
         }

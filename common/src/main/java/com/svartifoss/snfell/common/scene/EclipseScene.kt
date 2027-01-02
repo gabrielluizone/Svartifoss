@@ -213,10 +213,10 @@ internal object EclipseScene : Scene() {
             canvas.restore()
         }
         now.clock?.let {
-            pen.text(it, CENTER, CENTER + 8f, Lettering(SceneFont(now.clockFamily, 300), 42f), now.ink(.9f))
+            pen.clock(it, CENTER, CENTER + 8f, Lettering(SceneFont(now.clockFamily, 300), 42f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, CENTER + 33f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.62f), 118f,
+            pen.line(now.title, CENTER, CENTER + 33f, Lettering(SceneFont(now.titleFamily), 13f), now.titleInk, 118f,
                     min = 12f)
         }
     }

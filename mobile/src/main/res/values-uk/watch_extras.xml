@@ -37,6 +37,7 @@
         <item>Увесь день</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
+        <item>@string/aod_shift_system</item>
         <item>М’який</item>
         <item>Звичайний</item>
         <item>Широкий</item>

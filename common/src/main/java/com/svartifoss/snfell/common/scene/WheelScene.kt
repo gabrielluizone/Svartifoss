@@ -7,6 +7,7 @@ import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Shader
 import com.svartifoss.snfell.common.AmbientGeometry
+import com.svartifoss.snfell.common.AodTransportRow
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.veil
@@ -148,6 +149,15 @@ internal object WheelScene : Scene() {
     /** The ring is a little smaller, which keeps it off the edge. */
     private const val OUTER_ALWAYS_ON = RADIUS - AmbientGeometry.EDGE_MARGIN_DP - .5f
 
+    /** The pieces at the left and the right, and a mark in the hub. */
+    override val alwaysOnButtons = ((INNER + OUTER_ALWAYS_ON) / 2f).let { middle ->
+        listOf(SceneButton(AodTransportRow.PREVIOUS, CENTER - middle, CENTER, 28f, 88f),
+                SceneButton(AodTransportRow.PLAY, CENTER, PLAY_Y, 40f, 26f),
+                SceneButton(AodTransportRow.NEXT, CENTER + middle, CENTER, 28f, 88f))
+    }
+
+    private const val PLAY_Y = CENTER + 53f
+
     override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) {
         val line = now.ink(.4f)
         pieces(OUTER_ALWAYS_ON) { pen.canvas.drawPath(it, pen.stroke(line, 1f)) }
@@ -162,8 +172,12 @@ internal object WheelScene : Scene() {
             pen.clock(it, CENTER, CENTER + 6f, Lettering(SceneFont(now.clockFamily), 42f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, CENTER + 30f, Lettering(SceneFont(now.titleFamily), 14.1f), now.ink(.65f),
+            pen.line(now.title, CENTER, CENTER + 30f, Lettering(SceneFont(now.titleFamily), 14.1f), now.titleInk,
                     118f, min = SceneMath.LEAST_TITLE)
+        }
+        if (now.showTransport && !now.isMessage) {
+            pen.playMark(CENTER, PLAY_Y, 9f, now.playing, now.ink(.6f))
+            pen.reaches(PLAY_Y + 9f)
         }
     }
 }

@@ -11,6 +11,7 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.unit.Dp
 import com.svartifoss.snfell.common.AmbientRoom
+import com.svartifoss.snfell.common.AodTransportRow
 import com.svartifoss.snfell.watch.view.TouchTargets
 
 /** A button that the always-on screen draws. */
@@ -22,6 +23,15 @@ internal sealed interface AmbientControl {
 
     /** A mini button, by its [com.svartifoss.snfell.common.ScreenButtons] slot. */
     data class Mini(val slotCode: Int) : AmbientControl
+
+    companion object {
+        /** The playback button at [index] of [AodTransportRow]. */
+        fun transport(index: Int): AmbientControl = when (index) {
+            AodTransportRow.PREVIOUS -> Previous
+            AodTransportRow.PLAY -> PlayPause
+            else -> Next
+        }
+    }
 }
 
 /** Where a button was drawn. */
@@ -79,7 +89,8 @@ internal fun Modifier.ambientControl(control: AmbientControl): Modifier {
  * the screen after its own black, or for a part of it, and then [screen] says how large that is.
  */
 internal fun Modifier.ambientRoom(state: NowPlayingFaceState, style: String, screen: Dp? = null): Modifier {
-    val place = AmbientRoom.of(style, state.ambientRowTop, state.textBlockPosition)
+    val place = AmbientRoom.of(style, state.ambientRowTop, state.textBlockPosition,
+            notes = !state.ambientClockNotes.isEmpty)
     if (place == AmbientRoom.WHOLE) return this
     return graphicsLayer {
         transformOrigin = TransformOrigin(.5f, 0f)

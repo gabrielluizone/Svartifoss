@@ -126,7 +126,7 @@ internal object OvertureScene : Scene() {
             pen.clock(it, CENTER, 90f, Lettering(SceneFont(now.clockFamily), 32f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 176f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.5f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 176f, Lettering(SceneFont(now.titleFamily), 13f), now.titleInk, 150f, min = 12f)
         }
     }
 }

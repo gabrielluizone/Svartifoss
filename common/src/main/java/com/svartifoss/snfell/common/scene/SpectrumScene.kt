@@ -215,10 +215,10 @@ internal object SpectrumScene : Scene() {
                     pen.stroke(now.ink(if (x + BAR / 2f <= end) .7f else .2f), 1f))
         }
         now.clock?.let {
-            pen.text(it, CENTER, 96f, Lettering(SceneFont(now.clockFamily, 400), 42f), now.ink(.9f))
+            pen.clock(it, CENTER, 96f, Lettering(SceneFont(now.clockFamily, 400), 42f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 170f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.62f), 148f,
+            pen.line(now.title, CENTER, 170f, Lettering(SceneFont(now.titleFamily), 13f), now.titleInk, 148f,
                     min = 12f)
         }
     }

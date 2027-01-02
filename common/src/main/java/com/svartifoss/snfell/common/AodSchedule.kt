@@ -53,13 +53,16 @@ enum class AodNightDim(val token: String, private val fromHour: Int, private val
 }
 
 /**
- * How far the always-on display moves its content to keep a static image from burning in.
+ * How far the always-on display moves its content to keep a static image from burning in, besides
+ * what the watch does by itself.
  *
- * Every ambient refresh shifts the whole screen by a few pixels. The distance used to be a constant;
- * a wider shift spreads the wear further at the price of the clock visibly hopping, a gentler one
- * the reverse, and which trade is right depends on the panel and on who is looking at it.
+ * Wear OS moves the whole picture a little on the panels that need it, and asks apps to leave that to
+ * it. So does [SYSTEM], which is what somebody has who never chose. The others move the screen by a
+ * few pixels more at every ambient refresh: a wider shift spreads the wear further at the price of
+ * the clock visibly hopping, and a distance that was chosen before [SYSTEM] existed is still the one.
  */
 enum class AodShift(val token: String, val maxPixels: Int) {
+    SYSTEM("system", 0),
     GENTLE("gentle", 3),
     STANDARD("standard", 5),
     WIDE("wide", 9),
@@ -67,7 +70,7 @@ enum class AodShift(val token: String, val maxPixels: Int) {
     WIDEST("widest", 18);
 
     companion object {
-        fun fromPref(value: String?): AodShift = entries.firstOrNull { it.token == value } ?: STANDARD
+        fun fromPref(value: String?): AodShift = entries.firstOrNull { it.token == value } ?: SYSTEM
     }
 }
 

@@ -128,14 +128,13 @@ internal object EightOhEightScene : Scene() {
         val canvas = pen.canvas
         canvas.drawCircle(CENTER, CONE_Y, EDGE, pen.stroke(now.ink(.12f), 1f))
         if (now.showProgress && !now.isMessage) {
-            canvas.drawArc(CENTER - RING, CONE_Y - RING, CENTER + RING, CONE_Y + RING, -90f,
-                    360f * now.heard.coerceIn(.01f, 1f), false, pen.stroke(now.ink(.55f), 1.6f, round = true))
+            pen.heardArc(CENTER, CONE_Y, RING, now.heard, now.ink(.55f), 1.6f)
         }
         now.clock?.let {
             pen.clock(it, CENTER, CONE_Y + 10f, Lettering(SceneFont(now.clockFamily), 26f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 180f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 180f, Lettering(SceneFont(now.titleFamily), 12f), now.titleInk, 150f, min = 12f)
         }
     }
 }
