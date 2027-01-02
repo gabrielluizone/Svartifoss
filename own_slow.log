@@ -1,0 +1,21 @@
+--------- beginning of main
+01-02 06:11:22.655 I/OpenGLRenderer( 4998): Davey! duration=1825ms; Flags=1, FrameTimelineVsyncId=11383, IntendedVsync=74946706994, Vsync=74946706994, InputEventId=0, HandleInputStart=74948189309, AnimationStart=74948189580, PerformTraversalsStart=74948192625, DrawStart=74958783816, FrameDeadline=74963373660, FrameInterval=74948186143, FrameStartTime=16666666, SyncQueued=74959800344, SyncStart=74960441210, IssueDrawCommandsStart=74962663849, SwapBuffers=76530623955, FrameCompleted=76772757334, DequeueBufferDuration=2595, QueueBufferDuration=181369, GpuCompleted=76772757334, SwapBuffersCompleted=76763423843, DisplayPresentTime=0, CommandSubmissionCompleted=76530623955, 
+01-02 06:11:22.657 I/Choreographer( 4998): Skipped 109 frames!  The application may be doing too much work on its main thread.
+01-02 06:11:22.895 I/OpenGLRenderer( 4998): Davey! duration=2051ms; Flags=0, FrameTimelineVsyncId=11398, IntendedVsync=74963373660, Vsync=76780040254, InputEventId=0, HandleInputStart=76794381306, AnimationStart=76794381637, PerformTraversalsStart=76794439284, DrawStart=76794504175, FrameDeadline=76796706920, FrameInterval=76787545076, FrameStartTime=16666666, SyncQueued=76794639318, SyncStart=76794662240, IssueDrawCommandsStart=76816321067, SwapBuffers=76885091519, FrameCompleted=77014431363, DequeueBufferDuration=2935, QueueBufferDuration=259715, GpuCompleted=77014431363, SwapBuffersCompleted=77001933097, DisplayPresentTime=0, CommandSubmissionCompleted=76885091519, 
+--------- beginning of system
+01-02 06:11:24.051 W/ActivityTaskManager(  549): callingPackage for (uid=2000, pid=5189) has no WPC
+01-02 06:11:24.215 I/ActivityTaskManager(  549): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity} with LAUNCH_MULTIPLE from uid 2000 (BAL_ALLOW_PERMISSION) result code=0
+01-02 06:11:32.882 I/ActivityTaskManager(  549): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-02 06:11:33.341 W/OpenGLRenderer( 5198): Unknown dataspace 0
+01-02 06:11:33.382 W/ActivityTaskManager(  549): Activity top resumed state loss timeout for ActivityRecord{9a293e u0 com.svartifoss.snfell/.view.mainactivity.MainActivity t8}
+01-02 06:11:33.383 W/ActivityTaskManager(  549): Activity pause timeout for ActivityRecord{9a293e u0 com.svartifoss.snfell/.view.mainactivity.MainActivity t8}
+01-02 06:11:33.399 I/Choreographer( 5198): Skipped 403 frames!  The application may be doing too much work on its main thread.
+01-02 06:11:34.161 I/Choreographer( 5198): Skipped 32 frames!  The application may be doing too much work on its main thread.
+01-02 06:11:34.222 W/ActivityTaskManager(  549): Launch timeout has expired, giving up wake lock!
+01-02 06:11:34.379 W/OpenGLRenderer( 5198): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 06:11:34.834 I/OpenGLRenderer( 5198): Davey! duration=1181ms; Flags=1, FrameTimelineVsyncId=16631, IntendedVsync=87746706482, Vsync=88280039794, InputEventId=0, HandleInputStart=88294876046, AnimationStart=88294879963, PerformTraversalsStart=88294882909, DrawStart=88726327092, FrameDeadline=87763373148, FrameInterval=88291328564, FrameStartTime=16666666, SyncQueued=88735488412, SyncStart=88742863093, IssueDrawCommandsStart=88783431735, SwapBuffers=88790790681, FrameCompleted=88935485693, DequeueBufferDuration=3426, QueueBufferDuration=333012, GpuCompleted=88935485693, SwapBuffersCompleted=88931410082, DisplayPresentTime=0, CommandSubmissionCompleted=88790790681, 
+01-02 06:11:34.882 I/ActivityTaskManager(  549): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity for user 0: +10s775ms
+01-02 06:11:35.015 I/Choreographer( 5198): Skipped 35 frames!  The application may be doing too much work on its main thread.
+01-02 06:11:50.806 I/Choreographer( 5198): Skipped 36 frames!  The application may be doing too much work on its main thread.
+01-02 06:11:57.136 I/Choreographer(  910): Skipped 31 frames!  The application may be doing too much work on its main thread.
+01-02 06:12:02.571 I/Choreographer( 5198): Skipped 34 frames!  The application may be doing too much work on its main thread.

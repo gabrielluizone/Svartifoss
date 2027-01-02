@@ -1,0 +1,84 @@
+/tmp/prefs.xml: 1 file pushed, 0 skipped. 0.2 MB/s (158 bytes in 0.001s)
+/sdcard/own_slow.mp4: 1 file pulled, 0 skipped. 31.7 MB/s (6027249 bytes in 0.181s)
+own_slow icon None
+total 8
+-rw-rw-rw- 1 u0_a192 u0_a192 158 2027-01-02 06:11 com.svartifoss.snfell_preferences.xml
+
+    <string name="wear_album_accent_source@studio">balanced</string>
+    <string name="wear_album_accent_source@material">vibrant</string>
+    <string name="wear_accent_floor_color_mode@chat">album</string>
+    <string name="wear_accent_floor_color_mode@classic">album</string>
+    <boolean name="wear_dynamic_accent@now_playing" value="true" />
+    <string name="wear_album_accent_source@immersive">vibrant</string>
+    <string name="wear_accent_floor_color_mode@now_playing">album</string>
+    <string name="wear_accent_floor_color_mode@note">album</string>
+    <string name="wear_accent_floor@eclipse">off</string>
+    <string name="wear_album_accent_source@metadata">balanced</string>
+    <string name="wear_accent_floor@matejdro">off</string>
+    <string name="wear_accent_floor_color_mode@material">album</string>
+    <string name="wear_accent_floor_color_mode@spectrum">album</string>
+    <string name="wear_accent_floor_color_mode@verse">album</string>
+    <string name="wear_accent_floor@metadata">off</string>
+    <string name="wear_accent_floor_custom_color@now_playing"></string>
+    <string name="wear_accent_floor@artist">off</string>
+    <string name="wear_accent_floor_color_mode@kitkat">album</string>
+    <string name="wear_accent_floor@carousel">off</string>
+    <string name="wear_accent_floor@note">radiant</string>
+    <string name="wear_accent_floor_custom_color@kitkat"></string>
+    <string name="wear_album_accent_source@split">balanced</string>
+    <string name="wear_accent_floor@classic">off</string>
+    <string name="wear_accent_floor@material">off</string>
+    <string name="wear_album_accent_source@aurora">balanced</string>
+    <string name="wear_accent_floor_color_mode@vinyl">album</string>
+    <string name="wear_album_accent_source@poster">vibrant</string>
+    <string name="wear_album_accent_source@vinyl">balanced</string>
+    <string name="wear_album_accent_source@expressive">balanced</string>
+    <string name="wear_album_accent_source@spectrum">balanced</string>
+    <string name="wear_accent_floor_color_mode@ribbon">album</string>
+    <string name="wear_accent_floor@frame">off</string>
+    <string name="wear_album_accent_source@halo">balanced</string>
+    <string name="wear_accent_floor@poster">bold</string>
+    <string name="wear_accent_floor_color_mode@artist">album</string>
+    <string name="wear_accent_floor@chat">bold</string>
+    <string name="wear_accent_floor@kitkat">off</string>
+    <string name="wear_accent_floor@spectrum">off</string>
+    <string name="wear_album_accent_source@now_playing">balanced</string>
+    <string name="wear_album_accent_source@verse">vibrant</string>
+    <string name="wear_accent_floor@depth">off</string>
+    <string name="wear_accent_floor_color_mode@metadata">album</string>
+    <string name="wear_accent_floor_color_mode@matejdro">album</string>
+    <string name="wear_accent_floor@aurora">off</string>
+    <string name="wear_accent_floor_color_mode@eclipse">album</string>
+    <string name="wear_accent_floor_color_mode@frame">album</string>
+    <string name="wear_accent_floor@expressive">off</string>
+    <string name="wear_accent_floor_color_mode@halo">album</string>
+    <string name="wear_album_accent_source@matejdro">vibrant</string>
+    <string name="wear_accent_floor@immersive">off</string>
+    <string name="wear_album_accent_source@kitkat">balanced</string>
+    <string name="wear_accent_floor_color_mode@depth">album</string>
+    <string name="wear_accent_floor_color_mode@expressive">album</string>
+    <string name="wear_album_accent_source@carousel">balanced</string>
+    <string name="wear_accent_floor_color_mode@studio">album</string>
+    <string name="wear_album_accent_source@chat">balanced</string>
+    <string name="wear_accent_floor@halo">off</string>
+    <string name="wear_accent_floor@ribbon">off</string>
+    <string name="wear_accent_floor_color_mode@immersive">album</string>
+    <string name="wear_album_accent_source@depth">balanced</string>
+    <string name="wear_accent_floor_color_mode@poster">album</string>
+    <string name="wear_accent_floor@now_playing">soft</string>
+    <string name="wear_accent_floor@vinyl">off</string>
+    <string name="wear_accent_floor_color_mode@aurora">album</string>
+    <string name="wear_album_accent_source@classic">balanced</string>
+    <boolean name="wear_dynamic_accent@kitkat" value="true" />
+    <string name="app_theme">system</string>
+    <string name="wear_album_accent_source@eclipse">balanced</string>
+    <string name="wear_album_accent_source@artist">balanced</string>
+    <string name="wear_accent_floor_custom_color@verse">#04FFB9</string>
+    <string name="wear_accent_floor@split">bold</string>
+    <string name="wear_album_accent_source@note">vibrant</string>
+    <boolean name="dynamic_accent_color" value="true" />
+    <string name="wear_accent_floor@studio">off</string>
+    <string name="wear_album_accent_source@ribbon">balanced</string>
+    <string name="wear_accent_floor@verse">standard</string>
+    <string name="wear_album_accent_source@frame">vibrant</string>
+
