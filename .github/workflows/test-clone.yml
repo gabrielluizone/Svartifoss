@@ -126,12 +126,8 @@ jobs:
             adb install -r "$(ls mobile/build/outputs/apk/github/cloneTest/*.apk | head -n 1)" > out/install.txt 2>&1 || true
             adb shell pm list packages com.svartifoss.snfell >> out/install.txt || true
             adb shell cmd notification allow_listener com.svartifoss.snfell.test/com.svartifoss.snfell.NotificationService || true
-            adb shell monkey -p com.svartifoss.snfell.test -c android.intent.category.LAUNCHER 1 >> out/install.txt 2>&1 || true
-            sleep 1
-            adb exec-out screencap -p > out/0-intro-1s.png || true
-            sleep 1
-            adb exec-out screencap -p > out/0-intro-2s.png || true
-            sleep 8
+            adb shell "screenrecord --time-limit 15 /sdcard/first-open.mp4 & sleep 1; monkey -p com.svartifoss.snfell.test -c android.intent.category.LAUNCHER 1; wait" >> out/install.txt 2>&1 || true
+            adb pull /sdcard/first-open.mp4 out/first-open.mp4 || true
             adb exec-out screencap -p > out/1-opened.png || true
             /tmp/tap.sh id welcome_start >> out/steps.txt 2>&1 || true
             sleep 4
