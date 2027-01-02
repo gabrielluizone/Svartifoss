@@ -1,0 +1,11 @@
+--------- beginning of system
+01-02 07:23:11.414 I/ActivityTaskManager(  558): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity} from uid 2000
+01-02 07:23:11.414 W/ActivityTaskManager(  558): Can't find TaskDisplayArea to determine support for multi window. Task id=14 attached=false
+01-02 07:23:12.507 I/ActivityTaskManager(  558): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10146
+--------- beginning of main
+01-02 07:23:12.621 W/OpenGLRenderer( 6885): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 07:23:12.848 W/ActivityTaskManager(  558): Tried to set launchTime (0) < mLastActivityLaunchTime (122303)
+01-02 07:23:13.592 I/ActivityTaskManager(  558): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity: +2s177ms
+01-02 07:23:14.197 I/OpenGLRenderer( 6885): Davey! duration=960ms; Flags=0, FrameTimelineVsyncId=5200, IntendedVsync=123945579970, Vsync=124378913286, InputEventId=0, HandleInputStart=124387031371, AnimationStart=124387034937, PerformTraversalsStart=124387305618, DrawStart=124387423602, FrameDeadline=123978913302, FrameInterval=124387020545, FrameStartTime=16666666, SyncQueued=124387928574, SyncStart=124392158568, IssueDrawCommandsStart=124392572209, SwapBuffers=124807296756, FrameCompleted=124910154482, DequeueBufferDuration=2941, QueueBufferDuration=9878080, GpuCompleted=124910096435, SwapBuffersCompleted=124910154482, DisplayPresentTime=0, 
+01-02 07:23:14.712 I/Choreographer( 6885): Skipped 32 frames!  The application may be doing too much work on its main thread.
+01-02 07:23:15.071 I/OpenGLRenderer( 6885): Davey! duration=771ms; Flags=0, FrameTimelineVsyncId=5282, IntendedVsync=124928924363, Vsync=125462257675, InputEventId=0, HandleInputStart=125476959545, AnimationStart=125476961449, PerformTraversalsStart=125477158940, DrawStart=125477695836, FrameDeadline=124962257695, FrameInterval=125476882922, FrameStartTime=16666666, SyncQueued=125478289842, SyncStart=125536411605, IssueDrawCommandsStart=125536476720, SwapBuffers=125639095803, FrameCompleted=125758940269, DequeueBufferDuration=2209, QueueBufferDuration=162327, GpuCompleted=125758940269, SwapBuffersCompleted=125703339824, DisplayPresentTime=0, 
