@@ -3878,7 +3878,7 @@ class WatchPreviewView @JvmOverloads constructor(
             controls = sampleBackdropBand(TextAreas.CONTROLS))
 
     /** The strip the top-centre clock sits on, matching the watch's `clockBand`. */
-    private fun clockBand(): BackdropBand? = sampleBackdropBand(0.35f, 0.65f, 0.02f, 0.15f)
+    private fun clockBand(): BackdropBand? = sampleBackdropBand(TextAreas.CLOCK)
 
     /**
      * [composedBackdrop] read over a band, mirroring the watch's `sampleBackdropBand` through the
@@ -13185,7 +13185,7 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             "custom" -> parseHexOrNull(clockCustomColor) ?: Color.WHITE
             "dynamic" -> clockBand()?.let(Legibility::inkOver) ?: Color.WHITE
-            else -> FixedInk.of(clockColorMode) ?: Color.WHITE
+            else -> FixedInk.of(clockColorMode) ?: TextAreas.clockWhite(face, ::clockBand)
         }
         val alpha = (clockOpacity.coerceIn(10, 100) / 100f * 255f).toInt()
         val chosen = ColorUtils.setAlphaComponent(base, alpha)

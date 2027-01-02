@@ -7116,14 +7116,15 @@ class MainActivity : WearCompanionWatchActivity(),
             // The album colour is the only one derived rather than chosen, so it is the only one
             // the contrast correction is allowed to move - the same rule the artist line follows.
             // "dynamic" already resolves legibility its own way (black or white by the artwork
-            // beneath), and correcting "custom"/"white" would override an explicit decision.
+            // beneath), and correcting a picked colour would override an explicit decision. White
+            // is what every clock starts with, so it gives way where the cover leaves none of it.
             "album" -> adaptedClockAlbumColor(
                     clockAlbumAccentColor.takeIf { it != 0 }
                             ?: currentAccentColor.takeIf { it != 0 }
                             ?: defaultSeekBarColor)
             "custom" -> parseHexColorOrNull(clockCustomColor) ?: Color.WHITE
             "dynamic" -> dynamicClockInk()
-            else -> FixedInk.of(clockColorMode) ?: Color.WHITE
+            else -> FixedInk.of(clockColorMode) ?: TextAreas.clockWhite(screenFace, ::clockBand)
         }
         val alpha = (clockOpacity.coerceIn(10, 100) / 100f * 255f).roundToInt()
         return ColorUtils.setAlphaComponent(base, alpha)
@@ -7138,7 +7139,7 @@ class MainActivity : WearCompanionWatchActivity(),
             clockBand()?.let(Legibility::inkOver) ?: Color.WHITE
 
     /** The strip the top-centre clock sits on. */
-    private fun clockBand(): BackdropBand? = sampleBackdropBand(0.35f, 0.65f, 0.02f, 0.15f)
+    private fun clockBand(): BackdropBand? = sampleBackdropBand(TextAreas.CLOCK)
 
     /**
      * What is behind a band of the player, measured on what the screen actually shows.
@@ -7622,7 +7623,8 @@ class MainActivity : WearCompanionWatchActivity(),
      *  colour into the face state for the Compose clock. Called on preference and artwork changes. */
     private fun applyClockAppearance() {
         val color = resolveClockColor()
-        binding.ambientClock.setTextColor(color)
+        // A new song calls this on the always-on screen too, where there is only black behind it.
+        if (!inAmbient) binding.ambientClock.setTextColor(color)
         val clockKey = WatchTypography.clockFontKey(wearClockFontKey, wearFontKey)
         binding.ambientClock.typeface = if (WatchTypography.isFlexFont(clockKey)) {
             // Flex carries wght/slnt as real axes, so it gets an instance rather than a synthesized
