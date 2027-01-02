@@ -229,7 +229,7 @@ class CoverInkTest {
             assertTrue("$level", Legibility.ratioToLuminance(Legibility.WHITE, under.typical.toDouble()) >= 6.5)
         }
         assertTrue("some of a white cover is left", last < 200)
-        for (face in listOf("poster", "split", "eight_bit")) assertEquals(face, 0, CoverInk.sceneVeil(face, plain(255)))
+        for (face in listOf("poster", "split")) assertEquals(face, 0, CoverInk.sceneVeil(face, plain(255)))
     }
 
     @Test

@@ -1,6 +1,5 @@
 package com.svartifoss.snfell.common.scene
 
-import com.svartifoss.snfell.common.TextCase
 import android.graphics.Bitmap
 import android.graphics.ColorMatrix
 import android.graphics.ColorMatrixColorFilter
@@ -9,6 +8,8 @@ import android.graphics.Matrix
 import android.graphics.Paint
 import android.graphics.Path
 import android.graphics.Shader
+import com.svartifoss.snfell.common.TextCase
+import com.svartifoss.snfell.common.TitleTextMode
 import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
@@ -55,6 +56,10 @@ internal object CutoutScene : Scene() {
             val top: Float, val bottom: Float, val room: Float, val baseline: Float, val ink: Ink
     ) {
         val covers: Float get() = ink.width * size * stretch * (bottom - top)
+
+        /** The same line where the whole title is only a [part] of what fills the glass. */
+        fun scaled(part: Float) = Row(text, font, size * part, stretch, CENTER + (top - CENTER) * part,
+                CENTER + (bottom - CENTER) * part, room * part, CENTER + (baseline - CENTER) * part, ink)
     }
 
     /** A title as it is broken and placed, with the shapes of its lines. */
@@ -87,12 +92,16 @@ internal object CutoutScene : Scene() {
     private fun lockupOf(title: String, pen: ScenePen, type: SceneType): Lockup =
             last?.takeIf { it.title == title && it.type == type } ?: run {
                 val fonts = FONTS.map(type::font)
-                val rows = arrange(type.said(title, TextCase.UPPERCASE)) { text, font -> pen.inkOf(text, fonts[font]) }
-                Lockup(title, type, rows, rows.map { shapeOf(it, pen, fonts) }).also { last = it }
+                val rows = arrange(type.said(title, TextCase.UPPERCASE), type.lines(MOST_LINES),
+                        cuts = !TitleTextMode.isShrink(type.mode)) { text, font ->
+                    pen.inkOf(text, fonts[font], type.trackingEm)
+                }.map { it.scaled(type.part()) }
+                Lockup(title, type, rows, rows.map { shapeOf(it, pen, fonts, type) }).also { last = it }
             }
 
-    private fun shapeOf(row: Row, pen: ScenePen, fonts: List<SceneFont>): Path =
-            pen.shapeOf(row.text, 0f, 0f, Lettering(fonts[row.font], row.size), Paint.Align.LEFT).apply {
+    private fun shapeOf(row: Row, pen: ScenePen, fonts: List<SceneFont>, type: SceneType): Path =
+            pen.shapeOf(row.text, 0f, 0f,
+                    Lettering(fonts[row.font], row.size, row.size * type.trackingEm), Paint.Align.LEFT).apply {
                 transform(Matrix().apply {
                     setTranslate(-(row.ink.left + row.ink.width / 2f) * row.size, 0f)
                     postScale(row.stretch, 1f)
@@ -104,11 +113,27 @@ internal object CutoutScene : Scene() {
      * Breaks [title] into the lines that cover the most of the glass. [ink] measures a text in one of
      * the [WIDTHS].
      */
-    internal fun arrange(title: String, ink: (text: String, width: Int) -> Ink): List<Row> {
+    internal fun arrange(
+            title: String, most: Int = MOST_LINES, cuts: Boolean = true, ink: (text: String, width: Int) -> Ink
+    ): List<Row> {
         val pieces = piecesOf(shortened(title))
         if (pieces.isEmpty()) return emptyList()
+        // Fewer lines than a long title needs cut it off, unless it is to become as narrow as it has to be.
+        if (most < MOST_LINES && cuts) {
+            val letters = TextFit.lettersOf(pieces.joinToString(""))
+            for (kept in letters.size downTo 2) {
+                val said = if (kept == letters.size) pieces else piecesOf(letters.take(kept).joinToString("").trimEnd() + "…")
+                broken(said, most, strict = true, ink)?.let { return it }
+            }
+        }
+        return broken(pieces, most.coerceAtMost(MOST_LINES), strict = false, ink)!!
+    }
+
+    private fun broken(
+            pieces: List<String>, most: Int, strict: Boolean, ink: (text: String, width: Int) -> Ink
+    ): List<Row>? {
         val known = HashMap<String, List<Ink>>()
-        val ways = waysToBreak(pieces).map { lines ->
+        val ways = waysToBreak(pieces, most).map { lines ->
             lines.map { line -> line to known.getOrPut(line) { WIDTHS.indices.map { ink(line, it) } } }
         }
         var best: List<Row>? = null
@@ -128,7 +153,7 @@ internal object CutoutScene : Scene() {
             }
         }
         // Letters no width of the font is right for. The least distorted ones are the best of them.
-        return best ?: ways.map { place(it, SQUEEZED, strict = false)!! }.maxBy { rows -> rows.minOf { it.stretch } }
+        return best ?: if (strict) null else ways.map { place(it, SQUEEZED, strict = false)!! }.maxBy { rows -> rows.minOf { it.stretch } }
     }
 
     private fun place(lines: List<Pair<String, List<Ink>>>, height: Float, strict: Boolean): List<Row>? {
@@ -159,10 +184,10 @@ internal object CutoutScene : Scene() {
     /** How far from its own shape a letter is that is pulled to [stretch] times its width. */
     private fun off(stretch: Float): Float = if (stretch < 1f) 1f / stretch else stretch
 
-    /** Every way to have [pieces] in one to [MOST_LINES] lines. */
-    private fun waysToBreak(pieces: List<String>): List<List<String>> {
+    /** Every way to have [pieces] in one to [most] lines. */
+    private fun waysToBreak(pieces: List<String>, most: Int): List<List<String>> {
         val gaps = pieces.size - 1
-        return (0 until (1 shl gaps)).filter { Integer.bitCount(it) < MOST_LINES }.map { breaks ->
+        return (0 until (1 shl gaps)).filter { Integer.bitCount(it) < most }.map { breaks ->
             val lines = ArrayList<String>()
             var line = ""
             pieces.forEachIndexed { index, piece ->
@@ -204,7 +229,7 @@ internal object CutoutScene : Scene() {
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Window(song, pen)
 
     private class Window(song: SceneSong, pen: ScenePen) : Prepared() {
-        private val lockup = lockupOf(song.title, pen, song.type.title)
+        private val lockup = lockupOf(if (song.showTitle) song.title else "", pen, song.type.title)
         private val top = (lockup.rows.firstOrNull()?.top ?: TOP) - GAP / 2f
         private val bottom = (lockup.rows.lastOrNull()?.bottom ?: BOTTOM)
         private val height = bottom + GAP / 2f - top
@@ -226,6 +251,7 @@ internal object CutoutScene : Scene() {
         private fun letters(song: SceneSong, pen: ScenePen, paused: Boolean): Bitmap =
                 pen.paint(song.scale, SIZE, height) {
                     canvas.translate(0f, -top)
+                    song.type.title.effects?.let { around(it, song.type.title.alpha) }
                     val paint = when {
                         song.titleInk != null -> fill(Legibility.on(song.titleInk, BLACK))
                         song.cover != null -> shade(song.cover.shader(0f, 0f, SIZE, SIZE))
@@ -241,6 +267,33 @@ internal object CutoutScene : Scene() {
                     lockup.shapes.forEach { canvas.drawPath(it, paint) }
                     paint.colorFilter = null
                 }
+
+        /**
+         * What was chosen to lie around the letters, which are cut out of the cover and not written:
+         * the plate of each line, the shadow and the outline, in the order every other text has them.
+         */
+        private fun ScenePen.around(effects: LetterEffects, alpha: Float) {
+            fun under(color: Int) = faded(color, (color ushr 24) / 255f * alpha)
+            if (effects.plate != 0) lockup.rows.forEach {
+                canvas.drawRect(CENTER - it.room / 2f, it.top - GAP / 2f, CENTER + it.room / 2f, it.bottom + GAP / 2f,
+                        fill(under(effects.plate)))
+            }
+            val width = max(LINE_OF_OUTLINE * effects.outlineWidth, effects.outlineLeast)
+            if (effects.shadow != 0) {
+                val shadow = soft(under(effects.shadow), effects.shadowBlur * 2f)
+                if (effects.outline != 0) {
+                    shadow.style = Paint.Style.FILL_AND_STROKE
+                    shadow.strokeWidth = width
+                }
+                canvas.translate(0f, effects.shadowDrop)
+                lockup.shapes.forEach { canvas.drawPath(it, shadow) }
+                canvas.translate(0f, -effects.shadowDrop)
+            }
+            if (effects.outline != 0) {
+                val line = stroke(under(effects.outline), width, round = true)
+                lockup.shapes.forEach { canvas.drawPath(it, line) }
+            }
+        }
     }
 
     /** The cover a fifth of the way to [color] and a little lighter, so that dark ones can be read. */
@@ -304,6 +357,9 @@ internal object CutoutScene : Scene() {
 
     /** How high capital letters are, in parts of their size. */
     private const val CAPITALS = .7f
+
+    /** The size an outline is measured by. Each line has its own, and one outline suits them all. */
+    private const val LINE_OF_OUTLINE = 40f
 
     /** How much is left of the letters that have not been read yet. */
     private const val UNREAD = .36f

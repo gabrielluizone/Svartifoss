@@ -32,6 +32,9 @@ internal object SwellScene : Scene() {
     private const val POINTS = 78
     private const val FIRST = -2f
 
+    /** The most lines of a title may take of the glass. */
+    private const val ROOM = 150f
+
     /** The room the shadow of the words needs around them. */
     private const val SHADOW = 8f
 
@@ -114,7 +117,8 @@ internal object SwellScene : Scene() {
         private val heading = song.type.title.lettering(TITLE, most = 1.2f)
         private val under = song.type.artist.lettering(ARTIST, most = 1.2f)
         private val title = if (!song.showTitle || song.title.isBlank()) TextFit.Fitted(heading.size, emptyList())
-                else TextFit.fit(song.type.title.said(song.title), heading.size, 19f, 3, leading = 1f,
+                else TextFit.fit(song.type.title.said(song.title), heading.size,
+                        song.type.title.least(19f, heading.size), song.type.title.lines(3), height = ROOM, leading = 1f,
                         width = { text, size -> pen.widthOf(text, heading.sized(size)) }) { line, size ->
                     2f * halfWidth(CENTER - 10f + (line - .5f) * size, 24f)
                 }

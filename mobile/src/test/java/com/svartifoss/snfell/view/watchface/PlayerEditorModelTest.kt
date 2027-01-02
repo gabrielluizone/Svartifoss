@@ -1,7 +1,6 @@
 package com.svartifoss.snfell.view.watchface
 
 import com.svartifoss.snfell.common.CoverCut
-import com.svartifoss.snfell.common.scene.SceneLine
 import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
@@ -629,7 +628,7 @@ class PlayerEditorModelTest {
                     PlayerEditorModel.appliesToFace(PlayerControl.SOURCE_ICON, face))
             assertEquals(
                     "track time on $face",
-                    FaceElements.drawsTrackTime(face) && !FaceElements.isFixed(face, SceneLine.Part.TIME),
+                    FaceElements.drawsTrackTime(face),
                     PlayerEditorModel.appliesToFace(PlayerControl.TRACK_TIME_MODE, face))
         }
         assertFalse(PlayerEditorModel.appliesToFace(PlayerControl.SOURCE_ICON, "note"))

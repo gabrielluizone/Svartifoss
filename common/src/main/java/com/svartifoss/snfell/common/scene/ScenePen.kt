@@ -25,8 +25,12 @@ import kotlin.math.cos
 import kotlin.math.sin
 
 /** The letters of a line: the family, the size in dp and the space added between them, in dp too. */
-class Lettering(val font: SceneFont, val size: Float, val tracking: Float = 0f) {
-    fun sized(size: Float) = Lettering(font, size, tracking)
+class Lettering(
+        val font: SceneFont, val size: Float, val tracking: Float = 0f,
+        /** What was chosen to lie around them. */
+        val effects: LetterEffects? = null
+) {
+    fun sized(size: Float) = Lettering(font, size, tracking, effects)
 
     // What it was last asked about. A frame writes the same words as the one before.
     private var last: Pair<String, Typeface>? = null
@@ -215,8 +219,8 @@ class ScenePen(val fonts: SceneFonts) {
     }
 
     /** What the letters of [text] cover in [font]. */
-    internal fun inkOf(text: String, font: SceneFont): Ink {
-        prepare(text, Lettering(font, MEASURED))
+    internal fun inkOf(text: String, font: SceneFont, trackingEm: Float = 0f): Ink {
+        prepare(text, Lettering(font, MEASURED, trackingEm * MEASURED))
         letters.textAlign = Paint.Align.LEFT
         val covered = Rect().also { letters.getTextBounds(text, 0, text.length, it) }
         return Ink(covered.left / MEASURED, covered.width() / MEASURED, -covered.top / MEASURED, covered.bottom / MEASURED)
@@ -231,15 +235,17 @@ class ScenePen(val fonts: SceneFonts) {
             align: Paint.Align = Paint.Align.CENTER, of: String = text
     ) {
         prepare(of, lettering)
-        letters.color = color
         letters.textAlign = align
         // The added space sits on both sides of a letter, so a line set from its edge starts late.
         val edge = lettering.tracking / 2f
-        canvas.drawText(text, when (align) {
+        val from = when (align) {
             Paint.Align.LEFT -> x - edge
             Paint.Align.RIGHT -> x + edge
             else -> x
-        }, y, letters)
+        }
+        // A letter of a longer text has no plate of its own: who writes them one by one lays it.
+        lettering.effects?.takeIf { it.plate != 0 && of === text }?.let { plate(text, from, y, it.plate) }
+        withEffects(lettering, color) { canvas.drawText(text, from, y, letters) }
         val end = y + lettering.size * BELOW_BASELINE
         textEnd = maxOf(textEnd, if (turn == 0f) end else {
             // One end of a line that lies askew is lower than its middle.
@@ -247,6 +253,51 @@ class ScenePen(val fonts: SceneFonts) {
             val angle = Math.toRadians(turn.toDouble()).toFloat()
             turnY + (end - turnY) * cos(angle) + half * abs(sin(angle))
         })
+    }
+
+    /**
+     * Writes in [color] with whatever was chosen for [lettering] under it: first the outline, with the
+     * shadow falling from it, and then the letters, as the other layouts' text has them.
+     */
+    private inline fun withEffects(lettering: Lettering, color: Int, write: () -> Unit) {
+        val effects = lettering.effects
+        if (effects == null) {
+            letters.color = color
+            write()
+            return
+        }
+        if (effects.shadow != 0) letters.setShadowLayer(
+                maxOf(effects.shadowBlur, LEAST_BLUR), 0f, effects.shadowDrop, under(effects.shadow, color))
+        if (effects.outline != 0) {
+            val filling = letters.shader
+            letters.shader = null
+            letters.style = Paint.Style.STROKE
+            letters.strokeWidth = maxOf(lettering.size * effects.outlineWidth, effects.outlineLeast)
+            letters.strokeJoin = Paint.Join.ROUND
+            letters.color = under(effects.outline, color)
+            write()
+            letters.style = Paint.Style.FILL
+            letters.shader = filling
+            if (effects.shadow != 0) letters.clearShadowLayer()
+        }
+        letters.color = color
+        write()
+        if (effects.shadow != 0) letters.clearShadowLayer()
+    }
+
+    /** [color] as strong as the letters in [ink] over it are. */
+    private fun under(color: Int, ink: Int): Int = faded(color, (color ushr 24) / 255f * (ink ushr 24) / 255f)
+
+    /** The plate behind a line: as wide as its words and as high as its font. [letters] are ready. */
+    private fun plate(text: String, x: Float, y: Float, color: Int) {
+        val width = letters.measureText(text)
+        val left = when (letters.textAlign) {
+            Paint.Align.LEFT -> x
+            Paint.Align.RIGHT -> x - width
+            else -> x - width / 2f
+        }
+        val reach = letters.fontMetrics
+        canvas.drawRect(left, y + reach.top, left + width, y + reach.bottom, fill(color))
     }
 
     /** What [draw] draws is turned by [degrees] around [x], [y], and [textEnd] knows of it. */
@@ -337,9 +388,8 @@ class ScenePen(val fonts: SceneFonts) {
 
     fun textAlong(text: String, path: Path, from: Float, lettering: Lettering, color: Int) {
         prepare(text, lettering)
-        letters.color = color
         letters.textAlign = Paint.Align.LEFT
-        canvas.drawTextOnPath(text, path, from, 0f, letters)
+        withEffects(lettering, color) { canvas.drawTextOnPath(text, path, from, 0f, letters) }
         path.computeBounds(box, false)
         textEnd = maxOf(textEnd, box.bottom + lettering.size * BELOW_BASELINE)
     }
@@ -485,6 +535,9 @@ class ScenePen(val fonts: SceneFonts) {
 
         /** How far a line stays away from the digits of [clock]. */
         private const val CLOCK_CLEARANCE = 3f
+
+        /** A shadow without any blur would be none at all to the platform. */
+        private const val LEAST_BLUR = .1f
 
         /** The size letters are measured at. Their edges come in whole numbers. */
         private const val MEASURED = 200f

@@ -49,7 +49,7 @@ internal object TicketScene : Scene() {
 
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Ticket(song, pen)
 
-    private class Ticket(song: SceneSong, pen: ScenePen) : Prepared() {
+    private class Ticket(private val song: SceneSong, pen: ScenePen) : Prepared() {
         private val shape = paper()
         private val stub = Path().apply {
             op(shape, Path().apply { addRect(TEAR, TOP - 1f, -LEFT + 1f, 1f - TOP, Path.Direction.CW) },
@@ -135,6 +135,11 @@ internal object TicketScene : Scene() {
 
         private fun fitted(title: String, pen: ScenePen): TextFit.Fitted {
             val width = { text: String, size: Float -> pen.widthOf(text, heading.sized(size)) }
+            val type = song.type.title
+            val lines = type.lines(0)
+            if (lines == 1) return TextFit.fit(title, heading.size, type.least(17f, heading.size), 1, width = width) { _, _ -> ROOM }
+            if (lines > 2) return TextFit.fit(title, minOf(31f, heading.size), 13f, lines, height = 52f, leading = .86f,
+                    width = width) { _, _ -> ROOM }
             return if (width(title, ONE_LINE) <= ROOM) TextFit.fit(title, heading.size, minOf(ONE_LINE, heading.size), 1, width = width) { _, _ -> ROOM }
                     else TextFit.fit(title, minOf(31f, heading.size), 17f, 2, width = width) { _, _ -> ROOM }
         }

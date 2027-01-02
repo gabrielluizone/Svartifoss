@@ -1,7 +1,6 @@
 package com.svartifoss.snfell.view.watchface
 
 import com.svartifoss.snfell.common.CoverCut
-import com.svartifoss.snfell.common.scene.SceneLine
 import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.AlbumArtSource
@@ -128,8 +127,8 @@ internal object WatchSearchTargetResolver {
         fun redirect(targetSection: String, targetKey: String) =
                 Target(targetSection, targetKey, redirected = true)
 
-        // Text that is a piece of the drawing takes no font, size or effect there, so the page does
-        // not offer them - see FaceElements.isPictured.
+        // Text that is a piece of the drawing may have no room for more lines or for space between its
+        // letters, and the page does not offer those - see FaceElements.linesCanBeChosen.
         val drawn = TypographyEditorModel.specFor(key)
         if (drawn != null && TypographyEditorModel.isPictured(drawn.target, face) &&
                 !TypographyEditorModel.appliesToFace(drawn.target, drawn.control, face)) {
@@ -143,8 +142,7 @@ internal object WatchSearchTargetResolver {
         }
         // Before the switch check below: on a face with no mark at all the switch is not offered
         // either, so pointing at it would point at nothing - see FaceElements.
-        if (key == "wear_track_time_mode" && FaceElements.isFixed(face, SceneLine.Part.TIME) ||
-                key == "wear_track_time_count" && !FaceElements.countsTrackTime(face)) {
+        if (key == "wear_track_time_count" && !FaceElements.countsTrackTime(face)) {
             return redirect(WatchFacePrefsFragment.SECTION_STYLE, "wear_screen_face")
         }
         if (key in sourceIconRows && !FaceElements.drawsSourceIcon(face) ||

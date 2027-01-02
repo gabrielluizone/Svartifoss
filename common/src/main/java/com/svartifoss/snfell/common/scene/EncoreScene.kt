@@ -62,14 +62,15 @@ internal object EncoreScene : Scene() {
         val ink = pen.inkOf(text, face)
         val above = maxOf(CAPITALS, ink.above - .02f)
         val below = maxOf(0f, ink.below - .06f)
-        val size = min(largest, ROOM / (above + below))
-        return Line(text, Lettering(face, size, -.3f * size / LARGEST + type.trackingEm * size),
+        // The letters are as high as a band lets them be, and a smaller size leaves room in it.
+        val size = min(largest, ROOM / (above + below)) * type.part()
+        return Line(text, Lettering(face, size, -.3f * size / LARGEST + type.trackingEm * size, type.effects),
                 (above - below) / 2f * size)
     }
 
     private class Bill(song: SceneSong, pen: ScenePen) : Prepared() {
         private val type = song.type.title
-        private val title = type.said(song.title, TextCase.UPPERCASE)
+        private val title = if (song.showTitle) type.said(song.title, TextCase.UPPERCASE) else ""
         private val solidInk = song.titleInk?.let { Legibility.on(it, BLACK) } ?: song.colors.m[80]
         private val ink = type.ink(solidInk)
         private val covered = type.ink(Legibility.on(DARK, solidInk))

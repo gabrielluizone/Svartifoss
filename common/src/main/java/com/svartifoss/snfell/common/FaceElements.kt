@@ -63,19 +63,22 @@ object FaceElements {
 
     /**
      * Whether [face] draws [part] as a piece of its picture: letters filled with the cover, lying on
-     * an arc or printed on paper. Of the settings of such a text only its colour and its switch reach
-     * the drawing, so the phone offers no others.
+     * an arc or printed on paper. Every setting of a text reaches it there too, but for the two that
+     * [lettersMove] and [linesCanBeChosen] are about.
      */
     fun isPictured(face: String?, part: SceneLine.Part): Boolean =
             SceneFaces.of(face)?.pictured?.contains(part) == true
 
-    /** Whether the drawing of [face] says how large [part] is, so that no size is offered for it. */
-    fun isFilled(face: String?, part: SceneLine.Part): Boolean =
-            SceneFaces.of(face)?.filled?.contains(part) == true
+    /** Whether space can be added between the letters of [part]: not on a board with a flap for each. */
+    fun lettersMove(face: String?, part: SceneLine.Part): Boolean =
+            SceneFaces.of(face)?.placed?.contains(part) != true
 
-    /** Whether [face] is made of [part], which cannot be switched off then. */
-    fun isFixed(face: String?, part: SceneLine.Part): Boolean =
-            SceneFaces.of(face)?.fixed?.contains(part) == true
+    /**
+     * Whether it can be chosen what a [part] that does not fit does on [face]. A text that is drawn
+     * along an arc or a band has one line there, which becomes smaller and is then cut.
+     */
+    fun linesCanBeChosen(face: String?, part: SceneLine.Part): Boolean =
+            !isPictured(face, part) || SceneFaces.of(face)?.lined?.contains(part) == true
 
     /** Faces whose awake composition draws the playing app's mark. */
     val SOURCE_ICON_FACES: Set<String> = ThemeAppearance.ALLOWED_BASE_FACES - WITHOUT_SOURCE_ICON

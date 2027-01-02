@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.common.scene
 
+import com.svartifoss.snfell.common.WatchTypography
 import java.io.ByteArrayInputStream
 import java.io.EOFException
 import java.io.InputStream
@@ -48,9 +49,11 @@ class FontFacts private constructor(
 
     /**
      * The axis values for a weight, a width in percent and an optical size, each kept to what the
-     * font has. Null for a font without axes.
+     * font has, with the grade and the roundness of [moved] axes. Null for a font without axes.
      */
-    fun settings(weight: Int, width: Float, opticalSize: Float?): String? {
+    fun settings(
+            weight: Int, width: Float, opticalSize: Float?, moved: WatchTypography.FlexAxes? = null
+    ): String? {
         if (axes.isEmpty()) return null
         fun value(axis: String, wanted: Float?): String? {
             val limits = axes[axis] ?: return null
@@ -58,7 +61,8 @@ class FontFacts private constructor(
             return "'$axis' ${if (number % 1f == 0f) number.toInt().toString() else number.toString()}"
         }
         return listOfNotNull(
-                value("wght", weight.toFloat()), value("wdth", width), value("opsz", opticalSize))
+                value("wght", weight.toFloat()), value("wdth", width), value("opsz", opticalSize),
+                moved?.let { value("GRAD", it.grade) }, moved?.let { value("ROND", it.roundness) })
                 .joinToString(", ").ifEmpty { null }
     }
 

@@ -5,6 +5,7 @@ import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.TextBackdropSpec
 import com.svartifoss.snfell.common.TextShadowSpec
+import com.svartifoss.snfell.common.TitleTextMode
 import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.common.scene.SceneLine
 
@@ -153,15 +154,10 @@ internal object TypographyEditorModel {
     /** Whether [control] of [target] has anything to act on in [face]'s composition. */
     fun appliesToFace(target: TypographyTarget, control: TypographyControl, face: String): Boolean = when {
         control in GLOBAL -> true
-        isPictured(target, face) -> when (control) {
-            TypographyControl.VISIBILITY -> !isFixed(target, face)
-            TypographyControl.ELEMENT_FONT, TypographyControl.WEIGHT, TypographyControl.ITALIC,
-            TypographyControl.OPACITY, TypographyControl.CASE -> true
-            TypographyControl.SIZE, TypographyControl.TRACKING ->
-                partOf(target)?.let { FaceElements.isFilled(face, it) } != true
-            // Outline, shadow, backdrop, line breaks and the Flex axes are not part of a drawing.
-            else -> false
-        }
+        control == TypographyControl.TRACKING ->
+            partOf(target)?.let { FaceElements.lettersMove(face, it) } != false
+        control == TypographyControl.TEXT_BEHAVIOR ->
+            partOf(target)?.let { FaceElements.linesCanBeChosen(face, it) } != false
         else -> !(face == "note" && target == TypographyTarget.ARTIST &&
                 control in NOTE_ARTIST_FROM_TITLE)
     }
@@ -170,9 +166,12 @@ internal object TypographyEditorModel {
     fun isPictured(target: TypographyTarget, face: String): Boolean =
             partOf(target)?.let { FaceElements.isPictured(face, it) } == true
 
-    /** Whether there is nothing to set about [target] on [face], not even whether it is shown. */
-    fun isFixed(target: TypographyTarget, face: String): Boolean =
-            partOf(target)?.let { FaceElements.isPictured(face, it) && FaceElements.isFixed(face, it) } == true
+    /**
+     * What somebody can choose from for a text of [face] that does not fit. One that is a piece of a
+     * picture does not scroll.
+     */
+    fun behaviorsOn(face: String, target: TypographyTarget, all: List<String>): List<String> =
+            if (isPictured(target, face)) all - TitleTextMode.MARQUEE else all
 
     private fun partOf(target: TypographyTarget): SceneLine.Part? = when (target) {
         TypographyTarget.TITLE -> SceneLine.Part.TITLE

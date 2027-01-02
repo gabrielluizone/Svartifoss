@@ -1,7 +1,6 @@
 package com.svartifoss.snfell.view.watchface
 
 import com.svartifoss.snfell.common.CoverCut
-import com.svartifoss.snfell.common.scene.SceneLine
 import androidx.annotation.StringRes
 import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
 import com.svartifoss.snfell.R
@@ -584,9 +583,7 @@ internal object PlayerEditorModel {
         // Two elements a handful of faces have no place for - see FaceElements. Offered there they
         // moved nothing, which a theme author cannot tell from a broken setting.
         PlayerControl.SOURCE_ICON -> FaceElements.drawsSourceIcon(face)
-        // The digits of a layout that is made of its time are always there.
-        PlayerControl.TRACK_TIME_MODE ->
-            FaceElements.drawsTrackTime(face) && !FaceElements.isFixed(face, SceneLine.Part.TIME)
+        PlayerControl.TRACK_TIME_MODE -> FaceElements.drawsTrackTime(face)
         // Every face with a readout writes it the way chosen there - see FaceElements.countsTrackTime.
         PlayerControl.TRACK_TIME_COUNT -> FaceElements.countsTrackTime(face)
         else -> true

@@ -120,6 +120,7 @@ import com.svartifoss.snfell.common.glass.GlassStyle
 import com.svartifoss.snfell.common.glass.GlassTint
 import com.svartifoss.snfell.common.glass.addOutline
 import com.svartifoss.snfell.common.scene.AppSceneFonts
+import com.svartifoss.snfell.common.scene.LetterEffects
 import com.svartifoss.snfell.common.scene.SceneBlock
 import com.svartifoss.snfell.common.scene.SceneButtons
 import com.svartifoss.snfell.common.scene.SceneFace
@@ -14492,7 +14493,7 @@ class WatchPreviewView @JvmOverloads constructor(
         positionMs = if (timed) livePositionMs.coerceAtLeast(0) else samplePositionMs
         durationMs = if (timed) liveDurationMs else sampleSong.durationMs
         playing = isPlayingShown()
-        showTitle = showTrackTitle || SceneLine.Part.TITLE in scene.fixed
+        showTitle = showTrackTitle
         showArtist = showTrackArtist
         showTime = scene.drawsTime && trackTimeVisible()
         timeCount = this@WatchPreviewView.timeCount
@@ -14589,14 +14590,24 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     /** What is chosen for the texts, for a scene that draws some of them by itself. */
-    private fun sceneTypes() = SceneTypes(
-            countdownArtistPosition = countdownArtistPosition,
-            countdownTitlePosition = countdownTitlePosition,
-            title = SceneType.of(WatchTypography.titleFontKey(wearTitleFontKey, wearFontKey), titleTypographySpec),
-            artist = SceneType.of(WatchTypography.artistFontKey(wearArtistFontKey, wearFontKey), artistTypographySpec),
-            time = SceneType.of(WatchTypography.trackTimeFontKey(wearTrackTimeFontKey) ?: wearFontKey,
-                    trackTimeTypographySpec),
-            clock = SceneType.of(WatchTypography.clockFontKey(wearClockFontKey, wearFontKey), clockTypographySpec))
+    private fun sceneTypes(): SceneTypes {
+        fun axesOf(key: String?, own: WatchTypography.FlexAxes) =
+                if (key == WatchTypography.FLEX_FONT_KEY) own else flexAxesSpec
+        val accent = albumAccent().takeIf { it != 0 }
+        return SceneTypes(
+                countdownArtistPosition = countdownArtistPosition,
+                countdownTitlePosition = countdownTitlePosition,
+                title = SceneType.of(WatchTypography.titleFontKey(wearTitleFontKey, wearFontKey), titleTypographySpec,
+                        axesOf(wearTitleFontKey, titleFlexAxesSpec),
+                        LetterEffects.of(titleShadowSpec, titleOutlineSpec, titleBackdropSpec, accent), titleTextMode),
+                artist = SceneType.of(WatchTypography.artistFontKey(wearArtistFontKey, wearFontKey),
+                        artistTypographySpec, axesOf(wearArtistFontKey, artistFlexAxesSpec),
+                        LetterEffects.of(artistShadowSpec, artistOutlineSpec, artistBackdropSpec, accent), artistTextMode),
+                time = SceneType.of(WatchTypography.trackTimeFontKey(wearTrackTimeFontKey) ?: wearFontKey,
+                        trackTimeTypographySpec, axesOf(wearTrackTimeFontKey, trackTimeFlexAxesSpec)),
+                clock = SceneType.of(WatchTypography.clockFontKey(wearClockFontKey, wearFontKey), clockTypographySpec,
+                        axesOf(wearClockFontKey, clockFlexAxesSpec)))
+    }
 
     /** Play and the pill for previous and next, where a scene has them. */
     private fun drawSceneButtons(

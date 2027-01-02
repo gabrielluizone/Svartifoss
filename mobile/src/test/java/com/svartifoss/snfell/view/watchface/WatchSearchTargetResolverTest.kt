@@ -593,10 +593,15 @@ class WatchSearchTargetResolverTest {
     }
 
     @Test
-    fun `a font setting of text that is part of a picture leads to the layout`() {
-        assertRedirect(resolve(WatchFacePrefsFragment.SECTION_TYPOGRAPHY, "wear_title_shadow_style",
+    fun `what a text that is part of a picture has no room for leads to the layout`() {
+        assertRedirect(resolve(WatchFacePrefsFragment.SECTION_TYPOGRAPHY, "wear_title_text_mode",
                 strings = mapOf("wear_screen_face" to "side_a")),
                 WatchFacePrefsFragment.SECTION_STYLE, "wear_screen_face")
+        assertRedirect(resolve(WatchFacePrefsFragment.SECTION_TYPOGRAPHY, "wear_title_font_tracking",
+                strings = mapOf("wear_screen_face" to "departures")),
+                WatchFacePrefsFragment.SECTION_STYLE, "wear_screen_face")
+        assertFalse(resolve(WatchFacePrefsFragment.SECTION_TYPOGRAPHY, "wear_title_shadow_style",
+                strings = mapOf("wear_screen_face" to "side_a")).redirected)
         assertFalse(resolve(WatchFacePrefsFragment.SECTION_TYPOGRAPHY, "wear_title_font_weight",
                 strings = mapOf("wear_screen_face" to "side_a")).redirected)
         assertFalse(resolve(WatchFacePrefsFragment.SECTION_TYPOGRAPHY, "wear_title_font_weight",

@@ -152,6 +152,12 @@ internal object CountdownScene : Scene() {
                 pen.text(below, CENTER, lower, digits, dark)
                 return
             }
+            if (now.showTime) digits(pen, now)
+            if (now.showTitle) title.draw(pen, titleInk)
+            if (now.showArtist) artist.draw(pen, artistInk)
+        }
+
+        private fun digits(pen: ScenePen, now: SceneMoment) {
             if (now.countdownDrain && now.progress != null) {
                 val cover = if (now.flow < .5f) still else filled
                 write(pen, cover, .27f * time.alpha)
@@ -162,8 +168,6 @@ internal object CountdownScene : Scene() {
             } else {
                 write(pen, if (now.countdownDrain && now.flow < .5f) still else filled, time.alpha)
             }
-            if (now.showTitle) title.draw(pen, titleInk)
-            if (now.showArtist) artist.draw(pen, artistInk)
         }
 
         private fun write(pen: ScenePen, cover: Shader, alpha: Float) {

@@ -2,6 +2,7 @@ package com.svartifoss.snfell.common.scene
 
 import android.graphics.Bitmap
 import android.graphics.RectF
+import com.svartifoss.snfell.common.TextCase
 import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
@@ -27,6 +28,9 @@ internal object ZineScene : Scene() {
 
     /** The families of the cut-out letters, all in the watch app. */
     val CUTTINGS = arrayOf("archivo_black", "anton", "courier_prime", "dm_serif_display")
+
+    /** The one of them that the font picker shows for the title. */
+    private const val FAMILY = "courier_prime"
 
     /** The ink on the paper, and on whatever background is behind the page when the paper is off. */
     fun inkOn(ground: Boolean): Int = if (ground) 0xFF1A1A1A.toInt() else 0xFFF1ECE2.toInt()
@@ -115,7 +119,13 @@ internal object ZineScene : Scene() {
         if (!song.showTitle || song.title.isBlank()) return null
         val random = SongRandom(SongRandom.seedOf(song.title, song.artist) + 1)
         val room = 2f * SceneMath.halfWidth(TITLE_Y - 6f, 24f)
-        val letters = song.title.uppercase()
+        val type = song.type.title
+        // Cut from headlines, which are in capitals, until another case is chosen.
+        val letters = if (type.case == null || type.case == TextCase.NORMAL) song.title.uppercase() else type.said(song.title)
+        val between = type.trackingEm
+        val plate = type.effects?.plate?.takeIf { it != 0 }
+        // Its own family is the first of four it is cut from. Another one is used for all of it.
+        val chosen = type.family?.takeIf { it != FAMILY }
         val scraps = intArrayOf(0xFF111111.toInt(), 0xFFFAFAFA.toInt(), song.colors.m[60], mix(0xFFF1DF9C.toInt(), song.colors.t[90], .2f),
                 song.colors.s[70])
         fun widthAt(size: Float, count: Int): Float {
@@ -123,16 +133,16 @@ internal object ZineScene : Scene() {
             var index = 0
             var seen = 0
             while (index < letters.length && seen < count) {
-                width += if (letters[index] == ' ') size * .45f else size * .72f + 3f
+                width += if (letters[index] == ' ') size * .45f else size * (.72f + between) + 3f
                 index++
                 seen++
             }
             return width
         }
-        var size = 15f
+        var size = 15f * type.part(least = .6f, most = 1.2f)
         while (size > 9f && widthAt(size, letters.length) > room) size -= .5f
         var count = letters.length
-        while (count > 3 && widthAt(size, count) + size * .72f + 3f > room && widthAt(size, letters.length) > room) count--
+        while (count > 3 && widthAt(size, count) + size * (.72f + between) + 3f > room && widthAt(size, letters.length) > room) count--
         val cut = count < letters.length
         val shown = if (cut) letters.substring(0, count).trimEnd() + "…" else letters
         val total = widthAt(size, shown.length)
@@ -152,13 +162,16 @@ internal object ZineScene : Scene() {
                 canvas.save()
                 canvas.translate(x + wide / 2f, 18f - size * .35f + lift)
                 canvas.rotate(turn)
-                canvas.drawRect(-wide / 2f, -size * .62f, wide / 2f, size * .54f, fill(scrap))
-                val color = ink?.let { Legibility.on(it, scrap) } ?: Legibility.ink(scrap)
+                canvas.drawRect(-wide / 2f, -size * .62f, wide / 2f, size * .54f, fill(plate ?: scrap))
+                val under = plate?.let { it or BLACK } ?: scrap
+                val color = ink?.let { Legibility.on(it, under) } ?: Legibility.ink(under)
+                val cutting = if (chosen != null) type.font(SceneFont(chosen))
+                        else SceneFont(family, weight = if (family == FAMILY) maxOf(700, type.weight ?: 0)
+                                else type.weight ?: 400, italic = type.italic)
                 text(letter.toString(), 0f, size * .36f,
-                        Lettering(SceneFont(family, weight = if (family == "courier_prime") 700 else 400), size),
-                        song.type.title.ink(color))
+                        Lettering(cutting, size, effects = type.effects?.copy(plate = 0)), type.ink(color))
                 canvas.restore()
-                x += wide + 1f
+                x += wide + 1f + between * size
             }
         }
     }

@@ -187,8 +187,7 @@ object CoverInk {
      * the drawing keeps its colours. A cover that is dark enough gets nothing.
      */
     fun sceneVeil(face: String, ground: GroundPicture): Int {
-        // One that covers the whole glass hides the cover anyway.
-        if (SceneFaces.of(face)?.coversGlass != false) return 0
+        if (SceneFaces.of(face) == null) return 0
         val veils = (0..SCENE_VEIL_STEPS).map { (it * 255f / 20f).roundToInt() shl 24 }
         return veils.firstOrNull { GroundVeil.under(it, ground.reading).typical <= SCENE_GROUND } ?: veils.last()
     }

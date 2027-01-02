@@ -49,10 +49,12 @@ internal object EightBitScene : Scene() {
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Level(song, pen)
 
     private class Level(song: SceneSong, pen: ScenePen) : Prepared() {
-        private val picture = pen.paint(song.scale) { level(song) }
+        private val ground = pen.paint(song.scale) { level(song) }
+        private val picture = pen.paint(song.scale) { boxes(song) }
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
+            if (now.ground) pen.picture(ground)
             pen.picture(picture)
             val left = lifeOf(now)
             for (life in 0 until livesOf(left)) {
@@ -64,7 +66,7 @@ internal object EightBitScene : Scene() {
                 }))
             }
             // It waits for a button, as it always did.
-            if (!now.playing || !now.decorated || (now.seconds * 2f).toInt() % 2 == 0) {
+            if (now.details && (!now.playing || !now.decorated || (now.seconds * 2f).toInt() % 2 == 0)) {
                 for (row in 0 until 3) {
                     val half = 4f - row * 1.4f
                     canvas.drawRect(ARROW - half, 165.5f + row * 2f, ARROW + half, 167.5f + row * 2f, pen.fill(WHITE))
@@ -92,6 +94,7 @@ internal object EightBitScene : Scene() {
     /** How many pieces of the bar are there. The last one goes with the song. */
     internal fun livesOf(left: Float): Int = kotlin.math.ceil(left * LIVES - .001f).toInt().coerceIn(0, LIVES)
 
+    /** The cover as the level it takes place in, which is the ground of this layout. */
     private fun ScenePen.level(song: SceneSong) {
         val cover = song.cover ?: SceneCover(paint(1f, DOTS.toFloat(), DOTS.toFloat()) {
             canvas.drawRect(0f, 0f, DOTS.toFloat(), DOTS.toFloat(), shade(LinearGradient(0f, 0f, 0f, DOTS.toFloat(),
@@ -105,7 +108,10 @@ internal object EightBitScene : Scene() {
         canvas.drawRect(0f, 0f, SIZE, 62f, shade(LinearGradient(0f, 0f, 0f, 62f,
                 faded(BLACK, .82f), faded(BLACK, 0f), Shader.TileMode.CLAMP)))
         canvas.drawRect(0f, 186f, SIZE, SIZE, fill(faded(BLACK, .55f)))
+    }
 
+    /** The life bar, the dialogue box and the name on it. */
+    private fun ScenePen.boxes(song: SceneSong) {
         text("HP", 51.2f, 43.6f, LETTERS, BLACK)
         text("HP", 50f, 42.4f, LETTERS, song.colors.m[80])
         canvas.drawRect(LIFE - 1.5f, LIFE_TOP - 1.5f, LIFE + LIFE_WIDTH + 1.5f, LIFE_TOP + 9.5f, fill(WHITE))

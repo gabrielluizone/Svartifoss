@@ -668,7 +668,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             settingKey(typographyTarget, TypographyControl.CASE)?.let(::openPreferenceDialog)
         }
         root.findViewById<MaterialButton>(R.id.typography_behavior_button).setOnClickListener {
-            openPreferenceDialog(MiscPreferences.WEAR_TITLE_TEXT_MODE.key)
+            settingKey(typographyTarget, TypographyControl.TEXT_BEHAVIOR)?.let(::openPreferenceDialog)
         }
         root.findViewById<MaterialButton>(R.id.typography_shadow_button).setOnClickListener {
             settingKey(typographyTarget, TypographyControl.SHADOW)?.let(::openPreferenceDialog)
@@ -759,8 +759,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         if (!typographyTargetDrawn(typographyTarget, face)) {
             typographyTarget = TypographyTarget.entries.first { typographyTargetDrawn(it, face) }
         }
-        val pictured = TypographyEditorModel.isPictured(typographyTarget, face)
-        root.findViewById<View>(R.id.typography_pictured_hint).isVisible = pictured
 
         val targetGroup = root.findViewById<MaterialButtonToggleGroup>(R.id.typography_target_group)
         if (targetGroup.checkedButtonId != buttonIdFor(typographyTarget)) {
@@ -802,7 +800,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
         val elementFlexButton = root.findViewById<MaterialButton>(
                 R.id.typography_element_flex_button)
-        elementFlexButton.isVisible = !pictured && isExplicitElementFlexFont(typographyTarget)
+        elementFlexButton.isVisible = isExplicitElementFlexFont(typographyTarget)
         if (elementFlexButton.isVisible) {
             val label = getString(R.string.category_wf_typography_flex)
             elementFlexButton.text = label
@@ -885,14 +883,13 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
 
         val behaviorButton = root.findViewById<MaterialButton>(R.id.typography_behavior_button)
-        behaviorButton.isVisible = typographyTarget == TypographyTarget.TITLE && !pictured
-        if (behaviorButton.isVisible) {
-            val value = readStringPreference(
-                    MiscPreferences.WEAR_TITLE_TEXT_MODE.key,
-                    MiscPreferences.WEAR_TITLE_TEXT_MODE.defaultValue)
-            behaviorButton.text = choiceLabel(MiscPreferences.WEAR_TITLE_TEXT_MODE.key, value)
-            behaviorButton.contentDescription = buildPreferenceDescription(
-                    MiscPreferences.WEAR_TITLE_TEXT_MODE.key, behaviorButton.text)
+        val behaviorKey = settingKey(typographyTarget, TypographyControl.TEXT_BEHAVIOR)
+        behaviorButton.isVisible = behaviorKey != null
+        behaviorKey?.let { key ->
+            val value = readStringPreference(key, choiceDefault(key))
+            val offered = offerTextBehaviors(key)
+            behaviorButton.text = choiceLabel(key, if (value in offered) value else offered.first())
+            behaviorButton.contentDescription = buildPreferenceDescription(key, behaviorButton.text)
         }
 
         val shadowButton = root.findViewById<MaterialButton>(R.id.typography_shadow_button)
@@ -1555,6 +1552,22 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private fun choiceDefault(key: String): String =
             (TypographyEditorModel.specFor(key)?.value as? TypographyValueSpec.Choice)
                     ?.defaultValue ?: ""
+
+    /** Puts into the picker of [key] what the text of this layout can do, see [TypographyEditorModel.behaviorsOn]. */
+    private fun offerTextBehaviors(key: String): List<String> {
+        val isTitle = key == MiscPreferences.WEAR_TITLE_TEXT_MODE.key
+        val entries = resources.getStringArray(
+                if (isTitle) R.array.wear_title_text_mode_entries else R.array.wear_artist_text_mode_entries)
+        val values = resources.getStringArray(
+                if (isTitle) R.array.wear_title_text_mode_values else R.array.wear_artist_text_mode_values)
+        val offered = TypographyEditorModel.behaviorsOn(
+                readStringPreference("wear_screen_face", "classic"), typographyTarget, values.toList())
+        findPreference<ListPreference>(key)?.let { preference ->
+            preference.entries = offered.map { entries[values.indexOf(it)] }.toTypedArray()
+            preference.entryValues = offered.toTypedArray()
+        }
+        return offered
+    }
 
     private fun choiceLabel(key: String, value: String): CharSequence {
         val preference = findPreference<ListPreference>(key) ?: return value

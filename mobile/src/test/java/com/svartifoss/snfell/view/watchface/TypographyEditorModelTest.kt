@@ -2,6 +2,8 @@ package com.svartifoss.snfell.view.watchface
 
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
+import com.svartifoss.snfell.common.scene.SceneFaces
+import com.svartifoss.snfell.common.scene.SceneLine
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -308,27 +310,32 @@ class TypographyEditorModelTest {
         }
     }
 
-    /** Letters a layout draws as a part of its picture have a font and a size of their own. */
+    /** Letters a layout draws as a part of its picture are text like any other to somebody who sets them. */
     @Test
-    fun `text that is part of a picture takes a font and no effects`() {
-        for (target in listOf(TypographyTarget.TITLE, TypographyTarget.ARTIST)) {
-            for (control in listOf(TypographyControl.ELEMENT_FONT, TypographyControl.WEIGHT,
-                    TypographyControl.SIZE, TypographyControl.CASE, TypographyControl.VISIBILITY)) {
-                assertTrue("$target $control", TypographyEditorModel.appliesToFace(target, control, "side_a"))
+    fun `text that is part of a picture takes everything a text takes`() {
+        val about = mapOf(TypographyTarget.TITLE to SceneLine.Part.TITLE, TypographyTarget.ARTIST to SceneLine.Part.ARTIST,
+                TypographyTarget.TRACK_TIME to SceneLine.Part.TIME, TypographyTarget.CLOCK to SceneLine.Part.CLOCK)
+        for (face in SceneFaces.ALL) for ((target, part) in about) {
+            for (spec in TypographyEditorModel.specsFor(target)) {
+                val closed = spec.control == TypographyControl.TRACKING && part in face.placed ||
+                        spec.control == TypographyControl.TEXT_BEHAVIOR && part in face.pictured && part !in face.lined
+                assertEquals("${face.key} ${spec.key}", !closed,
+                        TypographyEditorModel.appliesToFace(target, spec.control, face.key))
             }
-            assertFalse(TypographyEditorModel.appliesToFace(target, TypographyControl.SHADOW, "side_a"))
-            assertTrue(TypographyEditorModel.appliesToFace(target, TypographyControl.SHADOW, "transit"))
         }
-        // The drawing says how large the title is, which also cannot be switched off.
-        assertFalse(TypographyEditorModel.appliesToFace(TypographyTarget.TITLE, TypographyControl.SIZE, "cutout"))
-        assertFalse(TypographyEditorModel.appliesToFace(TypographyTarget.TITLE, TypographyControl.VISIBILITY, "cutout"))
-        assertTrue(TypographyEditorModel.appliesToFace(TypographyTarget.TITLE, TypographyControl.ELEMENT_FONT, "cutout"))
-        assertTrue("the digits of Countdown take the settings of the track time",
-                TypographyEditorModel.appliesToFace(TypographyTarget.TRACK_TIME, TypographyControl.ELEMENT_FONT, "countdown"))
-        assertTrue("the clock of Side A is ordinary text",
-                TypographyEditorModel.appliesToFace(TypographyTarget.CLOCK, TypographyControl.SIZE, "side_a"))
-        assertTrue("the font of everything else is on the same page",
-                TypographyEditorModel.appliesToFace(TypographyTarget.TITLE, TypographyControl.FONT, "side_a"))
+        // The two reasons there are: a flap for each letter, and one line along an arc.
+        assertFalse(TypographyEditorModel.appliesToFace(TypographyTarget.TITLE, TypographyControl.TRACKING, "departures"))
+        assertFalse(TypographyEditorModel.appliesToFace(TypographyTarget.TITLE, TypographyControl.TEXT_BEHAVIOR, "side_a"))
+        assertTrue(TypographyEditorModel.appliesToFace(TypographyTarget.TITLE, TypographyControl.VISIBILITY, "cutout"))
+    }
+
+    @Test
+    fun `a title that is a picture does not scroll`() {
+        val all = listOf("smart", "marquee", "wrap", "static")
+        assertEquals(listOf("smart", "wrap", "static"),
+                TypographyEditorModel.behaviorsOn("ticket", TypographyTarget.TITLE, all))
+        assertEquals(all, TypographyEditorModel.behaviorsOn("transit", TypographyTarget.TITLE, all))
+        assertEquals(all, TypographyEditorModel.behaviorsOn("classic", TypographyTarget.ARTIST, all))
     }
 
     private fun typographyRowsFromXml(): Map<String, String> {

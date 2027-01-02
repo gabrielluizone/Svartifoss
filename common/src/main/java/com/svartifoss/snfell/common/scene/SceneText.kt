@@ -30,7 +30,7 @@ internal class Ink(val left: Float, val width: Float, val above: Float, val belo
  */
 internal class ArcText(
         pen: ScenePen, text: String, lettering: Lettering,
-        radius: Float,
+        private val radius: Float,
         /** Where the middle of the text is, in degrees from three o'clock. */
         private val middle: Float,
         /** How many degrees it may take. */
@@ -54,7 +54,21 @@ internal class ArcText(
     private val sweep = width / radius * DEGREES
 
     fun draw(pen: ScenePen, color: Int) {
-        if (written.isNotEmpty()) pen.textAlong(written, path, from, fitting, color)
+        if (written.isEmpty()) return
+        plate(pen)
+        pen.textAlong(written, path, from, fitting, color)
+    }
+
+    /** The plate that was chosen for the text, bent like the line it lies under. */
+    private fun plate(pen: ScenePen) {
+        val color = fitting.effects?.plate ?: return
+        if (color == 0) return
+        // The middle of the letters is a little above the line they stand on, which is further out
+        // where their heads point away from the middle of the screen.
+        val at = radius + fitting.size * if (clockwise) .33f else -.33f
+        val wide = sweep + fitting.size * .5f / radius * DEGREES
+        pen.canvas.drawArc(CENTER - at, CENTER - at, CENTER + at, CENTER + at, middle - wide / 2f, wide, false,
+                pen.stroke(color, fitting.size * 1.25f))
     }
 
     /**
@@ -71,7 +85,9 @@ internal class ArcText(
         private val turn = Matrix()
 
         fun draw(pen: ScenePen, share: Float) {
-            if (written.isNotEmpty()) pen.textAlong(written, path, from, fitting, at(share))
+            if (written.isEmpty()) return
+            plate(pen)
+            pen.textAlong(written, path, from, fitting, at(share))
         }
 
         private fun at(share: Float): Shader {
@@ -102,10 +118,11 @@ internal class ArcText(
             var fitting = lettering
             while (fitting.size > min && pen.widthOf(text, fitting) > room) {
                 val size = maxOf(fitting.size - .5f, min)
-                fitting = Lettering(lettering.font, size, lettering.tracking * (size / lettering.size).pow(1.8f))
+                fitting = Lettering(lettering.font, size, lettering.tracking * (size / lettering.size).pow(1.8f),
+                        lettering.effects)
             }
             return if (pen.widthOf(text, fitting) <= room) fitting
-                    else Lettering(lettering.font, fitting.size, minOf(fitting.tracking, .4f))
+                    else Lettering(lettering.font, fitting.size, minOf(fitting.tracking, .4f), lettering.effects)
         }
     }
 }

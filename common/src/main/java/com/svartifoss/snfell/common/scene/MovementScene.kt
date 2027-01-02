@@ -27,6 +27,9 @@ internal object MovementScene : Scene() {
 
     /** The small dials are at 9 and 3 o'clock, and the cover is where the third one would be. */
     private const val SMALL = 23f
+
+    /** Half of the height their picture has: they, and their rims. */
+    private const val SMALL_ROOM = SMALL + 1f
     private const val SECONDS_X = CENTER - 56f
     private const val MINUTES_X = CENTER + 56f
     private const val COVER = 27f
@@ -41,17 +44,27 @@ internal object MovementScene : Scene() {
 
     private class Movement(song: SceneSong, pen: ScenePen) : Prepared() {
         private val window = song.coverShape?.let { CoverWindow(it, CENTER, COVER_Y, COVER) }
+        private val metal = metal(song, pen)
+        private val smallDials = pen.paint(song.scale, height = 2f * SMALL_ROOM) {
+            canvas.translate(0f, SMALL_ROOM - CENTER)
+            smallDial(this, SECONDS_X, marks = 12, large = 3)
+            smallDial(this, MINUTES_X, marks = 10, large = 1)
+        }
         private val dial = dial(song, pen, window)
         private val hours = Hand(pen, song.scale, length = 54f, half = 3.4f, tail = 9f)
         private val minutes = Hand(pen, song.scale, length = 83f, half = 2.7f, tail = 10f)
         private val song = SongHand(pen, song.scale, song.colors.m[60])
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
+            if (now.ground) pen.picture(metal)
             pen.picture(dial)
             window?.night(pen.canvas, now.moonHeard)
-            val seconds = if (now.isMessage) 0f else now.positionMs / 1000f
-            smallHand(pen, SECONDS_X, seconds % 60f / 60f)
-            smallHand(pen, MINUTES_X, seconds / 600f % 1f)
+            if (now.details) {
+                pen.picture(smallDials, 0f, CENTER - SMALL_ROOM, SIZE, 2f * SMALL_ROOM)
+                val seconds = if (now.isMessage) 0f else now.positionMs / 1000f
+                smallHand(pen, SECONDS_X, seconds % 60f / 60f)
+                smallHand(pen, MINUTES_X, seconds / 600f % 1f)
+            }
             if (!now.isMessage) pen.pausedMark(CENTER, COVER_Y, COVER, shown = 1f - now.flow)
         }
 
@@ -146,8 +159,8 @@ internal object MovementScene : Scene() {
     private const val SOFT = 5f
     private const val PIN = 0xFF111111.toInt()
 
-    /** Everything on the dial that never moves, the cover included. */
-    private fun dial(song: SceneSong, pen: ScenePen, window: CoverWindow?): Bitmap = pen.paint(song.scale) {
+    /** The metal of the dial, which is its ground: without it the marks lie on the chosen background. */
+    private fun metal(song: SceneSong, pen: ScenePen): Bitmap = pen.paint(song.scale) {
         val bright = mix(BLACK, song.colors.m[30], .78f)
         val dark = mix(BLACK, song.colors.m[20], .42f)
         canvas.drawCircle(CENTER, CENTER, RADIUS, shade(brushed(CENTER, CENTER, bright, dark, 28.6f - 90f)))
@@ -155,6 +168,10 @@ internal object MovementScene : Scene() {
         canvas.drawCircle(CENTER, CENTER, RADIUS, shade(RadialGradient(CENTER, CENTER, RADIUS + 1f,
                 intArrayOf(faded(BLACK, 0f), faded(BLACK, .16f), faded(BLACK, .72f)),
                 floatArrayOf(.267f, .795f, 1f), Shader.TileMode.CLAMP)))
+    }
+
+    /** What lies on the metal and never moves, the cover included. */
+    private fun dial(song: SceneSong, pen: ScenePen, window: CoverWindow?): Bitmap = pen.paint(song.scale) {
         for (minute in 0 until 60) {
             val five = minute % 5 == 0
             mark(this, minute / 60f, CENTER, CENTER, 109f, if (five) 103.5f else 105.5f,
@@ -173,8 +190,6 @@ internal object MovementScene : Scene() {
             }
             canvas.restore()
         }
-        smallDial(this, SECONDS_X, marks = 12, large = 3)
-        smallDial(this, MINUTES_X, marks = 10, large = 1)
 
         val box = window?.box ?: RectF(CENTER - COVER, COVER_Y - COVER, CENTER + COVER, COVER_Y + COVER)
         val cover = song.cover?.shader(box.left, box.top, box.width(), box.height())
