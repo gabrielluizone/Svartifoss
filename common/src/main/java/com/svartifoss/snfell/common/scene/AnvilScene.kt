@@ -145,7 +145,7 @@ internal object AnvilScene : Scene() {
             SceneLine(SceneLine.Part.ARTIST, y = 181f, size = 11f, color = mix(emberOf(now.colors), 0xFFC9CED3.toInt(), .45f),
                     width = SceneMath.lineWidth(181f, 11f, 16f), top = 170f),
             SceneLine(SceneLine.Part.TIME, now.time(drawnUp = false), y = 196f, size = 10f,
-                    color = faded(0xFFE8ECEF.toInt(), .5f), width = SceneMath.lineWidth(196f, 10f, 16f), top = 186f))
+                    color = faded(0xFFE8ECEF.toInt(), .64f), width = SceneMath.lineWidth(196f, 10f, 16f), top = 186f))
 
     override fun speed(now: SceneMoment): Float = when {
         !now.playing || now.isMessage -> 0f

@@ -61,7 +61,8 @@ internal object CalcadaoScene : Scene() {
                 val drift = if (now.details) driftAt(now.seconds * pace) else 0f
                 pen.picture(waves, -drift, 0f, SIZE + PERIOD, SIZE)
                 canvas.drawPath(plate, pen.shade(plateShade))
-                canvas.drawRoundRect(pill, 8.5f, 8.5f, pen.fill(faded(0xFF0E1214.toInt(), .78f)))
+                // The plate is the clock's, and a bare one is a stain on the pavement.
+                if (now.clock != null) canvas.drawRoundRect(pill, 8.5f, 8.5f, pen.fill(faded(0xFF0E1214.toInt(), .78f)))
             }
             if (now.details) canvas.drawPath(ring, pen.fill(faded(BLACK, .35f)))
             canvas.drawPath(ring, pen.fill(0xFFF8F4EA.toInt()))

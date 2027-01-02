@@ -163,6 +163,7 @@
 
 - **The preview looks the same on every phone.** Without a paired watch, or enlarged to the whole screen, the texts of the preview were measured by the phone's screen, so lines broke in other places and moved away from the ring.
 - **Drawn layouts on every watch size.** On some screens, 384 and 432 pixels among them, Choir closed the watch app, and other drawn layouts could do the same or stay empty. A rounding step put the cover a hair past its own edge.
+- **Calçadão without its clock is clean.** Turning the clock off left its dark plate on the pavement. The track time of Overture, Anvil, Porteira and Saddle is also a little stronger.
 - **The title reads on a white cover.** On Classic and Matejdro, a very pale cover with no shading left the white title, track time and “Playback stopped” with almost nothing behind them to read against. They turn black there, in the phone's preview too, and go back to white with the next cover.
 - **Tips no longer cover the song.** The tips and short messages on the watch rest lower, the longest one is shorter, and on Classic and Matejdro the song shrinks a little to make room while one is shown.
 - **Small words in the quick panel are easier to read.** Neon, Terminal, Rail and the album outline wrote their labels in a color that was only strong enough for the icon.

@@ -148,7 +148,7 @@ internal object PorteiraScene : Scene() {
             SceneLine(SceneLine.Part.ARTIST, y = 188f, size = 11f, color = mix(sunsetOf(now.colors), 0xFFF1D9B8.toInt(), .5f),
                     width = SceneMath.lineWidth(188f, 11f, 18f), top = 177f),
             SceneLine(SceneLine.Part.TIME, now.time(drawnUp = false), y = 203f, size = 10f,
-                    color = faded(0xFFFFF4E2.toInt(), .55f), width = SceneMath.lineWidth(203f, 10f, 16f), top = 192f))
+                    color = faded(0xFFFFF4E2.toInt(), .62f), width = SceneMath.lineWidth(203f, 10f, 16f), top = 192f))
 
     override fun speed(now: SceneMoment): Float = when {
         !now.playing || now.isMessage -> 0f

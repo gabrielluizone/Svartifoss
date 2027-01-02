@@ -109,7 +109,7 @@ internal object OvertureScene : Scene() {
                 SceneLine(SceneLine.Part.ARTIST, y = 192f, size = 10.5f, color = mix(ink, now.colors.m[40], .3f),
                         width = SceneMath.lineWidth(192f, 10.5f, 16f), top = 181f),
                 SceneLine(SceneLine.Part.TIME, now.time(drawnUp = false), y = 207f, size = 10f,
-                        color = faded(ink, .55f), width = SceneMath.lineWidth(207f, 10f, 8f), top = 196f))
+                        color = faded(ink, .8f), width = SceneMath.lineWidth(207f, 10f, 8f), top = 196f))
     }
 
     override fun speed(now: SceneMoment): Float =

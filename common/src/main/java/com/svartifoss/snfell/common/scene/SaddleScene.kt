@@ -98,7 +98,7 @@ internal object SaddleScene : Scene() {
             SceneLine(SceneLine.Part.ARTIST, y = 189f, size = 11.5f, color = mix(now.colors.m[80], 0xFFD9B77A.toInt(), .6f),
                     width = SceneMath.lineWidth(189f, 11.5f, 16f), top = 176f),
             SceneLine(SceneLine.Part.TIME, now.time(drawnUp = false), y = 203f, size = 10f,
-                    color = faded(0xFFE9D4A6.toInt(), .55f), width = SceneMath.lineWidth(203f, 10f, 14f), top = 192f))
+                    color = faded(0xFFE9D4A6.toInt(), .62f), width = SceneMath.lineWidth(203f, 10f, 14f), top = 192f))
 
     override fun speed(now: SceneMoment): Float =
             if (!now.playing || now.isMessage) 0f else now.pace(2f * PI.toFloat() * SEAM)
