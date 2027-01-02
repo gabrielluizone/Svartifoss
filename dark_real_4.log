@@ -1,0 +1,6 @@
+--------- beginning of system
+01-02 06:10:43.867 I/ActivityTaskManager(  672): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 xflg=0x4 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[15,816][117,969]} with LAUNCH_MULTIPLE from uid 10182 (sr=140406550) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+--------- beginning of main
+01-02 06:10:47.944 I/Choreographer( 6534): Skipped 142 frames!  The application may be doing too much work on its main thread.
+01-02 06:10:48.192 I/ActivityTaskManager(  672): START u0 {flg=0x10000 xflg=0x4 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} with LAUNCH_MULTIPLE from uid 10216 (rr=256829570) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-02 06:10:49.294 I/ActivityTaskManager(  672): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity for user 0: +5s417ms

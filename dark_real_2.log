@@ -1,0 +1,7 @@
+--------- beginning of system
+01-02 06:09:47.111 I/ActivityTaskManager(  672): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 xflg=0x4 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[15,816][117,969]} with LAUNCH_MULTIPLE from uid 10182 (sr=140406550) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+--------- beginning of main
+01-02 06:09:51.497 I/Choreographer( 5205): Skipped 97 frames!  The application may be doing too much work on its main thread.
+01-02 06:09:51.789 I/ActivityTaskManager(  672): START u0 {flg=0x10000 xflg=0x4 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} with LAUNCH_MULTIPLE from uid 10216 (rr=173897361) (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-02 06:09:52.260 W/ActivityTaskManager(  672): Activity top resumed state loss timeout for ActivityRecord{173897361 u0 com.svartifoss.snfell/.LauncherIconOriginal t9}
+01-02 06:09:53.201 I/ActivityTaskManager(  672): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity for user 0: +6s97ms
