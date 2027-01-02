@@ -146,7 +146,6 @@ internal object ZineScene : Scene() {
         val cut = count < letters.length
         val shown = if (cut) letters.substring(0, count).trimEnd() + "…" else letters
         val total = widthAt(size, shown.length)
-        val ink = song.titleInk
         return pen.paint(song.scale, SIZE, 30f) {
             var x = CENTER - total / 2f
             for (letter in shown) {
@@ -164,7 +163,7 @@ internal object ZineScene : Scene() {
                 canvas.rotate(turn)
                 canvas.drawRect(-wide / 2f, -size * .62f, wide / 2f, size * .54f, fill(plate ?: scrap))
                 val under = plate?.let { it or BLACK } ?: scrap
-                val color = ink?.let { Legibility.on(it, under) } ?: Legibility.ink(under)
+                val color = song.titleOn(under) ?: Legibility.ink(under)
                 val cutting = if (chosen != null) type.font(SceneFont(chosen))
                         else SceneFont(family, weight = if (family == FAMILY) maxOf(700, type.weight ?: 0)
                                 else type.weight ?: 400, italic = type.italic)

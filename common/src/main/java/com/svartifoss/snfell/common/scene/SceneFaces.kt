@@ -111,7 +111,8 @@ class SceneFace internal constructor(
     fun song(
             title: String, artist: String, cover: SceneCover?, colors: SceneColors, scale: Float,
             titleInk: Int?, artistInk: Int?, showTitle: Boolean, showArtist: Boolean,
-            type: SceneTypes = SceneTypes(), fontRevision: Int = 0, coverShape: CoverShape? = null
+            type: SceneTypes = SceneTypes(), fontRevision: Int = 0, coverShape: CoverShape? = null,
+            titleHeld: Boolean = true, artistHeld: Boolean = true
     ): SceneSong {
         val drawsTitle = SceneLine.Part.TITLE in pictured
         val drawsArtist = SceneLine.Part.ARTIST in pictured
@@ -119,7 +120,7 @@ class SceneFace internal constructor(
                 titleInk.takeIf { drawsTitle }, artistInk.takeIf { drawsArtist },
                 showTitle || !drawsTitle, showArtist || !drawsArtist,
                 type.copy(title = ofPicture(type.title, drawsTitle), artist = ofPicture(type.artist, drawsArtist)),
-                fontRevision, coverShape.takeIf { hasCoverWindow })
+                fontRevision, coverShape.takeIf { hasCoverWindow }, titleHeld || !drawsTitle, artistHeld || !drawsArtist)
     }
 
     /** What lies around the letters of a text is a part of the pictures only where the text [isDrawn]. */

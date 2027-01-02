@@ -14778,7 +14778,8 @@ class WatchPreviewView @JvmOverloads constructor(
         val song = face.song(now.title, now.artist, cover, now.colors, ScenePreview.scaleOf(screen),
                 titleInk = resolvedTitleColor(), artistInk = if (artistColorChosen()) artistTextColor() else null,
                 showTitle = now.showTitle, showArtist = now.showArtist, type = sceneTypes(),
-                fontRevision = UserFontStore.revision, coverShape = windowShape(key))
+                fontRevision = UserFontStore.revision, coverShape = windowShape(key),
+                titleHeld = titleHeld, artistHeld = artistHeld)
         val left = geometry.cx - geometry.radius
         val top = geometry.cy - geometry.radius
         now.deal = scenes.deal

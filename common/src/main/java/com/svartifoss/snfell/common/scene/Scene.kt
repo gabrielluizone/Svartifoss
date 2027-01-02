@@ -122,8 +122,17 @@ data class SceneSong(
         /** Raised when a font arrives that was not on the device, to draw the pictures again. */
         val fontRevision: Int = 0,
         /** The chosen shape of the window a scene shows the cover in, or null for its own. */
-        val coverShape: CoverShape? = null
-)
+        val coverShape: CoverShape? = null,
+        /** Whether the two colours follow what they are written on, or stay as they were chosen. */
+        val titleHeld: Boolean = true,
+        val artistHeld: Boolean = true
+) {
+    /** The colour chosen for the title on [ground], or null for the one of the drawing. */
+    fun titleOn(ground: Int): Int? = titleInk?.let { if (titleHeld) Legibility.on(it, ground) else it }
+
+    /** The same for the artist. */
+    fun artistOn(ground: Int): Int? = artistInk?.let { if (artistHeld) Legibility.on(it, ground) else it }
+}
 
 /** One of previous, play and next, by its place in `AodTransportRow`, [width] by [height] around [x], [y]. */
 class SceneButton(val index: Int, val x: Float, val y: Float, val width: Float, val height: Float)
