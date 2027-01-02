@@ -70,6 +70,7 @@ import androidx.compose.ui.unit.sp
 import com.svartifoss.snfell.common.CenterTouchSize
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.FaceGeometry
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.TextBlockPosition
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.TransportColors
@@ -276,6 +277,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     iconScale = themeTokens.iconScale,
                     iconOverride = state.leftActionIcon.takeIf { state.skipGlyph(false) == null },
                     iconOverrideTintable = state.leftActionIconTintable,
+                    iconInk = state.leftIconInk,
                     glass = glass,
                     glassTints = glassTints,
                     behind = state.glassBehind,
@@ -319,6 +321,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     iconScale = themeTokens.iconScale,
                     iconOverride = state.rightActionIcon.takeIf { state.skipGlyph(true) == null },
                     iconOverrideTintable = state.rightActionIconTintable,
+                    iconInk = state.rightIconInk,
                     glass = glass,
                     glassTints = glassTints,
                     behind = state.glassBehind,
@@ -611,6 +614,7 @@ private fun RoundTransportButton(
          *  side buttons mirror the user's Controls config. */
         iconOverride: androidx.compose.ui.graphics.ImageBitmap? = null,
         iconOverrideTintable: Boolean = true,
+        iconInk: IconInk? = null,
         /** Set when the button is a piece of glass and not painted with [colors]. */
         glass: GlassLook? = null,
         glassTints: GlassRowTints? = null,
@@ -625,7 +629,8 @@ private fun RoundTransportButton(
     val pressedWidth = (width.value + group.widthDelta(slot)).dp
     val flatten = 1f - TRANSPORT_PRESS_FLATTEN * group.progress(slot)
     val glassTint = glassTints?.at(0f)?.first()
-    val ink = Color(glassTint?.ink ?: colors.sideInk)
+    val ink = iconInk.over(Color(glassTint?.ink ?: colors.sideInk),
+            colors.sideFill.takeIf { glassTint == null })
     val skin = if (glass == null || glassTint == null) Modifier else Modifier.glass(
             behind, glass.style, GlassShape(0f, 0f, pressedWidth.value, height.value,
                     minOf(pressedWidth, height).value / 2f), { glassTint })
@@ -955,6 +960,7 @@ private fun CookiePlayButton(
                     state = state,
                     tint = Color(glassTint?.shownInk ?: colors.ink).copy(alpha = iconAlpha),
                     size = cookieSize * 0.48f * iconScale,
+                    ground = colors.fill.takeIf { glassTint == null },
                     modifier = Modifier
                             .alpha(if (state.showControls) 1f else 0f)
                             // Undoes the scale for the glyph alone, in both directions. The side

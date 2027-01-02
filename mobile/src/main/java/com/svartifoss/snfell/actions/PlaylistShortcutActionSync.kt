@@ -96,6 +96,7 @@ object PlaylistShortcutActionSync {
     ): PlayPlaylistShortcutAction = PlayPlaylistShortcutAction(context, newName, newLink).also {
         it.customTitle = action.customTitle
         it.customIconUri = action.customIconUri
+        it.iconInk = action.iconInk
         it.inQuickPanel = action.inQuickPanel
         // The same per-button choices SharedControls carries over; editing the shortcut used to
         // drop these two from every assigned copy.

@@ -94,6 +94,7 @@ import com.svartifoss.snfell.common.glass.GlassTint
 import com.svartifoss.snfell.watch.view.glass.glass
 import androidx.compose.foundation.layout.heightIn
 import com.svartifoss.snfell.common.FaceGeometry
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.watch.theme.GoogleSansFamily
 import com.svartifoss.snfell.watch.view.compose.FaceClock
@@ -2079,6 +2080,7 @@ private fun BoxScope.MaterialComposition(
                 iconRes = state.skipGlyph(false) ?: commonR.drawable.action_skip_prev,
                 iconOverride = state.leftActionIcon.takeIf { state.skipGlyph(false) == null },
                 iconOverrideTintable = state.leftActionIconTintable,
+                iconInk = state.leftIconInk,
                 description = state.leftActionDescription
                         ?: stringResource(R.string.action_name_skip_prev),
                 visible = state.showControls,
@@ -2151,7 +2153,8 @@ private fun BoxScope.MaterialComposition(
                             },
                             size = 38.dp * state.screenTheme.tokens.iconScale,
                             pauseSize = 34.dp * state.screenTheme.tokens.iconScale,
-                            playOffsetX = 1.dp
+                            playOffsetX = 1.dp,
+                            ground = colors.fill.takeIf { glassTints == null }
                     )
                 }
             }
@@ -2161,6 +2164,7 @@ private fun BoxScope.MaterialComposition(
                 iconRes = state.skipGlyph(true) ?: commonR.drawable.action_skip_next,
                 iconOverride = state.rightActionIcon.takeIf { state.skipGlyph(true) == null },
                 iconOverrideTintable = state.rightActionIconTintable,
+                iconInk = state.rightIconInk,
                 description = state.rightActionDescription
                         ?: stringResource(R.string.action_name_skip_next),
                 visible = state.showControls,
@@ -2199,6 +2203,7 @@ private fun MaterialSideAction(
         iconRes: Int,
         iconOverride: ImageBitmap?,
         iconOverrideTintable: Boolean,
+        iconInk: IconInk?,
         description: String,
         visible: Boolean,
         iconAlpha: Float,
@@ -2212,7 +2217,8 @@ private fun MaterialSideAction(
         glassTint: GlassTint? = null,
         behind: GlassBehind? = null
 ) {
-    val ink = Color(glassTint?.ink ?: colors.sideInk)
+    val ink = iconInk.over(Color(glassTint?.ink ?: colors.sideInk),
+            colors.sideFill.takeIf { glassTint == null })
     val skin = when {
         glass != null && glassTint != null -> {
             val radius = FaceGeometry.Material.SIDE_DP / 2f

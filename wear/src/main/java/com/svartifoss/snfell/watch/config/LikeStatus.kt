@@ -126,5 +126,6 @@ internal fun ButtonAction.asLike(context: Context, look: LikeLook): ButtonAction
                 title
             },
             iconTintable = !picked || iconTintable,
+            iconInk = iconInk,
             possible = look.possible)
 }

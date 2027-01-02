@@ -9,6 +9,8 @@ import android.graphics.drawable.BitmapDrawable
 import android.os.PersistableBundle
 import androidx.annotation.WorkerThread
 import com.svartifoss.snfell.actions.PhoneAction
+import com.svartifoss.snfell.common.CenterButton
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.ScreenButtons
 import com.svartifoss.snfell.common.QuickPanelButtons
@@ -35,13 +37,19 @@ internal data class PreviewActionIcon(
          * `PhoneAction.isCoverArt` is the same flag the watch reads, and only a streaming shortcut
          * with a *fetched* thumbnail sets it.
          */
-        val coverArt: Boolean = false
+        val coverArt: Boolean = false,
+        /** The colour picked for a template icon. */
+        val ink: IconInk? = null,
+        /** Picked by the user, so that it also stands in for a mark the layout draws by itself. */
+        val picked: Boolean = false
 )
 
 internal data class PreviewButtonIcons(
         val miniButtons: List<PreviewActionIcon>,
         val quadrants: Map<Int, PreviewActionIcon>,
-        val quickPanel: Map<Int, PreviewActionIcon>
+        val quickPanel: Map<Int, PreviewActionIcon>,
+        /** What a tap in the middle does. */
+        val center: PreviewActionIcon? = null
 )
 
 /** One entry of the watch's actions menu as the quick panel's preview needs it: the icon it is
@@ -91,7 +99,8 @@ object MiniButtonIconLoader {
                         ?.let { ButtonInfo(it) } ?: continue
                 val isPreviewSlot = info.buttonCode in ScreenButtons.ALL_SLOTS ||
                         info.buttonCode in ScreenQuadrant.LEFT..ScreenQuadrant.BOTTOM ||
-                        info.buttonCode in QuickPanelButtons.ALL_SLOTS
+                        info.buttonCode in QuickPanelButtons.ALL_SLOTS ||
+                        info.buttonCode == CenterButton.TAP
                 if (info.physicalButton || !isPreviewSlot) {
                     continue
                 }
@@ -116,7 +125,9 @@ object MiniButtonIconLoader {
                         tintable = iconTintable,
                         actionKey = action.javaClass.canonicalName ?: action.javaClass.name,
                         title = action.title,
-                        coverArt = action.isCoverArt
+                        coverArt = action.isCoverArt,
+                        ink = action.iconInk,
+                        picked = action.customIconUri != null
                 )
             } catch (e: Exception) {
                 Timber.w(e, "Could not decode action icon for preview")
@@ -140,7 +151,8 @@ object MiniButtonIconLoader {
             val actionBundle = singleTapActions[slot] ?: continue
             decode(actionBundle)?.let { quickPanel[slot] = it }
         }
-        return PreviewButtonIcons(icons, quadrants, quickPanel)
+        return PreviewButtonIcons(icons, quadrants, quickPanel,
+                center = singleTapActions[CenterButton.TAP]?.let(::decode))
     }
 
     /**
@@ -173,7 +185,8 @@ object MiniButtonIconLoader {
                                 tintable = tintable,
                                 actionKey = action.javaClass.canonicalName ?: action.javaClass.name,
                                 title = action.title,
-                                coverArt = listCover != null || action.isCoverArt),
+                                coverArt = listCover != null || action.isCoverArt,
+                                ink = action.iconInk),
                         inQuickPanel = action.inQuickPanel)
             }
         } catch (e: RuntimeException) {

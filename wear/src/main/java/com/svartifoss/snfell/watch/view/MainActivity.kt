@@ -20,6 +20,8 @@ import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Matrix
 import android.graphics.PointF
+import android.graphics.PorterDuff
+import android.graphics.PorterDuffColorFilter
 import android.graphics.Rect
 import android.graphics.RectF
 import android.graphics.RenderEffect
@@ -111,6 +113,7 @@ import com.svartifoss.snfell.common.CenterButton
 import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
+import com.svartifoss.snfell.common.over
 import com.svartifoss.snfell.common.glass.GlassLook
 import com.svartifoss.snfell.common.glass.GlassStyle
 import com.svartifoss.snfell.common.glass.GlassTint
@@ -170,6 +173,7 @@ import com.svartifoss.snfell.common.QuickPanelGeometry
 import com.svartifoss.snfell.common.QuickPanelStack
 import com.svartifoss.snfell.common.QuickPanelTool
 import com.svartifoss.snfell.common.CoverShape
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.IdleScreenAction
 import com.svartifoss.snfell.common.R as commonR
 import com.svartifoss.snfell.common.RotaryAction
@@ -993,6 +997,7 @@ class MainActivity : WearCompanionWatchActivity(),
     /** Tint policy received with each visible mini-button icon. Gallery/app artwork remains
      * full-colour; shared vectors and picker glyphs adapt to the selected pill surface. */
     private val screenButtonIconTintable = HashMap<Int, Boolean>(ScreenButtons.ALL_SLOTS.size)
+    private val screenButtonIconInk = HashMap<Int, IconInk?>(ScreenButtons.ALL_SLOTS.size)
 
     /** Mini buttons that can do nothing with what is playing. */
     private val faintScreenButtons = mutableSetOf<Int>()
@@ -3768,15 +3773,17 @@ class MainActivity : WearCompanionWatchActivity(),
             return AppCompatResources.getDrawable(this, glyph)
         }
         val icons = (0 until ScreenQuadrant.COUNT).map(::icon)
-        binding.iconTop.setImageDrawable(icons[ScreenQuadrant.TOP])
-        binding.iconBottom.setImageDrawable(icons[ScreenQuadrant.BOTTOM])
-        binding.iconLeft.setImageDrawable(icons[ScreenQuadrant.LEFT])
-        binding.iconRight.setImageDrawable(icons[ScreenQuadrant.RIGHT])
         // Some of the layouts drawn once show the zones as a part of their picture.
         val drawn = icons.mapIndexed { zone, drawable ->
+            val action = config.getAction(ButtonInfo(false, zone, GESTURE_SINGLE_TAP))
             drawable?.toFaceIcon()?.asAndroidBitmap()?.let {
-                SceneIcon(it, config.getAction(ButtonInfo(false, zone, GESTURE_SINGLE_TAP))?.iconTintable ?: true)
+                SceneIcon(it, action?.iconTintable ?: true, action?.iconInk)
             }
+        }
+        for ((zone, hint) in quadrantHintViews()) {
+            hint.setImageDrawable(icons[zone])
+            val ink = drawn[zone]?.takeIf { it.tinted }?.ink
+            if (ink != null) hint.setColorFilter(ink.over(Color.WHITE)) else hint.clearColorFilter()
         }
         updateFaceState { it.copy(zoneIcons = drawn) }
     }
@@ -3812,6 +3819,11 @@ class MainActivity : WearCompanionWatchActivity(),
                             CenterTapFeedback.mark(center.key, it.playing) != null &&
                             center.key in config.playerIcons) viewModel.playerTransport else null,
                     centerIconTintable = center?.iconTintable ?: true,
+                    centerIconInk = center?.iconInk?.takeIf { _ ->
+                        CenterTapFeedback.mark(center.key, it.playing) != null
+                    },
+                    leftIconInk = leftSide?.iconInk,
+                    rightIconInk = rightSide?.iconInk,
                     leftOverridesGlyph = leftSide?.overridesGlyph == true,
                     rightOverridesGlyph = rightSide?.overridesGlyph == true,
                     leftActionKey = leftSide?.key,
@@ -4576,6 +4588,7 @@ class MainActivity : WearCompanionWatchActivity(),
                 slotView.visibility = View.VISIBLE
                 slotView.setImageDrawable(displayedAction.icon)
                 screenButtonIconTintable[slotCode] = displayedAction.iconTintable
+                screenButtonIconInk[slotCode] = displayedAction.iconInk
                 if (displayedAction.possible) faintScreenButtons -= slotCode else faintScreenButtons += slotCode
                 slotView.contentDescription = description
                 visibleButtons.add(slotView)
@@ -4585,6 +4598,7 @@ class MainActivity : WearCompanionWatchActivity(),
                         slotCode = slotCode,
                         icon = displayedAction.icon?.toFaceIcon(),
                         iconTintable = displayedAction.iconTintable,
+                        iconInk = displayedAction.iconInk,
                         description = description)
             }
         }
@@ -5233,9 +5247,7 @@ class MainActivity : WearCompanionWatchActivity(),
      */
     private fun styleScreenButtons() {
         binding.screenButtonsRow.alpha = screenButtonsOpacity
-        for ((slotCode, button) in screenButtonViews()) {
-            styleScreenButton(button, screenButtonIconTintable[slotCode] ?: true)
-        }
+        for ((_, button) in screenButtonViews()) styleScreenButton(button)
         publishMiniButtonAppearance()
     }
 
@@ -5265,13 +5277,8 @@ class MainActivity : WearCompanionWatchActivity(),
         }
     }
 
-    private fun styleScreenButton(
-            button: ImageView,
-            iconTintable: Boolean = screenButtonViews()
-                    .firstOrNull { it.second === button }
-                    ?.let { screenButtonIconTintable[it.first] }
-                    ?: true
-    ) {
+    private fun styleScreenButton(button: ImageView) {
+        val slotCode = screenButtonViews().firstOrNull { it.second === button }?.first
         val density = resources.displayMetrics.density
         val compactRow = screenFace in composeFaces
         val visibleCount = screenButtonViews().count { it.second.visibility == View.VISIBLE }
@@ -5341,12 +5348,8 @@ class MainActivity : WearCompanionWatchActivity(),
                 }
             }
         }
-        surface.iconTintArgb?.let { tint ->
-            // A style that forces its tint means it: the treatment is a single flat colour, so it
-            // applies even to an app icon or fetched cover. Everything else leaves a full-colour
-            // icon alone, since flattening a cover to one hue destroys what it was chosen for.
-            if (surface.forceIconTint || iconTintable) button.setColorFilter(tint)
-        }
+        surface.iconColor(screenButtonIconTintable[slotCode] ?: true, screenButtonIconInk[slotCode])
+                ?.let(button::setColorFilter)
 
         (button.background as? GradientDrawable)?.let { applyButtonShape(it, heightPx, density) }
     }
@@ -8506,7 +8509,8 @@ class MainActivity : WearCompanionWatchActivity(),
                 applyListRowArtworkSize(row, icon)
             } else {
                 icon.visibility = View.VISIBLE
-                if (action.iconTintable) icon.setColorFilter(tint) else icon.clearColorFilter()
+                if (action.iconTintable) icon.setColorFilter(action.iconInk.over(tint, look.iconGround))
+                else icon.clearColorFilter()
                 icon.scaleType = ImageView.ScaleType.FIT_CENTER
                 if (isAppIcon) {
                     // No circular clip either: an app icon carries its own shape and its own
@@ -8559,6 +8563,7 @@ class MainActivity : WearCompanionWatchActivity(),
             entries = entries,
             like = like.takeIf { entries.any { it.value.key == StandardActions.ACTION_LIKE } },
             tint = quickPanelInactiveTint(),
+            iconGround = quickPanelIconGround(),
             typeface = quickPanelTypeface(),
             rowSize = listRowSize,
             panelStyle = quickPanelStyle,
@@ -8586,6 +8591,7 @@ class MainActivity : WearCompanionWatchActivity(),
         override fun roundBackground() = inactiveQuickButtonBackground()
         override fun activeRoundBackground() = activeQuickButtonBackground()
         override fun tint() = quickPanelInactiveTint()
+        override fun iconGround() = quickPanelIconGround()
         override fun activeTint() = activeQuickTint()
         override fun accent() = resolvedQuickPanelAccent()
         override fun typeface() = quickPanelTypeface()
@@ -8969,7 +8975,7 @@ class MainActivity : WearCompanionWatchActivity(),
             icon.setImageDrawable(button.drawable?.constantState?.newDrawable(resources)?.mutate()
                     ?: button.drawable)
             if (!quickSlotUsesRealIcon[index]) {
-                icon.setColorFilter(tint)
+                icon.setColorFilter(quickSlotInk(index).over(tint, quickPanelIconGround()))
             } else if (quickSlotModes[index] == QuickSlotMode.CUSTOM) {
                 // Button slots carry an icon, with no distinction between a photo and a launcher
                 // mark. Keep their normal size and apply the same cut as the other leading images.
@@ -9505,19 +9511,19 @@ class MainActivity : WearCompanionWatchActivity(),
         else -> Color.WHITE
     }
 
-    /** Fill colour of an *active* quick-panel button, per [quickPanelStyle]. Most styles use the
-     *  album accent; the monochrome styles keep their own palette so the accent never leaks in. */
     /** The glyph colour on a button that is on. */
     private fun activeQuickTint(): Int = PanelSkins.of(quickPanelStyle)?.onInk(quickPanelSkinColors())
             ?: if (quickPanelStyle in setOf("prism", "chrome", "holo", "sunset")) Color.WHITE
             else contrastingIconColor(activeQuickFillColor())
 
+    /** Fill colour of an *active* quick-panel button, per [quickPanelStyle]: the opposite of the
+     *  ones at rest, dark in a light style and the album accent in a dark one. The monochrome styles
+     *  keep their own palette so the accent never leaks in. */
     private fun activeQuickFillColor(): Int = PanelSkins.of(quickPanelStyle)
             ?.onFill(quickPanelSkinColors()) ?: when (quickPanelStyle) {
         "contrast" -> Color.WHITE
         "terminal" -> onPanel(TERMINAL_GREEN)
         "mono" -> MONO_PANEL_ACTIVE
-        "soft", "bubble" -> expressiveSurface(resolvedQuickPanelAccent())
         else -> quickPanelRowFill()?.let {
             RowSurface.active(resolvedQuickPanelAccent(), it, panelReadingBand)
         } ?: resolvedQuickPanelAccent()
@@ -9552,25 +9558,38 @@ class MainActivity : WearCompanionWatchActivity(),
     /** [tintable] must be false for a real, already-colored icon (a rasterized notification
      *  bitmap or a user-picked custom action icon) - forcing a flat colour filter over one
      *  discards all of its original detail and reads as a garbled/blank glyph. The active/inactive
-     *  capsule background still applies either way; only the icon's own colour is affected. */
-    private fun setQuickActionButtonActive(view: ImageView, active: Boolean, tintable: Boolean = true) {
+     *  capsule background still applies either way; only the icon's own colour is affected.
+     *  [ink] is the colour picked for the icon on the phone. */
+    private fun setQuickActionButtonActive(
+            view: ImageView, active: Boolean, tintable: Boolean = true, ink: IconInk? = null
+    ) {
         if (active) {
             view.background = activeQuickButtonBackground()
             if (tintable) {
-                view.setColorFilter(activeQuickTint())
+                view.setColorFilter(ink.over(activeQuickTint(), activeQuickFillColor()))
             } else {
                 view.clearColorFilter()
             }
         } else {
             view.background = inactiveQuickButtonBackground()
             if (tintable) {
-                view.setColorFilter(PanelSkins.of(quickPanelStyle)?.buttonInk(quickPanelSkinColors())
-                        ?: quickPanelInactiveTint())
+                val skin = PanelSkins.of(quickPanelStyle)
+                view.setColorFilter(if (skin != null) ink.over(skin.buttonInk(quickPanelSkinColors()))
+                        else ink.over(quickPanelInactiveTint(), quickPanelIconGround()))
             } else {
                 view.clearColorFilter()
             }
         }
     }
+
+    /** The colour picked for the action on a slot. The player's own actions and the ones that stand
+     *  in for an empty slot have none. */
+    private fun quickSlotInk(index: Int): IconInk? =
+            quickPanelSlots.getOrNull(index)?.iconInk?.takeIf { quickSlotModes[index] != QuickSlotMode.SESSION }
+
+    /** What an icon on a row or on a slot at rest lies on, or null where that is no single colour. */
+    private fun quickPanelIconGround(): Int? =
+            quickPanelRowFill()?.let { Legibility.composite(it, quickPanelBackdropColor()) }
 
     /** Reflects confirmed shuffle/repeat/like state (from the phone) on the panel buttons that
      *  currently host those toggles - wherever the user placed them. Shuffle/repeat are
@@ -9580,14 +9599,15 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun updateQuickActionButtonStates() {
         for ((index, panelButton) in quickPanelViews.withIndex()) {
             val tintable = !quickSlotUsesRealIcon[index]
+            val ink = quickSlotInk(index)
             when (quickSlotModes[index]) {
                 QuickSlotMode.LIKE -> {
                     panelButton.setImageDrawable(like.drawable(this))
-                    setQuickActionButtonActive(panelButton, like.state == LikeState.LIKED)
+                    setQuickActionButtonActive(panelButton, like.state == LikeState.LIKED, ink = ink)
                     setLikeSemantics(panelButton)
                 }
                 QuickSlotMode.SHUFFLE -> {
-                    setQuickActionButtonActive(panelButton, shuffleEnabled)
+                    setQuickActionButtonActive(panelButton, shuffleEnabled, ink = ink)
                     setToggleSemantics(panelButton, shuffleEnabled)
                 }
                 QuickSlotMode.REPEAT -> {
@@ -9602,7 +9622,7 @@ class MainActivity : WearCompanionWatchActivity(),
                             if (repeatMode == 2) R.string.quick_action_repeat_one
                             else R.string.quick_action_repeat
                     )
-                    setQuickActionButtonActive(panelButton, repeatMode != 0)
+                    setQuickActionButtonActive(panelButton, repeatMode != 0, ink = ink)
                     panelButton.isSelected = repeatMode != 0
                     ViewCompat.setStateDescription(
                             panelButton,
@@ -9616,7 +9636,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     )
                 }
                 QuickSlotMode.CUSTOM -> {
-                    setQuickActionButtonActive(panelButton, false, tintable)
+                    setQuickActionButtonActive(panelButton, false, tintable, ink)
                     panelButton.isSelected = false
                     ViewCompat.setStateDescription(panelButton, null)
                 }
@@ -9711,7 +9731,12 @@ class MainActivity : WearCompanionWatchActivity(),
                 imageView.background = activeQuickButtonBackground()
                 val quickIndex = quickPanelViews.indexOf(imageView)
                 val tintable = quickIndex < 0 || !quickSlotUsesRealIcon[quickIndex]
-                if (tintable) imageView.setColorFilter(activeQuickTint()) else imageView.clearColorFilter()
+                if (tintable) {
+                    val ink = if (quickIndex < 0) null else quickSlotInk(quickIndex)
+                    imageView.setColorFilter(ink.over(activeQuickTint(), activeQuickFillColor()))
+                } else {
+                    imageView.clearColorFilter()
+                }
                 imageView.animate().scaleX(PRESS_SCALE).scaleY(PRESS_SCALE).setDuration(PRESS_MS)
                         .setInterpolator(DecelerateInterpolator())
             }
@@ -10523,7 +10548,12 @@ class MainActivity : WearCompanionWatchActivity(),
             null -> action?.icon?.constantState?.newDrawable()
         }
         // A copy of its own: the ripple fades it, and something else may be drawing the original.
-        return icon?.mutate()
+        return icon?.mutate()?.inked(action?.iconInk?.takeIf { mark != null || action.iconTintable })
+    }
+
+    /** This glyph in the colour picked for it, for the dark disc of the answer to a tap. */
+    private fun Drawable.inked(ink: IconInk?): Drawable = apply {
+        if (ink != null) colorFilter = PorterDuffColorFilter(ink.over(Color.WHITE), PorterDuff.Mode.SRC_IN)
     }
 
     private fun glyphDrawable(mark: TransportMark, glyph: TransportGlyph): Drawable? =
@@ -10615,7 +10645,9 @@ class MainActivity : WearCompanionWatchActivity(),
         if (!quadrantTapFlashEnabled || ambientObserver.isAmbient) return
         val source = quadrantHintViews().firstOrNull { it.first == quadrant }?.second?.drawable
                 ?: return
-        val glyph = source.constantState?.newDrawable()?.mutate() ?: return
+        val zone = faceState.value.zoneIcons.getOrNull(quadrant)
+        val glyph = source.constantState?.newDrawable()?.mutate()
+                ?.inked(zone?.ink?.takeIf { zone.tinted }) ?: return
         if (screenFace in composeFaces) {
             composeTapPulse.revealIcon(glyph)
         } else {

@@ -26,6 +26,7 @@ import androidx.recyclerview.widget.RecyclerView
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.actions.PlayPlaylistShortcutAction
+import com.svartifoss.snfell.common.over
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.databinding.ItemPickerRailBinding
 import com.svartifoss.snfell.databinding.PopupActionPickerBinding
@@ -57,6 +58,7 @@ class ActionPickerActivity : SvtfsActivity() {
         const val EXTRA_ACTION_BUNDLE = "Action"
         const val VIEW_MODEL_REQUEST_CODE = 7961
         const val EXTRA_DISPLAY_NONE = "DisplayNone"
+        const val EXTRA_ACCENT = "Accent"
         const val EXTRA_SURFACE = "Surface"
 
         /** What is being set up, the input it belongs to and how that one is pressed. All optional. */
@@ -89,7 +91,7 @@ class ActionPickerActivity : SvtfsActivity() {
      *  was asked for when the last sections are too short to scroll to the top. */
     private var scrollingToSection = false
 
-    private val accent by lazy { SvtfsAccent.resolve(this) }
+    private val accent by lazy { intent.getIntExtra(EXTRA_ACCENT, SvtfsAccent.resolve(this)) }
     private val accentText by lazy {
         SvtfsAccent.contrastSafe(accent, getColor(R.color.svtfs_surface), minimumContrast = 4.5)
     }
@@ -428,8 +430,8 @@ class ActionPickerActivity : SvtfsActivity() {
             iconView.background = null
             iconView.scaleType = ImageView.ScaleType.FIT_CENTER
             if (action.iconTintable) {
-                iconView.setColorFilter(ContextCompat.getColor(
-                        this@ActionPickerActivity, R.color.svtfs_on_surface))
+                iconView.setColorFilter(action.iconInk.over(ContextCompat.getColor(
+                        this@ActionPickerActivity, R.color.svtfs_on_surface)))
             } else {
                 iconView.clearColorFilter()
             }

@@ -83,7 +83,8 @@ internal fun SceneControls(
                 if (shown) {
                     TransportStepIcon(state, next, Color(sides?.ink ?: colors.sideInk),
                             (buttons.stepIcon * iconScale).dp,
-                            Modifier.absoluteOffset(((buttons.stepX(next) - area.centerX) * scale).dp))
+                            Modifier.absoluteOffset(((buttons.stepX(next) - area.centerX) * scale).dp),
+                            ground = colors.sideFill.takeIf { sides == null })
                 }
             }
         }
@@ -111,7 +112,8 @@ internal fun SceneControls(
                             rest = ::ink, heard = { if (look == null) heard else ink() })
                 }
                 PlayPauseIcon(state, tint = { ink().copy(alpha = state.screenTheme.tokens.iconAlpha) },
-                        size = (buttons.playIcon * iconScale).dp)
+                        size = (buttons.playIcon * iconScale).dp,
+                        ground = colors.fill.takeIf { look == null })
             }
         }
     }

@@ -119,7 +119,7 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
                 ) {
                     if (visible) {
                         TransportStepIcon(state, next, Color(colors.sideInk),
-                                side * .5f * tokens.iconScale)
+                                side * .5f * tokens.iconScale, ground = colors.sideFill)
                     }
                 }
             }
@@ -170,8 +170,11 @@ internal fun transportStepLabel(state: NowPlayingFaceState, next: Boolean): Stri
 /** The icon of previous or next: the user's own choice, the action's or the arrow. */
 @Composable
 internal fun TransportStepIcon(
-        state: NowPlayingFaceState, next: Boolean, tint: Color, size: Dp, modifier: Modifier = Modifier
+        state: NowPlayingFaceState, next: Boolean, tint: Color, size: Dp, modifier: Modifier = Modifier,
+        /** The fill of the button it lies on. */
+        ground: Int? = null
 ) {
+    val ink = ColorFilter.tint(state.stepInk(next).over(tint, ground))
     val override = state.skipGlyph(next)
     val action = if (next) state.rightActionIcon else state.leftActionIcon
     val tintable = if (next) state.rightActionIconTintable else state.leftActionIconTintable
@@ -179,11 +182,11 @@ internal fun TransportStepIcon(
     val placed = modifier.skipNudge(state, next).size(size)
     if (action != null && override == null) {
         Image(bitmap = action, contentDescription = null, modifier = placed, alpha = alpha,
-                colorFilter = ColorFilter.tint(tint).takeIf { tintable })
+                colorFilter = ink.takeIf { tintable })
     } else {
         Image(painter = painterResource(override ?: if (next) commonR.drawable.action_skip_next
                 else commonR.drawable.action_skip_prev), contentDescription = null,
-                colorFilter = ColorFilter.tint(tint), alpha = alpha, modifier = placed)
+                colorFilter = ink, alpha = alpha, modifier = placed)
     }
 }
 
@@ -267,7 +270,8 @@ private fun TransportCenter(
                             }),
                     contentAlignment = Alignment.Center) {
                 PlayPauseIcon(state, tint = ink.copy(alpha = tokens.iconAlpha),
-                        size = solid * (if (onSheet) GlassSheet.PLAY_ICON else .5f) * tokens.iconScale)
+                        size = solid * (if (onSheet) GlassSheet.PLAY_ICON else .5f) * tokens.iconScale,
+                        ground = colors.fill)
             }
         }
         CenterTouchTarget(state.centerTouchScale, listener, onPressed = { pressed = it })

@@ -57,6 +57,7 @@ import com.svartifoss.snfell.common.QuickPanelTool
 import com.svartifoss.snfell.common.QuickPanelVisibility
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
+import com.svartifoss.snfell.common.over
 import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.di.GlobalConfig
@@ -608,7 +609,8 @@ class QuickPanelEditorActivity : SvtfsActivity(),
                 ContextCompat.getDrawable(this, defaultIcons[index])
             }
             if (assigned?.iconTintable != false) {
-                iconView.setColorFilter(ContextCompat.getColor(this, R.color.svtfs_on_surface))
+                iconView.setColorFilter(assigned?.iconInk.over(
+                        ContextCompat.getColor(this, R.color.svtfs_on_surface)))
             } else {
                 iconView.clearColorFilter()
             }

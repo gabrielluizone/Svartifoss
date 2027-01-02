@@ -5,10 +5,12 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.MoonPhase
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.TransportColors
@@ -135,6 +137,7 @@ data class FaceMiniButton(
         /** False for a full-colour icon (an app icon, fetched cover art) that must not be
          *  flattened to the surface's single tint. */
         val iconTintable: Boolean = true,
+        val iconInk: IconInk? = null,
         val description: String? = null
 )
 
@@ -574,6 +577,10 @@ data class NowPlayingFaceState(
         val rightActionIcon: androidx.compose.ui.graphics.ImageBitmap? = null,
         val leftActionIconTintable: Boolean = true,
         val rightActionIconTintable: Boolean = true,
+        /** The colours picked for the icons in the middle and at the sides, for the awake faces. */
+        val centerIconInk: IconInk? = null,
+        val leftIconInk: IconInk? = null,
+        val rightIconInk: IconInk? = null,
         val leftActionDescription: String? = null,
         val rightActionDescription: String? = null,
         /** What a tap on each of the four touch zones does, by [ScreenQuadrant], for the layouts that
@@ -877,6 +884,14 @@ data class SkipNudge(val next: Boolean, val count: Int)
 /** How far the song is for a cover cut as a moon, which stands still where nothing says. */
 internal val NowPlayingFaceState.moonHeard: Float
     get() = if (live || durationMs <= 0L) MoonPhase.RESTING else progress
+
+/** [designed], or the colour picked for an icon, in the variant that reads where [designed] does.
+ *  [ground] is the button it lies on, if that has one colour. */
+internal fun IconInk?.over(designed: Color, ground: Int? = null): Color =
+        if (this == null) designed
+        else Color(over(designed.toArgb(), ground?.takeIf { it ushr 24 == 0xFF }))
+
+internal fun NowPlayingFaceState.stepInk(next: Boolean): IconInk? = if (next) rightIconInk else leftIconInk
 
 internal fun NowPlayingFaceState.skipGlyph(next: Boolean): Int? =
         if (if (next) rightOverridesGlyph else leftOverridesGlyph) null

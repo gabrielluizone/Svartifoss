@@ -32,6 +32,7 @@ import com.svartifoss.snfell.common.AlbumAccentSource
 import com.svartifoss.snfell.common.AlbumArtSource
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.FaceScopedPreferences
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.QueueAppearance
@@ -46,6 +47,7 @@ import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.WindowColors
 import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
+import com.svartifoss.snfell.common.over
 import com.svartifoss.snfell.watch.theme.WatchTheme
 import com.svartifoss.snfell.watch.view.queue.CoverCornersShape
 import com.svartifoss.snfell.watch.view.queue.LIST_ROW_HEIGHT
@@ -139,6 +141,10 @@ data class WindowTheme(
             Color(Legibility.over(color.toArgb(), ground, Legibility.TEXT))
 
     fun inkOn(skin: QueueRowSkin): Color = Color(WindowColors.rowInk(skin, ground))
+
+    /** The same for a glyph that may have a colour of its own. */
+    fun iconInkOn(skin: QueueRowSkin, ink: IconInk?): Color =
+            Color(ink.over(WindowColors.rowInk(skin, ground), flatFill(skin)))
 
     /** Text over a cover that fills its row, which is darkened for it whatever the ground is. */
     val inkOnCover: Color get() = Color(Legibility.WHITE)

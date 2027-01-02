@@ -38,6 +38,7 @@ class SharedControls(private val context: Context, private val config: ActionCon
     private fun toggleLike(action: PhoneAction) = PlayPauseToggleAction(context).apply {
         customTitle = action.customTitle
         customIconUri = action.customIconUri
+        iconInk = action.iconInk
         followsPlayer = action.followsPlayer
         usePlayerIcon = action.usePlayerIcon
     }

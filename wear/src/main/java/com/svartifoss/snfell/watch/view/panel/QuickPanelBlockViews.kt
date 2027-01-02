@@ -29,6 +29,7 @@ import com.svartifoss.snfell.common.QuickPanelTool
 import com.svartifoss.snfell.common.SeekGlyphs
 import com.svartifoss.snfell.common.SleepTimerPolicy
 import com.svartifoss.snfell.common.TrackTimeFormat
+import com.svartifoss.snfell.common.over
 import com.svartifoss.snfell.watch.communication.SleepTimerReading
 import com.svartifoss.snfell.watch.config.ButtonAction
 import com.svartifoss.snfell.watch.view.lyrics.LyricsUiState
@@ -64,6 +65,9 @@ interface QuickPanelSkin {
 
     /** Glyph and text colour on [roundBackground] and [rowBackground]. */
     fun tint(): Int
+
+    /** What a glyph with a colour of its own lies on, or null where that is no single colour. */
+    fun iconGround(): Int?
 
     /** Glyph and text colour on [activeRoundBackground]. */
     fun activeTint(): Int
@@ -886,7 +890,9 @@ class QuickPanelBlockViews(
                 } else {
                     art.setImageResource(com.svartifoss.snfell.common.R.drawable.action_custom)
                 }
-                if (action.iconTintable || icon == null) art.setColorFilter(skin.tint())
+                if (action.iconTintable || icon == null) {
+                    art.setColorFilter(action.iconInk.over(skin.tint(), skin.iconGround()))
+                }
             }
         }
         val label = TextView(context).apply {

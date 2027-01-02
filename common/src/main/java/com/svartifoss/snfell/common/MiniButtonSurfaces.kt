@@ -85,7 +85,23 @@ object MiniButtonSurfaces {
             val followsFaceNeutral: Boolean = false,
             /** Set when the button is a piece of glass, in the colour of [fillArgb]. */
             val glass: GlassStyle? = null
-    )
+    ) {
+        /**
+         * What the icon of a button with this surface is drawn in, or null to leave it as it is.
+         *
+         * A picture ([tintable] is false) keeps its colours unless the style forces its own. A glyph
+         * with a colour of its own ([ink]) wears that in every style. [neutral] is the ink of the
+         * skin that the caller paints where the style [followsFaceNeutral], and [neutralGround] is
+         * that skin.
+         */
+        fun iconColor(tintable: Boolean, ink: IconInk?, neutral: Int? = null, neutralGround: Int? = null): Int? {
+            val designed = if (followsFaceNeutral) neutral else iconTintArgb
+            if (!tintable) return iconTintArgb.takeIf { forceIconTint }
+            if (ink == null) return designed
+            val ground = if (followsFaceNeutral) neutralGround else fillArgb.takeIf { it ushr 24 == 0xFF }
+            return ink.over(designed ?: WHITE, ground.takeIf { glass == null })
+        }
+    }
 
     fun paletteFor(albumAccent: Int, themeAccent: Int): Palette {
         val expressiveAlbum = PaletteTransforms.tonalSurface(albumAccent, 0.74f, 0.40f, 0.92f)

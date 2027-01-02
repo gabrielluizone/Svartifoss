@@ -705,14 +705,7 @@ private fun MiniButtonCircle(
     val styleTint = surface.iconTintArgb
     val glass = surface.glass
     val radius = diameter.value / 2f
-    val tint = when {
-        followsFace -> onFaceAccent.takeIf { button.iconTintable }
-        styleTint == null -> null
-        // A style that forces its tint flattens even a full-colour icon; anything else leaves an
-        // app icon or fetched cover its own colours.
-        surface.forceIconTint || button.iconTintable -> Color(styleTint)
-        else -> null
-    }
+    val tint = surface.iconColor(button.iconTintable, button.iconInk, onFaceAccent.toArgb(), faceAccent.toArgb())
     // The glass is drawn on the touch area, so its circle sits in that area's middle.
     val centre = touch.value / 2f
     FaceTapTarget(
@@ -737,7 +730,7 @@ private fun MiniButtonCircle(
             Image(
                     bitmap = icon,
                     contentDescription = null,
-                    colorFilter = tint?.let { ColorFilter.tint(it) },
+                    colorFilter = tint?.let { ColorFilter.tint(Color(it)) },
                     modifier = Modifier.size(diameter * GLYPH_FRACTION)
             )
         }

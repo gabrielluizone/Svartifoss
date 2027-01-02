@@ -8,6 +8,7 @@ import androidx.lifecycle.Observer
 import com.google.android.gms.wearable.DataItem
 import com.google.android.gms.wearable.Wearable
 import com.svartifoss.snfell.common.CommPaths
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.proto.WatchList
 import com.svartifoss.snfell.watch.communication.getAssetBitmap
 import com.svartifoss.snfell.watch.communication.getIcon
@@ -63,7 +64,10 @@ class WatchActionMenuProvider(context: Context, coroutineScope: CoroutineScope, 
                         icon,
                         it.value.actionTitle,
                         iconTintable,
-                        it.value.remoteUri.takeIf { _ ->
+                        iconInk = if (it.value.hasIconColor()) {
+                            IconInk(it.value.iconColor, it.value.iconColorAdapts)
+                        } else null,
+                        remoteUri = it.value.remoteUri.takeIf { _ ->
                             it.value.hasRemoteUri() && it.value.remoteUri.isNotBlank()
                         },
                         // A corrupt/undecodable asset already fell back to the local template

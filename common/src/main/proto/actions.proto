@@ -35,6 +35,12 @@ message WatchActions {
     optional bool followsPlayer = 9 [default = true];
     // Opt in to the player's transport glyph when this assignment follows the player.
     optional bool usePlayerIcon = 10 [default = false];
+    // The colour picked for a template glyph, as ARGB. Absent for one that takes the colour of the
+    // surface it lies on.
+    optional fixed32 iconColor = 11;
+    // Whether that colour has a lighter and a darker variant for the ground it lies on (IconInk).
+    // False draws it as it was picked.
+    optional bool iconColorAdapts = 12 [default = true];
   }
 }
 
@@ -67,5 +73,8 @@ message WatchList {
     // This lets an already-assigned action show the details too, without changing its bundle.
     optional string shortcutCreator = 10;
     optional string shortcutDescription = 11;
+    // See ProtoButtonInfo.iconColor and iconColorAdapts.
+    optional fixed32 iconColor = 12;
+    optional bool iconColorAdapts = 13 [default = true];
   }
 }

@@ -2,6 +2,7 @@ package com.svartifoss.snfell.watch.config
 
 import android.graphics.Bitmap
 import android.graphics.drawable.Drawable
+import com.svartifoss.snfell.common.IconInk
 
 data class ButtonAction(
         val key: String,
@@ -9,6 +10,8 @@ data class ButtonAction(
         val title: String? = null,
         /** Monochrome glyphs follow the destination surface; artwork keeps its own colours. */
         val iconTintable: Boolean = true,
+        /** The colour picked on the phone for a template glyph. Null takes the surface's own. */
+        val iconInk: IconInk? = null,
         /** Optional safe deep link opened on the paired phone through Wear RemoteIntent. */
         val remoteUri: String? = null,
         /** True only for genuine fetched cover art (e.g. a streaming shortcut's cached

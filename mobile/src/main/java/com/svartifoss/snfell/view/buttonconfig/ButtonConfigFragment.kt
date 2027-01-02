@@ -42,6 +42,7 @@ import com.svartifoss.snfell.common.buttonconfig.GESTURE_DOUBLE_TAP
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_LONG_TAP
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 import com.svartifoss.snfell.common.view.FourWayTouchLayout
+import com.svartifoss.snfell.common.over
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.config.WatchInfoWithIcons
 import com.svartifoss.snfell.config.buttons.ButtonConfig
@@ -623,7 +624,7 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         tile.binding.icon.clearColorFilter()
         val isTemplate = isNotSet || phoneAction?.iconTintable == true
         if (isTemplate) {
-            tile.binding.icon.setColorFilter(if (isNotSet) mutedColor else primaryColor)
+            tile.binding.icon.setColorFilter(if (isNotSet) mutedColor else phoneAction.iconInk.over(primaryColor))
         }
         tile.binding.label.text = tile.defaultLabel
         tile.binding.actionLabel.text = actionSummary

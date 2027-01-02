@@ -9,6 +9,7 @@ import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.drawable.toBitmap
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.CoverTreatment
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.TransportGlyph
 import com.svartifoss.snfell.common.TransportMorph
@@ -93,9 +94,9 @@ internal class ScenePreview(private val context: Context, redraw: () -> Unit) {
     private val icons = arrayOfNulls<SceneIcon>(ScreenQuadrant.COUNT)
 
     /** The icon the user has on a touch [zone]. */
-    fun iconOf(zone: Int, picture: Bitmap, tinted: Boolean): SceneIcon =
-            icons[zone]?.takeIf { it.picture === picture && it.tinted == tinted }
-                    ?: SceneIcon(picture, tinted).also { icons[zone] = it }
+    fun iconOf(zone: Int, picture: Bitmap, tinted: Boolean, ink: IconInk?): SceneIcon =
+            icons[zone]?.takeIf { it.picture === picture && it.tinted == tinted && it.ink == ink }
+                    ?: SceneIcon(picture, tinted, ink).also { icons[zone] = it }
 
     private val samples = SparseArray<SceneIcon>()
 

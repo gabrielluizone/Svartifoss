@@ -502,7 +502,9 @@ private fun ActionRow(action: ButtonAction, theme: WindowTheme, onClick: () -> U
                     contentScale = if (isArtwork) ContentScale.Crop else ContentScale.Fit,
                     // A template glyph is a stencil: it takes the row's ink, or it would stay
                     // white on a light theme's pale rows.
-                    colorFilter = if (!isArtwork && action.iconTintable) ColorFilter.tint(ink) else null,
+                    colorFilter = if (!isArtwork && action.iconTintable) {
+                        ColorFilter.tint(theme.iconInkOn(theme.row, action.iconInk))
+                    } else null,
                     modifier = if (isArtwork) {
                         Modifier.size(listRowArtworkSize(LIST_ROW_HEIGHT)).clip(theme.coverShape)
                     } else {

@@ -15,7 +15,9 @@ import android.graphics.Shader
 import android.graphics.Typeface
 import android.util.SparseArray
 import com.svartifoss.snfell.common.AmbientGeometry
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.TransportMorph
+import com.svartifoss.snfell.common.over
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import kotlin.math.ceil
 
@@ -31,8 +33,11 @@ class Lettering(val font: SceneFont, val size: Float, val tracking: Float = 0f) 
                     ?: fonts.typefaceFor(font, text).also { last = text to it }
 }
 
-/** What a touch zone does, as a picture. Only one that is [tinted] takes the colour of the drawing. */
-class SceneIcon(val picture: Bitmap, val tinted: Boolean)
+/**
+ * What a touch zone does, as a picture. Only one that is [tinted] takes the colour of the drawing, or
+ * the [ink] that was picked for it.
+ */
+class SceneIcon(val picture: Bitmap, val tinted: Boolean, val ink: IconInk? = null)
 
 /**
  * A line of text that a scene writes by itself, with the lettering it was drawn with. It is fitted to
@@ -358,7 +363,7 @@ class ScenePen(val fonts: SceneFonts) {
     fun icon(icon: SceneIcon, x: Float, y: Float, size: Float, color: Int) {
         box.set(x - size / 2f, y - size / 2f, x + size / 2f, y + size / 2f)
         val ink = fill(faded(BLACK, (color ushr 24) / 255f))
-        if (icon.tinted) ink.colorFilter = tintOf(color or BLACK)
+        if (icon.tinted) ink.colorFilter = tintOf(icon.ink.over(color or BLACK))
         canvas.drawBitmap(icon.picture, null, box, ink)
         ink.colorFilter = null
     }

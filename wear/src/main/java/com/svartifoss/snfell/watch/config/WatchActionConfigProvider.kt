@@ -13,6 +13,7 @@ import com.google.android.gms.wearable.DataItem
 import com.google.android.gms.wearable.Wearable
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.CommPaths
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.SeekGlyphs
 import com.svartifoss.snfell.common.TrackButtonJump
 import com.svartifoss.snfell.common.actions.StandardActions
@@ -89,7 +90,8 @@ class WatchActionConfigProvider(
                 ?: return null
         if (action.key == StandardActions.ACTION_LIKE) return action.asLike(context, like)
         val jump = trackButtonJump?.secondsFor(action.key)
-        val resolved = if (action.followsPlayer) jumpInstead(action.key) ?: action else action
+        val resolved = if (!action.followsPlayer) action
+                else jumpInstead(action.key)?.copy(iconInk = action.iconInk) ?: action
         // Do not put a seek arrow on a button that the user kept as a track change.
         if (!action.usePlayerIcon || (!action.followsPlayer && jump != null)) return resolved
         val bitmap = playerIcons[action.key] ?: return resolved
@@ -191,7 +193,11 @@ class WatchActionConfigProvider(
                 val seekOffsetMs = action.seekOffsetMs.takeIf { action.hasSeekOffsetMs() }
                 newConfigMap.put(
                         buttonInfo,
-                        ButtonAction(key, icon, title, iconTintable, remoteUri,
+                        ButtonAction(key, icon, title, iconTintable,
+                                iconInk = if (action.hasIconColor()) {
+                                    IconInk(action.iconColor, action.iconColorAdapts)
+                                } else null,
+                                remoteUri = remoteUri,
                                 seekOffsetMs = seekOffsetMs,
                                 followsPlayer = action.followsPlayer,
                                 usePlayerIcon = action.usePlayerIcon,

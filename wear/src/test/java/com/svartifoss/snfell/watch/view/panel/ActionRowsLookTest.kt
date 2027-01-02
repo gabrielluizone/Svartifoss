@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.watch.view.panel
 
 import com.svartifoss.snfell.common.CoverCorners
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.proto.LikeState
 import com.svartifoss.snfell.watch.config.ButtonAction
 import com.svartifoss.snfell.watch.config.LikeLook
@@ -20,6 +21,7 @@ class ActionRowsLookTest {
             entries = entries,
             like = LikeLook(LikeState.NOT_LIKED),
             tint = 1,
+            iconGround = null,
             typeface = null,
             rowSize = QueueRowSize.NORMAL,
             panelStyle = "glass",
@@ -43,6 +45,10 @@ class ActionRowsLookTest {
                 }),
                 "the like" to drawn.copy(like = LikeLook(LikeState.LIKED)),
                 "the tint" to drawn.copy(tint = 2),
+                "the ground of the icons" to drawn.copy(iconGround = 3),
+                "the color of an icon" to drawn.copy(entries = entries.map { (index, action) ->
+                    IndexedValue(index, action.copy(iconInk = IconInk(0xFF2196F3.toInt())))
+                }),
                 "the row size" to drawn.copy(rowSize = QueueRowSize.entries.first { it != QueueRowSize.NORMAL }),
                 "the cover shape" to drawn.copy(coverCorners = CoverCorners.uniform(.2f)),
                 "the style" to drawn.copy(panelStyle = "tonal"),

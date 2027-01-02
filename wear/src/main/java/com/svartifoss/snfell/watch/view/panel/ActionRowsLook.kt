@@ -21,6 +21,8 @@ internal data class ActionRowsLook(
         /** Null when none of the entries is the like. */
         val like: LikeLook?,
         val tint: Int,
+        /** What an icon with a colour of its own lies on, or null where that is no single colour. */
+        val iconGround: Int?,
         val typeface: Typeface?,
         val rowSize: QueueRowSize,
         val panelStyle: String,

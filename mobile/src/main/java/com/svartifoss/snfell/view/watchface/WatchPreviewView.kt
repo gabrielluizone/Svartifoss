@@ -50,6 +50,7 @@ import com.svartifoss.snfell.view.settings.WatchFontCatalog
 import com.svartifoss.snfell.view.settings.UserFontStore
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeProfile
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeValue
+import com.svartifoss.snfell.common.CenterTapFeedback
 import com.svartifoss.snfell.common.CenterTouchSize
 import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportRow
@@ -69,6 +70,7 @@ import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.FixedInk
 import com.svartifoss.snfell.common.FrostedEdges
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.MeterShape
 import com.svartifoss.snfell.common.MeterTrack
 import com.svartifoss.snfell.common.MiniButtonCorners
@@ -92,6 +94,7 @@ import com.svartifoss.snfell.common.WindowColors
 import com.svartifoss.snfell.common.OverlayBackdropTextures
 import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.PaletteTransforms
+import com.svartifoss.snfell.common.over
 import com.svartifoss.snfell.common.glass.GlassBehind
 import com.svartifoss.snfell.common.glass.GlassCut
 import com.svartifoss.snfell.common.glass.GlassLook
@@ -609,6 +612,7 @@ class WatchPreviewView @JvmOverloads constructor(
     /** Icons from the same playing/stopped action config currently active on the watch. */
     private var miniButtonIcons: List<PreviewActionIcon> = emptyList()
     private var quadrantIcons: Map<Int, PreviewActionIcon> = emptyMap()
+    private var centerIcon: PreviewActionIcon? = null
     private var quickPanelIcons: Map<Int, PreviewActionIcon> = emptyMap()
     private var demoMiniButtonIcons: List<PreviewActionIcon> = emptyList()
 
@@ -2246,6 +2250,7 @@ class WatchPreviewView @JvmOverloads constructor(
         useWatchCoverSide(source.watchCoverSidePx)
         miniButtonIcons = source.miniButtonIcons
         quadrantIcons = source.quadrantIcons
+        centerIcon = source.centerIcon
         quickPanelIcons = source.quickPanelIcons
         menuEntries = source.menuEntries
         pageWidePanelSurface = source.pageWidePanelSurface
@@ -2259,6 +2264,7 @@ class WatchPreviewView @JvmOverloads constructor(
     internal fun setButtonIcons(icons: PreviewButtonIcons) {
         miniButtonIcons = icons.miniButtons
         quadrantIcons = icons.quadrants
+        centerIcon = icons.center
         quickPanelIcons = icons.quickPanel
         invalidate()
     }
@@ -9522,7 +9528,6 @@ class WatchPreviewView @JvmOverloads constructor(
             val gradientTop: Int? = null,
             val gradientMiddle: Int? = null,
             val gradientBottom: Int? = null,
-            val keylineColor: Int = Color.TRANSPARENT,
             /** A layout's own panel look, which then draws the whole surface. */
             val skin: PanelSkin? = null,
             val skinColors: PanelColors? = null,
@@ -9667,7 +9672,8 @@ class WatchPreviewView @JvmOverloads constructor(
                     else -> dp(20f)
                 }
                 drawActionIcon(canvas, action, fallbackIcon,
-                        slotRect.centerX(), slotRect.centerY(), iconSize, skin.onColor)
+                        slotRect.centerX(), slotRect.centerY(), iconSize, skin.onColor,
+                        ground = iconGroundOf(skin))
             }
         }
 
@@ -9813,7 +9819,8 @@ class WatchPreviewView @JvmOverloads constructor(
             drawSkin(canvas, slotRect, skin, dp)
             if (!active) drawReducedSlotMark(canvas, slotRect, dp, accent)
             drawActionIcon(canvas, action, fallbackIcon,
-                    slotRect.centerX(), slotRect.centerY(), dp(20f), skin.onColor)
+                    slotRect.centerX(), slotRect.centerY(), dp(20f), skin.onColor,
+                    ground = iconGroundOf(skin))
         }
         return top + buttonHeight + dp(8f)
     }
@@ -10046,7 +10053,8 @@ class WatchPreviewView @JvmOverloads constructor(
                     fillPaint.color = ColorUtils.setAlphaComponent(skin.onColor, 0x26)
                     canvas.drawPath(CoverShapePaths.path(quickPanelCoverCorners, disc), fillPaint)
                     drawActionIcon(canvas, entry.icon, R.drawable.ic_playlist_play,
-                            disc.centerX(), disc.centerY(), dp(26f), skin.onColor)
+                            disc.centerX(), disc.centerY(), dp(26f), skin.onColor,
+                            ground = iconGroundOf(skin))
                 }
                 textPaint.typeface = watchUiTypeface(bold = true)
                 textPaint.textSize = dp(10f)
@@ -10065,11 +10073,11 @@ class WatchPreviewView @JvmOverloads constructor(
 
     private fun drawPanelRowIcon(
             canvas: Canvas, icon: PreviewActionIcon?, fallback: Int, row: RectF,
-            dp: (Float) -> Float, glyphSize: Float, tint: Int
+            dp: (Float) -> Float, glyphSize: Float, skin: PreviewSkin
     ): Float {
         if (icon?.coverArt != true) {
             drawActionIcon(canvas, icon, fallback, row.left + dp(glyphSize * 1.25f),
-                    row.centerY(), dp(glyphSize), tint)
+                    row.centerY(), dp(glyphSize), skin.onColor, ground = iconGroundOf(skin))
             return row.left + dp(52f)
         }
         val inset = dp(QueueRowLayout.ARTWORK_INSET_DP)
@@ -10108,7 +10116,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 val skin = quickSkin(quickPanelStyle, active = false, row = true, accent = accent)
                 drawSkin(canvas, rect, skin, dp)
                 titleX = drawPanelRowIcon(canvas, entry.icon, R.drawable.ic_playlist_play,
-                        rect, dp, 24f, skin.onColor)
+                        rect, dp, 24f, skin)
                 onColor = skin.onColor
             }
             textPaint.textAlign = Paint.Align.LEFT
@@ -10314,6 +10322,11 @@ class WatchPreviewView @JvmOverloads constructor(
         }
     }
 
+    /** What an icon on [skin] lies on, or null where that is no single colour. */
+    private fun iconGroundOf(skin: PreviewSkin): Int? =
+            if (skin.gradientTop != null || skin.skin != null && skin.skinRound && !skin.skinOn) null
+            else Legibility.composite(skin.fill, quickPanelBackdropTone())
+
     /** Mirrors the watch's `quickPanelBackdropColor`, through the same shared table. */
     private fun quickPanelBackdropTone(): Int = panelGround(PreviewSurface.QUICK_PANEL)
             ?.picture?.centre ?: QuickPanelInk.backdropCentreTone(
@@ -10386,26 +10399,6 @@ class WatchPreviewView @JvmOverloads constructor(
                         gradientTop = 0xFFFF7A45.toInt(),
                         gradientMiddle = 0xFFFF4D79.toInt(),
                         gradientBottom = 0xFF8C3BE8.toInt())
-                "rail" -> return PreviewSkin(
-                        fill = ColorUtils.setAlphaComponent(accent, 0x20),
-                        onColor = liftedAccent(accent),
-                        cornerDp = corner,
-                        strokeColor = liftedAccent(accent),
-                        strokeDp = 1.5f,
-                        keylineColor = liftedAccent(accent))
-                "soft" -> {
-                    val fill = tonal(accent, .78f, .22f, .74f)
-                    return PreviewSkin(
-                            fill = fill, onColor = contrastingColor(fill), cornerDp = corner)
-                }
-                "bubble" -> return PreviewSkin(
-                        fill = ColorUtils.setAlphaComponent(
-                                tonal(accent, .56f, .38f, .88f), 0xD8),
-                        onColor = Color.WHITE,
-                        cornerDp = corner,
-                        bottomLeftCornerDp = bottomLeftCorner,
-                        strokeColor = 0x70FFFFFF,
-                        strokeDp = 1f)
             }
         }
 
@@ -10421,7 +10414,8 @@ class WatchPreviewView @JvmOverloads constructor(
             return PreviewSkin(
                     fill = fill,
                     onColor = contrastingColor(fill),
-                    cornerDp = corner
+                    cornerDp = corner,
+                    bottomLeftCornerDp = bottomLeftCorner
             )
         }
 
@@ -10442,7 +10436,7 @@ class WatchPreviewView @JvmOverloads constructor(
             "minimal" -> PreviewSkin(cornerDp = corner,
                     strokeColor = 0x66FFFFFF, strokeDp = 1.5f)
             "material" -> PreviewSkin(fill = surface, cornerDp = corner)
-            "tonal" -> {
+            "tonal", "soft" -> {
                 val fill = tonal(accent, .74f, .40f, .92f)
                 PreviewSkin(fill = fill, onColor = contrastingColor(fill), cornerDp = corner)
             }
@@ -10482,13 +10476,6 @@ class WatchPreviewView @JvmOverloads constructor(
                     fill = if (row) 0x0DFFFFFF else Color.TRANSPARENT, cornerDp = corner)
             "mist" -> PreviewSkin(fill = 0x14FFFFFF, cornerDp = corner)
             "slab" -> PreviewSkin(fill = surface, cornerDp = corner)
-            "soft" -> {
-                val fill = tonal(accent, .27f, .18f, .60f)
-                PreviewSkin(
-                        fill = fill,
-                        onColor = liftedAccent(accent),
-                        cornerDp = corner)
-            }
             "chrome" -> PreviewSkin(
                     onColor = Color.WHITE,
                     cornerDp = corner,
@@ -10505,20 +10492,17 @@ class WatchPreviewView @JvmOverloads constructor(
                     gradientTop = ColorUtils.setAlphaComponent(tertiary, 0x8C),
                     gradientMiddle = ColorUtils.setAlphaComponent(accent, 0x70),
                     gradientBottom = ColorUtils.setAlphaComponent(secondary, 0x8C))
-            "bubble" -> PreviewSkin(
-                    fill = ColorUtils.setAlphaComponent(accent, 0x38),
-                    onColor = Color.WHITE,
-                    cornerDp = corner,
-                    bottomLeftCornerDp = bottomLeftCorner,
-                    strokeColor = 0x52FFFFFF,
-                    strokeDp = 1f)
+            "bubble" -> {
+                val fill = tonal(secondary, .74f, .40f, .92f)
+                PreviewSkin(fill = fill, onColor = contrastingColor(fill), cornerDp = corner,
+                        bottomLeftCornerDp = bottomLeftCorner)
+            }
             "rail" -> PreviewSkin(
-                    fill = if (row) 0x1AFFFFFF else Color.TRANSPARENT,
-                    onColor = Color.WHITE,
+                    fill = tonal(accent, .18f, .25f, .60f),
+                    onColor = liftedAccent(accent),
                     cornerDp = corner,
-                    strokeColor = if (row) 0x42FFFFFF else ColorUtils.setAlphaComponent(accent, 0x8C),
-                    strokeDp = 1f,
-                    keylineColor = if (row) liftedAccent(accent) else Color.TRANSPARENT)
+                    strokeColor = liftedAccent(accent),
+                    strokeDp = 2f)
             "sunset" -> PreviewSkin(
                     onColor = Color.WHITE,
                     cornerDp = corner,
@@ -11207,15 +11191,40 @@ class WatchPreviewView @JvmOverloads constructor(
         drawable.draw(canvas)
     }
 
+    /** Previous or next of the layouts with playback buttons. [ground] is the button it lies on. */
     private fun drawStepAction(
-            canvas: Canvas, next: Boolean, x: Float, y: Float, size: Float, tint: Int, alpha: Int
+            canvas: Canvas, next: Boolean, x: Float, y: Float, size: Float, tint: Int, alpha: Int,
+            ground: Int? = null
     ) {
         val icon = quadrantIcons[if (next) ScreenQuadrant.RIGHT else ScreenQuadrant.LEFT]
-        val custom = com.svartifoss.snfell.common.SkipGlyphs.overrideFor(skipIconChoice, icon?.actionKey, next)
-        drawActionIcon(canvas, icon.takeIf { custom == null },
-                custom ?: if (next) commonR.drawable.action_skip_next else commonR.drawable.action_skip_prev,
-                x, y, size, tint, alpha)
+        val styled = if (icon?.picked == true) null
+                else com.svartifoss.snfell.common.SkipGlyphs.overrideFor(skipIconChoice, icon?.actionKey, next)
+        if (icon != null && styled == null) {
+            drawActionIcon(canvas, icon, commonR.drawable.action_skip_next, x, y, size, tint, alpha,
+                    ground = solid(ground))
+        } else {
+            drawIcon(canvas, styled ?: if (next) commonR.drawable.action_skip_next else commonR.drawable.action_skip_prev,
+                    x, y, size, icon?.ink.over(tint, solid(ground)), alpha)
+        }
     }
+
+    /** The play or pause mark of a layout, or the icon that somebody picked for the middle. */
+    private fun drawPlayMark(
+            canvas: Canvas, playing: Boolean, x: Float, y: Float, size: Float, tint: Int, alpha: Int,
+            ground: Int? = null
+    ) {
+        val center = centerIcon?.takeIf { CenterTapFeedback.mark(it.actionKey, playing) != null }
+        if (center?.picked == true) {
+            drawActionIcon(canvas, center, transportGlyphRes(playing), x, y, size, tint, alpha,
+                    ground = solid(ground))
+        } else {
+            drawIcon(canvas, transportGlyphRes(playing), x, y, size,
+                    center?.ink.over(tint, solid(ground)), alpha)
+        }
+    }
+
+    /** A fill that shows what lies under it says nothing about the ground of an icon. */
+    private fun solid(fill: Int?): Int? = fill?.takeIf { it ushr 24 == 0xFF }
 
     private fun drawActionIcon(
             canvas: Canvas,
@@ -11226,7 +11235,9 @@ class WatchPreviewView @JvmOverloads constructor(
             sizePx: Float,
             tint: Int,
             alpha: Int = 255,
-            forceTint: Boolean = false
+            forceTint: Boolean = false,
+            /** What the icon lies on, for one with a colour of its own. Null where it is no single colour. */
+            ground: Int? = null
     ) {
         if (icon == null) {
             drawIcon(canvas, fallbackRes, centerX, centerY, sizePx, tint, alpha)
@@ -11240,7 +11251,8 @@ class WatchPreviewView @JvmOverloads constructor(
         )
         bitmapPaint.alpha = alpha.coerceIn(0, 255)
         bitmapPaint.colorFilter = if (icon.tintable || forceTint) {
-            android.graphics.PorterDuffColorFilter(tint, android.graphics.PorterDuff.Mode.SRC_IN)
+            android.graphics.PorterDuffColorFilter(
+                    if (forceTint) tint else icon.ink.over(tint, ground), android.graphics.PorterDuff.Mode.SRC_IN)
         } else {
             null
         }
@@ -11511,7 +11523,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 drawCoverPill(canvas, rect, coverPillFor(action)!!, dp)
             } else {
                 drawSkin(canvas, rect, skin, dp)
-                drawPanelRowIcon(canvas, action, fallbackIcon, rect, dp, 20f, skin.onColor)
+                drawPanelRowIcon(canvas, action, fallbackIcon, rect, dp, 20f, skin)
             }
             y += rowHeight + spacing
         }
@@ -13153,12 +13165,12 @@ class WatchPreviewView @JvmOverloads constructor(
             val fill: Int,
             val stroke: Int,
             val strokeWidth: Float,
-            val iconTint: Int?,
-            val forceIconTint: Boolean,
-            /** Set for a button of glass in the colour of [fill], with what lies behind it. */
-            val glass: GlassStyle?,
+            val surface: MiniButtonSurfaces.Surface,
+            /** What lies behind a button of glass. */
             val behind: GlassBehind?
-    )
+    ) {
+        val glass: GlassStyle? get() = surface.glass
+    }
 
     /**
      * The style's colours are decided by the shared resolver, not by a copy of the watch's `when`
@@ -13179,9 +13191,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     buttonSurface.strokeArgb == Color.TRANSPARENT -> 0f
                     else -> dp(buttonSurface.strokeWidthDp)
                 },
-                iconTint = buttonSurface.iconTintArgb,
-                forceIconTint = buttonSurface.forceIconTint,
-                glass = buttonSurface.glass,
+                surface = buttonSurface,
                 behind = buttonSurface.glass?.let(::behindGlass))
     }
 
@@ -13227,7 +13237,7 @@ class WatchPreviewView @JvmOverloads constructor(
         strokePaint.pathEffect = null
         if (paint.glass != null && paint.behind != null) {
             drawGlassButton(canvas, "button$index", paint.glass, paint.behind,
-                    GlassTint(paint.fill, paint.iconTint ?: Color.WHITE), rect,
+                    GlassTint(paint.fill, paint.surface.iconTintArgb ?: Color.WHITE), rect,
                     MiniButtonCorners.of(buttonsShape, rect.height() / dp(1f)), rotation,
                     MiniButtonForms.of(buttonsShape, index, rect.height() / dp(1f)))
         }
@@ -13246,9 +13256,7 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         iconDst.set(cx - iconSize / 2f, cy - iconSize / 2f,
                 cx + iconSize / 2f, cy + iconSize / 2f)
-        bitmapPaint.colorFilter = paint.iconTint?.takeIf {
-            paint.forceIconTint || icon.tintable
-        }?.let {
+        bitmapPaint.colorFilter = paint.surface.iconColor(icon.tintable, icon.ink)?.let {
             android.graphics.PorterDuffColorFilter(it, android.graphics.PorterDuff.Mode.SRC_IN)
         }
         bitmapPaint.alpha = ((screenThemeSpec().iconAlpha.takeIf { it > 0f } ?: 1f) * 255)
@@ -13486,11 +13494,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 canvas.drawCircle(bx, centerY, diameter / 2f - strokePaint.strokeWidth / 2f,
                         strokePaint)
             }
-            val tint = if (surface.followsFaceNeutral) {
-                onAccent.takeIf { button.tintable }
-            } else {
-                surface.iconTintArgb?.takeIf { surface.forceIconTint || button.tintable }
-            }
+            val tint = surface.iconColor(button.tintable, button.ink, onAccent, faceAccent)
             iconDst.set(bx - iconSize / 2f, centerY - iconSize / 2f,
                     bx + iconSize / 2f, centerY + iconSize / 2f)
             bitmapPaint.colorFilter = tint?.let {
@@ -13626,7 +13630,7 @@ class WatchPreviewView @JvmOverloads constructor(
             val buttonX = x + screen * layout.stepX(direction > 0)
             drawRoundButton(canvas, buttonX, stepY, side / 2f, side / 2f, colors.sideFill, colors.sideLine, dp)
             drawStepAction(canvas, direction > 0, buttonX, stepY,
-                    side * .5f * theme.iconScale, colors.sideInk, alpha)
+                    side * .5f * theme.iconScale, colors.sideInk, alpha, colors.sideFill)
         }
         if (sheet != null && GlassSheet.holdsPlay(layout)) {
             val solid = center * GlassSheet.PLAY
@@ -13636,13 +13640,13 @@ class WatchPreviewView @JvmOverloads constructor(
             fillPaint.color = colors.fill
             canvas.drawRoundRect(RectF(x - solid / 2f, rowY - solid / 2f, x + solid / 2f, rowY + solid / 2f),
                     corner, corner, fillPaint)
-            drawIcon(canvas, transportGlyphRes(isPlayingShown()), x, rowY,
-                    solid * GlassSheet.PLAY_ICON * theme.iconScale, colors.ink, alpha)
+            drawPlayMark(canvas, isPlayingShown(), x, rowY,
+                    solid * GlassSheet.PLAY_ICON * theme.iconScale, colors.ink, alpha, colors.fill)
             return
         }
         drawRoundButton(canvas, x, rowY, center / 2f, center / 2f, colors.fill, colors.line, dp)
-        drawIcon(canvas, transportGlyphRes(isPlayingShown()), x, rowY,
-                center * .5f * theme.iconScale, colors.ink, alpha)
+        drawPlayMark(canvas, isPlayingShown(), x, rowY,
+                center * .5f * theme.iconScale, colors.ink, alpha, colors.fill)
     }
 
     /** What the playback buttons of [layout] are painted with, as on the watch. */
@@ -13841,7 +13845,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 half * layout.stepSize, tints[0].shownInk, alpha)
         drawStepAction(canvas, true, x(buttons.next), y(buttons.next),
                 half * layout.stepSize, tints[2].shownInk, alpha)
-        drawIcon(canvas, transportGlyphRes(playing), x(buttons.middle), y(buttons.middle),
+        drawPlayMark(canvas, playing, x(buttons.middle), y(buttons.middle),
                 half * layout.centerSize, tints[1].shownInk, alpha)
     }
 
@@ -13922,7 +13926,7 @@ class WatchPreviewView @JvmOverloads constructor(
             // Without any icon of the user's, the miniature shows what a new install starts with.
             val icon = quadrantIcons[zone]
             zones[zone] = when {
-                icon != null -> scenes.iconOf(zone, icon.bitmap, icon.tintable)
+                icon != null -> scenes.iconOf(zone, icon.bitmap, icon.tintable, icon.ink)
                 quadrantIcons.isEmpty() -> scenes.sampleIcon(sample)
                 else -> null
             }
@@ -14031,11 +14035,12 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         val theme = screenThemeSpec()
         val alpha = (theme.iconAlpha * 255).toInt()
-        drawIcon(canvas, transportGlyphRes(playing), x(play.centerX), y(play.centerY),
-                buttons.playIcon * scale * theme.iconScale, ink, alpha)
+        drawPlayMark(canvas, playing, x(play.centerX), y(play.centerY),
+                buttons.playIcon * scale * theme.iconScale, ink, alpha, colors.fill.takeIf { look == null })
         for (next in listOf(false, true)) {
             drawStepAction(canvas, next, x(buttons.stepX(next)), y(steps.centerY),
-                    buttons.stepIcon * scale * theme.iconScale, tints?.get(0)?.ink ?: colors.sideInk, alpha)
+                    buttons.stepIcon * scale * theme.iconScale, tints?.get(0)?.ink ?: colors.sideInk, alpha,
+                    colors.sideFill.takeIf { look == null })
         }
     }
 
@@ -14250,7 +14255,7 @@ class WatchPreviewView @JvmOverloads constructor(
                         colors.sideFill, colors.sideLine, dp)
             }
             drawStepAction(canvas, next, x, cy, sideHeight * .5f * theme.iconScale,
-                    tints?.get(0)?.ink ?: colors.sideInk, alpha)
+                    tints?.get(0)?.ink ?: colors.sideInk, alpha, colors.sideFill.takeIf { look == null })
         }
 
         // Cookie button + contour-following ring. Paused flattens both into plain circles and
@@ -14270,8 +14275,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 canvas.drawPath(cookie(strokePaint.strokeWidth / 2f), strokePaint)
             }
         }
-        drawIcon(canvas, transportGlyphRes(playing), cx, cy, dp(cookieDp) * .48f * theme.iconScale,
-                tints?.get(1)?.shownInk ?: colors.ink, alpha)
+        drawPlayMark(canvas, playing, cx, cy, dp(cookieDp) * .48f * theme.iconScale,
+                tints?.get(1)?.shownInk ?: colors.ink, alpha, colors.fill.takeIf { look == null })
 
         val ringModulation = if (playing) RING_MODULATION else 0f
         val stroke = dp(FaceGeometry.Expressive.ringStrokeDp(screenDp))
@@ -15022,7 +15027,7 @@ class WatchPreviewView @JvmOverloads constructor(
         canvas.drawCircle(glyphCx, glyphCy, glyphSize / 2f, fillPaint)
         if (playerControlsVisible) {
             val theme = screenThemeSpec()
-            drawIcon(canvas, transportGlyphRes(chatPlaying), glyphCx, glyphCy,
+            drawPlayMark(canvas, chatPlaying, glyphCx, glyphCy,
                     dp(CHAT_GLYPH_ICON_DP) * theme.iconScale, Color.WHITE,
                     (theme.iconAlpha * 255).toInt().coerceIn(0, 255))
         }
@@ -16565,9 +16570,7 @@ class WatchPreviewView @JvmOverloads constructor(
 
         fun playGlyph(x: Float, y: Float, size: Float, tint: Int = Color.WHITE) {
             if (!controlsVisible) return
-            drawIcon(canvas,
-                    transportGlyphRes(isPlayingShown()),
-                    x, y, size * theme.iconScale, tint, iconAlpha)
+            drawPlayMark(canvas, isPlayingShown(), x, y, size * theme.iconScale, tint, iconAlpha)
         }
 
         fun progressLine(y: Float, width: Float) {
@@ -17209,11 +17212,13 @@ class WatchPreviewView @JvmOverloads constructor(
                 else resolveTint(progressMode, progressCustom, progressDesaturated)
         canvas.drawArc(ring, -90f, progressFraction() * 360f, false, strokePaint)
 
-        drawIcon(canvas, transportGlyphRes(playing), cx + if (playing) 0f else dp(1f), cy,
-                dp(if (playing) 34f else 38f) * scale, tints?.get(1)?.shownInk ?: colors.ink, alpha)
+        drawPlayMark(canvas, playing, cx + if (playing) 0f else dp(1f), cy,
+                dp(if (playing) 34f else 38f) * scale, tints?.get(1)?.shownInk ?: colors.ink, alpha,
+                colors.fill.takeIf { look == null })
         for (next in listOf(false, true)) {
             drawStepAction(canvas, next, cx + if (next) sideOffset else -sideOffset, cy,
-                    dp(30f) * scale, tints?.get(0)?.ink ?: colors.sideInk, alpha)
+                    dp(30f) * scale, tints?.get(0)?.ink ?: colors.sideInk, alpha,
+                    colors.sideFill.takeIf { look == null })
         }
     }
 

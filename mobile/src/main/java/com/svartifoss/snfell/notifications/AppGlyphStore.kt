@@ -4,6 +4,7 @@ import android.content.Context
 import android.content.SharedPreferences
 import android.graphics.drawable.BitmapDrawable
 import android.graphics.drawable.Drawable
+import android.net.Uri
 import com.svartifoss.snfell.common.SampledBitmaps
 import java.io.File
 import java.util.concurrent.CopyOnWriteArraySet
@@ -36,6 +37,11 @@ import timber.log.Timber
 object AppGlyphStore {
 
     private const val DIR_NAME = "app_glyphs"
+
+    /** An icon picked from here is named by the package it came from: `app-glyph://com.example`. */
+    const val URI_SCHEME = "app-glyph"
+
+    fun uriFor(packageName: String): Uri = Uri.Builder().scheme(URI_SCHEME).authority(packageName).build()
 
     /**
      * Its own SharedPreferences file, not the default one.
@@ -172,6 +178,11 @@ object AppGlyphStore {
         return bytes
     }
 
+    /** Every app this phone has seen post a media notification with a glyph. Reads the disk. */
+    fun packages(context: Context): List<String> = File(context.filesDir, DIR_NAME)
+            .list { _, name -> name.endsWith(FILE_TYPE) }.orEmpty()
+            .map { it.removeSuffix(FILE_TYPE) }.filter(SAFE_PACKAGE::matches).sorted()
+
     /**
      * [packageName]'s remembered glyph as a drawable, or null.
      *
@@ -224,8 +235,9 @@ object AppGlyphStore {
      */
     private fun fileFor(context: Context, packageName: String): File? {
         if (!packageName.matches(SAFE_PACKAGE)) return null
-        return File(File(context.filesDir, DIR_NAME), "$packageName.png")
+        return File(File(context.filesDir, DIR_NAME), packageName + FILE_TYPE)
     }
 
+    private const val FILE_TYPE = ".png"
     private val SAFE_PACKAGE = Regex("[A-Za-z0-9_.]{1,200}")
 }

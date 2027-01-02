@@ -3055,8 +3055,10 @@ internal fun PlayPauseIcon(
         /** For a face that gave the bars another size than the triangle. */
         pauseSize: Dp = size,
         /** For a face that nudges the triangle off-centre to balance its own control. */
-        playOffsetX: Dp = 0.dp
-) = PlayPauseIcon(state, { tint }, size, modifier, pauseSize, playOffsetX)
+        playOffsetX: Dp = 0.dp,
+        /** The fill of the button it lies on, for an icon with a colour of its own. */
+        ground: Int? = null
+) = PlayPauseIcon(state, { tint }, size, modifier, pauseSize, playOffsetX, ground)
 
 /** The same mark in a colour that changes with it. [tint] is read while drawing. */
 @Composable
@@ -3066,12 +3068,15 @@ internal fun PlayPauseIcon(
         size: Dp,
         modifier: Modifier = Modifier,
         pauseSize: Dp = size,
-        playOffsetX: Dp = 0.dp
+        playOffsetX: Dp = 0.dp,
+        ground: Int? = null
 ) {
+    val picked = state.centerIconInk
+    val ink = { picked.over(tint(), ground) }
     state.playerTransport?.let { (play, pause) ->
         val playImage = remember(play) { play.asImageBitmap() }
         val pauseImage = remember(pause) { pause.asImageBitmap() }
-        val filter = ColorFilter.tint(tint())
+        val filter = ColorFilter.tint(ink())
         // Key by playback alone. A fresh copy of the same icons or a tint change is not a tap.
         if (WatchMotion.decoration) {
             AnimatedContent(
@@ -3096,7 +3101,7 @@ internal fun PlayPauseIcon(
     }
     state.centerIconOverride?.let {
         Image(bitmap = it, contentDescription = null,
-                colorFilter = if (state.centerIconTintable) ColorFilter.tint(tint()) else null,
+                colorFilter = if (state.centerIconTintable) ColorFilter.tint(ink()) else null,
                 modifier = modifier.size(if (state.playing) pauseSize else size))
         return
     }
@@ -3121,7 +3126,7 @@ internal fun PlayPauseIcon(
             }
             path.close()
         }
-        drawPath(path, tint())
+        drawPath(path, ink())
     }
 }
 

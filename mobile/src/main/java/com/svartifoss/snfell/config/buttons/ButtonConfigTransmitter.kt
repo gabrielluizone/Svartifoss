@@ -99,6 +99,10 @@ class ButtonConfigTransmitter(buttonConfig: ButtonConfig,
             action.seekOffsetMs?.let { buttonInfoProto.seekOffsetMs = it }
             if (!action.followsPlayer) buttonInfoProto.followsPlayer = false
             if (action.usePlayerIcon) buttonInfoProto.usePlayerIcon = true
+            action.iconInk?.let {
+                buttonInfoProto.iconColor = it.color
+                if (!it.adapts) buttonInfoProto.iconColorAdapts = false
+            }
             protoBuilder.addActions(buttonInfoProto.build())
 
             if (buttonInfo.physicalButton) {

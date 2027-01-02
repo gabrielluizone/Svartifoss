@@ -20,6 +20,7 @@ import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.SkipGlyphs
 import com.svartifoss.snfell.common.TransportGlyphs
 import com.svartifoss.snfell.common.TransportMark
+import com.svartifoss.snfell.common.over
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.config.actionKeyOf
 import com.svartifoss.snfell.config.buttons.PlayerControls
@@ -63,7 +64,7 @@ internal class PlaybackGlyphs(val face: String, private val store: FaceScopedPre
             action != null -> { view.setImageDrawable(customIcons.shown(action)); action.iconTintable }
             else -> { view.setImageResource(R.drawable.ic_plus); true }
         }
-        view.imageTintList = if (template) ColorStateList.valueOf(tint) else null
+        view.imageTintList = if (template) ColorStateList.valueOf(action?.iconInk.over(tint)) else null
         view.alpha = if (action == null && glyph == null) 0.55f else 1f
     }
 

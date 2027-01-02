@@ -6,8 +6,10 @@ import android.graphics.drawable.Drawable
 import android.net.Uri
 import android.os.PersistableBundle
 import androidx.annotation.CallSuper
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.music.StreamingCollection
 import com.svartifoss.snfell.music.StreamingShortcutDescription
+import com.svartifoss.snfell.notifications.AppGlyphStore
 import com.svartifoss.snfell.view.actionconfigs.ActionConfigFragment
 import com.svartifoss.snfell.view.buttonconfig.ActionPickerViewModel
 import com.matejdro.wearutils.serialization.Bundlable
@@ -25,6 +27,12 @@ abstract class PhoneAction : Bundlable {
     protected val context: Context
     var customIconUri: Uri? = null
     var customTitle: String? = null
+
+    /**
+     * The colour picked for the icon, or null for one that takes the colour of whatever it lies on.
+     * Only a template has a use for it ([iconTintable]); a picture keeps its own colours.
+     */
+    var iconInk: IconInk? = null
 
     /**
      * Whether the user starred this entry of the watch's actions menu to show in the quick panel's
@@ -57,6 +65,9 @@ abstract class PhoneAction : Bundlable {
         }
 
         customTitle = bundle.getString(KEY_CUSTOM_TITLE)
+        if (bundle.containsKey(KEY_ICON_COLOR)) {
+            iconInk = IconInk(bundle.getInt(KEY_ICON_COLOR), bundle.getBoolean(KEY_ICON_COLOR_ADAPTS, true))
+        }
         inQuickPanel = bundle.getBoolean(KEY_IN_QUICK_PANEL, false)
         followsPlayer = bundle.getBoolean(KEY_FOLLOWS_PLAYER, true)
         usePlayerIcon = bundle.getBoolean(KEY_USE_PLAYER_ICON, false)
@@ -82,7 +93,7 @@ abstract class PhoneAction : Bundlable {
     /** Whether the action icon is a monochrome template that should follow its destination tint.
      * Built-in vectors default to true; actions backed by launcher artwork override
      * [defaultIconTintable]. User-picked gallery images remain full color, while packaged vector
-     * resources remain tintable. */
+     * resources and the glyphs the apps show in their notifications remain tintable. */
     open val defaultIconTintable: Boolean
         get() = true
 
@@ -140,9 +151,7 @@ abstract class PhoneAction : Bundlable {
         get() = null
 
     val iconTintable: Boolean
-        get() = customIconUri?.let {
-            it.scheme == ContentResolver.SCHEME_ANDROID_RESOURCE
-        } ?: defaultIconTintable
+        get() = customIconUri?.let(::isTemplate) ?: defaultIconTintable
 
     /** A user-picked custom icon is never treated as cover art - it replaced the action's own
      * artwork, so it is no longer "the shortcut's cover". */
@@ -151,11 +160,11 @@ abstract class PhoneAction : Bundlable {
 
     /**
      * Whether the icon the user picked is a picture for a streaming destination, which is then
-     * listed as its cover. A glyph from the app's own set stays an icon.
+     * listed as its cover. A glyph from the app's own set or from a notification stays an icon.
      */
     val hasOwnCover: Boolean
         get() = (streamingShortcut != null || streamingCollection != null) &&
-                customIconUri?.let { it.scheme != ContentResolver.SCHEME_ANDROID_RESOURCE } == true
+                customIconUri?.let { !isTemplate(it) } == true
 
     val title: String
         get() = customTitle ?: retrieveTitle()
@@ -165,6 +174,10 @@ abstract class PhoneAction : Bundlable {
 
         bundle.putString(KEY_CUSTOM_ICON_URI, customIconUri?.toString())
         bundle.putString(KEY_CUSTOM_TITLE, customTitle)
+        iconInk?.let {
+            bundle.putInt(KEY_ICON_COLOR, it.color)
+            if (!it.adapts) bundle.putBoolean(KEY_ICON_COLOR_ADAPTS, false)
+        }
         // Written only when set, so a list nobody has starred anything in stays byte-identical to
         // what earlier builds saved - and reads back false on a build that never heard of it.
         if (inQuickPanel) bundle.putBoolean(KEY_IN_QUICK_PANEL, true)
@@ -187,6 +200,7 @@ abstract class PhoneAction : Bundlable {
     @CallSuper
     protected open fun isEqualToAction(other: PhoneAction): Boolean {
         return customIconUri == other.customIconUri &&
+                iconInk == other.iconInk &&
                 customTitle == other.customTitle &&
                 inQuickPanel == other.inQuickPanel &&
                 followsPlayer == other.followsPlayer &&
@@ -196,9 +210,15 @@ abstract class PhoneAction : Bundlable {
     companion object {
         const val KEY_CUSTOM_ICON_URI = "CUSTOM_ICON_URI"
         const val KEY_CUSTOM_TITLE = "CUSTOM_TITLE"
+        const val KEY_ICON_COLOR = "ICON_COLOR"
+        const val KEY_ICON_COLOR_ADAPTS = "ICON_COLOR_ADAPTS"
         const val KEY_IN_QUICK_PANEL = "IN_QUICK_PANEL"
         const val KEY_FOLLOWS_PLAYER = "FOLLOWS_PLAYER"
         const val KEY_USE_PLAYER_ICON = "USE_PLAYER_ICON"
+
+        /** Whether the icon at [uri] is white on nothing, to be drawn in the colour of its surface. */
+        fun isTemplate(uri: Uri): Boolean = uri.scheme == ContentResolver.SCHEME_ANDROID_RESOURCE ||
+                uri.scheme == AppGlyphStore.URI_SCHEME
 
         @Suppress("UNCHECKED_CAST")
         fun <T : PhoneAction> deserialize(context: Context, bundle: PersistableBundle?): T? {
