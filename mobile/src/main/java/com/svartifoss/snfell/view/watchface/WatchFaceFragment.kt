@@ -97,7 +97,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
-import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 import timber.log.Timber
@@ -1227,8 +1226,13 @@ class WatchFaceFragment : Fragment() {
         val sideSpace = if (home) dp(112) else dp(24)
         val spread = WatchStage.spread(requireContext())
         val size = if (landscape) {
-            minOf(rootWidth * 0.30f, (rootHeight - dp(if (home) 64 else 46)) / spread,
-                    min(rootWidth * 0.5f - sideSpace, dp(240).toFloat()))
+            val room = if (spread == 1f) rootHeight - dp(if (home) 64 else 46) else {
+                val panel = binding.watchPreviewPanel
+                WatchStage.roomOnSide(rootHeight, panel.paddingTop + panel.paddingBottom,
+                        binding.watchPreviewCaption, binding.watchNoWatchNote)
+            }
+            minOf(rootWidth * 0.30f, room / spread,
+                    min((rootWidth * 0.5f - sideSpace) / spread, dp(240).toFloat()))
         } else {
             min(
                 min(rootWidth - dp(32).toFloat(), rootWidth * 0.48f),
@@ -1246,7 +1250,8 @@ class WatchFaceFragment : Fragment() {
         WatchStage.fit(binding.watchStage, size)
 
         if (landscape) {
-            val panelWidth = max(size + sideSpace, (size * spread).roundToInt() + dp(8))
+            // What the watch stands on does not go under the arrows.
+            val panelWidth = (size * spread).roundToInt() + sideSpace + if (spread == 1f) 0 else dp(8)
             val panelParams = binding.watchPreviewPanel.layoutParams
             if (panelParams.width != panelWidth) {
                 panelParams.width = panelWidth

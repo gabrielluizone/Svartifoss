@@ -195,9 +195,12 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         setupTouchZone(binding.iconRight, ScreenQuadrant.RIGHT, R.string.touch_zone_right)
         setupCenterButton()
         binding.playbackIcons.root.setOnClickListener { openPlaybackIcons() }
-        // On its side, and with no watch, the blocks would cover the watch.
-        binding.controlsTopEnd?.takeIf { PhoneTheme.isExpressive(requireContext()) }?.let { end ->
-            binding.swipeGesturesCaption.updateLayoutParams<ConstraintLayout.LayoutParams> { topToBottom = end.id }
+        // On its side the first design has this heading at the other end, away from what it heads.
+        if (binding.controlsTopEnd != null && PhoneTheme.isExpressive(requireContext())) {
+            binding.captionPhysicalButtons.updateLayoutParams<ConstraintLayout.LayoutParams> {
+                startToStart = R.id.physical_buttons_hint
+                endToEnd = ConstraintLayout.LayoutParams.UNSET
+            }
         }
         setupSwipeGestureRows()
         setupScreenButtonRows()

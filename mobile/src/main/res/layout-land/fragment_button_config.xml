@@ -214,7 +214,7 @@
             app:layout_constraintStart_toEndOf="@+id/watch_display_border"
             app:layout_constraintTop_toBottomOf="@+id/physical_buttons_hint" />
 
-        <!-- Where the watch and its buttons end. In Material Expressive the blocks below start there. -->
+        <!-- Where the watch and its buttons end: with few buttons, or none, the watch is the longer. -->
         <androidx.constraintlayout.widget.Barrier
             android:id="@+id/controls_top_end"
             android:layout_width="wrap_content"
@@ -231,7 +231,7 @@
             android:layout_marginTop="16dp"
             android:text="@string/swipe_gestures"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@+id/watch_button_container" />
+            app:layout_constraintTop_toBottomOf="@id/controls_top_end" />
 
         <TextView
             android:id="@+id/swipe_gestures_hint"
