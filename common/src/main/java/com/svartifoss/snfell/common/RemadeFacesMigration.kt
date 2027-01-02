@@ -29,6 +29,12 @@ object RemadeFacesMigration {
             MiscPreferences.WEAR_CLOCK_ADAPTIVE_CONTRAST.key to setOf("false"),
             MiscPreferences.WEAR_QUADRANT_TAP_FLASH.key to setOf("false"))
 
+    /** The settings the new drawings answer in a way of their own and the seed never touched. */
+    private val NEVER_SEEDED: Set<String> = setOf(
+            MiscPreferences.WEAR_VOLUME_STYLE.key, MiscPreferences.WEAR_QUICK_PANEL_STYLE.key,
+            MiscPreferences.WEAR_QUEUE_STYLE.key, MiscPreferences.WEAR_SEEK_STYLE.key,
+            MiscPreferences.WEAR_FONT_ALL_SCREENS.key)
+
     private val FLAT_AND_BARE = mapOf(
             MiscPreferences.WEAR_SCREEN_BUTTONS_CURVE_STYLE.key to setOf("flat"),
             MiscPreferences.WEAR_MINI_BUTTONS_MODE.key to setOf(ActivityVisibility.NEVER))
@@ -54,7 +60,7 @@ object RemadeFacesMigration {
         if (face !in KEYS) return false
         val definition = FaceScopedPreferences.SCOPED_DEFINITIONS_BY_KEY[setting] ?: return false
         val text = value.toString()
-        return text == definition.defaultValue.toString() || text in SEEDED[setting].orEmpty() ||
+        return text == definition.defaultValue.toString() && setting !in NEVER_SEEDED || text in SEEDED[setting].orEmpty() ||
                 text in SEEDED_ON[face]?.get(setting).orEmpty()
     }
 
