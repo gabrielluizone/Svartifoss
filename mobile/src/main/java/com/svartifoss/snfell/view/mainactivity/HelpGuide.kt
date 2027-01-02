@@ -121,6 +121,9 @@ object HelpGuide {
             HelpSection(R.string.tutorial_section_screens, listOf(
                     HelpCard(R.drawable.ic_queue_music, R.string.tutorial_screens_title,
                             R.string.tutorial_screens_desc, controlsPath),
+                    HelpCard(R.drawable.ic_moon_stars, R.string.category_wear_aod,
+                            R.string.tutorial_always_on_desc,
+                            listOf(WATCH_TAB, listOf(R.string.watch_section_aod))),
                     HelpCard(R.drawable.ic_help, R.string.tutorial_lesson_title,
                             R.string.tutorial_lesson_desc))),
             HelpSection(R.string.category_watch_navigation, listOf(

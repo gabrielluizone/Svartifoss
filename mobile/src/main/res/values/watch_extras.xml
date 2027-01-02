@@ -87,4 +87,8 @@
     <string name="setting_wear_windows_edge_button_description">At the end of the queue, the button grows from the bottom of the screen and shrinks as you scroll back.</string>
     <string name="setting_wear_windows_back_to_top">Back to top</string>
     <string name="setting_wear_windows_back_to_top_description">An arrow at the end of long lists takes you back to the first row.</string>
+
+    <!-- A card of the help screen. Here and not in help_guide_strings, which is never ahead of its
+         Portuguese (HelpGuideTest): this one waits for the translations before the release. -->
+    <string name="tutorial_always_on_desc">With your wrist down, the song can stay in view on a dark screen. Turn on the always-on screen in your watch\'s own settings, then choose how it looks in the Always-on area of the Watch tab.</string>
 </resources>
