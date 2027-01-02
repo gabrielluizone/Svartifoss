@@ -1,0 +1,12 @@
+--------- beginning of main
+--------- beginning of system
+01-02 06:48:58.182 I/ActivityTaskManager(  518): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[420,472][520,636]} from uid 10153
+--------- beginning of kernel
+01-02 06:49:01.831 I/Choreographer( 6757): Skipped 187 frames!  The application may be doing too much work on its main thread.
+01-02 06:49:02.102 I/OpenGLRenderer( 6757): Davey! duration=3380ms; Flags=1, IntendedVsync=97162521902, Vsync=100279188444, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=100282999455, AnimationStart=100283002340, PerformTraversalsStart=100283116088, DrawStart=100436108108, SyncQueued=100436729620, SyncStart=100448446122, IssueDrawCommandsStart=100455282263, SwapBuffers=100464599007, FrameCompleted=100554659784, DequeueBufferDuration=156442, QueueBufferDuration=4973704, GpuCompleted=0, 
+01-02 06:49:02.134 I/ActivityTaskManager(  518): Displayed com.svartifoss.snfell/.LauncherIconOriginal: +3s923ms
+01-02 06:49:02.416 I/ActivityTaskManager(  518): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10168
+01-02 06:49:02.575 W/ActivityTaskManager(  518): Tried to set launchTime (0) < mLastActivityLaunchTime (96734)
+01-02 06:49:03.897 I/Choreographer( 6757): Skipped 31 frames!  The application may be doing too much work on its main thread.
+01-02 06:49:03.918 I/ActivityTaskManager(  518): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity: +1s478ms
+01-02 06:49:04.151 I/OpenGLRenderer( 6757): Davey! duration=769ms; Flags=0, IntendedVsync=101829071886, Vsync=102345738532, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=102349162168, AnimationStart=102349164362, PerformTraversalsStart=102350541353, DrawStart=102354448817, SyncQueued=102354577628, SyncStart=102359391786, IssueDrawCommandsStart=102359448820, SwapBuffers=102597215501, FrameCompleted=102603496023, DequeueBufferDuration=39789, QueueBufferDuration=529254, GpuCompleted=0, 
