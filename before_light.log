@@ -1,0 +1,6 @@
+--------- beginning of main
+--------- beginning of system
+01-02 07:40:55.984 I/ActivityTaskManager( 1950): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity} from uid 2000
+01-02 07:40:56.970 I/ActivityTaskManager( 1950): Displayed com.svartifoss.snfell/.view.mainactivity.MainActivity: +923ms
+01-02 07:40:57.425 I/ActivityTaskManager( 1950): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10148
+01-02 07:42:33.261 I/OpenGLRenderer( 2116): Davey! duration=702ms; Flags=0, IntendedVsync=394470446122, Vsync=394820446108, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=394830985351, AnimationStart=394830998852, PerformTraversalsStart=394831272152, DrawStart=395156267676, SyncQueued=395156359296, SyncStart=395255615227, IssueDrawCommandsStart=395259287801, SwapBuffers=395259865819, FrameCompleted=395271903768, DequeueBufferDuration=164000, QueueBufferDuration=9915000, 

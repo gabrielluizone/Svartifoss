@@ -1,0 +1,7 @@
+--------- beginning of system
+--------- beginning of main
+01-02 07:40:34.991 I/ActivityTaskManager( 1950): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity} from uid 2000
+01-02 07:40:35.101 I/ActivityTaskManager( 1950): Config changes=20000400 {1.0 310mcc260mnc [en_US] ldltr sw360dp w360dp h728dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1600) mAppBounds=Rect(0, 0 - 720, 1504) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.415}
+01-02 07:40:35.102 I/ActivityTaskManager( 1950): Override config changes=20000400 {1.0 310mcc260mnc [en_US] ldltr sw360dp w360dp h728dp 320dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 720, 1600) mAppBounds=Rect(0, 0 - 720, 1504) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.415} for displayId=0
+01-02 07:40:36.704 I/ActivityTaskManager( 1950): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10148
+01-02 07:40:36.876 I/ActivityTaskManager( 1950): Displayed com.svartifoss.snfell/.view.mainactivity.MainActivity: +1s513ms
