@@ -24,19 +24,44 @@ class AmbientGeometryTest {
 
     /** The size it had before it was made to fit the round glass, which he asked to have back. */
     @Test
-    fun `the pill has the size it always had`() {
-        assertEquals(192f * .88f, AmbientGeometry.pillWidthDp(192f), .01f)
-        assertEquals(48f, AmbientGeometry.pillHeightDp(192f), .01f)
-        assertEquals(233f * .88f, AmbientGeometry.pillWidthDp(233f), .01f)
-        assertEquals(52f, AmbientGeometry.pillHeightDp(233f), .01f)
-        assertEquals("without play over it, its old place too",
-                233f * .94f - 52f, AmbientGeometry.pillTopDp(233f, AmbientGeometry.Play.NONE), .01f)
+    fun `a large watch has the pill as wide and as low as it always was`() {
+        val alone = AmbientGeometry.pill(233f, AmbientGeometry.Play.NONE)
+        assertEquals(233f * .88f, alone.width, .01f)
+        assertEquals(52f, alone.height, .01f)
+        assertEquals(233f * .94f - 52f, alone.top, .01f)
+        val square = AmbientGeometry.pill(192f, AmbientGeometry.Play.NONE, round = false)
+        assertEquals(192f * .88f, square.width, .01f)
+        assertEquals("nothing is cut off a square one", 12f, square.wordsEnd, 0f)
+    }
+
+    /** Google turned 4.4.4 down for what the small round watch they look at cut off. */
+    @Test
+    fun `a small round watch has all of the pill on its glass`() {
+        for (screen in screens.filter { it < AmbientGeometry.LARGE_ROUND_DP }) for (play in plays) {
+            val pill = AmbientGeometry.pill(screen, play)
+            val corner = pill.height / 2f
+            // The far end of its half circle is straight away from the middle of the screen.
+            val reached = hypot(pill.width / 2f - corner, pill.top + corner - screen / 2f) + corner
+            assertTrue("$play on $screen dp reaches $reached", reached <= screen / 2f - AmbientGeometry.EDGE_MARGIN_DP + .01f)
+        }
+    }
+
+    @Test
+    fun `its icon and its words are on the glass of every watch`() {
+        for (screen in screens) for (play in plays) {
+            val pill = AmbientGeometry.pill(screen, play)
+            val middle = pill.top + pill.height / 2f - screen / 2f
+            val glass = screen / 2f - AmbientGeometry.EDGE_MARGIN_DP + .01f
+            assertTrue("$play on $screen dp, the icon",
+                    hypot(pill.width / 2f - pill.iconStart - pill.icon * .125f, middle + 5f) <= glass)
+            assertTrue("$play on $screen dp, the words", hypot(pill.width / 2f - pill.wordsEnd, middle + 13f) <= glass)
+        }
     }
 
     @Test
     fun `the pill keeps its distance from play`() {
         for (screen in screens) for (play in plays - AmbientGeometry.Play.NONE) {
-            val gap = AmbientGeometry.pillTopDp(screen, play) - screen / 2f - playRadius(screen, play)
+            val gap = AmbientGeometry.pill(screen, play).top - screen / 2f - playRadius(screen, play)
             // On the smallest watches there is, a little less, or it would leave the glass.
             assertTrue("$play on $screen dp: $gap", gap >= if (screen < 192f) 6f else 7.5f)
             assertTrue("$play on $screen dp: $gap", gap <= 17f)
@@ -48,21 +73,17 @@ class AmbientGeometryTest {
     fun `play has the artist as far above it as the pill below`() {
         val screen = 240f
         val above = screen / 2f - 36f - (screen * FaceGeometry.Expressive.TEXT_TOP_FRACTION + 33.5f)
-        val below = AmbientGeometry.pillTopDp(screen, AmbientGeometry.Play.COOKIE) - screen / 2f - 36f
+        val below = AmbientGeometry.pill(screen, AmbientGeometry.Play.COOKIE).top - screen / 2f - 36f
         assertEquals(above, below, .01f)
     }
 
     @Test
-    fun `the words of the pill stay on the glass and have room`() {
+    fun `the words of the pill have room`() {
         for (screen in screens) for (play in plays) {
-            val top = AmbientGeometry.pillTopDp(screen, play)
-            val end = AmbientGeometry.pillWidthDp(screen) / 2f - AmbientGeometry.pillWordsEndDp(screen, top)
-            val foot = top + AmbientGeometry.pillHeightDp(screen) / 2f + 13f - screen / 2f
-            assertTrue("$play on $screen dp", hypot(end, foot) <= screen / 2f - AmbientGeometry.EDGE_MARGIN_DP + .01f)
-            val words = end + AmbientGeometry.pillWidthDp(screen) / 2f - 46f
-            assertTrue("$play on $screen dp: $words", words >= 78f)
+            val pill = AmbientGeometry.pill(screen, play)
+            val words = pill.width - pill.iconStart - pill.icon - pill.gap - pill.wordsEnd
+            assertTrue("$play on $screen dp: $words", words >= if (screen < 192f) 60f else 75f)
         }
-        assertEquals(12f, AmbientGeometry.pillWordsEndDp(200f, 140f, round = false), 0f)
     }
 
     @Test
@@ -77,7 +98,7 @@ class AmbientGeometryTest {
     fun `the ring ends above the pill`() {
         screens.forEach { screen ->
             val radius = screen * (.5f - AmbientGeometry.RING_INSET_FRACTION)
-            val pill = AmbientGeometry.pillTopDp(screen, AmbientGeometry.Play.NONE)
+            val pill = AmbientGeometry.pill(screen, AmbientGeometry.Play.NONE).top
             val pillTop = pill - screen / 2f
             val start = Math.toRadians(
                     AmbientGeometry.ringStartDegrees(screen, pill).toDouble())
@@ -146,7 +167,7 @@ class AmbientGeometryTest {
     @Test
     fun aTitleOfTwoLinesEndsAboveThePill() {
         for (screen in listOf(192f, 213f, 227f, 240f)) for (height in listOf(36f, 60f)) {
-            val pill = AmbientGeometry.pillTopDp(screen, AmbientGeometry.Play.NONE)
+            val pill = AmbientGeometry.pill(screen, AmbientGeometry.Play.NONE).top
             val end = (screen + height) / 2f - AmbientGeometry.centredLiftDp(screen, height, pill)
             assertTrue("$screen dp, $height tall", end <= pill - 4.9f)
         }

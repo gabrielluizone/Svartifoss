@@ -1377,8 +1377,7 @@ private fun upNextPillWidth(screen: Dp, height: Dp, designed: Dp): Dp {
  * is for the host to say ([AmbientControls]). The hairline outline and two short text lines keep the
  * emitted pixel budget low.
  *
- * It places itself, by what plays and pauses over it: see [AmbientGeometry.pillTopDp]. A round glass
- * cuts its lower corners, and its words stop before that.
+ * It places itself, by what plays and pauses over it: see [AmbientGeometry.pill].
  */
 @Composable
 internal fun BoxScope.AmbientUpNextPill(
@@ -1393,19 +1392,16 @@ internal fun BoxScope.AmbientUpNextPill(
     val title = state.upNextTitle.takeIf(String::isNotBlank)
             ?: stringResource(R.string.queue_empty)
     val detail = state.upNextArtist.takeIf(String::isNotBlank)?.let { "$title · $it" } ?: title
-    val top = AmbientGeometry.pillTopDp(screen.value, play)
-    val wordsEnd = AmbientGeometry.pillWordsEndDp(
-            screen.value, top, LocalConfiguration.current.isScreenRound)
+    val pill = AmbientGeometry.pill(screen.value, play, LocalConfiguration.current.isScreenRound)
 
     Row(
             modifier = Modifier
                     .align(Alignment.TopCenter)
-                    .padding(top = top.dp)
+                    .padding(top = pill.top.dp)
                     .ambientControl(AmbientControl.UpNext)
-                    .size(width = AmbientGeometry.pillWidthDp(screen.value).dp,
-                            height = AmbientGeometry.pillHeightDp(screen.value).dp)
+                    .size(width = pill.width.dp, height = pill.height.dp)
                     .border(1.25.dp, tint.copy(alpha = .42f * alpha), RoundedCornerShape(50))
-                    .padding(start = AmbientGeometry.PILL_PADDING_DP.dp, end = wordsEnd.dp),
+                    .padding(start = pill.iconStart.dp, end = pill.wordsEnd.dp),
             verticalAlignment = Alignment.CenterVertically
     ) {
         // AOD deliberately never publishes or paints album bitmaps: the monochrome queue glyph
@@ -1414,9 +1410,9 @@ internal fun BoxScope.AmbientUpNextPill(
                 painter = painterResource(R.drawable.ic_queue_music),
                 contentDescription = null,
                 tint = tint.copy(alpha = .68f * alpha),
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(pill.icon.dp)
         )
-        Column(Modifier.padding(start = 10.dp).weight(1f)) {
+        Column(Modifier.padding(start = pill.gap.dp).weight(1f)) {
             Text(
                     text = label,
                     color = tint.copy(alpha = .58f * alpha),
@@ -1555,6 +1551,7 @@ internal fun ChronoAmbientFace(state: NowPlayingFaceState) {
                 horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally)
         ) {
             if (state.ambientShowClock) {
+                AmbientNotesOverClock(state)
                 Text(
                         text = state.clockText,
                         color = tint.copy(alpha = .92f * intensity),
@@ -1577,7 +1574,7 @@ internal fun ChronoAmbientFace(state: NowPlayingFaceState) {
                         modifier = Modifier.padding(top = 6.dp)
                 )
             }
-            if (state.ambientShowTrackInfo && state.showArtist && state.artist.isNotBlank()) {
+            if (state.ambientShowTrackInfo && state.showArtist && state.ambientArtist.isNotBlank()) {
                 Row(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = state.blockArrangement(Arrangement.Center),
@@ -1585,7 +1582,7 @@ internal fun ChronoAmbientFace(state: NowPlayingFaceState) {
                 ) {
                     AmbientSourceIconGlyph(state, 11.dp, tint.copy(alpha = .55f * intensity))
                     Text(
-                            text = state.artist,
+                            text = state.ambientArtist,
                             color = tint.copy(alpha = .55f * intensity),
                             fontSize = 11.sp,
                             fontFamily = state.artistFont,
@@ -2468,10 +2465,11 @@ internal fun NowPlayingFaceState.blockVerticalArrangement(
 
 private fun NowPlayingFaceState.blockTopClearanceFraction(): Float = TitleBand.movedTop(showClock)
 
-/** The shared mini-button row or Up Next pill occupies the bottom band when its top is below 1. */
+/** The shared mini-button row or Up Next pill occupies the bottom band when its top is below 1, and
+ *  on the always-on screen the playback buttons can. */
 private fun NowPlayingFaceState.blockBottomClearanceFraction(): Float = maxOf(
         EDGE_MARGIN_FRACTION,
-        (1f - miniButtonsTopFraction).coerceAtLeast(0f))
+        (1f - minOf(miniButtonsTopFraction, ambientTransportTop ?: 1f)).coerceAtLeast(0f))
 
 /** Roughly two lines of track text plus its breathing room - the block most faces compose. */
 private const val ASSUMED_BLOCK_FRACTION = 0.20f
@@ -2928,7 +2926,8 @@ internal fun TrackTimeText(
  */
 @Composable
 internal fun AmbientSourceIconGlyph(state: NowPlayingFaceState, size: Dp, tint: Color) {
-    if (state.showsPausedStatus) {
+    // Once is enough: the mark at the clock says it too.
+    if (state.showsPausedStatus && !state.ambientClockNotes.paused) {
         Icon(
                 painter = painterResource(commonR.drawable.action_pause),
                 contentDescription = null,

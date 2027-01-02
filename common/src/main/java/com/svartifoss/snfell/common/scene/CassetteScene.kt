@@ -233,7 +233,7 @@ internal object CassetteScene : Scene() {
             pen.clock(it, CENTER, 178f, Lettering(SceneFont(now.clockFamily, 500), 32f), now.ink(.88f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 199f, Lettering(SceneFont(now.titleFamily, 500), 17f), now.ink(.62f), 130f,
+            pen.line(now.title, CENTER, 199f, Lettering(SceneFont(now.titleFamily, 500), 17f), now.titleInk, 130f,
                     min = 12f)
         }
     }

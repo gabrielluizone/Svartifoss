@@ -37,6 +37,7 @@
         <item>Цял ден</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
+        <item>@string/aod_shift_system</item>
         <item>Лек</item>
         <item>Нормален</item>
         <item>Широк</item>

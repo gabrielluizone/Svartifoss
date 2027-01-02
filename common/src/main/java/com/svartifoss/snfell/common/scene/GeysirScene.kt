@@ -115,7 +115,7 @@ internal object GeysirScene : Scene() {
             pen.clock(it, CENTER, POOL_Y + 12f, Lettering(SceneFont(now.clockFamily), 34f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 186f, Lettering(SceneFont(now.titleFamily), 14f), now.ink(.6f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 186f, Lettering(SceneFont(now.titleFamily), 14f), now.titleInk, 150f, min = 12f)
         }
     }
 }

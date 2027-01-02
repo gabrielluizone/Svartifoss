@@ -5,6 +5,18 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class AmbientRoomTest {
+
+    /** The line over its digits makes the block of a large clock longer at both its ends. */
+    @Test
+    fun `a large clock with the date over it makes room for both`() {
+        for (style in AodStandaloneStyles.ALL) {
+            val bare = AmbientRoom.of(style, .752f)
+            val dated = AmbientRoom.of(style, .752f, notes = true)
+            assertTrue(style, dated.scale <= bare.scale)
+        }
+        assertEquals("the small clock has them at its sides", AmbientRoom.of("verse", .752f),
+                AmbientRoom.of("verse", .752f, notes = true))
+    }
     private val styles = listOf(
             "chrono", "minute_ring", "hex_frame", "carousel", "split", "artist", "ribbon", "frame")
 

@@ -189,7 +189,7 @@ internal object LamplightScene : Scene() {
             }
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 160f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 124f, min = 12f)
+            pen.line(now.title, CENTER, 160f, Lettering(SceneFont(now.titleFamily), 12f), now.titleInk, 124f, min = 12f)
         }
     }
 }
