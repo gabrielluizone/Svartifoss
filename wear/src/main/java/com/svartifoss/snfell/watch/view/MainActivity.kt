@@ -6246,16 +6246,16 @@ class MainActivity : WearCompanionWatchActivity(),
         return percent.coerceIn(0, SHADING_MAX_PERCENT) / 100f
     }
 
-    /** Colour that tints the shading gradient. Black by default; album/desaturated/custom resolve
-     *  to a dark, still-chromatic tone so the overlay keeps darkening while carrying the hue. */
+    /** Colour that tints the shading gradient. Black by default; album/desaturated resolve to a
+     *  dark, still-chromatic tone so the overlay keeps darkening while carrying the hue. One that was
+     *  picked is the one that is drawn, a pale one too: the text over it is measured on it. */
     private fun resolvedShadingColor(): Int {
         val accent = currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor
         return when (shadingColorMode) {
             "album" -> PaletteTransforms.shadingTone(accent)
             "desaturated" ->
                 PaletteTransforms.shadingTone(PaletteTransforms.softenedAlbumAccent(accent))
-            "custom" -> parseHexColorOrNull(shadingCustomColor)
-                    ?.let { PaletteTransforms.shadingTone(it) } ?: Color.BLACK
+            "custom" -> parseHexColorOrNull(shadingCustomColor) ?: Color.BLACK
             else -> Color.BLACK
         }
     }
@@ -6301,8 +6301,7 @@ class MainActivity : WearCompanionWatchActivity(),
                 PaletteTransforms.shadingTone(resolvedTertiaryAccent())
             BackgroundLayerColor.DESATURATED ->
                 PaletteTransforms.shadingTone(PaletteTransforms.softenedAlbumAccent(accent))
-            BackgroundLayerColor.CUSTOM -> parseHexColorOrNull(layer.customColor)
-                    ?.let { PaletteTransforms.shadingTone(it) } ?: Color.BLACK
+            BackgroundLayerColor.CUSTOM -> parseHexColorOrNull(layer.customColor) ?: Color.BLACK
             else -> Color.BLACK
         }
     }

@@ -54,6 +54,28 @@ class KeptLookMigrationTest {
     }
 
     @Test
+    fun `a pale shading that was drawn dark is stored as the dark one`() {
+        val stack = "1|w.sunset|s.full_filter.120.custom.#F4E8D0|f.flood.100.custom.#F4E8D0"
+        val dark = BackgroundLayerStack.encode(BackgroundLayerStack.parse(stack)!!.map {
+            if (it.kind == BackgroundLayerKind.SHADE) it.copy(customColor = tone("#F4E8D0")) else it
+        })
+        assertEquals(
+                mapOf("wear_shading_custom_color@poster" to tone("#F4E8D0"), "wear_background_layers@poster" to dark),
+                KeptLookMigration.rewrites(mapOf(
+                        "wear_shading_color_mode@poster" to "custom",
+                        "wear_shading_custom_color@poster" to "#F4E8D0",
+                        "wear_shading_custom_color@bento" to "#F4E8D0",
+                        "wear_background_layers@poster" to stack, "wear_background_layers@bento" to ""), null))
+        assertEquals(mapOf("wear_background_layers" to dark),
+                KeptLookMigration.rewritesOfTheme(mapOf("wear_background_layers" to stack), "bento"))
+        // And once it is, there is nothing more to do.
+        assertEquals(none, KeptLookMigration.rewritesOfTheme(mapOf("wear_background_layers" to dark), "bento"))
+    }
+
+    private fun tone(color: String): String = String.format("#%06X",
+            PaletteTransforms.shadingTone(color.removePrefix("#").toInt(16) or 0xFF000000.toInt()) and 0xFFFFFF)
+
+    @Test
     fun `a colour that was shown as it is stays, and so does one that is adapted`() {
         val picked = mapOf("wear_title_color_mode" to "custom", "wear_title_adaptive_contrast" to false)
         assertEquals(none, KeptLookMigration.rewrites(picked + ("wear_title_custom_color" to "#FFE9A8"), null))

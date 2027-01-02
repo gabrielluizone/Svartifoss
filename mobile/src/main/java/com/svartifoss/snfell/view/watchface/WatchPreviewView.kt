@@ -4885,8 +4885,7 @@ class WatchPreviewView @JvmOverloads constructor(
         BackgroundLayerColor.TERTIARY -> PaletteTransforms.shadingTone(albumTertiaryAccent())
         BackgroundLayerColor.DESATURATED -> PaletteTransforms.shadingTone(
                 PaletteTransforms.softenedAlbumAccent(albumAccent()))
-        BackgroundLayerColor.CUSTOM -> parseHexOrNull(layer.customColor)
-                ?.let { PaletteTransforms.shadingTone(it) } ?: Color.BLACK
+        BackgroundLayerColor.CUSTOM -> parseHexOrNull(layer.customColor) ?: Color.BLACK
         else -> Color.BLACK
     }
 
