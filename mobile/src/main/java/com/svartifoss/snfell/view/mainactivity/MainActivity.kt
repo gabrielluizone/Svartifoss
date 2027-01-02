@@ -515,6 +515,8 @@ class MainActivity : WearCompanionPhoneActivity(),
         // Enable marquee for scrolling song titles
         binding.miniTitle.isSelected = true
         binding.miniArtist.isSelected = true
+        // As in Queue, older Android versions ignore clipToOutline in the layout.
+        binding.miniAlbumArt.clipToOutline = true
 
         // Click to expand song details
         binding.miniMetadataContainer.setOnClickListener {
