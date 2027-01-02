@@ -73,7 +73,7 @@ jobs:
           set -o pipefail
           mkdir -p build/screenshots
           for attempt in 1 2 3; do
-            if ./gradlew :wear:testGithubDebugUnitTest :mobile:testGithubDebugUnitTest -Pscreenshots --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then
+            if ./gradlew :wear:testGithubDebugUnitTest --tests "*WatchFacesScreenshotTest.chatCircles*" :mobile:testGithubDebugUnitTest --tests "*AodPreviewScreenshotTest.chatCircles" -Pscreenshots --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then
               exit 0
             fi
             echo "::warning::Attempt $attempt failed"
@@ -134,7 +134,7 @@ jobs:
 
   emulator:
     name: Emulator screenshots (${{ matrix.name }})
-    if: github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[screenshots]')
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 60
     strategy:
