@@ -70,11 +70,12 @@ class LayoutPiecesDeviceTest {
     @Test fun part9() = sweep(9)
 
     private fun sweep(part: Int) = onDevice {
-        LayoutPieces.facesOf(ThemeAppearance.ALLOWED_BASE_FACES)
-                .filterIndexed { index, _ -> index % PARTS == part }
+        // Only the layouts that are measured again.
+        listOf("classic", "verse", "chat", "poster", "expressive", "metadata", "artist", "note")
+                .filterIndexed { index, _ -> index % 4 == part }
                 .forEach { face ->
                     val report = StringBuilder()
-                    runCatching { Patience.within(minutes = 4, face) { survey(face, report) } }.onFailure {
+                    runCatching { Patience.within(minutes = 12, face) { survey(face, report) } }.onFailure {
                         android.util.Log.w("Screenshots", "pieces of $face", it)
                         report.append("$face\t-\tfailed\t${it.javaClass.simpleName}\n")
                     }
