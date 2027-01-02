@@ -39,6 +39,13 @@ class MusicStateDedupeTest {
         assertNull(MusicStateDedupe.firstDifference(withIcon, MusicState.parseFrom(withIcon.toByteArray())))
     }
 
+    @Test
+    fun `an updated phone app tells the watch that it has a list of outputs`() {
+        val updated = playing.toBuilder().setAudioOutputList(true).build()
+        assertEquals("audio output list false -> true",
+                MusicStateDedupe.firstDifference(playing, updated))
+    }
+
     /** What the dedupe exists for: a player reporting its position once a second, stamped anew. */
     @Test
     fun `a position that moved with the clock is nothing new`() {

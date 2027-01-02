@@ -95,8 +95,9 @@ message MusicState {
   optional int32 trackBackSeconds = 25 [default = 0];
   optional int32 trackForwardSeconds = 26 [default = 0];
 
-  // The phone can list its audio outputs and change to one of them, so the watch shows them itself
-  // instead of opening the switcher on the phone (Android 15, with the access given in Settings).
+  // The phone can change to another of its audio outputs when the watch asks (Android 15, with the
+  // access given in Settings). Without it the list only shows where the sound is, and a pick opens
+  // the switcher on the phone - see [audioOutputList].
   optional bool audioOutputs = 27 [default = false];
 
   // What can be said about liking the track that is playing. [liked] alone could not: its false
@@ -117,6 +118,11 @@ message MusicState {
   // them, so with this the watch can work out the next one and draw it before the phone answers.
   // See VolumeLevels. 0 (and absent, from an older phone) means it is not known.
   optional int32 volumeLevels = 31 [default = 0];
+
+  // The phone answers MESSAGE_AUDIO_OUTPUTS whether or not it may move the sound ([audioOutputs]),
+  // and its link svartifoss://audio-output/pair opens the pairing screen. Absent from a phone app
+  // that is older than either, where the watch opens the switcher on the phone as before.
+  optional bool audioOutputList = 32 [default = false];
 }
 
 enum LikeState {

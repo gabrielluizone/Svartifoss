@@ -22,10 +22,10 @@ import timber.log.Timber
  * and finishes as soon as one opened; the switcher itself is System UI's or Settings', so it stays
  * up after this is gone.
  *
- * Choosing where the *phone* plays from the *watch*, in the watch's own interface, would need the
- * phone to route another app's audio, which Android grants only to a companion app holding
- * `MEDIA_ROUTING_CONTROL` (Android 15) or to the system. This opens the phone's own list instead,
- * which every version allows.
+ * The watch shows the outputs itself, but choosing one there needs the phone to route another app's
+ * audio, which Android grants only to a companion app holding `MEDIA_ROUTING_CONTROL` (Android 15,
+ * see `WatchAudioAccess`) or to the system. Everywhere else a pick on the watch opens the phone's
+ * own list, which every version allows.
  *
  * Exported because the companion app is what starts it. Anything else that opens the link gets the
  * same harmless result: the output switcher on screen.
@@ -48,7 +48,10 @@ class AudioOutputSwitcherActivity : Activity() {
         }
         opened = true
         val targetPackage = DirectTransportControl(this).targetPackage()
-        val route = AudioOutputRoute.forSdk(Build.VERSION.SDK_INT).firstOrNull { open(it, targetPackage) }
+        val pairing = intent?.data?.path == PATH_PAIR
+        val routes = if (pairing) AudioOutputRoute.forPairing
+        else AudioOutputRoute.forSdk(Build.VERSION.SDK_INT)
+        val route = routes.firstOrNull { open(it, targetPackage) }
         Timber.i("Audio output switcher for %s opened by %s", targetPackage, route)
         finish()
         @Suppress("DEPRECATION")
@@ -73,6 +76,8 @@ class AudioOutputSwitcherActivity : Activity() {
                     startSystemActivity(Intent(Settings.Panel.ACTION_VOLUME))
             AudioOutputRoute.BLUETOOTH_SETTINGS ->
                 startSystemActivity(Intent(Settings.ACTION_BLUETOOTH_SETTINGS))
+            AudioOutputRoute.BLUETOOTH_PAIRING ->
+                startSystemActivity(Intent(ACTION_BLUETOOTH_PAIRING_SETTINGS))
         }
     } catch (e: RuntimeException) {
         // SecurityException from a panel that turned out to be guarded, ActivityNotFound from one
@@ -114,10 +119,13 @@ class AudioOutputSwitcherActivity : Activity() {
 
     private companion object {
         const val STATE_OPENED = "opened"
+        /** `svartifoss://audio-output/pair`: "Pair new device", the last row of the watch's list. */
+        const val PATH_PAIR = "/pair"
         const val SYSTEM_UI_PACKAGE = "com.android.systemui"
         const val ACTION_MEDIA_OUTPUT_DIALOG = "com.android.systemui.action.LAUNCH_MEDIA_OUTPUT_DIALOG"
         const val EXTRA_DIALOG_PACKAGE = "package_name"
         const val ACTION_MEDIA_OUTPUT_PANEL = "com.android.settings.panel.action.MEDIA_OUTPUT"
         const val EXTRA_PANEL_PACKAGE = "com.android.settings.panel.extra.PACKAGE_NAME"
+        const val ACTION_BLUETOOTH_PAIRING_SETTINGS = "android.settings.BLUETOOTH_PAIRING_SETTINGS"
     }
 }

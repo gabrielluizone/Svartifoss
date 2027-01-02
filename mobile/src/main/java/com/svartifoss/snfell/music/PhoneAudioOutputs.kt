@@ -16,20 +16,6 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withTimeoutOrNull
 import timber.log.Timber
 
-/** A place the sound of the playing app can come out of. */
-internal data class AudioOutput(val id: String, val name: String, val kind: Kind, val selected: Boolean) {
-    enum class Kind { PHONE, HEADPHONES, SPEAKER }
-
-    companion object {
-        /**
-         * What the watch lists: the one in use first, and one row per device. A device that several
-         * apps can play to is reported once by each of them, under the same name.
-         */
-        fun offer(found: List<AudioOutput>): List<AudioOutput> =
-                found.sortedByDescending { it.selected }.distinctBy { it.name.trim().lowercase() }
-    }
-}
-
 /**
  * Lists where the playing app's sound can go and moves it there, for the watch.
  *
@@ -85,7 +71,7 @@ internal class PhoneAudioOutputs(private val context: Context, private val scope
     }
 
     @RequiresApi(35)
-    private class AppRoutes(context: Context, val packageName: String) {
+    private class AppRoutes(private val context: Context, val packageName: String) {
         var lost = false
             private set
         private val executor = context.mainExecutor
@@ -130,8 +116,11 @@ internal class PhoneAudioOutputs(private val context: Context, private val scope
 
         fun outputs(): List<AudioOutput> {
             val selected = selected()
+            val bluetooth = BluetoothKinds.read(context)
             return (all().values + selected).distinctBy { it.id }.map { route ->
-                AudioOutput(route.id, route.name.toString(), kindOf(route.type),
+                val name = route.name.toString()
+                AudioOutput(route.id, name,
+                        AudioOutput.routeKind(route.type, bluetooth[name.trim().lowercase()]),
                         selected.any { it.id == route.id })
             }
         }
@@ -187,13 +176,5 @@ internal class PhoneAudioOutputs(private val context: Context, private val scope
             }
         }
 
-        @RequiresApi(34)
-        private fun kindOf(type: Int): AudioOutput.Kind = when (type) {
-            MediaRoute2Info.TYPE_BUILTIN_SPEAKER -> AudioOutput.Kind.PHONE
-            MediaRoute2Info.TYPE_WIRED_HEADSET, MediaRoute2Info.TYPE_WIRED_HEADPHONES,
-            MediaRoute2Info.TYPE_USB_HEADSET, MediaRoute2Info.TYPE_BLUETOOTH_A2DP,
-            MediaRoute2Info.TYPE_BLE_HEADSET, MediaRoute2Info.TYPE_HEARING_AID -> AudioOutput.Kind.HEADPHONES
-            else -> AudioOutput.Kind.SPEAKER
-        }
     }
 }

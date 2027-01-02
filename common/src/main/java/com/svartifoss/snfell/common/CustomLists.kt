@@ -45,7 +45,8 @@ object CustomLists {
      *  things left before their end (see [UnfinishedEntry]), which selecting does start. */
     const val OPEN_PLAYERS = "OpenPlayers"
 
-    /** Where the phone's sound can go. Offered only while `MusicState.audioOutputs` is set. */
+    /** Where the phone's sound can go. Asked for only while `MusicState.audioOutputList` is set;
+     *  `MusicState.audioOutputs` says whether a pick moves it. */
     const val AUDIO_OUTPUTS = "AudioOutputs"
 
     const val SPECIAL_ITEM_ERROR = "ErrorItem"

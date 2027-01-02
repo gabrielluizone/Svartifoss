@@ -2084,6 +2084,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         val actionIconsByKey = watchInfoProvider.value?.watchInfo?.actionIconsByKey == true
 
         musicStateBuilder.time = System.currentTimeMillis().toInt()
+        musicStateBuilder.audioOutputList = true
 
         // Each binder read of metadata can unparcel a new cover. Share this reading across
         // the position estimate, pending seek, sleep timer and artwork for this state only.
@@ -5027,13 +5028,21 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
 
     /** Answers the menu of the watch at [node], which asked where the phone's sound can go. */
     private suspend fun answerAudioOutputs(node: String) {
-        val found = audioOutputApp()?.let { audioOutputs.of(it) }.orEmpty()
+        val found = audioOutputApp()?.takeIf { PhoneAudioOutputs.allowed(this) }
+                ?.let { audioOutputs.of(it) }
+                // The sound cannot be moved from here, but where it is can still be told.
+                ?: ConnectedAudioOutputs(this).read(playsElsewhere = currentMediaController
+                        ?.playbackInfo?.playbackType == MediaController.PlaybackInfo.PLAYBACK_TYPE_REMOTE)
         Timber.d("Audio outputs: %s", found)
         val entries = found.map { output ->
             val icon = ContextCompat.getDrawable(this, when (output.kind) {
                 AudioOutput.Kind.PHONE -> R.drawable.ic_phone
                 AudioOutput.Kind.HEADPHONES -> R.drawable.ic_headphones
-                AudioOutput.Kind.SPEAKER -> R.drawable.ic_volume_up
+                AudioOutput.Kind.EARBUDS -> R.drawable.ic_earbuds
+                AudioOutput.Kind.SPEAKER -> R.drawable.ic_speaker
+                AudioOutput.Kind.TV -> R.drawable.ic_tv
+                AudioOutput.Kind.CAR -> R.drawable.ic_directions_car
+                AudioOutput.Kind.WATCH -> R.drawable.ic_watch
             })?.mutate()?.apply { setTint(Color.WHITE) }
             CustomList.ListEntry.newBuilder()
                     .setEntryId(output.id)
@@ -5047,9 +5056,10 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                     }
                     .build()
         }.ifEmpty { listOf(messageEntry(getString(R.string.error_no_audio_outputs))) }
+        val list = listMessage(CustomLists.AUDIO_OUTPUTS, entries).toBuilder()
+        found.firstOrNull { it.selected }?.let { list.activeEntryId = it.id }
         Wearable.getMessageClient(applicationContext)
-                .sendMessage(node, CommPaths.MESSAGE_OPEN_PLAYERS_LIST,
-                        listMessage(CustomLists.AUDIO_OUTPUTS, entries).toByteArray())
+                .sendMessage(node, CommPaths.MESSAGE_OPEN_PLAYERS_LIST, list.build().toByteArray())
                 .await()
     }
 

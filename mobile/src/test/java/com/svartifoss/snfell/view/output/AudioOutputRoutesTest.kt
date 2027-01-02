@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.output
 
+import com.svartifoss.snfell.view.output.AudioOutputRoute.BLUETOOTH_PAIRING
 import com.svartifoss.snfell.view.output.AudioOutputRoute.BLUETOOTH_SETTINGS
 import com.svartifoss.snfell.view.output.AudioOutputRoute.MEDIA_OUTPUT_DIALOG
 import com.svartifoss.snfell.view.output.AudioOutputRoute.MEDIA_OUTPUT_PANEL
@@ -20,5 +21,10 @@ class AudioOutputRoutesTest {
         // Android 10 has the media-output panel, behind a system permission - so not offered.
         assertEquals(listOf(VOLUME_PANEL, BLUETOOTH_SETTINGS), AudioOutputRoute.forSdk(29))
         assertEquals(listOf(BLUETOOTH_SETTINGS), AudioOutputRoute.forSdk(23))
+    }
+
+    @Test
+    fun `pairing opens the search for a device, and the Bluetooth list where there is none`() {
+        assertEquals(listOf(BLUETOOTH_PAIRING, BLUETOOTH_SETTINGS), AudioOutputRoute.forPairing)
     }
 }

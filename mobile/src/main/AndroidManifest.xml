@@ -25,6 +25,9 @@
     <uses-permission android:name="android.permission.REQUEST_COMPANION_PROFILE_WATCH" />
     <!-- To ask for the watch by its address: that window does not find one already paired. -->
     <uses-permission android:name="android.permission.BLUETOOTH_CONNECT" />
+    <!-- The same on the versions before that one: what a paired device is, for its icon on the
+         watch's list of audio outputs. Granted at install and never asked for. -->
+    <uses-permission android:name="android.permission.BLUETOOTH" android:maxSdkVersion="30" />
     <uses-permission android:name="android.permission.MEDIA_ROUTING_CONTROL"
         tools:ignore="ProtectedPermissions" />
     <uses-feature android:name="android.software.companion_device_setup" android:required="false" />

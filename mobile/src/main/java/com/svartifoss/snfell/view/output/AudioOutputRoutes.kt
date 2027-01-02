@@ -20,13 +20,19 @@ package com.svartifoss.snfell.view.output
  *   playing and opens the list from there.
  * - [BLUETOOTH_SETTINGS]: on every version, the honest last resort - where the device a person is
  *   after would be connected anyway.
+ *
+ * "Pair new device" on the watch wants none of those but the search for a device:
+ *
+ * - [BLUETOOTH_PAIRING]: the screen Settings opens from its own "Pair new device" row. The action
+ *   is not in the SDK, so a phone without it gets [BLUETOOTH_SETTINGS], one tap away from it.
  */
 enum class AudioOutputRoute {
     SYSTEM_SWITCHER,
     MEDIA_OUTPUT_DIALOG,
     MEDIA_OUTPUT_PANEL,
     VOLUME_PANEL,
-    BLUETOOTH_SETTINGS;
+    BLUETOOTH_SETTINGS,
+    BLUETOOTH_PAIRING;
 
     companion object {
         fun forSdk(sdkInt: Int): List<AudioOutputRoute> = buildList {
@@ -36,5 +42,7 @@ enum class AudioOutputRoute {
             if (sdkInt >= 29) add(VOLUME_PANEL)
             add(BLUETOOTH_SETTINGS)
         }
+
+        val forPairing: List<AudioOutputRoute> = listOf(BLUETOOTH_PAIRING, BLUETOOTH_SETTINGS)
     }
 }
