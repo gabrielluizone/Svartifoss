@@ -1130,7 +1130,6 @@
     <string name="setting_wear_aod_intensity">ڕووناکی هەمیشە چالاک</string>
     <string name="setting_wear_aod_intensity_description">شاشەی هەمیشە چالاک چەند ڕوون render دەبێت (20–100%%). کەمتر تاریکترە و باتری کەمتر بەکاردەهێنێت. ئێستا &lt;b>%1$s%%&lt;/b>.</string>
     <string name="setting_wear_aod_show_transport">دوگمە transport ـەکان لە شاشەی هەمیشە چالاک</string>
-    <string name="setting_wear_aod_show_transport_description">دوگمە outline ـەکانی previous/play/next لە شێوازە visual always-on ـە پشتگیریکراوەکان پیشان بدە. کاتێک شاشە تاریکە ناتوانرێت لێیان بدرێت، بەڵام دانێک کاتژمێر هەڵدەستێنێت لە کاتێکدا دوگمەکە پێشتر لە ژێر پەنجەتە.</string>
     <string name="setting_wear_aod_show_progress">حلقەی پێشکەوتن لە شاشەی هەمیشە چالاک</string>
     <string name="setting_wear_aod_show_progress_description">حلقەی پێشکەوتنی دەوری play button لە ambient mode پیشان بدە — شوێنەکە لەوێ نزیکەی هەر خولەکێک یەکجار نوێ دەبێتەوە</string>
     <string name="setting_wear_aod_show_pills">تراکی داهاتوو لە شاشەی هەمیشە چالاک</string>

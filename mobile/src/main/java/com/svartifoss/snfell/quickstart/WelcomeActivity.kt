@@ -103,6 +103,7 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
     private var intro: WelcomeIntro? = null
     private val introOver = CompletableDeferred<Unit>()
     private var ignoringTouch = false
+    private var darkMarks: Boolean? = null
 
     /** What the glass shows of each photo view, while that view holds a photo. */
     private val glassLayers = HashMap<ImageView, GlassLayer>()
@@ -164,6 +165,8 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
 
     override fun onStart() {
         super.onStart()
+        // Asked again on every start, because the theme puts its own marks on the window too.
+        darkMarks = null
         markBars()
     }
 
@@ -171,9 +174,11 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
      *  light theme's opening still covers it. */
     private fun markBars() {
         val dark = intro?.coversPhoto == true && !PhoneTheme.isDark(this)
+        if (dark == darkMarks) return
+        darkMarks = dark
         WindowCompat.getInsetsController(window, root).apply {
-            if (isAppearanceLightStatusBars != dark) isAppearanceLightStatusBars = dark
-            if (isAppearanceLightNavigationBars != dark) isAppearanceLightNavigationBars = dark
+            isAppearanceLightStatusBars = dark
+            isAppearanceLightNavigationBars = dark
         }
     }
 

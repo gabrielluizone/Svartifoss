@@ -131,7 +131,7 @@ internal object InstantScene : Scene() {
         val top = CENTER_Y - TALL / 2f + EDGE
         canvas.drawRect(CENTER - PHOTO / 2f, top, CENTER + PHOTO / 2f, top + PHOTO, pen.stroke(now.ink(.2f), 1f))
         now.clock?.let {
-            pen.text(it, CENTER, top + PHOTO / 2f + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.88f))
+            pen.clock(it, CENTER, top + PHOTO / 2f + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.88f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, top + PHOTO + 22f, Lettering(SceneFont(now.titleFamily), 15f), now.ink(.6f),

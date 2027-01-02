@@ -782,7 +782,6 @@
     <string name="setting_wear_aod_intensity">Svjetlina uvijek uključenog zaslona</string>
     <string name="setting_wear_aod_intensity_description">Određuje svjetlinu uvijek uključenog zaslona (20–100%%). Niža vrijednost je tamnija i troši manje baterije. Trenutačno <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Gumbi reprodukcije na uvijek uključenom zaslonu</string>
-    <string name="setting_wear_aod_show_transport_description">Prikaži obrubljene gumbe prethodno/reprodukcija/sljedeće u podržanim vizualnim stilovima uvijek uključenog zaslona. Ne mogu se dodirnuti dok je zaslon zatamnjen, ali dodir budi sat s gumbom već ispod prsta.</string>
     <string name="setting_wear_aod_show_progress">Prsten napretka na uvijek uključenom zaslonu</string>
     <string name="setting_wear_aod_show_progress_description">Prikaži prsten napretka oko gumba za reprodukciju u ambijentalnom načinu — položaj se ondje osvježava samo otprilike jednom u minuti</string>
     <string name="setting_wear_aod_show_pills">Sljedeće na uvijek uključenom zaslonu</string>

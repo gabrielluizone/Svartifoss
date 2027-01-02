@@ -446,8 +446,9 @@ data class NowPlayingFaceState(
         val clockText: String = "",
         /** True while the watch is in ambient (always-on display) mode. Faces must render an
          *  outlined, animation-free, mostly-black variant: no fills, no marquee, no track time
-         *  and no touch affordances (input is dead in ambient anyway). The optional static
-         *  Up Next pill is independently controlled by [ambientShowPills]. */
+         *  and no touch handling of their own. The touch that wakes the watch is the host's, which
+         *  asks [AmbientControls] what was drawn under it. The optional static Up Next pill is
+         *  independently controlled by [ambientShowPills]. */
         val ambient: Boolean = false,
         /** Whether the title/artist lines should show in ambient mode
          *  (MiscPreferences.WEAR_AOD_SHOW_TRACK_INFO). Ignored while [ambient] is false. */
@@ -468,8 +469,12 @@ data class NowPlayingFaceState(
         val ambientShowTransport: Boolean = true,
         /** Whether the progress ring shows in ambient mode (needs [ambientShowTransport]). */
         val ambientShowProgress: Boolean = true,
-        /** Whether the static outlined Up Next pill shows in supported ambient faces. */
+        /** Whether the static outlined Up Next pill shows in supported ambient faces. Off while the
+         *  mini buttons have that band, as on the player. */
         val ambientShowPills: Boolean = true,
+        /** Whether a row of mini buttons is at the bottom in ambient mode
+         *  (MiscPreferences.WEAR_AOD_SHOW_MINI_BUTTONS). */
+        val ambientRow: Boolean = false,
         /**
          * The cover as the always-on artwork controls resolved it, for a face that draws it
          * inside its own composition instead of relying on the host's full-screen ambient
@@ -654,6 +659,9 @@ data class NowPlayingFaceState(
      *  on both lines, and an empty player has nothing to say. */
     val showsPausedStatus: Boolean
         get() = artistIsStatus && !titleIsStatus && !playing && !idle
+
+    /** Where that row begins, as a part of the height, or 1 without one. */
+    val ambientRowTop: Float get() = if (ambientRow) miniButtonsTopFraction else 1f
 
     /**
      * The [FontFamily] to use for the track title. The explicit [titleFontKey] choice applies,

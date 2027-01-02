@@ -801,7 +801,6 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string name="setting_wear_aod_intensity">Әрдайым қосулы жарықтық</string>
     <string name="setting_wear_aod_intensity_description">Әрдайым қосулы дисплейдің жарықтығы (20–100%%). Төмен мән күңгірттеу және батареяны азырақ жұмсайды. Қазір <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Әрдайым қосулы дисплейдегі тасымалдау түймелері</string>
-    <string name="setting_wear_aod_show_transport_description">Қолдау көрсетілетін визуалды әрдайым қосулы стильдерде жиектелген алдыңғы/ойнату/келесі түймелерін көрсету. Экран күңгірт кезде оларды түртуге болмайды, бірақ түрту сағатты оятады және түйме саусағыңыздың астында дайын тұрады.</string>
     <string name="setting_wear_aod_show_progress">Әрдайым қосулы дисплейдегі прогресс сақинасы</string>
     <string name="setting_wear_aod_show_progress_description">Қоршаған режимде ойнату түймесінің айналасында прогресс сақинасын көрсету — ондағы орын шамамен минутына бір рет жаңарады</string>
     <string name="setting_wear_aod_show_pills">Әрдайым қосулы дисплейдегі Up Next</string>

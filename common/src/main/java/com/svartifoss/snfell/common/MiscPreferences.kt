@@ -303,12 +303,10 @@ object MiscPreferences {
     val WEAR_AOD_SHIFT: PreferenceDefinition<String> =
             SimplePreferenceDefinition("wear_aod_shift", AodShift.STANDARD.token)
 
-    /** Whether the tap that wakes a dimmed screen also does what it does on the player. Off by
-     *  default, since that tap is most often made to see the screen. Only from Wear OS 5 on, where
-     *  the system lets the app have it - see [WearPlatform.deliversWakingTouch]. Global: it is how
-     *  somebody uses the watch, not how a layout looks. */
-    val WEAR_AOD_TOUCH: PreferenceDefinition<Boolean> =
-            SimplePreferenceDefinition("wear_aod_touch", false)
+    /** What a tap on the dimmed screen does: "auto", "wake", "buttons" or "player" - see [AodTap].
+     *  Global: it is how somebody uses the watch, not how a layout looks. */
+    val WEAR_AOD_TAP: PreferenceDefinition<String> =
+            SimplePreferenceDefinition("wear_aod_tap", AodTap.AUTOMATIC.token)
 
     /** Show the clock on the always-on display. */
     val WEAR_AOD_SHOW_CLOCK: PreferenceDefinition<Boolean> = SimplePreferenceDefinition("wear_aod_show_clock", true)
@@ -340,6 +338,11 @@ object MiscPreferences {
     /** Show the static outlined Up Next pill on supported visual AOD styles. */
     val WEAR_AOD_SHOW_PILLS: PreferenceDefinition<Boolean> =
             SimplePreferenceDefinition("wear_aod_show_pills", true)
+
+    /** Show the mini buttons on the always-on display, as outlines - see [AodMiniButtons]. Off by
+     *  default, so that no theme made before this changes by itself. */
+    val WEAR_AOD_SHOW_MINI_BUTTONS: PreferenceDefinition<Boolean> =
+            SimplePreferenceDefinition("wear_aod_show_mini_buttons", false)
 
     /** Overall AOD brightness (20-100%): scales the alpha of the expressive AOD's outlines,
      *  glyphs and text, and of the classic/minimal AOD text block. Lower = dimmer = cheaper. */
@@ -1833,7 +1836,7 @@ object MiscPreferences {
             WEAR_AOD_STYLE, WEAR_AOD_SHOW_ART, WEAR_AOD_ART_TREATMENT,
             WEAR_AOD_SHOW_CLOCK, WEAR_AOD_SHOW_TRACK_INFO,
             WEAR_AOD_COLOR_MODE, WEAR_AOD_CUSTOM_COLOR, WEAR_AOD_SHOW_TRANSPORT, WEAR_AOD_SHOW_PROGRESS,
-            WEAR_AOD_SHOW_PILLS, WEAR_AOD_INTENSITY,
+            WEAR_AOD_SHOW_PILLS, WEAR_AOD_SHOW_MINI_BUTTONS, WEAR_AOD_INTENSITY,
             WEAR_CLOCK_COLOR_MODE, WEAR_CLOCK_CUSTOM_COLOR, WEAR_CLOCK_OPACITY, WEAR_CLOCK_FONT,
             WEAR_CLOCK_FONT_WEIGHT, WEAR_CLOCK_FONT_ITALIC, WEAR_CLOCK_FONT_SCALE,
             WEAR_CLOCK_FONT_TRACKING, WEAR_LYRICS_FONT,
@@ -1907,7 +1910,7 @@ object MiscPreferences {
             WEAR_MINI_BUTTONS_MODE, WEAR_GESTURES_MODE,
             WEAR_OVERLAY_BLUR_RADIUS,
             WEAR_OVERLAY_BACKDROP_STYLE,
-            WEAR_AOD_NIGHT_DIM, WEAR_AOD_SHIFT, WEAR_AOD_TOUCH,
+            WEAR_AOD_NIGHT_DIM, WEAR_AOD_SHIFT, WEAR_AOD_TAP,
             WEAR_VOLUME_STYLE, WEAR_VOLUME_LAYOUT, WEAR_VOLUME_THICKNESS,
             WEAR_VOLUME_HAPTICS,
             WEAR_QUICK_PANEL_STYLE, WEAR_QUICK_PANEL_LAYOUT, WEAR_UP_NEXT_PILL_STYLE,

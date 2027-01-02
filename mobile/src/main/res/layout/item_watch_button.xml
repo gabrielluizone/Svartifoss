@@ -15,7 +15,7 @@
     app:strokeColor="@color/svtfs_divider"
     app:strokeWidth="1dp">
 
-    <LinearLayout
+    <com.svartifoss.snfell.view.IconRow
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:gravity="center_vertical"
@@ -28,15 +28,15 @@
 
         <ImageView
             android:id="@+id/button_icon"
-            android:layout_width="36dp"
-            android:layout_height="36dp"
+            android:layout_width="28dp"
+            android:layout_height="28dp"
             android:background="@drawable/circle_icon_bg"
             android:contentDescription="@null"
-            android:padding="8dp"
+            android:padding="6dp"
             tools:ignore="UseAppTint"
             tools:src="@drawable/ic_watch" />
 
-        <LinearLayout
+        <com.svartifoss.snfell.view.CenteredTextBlock
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="12dp"
@@ -65,7 +65,7 @@
                 android:textSize="12sp"
                 tools:text="Tap: Play/pause · Hold: Queue" />
 
-        </LinearLayout>
+        </com.svartifoss.snfell.view.CenteredTextBlock>
 
         <ImageView
             android:layout_width="36dp"
@@ -77,6 +77,6 @@
             android:tint="@color/svtfs_text_secondary"
             tools:ignore="UseAppTint" />
 
-    </LinearLayout>
+    </com.svartifoss.snfell.view.IconRow>
 
 </com.google.android.material.card.MaterialCardView>

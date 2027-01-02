@@ -801,7 +801,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="setting_wear_aod_intensity">Her zaman açık parlaklığı</string>
     <string name="setting_wear_aod_intensity_description">Her zaman açık ekranın işleme parlaklığı (20–100%%). Daha düşük değer daha karanlıktır ve daha az pil kullanır. Geçerli değer: <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Her zaman açık ekranda oynatma düğmeleri</string>
-    <string name="setting_wear_aod_show_transport_description">Desteklenen görsel her zaman açık stillerinde çerçeveli önceki/oynat/sonraki düğmelerini gösterir. Ekran karartılmışken dokunulamazlar, ancak bir dokunuş saati parmağınız zaten düğmenin üzerindeyken uyandırır.</string>
     <string name="setting_wear_aod_show_progress">Her zaman açık ekranda ilerleme halkası</string>
     <string name="setting_wear_aod_show_progress_description">Ortam modunda oynat düğmesinin çevresindeki ilerleme halkasını göster — konum burada yaklaşık dakikada bir yenilenir</string>
     <string name="setting_wear_aod_show_pills">Her zaman açık ekranda Sıradaki</string>

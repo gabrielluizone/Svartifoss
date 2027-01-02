@@ -30,6 +30,7 @@ import com.svartifoss.snfell.view.watchface.home.WatchLook
 import com.svartifoss.snfell.view.watchface.home.WatchLookThumbnailer
 import com.svartifoss.snfell.view.watchface.home.WatchLooks
 import com.svartifoss.snfell.view.watchface.home.WatchLooksAdapter
+import com.svartifoss.snfell.view.watchface.theme.CommunityGalleryView
 import com.svartifoss.snfell.view.watchface.theme.ThemeFavorites
 import com.svartifoss.snfell.view.watchface.theme.ThemeRecency
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeRepository
@@ -121,22 +122,41 @@ class FavoriteThemesScreenshotTest {
         shoot("themes_applied_dark")
     }
 
-    /** Only the outline tells the applied theme, so it has to be there and on that row alone. */
+    /** Only the outline tells the applied theme, so it has to be there and on that card alone. */
     @Test
     fun onlyTheAppliedThemeIsOutlined() {
         apply(seed()[3])
+        for (view in CommunityGalleryView.values()) {
+            use(view)
+            onlyOneCardIsOutlined()
+        }
+    }
+
+    private fun onlyOneCardIsOutlined() {
         withActivity { activity ->
             val list = activity.findViewById<RecyclerView>(R.id.theme_list)
+            if (list.childCount < 6) {
+                // A theme to a screen: down to the applied one, the fourth under the heading.
+                list.scrollToPosition(4)
+                settle()
+            }
             val cards = (0 until list.childCount)
                     .mapNotNull { list.getChildAt(it).findViewById<MaterialCardView>(R.id.theme_card) }
-            assertTrue(cards.size > 3)
+            assertTrue(cards.size > 1)
             val (applied, others) = cards.partition { it.isSelected }
             assertEquals(1, applied.size)
             assertEquals(1, others.map { it.strokeWidth to it.strokeColor }.distinct().size)
             assertTrue(applied.single().strokeWidth > others.first().strokeWidth)
             assertTrue(applied.single().strokeColor != others.first().strokeColor)
-            assertEquals("the rows differ in height", 1, cards.map { it.height }.distinct().size)
+            for (beside in cards.groupBy { it.top }.values) {
+                assertEquals("cards side by side differ in height", 1,
+                        beside.map { it.height }.distinct().size)
+            }
         }
+    }
+
+    private fun use(view: CommunityGalleryView) {
+        prefs.edit().putString(CommunityGalleryView.WATCH_THEMES_PREFERENCE_KEY, view.preferenceValue).commit()
     }
 
     private fun apply(key: String) {
@@ -144,17 +164,28 @@ class FavoriteThemesScreenshotTest {
         repository.applyProfile(prefs, repository.load().first { "custom:${it.id}" == key })
     }
 
-    /** Drag, unstar, star, move by accessibility action, delete: what each leaves stored. */
+    /** Drag, unstar, star, move by accessibility action, delete: what each leaves stored, with the
+     *  favorites side by side and one under the other. */
     @Test
     fun whatEachGestureStores() {
-        val keys = seed()
+        use(CommunityGalleryView.GRID)
+        whatEachGestureStores(seed())
+    }
+
+    @Test
+    fun whatEachGestureStoresInTheList() {
+        use(CommunityGalleryView.LIST)
+        whatEachGestureStores(seed())
+    }
+
+    private fun whatEachGestureStores(keys: List<String>) {
         assertEquals(keys, stored)
         withActivity { activity ->
             val list = activity.findViewById<RecyclerView>(R.id.theme_list)
             fun row(name: String): View = (0 until list.childCount).map(list::getChildAt).first {
                 it.findViewById<TextView>(R.id.theme_name)?.text?.toString() == name
             }
-            // The first favorite below the second one.
+            // The first favorite past the second one.
             drag(list, from = row("Poster"), to = row("Night drive"))
             settle()
             assertEquals(listOf(keys[1], keys[0], keys[2], keys[3]), stored)
@@ -241,22 +272,26 @@ class FavoriteThemesScreenshotTest {
     }
 
     private fun drag(list: RecyclerView, from: View, to: View) {
-        val x = from.left + from.width * .5f
+        val startX = from.left + from.width * .5f
         val startY = from.top + from.height * .5f
-        val endY = to.top + to.height * .8f
+        // A little past the middle of the other card, on the way there.
+        val acrossX = to.left - from.left + if (to.left == from.left) 0f else to.width * .15f
+        val acrossY = to.top - from.top + if (to.top == from.top) 0f else to.height * .3f
         val down = SystemClock.uptimeMillis()
-        fun send(action: Int, y: Float) {
+        fun send(action: Int, done: Float) {
+            val x = startX + acrossX * done
+            val y = startY + acrossY * done
             val event = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action, x, y, 0)
             list.dispatchTouchEvent(event)
             event.recycle()
         }
-        send(MotionEvent.ACTION_DOWN, startY)
+        send(MotionEvent.ACTION_DOWN, 0f)
         ShadowLooper.idleMainLooper(700, MILLISECONDS)
         for (step in 1..12) {
-            send(MotionEvent.ACTION_MOVE, startY + (endY - startY) * step / 12f)
+            send(MotionEvent.ACTION_MOVE, step / 12f)
             ShadowLooper.idleMainLooper(20, MILLISECONDS)
         }
-        send(MotionEvent.ACTION_UP, endY)
+        send(MotionEvent.ACTION_UP, 1f)
         ShadowLooper.idleMainLooper(500, MILLISECONDS)
     }
 

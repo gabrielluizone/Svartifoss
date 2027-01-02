@@ -129,7 +129,7 @@ internal object ChoirScene : Scene() {
                     pen.stroke(now.ink(if (pipe < gold) .6f else .18f), .8f))
         }
         now.clock?.let {
-            pen.text(it, CENTER, COVER_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
+            pen.clock(it, CENTER, COVER_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 168f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.5f), 150f, min = 12f)

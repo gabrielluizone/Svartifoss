@@ -178,7 +178,7 @@ internal object SwellScene : Scene() {
             pen.canvas.drawLine(CENTER - half, level, CENTER - gap, level, pen.stroke(now.ink(.55f), 1.2f))
             pen.canvas.drawLine(CENTER + gap, level, CENTER + half, level, pen.stroke(now.ink(.55f), 1.2f))
         }
-        now.clock?.let { pen.text(it, CENTER, CENTER - 2f, clock, now.ink(.88f)) }
+        now.clock?.let { pen.clock(it, CENTER, CENTER - 2f, clock, now.ink(.88f)) }
         if (now.showTitle) {
             pen.line(now.title, CENTER, CENTER + 22f, title, now.ink(.62f), 150f, SceneMath.LEAST_TITLE)
         }

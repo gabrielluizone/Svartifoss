@@ -24,13 +24,17 @@ def icon():
     w, h = size()
     sh("input keyevent KEYCODE_HOME"); time.sleep(2)
     sh(f"input swipe {w//2} {int(h*.85)} {w//2} {int(h*.15)} 250"); time.sleep(3)
-    for _ in range(10):
+    last = None
+    for _ in range(14):
         sh("rm -f /sdcard/u.xml; uiautomator dump /sdcard/u.xml")
         dump = sh("cat /sdcard/u.xml")
         m = re.search(r'text="Svartifoss"[^>]*?bounds="\[(\d+),(\d+)\]\[(\d+),(\d+)\]"', dump)
         if m:
             a, b, c, d = map(int, m.groups())
-            if d < h - 20: return (a + c) // 2, (b + d) // 2
+            at = (a + c) // 2, (b + d) // 2
+            # The launcher is still adding icons after a boot: wait until this one stays.
+            if d < h - 20 and at == last: return at
+            last = at; time.sleep(2); continue
         sh(f"input swipe {w//2} {int(h*.75)} {w//2} {int(h*.35)} 400"); time.sleep(1.5)
     return None
 
@@ -83,9 +87,17 @@ def narrow_large():
     sh("wm density 240"); sh("settings put system font_scale 1.0"); time.sleep(3)
 @case
 def landscape():
-    scales(20); sh("settings put system accelerometer_rotation 0"); sh("settings put system user_rotation 1"); time.sleep(3)
+    sh("wm size 1200x540"); time.sleep(5); scales(20)
     record("landscape", 64, nothing, tap_icon=False)
-    sh("settings put system user_rotation 0"); time.sleep(3)
+    sh("wm size 540x1200"); time.sleep(4)
+@case
+def preview():
+    def go():
+        time.sleep(20)
+        subprocess.run(["adb", "root"]); time.sleep(4)
+        scales(20)
+        sh(f"am start -n {PKG}/.quickstart.WelcomeActivity --ez welcome_preview true")
+    scales(1); record("preview", 90, go)
 @case
 def tablet():
     sh("wm size 800x1280"); sh("wm density 160"); time.sleep(4); scales(20)

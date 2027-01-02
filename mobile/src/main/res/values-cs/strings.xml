@@ -804,7 +804,6 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
     <string name="setting_wear_aod_intensity">Jas vždy zapnutého displeje</string>
     <string name="setting_wear_aod_intensity_description">Jak jasně se vykresluje vždy zapnutý displej (20–100%%). Nižší hodnota je tmavší a spotřebovává méně baterie. Aktuálně <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Tlačítka přehrávání na vždy zapnutém displeji</string>
-    <string name="setting_wear_aod_show_transport_description">Zobrazit obrysová tlačítka předchozí/přehrát/další v podporovaných vizuálních stylech vždy zapnutého displeje. Když je obrazovka ztlumená, nelze na ně klepnout, ale klepnutí hodinky probudí s tlačítkem už přímo pod prstem.</string>
     <string name="setting_wear_aod_show_progress">Kruh průběhu na vždy zapnutém displeji</string>
     <string name="setting_wear_aod_show_progress_description">Zobrazit v ambientním režimu kruh průběhu kolem tlačítka přehrávání — jeho poloha se tam aktualizuje přibližně jen jednou za minutu</string>
     <string name="setting_wear_aod_show_pills">Další na vždy zapnutém displeji</string>

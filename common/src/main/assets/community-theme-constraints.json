@@ -33,7 +33,7 @@
     "albumArtFilter": ["none", "monochrome", "warm", "cool", "golden", "rose", "vintage", "faded", "matte", "vivid", "punch", "pastel", "sepia", "cyanotype", "teal_orange", "high_contrast", "soft_light", "night", "moss", "lavender", "cherry", "deep_sea", "dust", "bleach", "moonlight", "dream", "infrared", "forest", "silver", "candy", "pixel", "noir", "selenium", "instant", "slide_film", "retro_color", "cocoa", "toy_camera", "negative", "peach", "mint", "glacier", "neon", "autumn", "blossom", "lagoon", "desert", "emerald", "ruby", "gilded", "amber", "terminal", "haze", "midnight", "velvet", "hue_swap", "chrome", "indigo", "pop_duotone"],
     "aodArtTreatment": ["blur", "clear", "monochrome_blur", "follow"],
     "aodColorMode": ["white", "album", "custom", "grey", "warm_white", "cool_white", "gold", "amber", "rose", "mint", "sky", "lavender"],
-    "aodStyle": ["follow", "classic", "expressive", "material", "eclipse", "chrono", "poster", "studio", "immersive", "carousel", "chat", "split", "note", "verse", "artist", "ribbon", "frame", "minute_ring", "hex_frame"],
+    "aodStyle": ["follow", "classic", "expressive", "material", "eclipse", "chrono", "poster", "studio", "immersive", "carousel", "chat", "split", "note", "verse", "artist", "ribbon", "frame", "minute_ring", "hex_frame", "metadata", "basalt", "satellite", "movement", "swell", "cassette", "acoustic", "lunar", "departures", "cutout", "tuner", "countdown", "ticket", "transit", "side_a", "wheel", "stars", "encore", "bento", "eight_bit", "kaleido", "cookie", "geysir", "hourglass", "sonar", "instant", "rose_window", "lava", "neon_sign", "console", "contour", "enso", "herbarium", "saddle", "stack", "zine", "choir", "lumen", "datamosh", "cypher", "eight_oh_eight", "overture", "keys", "hoarfrost", "penzance", "anvil", "porteira", "paredao", "calcadao", "laser", "photocard", "lamplight"],
     "buttonBackground": ["glass", "uniform_glass", "uniform_glass_light", "translucent_album", "translucent_album_exp", "glow_album", "glow_exp", "solid_album", "solid_exp_album", "outline", "outline_exp_album", "transparent", "icon_exp", "clear_glass_light", "clear_glass_dark", "frosted_glass_light", "frosted_glass_dark"],
     "buttonCurve": ["flat", "arc", "curved_gentle", "curved_soft", "curved_medium", "curved", "curved_extreme", "spread", "side_left", "side_right", "side_split", "arc_low", "arc_high", "curved_subtle", "curved_strong"],
     "buttonShape": ["pill", "circle", "square", "rounded_square_soft", "rounded_square_medium", "squircle", "leaf", "drop", "leaf_reverse", "drop_reverse", "pebble", "arch", "shield", "arch_reverse", "shield_reverse", "pill_wide_small", "pill_wide_medium", "rounded_rect_small", "cushion", "pebble_reverse", "bullet", "bullet_right", "tab", "banner", "teardrop", "mixed_shapes", "cookie", "clover", "tilted_pill"],
@@ -143,6 +143,9 @@
     ],
     "wear_aod_custom_color": [
       { "setting": "wear_aod_color_mode", "equalsAny": ["custom"] }
+    ],
+    "wear_aod_show_mini_buttons": [
+      { "setting": "wear_mini_buttons_mode", "equalsAny": ["always", "playing", "paused"] }
     ],
     "wear_artist_adaptive_contrast": [
       { "setting": "wear_show_track_artist", "equalsAny": [true] }
@@ -394,6 +397,7 @@
     "wear_aod_intensity": { "type": "int", "min": 20, "max": 100 },
     "wear_aod_show_art": { "type": "boolean" },
     "wear_aod_show_clock": { "type": "boolean" },
+    "wear_aod_show_mini_buttons": { "type": "boolean" },
     "wear_aod_show_pills": { "type": "boolean" },
     "wear_aod_show_progress": { "type": "boolean" },
     "wear_aod_show_track_info": { "type": "boolean" },

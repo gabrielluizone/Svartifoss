@@ -1,0 +1,152 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The first row of Watch themes: the theme that is on, which opens large on a tap, then the two
+     ways to get another. Kept low, so that the first themes show without scrolling. With large
+     text, or on a narrow phone, WatchThemesActivity puts the two buttons one under the other. -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginStart="5dp"
+    android:layout_marginTop="4dp"
+    android:layout_marginEnd="5dp"
+    android:orientation="vertical">
+
+    <com.google.android.material.card.MaterialCardView
+        android:id="@+id/active_theme_card"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:focusable="true"
+        android:foreground="?selectableItemBackground"
+        app:cardBackgroundColor="@color/svtfs_surface"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="0dp"
+        app:strokeColor="@color/svtfs_divider"
+        app:strokeWidth="1dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:clipChildren="false"
+            android:clipToPadding="false"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:padding="12dp">
+
+            <com.svartifoss.snfell.view.watchface.WatchPreviewView
+                android:id="@+id/theme_preview"
+                android:layout_width="96dp"
+                android:layout_height="96dp"
+                android:importantForAccessibility="no" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="@font/google_sans"
+                    android:includeFontPadding="false"
+                    android:text="@string/watch_theme_active_label"
+                    android:textColor="@color/svtfs_text_secondary"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/active_theme_name"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:ellipsize="end"
+                    android:fontFamily="@font/google_sans"
+                    android:includeFontPadding="false"
+                    android:maxLines="2"
+                    android:textColor="@color/svtfs_on_surface"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:text="Poster" />
+
+                <TextView
+                    android:id="@+id/active_theme_layout"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:fontFamily="@font/google_sans"
+                    android:includeFontPadding="false"
+                    android:textColor="@color/svtfs_text_secondary"
+                    android:textSize="13sp"
+                    tools:text="Layout: Poster" />
+
+            </LinearLayout>
+
+            <!-- The cover that every theme on this screen is drawn on. -->
+            <com.svartifoss.snfell.view.watchface.sample.SampleCoverButton
+                android:id="@+id/theme_cover"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="8dp" />
+
+        </LinearLayout>
+
+    </com.google.android.material.card.MaterialCardView>
+
+    <LinearLayout
+        android:id="@+id/theme_ways"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:baselineAligned="false"
+        android:divider="@drawable/gap_10dp"
+        android:orientation="horizontal"
+        android:showDividers="middle">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_create_theme"
+            style="@style/SvtfsFilledButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:maxLines="2"
+            android:minHeight="48dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:stateListAnimator="@null"
+            android:text="@string/watch_theme_create"
+            app:icon="@drawable/ic_plus"
+            app:iconSize="20dp" />
+
+        <!-- Quieter than Create theme: the surface of a card, its icon in the accent. Its colours
+             and the description a screen reader hears are set in WatchThemesActivity. -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/button_browse_community_themes"
+            style="@style/SvtfsFilledButton"
+            android:layout_width="0dp"
+            android:layout_height="match_parent"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:insetTop="0dp"
+            android:insetBottom="0dp"
+            android:maxLines="2"
+            android:minHeight="48dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:stateListAnimator="@null"
+            android:text="@string/online_themes_title"
+            android:textColor="@color/svtfs_on_surface"
+            app:backgroundTint="@color/svtfs_surface"
+            app:icon="@drawable/ic_shopping_bag"
+            app:iconSize="20dp"
+            app:iconTint="@color/svtfs_accent"
+            app:strokeColor="@color/svtfs_divider"
+            app:strokeWidth="1dp" />
+
+    </LinearLayout>
+
+</LinearLayout>

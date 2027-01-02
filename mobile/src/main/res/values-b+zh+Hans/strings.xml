@@ -702,7 +702,6 @@
     <string name="setting_wear_aod_intensity">常亮显示亮度</string>
     <string name="setting_wear_aod_intensity_description">常亮显示屏渲染的亮度（20–100%%）。数值越低越暗，耗电也越少。当前为 <![CDATA[<b>%1$s%%</b>]]>。</string>
     <string name="setting_wear_aod_show_transport">常亮显示屏上的传输按钮</string>
-    <string name="setting_wear_aod_show_transport_description">在支持的视觉常亮样式中显示轮廓线上一曲/播放/下一曲按钮。屏幕调暗时无法点按，但一次点按会以手指已置于按钮下方的状态唤醒手表。</string>
     <string name="setting_wear_aod_show_progress">常亮显示屏上的进度环</string>
     <string name="setting_wear_aod_show_progress_description">在环境模式下显示播放按钮周围的进度环——该位置在此模式下大约每分钟才刷新一次</string>
     <string name="setting_wear_aod_show_pills">常亮显示屏上的「即将播放」</string>

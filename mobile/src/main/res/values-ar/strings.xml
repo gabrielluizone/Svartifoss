@@ -806,7 +806,6 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="setting_wear_aod_intensity">سطوع العرض الدائم</string>
     <string name="setting_wear_aod_intensity_description">مدى سطوع العرض الدائم (20–100%%). القيم الأقل أكثر تعتيمًا وتستهلك بطارية أقل. حاليًا <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">أزرار النقل على العرض الدائم</string>
-    <string name="setting_wear_aod_show_transport_description">إظهار أزرار السابق/التشغيل/التالي ذات الحدود في أنماط العرض الدائم المرئية المدعومة. لا يمكن النقر عليها والشاشة معتمة، لكن النقر يوقظ الساعة والزر موجود أصلًا تحت إصبعك.</string>
     <string name="setting_wear_aod_show_progress">حلقة التقدم على العرض الدائم</string>
     <string name="setting_wear_aod_show_progress_description">إظهار حلقة التقدم حول زر التشغيل في الوضع المحيطي — يتم تحديث الموضع هناك مرة كل دقيقة تقريبًا فقط</string>
     <string name="setting_wear_aod_show_pills">«التالي» على العرض الدائم</string>

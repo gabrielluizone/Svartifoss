@@ -4,6 +4,7 @@ import android.content.res.Resources
 import androidx.annotation.ArrayRes
 import androidx.preference.ListPreference
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.AodLayouts
 import com.svartifoss.snfell.common.MiniButtonSurfaces
 import com.svartifoss.snfell.common.scene.SceneFaces
 
@@ -54,6 +55,12 @@ internal object AppearanceOptionCatalog {
         // These name themselves, for both apps, so no array and no translation of one lists them.
         preferenceFor("wear_screen_face")?.let { layouts ->
             append(layouts, SceneFaces.ALL.map { it.key to resources.getString(it.label) }, first = true)
+        }
+        // The always-on screen of every layout, whichever one the theme is made on.
+        preferenceFor("wear_aod_style")?.let { styles ->
+            append(styles, AodLayouts.KEYS.map { key ->
+                key to resources.getString(SceneFaces.of(key)?.label ?: R.string.watch_theme_face_metadata)
+            })
         }
     }
 

@@ -123,7 +123,7 @@ internal object OvertureScene : Scene() {
             canvas.drawLine(at, lineY(0) - 6f, at, lineY(4) + 4f, pen.stroke(now.ink(.6f), 1.2f, round = true))
         }
         now.clock?.let {
-            pen.text(it, CENTER, 90f, Lettering(SceneFont(now.clockFamily), 32f), now.ink(.85f))
+            pen.clock(it, CENTER, 90f, Lettering(SceneFont(now.clockFamily), 32f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 176f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.5f), 150f, min = 12f)

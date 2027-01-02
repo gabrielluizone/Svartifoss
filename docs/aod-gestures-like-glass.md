@@ -4,7 +4,8 @@ Requested from comments on r/WearOS, December 2026. What is done, what is not, a
 
 ## Done
 
-- Always-on: the clock on every style, text and rings inside the glass, other screens give way to the player, first-tap option, cover and Up Next off for new installs.
+- Always-on: the clock on every style, text and rings inside the glass, other screens give way to the player, cover and Up Next off for new installs.
+- Always-on, 2027-01-02: its buttons work from Wear OS 6 on (Tap on the dimmed screen), any layout's always-on screen on any theme, and the mini buttons as outlines.
 - Gestures: lesson, help screen in the actions menu, tips, restart with two vibrations and a question in long content, feedback on every control.
 - Glass, playback and mini buttons: see below.
 - Like, watch half: `LikeStatus`, `LikeLook`, optimistic drawing that goes back, messages, a question before a blind press removes a like.

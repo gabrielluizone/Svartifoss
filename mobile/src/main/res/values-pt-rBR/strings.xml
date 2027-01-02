@@ -900,7 +900,6 @@
     <string name="setting_wear_aod_intensity">Brilho da tela sempre ativa</string>
     <string name="setting_wear_aod_intensity_description">Quão brilhante a tela sempre ativa aparece (20–100%%). Menor é mais escuro e gasta menos bateria. Atualmente <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Botões de reprodução na tela sempre ativa</string>
-    <string name="setting_wear_aod_show_transport_description">Mostra os botões anterior/play/próxima em contorno nos estilos visuais compatíveis da tela sempre ativa. Eles não respondem ao toque com a tela escurecida, mas o toque acorda o relógio já com o botão sob o dedo.</string>
     <string name="setting_wear_aod_show_progress">Anel de progresso na tela sempre ativa</string>
     <string name="setting_wear_aod_show_progress_description">Mostra o anel de progresso ao redor do botão play no modo ambiente — a posição só atualiza mais ou menos uma vez por minuto lá</string>
     <string name="setting_wear_aod_show_pills">A seguir na tela sempre ativa</string>

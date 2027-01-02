@@ -181,6 +181,11 @@ object FaceGeometry {
             const val CARD_RISE_FRACTION = .07f
             const val CARD_CORNER_DP = 12f
             const val TEXT_BOTTOM_FRACTION = .16f
+
+            /** How far both lines stand from the sides. The lower one decides it: a long name ran
+             *  out of the glass at both ends. */
+            val TEXT_INSET_FRACTION = RoundScreenText.sideInsetFor(
+                    1f - TEXT_BOTTOM_FRACTION, 1f - TEXT_BOTTOM_FRACTION)
             const val TITLE_SP = 13f
             const val TITLE_ALPHA = .82f
             const val ARTIST_SP = 10f
@@ -534,6 +539,9 @@ object FaceGeometry {
             const val TITLE_SP = 16f
             const val TITLE_LINE_HEIGHT_SP = 20f
 
+            /** What the title may shrink to before it is cut: the glass is narrow this far down. */
+            const val TITLE_LEAST_SP = 13f
+
             /** How far each line stands from the sides of the screen, as a fraction of it. */
             class Lines(val artistInset: Float, val titleInset: Float)
 
@@ -658,6 +666,10 @@ object FaceGeometry {
         /** Canvas baselines, expressed against the full square watch canvas. */
         const val ARTIST_BASELINE_FRACTION = .25f
         const val TITLE_BASELINE_FRACTION = .86f
+
+        /** How far the one line of the always-on title stands from the sides of the glass. */
+        val AMBIENT_TITLE_INSET_FRACTION = RoundScreenText.sideInsetFor(
+                TITLE_BASELINE_FRACTION - .10f, TITLE_BASELINE_FRACTION + .02f)
         const val CLOCK_BASELINE_FRACTION = .12f
     }
 

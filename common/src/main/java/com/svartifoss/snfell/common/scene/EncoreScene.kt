@@ -171,14 +171,14 @@ internal object EncoreScene : Scene() {
     override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) {
         val canvas = pen.canvas
         if (!now.showTitle || now.isMessage) {
-            now.clock?.let { pen.text(it, CENTER, CENTER + 18f, Lettering(SceneFont(now.clockFamily), 54f), now.ink(.9f)) }
+            now.clock?.let { pen.clock(it, CENTER, CENTER + 18f, Lettering(SceneFont(now.clockFamily), 54f), now.ink(.9f)) }
             if (now.showTitle) {
                 pen.line(now.title, CENTER, CENTER + 46f, Lettering(SceneFont(now.titleFamily), 16f), now.ink(.66f),
                         160f, SceneMath.LEAST_TITLE)
             }
             return
         }
-        now.clock?.let { pen.text(it, CENTER, 46f, Lettering(SceneFont(now.clockFamily), 27f), now.ink(.9f)) }
+        now.clock?.let { pen.clock(it, CENTER, 46f, Lettering(SceneFont(now.clockFamily), 27f), now.ink(.9f)) }
         val title = now.title.uppercase()
         val wide = lineOf(title, pen, WIDTHS[0], LARGEST, SceneType(family = now.titleFamily))
         // What is longer runs out of the glass at both sides, and need not be drawn there.

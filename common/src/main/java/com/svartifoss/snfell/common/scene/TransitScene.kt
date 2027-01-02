@@ -146,7 +146,7 @@ internal object TransitScene : Scene() {
             canvas.drawCircle(LINE, lerp(HERE + 12f, NEXT - 12f, now.progress ?: 0f), 3f, pen.fill(now.ink(1f)))
         }
         now.clock?.let {
-            pen.text(it, LINE + 18f, HERE - 16f, Lettering(SceneFont(now.clockFamily, 300), 32f), now.ink(.9f),
+            pen.clock(it, LINE + 18f, HERE - 16f, Lettering(SceneFont(now.clockFamily, 300), 32f), now.ink(.9f),
                     Paint.Align.LEFT)
         }
         if (!now.showTitle) return
