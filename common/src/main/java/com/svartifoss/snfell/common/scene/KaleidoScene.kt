@@ -29,11 +29,16 @@ internal object KaleidoScene : Scene() {
 
     private const val HOLE = 62f
 
+    /** The ring it is without its ground: how wide, and how far its middle is from the centre. */
+    private const val BAND = 32f
+    private const val BAND_RADIUS = HOLE + 1f + BAND / 2f
+
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Kaleido(song, pen)
 
     private class Kaleido(song: SceneSong, pen: ScenePen) : Prepared() {
         private val cover = (song.cover ?: SceneCover(shards(song, pen))).shader(-46f, -88f, SIDE, SIDE)
         private val around = RectF(-RADIUS - 3f, -RADIUS - 3f, RADIUS + 3f, RADIUS + 3f)
+        private val band = RectF(-BAND_RADIUS, -BAND_RADIUS, BAND_RADIUS, BAND_RADIUS)
         private val ring = faded(song.colors.m[80], .4f)
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
@@ -41,6 +46,9 @@ internal object KaleidoScene : Scene() {
             canvas.save()
             canvas.translate(CENTER, CENTER)
             val turned = COVER_ANGLE + now.seconds * COVER_SPEED % 360f
+            // Without its ground the glass is a ring, with the chosen background inside and around it.
+            val glass = if (now.ground) around else band
+            val lies = if (now.ground) pen.shade(cover) else pen.stroke(BLACK, BAND).apply { shader = cover }
             for (wedge in 0 until WEDGES) {
                 canvas.save()
                 canvas.rotate(wedge * WEDGE - 90f)
@@ -50,14 +58,16 @@ internal object KaleidoScene : Scene() {
                 }
                 // The cover turns under a wedge that stays where it is.
                 canvas.rotate(turned)
-                canvas.drawArc(around, -turned - OVERLAP, WEDGE + 2f * OVERLAP, true, pen.shade(cover))
+                canvas.drawArc(glass, -turned - OVERLAP, WEDGE + 2f * OVERLAP, now.ground, lies)
                 canvas.restore()
             }
             val heard = if (now.isMessage) 0f else now.heard
             if (heard < 1f) {
-                canvas.drawArc(around, heard * 360f - 90f, 360f - heard * 360f, true, pen.fill(faded(BLACK, .72f)))
+                val dark = faded(BLACK, .72f)
+                canvas.drawArc(glass, heard * 360f - 90f, 360f - heard * 360f, now.ground,
+                        if (now.ground) pen.fill(dark) else pen.stroke(dark, BAND))
             }
-            canvas.drawCircle(0f, 0f, HOLE + 2.4f, pen.fill(BLACK))
+            if (now.ground) canvas.drawCircle(0f, 0f, HOLE + 2.4f, pen.fill(BLACK))
             canvas.drawCircle(0f, 0f, HOLE, pen.stroke(ring, 1f))
             canvas.restore()
         }
