@@ -39,9 +39,9 @@ class ReadingSurveyScreenshotTest {
                         .map { Cover(it.name.lowercase(), SampleCovers.draw(it, 480), it.title, it.artist) }
     }
 
-    @Test fun shipped() = sheet("faces", FACES, covers) { shipped() }
+    @Test fun asShipped() = sheet("faces", FACES, covers) { shipped() }
 
-    @Test fun bare() = sheet("bare", FACES, covers) { face -> shipped(); bare(face) }
+    @Test fun onBareCover() = sheet("bare", FACES, covers) { face -> shipped(); bare(face) }
 
     @Test fun paused() = sheet("paused", FACES, covers.take(4), playing = false) { face -> shipped(); bare(face) }
 
