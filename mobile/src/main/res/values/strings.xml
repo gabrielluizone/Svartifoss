@@ -23,7 +23,7 @@
     <string name="language_system">Follow System</string>
     <string name="language_change_watch_notice">The watch follows this language too, once it syncs.</string>
     <string name="setting_app_icon_style">Launcher icon</string>
-    <string name="app_icon_style_solid">Solid colour</string>
+    <string name="app_icon_style_solid">Solid color</string>
     <string name="app_icon_style_gradient">Gradient</string>
     <string name="app_icon_style_cream">Cream</string>
     <string name="app_icon_style_feather">Charcoal Feather</string>
@@ -424,17 +424,17 @@
     <string name="background_layer_add_title">Add a layer</string>
     <string name="background_layer_style_title">%1$s layer</string>
     <string name="background_layer_opacity">Strength</string>
-    <string name="background_layer_color">Colour</string>
-    <string name="background_layer_custom_color">Pick a colour</string>
+    <string name="background_layer_color">Color</string>
+    <string name="background_layer_custom_color">Pick a color</string>
     <string name="background_layer_duplicate">Duplicate</string>
     <string name="background_layer_remove">Remove</string>
     <string name="background_layer_color_default">Default</string>
-    <string name="background_layer_color_album">Album colour</string>
-    <string name="background_layer_color_secondary">Second album colour</string>
-    <string name="background_layer_color_tertiary">Third album colour</string>
-    <string name="background_layer_color_desaturated">Muted album colour</string>
+    <string name="background_layer_color_album">Album color</string>
+    <string name="background_layer_color_secondary">Second album color</string>
+    <string name="background_layer_color_tertiary">Third album color</string>
+    <string name="background_layer_color_desaturated">Muted album color</string>
     <string name="background_layer_color_black">Black</string>
-    <string name="background_layer_color_custom">Custom colour</string>
+    <string name="background_layer_color_custom">Custom color</string>
     <string name="background_layer_reset_title">Reset the layers?</string>
     <string name="background_layer_reset_message">The stack goes back to the shading and accent floor set on their own rows, which is what a watch running an older build renders anyway.</string>
     <string name="category_music_colors">Colors from the music</string>
@@ -512,7 +512,7 @@
     <string name="category_idle">When nothing is playing</string>
     <string name="installed_version">Installed version</string>
     <string name="get_support">Get support</string>
-    <string name="get_support_description">Send application logs to the developer for the support</string>
+    <string name="get_support_description">Send the app\'s logs to the developer</string>
     <string name="contact_developer">Contact the developer</string>
     <string name="contact_developer_email" translatable="false">gabrielsvafoss@gmail.com</string>
     <string name="contact_developer_subject">Svartifoss %1$s — contact</string>
@@ -647,7 +647,7 @@
     <string name="setting_album_art_style">Album art style</string>
     <string name="setting_album_art_style_description">Choose how the now-playing background looks on the watch.</string>
     <string name="setting_album_art_filter">Album art filter</string>
-    <string name="setting_album_art_filter_description">Apply an independent colour treatment over any album art style.</string>
+    <string name="setting_album_art_filter_description">Apply an independent color treatment over any album art style.</string>
     <string name="setting_album_art_blur_radius">Blur intensity</string>
     <string name="setting_album_art_blur_radius_description">Strength of the full-screen blur whenever the selected background uses blur. Currently <![CDATA[<b>%1$s px</b>]]>.</string>
     <string name="setting_album_art_dim_strength">Dim strength</string>
@@ -737,7 +737,7 @@
     <string name="setting_screen_buttons_opacity">Mini buttons opacity</string>
     <string name="setting_screen_buttons_opacity_description">Opacity of the entire mini-button group (0–100%%). Currently <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="quick_panel_row_title">Quick actions panel</string>
-    <string name="quick_panel_link_summary">Double-tap the centre of the watch screen to open it. Tap here to choose what it holds and in what order.</string>
+    <string name="quick_panel_link_summary">Double-tap the center of the watch screen to open it. Tap here to choose what it holds and in what order.</string>
     <string name="quick_panel_slot_1">Button 1</string>
     <string name="quick_panel_slot_2">Button 2</string>
     <string name="quick_panel_slot_3">Button 3</string>
@@ -750,7 +750,7 @@
     <!-- Quick panel editor -->
     <string name="quick_panel_editor_title">Quick actions panel</string>
     <string name="quick_panel_editor_open">Edit panel content</string>
-    <string name="quick_panel_editor_intro">Build the panel that opens when you double-tap the centre of the watch. Hold and drag a block to move it, tap one to adjust it.</string>
+    <string name="quick_panel_editor_intro">Build the panel that opens when you double-tap the center of the watch. Hold and drag a block to move it, tap one to adjust it.</string>
     <string name="quick_panel_editor_add_block">Add block</string>
     <string name="quick_panel_editor_restore">Restore the original panel</string>
     <string name="quick_panel_editor_restore_title">Restore the original panel?</string>
@@ -1132,7 +1132,7 @@
         <item>White</item>
         <item>Album color</item>
         <item>Custom color</item>
-        <item>Grey</item>
+        <item>Gray</item>
         <item>Warm white</item>
         <item>Cool white</item>
         <item>Gold</item>
@@ -1162,7 +1162,7 @@
         <item>Album color</item>
         <item>Custom color</item>
         <item>Black</item>
-        <item>Grey</item>
+        <item>Gray</item>
         <item>Warm white</item>
         <item>Cool white</item>
         <item>Gold</item>
@@ -1303,8 +1303,8 @@
     <string name="setting_wear_color_treatment">Watch color treatment</string>
     <string name="setting_wear_normal_color">Normal color</string>
     <string name="setting_wear_normal_color_description">Choose the single color used by title accents, progress, volume, panels and mini-button chrome in Normal mode</string>
-    <string name="setting_wear_normal_color_multi">Use a colour palette</string>
-    <string name="setting_wear_normal_color_multi_description">On, the screen uses a main colour plus two supporting tones. Off, one single colour is used everywhere — the album\'s own colour, or the one you picked.</string>
+    <string name="setting_wear_normal_color_multi">Use a color palette</string>
+    <string name="setting_wear_normal_color_multi_description">On, the screen uses a main color plus two supporting tones. Off, one single color is used everywhere — the album\'s own color, or the one you picked.</string>
     <string name="wear_color_treatment_name_follow">Follow watch treatment</string>
     <string name="wear_color_treatment_name_normal">Normal</string>
     <string name="wear_color_treatment_name_desaturated">Soft album color</string>
@@ -1449,7 +1449,7 @@
         <item>Deep</item>
         <item>Bright</item>
         <item>Neon</item>
-        <item>Greyscale</item>
+        <item>Grayscale</item>
         <item>Earthy</item>
         <item>Icy</item>
         <item>Sunset</item>
@@ -2641,7 +2641,7 @@
         <item>Album color</item>
         <item>White</item>
         <item>Custom</item>
-        <item>Grey</item>
+        <item>Gray</item>
         <item>Light album color</item>
         <item>Dark album color</item>
     </string-array>
@@ -3452,10 +3452,10 @@
     <string name="setting_wear_scene_details_description">Draw the extras around the song, such as Ensō\'s seal, Geysir\'s steam or the scan lines of Console.</string>
     <string name="setting_wear_acoustic_strings_description">Draw strings over the cover. The ring still shows progress when the strings are hidden.</string>
     <string name="setting_split_panel">Split panel</string>
-    <string name="setting_split_panel_description">What fills the lower half of the Split face. Blurred artwork continues the same cover behind the text; solid colour is the notification-card look.</string>
+    <string name="setting_split_panel_description">What fills the lower half of the Split face. Blurred artwork continues the same cover behind the text; solid color is the notification-card look.</string>
     <string-array name="wear_split_panel_entries">
         <item>Blurred artwork</item>
-        <item>Solid colour</item>
+        <item>Solid color</item>
     </string-array>
     <string-array name="wear_split_panel_values" translatable="false">
         <item>blur</item>

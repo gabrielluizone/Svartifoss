@@ -18,9 +18,9 @@
 
     <!-- Phone page -->
     <string name="tutorial_setup_title">Connect phone and watch</string>
-    <string name="tutorial_setup_desc">Install Svartifoss on your watch too, and allow notification access on the phone: it is how Svartifoss sees what is playing. Check your setup goes through each step and says what is still missing.</string>
+    <string name="tutorial_setup_desc">Install Svartifoss on your watch too, and allow notification access on the phone: it is how Svartifoss sees what is playing. “Check your setup” goes through each step and says what is still missing.</string>
     <string name="tutorial_music_apps_title">Your music apps</string>
-    <string name="tutorial_music_apps_desc">Svartifoss works with the app that is playing, so there is no account to sign in to. Check my music apps shows which apps the watch can start by itself and which it can only control.</string>
+    <string name="tutorial_music_apps_desc">Svartifoss works with the app that is playing, so there is no account to sign in to. “Check my music apps” shows which apps the watch can start by itself and which it can only control.</string>
     <string name="tutorial_mini_player_title">Mini player</string>
     <string name="tutorial_mini_player_desc">While music plays, a bar at the bottom of the app plays, pauses and skips. Tap the song\'s name for the cover, a seek bar and the queue, then tap the cover to see it full screen. You can turn the bar off in Settings.</string>
     <string name="tutorial_themes_title">Themes</string>
@@ -63,14 +63,14 @@
     <string name="quick_start_finish">Get started</string>
     <string name="quick_start_position">Step %1$d of %2$d</string>
     <string name="quick_start_welcome_title">Welcome to Svartifoss</string>
-    <string name="quick_start_welcome_desc">Svartifoss puts the music playing on your phone on your watch. This guide shows the basics in less than a minute.</string>
+    <string name="quick_start_welcome_desc">Svartifoss brings the music on your phone to your watch. This guide shows the basics in less than a minute.</string>
     <string name="quick_start_connect_title">Connect your watch</string>
-    <string name="quick_start_connect_desc">Install Svartifoss on the watch as well. On the phone, allow notification access: it is how Svartifoss sees what is playing. Check your setup tells you if anything is missing.</string>
+    <string name="quick_start_connect_desc">Install Svartifoss on the watch as well. On the phone, allow notification access: it is how Svartifoss sees what is playing. “Check your setup” tells you if anything is missing.</string>
     <string name="quick_start_wrist_title">Play from your wrist</string>
     <string name="quick_start_wrist_desc">Tap the center of the watch to play or pause, and the left or right edge to change track. Double-tap the center for quick actions and swipe up for the menu. The watch shows a short lesson the first time you open it.</string>
     <string name="quick_start_yours_title">Make it yours</string>
     <string name="quick_start_yours_desc">In the Watch tab, pick a theme or customize each part of the screen. In Controls, choose what every touch, swipe and button does. Actions holds the watch\'s menu and your shortcuts.</string>
     <string name="quick_start_ready_title">You\'re ready</string>
-    <string name="quick_start_ready_setup_desc">One thing is left: Check your setup takes you through what is still missing. To see this guide again, or the full guide, tap the question mark at the top of the app.</string>
+    <string name="quick_start_ready_setup_desc">One thing is left: “Check your setup” takes you through what is still missing. To see this guide again, or the full guide, tap the question mark at the top of the app.</string>
     <string name="quick_start_ready_play_desc">Play something on your phone and open Svartifoss on the watch. To see this guide again, or the full guide, tap the question mark at the top of the app.</string>
 </resources>
