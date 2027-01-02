@@ -11,13 +11,8 @@
 export const ALLOWED_BASE_FACES = Object.freeze([
   "classic",
   "expressive",
-  "vinyl",
   "poster",
   "studio",
-  "halo",
-  "aurora",
-  "eclipse",
-  "spectrum",
   "material",
   "immersive",
   "carousel",

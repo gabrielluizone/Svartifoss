@@ -35,8 +35,7 @@ class MatejdroFaceTest {
      * a period piece: it reproduces one 2017 screen, so it belongs behind **Show archived options**
      * rather than in the picker everybody scrolls. Archival is a picker decision only, though: this
      * face is not in [ArchivedFaces.COMMUNITY_GALLERY_EXCLUDED], so it may still be submitted to
-     * and installed from the community gallery like any current face - "depth" is the one archived
-     * face that stays out of the gallery, over a rendering problem of its own.
+     * and installed from the community gallery like any current face.
      */
     @Test
     fun `the face is a registered renderer, kept behind the archived switch`() {

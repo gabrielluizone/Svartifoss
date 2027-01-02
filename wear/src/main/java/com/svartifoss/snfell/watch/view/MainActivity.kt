@@ -284,15 +284,10 @@ import com.svartifoss.snfell.watch.util.applyKeepScreenOnPreference
 import com.svartifoss.snfell.watch.util.applyRecentsVisibilityPreference
 import com.svartifoss.snfell.watch.util.WatchLanguage
 import com.svartifoss.snfell.watch.view.face.ArtistFace
-import com.svartifoss.snfell.watch.view.face.AuroraFace
-import com.svartifoss.snfell.watch.view.face.EclipseFace
 import com.svartifoss.snfell.watch.view.face.ExpressiveFace
 import com.svartifoss.snfell.watch.view.face.FaceSong
-import com.svartifoss.snfell.watch.view.face.HaloFace
 import com.svartifoss.snfell.watch.view.face.PosterFace
-import com.svartifoss.snfell.watch.view.face.SpectrumFace
 import com.svartifoss.snfell.watch.view.face.StudioFace
-import com.svartifoss.snfell.watch.view.face.VinylFace
 import com.svartifoss.snfell.watch.view.face.MaterialFace
 import com.svartifoss.snfell.watch.view.face.ChronoAmbientFace
 import com.svartifoss.snfell.watch.view.face.HexFrameAmbientFace
@@ -321,7 +316,6 @@ import com.svartifoss.snfell.watch.view.face.FrameFace
 import com.svartifoss.snfell.watch.view.lyrics.LyricsUiState
 import com.svartifoss.snfell.watch.view.face.SplitFace
 import com.svartifoss.snfell.watch.view.face.QueueCard
-import com.svartifoss.snfell.watch.view.face.DepthFace
 import com.svartifoss.snfell.watch.view.face.ImmersiveFace
 import com.svartifoss.snfell.watch.view.face.FaceMiniButton
 import com.svartifoss.snfell.watch.view.face.NowPlayingFaceListener

@@ -19,10 +19,21 @@ class PanelSkinsTest {
             PanelColors(0xFFFFFFFF.toInt(), 0xFFF5F5DC.toInt(), 0xFFE0FFFF.toInt()),
             PanelColors(0xFF000000.toInt(), 0xFF000000.toInt(), 0xFF000000.toInt()))
 
+    private val panels = SceneFaces.ALL.map { it.panels }.toSet()
+
     @Test
     fun everyLayoutHasItsPanelsUnderItsOwnKey() {
-        assertEquals(SceneFaces.KEYS.toSet(), PanelSkins.ALL.map { it.key }.toSet())
+        assertEquals(panels, PanelSkins.ALL.map { it.key }.toSet())
         assertEquals(PanelSkins.ALL.size, PanelSkins.ALL.map { it.key }.distinct().size)
+        assertEquals(SceneFaces.ALL.size, panels.size)
+    }
+
+    /** Two volume styles had the names of two layouts before those had panels. */
+    @Test
+    fun onlyPanelsThatCannotHaveTheLayoutsNameHaveOneOfTheirOwn() {
+        assertEquals(mapOf("aurora" to "northern_lights", "spectrum" to "analyzer"),
+                SceneFaces.ALL.filter { it.panels != it.key }.associate { it.key to it.panels })
+        PanelSkins.ALL.forEach { assertEquals(it.key, it.key !in SceneFaces.KEYS, it.label != 0) }
     }
 
     @Test
@@ -34,7 +45,6 @@ class PanelSkinsTest {
             assertTrue(it.key, it.label != 0)
             assertEquals(it, PanelSkins.of(it.key))
         }
-        PanelSkins.ALL.forEach { assertEquals(it.key, 0, it.label) }
     }
 
     @Test
@@ -49,10 +59,10 @@ class PanelSkinsTest {
 
     @Test
     fun everyLayoutHasAQueueUnderItsOwnKey() {
-        SceneFaces.KEYS.forEach { assertTrue(it, QueueStyles.isKnown(it)) }
+        panels.forEach { assertTrue(it, QueueStyles.isKnown(it)) }
         // Basalt's queue is older than the panels and is drawn by the queue itself. The looks that
         // belong to no layout have their queues too.
-        assertEquals(SceneFaces.KEYS.toSet() - "basalt" + PanelSkins.EXTRA.map { it.key },
+        assertEquals(panels - "basalt" + PanelSkins.EXTRA.map { it.key },
                 QueueStyles.ALL.filter { it.skinned }.map { it.token }.toSet())
     }
 
@@ -60,8 +70,8 @@ class PanelSkinsTest {
     fun everyLayoutHasItsOwnProgressScreen() {
         SceneFaces.ALL.forEach { face ->
             val style = face.defaultFor(MiscPreferences.WEAR_SEEK_STYLE.key)
-            assertEquals(face.key, style)
-            assertEquals(face.key, OverlayBackdropResolver.seekContentStyle(style))
+            assertEquals(face.panels, style)
+            assertEquals(face.panels, OverlayBackdropResolver.seekContentStyle(style))
         }
     }
 }

@@ -418,10 +418,10 @@ test("an unknown base face is still refused", async () => {
 
 // "depth" is a real, registered face (ThemeAppearance.ALLOWED_BASE_FACES) that the app can
 // otherwise build and render - unlike "not-a-face" above, it is deliberately absent from
-// publicBaseFaces() because its own rendering is known to be problematic. Pinned separately so a
-// future change that widens the rules' baseFace list back to every registered face (instead of
-// mirroring the constraints asset) does not silently make it submittable again.
-test("the depth face stays refused even though it is a registered renderer", async () => {
+// publicBaseFaces(), as the other layouts of version 5 are until all of them come in together.
+// Pinned separately so a future change that widens the rules' baseFace list to every registered
+// face (instead of mirroring the constraints asset) does not silently make them submittable.
+test("a layout of version 5 stays refused even though it is a registered renderer", async () => {
   const authorDb = authenticatedDb(AUTHOR);
   const batch = writeBatch(authorDb);
   batch.set(doc(authorDb, "communityThemeAccounts", AUTHOR), authorAccount(AUTHOR));

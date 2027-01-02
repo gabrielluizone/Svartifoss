@@ -294,8 +294,6 @@ class WatchPreviewView @JvmOverloads constructor(
         /** WatchTheme.ACCENT_DEFAULT on the wear side - the static "neutral" accent. */
         const val ACCENT_NEUTRAL = NEUTRAL_WATCH_ACCENT
 
-        const val SPECTRUM_REFERENCE_DP = 192f
-
         /** LyricsScreen.LINE_SPACING_DP - the gap between lyric lines on the watch. */
         const val LYRIC_LINE_SPACING_DP = 11f
         const val SAMPLE_PROGRESS = 0.35f
@@ -1966,7 +1964,7 @@ class WatchPreviewView @JvmOverloads constructor(
         // it) shows up here the way every other appearance preference does.
         titleTypographySpec = WatchTypography.TextSpec(
                 weight = WatchTypography.normalizeWeight(readInt("wear_title_font_weight", 400)),
-                italic = face == "aurora" || readBoolean("wear_title_font_italic", false),
+                italic = readBoolean("wear_title_font_italic", false),
                 scale = WatchTypography.normalizeScale(readInt("wear_title_font_scale", 100)),
                 alpha = WatchTypography.normalizeOpacity(readInt("wear_title_font_opacity", 100)),
                 trackingEm = WatchTypography.normalizeTracking(readInt("wear_title_font_tracking", 0)),
@@ -4540,7 +4538,7 @@ class WatchPreviewView @JvmOverloads constructor(
             "matejdro" -> drawMatejdroPlayer(canvas, geometry, dp)
             "artist" -> drawArtistPlayer(canvas, geometry, dp)
             in SceneFaces.KEYS -> drawScenePlayer(canvas, geometry, dp, demonstratedFace)
-            "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "immersive", "depth" ->
+            "poster", "studio", "material", "immersive" ->
                 drawCuratedPlayer(canvas, geometry, dp, demonstratedFace)
             else -> drawClassic(canvas, geometry, dp)
         }
@@ -5915,7 +5913,7 @@ class WatchPreviewView @JvmOverloads constructor(
             "metadata" -> drawMetadataAod(canvas, geometry, dp)
             "artist" -> drawArtistAod(canvas, geometry, dp)
             in SceneFaces.KEYS -> drawSceneAod(canvas, geometry, style, rowTop)
-            "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material", "immersive", "depth" ->
+            "poster", "studio", "material", "immersive" ->
                 drawCuratedAod(canvas, geometry, dp)
             "chrono" -> drawChronoAod(canvas, geometry, dp)
             "minute_ring" -> drawMinuteRingAod(canvas, geometry, dp, place)
@@ -6605,8 +6603,7 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     /** Burn-in-conscious AOD shared by the curated collection: static track info and a thin
-     * partial progress arc. Poster and Studio intentionally omit the central playback glyph and
-     * its button outline; Eclipse remains true black and other layouts may retain dim artwork. */
+     * partial progress arc over the dim artwork. Only Material keeps a central playback glyph. */
     private fun drawCuratedAod(
             canvas: Canvas,
             geometry: PreviewGeometry,
@@ -6618,9 +6615,9 @@ class WatchPreviewView @JvmOverloads constructor(
         val cy = geometry.cy
         val radius = geometry.radius
         val style = effectiveAodStyle()
-        // Matches CuratedAmbientFace on the watch: Poster/Studio and the AMOLED-identity
-        // Eclipse/Immersive centre their AOD metadata AND skip the centre play/pause glyph.
-        val centeredMetadata = style in setOf("poster", "studio", "eclipse", "immersive", "depth")
+        // Matches CuratedAmbientFace on the watch: all but Material centre their AOD metadata and
+        // skip the centre play/pause glyph.
+        val centeredMetadata = style != "material"
         val showsRing = style != "material" && aodShowTransport && aodShowProgress
         val screenDp = geometry.radius * 2f / geometry.dpScale
 
@@ -6630,7 +6627,7 @@ class WatchPreviewView @JvmOverloads constructor(
             // 15sp everywhere else); the preview used to draw every face at Poster's size.
             textPaint.textSize = dp(if (style == "poster") 17f else 15f)
             textPaint.color = ambientColor(tint, .82f)
-            val titleWidth = if (style == "depth") radius * 1.25f else geometry.bounds.width() *
+            val titleWidth = geometry.bounds.width() *
                     if (centeredMetadata) {
                         FaceGeometry.CuratedText.ambientCentredWidth(insideRing = showsRing &&
                                 textBlockAlign == TextBlockAlign.FOLLOW &&
@@ -6669,8 +6666,7 @@ class WatchPreviewView @JvmOverloads constructor(
             textPaint.textSize = dp(if (style == "poster") 17f else 15f)
             titleLines.forEach { line ->
                 val baseline = top - titleFm.ascent
-                val placement = if (style == "depth") BlockLine(Paint.Align.CENTER, cx, titleWidth)
-                        else blockLine(Paint.Align.CENTER, cx, titleWidth, top, top + titleLine)
+                val placement = blockLine(Paint.Align.CENTER, cx, titleWidth, top, top + titleLine)
                 textPaint.textAlign = placement.align
                 canvas.drawText(ellipsize(line, placement.width), placement.x, baseline, textPaint)
                 top += titleLine
@@ -6680,12 +6676,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 textPaint.textSize = dp(10f)
                 textPaint.color = ambientColor(tint, .48f)
                 val artistBaseline = top + artistGap - artistFm.ascent
-                val artistPlacement = if (style == "depth") {
-                    BlockLine(Paint.Align.CENTER, cx, radius * 1.20f)
-                } else {
-                    blockLine(Paint.Align.CENTER, cx, titleWidth,
-                            artistBaseline + artistFm.ascent, artistBaseline + artistFm.descent)
-                }
+                val artistPlacement = blockLine(Paint.Align.CENTER, cx, titleWidth,
+                        artistBaseline + artistFm.ascent, artistBaseline + artistFm.descent)
                 textPaint.textAlign = artistPlacement.align
                 canvas.drawText(ellipsize(
                         if (isPlayingShown()) displayArtist()
@@ -6743,37 +6735,24 @@ class WatchPreviewView @JvmOverloads constructor(
                         (128f * intensity).toInt().coerceIn(0, 255), forceTint = true
                 )
             }
-        } else {
-            if (showsRing) {
-                val pillShown = aodShowPills && !aodBottomRow()
-                val rowTop = aodRowTop(geometry, dp)
-                val inset = radius * 2f * AmbientGeometry.RING_INSET_FRACTION
-                val arc = RectF(cx - radius + inset, cy - radius + inset,
-                        cx + radius - inset, cy + radius - inset)
-                drawAmbientStyledProgressArc(
-                        canvas = canvas,
-                        arc = arc,
-                        startAngle = AmbientGeometry.ringStartDegrees(screenDp, pillShown, rowTop),
-                        totalSweep = AmbientGeometry.ringSweepDegrees(screenDp, pillShown, rowTop),
-                        progress = progressFraction(),
-                        baseWidth = dp(1.5f),
-                        trackColor = ColorUtils.setAlphaComponent(
-                                tint, (46f * intensity).toInt().coerceIn(0, 255)),
-                        playedColor = ColorUtils.setAlphaComponent(
-                                tint, (173f * intensity).toInt().coerceIn(0, 255))
-                )
-            }
-
-            // Eclipse/Immersive are already excluded via centeredMetadata above, matching the
-            // watch, so this centre play/pause only draws for the remaining curated faces.
-            if (aodShowTransport && !centeredMetadata) {
-                strokePaint.color = ColorUtils.setAlphaComponent(tint, (107f * intensity).toInt())
-                strokePaint.strokeWidth = dp(1.5f)
-                canvas.drawCircle(cx, cy, dp(23f), strokePaint)
-                drawIcon(canvas,
-                        if (isPlayingShown()) commonR.drawable.action_pause else commonR.drawable.action_play,
-                        cx, cy, dp(16f), tint, (168f * intensity).toInt().coerceIn(0, 255))
-            }
+        } else if (showsRing) {
+            val pillShown = aodShowPills && !aodBottomRow()
+            val rowTop = aodRowTop(geometry, dp)
+            val inset = radius * 2f * AmbientGeometry.RING_INSET_FRACTION
+            val arc = RectF(cx - radius + inset, cy - radius + inset,
+                    cx + radius - inset, cy + radius - inset)
+            drawAmbientStyledProgressArc(
+                    canvas = canvas,
+                    arc = arc,
+                    startAngle = AmbientGeometry.ringStartDegrees(screenDp, pillShown, rowTop),
+                    totalSweep = AmbientGeometry.ringSweepDegrees(screenDp, pillShown, rowTop),
+                    progress = progressFraction(),
+                    baseWidth = dp(1.5f),
+                    trackColor = ColorUtils.setAlphaComponent(
+                            tint, (46f * intensity).toInt().coerceIn(0, 255)),
+                    playedColor = ColorUtils.setAlphaComponent(
+                            tint, (173f * intensity).toInt().coerceIn(0, 255))
+            )
         }
         // Every curated face offers the pill, matching CuratedPlayerFaces, and the ring above
         // opens wider while it is there.
@@ -13424,41 +13403,6 @@ class WatchPreviewView @JvmOverloads constructor(
                 align = Paint.Align.CENTER, anchor = TimeAnchor.CENTER)
     }
 
-    /** The plain white track time of the layouts that keep the watch's `TrackFooter` defaults,
-     *  centred [designed] of the screen below the middle. */
-    private fun drawFooterTime(
-            canvas: Canvas,
-            geometry: PreviewGeometry,
-            designed: Float,
-            dp: (Float) -> Float,
-            /** Where what the face draws in the middle ends - see the watch's `TrackFooter`. */
-            subjectBottom: Float
-    ) {
-        val diameter = geometry.radius * 2f
-        val chromeTop = curatedChromeTop(geometry, activeMiniButtonIcons().isNotEmpty(), dp)
-        val offset = curatedFooterOffset(designed, chromeTop, diameter, dp)
-        val sizeDp = trackTimeTypographySpec.scaled(FaceGeometry.CuratedText.FOOTER_TIME_SP)
-        if (TitleBand.timeLiesOn(subjectBottom, offset, sizeDp, min(deviceWidthDp, deviceHeightDp))) {
-            textPaint.typeface = trackTimeTypeface(fontRegular, false)
-            textPaint.textSize = dp(sizeDp)
-            textPaint.letterSpacing = trackTimeTypographySpec.trackingEm
-            val halfWidth = textPaint.measureText(timeText()) / 2f + dp(7f)
-            textPaint.letterSpacing = 0f
-            val halfHeight = dp(sizeDp / 2f + 2f)
-            val middle = geometry.cy + diameter * offset
-            fillPaint.shader = null
-            fillPaint.style = Paint.Style.FILL
-            fillPaint.color = 0xA8000000.toInt()
-            canvas.drawRoundRect(geometry.cx - halfWidth, middle - halfHeight,
-                    geometry.cx + halfWidth, middle + halfHeight, halfHeight, halfHeight, fillPaint)
-        }
-        drawTrackTimeText(
-                canvas, timeText(), geometry.cx,
-                geometry.cy + diameter * offset,
-                dp(FaceGeometry.CuratedText.FOOTER_TIME_SP), Color.WHITE, fontRegular,
-                align = Paint.Align.CENTER, anchor = TimeAnchor.CENTER)
-    }
-
     /** The player's bottom band: the mini-buttons row if it shows, otherwise the awake Up Next
      *  pill when enabled (the watch shows one or the other, never both - see
      *  MainActivity.syncScreenButtonsVisibility) and [drawingFace] is one that draws it
@@ -16698,29 +16642,18 @@ class WatchPreviewView @JvmOverloads constructor(
      * The artist treatment each curated layout composes, mirroring its `*Metadata` composable.
      *
      * The preview used to draw one styling for all of them - opaque, untracked, sentence case -
-     * because five faces share `header()` here while the watch gives each its own. That flattened
-     * exactly the detail these layouts are distinguished by: Eclipse's widely tracked whisper and
-     * Vinyl's tight cap-line read as the same row.
+     * while the watch gives each its own, and that flattened exactly the detail these layouts are
+     * distinguished by.
      *
      * The size and the tracking are the ones the watch reads, from [FaceGeometry.CuratedText].
      */
     private fun curatedArtistStyle(kind: String): CuratedArtistStyle = when (kind) {
-        // .58
-        "vinyl" -> CuratedArtistStyle(
-                0x94, FaceGeometry.CuratedText.VINYL_ARTIST_TRACKING_EM, uppercase = true)
         // .76
         "poster" -> CuratedArtistStyle(
                 0xC2, FaceGeometry.CuratedText.POSTER_ARTIST_TRACKING_EM, uppercase = true)
         // .62
         "studio" -> CuratedArtistStyle(
                 0x9E, FaceGeometry.CuratedText.STUDIO_ARTIST_TRACKING_EM, uppercase = true)
-        // .70 - the one that stays sentence case
-        "halo" -> CuratedArtistStyle(
-                0xB3, FaceGeometry.CuratedText.HALO_ARTIST_TRACKING_EM, uppercase = false)
-        // .48. The face also sets FontWeight.Light, which this preview has no lighter face to draw
-        // with - the two available weights are regular and bold.
-        "eclipse" -> CuratedArtistStyle(
-                0x7A, FaceGeometry.CuratedText.ECLIPSE_ARTIST_TRACKING_EM, uppercase = true)
         // .70, untracked: Material's line is a plain 13sp row, not a caption.
         "material" -> CuratedArtistStyle(0xB3, 0f, uppercase = false)
         else -> CuratedArtistStyle(0xFF, 0f, uppercase = false)
@@ -16903,21 +16836,6 @@ class WatchPreviewView @JvmOverloads constructor(
         val cx = geometry.cx
         val cy = geometry.cy
         val radius = geometry.radius
-        val bounds = geometry.bounds
-        val accent = albumAccent()
-        val primary = tunedPreviewColor(accent, .62f, .74f)
-        val secondary = tunedPreviewColor(
-                albumSecondaryAccent(),
-                .58f,
-                .70f
-        )
-        val tertiary = tunedPreviewColor(
-                albumTertiaryAccent(),
-                .62f,
-                .72f
-        )
-        val deep = tunedPreviewColor(accent, .075f, .48f)
-        val surfaceColor = tunedPreviewColor(secondary, .16f, .42f)
         val progressColor = resolveTint(progressMode, progressCustom, progressDesaturated)
         val artistColor = if (isPlayingShown()) {
             artistTextColor()
@@ -16940,156 +16858,6 @@ class WatchPreviewView @JvmOverloads constructor(
         val screenTop = cy - radius
         val screenDiameter = radius * 2f
         val showCompactHeader = metadataVisible
-
-        fillPaint.shader = null
-        fun header(topY: Float, compact: Boolean = false, showArtist: Boolean = true) {
-            val titleSize = dp(when (kind) {
-                "vinyl" -> 12f
-                "halo" -> 13f
-                "eclipse" -> if (compact) 12f else 15f
-                else -> if (compact) 14f else 18f
-            })
-            val singleLineAdjustment = if (titleVisible.xor(artistVisible && showArtist)) dp(5f) else 0f
-            val adjustedTop = topY + singleLineAdjustment
-            val artistGap = dp(if (compact) 12f else 14f)
-            var artistBaseline = adjustedTop
-            if (titleVisible) {
-                val rawTitle = displayTitle()
-                val title = if (kind == "vinyl" || kind == "eclipse") rawTitle.uppercase() else rawTitle
-                val titleWidth = screenDiameter * when (kind) {
-                    "vinyl" -> FaceGeometry.CuratedText.VINYL_WIDTH_FRACTION
-                    "halo" -> FaceGeometry.CuratedText.HALO_WIDTH_FRACTION
-                    "eclipse" -> FaceGeometry.CuratedText.ECLIPSE_WIDTH_FRACTION
-                    else -> .69f
-                }
-                // Every curated header goes through AdaptiveTitleText on the watch, so the whole
-                // shrink/wrap/scroll cascade applies here too - this used to be a fixed
-                // fits-or-scrolls pair that made the Title text behaviour setting inert on ten
-                // faces at once.
-                val plan = planTitle(titleWidth, titleSize, titleFloor(titleSize), title)
-                val blockHeight = drawTitlePlan(
-                        canvas,
-                        plan,
-                        cx,
-                        adjustedTop,
-                        titleWidth,
-                        titleAlpha(if (kind == "eclipse") 0xE0FFFFFF.toInt() else Color.WHITE))
-                // These headers are a Column on the watch, so a wrapped title pushes the artist
-                // down rather than being drawn over it. Only the lines past the first add to the
-                // designed gap, which keeps the common single-line spacing exactly as tuned.
-                artistBaseline = adjustedTop + artistGap +
-                        blockHeight / plan.lines.size * (plan.lines.size - 1)
-            }
-            if (showArtist && artistVisible) {
-                val style = curatedArtistStyle(kind)
-                val label = if (isPlayingShown()) displayArtist()
-                else context.getString(R.string.preview_playback_stopped)
-                drawArtistLine(
-                        canvas,
-                        if (style.uppercase) label.uppercase() else label,
-                        cx, artistBaseline, radius * 1.35f,
-                        ColorUtils.setAlphaComponent(artistColor, style.alpha),
-                        dp(FaceGeometry.CuratedText.CAPTION_SP),
-                        designedTracking = style.trackingEm,
-                        sourceGlyph = true,
-                        glyphSize = dp(10f))
-            }
-        }
-
-        /** The watch's `rememberHungText`: the text over the disc, the cover or the core of [kind]. */
-        fun hungHeader(
-                designedTop: Float, subject: Float, titleLineDp: Float, artistRowDp: Float,
-                widthFraction: Float, movedBaseline: Float, reach: Float = FaceGeometry.CuratedText.HUNG_REACH
-        ) {
-            if (textBlockAlign != TextBlockAlign.FOLLOW || textBlockPosition != TextBlockPosition.FOLLOW) {
-                header(cy - radius + dp(movedBaseline), compact = kind != "eclipse", showArtist = true)
-                return
-            }
-            val screenDp = min(deviceWidthDp, deviceHeightDp)
-            val room = TitleBand.hung(designedTop, subject, alwaysShowTime)
-            val titleDp = if (titleVisible) titleLineDp else 0f
-            val artistDp = if (artistVisible) artistRowDp else 0f
-            withTextFit(TitleBand.fitScale(room.bandDp(screenDp), titleDp, titleTypographySpec.scale,
-                    artistDp, artistTypographySpec.scale)) {
-                val artistFirst = kind == "vinyl"
-                val line = titleDp * titleTypographySpec.scale
-                val artist = artistDp * artistTypographySpec.scale
-                val ceiling = TitleBand.lineCeiling(room.bandDp(screenDp), titleLineDp,
-                        titleTypographySpec.scale, artistDp, artistTypographySpec.scale)
-                val alone = if (titleVisible.xor(artistVisible)) 5f else 0f
-                val titleSize = dp(if (kind == "vinyl") 12f else 14f)
-                val title = if (kind == "halo") displayTitle() else displayTitle().uppercase()
-                fun topFor(lines: Int) = room.top(line * lines + artist + alone, screenDp)
-                fun widthAt(top: Float, above: Float, tall: Float) = screenDiameter * minOf(widthFraction,
-                        TitleBand.widthWithin(reach, top + above / screenDp, tall / screenDp))
-                var top = topFor(1)
-                var titleWidth = 0f
-                var plan: TitlePlan? = null
-                if (titleVisible) {
-                    // A title that breaks begins higher, where the glass leaves it less width.
-                    for (lines in 1..ceiling) {
-                        top = topFor(lines)
-                        titleWidth = widthAt(top, if (artistFirst) artist else 0f, line)
-                        plan = planTitle(titleWidth, titleSize, titleFloor(titleSize), title, maxLines = ceiling)
-                        if (plan.lines.size <= lines) break
-                    }
-                }
-                val lines = plan?.lines?.size ?: 1
-                var y = screenTop + screenDiameter * top + dp(alone)
-                fun artistRow() {
-                    if (!artistVisible) return
-                    val style = curatedArtistStyle(kind)
-                    val label = if (isPlayingShown()) displayArtist()
-                            else context.getString(R.string.preview_playback_stopped)
-                    val above = (y - screenTop) / screenDiameter - top
-                    drawArtistLine(
-                            canvas, if (style.uppercase) label.uppercase() else label,
-                            cx, y + dp(artist - (if (kind == "halo") 4.5f else 2.5f) * artistTypographySpec.scale),
-                            widthAt(top, above * screenDp, artist),
-                            ColorUtils.setAlphaComponent(artistColor, style.alpha),
-                            dp(FaceGeometry.CuratedText.CAPTION_SP),
-                            designedTracking = style.trackingEm, sourceGlyph = true, glyphSize = dp(10f))
-                    y += dp(artist)
-                }
-                if (artistFirst) artistRow()
-                plan?.let {
-                    drawTitlePlan(canvas, it, cx, y + dp(line) - it.size * .28f, titleWidth,
-                            titleAlpha(if (kind == "eclipse") 0xE0FFFFFF.toInt() else Color.WHITE),
-                            lineHeight = dp(titleLineDp))
-                    y += dp(line) * lines
-                }
-                if (!artistFirst) artistRow()
-            }
-        }
-
-        /** The watch's `markShade`: what keeps the white mark on a pale cover. */
-        fun markShade(x: Float, y: Float, radius: Float) {
-            if (!controlsVisible) return
-            fillPaint.shader = RadialGradient(x, y, radius,
-                    intArrayOf(0x75000000, 0x6B000000, Color.TRANSPARENT), floatArrayOf(0f, .45f, 1f),
-                    Shader.TileMode.CLAMP)
-            canvas.drawCircle(x, y, radius, fillPaint)
-            fillPaint.shader = null
-        }
-
-        fun artwork(rect: RectF, corner: Float, circle: Boolean = false) {
-            val path = Path().apply {
-                if (circle) addCircle(rect.centerX(), rect.centerY(), rect.width() / 2f, Path.Direction.CW)
-                else addRoundRect(rect, corner, corner, Path.Direction.CW)
-            }
-            canvas.save()
-            canvas.clipPath(path)
-            val art = if (PlayerBackgroundStyle.fromPreference(artStyle).hidesArtwork) null else faceArtwork()
-            if (art != null) {
-                drawArtwork(canvas, art, rect, 255, filter = AlbumArtFilter.NONE)
-            } else {
-                fillPaint.shader = LinearGradient(rect.left, rect.top, rect.right, rect.bottom,
-                        intArrayOf(primary, secondary, tertiary), null, Shader.TileMode.CLAMP)
-                canvas.drawRect(rect, fillPaint)
-                fillPaint.shader = null
-            }
-            canvas.restore()
-        }
 
         fun playGlyph(x: Float, y: Float, size: Float, tint: Int = Color.WHITE) {
             if (!controlsVisible) return
@@ -17114,85 +16882,6 @@ class WatchPreviewView @JvmOverloads constructor(
         }
 
         when (kind) {
-            "depth" -> {
-                // Depth owns a full-screen cover even on a hidden backdrop.
-                drawArtwork(canvas, faceArtwork(), geometry.bounds, 255, filter = AlbumArtFilter.NONE)
-                // Mirrors DepthComposition: two off-axis album hazes, the vignette that makes the
-                // rim recede, the floor gradient, grounded text and the hairline progress. Those
-                // layers are the whole difference from Immersive at a glance, so the preview has
-                // to draw all of them or the two faces look identical in the picker.
-                fillPaint.shader = RadialGradient(
-                        cx - radius * .40f, cy - radius * .44f, radius * 1.56f,
-                        intArrayOf(
-                                ColorUtils.setAlphaComponent(rawAlbumAccent(), 0x4D),
-                                ColorUtils.setAlphaComponent(rawSecondaryAccent(), 0x29),
-                                Color.TRANSPARENT),
-                        floatArrayOf(0f, .55f, 1f), Shader.TileMode.CLAMP)
-                canvas.drawCircle(cx, cy, radius, fillPaint)
-                fillPaint.shader = null
-
-                // Second haze, anchored to the opposite corner at a smaller radius.
-                fillPaint.shader = RadialGradient(
-                        cx + radius * .56f, cy + radius * .52f, radius * 1.16f,
-                        intArrayOf(
-                                ColorUtils.setAlphaComponent(rawTertiaryAccent(), 0x38),
-                                Color.TRANSPARENT),
-                        floatArrayOf(0f, 1f), Shader.TileMode.CLAMP)
-                canvas.drawCircle(cx, cy, radius, fillPaint)
-                fillPaint.shader = null
-
-                // The vignette that replaced the parallax as the depth cue - only the outer
-                // third darkens, so the centre of the cover reads as sitting forward.
-                fillPaint.shader = RadialGradient(
-                        cx, cy, radius * 1.24f,
-                        intArrayOf(
-                                Color.TRANSPARENT,
-                                Color.TRANSPARENT,
-                                ColorUtils.setAlphaComponent(Color.BLACK, 0x75)),
-                        floatArrayOf(0f, .62f, 1f), Shader.TileMode.CLAMP)
-                canvas.drawCircle(cx, cy, radius, fillPaint)
-                fillPaint.shader = null
-
-                fillPaint.shader = LinearGradient(cx, cy - radius, cx, cy + radius,
-                        intArrayOf(
-                                ColorUtils.setAlphaComponent(Color.BLACK, 0x4D),
-                                Color.TRANSPARENT,
-                                Color.TRANSPARENT,
-                                ColorUtils.setAlphaComponent(Color.BLACK, 0xCC)),
-                        floatArrayOf(0f, .38f, .62f, 1f), Shader.TileMode.CLAMP)
-                canvas.drawCircle(cx, cy, radius, fillPaint)
-                fillPaint.shader = null
-
-                var y = cy + radius - radius * 2f * .15f
-                if (artistVisible) {
-                    drawArtistLine(
-                            canvas,
-                            if (isPlayingShown()) displayArtist()
-                            else context.getString(R.string.preview_playback_stopped),
-                            cx, y, radius * 1.45f,
-                            ColorUtils.setAlphaComponent(artistColor, 0xC7),
-                            dp(11f),
-                            sourceGlyph = true, glyphSize = dp(13f))
-                    y -= dp(16f)
-                }
-                if (titleVisible) {
-                    textPaint.textAlign = Paint.Align.CENTER
-                    drawAdaptiveTitle(
-                            canvas, cx, y, radius * 1.45f, dp(14f), titleAlpha(Color.WHITE),
-                            bottomAnchored = true)
-                }
-                if (internalProgressVisible) {
-                    val half = radius * .78f
-                    val lineY = cy + radius - dp(6f)
-                    fillPaint.color = ColorUtils.setAlphaComponent(Color.WHITE, 0x2E)
-                    canvas.drawRoundRect(cx - half, lineY - dp(1f), cx + half, lineY + dp(1f),
-                            dp(1f), dp(1f), fillPaint)
-                    fillPaint.color = ColorUtils.setAlphaComponent(liftedAccent(rawAlbumAccent()), 0xEB)
-                    canvas.drawRoundRect(cx - half, lineY - dp(1f),
-                            cx - half + half * 2f * progressFraction(), lineY + dp(1f),
-                            dp(1f), dp(1f), fillPaint)
-                }
-            }
             "immersive" -> {
                 // Mirrors the watch's ImmersiveComposition: the full-bleed cover is already drawn
                 // by the background treatment; the title/artist/time sit *grounded at the bottom*
@@ -17247,63 +16936,6 @@ class WatchPreviewView @JvmOverloads constructor(
                             titleAlpha(Color.WHITE),
                             bottomAnchored = true,
                             lineHeight = dp(IMMERSIVE_TITLE_LINE_HEIGHT_SP))
-                }
-            }
-            "vinyl" -> {
-                if (showCompactHeader) {
-                    hungHeader(FaceGeometry.CuratedText.VINYL_TOP_FRACTION,
-                            FaceGeometry.CuratedText.VINYL_DISC_FRACTION,
-                            FaceGeometry.CuratedText.VINYL_TITLE_ROW_DP,
-                            FaceGeometry.CuratedText.VINYL_ARTIST_ROW_DP,
-                            FaceGeometry.CuratedText.VINYL_WIDTH_FRACTION, movedBaseline = 43f)
-                }
-                val discR = dp(44f)
-                val discY = cy
-                val discRect = RectF(cx - discR, discY - discR, cx + discR, discY + discR)
-                fillPaint.shader = RadialGradient(cx, discY, discR,
-                        intArrayOf(deep, 0xFF18191C.toInt(), 0xFF08090B.toInt(), Color.BLACK),
-                        floatArrayOf(0f, .34f, .74f, 1f), Shader.TileMode.CLAMP)
-                canvas.drawCircle(cx, discY, discR, fillPaint)
-                fillPaint.shader = null
-                repeat(11) { index ->
-                    strokePaint.strokeWidth = dp(if (index % 3 == 0) .75f else .45f)
-                    strokePaint.color = if (index % 3 == 0) 0x13FFFFFF else 0x09FFFFFF
-                    canvas.drawCircle(cx, discY, discR * (.36f + index * .056f), strokePaint)
-                }
-                strokePaint.strokeWidth = discR * .15f
-                strokePaint.strokeCap = Paint.Cap.ROUND
-                strokePaint.color = 0x1FFFFFFF
-                canvas.drawArc(
-                        RectF(cx - discR * .82f, discY - discR * .82f,
-                                cx + discR * .82f, discY + discR * .82f),
-                        206f, 76f, false, strokePaint
-                )
-                val labelR = discR * .38f
-                artwork(
-                        RectF(cx - labelR, discY - labelR, cx + labelR, discY + labelR),
-                        labelR,
-                        circle = true
-                )
-                fillPaint.color = 0x42000000
-                canvas.drawCircle(cx, discY, labelR, fillPaint)
-                markShade(cx, discY, labelR)
-                strokePaint.strokeWidth = dp(.7f)
-                strokePaint.color = 0x38FFFFFF
-                canvas.drawCircle(cx, discY, labelR, strokePaint)
-                fillPaint.color = 0xB8000000.toInt()
-                canvas.drawCircle(cx, discY, labelR * .14f, fillPaint)
-                if (internalProgressVisible) {
-                    strokePaint.strokeWidth = dp(3f)
-                    strokePaint.strokeCap = Paint.Cap.ROUND
-                    strokePaint.color = 0x32FFFFFF
-                    canvas.drawArc(discRect, -90f, 360f, false, strokePaint)
-                    strokePaint.color = progressColor
-                    canvas.drawArc(discRect, -90f, progressFraction() * 360f, false, strokePaint)
-                }
-                playGlyph(cx, discY, dp(15f))
-                if (trackTimeVisible()) {
-                    drawFooterTime(canvas, geometry, FaceGeometry.CuratedText.VINYL_TIME_OFFSET, dp,
-                            .5f + FaceGeometry.CuratedText.VINYL_DISC_FRACTION / 2f)
                 }
             }
             "poster" -> {
@@ -17421,263 +17053,6 @@ class WatchPreviewView @JvmOverloads constructor(
                             designedTracking = FaceGeometry.CuratedText.STUDIO_TIME_TRACKING_EM)
                 }
             }
-            "halo" -> {
-                if (showCompactHeader) {
-                    hungHeader(FaceGeometry.CuratedText.HALO_TOP_FRACTION,
-                            FaceGeometry.CuratedText.HALO_COVER_FRACTION,
-                            FaceGeometry.CuratedText.HALO_TITLE_LINE_DP,
-                            FaceGeometry.CuratedText.HALO_ARTIST_ROW_DP,
-                            FaceGeometry.CuratedText.HALO_WIDTH_FRACTION, movedBaseline = 43f)
-                }
-                val artR = dp(41f)
-                val artY = cy
-                repeat(3) { index ->
-                    strokePaint.strokeWidth = dp(7f - index * 1.5f)
-                    strokePaint.color = ColorUtils.setAlphaComponent(
-                            intArrayOf(primary, secondary, tertiary)[index], 52 - index * 8)
-                    canvas.drawCircle(cx, artY, artR * (.74f + index * .255f), strokePaint)
-                }
-                val rect = RectF(cx - artR, artY - artR, cx + artR, artY + artR)
-                artwork(rect, artR, circle = true)
-                if (internalProgressVisible) {
-                    strokePaint.strokeWidth = dp(4f); strokePaint.strokeCap = Paint.Cap.ROUND
-                    strokePaint.color = 0x30FFFFFF
-                    canvas.drawArc(rect, -90f, 360f, false, strokePaint)
-                    strokePaint.color = progressColor
-                    canvas.drawArc(rect, -90f, progressFraction() * 360f, false, strokePaint)
-                }
-                markShade(cx, artY, artR * .68f)
-                playGlyph(cx, artY, artR * .48f)
-                if (trackTimeVisible()) {
-                    drawFooterTime(canvas, geometry, FaceGeometry.CuratedText.HALO_TIME_OFFSET, dp,
-                            .5f + FaceGeometry.CuratedText.HALO_COVER_FRACTION / 2f)
-                }
-            }
-            "aurora" -> {
-                // Mirrors the watch's AuroraComposition: a centered glass card with the metadata
-                // Column inside it (artist eyebrow above an italic title, left-aligned), the play
-                // focus offset to the card's lower right and the linear progress to its lower
-                // left. The old preview drew none of this - see the user-facing mismatch reports.
-                val hasMetadata = metadataVisible && showCompactHeader
-                val cardW = radius * 1.44f
-                val cardH = radius * if (hasMetadata) 1f else .68f
-                val cardRect = RectF(cx - cardW / 2f, cy - cardH / 2f, cx + cardW / 2f, cy + cardH / 2f)
-                val cardCorner = radius * .15f
-                val cardPath = Path().apply {
-                    addRoundRect(cardRect, cardCorner, cardCorner, Path.Direction.CW)
-                }
-                canvas.save()
-                canvas.clipPath(cardPath)
-                fillPaint.shader = LinearGradient(cardRect.left, cardRect.top,
-                        cardRect.right, cardRect.bottom,
-                        intArrayOf(
-                                ColorUtils.setAlphaComponent(deep, 245),
-                                ColorUtils.setAlphaComponent(primary, 133),
-                                ColorUtils.setAlphaComponent(secondary, 87),
-                                ColorUtils.setAlphaComponent(surfaceColor, 245)
-                        ), null, Shader.TileMode.CLAMP)
-                canvas.drawRect(cardRect, fillPaint)
-                fillPaint.shader = RadialGradient(
-                        cardRect.left + cardW * .12f, cardRect.top + cardH * .05f,
-                        cardH * .82f,
-                        intArrayOf(ColorUtils.setAlphaComponent(tertiary, 143),
-                                ColorUtils.setAlphaComponent(primary, 38), Color.TRANSPARENT),
-                        floatArrayOf(0f, .42f, 1f), Shader.TileMode.CLAMP)
-                canvas.drawRect(cardRect, fillPaint)
-                fillPaint.shader = null
-                val flare = Path().apply {
-                    moveTo(cardRect.left - cardW * .12f, cardRect.top + cardH * .78f)
-                    cubicTo(cardRect.left + cardW * .28f, cardRect.top + cardH * .30f,
-                            cardRect.left + cardW * .64f, cardRect.top + cardH * 1.08f,
-                            cardRect.left + cardW * 1.10f, cardRect.top + cardH * .36f)
-                }
-                strokePaint.shader = LinearGradient(cardRect.left, cy, cardRect.right, cy,
-                        intArrayOf(tertiary, secondary, primary), null, Shader.TileMode.CLAMP)
-                strokePaint.strokeWidth = cardH * .12f
-                strokePaint.strokeCap = Paint.Cap.ROUND
-                strokePaint.alpha = 66
-                canvas.drawPath(flare, strokePaint)
-                strokePaint.shader = null
-                strokePaint.alpha = 255
-                canvas.restore()
-                strokePaint.strokeWidth = dp(.8f)
-                strokePaint.color = 0x3DFFFFFF
-                canvas.drawRoundRect(cardRect, cardCorner, cardCorner, strokePaint)
-
-                if (hasMetadata) {
-                    val columnWidth = cardW * FaceGeometry.CuratedText.AURORA_CARD_WIDTH_FRACTION
-                    val columnLeft = cx - cardW * .06f - columnWidth / 2f
-                    textPaint.textAlign = Paint.Align.LEFT
-                    val singleLineAdjustment =
-                            if (titleVisible.xor(artistVisible)) dp(5f) else 0f
-                    var lineY = cy - cardH * .08f + singleLineAdjustment - dp(6f)
-                    if (artistVisible) {
-                        val artistLabel = if (isPlayingShown()) displayArtist().uppercase()
-                        else context.getString(R.string.preview_playback_stopped).uppercase()
-                        drawArtistLine(
-                                canvas, artistLabel, columnLeft, lineY, columnWidth,
-                                ColorUtils.setAlphaComponent(artistColor, 179), dp(FaceGeometry.CuratedText.CAPTION_SP),
-                                designedTracking = FaceGeometry.CuratedText.AURORA_ARTIST_TRACKING_EM,
-                                align = Paint.Align.LEFT,
-                                sourceGlyph = true, glyphSize = dp(10f))
-                        lineY += dp(12f)
-                    }
-                    if (titleVisible) {
-                        drawAdaptiveTitle(
-                                canvas, columnLeft, lineY + dp(14f), columnWidth, dp(19f),
-                                titleAlpha(Color.WHITE), bold = false,
-                                align = Paint.Align.LEFT, lineHeight = dp(20f))
-                    }
-                    textPaint.textAlign = Paint.Align.CENTER
-                }
-
-                if (controlsVisible) {
-                    val buttonR = radius * (if (miniConfigured) .19f else .22f)
-                    val buttonX = if (hasMetadata) cx + cardW * .29f else cx
-                    val buttonY = if (hasMetadata) cy + cardH * .30f else cy
-                    fillPaint.color = 0x7A000000
-                    canvas.drawCircle(buttonX, buttonY, buttonR, fillPaint)
-                    strokePaint.strokeWidth = dp(2f)
-                    strokePaint.shader = android.graphics.SweepGradient(buttonX, buttonY,
-                            intArrayOf(primary, tertiary, secondary, primary), null)
-                    canvas.drawCircle(buttonX, buttonY, buttonR, strokePaint)
-                    strokePaint.shader = null
-                    fillPaint.color = 0x1AFFFFFF
-                    canvas.drawCircle(buttonX, buttonY, buttonR * .76f, fillPaint)
-                    playGlyph(buttonX, buttonY, buttonR * .68f)
-                }
-                if (internalProgressVisible) {
-                    val progressX = if (hasMetadata) cx - cardW * .15f else cx
-                    val progressY = if (hasMetadata) cy + cardH * .31f else cy + cardH * .26f
-                    val progressW = cardW * (if (hasMetadata) .43f else .56f)
-                    canvas.save()
-                    canvas.translate(progressX - cx, 0f)
-                    progressLine(progressY, progressW)
-                    canvas.restore()
-                }
-                if (trackTimeVisible()) {
-                    drawFooterTime(canvas, geometry, FaceGeometry.CuratedText.AURORA_TIME_OFFSET, dp,
-                            FaceGeometry.CuratedText.AURORA_CARD_BOTTOM)
-                }
-            }
-            "eclipse" -> {
-                if (internalProgressVisible) {
-                    val outer = radius - dp(14f)
-                    val arcRect = RectF(cx - outer, cy - outer, cx + outer, cy + outer)
-                    strokePaint.strokeWidth = dp(3f); strokePaint.strokeCap = Paint.Cap.ROUND
-                    strokePaint.color = ColorUtils.setAlphaComponent(primary, 48)
-                    canvas.drawArc(arcRect, 145f, 250f, false, strokePaint)
-                    strokePaint.shader = null
-                    strokePaint.color = progressColor
-                    canvas.drawArc(arcRect, 145f, progressFraction() * 250f, false, strokePaint)
-                    strokePaint.shader = null
-                }
-                if (showCompactHeader) {
-                    hungHeader(FaceGeometry.CuratedText.ECLIPSE_TOP_FRACTION,
-                            FaceGeometry.CuratedText.ECLIPSE_CORE_FRACTION,
-                            FaceGeometry.CuratedText.ECLIPSE_TITLE_LINE_DP,
-                            FaceGeometry.CuratedText.ECLIPSE_ARTIST_ROW_DP,
-                            FaceGeometry.CuratedText.ECLIPSE_WIDTH_FRACTION, movedBaseline = 49f,
-                            reach = if (internalProgressVisible) FaceGeometry.CuratedText.ECLIPSE_ARC_REACH
-                                    else FaceGeometry.CuratedText.HUNG_REACH)
-                }
-                val coreR = dp(28f)
-                val coreY = cy
-                fillPaint.color = Color.BLACK; canvas.drawCircle(cx, coreY, coreR, fillPaint)
-                strokePaint.strokeWidth = dp(2f); strokePaint.shader = android.graphics.SweepGradient(
-                        cx, coreY, intArrayOf(primary, secondary, tertiary, primary), null)
-                canvas.drawCircle(cx, coreY, coreR, strokePaint); strokePaint.shader = null
-                fillPaint.color = ColorUtils.setAlphaComponent(surfaceColor, 105)
-                canvas.drawCircle(cx, coreY, coreR * .72f, fillPaint)
-                playGlyph(cx, coreY, dp(17f))
-                if (trackTimeVisible()) {
-                    drawFooterTime(canvas, geometry, FaceGeometry.CuratedText.ECLIPSE_TIME_OFFSET, dp,
-                            .5f + FaceGeometry.CuratedText.ECLIPSE_CORE_FRACTION / 2f)
-                }
-            }
-            "spectrum" -> {
-                if (showCompactHeader) {
-                    val singleLineAdjustment = if (titleVisible.xor(artistVisible)) dp(5f) else 0f
-                    val spectrumTitleY = cy - radius + dp(43f) + singleLineAdjustment
-                    var spectrumArtistY = spectrumTitleY
-                    if (titleVisible) {
-                        // SpectrumFace's title is an AdaptiveTitleText designed at .92 alpha; it
-                        // was the one curated face still truncating instead of following the mode.
-                        val titleWidth = screenDiameter * FaceGeometry.CuratedText.SPECTRUM_WIDTH_FRACTION
-                        val plan = planTitle(
-                                titleWidth, dp(12f), titleFloor(dp(12f)), displayTitle().uppercase())
-                        val blockHeight = drawTitlePlan(
-                                canvas, plan, cx, spectrumTitleY, titleWidth,
-                                titleAlpha(0xEAFFFFFF.toInt()))
-                        spectrumArtistY = spectrumTitleY + dp(12f) +
-                                blockHeight / plan.lines.size * (plan.lines.size - 1)
-                    }
-                    if (artistVisible) {
-                        drawArtistLine(
-                                canvas,
-                                if (isPlayingShown()) displayArtist()
-                                else context.getString(R.string.preview_playback_stopped),
-                                cx, spectrumArtistY, radius * 1.35f,
-                                ColorUtils.setAlphaComponent(artistTextColor(), 199),
-                                dp(FaceGeometry.CuratedText.CAPTION_SP),
-                                designedTracking = FaceGeometry.CuratedText.SPECTRUM_ARTIST_TRACKING_EM,
-                                sourceGlyph = true, glyphSize = dp(11f))
-                    }
-                }
-                val groupW = dp(SPECTRUM_REFERENCE_DP * .80f)
-                val playD = dp(54f)
-                val groupGap = dp(8f)
-                val fieldW = maxOf(dp(72f), groupW - playD - groupGap)
-                val fieldH = dp(65f)
-                val fieldY = if (metadataVisible) cy + dp(10f) else cy
-                val playX = cx - groupW / 2f + playD / 2f
-                val fieldX = cx + groupW / 2f - fieldW / 2f
-                fillPaint.color = ColorUtils.setAlphaComponent(surfaceColor, 71)
-                canvas.drawCircle(playX, fieldY, playD / 2f, fillPaint)
-                strokePaint.shader = null
-                strokePaint.strokeWidth = dp(1f)
-                strokePaint.color = 0x4DFFFFFF
-                canvas.drawCircle(playX, fieldY, playD / 2f, strokePaint)
-                playGlyph(playX, fieldY, dp(21f))
-                val bars = 15
-                val barW = fieldW / (bars * 1.72f)
-                val gap = (fieldW - bars * barW) / (bars - 1)
-                val fraction = progressFraction()
-                val spectrumTitle = songTitle()
-                val spectrumArtist = songArtist()
-                val spectrumDuration = if (themeProfile != null) {
-                    sampleSong.durationMs
-                } else {
-                    liveDurationMs.takeIf { it > 0L } ?: sampleSong.durationMs
-                }
-                val spectrumSeed = spectrumPreviewTrackSeed(
-                        spectrumTitle, spectrumArtist, spectrumDuration)
-                val spectrumPhase = if (themeProfile == null && isPlayingShown()) {
-                    transientAnimationActive = true
-                    (previewAnimationTimeMillis() % 120_000L) / 1_000f
-                } else {
-                    0f
-                }
-                repeat(bars) { index ->
-                    val barProgress = index / (bars - 1f)
-                    val wave = spectrumPreviewBarHeight(spectrumSeed, index, spectrumPhase)
-                    val h = fieldH * wave
-                    fillPaint.shader = null
-                    fillPaint.color = if (internalProgressVisible && barProgress <= fraction) {
-                        progressColor
-                    } else {
-                        0x29FFFFFF
-                    }
-                    val left = fieldX - fieldW / 2f + index * (barW + gap)
-                    canvas.drawRoundRect(left, fieldY - h / 2f, left + barW, fieldY + h / 2f,
-                            barW / 2f, barW / 2f, fillPaint)
-                }
-                fillPaint.shader = null
-                if (trackTimeVisible()) {
-                    drawFooterTime(canvas, geometry, FaceGeometry.CuratedText.SPECTRUM_TIME_OFFSET, dp,
-                            FaceGeometry.CuratedText.SPECTRUM_FIELD_BOTTOM)
-                }
-            }
             "material" -> {
                 // A sheet of glass comes nearer to the text than the ring does.
                 drawTextOverControls(canvas, geometry, dp,
@@ -17765,33 +17140,4 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun tunedPreviewColor(color: Int, lightness: Float, saturation: Float): Int =
             PaletteTransforms.tunedFaceColor(color, lightness, saturation)
 
-    private fun spectrumPreviewTrackSeed(title: String, artist: String, durationMs: Long): Int {
-        var result = 17
-        result = 31 * result + title.hashCode()
-        result = 31 * result + artist.hashCode()
-        result = 31 * result + (durationMs xor (durationMs ushr 32)).toInt()
-        return result
-    }
-
-    private fun spectrumPreviewBarHeight(
-            seed: Int,
-            index: Int,
-            phaseSeconds: Float
-    ): Float {
-        val rest = spectrumPreviewUnitHash(seed, index, 0x2C1B3C6D)
-        val offset = spectrumPreviewUnitHash(seed, index, 0x6A09E667) *
-                (Math.PI * 2.0).toFloat()
-        val speed = .75f + spectrumPreviewUnitHash(seed, index, 0x3C6EF372) * 1.35f
-        val pulse = .5f + .5f * sin((offset + phaseSeconds * speed).toDouble()).toFloat()
-        return (.20f + rest * .20f + pulse * (.42f + (1f - rest) * .16f))
-                .coerceIn(.20f, .94f)
-    }
-
-    private fun spectrumPreviewUnitHash(seed: Int, index: Int, salt: Int): Float {
-        var value = seed xor salt xor (index * 0x45D9F3B)
-        value = (value xor (value ushr 16)) * 0x45D9F3B
-        value = (value xor (value ushr 16)) * 0x45D9F3B
-        value = value xor (value ushr 16)
-        return (value ushr 8) / 16_777_215f
-    }
 }

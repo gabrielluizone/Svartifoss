@@ -2,7 +2,6 @@ package com.svartifoss.snfell.common
 
 import com.svartifoss.snfell.common.actions.StandardActions
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -10,26 +9,20 @@ import org.junit.Test
 class CenterTapFeedbackTest {
 
     private fun showsIcon(
-            face: String, action: String? = null, markShown: Boolean = true, textShown: Boolean = true
-    ) = CenterTapFeedback.showsIcon(face, action, markShown, textShown)
+            face: String, action: String? = null, markShown: Boolean = true
+    ) = CenterTapFeedback.showsIcon(face, action, markShown)
 
     @Test
     fun `a tap in the middle shows play or pause unless the layout's own mark is under it`() {
         val silent = ThemeAppearance.ALLOWED_BASE_FACES.filterNot { showsIcon(it) }.toSet()
         assertEquals(
-                setOf("expressive", "material", "vinyl", "halo", "eclipse", "now_playing", "kitkat"),
+                setOf("expressive", "material", "now_playing", "kitkat"),
                 silent)
     }
 
     @Test
     fun `a hidden mark leaves the answer to the icon`() {
         ThemeAppearance.ALLOWED_BASE_FACES.forEach { assertTrue(it, showsIcon(it, markShown = false)) }
-    }
-
-    @Test
-    fun `Aurora's button is in the middle only without text beside it`() {
-        assertTrue(showsIcon("aurora"))
-        assertFalse(showsIcon("aurora", textShown = false))
     }
 
     /** The mark of the layout says nothing about an action that is not play or pause. */

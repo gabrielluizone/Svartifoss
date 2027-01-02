@@ -210,14 +210,8 @@ object FaceGeometry {
      * element bind the chord identically (see `RoundScreenText.lineSideInsets`).
      */
     object CuratedText {
-        /** Its title has one line, so it takes the width the glass has there. */
-        const val VINYL_WIDTH_FRACTION = .74f
         const val POSTER_WIDTH_FRACTION = .72f
         const val STUDIO_WIDTH_FRACTION = .72f
-        const val HALO_WIDTH_FRACTION = .66f
-        const val ECLIPSE_WIDTH_FRACTION = .64f
-        const val SPECTRUM_WIDTH_FRACTION = .68f
-        const val AURORA_CARD_WIDTH_FRACTION = .70f
         const val AMBIENT_CENTRED_WIDTH_FRACTION = .72f
 
         /** The centred always-on block with a title of two lines, from its top to its bottom. */
@@ -235,25 +229,13 @@ object FaceGeometry {
 
         const val AMBIENT_TOP_WIDTH_FRACTION = .62f
 
-        /**
-         * The track time of the layouts that keep it plain white under their subject: its size, and
-         * how far below the middle of the screen each one centres it (`TitleBand.footerOffset`
-         * lifts it clear of the shared chrome).
-         */
-        const val FOOTER_TIME_SP = 13f
-        const val VINYL_TIME_OFFSET = .30f
-        const val HALO_TIME_OFFSET = .30f
-        const val AURORA_TIME_OFFSET = .39f
-        const val ECLIPSE_TIME_OFFSET = .31f
-        const val SPECTRUM_TIME_OFFSET = .31f
-
-        /** The same under the transport row of Expressive and Material, which
+        /** The size of the track time under the transport row of Expressive and Material, which
          *  `TitleBand.transportTimeOffsetDp` places. */
         const val TRANSPORT_TIME_SP = 11f
 
         /**
          * The caption these layouts set their artist in, and Poster and Studio their track time: the
-         * smallest text the watch draws. It was 8sp, 9sp on Spectrum.
+         * smallest text the watch draws. It was 8sp.
          *
          * Each layout spaces its own capitals, in em so the spacing follows the size. The spacing
          * was wider in proportion at 8sp; it came down as the letters went up, so a name takes about
@@ -263,37 +245,11 @@ object FaceGeometry {
         /** A tenth over the size. Poster's title keeps its second line on a 192dp watch only up to
          *  here (`TitleBandTest`). */
         const val CAPTION_LINE_SP = 11f
-        const val VINYL_ARTIST_TRACKING_EM = .16f
         const val POSTER_ARTIST_TRACKING_EM = .12f
         const val STUDIO_ARTIST_TRACKING_EM = .10f
-        const val HALO_ARTIST_TRACKING_EM = .04f
-        const val ECLIPSE_ARTIST_TRACKING_EM = .20f
-        const val SPECTRUM_ARTIST_TRACKING_EM = .035f
-        const val AURORA_ARTIST_TRACKING_EM = .15f
         const val POSTER_TIME_TRACKING_EM = .12f
         /** Tighter than Poster's, so the time still fits between the sides of the progress orb. */
         const val STUDIO_TIME_TRACKING_EM = .02f
-
-        /** How wide the subject in the middle is, which the text above it has to stop at. */
-        const val VINYL_DISC_FRACTION = .46f
-        const val HALO_COVER_FRACTION = .43f
-        const val ECLIPSE_CORE_FRACTION = .29f
-
-        /** How far from the middle that text may reach: short of the glass, and on Eclipse short of
-         *  the arc its progress runs along. */
-        const val HUNG_REACH = .48f
-        const val ECLIPSE_ARC_REACH = .415f
-
-        /** Where the card of Aurora and the bars of Spectrum end. */
-        const val AURORA_CARD_BOTTOM = .75f
-        const val SPECTRUM_FIELD_BOTTOM = .72f
-
-        /** Artist row above the title, hung from the top of the screen. */
-        const val VINYL_TOP_FRACTION = .14f
-        const val VINYL_TITLE_SP = WatchTextSize.MIN_TITLE_SP
-        const val VINYL_TITLE_LINE_SP = 14f
-        const val VINYL_ARTIST_ROW_DP = 11f
-        const val VINYL_TITLE_ROW_DP = 16f
 
         /** Poster and Studio centre one title-anchored block; both are 72% of the screen wide. */
         const val POSTER_TITLE_LINE_DP = 24f
@@ -301,31 +257,9 @@ object FaceGeometry {
         const val STUDIO_TITLE_LINE_DP = 17f
         const val STUDIO_ARTIST_ROW_DP = 16f
 
-        const val HALO_TOP_FRACTION = .145f
-        const val HALO_TITLE_LINE_DP = 16f
-        /** The tonal pill adds 2dp of padding above and below its line, plus a 3dp gap. */
-        const val HALO_ARTIST_ROW_DP = 18f
-
-        const val ECLIPSE_TOP_FRACTION = .15f
-        const val ECLIPSE_TITLE_LINE_DP = 15f
-        const val ECLIPSE_ARTIST_ROW_DP = 14f
-
-        const val SPECTRUM_TOP_FRACTION = .15f
-        const val SPECTRUM_TITLE_LINE_DP = 14f
-        const val SPECTRUM_ARTIST_ROW_DP = 13f
-
         const val MATERIAL_TOP_FRACTION = .17f
         const val MATERIAL_TITLE_LINE_DP = 21f
         const val MATERIAL_ARTIST_ROW_DP = 15f
-
-        /** Depth grounds its block like Immersive, a little higher off the floor. */
-        const val DEPTH_BOTTOM_FRACTION = .15f
-        const val DEPTH_TITLE_LINE_DP = 18f
-        const val DEPTH_ARTIST_ROW_DP = 16f
-
-        /** Aurora leads with the artist, in a block centred inside its card. */
-        const val AURORA_ARTIST_ROW_DP = 11f
-        const val AURORA_TITLE_LINE_DP = 23f
     }
 
     /** The session as a messaging thread. */

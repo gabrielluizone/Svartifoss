@@ -25,7 +25,7 @@ class FaceElementsTest {
 
     @Test
     fun `the faces with no track time are exactly these`() {
-        assertEquals(setOf("carousel", "split", "ribbon", "depth") +
+        assertEquals(setOf("carousel", "split", "ribbon") +
                 SceneFaces.ALL.filterNot { it.drawsTime }.map { it.key },
                 ThemeAppearance.ALLOWED_BASE_FACES - FaceElements.TRACK_TIME_FACES)
     }

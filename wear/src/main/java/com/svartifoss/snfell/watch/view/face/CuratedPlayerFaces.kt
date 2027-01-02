@@ -59,6 +59,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
@@ -697,10 +698,10 @@ private fun BoxScope.TrackFooter(
         y: Dp,
         screen: Dp,
         width: Dp,
-        fontSize: androidx.compose.ui.unit.TextUnit = FaceGeometry.CuratedText.FOOTER_TIME_SP.sp,
-        color: Color = Color.White,
-        letterSpacing: androidx.compose.ui.unit.TextUnit = androidx.compose.ui.unit.TextUnit.Unspecified,
-        fontFamily: androidx.compose.ui.text.font.FontFamily = GoogleSansFamily
+        fontSize: TextUnit,
+        color: Color,
+        letterSpacing: TextUnit,
+        fontFamily: FontFamily
 ) {
     // Matches Classic's track-time line exactly (text_playback_time in activity_main.xml):
     // fully opaque white at 13sp, visible whenever there's a position to show - Classic never

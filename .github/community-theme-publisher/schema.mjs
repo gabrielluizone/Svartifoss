@@ -46,9 +46,13 @@ function valueMinimumAppVersions() {
     const colourTreatments442 = Object.freeze(["material_you", "vivid", "true_color", "subtle"]);
     const oneToneGlass50 = ["clear_glass_light", "clear_glass_dark", "frosted_glass_light", "frosted_glass_dark"];
     // The panels that come with the new layouts, under the layouts' own keys.
-    const layoutQueues50 = Object.freeze(["satellite", "movement", "swell", "cassette", "acoustic", "lunar", "departures", "cutout", "tuner", "countdown", "ticket", "transit", "side_a", "wheel", "stars", "encore", "bento", "eight_bit", "kaleido", "cookie", "geysir", "hourglass", "sonar", "instant", "rose_window", "lava", "neon_sign", "console", "contour", "enso", "herbarium", "saddle", "stack", "zine", "choir", "lumen", "datamosh", "cypher", "eight_oh_eight", "overture", "keys", "hoarfrost", "penzance", "anvil", "porteira", "paredao", "calcadao", "laser", "photocard", "lamplight"]);
+    const layouts50 = Object.freeze(["satellite", "movement", "swell", "cassette", "acoustic", "lunar", "departures", "cutout", "tuner", "countdown", "ticket", "transit", "side_a", "wheel", "stars", "encore", "bento", "eight_bit", "kaleido", "cookie", "geysir", "hourglass", "sonar", "instant", "rose_window", "lava", "neon_sign", "console", "contour", "enso", "herbarium", "saddle", "stack", "zine", "choir", "lumen", "datamosh", "cypher", "eight_oh_eight", "overture", "keys", "hoarfrost", "penzance", "anvil", "porteira", "paredao", "calcadao", "laser", "photocard", "lamplight"]);
+    // The six that came back from the archive. Two of them have panels under another name, because
+    // the volume styles Aurora and Spectrum are older.
+    const remadePanels50 = Object.freeze(["vinyl", "halo", "northern_lights", "eclipse", "analyzer", "depth"]);
+    const layoutQueues50 = Object.freeze([...layouts50, ...remadePanels50]);
+    const layoutPanels50 = Object.freeze(["basalt", ...layoutQueues50]);
     const standalonePanels50 = Object.freeze(["neon_tube", "brushed", "jelly", "blueprint", "stitched", "pager"]);
-    const layoutPanels50 = Object.freeze(["basalt", "satellite", "movement", "swell", "cassette", "acoustic", "lunar", "departures", "cutout", "tuner", "countdown", "ticket", "transit", "side_a", "wheel", "stars", "encore", "bento", "eight_bit", "kaleido", "cookie", "geysir", "hourglass", "sonar", "instant", "rose_window", "lava", "neon_sign", "console", "contour", "enso", "herbarium", "saddle", "stack", "zine", "choir", "lumen", "datamosh", "cypher", "eight_oh_eight", "overture", "keys", "hoarfrost", "penzance", "anvil", "porteira", "paredao", "calcadao", "laser", "photocard", "lamplight"]);
     return Object.freeze({
         "4.4.2": Object.freeze({
             colorTreatment: colourTreatments442,
@@ -75,8 +79,8 @@ function valueMinimumAppVersions() {
                 "translucent", "icons_only", "clear_glass", "frosted_glass", ...oneToneGlass50,
                 "glass_pill_light", "glass_pill_dark"]),
             buttonBackground: Object.freeze(oneToneGlass50),
-            // The always-on screen of any layout, which every one of the panels above is named after.
-            aodStyle: Object.freeze(["metadata", ...layoutPanels50]),
+            // The always-on screen of any layout. Eclipse had one before, under the same key.
+            aodStyle: Object.freeze(["metadata", "basalt", ...layouts50, "vinyl", "halo", "aurora", "spectrum", "depth"]),
             colorModifier: Object.freeze(["muted", "deep", "bright", "neon", "greyscale", "earthy", "icy", "sunset", "golden", "rosy", "violet", "verdant", "oceanic"]),
             elementColorModifier: Object.freeze(["muted", "deep", "bright", "neon", "greyscale", "earthy", "icy", "sunset", "golden", "rosy", "violet", "verdant", "oceanic"]),
             textShadowStyle: Object.freeze(["deep", "halo", "neon", "crisp", "drift", "mist", "stamp"]),
@@ -154,21 +158,15 @@ export const MAX_PROFILE_JSON_BYTES = 24 * 1024;
 /**
  * These are ThemeAppearance.ALLOWED_BASE_FACES minus ArchivedFaces.COMMUNITY_GALLERY_EXCLUDED.
  *
- * Most archived faces (see ArchivedFaces.KEYS) may still be submitted and installed like any
- * current one - archival only ever hides a face from the on-device pickers. "depth" is the one
- * exception: its own rendering is known to be problematic, so it is left out here on top of being
- * archived.
+ * An archived face (see ArchivedFaces.KEYS) may still be submitted and installed like any current
+ * one - archival only ever hides a face from the on-device pickers. The layouts of version 5 are the
+ * ones left out, until all of them come in together (stage 7 of docs/new-layouts-plan.md).
  */
 export const ALLOWED_BASE_FACES = Object.freeze([
     "classic",
     "expressive",
-    "vinyl",
     "poster",
     "studio",
-    "halo",
-    "aurora",
-    "eclipse",
-    "spectrum",
     "material",
     "immersive",
     "carousel",
@@ -1074,18 +1072,13 @@ const DEFAULT_VALUES = Object.freeze({
 // the album-accent styles. Ribbon and Frame reach the same defaults through their own per-face
 // maps on the Android side, so they are listed here with them rather than in this set.
 const ALBUM_ACCENT_FACES = new Set([
-    "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material",
+    "expressive", "poster", "studio", "material",
 ]);
 const ALBUM_ART_DEFAULTS = Object.freeze({
     classic: "cover",
     expressive: "expressive",
-    vinyl: "vinyl",
     poster: "poster",
     studio: "studio",
-    halo: "halo",
-    aurora: "aurora",
-    eclipse: "eclipse",
-    spectrum: "spectrum",
     material: "material",
     immersive: "cover",
     carousel: "expressive",

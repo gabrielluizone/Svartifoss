@@ -177,6 +177,6 @@ class AodPreviewScreenshotTest {
         /** The older list, as `wear_aod_style_values` has it. */
         val STYLES = listOf("classic", "expressive", "material", "chrono", "minute_ring", "hex_frame",
                 "poster", "studio", "immersive", "carousel", "chat", "split", "note", "verse", "artist",
-                "ribbon", "frame", "eclipse")
+                "ribbon", "frame")
     }
 }

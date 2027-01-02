@@ -32,10 +32,7 @@ class CenterTapUsageTest {
                             }
                 }
                 .toSet()
-        assertEquals(
-                // The second one is the tap on Spectrum's bars, which moves the position.
-                setOf("FaceChrome.kt" to "CenterTouchTarget", "CuratedPlayerFaces.kt" to "InteractiveFocus"),
-                listeners)
+        assertEquals(setOf("FaceChrome.kt" to "CenterTouchTarget"), listeners)
     }
 
     /** The layout's own button and the circle around it that the host takes are one control. */

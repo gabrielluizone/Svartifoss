@@ -164,8 +164,7 @@ class WatchSearchTargetResolverTest {
                 "wear_quadrant_tap_flash" to "classic",
                 "wear_classic_icons_visible" to "classic",
                 "wear_classic_icons_visible" to "poster",
-                "wear_internal_progress_visible" to "vinyl",
-                "wear_internal_progress_visible" to "depth",
+                "wear_internal_progress_visible" to "poster",
                 "wear_internal_progress_visible" to "verse",
                 "wear_text_block_align" to "carousel",
                 "wear_text_block_align" to "split",
@@ -377,7 +376,7 @@ class WatchSearchTargetResolverTest {
         listOf("wear_aod_show_art", "wear_aod_art_treatment", "ambient_album_art_opacity")
                 .forEach { key ->
                     assertRedirect(
-                            resolve(key = key, strings = mapOf("wear_aod_style" to "eclipse")),
+                            resolve(key = key, strings = mapOf("wear_aod_style" to "chrono")),
                             WatchFacePrefsFragment.SECTION_AOD,
                             "wear_aod_style")
                 }
@@ -493,8 +492,8 @@ class WatchSearchTargetResolverTest {
 
     @Test
     fun `the app mark and the track time lead to the face picker where the face has neither`() {
-        // FaceElements: Chat, Note, Verse and Metadata draw no app mark; Carousel, Split, Ribbon
-        // and Depth draw no track time. Their rows are not offered there, so search must not land
+        // FaceElements: Chat, Note, Verse and Metadata draw no app mark; Carousel, Split
+        // and Ribbon draw no track time. Their rows are not offered there, so search must not land
         // on them - and the face picker is the one control that changes the answer.
         listOf("wear_show_source_icon", "wear_source_icon_scale", "wear_source_icon_opacity")
                 .forEach { key ->
@@ -510,7 +509,7 @@ class WatchSearchTargetResolverTest {
                 }
         listOf("wear_track_time_mode", "wear_track_time_font", "wear_track_time_font_scale")
                 .forEach { key ->
-                    listOf("carousel", "split", "ribbon", "depth").forEach { face ->
+                    listOf("carousel", "split", "ribbon").forEach { face ->
                         assertRedirect(
                                 resolve(key = key, strings = mapOf("wear_screen_face" to face)),
                                 WatchFacePrefsFragment.SECTION_STYLE,

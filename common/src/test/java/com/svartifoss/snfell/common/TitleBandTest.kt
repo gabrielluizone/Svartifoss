@@ -191,47 +191,6 @@ class TitleBandTest {
     }
 
     @Test
-    fun `the text over the disc of Vinyl, the cover of Halo and the core of Eclipse ends above it`() {
-        val text = FaceGeometry.CuratedText
-        for (screen in listOf(192f, 208f, 225f, 240f)) {
-            fun check(top: Float, subject: Float, titleLine: Float, artist: Float, atLeast: Int) {
-                val room = TitleBand.hung(top, subject, clockShown = false)
-                val lines = TitleBand.lineCeiling(room.bandDp(screen), titleLine, artistRowDp = artist)
-                assertTrue("$lines lines on $screen", lines >= atLeast)
-                for (count in 1..lines) {
-                    val height = titleLine * count + artist
-                    val begins = room.top(height, screen)
-                    assertTrue(begins >= .09f)
-                    assertTrue("$count lines on $screen", begins + height / screen <= room.floor + .002f)
-                }
-            }
-            check(text.VINYL_TOP_FRACTION, text.VINYL_DISC_FRACTION, text.VINYL_TITLE_ROW_DP, text.VINYL_ARTIST_ROW_DP, 1)
-            check(text.HALO_TOP_FRACTION, text.HALO_COVER_FRACTION, text.HALO_TITLE_LINE_DP, text.HALO_ARTIST_ROW_DP, 1)
-            check(text.ECLIPSE_TOP_FRACTION, text.ECLIPSE_CORE_FRACTION, text.ECLIPSE_TITLE_LINE_DP, text.ECLIPSE_ARTIST_ROW_DP, 2)
-        }
-    }
-
-    @Test
-    fun `a text with room stays where its face drew it, and under a clock`() {
-        val eclipse = FaceGeometry.CuratedText.ECLIPSE_TOP_FRACTION
-        assertEquals(eclipse, TitleBand.hung(eclipse, .29f, clockShown = false).top(29f, 192f), 1e-4f)
-        assertEquals(.14f, TitleBand.hung(.14f, .46f, clockShown = true).top(60f, 192f), 1e-4f)
-    }
-
-    @Test
-    fun `a time over the mini buttons lies on the disc, and one at the bottom does not`() {
-        assertTrue(TitleBand.timeLiesOn(.73f, TitleBand.FOOTER_MIN_OFFSET, 13f, 192f))
-        assertTrue(!TitleBand.timeLiesOn(.73f, FaceGeometry.CuratedText.VINYL_TIME_OFFSET, 13f, 192f))
-    }
-
-    @Test
-    fun `a line is narrower the higher it begins`() {
-        val high = TitleBand.widthWithin(.48f, .10f, .08f)
-        assertTrue(high < TitleBand.widthWithin(.48f, .20f, .08f))
-        assertEquals(0f, TitleBand.widthWithin(.40f, .05f, .02f), 0f)
-    }
-
-    @Test
     fun `a title taller than its room gets smaller, down to its floor`() {
         assertEquals(18f, TitleBand.heldSize(18f, 13f, lineHeight = 22.9f, room = 23f), 0f)
         assertEquals("half a pixel is rounding", 18f, TitleBand.heldSize(18f, 13f, 23.4f, 23f), 0f)

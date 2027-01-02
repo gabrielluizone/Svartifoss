@@ -30,8 +30,7 @@ class PlayerEditorModelTest {
     @Test
     fun `the size picker follows the gesture and button styles follow layouts with playback buttons`() {
         for (face in ThemeAppearance.ALLOWED_BASE_FACES) {
-            assertEquals(face, face != "depth",
-                    PlayerEditorModel.appliesToFace(PlayerControl.CENTER_TOUCH_SIZE, face))
+            assertTrue(face, PlayerEditorModel.appliesToFace(PlayerControl.CENTER_TOUCH_SIZE, face))
             assertEquals(face, face in setOf("kitkat", "now_playing", "expressive", "material", "cookie"),
                     PlayerEditorModel.appliesToFace(PlayerControl.TRANSPORT_STYLE, face))
         }
@@ -287,15 +286,14 @@ class PlayerEditorModelTest {
         // Persistent icon-based transport: Classic and the curated faces sharing its glyph
         // vocabulary, plus Expressive's always-shown cookie glyph and the one in Chat's message.
         listOf(
-                "classic", "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse",
-                "spectrum", "material", "chat", "cookie"
+                "classic", "expressive", "poster", "studio", "material", "chat", "cookie"
         ).forEach {
             assertTrue(it, PlayerEditorModel.appliesToFace(PlayerControl.SCREEN_THEME, it))
         }
         // No icon-based transport at all: the picker would change nothing. The icon that answers a
         // tap is the host's and has a switch of its own.
         listOf(
-                "immersive", "depth", "carousel", "split", "note", "verse", "metadata",
+                "immersive", "carousel", "split", "note", "verse", "metadata",
                 "artist", "frame", "ribbon"
         ).forEach {
             assertFalse(it, PlayerEditorModel.appliesToFace(PlayerControl.SCREEN_THEME, it))
@@ -377,7 +375,6 @@ class PlayerEditorModelTest {
             "expressive" to "keeps its central transport whatever the switch says",
             "material" to "keeps its central transport whatever the switch says",
             "immersive" to "draws no playback control",
-            "depth" to "draws no playback control",
             "carousel" to "draws no playback control",
             "split" to "draws no playback control",
             "note" to "draws no playback control",
@@ -425,9 +422,9 @@ class PlayerEditorModelTest {
 
         // Align but not position: the block may be lined up, but it has nowhere to go - Carousel's
         // two bands straddle the cover rail, Split's seam is the face, Matejdro's bands already
-        // fill the whole text area, and Vinyl/Halo/Spectrum/Material each keep their own furniture
-        // in the band a moved block would land on.
-        listOf("carousel", "split", "matejdro", "vinyl", "halo", "spectrum", "material")
+        // fill the whole text area, and Material keeps its own furniture in the band a moved block
+        // would land on.
+        listOf("carousel", "split", "matejdro", "material")
                 .forEach { face ->
                     assertTrue(
                             "align on $face",
@@ -457,7 +454,7 @@ class PlayerEditorModelTest {
      */
     @Test
     fun `the faces that draw their own progress can switch it off`() {
-        listOf("ribbon", "frame", "verse", "spectrum", "cookie").forEach { face ->
+        listOf("ribbon", "frame", "verse", "cookie").forEach { face ->
             assertTrue(
                     "$face draws its own progress but cannot switch it off",
                     PlayerEditorModel.appliesToFace(PlayerControl.INTERNAL_PROGRESS, face))
