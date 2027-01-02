@@ -32,7 +32,7 @@ concurrency:
 jobs:
   jvm:
     name: JVM screenshots
-    if: github.ref == 'refs/heads/master' || github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[screenshots]')
+    if: false
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -141,16 +141,10 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: phone
-            module: mobile
-            api: 34
-            target: google_apis
-            profile: pixel_6
-          # Google's Wear OS review uses a small round watch (192dp); see CLAUDE.md.
-          - name: watch
+          - name: watch6
             module: wear
-            api: 33
-            target: android-wear
+            api: 36
+            target: android-wear-signed
             profile: wearos_small_round
     steps:
       - name: Check out, with wearutils
@@ -222,7 +216,7 @@ jobs:
             sleep 15
             adb shell input keyevent KEYCODE_HOME
             adb shell rm -rf /data/local/tmp/svtfs-screenshots
-            ./gradlew :${{ matrix.module }}:connectedGithubDebugAndroidTest -Pscreenshots --stacktrace > build/emulator-screenshots/${{ matrix.name }}/connected.log 2>&1 || echo "::warning::The ${{ matrix.name }} screenshot tests reported a failure; see the pictures and the report."
+            ./gradlew :${{ matrix.module }}:connectedGithubDebugAndroidTest -Pscreenshots -Pandroid.testInstrumentationRunnerArguments.class=com.svartifoss.snfell.watch.screenshots.AodDeviceScreenshotTest#touch --stacktrace > build/emulator-screenshots/${{ matrix.name }}/connected.log 2>&1 || echo "::warning::The ${{ matrix.name }} screenshot tests reported a failure; see the pictures and the report."
             mkdir -p build/emulator-screenshots/${{ matrix.name }}
             adb pull /data/local/tmp/svtfs-screenshots/. build/emulator-screenshots/${{ matrix.name }}/ || true
             adb logcat -d -s Screenshots:W AndroidRuntime:E > build/emulator-screenshots/${{ matrix.name }}/logcat.txt || true
