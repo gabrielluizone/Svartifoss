@@ -18,6 +18,7 @@ import android.content.res.ColorStateList
 import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
+import android.graphics.ColorMatrixColorFilter
 import android.graphics.Matrix
 import android.graphics.PointF
 import android.graphics.PorterDuff
@@ -293,8 +294,10 @@ import com.svartifoss.snfell.watch.view.face.MaterialFace
 import com.svartifoss.snfell.watch.view.face.ChronoAmbientFace
 import com.svartifoss.snfell.watch.view.face.HexFrameAmbientFace
 import com.svartifoss.snfell.watch.view.face.MinuteRingAmbientFace
+import com.svartifoss.snfell.common.AodMiniButtons
 import com.svartifoss.snfell.common.AodNightDim
 import com.svartifoss.snfell.common.AodShift
+import com.svartifoss.snfell.common.AodTap
 import com.svartifoss.snfell.common.AodStandaloneStyles
 import com.svartifoss.snfell.common.CenterLongPressAction
 import com.svartifoss.snfell.watch.view.facepicker.FacePickerActivity
@@ -322,6 +325,11 @@ import com.svartifoss.snfell.watch.view.face.NowPlayingFaceListener
 import com.svartifoss.snfell.watch.view.face.MetadataFace
 import com.svartifoss.snfell.common.AlbumColorTransition
 import com.svartifoss.snfell.watch.view.face.AlbumFaceColors
+import androidx.compose.ui.geometry.Rect as ComposeRect
+import com.svartifoss.snfell.watch.view.face.AmbientControl
+import com.svartifoss.snfell.watch.view.face.AmbientControls
+import com.svartifoss.snfell.watch.view.face.AmbientPlace
+import com.svartifoss.snfell.watch.view.face.LocalAmbientControls
 import com.svartifoss.snfell.watch.view.face.NowPlayingFaceState
 import com.svartifoss.snfell.watch.view.face.TRACK_TEXT_SLIDE_IN_MS
 import com.svartifoss.snfell.watch.view.face.TRACK_TEXT_SLIDE_IN_RATIO
@@ -368,13 +376,16 @@ internal fun hasActiveMiniButtons(configured: Boolean, idle: Boolean, enabledFor
         configured && enabledForFace
 
 
+/** [onAmbient] is whether the always-on screen has them too, see [AodMiniButtons]. */
 internal fun shouldShowMiniButtons(
         configured: Boolean,
         idle: Boolean,
         ambient: Boolean,
         overlayActive: Boolean,
-        enabledForFace: Boolean
-): Boolean = hasActiveMiniButtons(configured, idle, enabledForFace) && !ambient && !overlayActive
+        enabledForFace: Boolean,
+        onAmbient: Boolean = false
+): Boolean = hasActiveMiniButtons(configured, idle, enabledForFace) && (!ambient || onAmbient) &&
+        !overlayActive
 
 @AndroidEntryPoint
 class MainActivity : WearCompanionWatchActivity(),
@@ -643,6 +654,7 @@ class MainActivity : WearCompanionWatchActivity(),
     private var aodShowTransport = true
     private var aodShowProgress = true
     private var aodShowPills = true
+    private var aodShowMiniButtons = false
     private var aodIntensity: Float = 1f
     private var aodNightDim: AodNightDim = AodNightDim.OFF
     private var aodShift: AodShift = AodShift.STANDARD
@@ -1267,7 +1279,9 @@ class MainActivity : WearCompanionWatchActivity(),
             val state = changingColors.value?.applyTo(current) ?: current
             val sized = if (state.ambient || composeFaceKind.value == "chat") state
                     else state.withSystemFontScale(density.fontScale)
-            CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 1f)) {
+            CompositionLocalProvider(
+                    LocalDensity provides Density(density.density, fontScale = 1f),
+                    LocalAmbientControls provides ambientControls) {
                 // One ComposeView hosts every Compose face; composeFaceKind picks which one renders
                 // (the interactive screenFace normally, or the AOD style's face while ambient - see
                 // applyScreenFaceNow/applyAmbientPresentation).
@@ -4616,30 +4630,44 @@ class MainActivity : WearCompanionWatchActivity(),
         syncScreenButtonsVisibility()
     }
 
+    /** Whether the theme has the mini buttons on the always-on screen, with what plays right now. */
+    private fun ambientMiniButtons(): Boolean = AodMiniButtons.isShown(
+            aodShowMiniButtons,
+            hasActiveMiniButtons(screenButtonsConfigured, faceState.value.idle, miniButtonsEnabledNow()),
+            screenButtonsOpacity)
+
+    /** Whether they have the bottom of it, where Up Next and the lower end of the ring are otherwise. */
+    private fun ambientBottomRow(): Boolean = ambientMiniButtons() &&
+            !MiniButtonPlacement.fromPreference(screenButtonsCurveStyle).isRail
+
+    /** How visible the row is as a whole. The always-on screen has a brightness of its own, and the
+     *  theme's opacity only says there whether the row is shown ([AodMiniButtons.isShown]). */
+    private fun miniButtonsRowAlpha(): Float =
+            if (inAmbient) effectiveAodIntensity() else screenButtonsOpacity
+
     /** Central visibility contract for every playback/AOD/overlay transition. Paused-track actions
-     * stay visible, while the truly empty idle screen remains uncluttered. [forceInteractive] is
-     * used while leaving ambient because
-     * AmbientLifecycleObserver may still report ambient from inside its exit callback. */
-    private fun syncScreenButtonsVisibility(forceInteractive: Boolean = false) {
+     * stay visible, while the truly empty idle screen remains uncluttered. [inAmbient] is read and
+     * not AmbientLifecycleObserver, which may still report ambient from inside its exit callback.
+     * With [keepPlace] a row that is already shown stays where it is. */
+    private fun syncScreenButtonsVisibility(keepPlace: Boolean = false) {
         val miniButtonsEnabled = miniButtonsEnabledNow()
         val active = hasActiveMiniButtons(
                 screenButtonsConfigured, faceState.value.idle, miniButtonsEnabled)
-        val visible = if (forceInteractive) {
-            active && !overlayActive
-        } else {
-            shouldShowMiniButtons(
-                    configured = screenButtonsConfigured,
-                    idle = faceState.value.idle,
-                    ambient = ambientObserver.isAmbient,
-                    overlayActive = overlayActive,
-                    enabledForFace = miniButtonsEnabled)
-        }
+        val onAmbient = ambientMiniButtons()
+        val visible = shouldShowMiniButtons(
+                configured = screenButtonsConfigured,
+                idle = faceState.value.idle,
+                ambient = inAmbient,
+                overlayActive = overlayActive,
+                enabledForFace = miniButtonsEnabled,
+                onAmbient = onAmbient)
         // A face that hosts the row draws these buttons itself, so the shared View row must not
         // also draw them - that double render is the overlap this exists to fix. Everything else
         // about the row's activation is untouched: the Up Next pill and the faces' lower-chrome
         // reservation still read `active`, because the buttons are on screen either way.
-        val hostedByFace = MiniButtonPlacement.isHostedByFace(screenFace)
-        publishHostedMiniButtons(active && !ambientObserver.isAmbient && hostedByFace)
+        val hostedByFace = MiniButtonPlacement.isHostedByFace(
+                if (inAmbient) effectiveAodStyle() else screenFace)
+        publishHostedMiniButtons(active && (!inAmbient || onAmbient) && hostedByFace)
         val wasVisible = binding.screenButtonsRow.visibility == View.VISIBLE
         // Newly shown: keep it transparent until repositionScreenButtonsRow has placed it. The row
         // is laid out at its default XML position first and only nudged into place in a later post,
@@ -4674,9 +4702,11 @@ class MainActivity : WearCompanionWatchActivity(),
                         pillVisible -> AWAKE_PILL_TOP_FRACTION
                         else -> 1f
                     },
-                    showUpNextPill = pillVisible)
+                    showUpNextPill = pillVisible,
+                    ambientRow = ambientBottomRow(),
+                    ambientShowPills = aodShowPills && !ambientBottomRow())
         }
-        if (visible) {
+        if (visible && !(keepPlace && wasVisible)) {
             binding.screenButtonsRow.post { repositionScreenButtonsRow() }
         }
     }
@@ -4702,8 +4732,8 @@ class MainActivity : WearCompanionWatchActivity(),
             // and occupies no bottom band. Report the band as free so the faces underneath use the
             // full height instead of reserving room for a row that is no longer there.
             applyScreenButtonsCurvature()
-            if (row.alpha != screenButtonsOpacity) {
-                row.alpha = screenButtonsOpacity
+            if (row.alpha != miniButtonsRowAlpha()) {
+                row.alpha = miniButtonsRowAlpha()
             }
             updateFaceState { state ->
                 if (abs(state.miniButtonsTopFraction - RAIL_TOP_FRACTION) < .002f) {
@@ -4808,8 +4838,8 @@ class MainActivity : WearCompanionWatchActivity(),
         row.scaleY = scale
         // Now placed: reveal it (syncScreenButtonsVisibility hid it at alpha 0 to avoid a flash of
         // the un-positioned row). Restore the user's configured opacity, not a hardcoded 1.
-        if (row.alpha != screenButtonsOpacity) {
-            row.alpha = screenButtonsOpacity
+        if (row.alpha != miniButtonsRowAlpha()) {
+            row.alpha = miniButtonsRowAlpha()
         }
 
         val effectiveTop = bottom - (buttonHeight + maxRise) * scale
@@ -5106,7 +5136,7 @@ class MainActivity : WearCompanionWatchActivity(),
             button.translationY = screenTop + position.y * density - center.y
             button.rotation = position.rotation
         }
-        row.alpha = screenButtonsOpacity
+        row.alpha = miniButtonsRowAlpha()
         val top = (screenTop + layout.top * density) / content.height
         updateFaceState { state ->
             if (abs(state.miniButtonsTopFraction - top) < .002f) state
@@ -5252,7 +5282,7 @@ class MainActivity : WearCompanionWatchActivity(),
      * accent change, and to restore a button after the press-feedback highlight.
      */
     private fun styleScreenButtons() {
-        binding.screenButtonsRow.alpha = screenButtonsOpacity
+        binding.screenButtonsRow.alpha = miniButtonsRowAlpha()
         for ((_, button) in screenButtonViews()) styleScreenButton(button)
         publishMiniButtonAppearance()
     }
@@ -5303,6 +5333,18 @@ class MainActivity : WearCompanionWatchActivity(),
             minOf(desiredPadding, button.layoutParams.height / 5)
         } else desiredPadding
         button.setPadding(padding, padding, padding, padding)
+        // layoutParams.height first: it holds the TARGET height configureScreenButtonsGeometry
+        // just set, while button.height is the last MEASURED height - stale within the same
+        // pass of a shape change (e.g. a "circle" radius computed from the previous shape's
+        // height rendered as a lopsided capsule until the next relayout).
+        val paramsHeight = (button.layoutParams?.height ?: 0).takeIf { it > 0 }
+        val heightPx = paramsHeight?.toFloat()
+                ?: if (button.height > 0) button.height.toFloat()
+                else (if (screenFace in composeFaces) 38f else 42f) * density
+        if (inAmbient) {
+            styleAmbientMiniButton(button, slotCode, heightPx, density)
+            return
+        }
         // Unlike the theme's decorative quadrant icons, mini buttons are the user's own
         // explicitly configured controls - "Hidden" mutes ambient chrome, not actions the user
         // deliberately placed here (same exemption as Expressive's transport icons, see
@@ -5321,14 +5363,6 @@ class MainActivity : WearCompanionWatchActivity(),
         // Canvas. Three surfaces answering "what does screen_buttons_bg_style look like?" from
         // three copies of one `when` is what let the preview and the wrist disagree.
         val surface = MiniButtonSurfaces.resolve(screenButtonsBgStyle, miniButtonPalette())
-        // layoutParams.height first: it holds the TARGET height configureScreenButtonsGeometry
-        // just set, while button.height is the last MEASURED height - stale within the same
-        // pass of a shape change (e.g. a "circle" radius computed from the previous shape's
-        // height rendered as a lopsided capsule until the next relayout).
-        val paramsHeight = (button.layoutParams?.height ?: 0).takeIf { it > 0 }
-        val heightPx = paramsHeight?.toFloat()
-                ?: if (button.height > 0) button.height.toFloat()
-                else (if (screenFace in composeFaces) 38f else 42f) * density
         val form = miniButtonForm(button, heightPx / density)
         val glass = surface.glass
         button.background = when {
@@ -5358,6 +5392,34 @@ class MainActivity : WearCompanionWatchActivity(),
                 ?.let(button::setColorFilter)
 
         (button.background as? GradientDrawable)?.let { applyButtonShape(it, heightPx, density) }
+    }
+
+    /** A mini button on the always-on screen: its own shape as a line on black, and its icon in the
+     *  one colour everything has there. See [AodMiniButtons]. */
+    private fun styleAmbientMiniButton(
+            button: ImageView, slotCode: Int?, heightPx: Float, density: Float
+    ) {
+        val tint = resolvedAodTint()
+        val line = aodTintWithAlpha(AodMiniButtons.OUTLINE_ALPHA)
+        val form = miniButtonForm(button, heightPx / density)
+        button.background = when {
+            !AodMiniButtons.hasOutline(
+                    MiniButtonSurfaces.resolve(screenButtonsBgStyle, miniButtonPalette())) -> null
+            form != null -> MiniButtonFormDrawable(form, density, Color.BLACK, line,
+                    AodMiniButtons.OUTLINE_DP)
+            else -> GradientDrawable().apply {
+                setColor(Color.BLACK)
+                setStroke((AodMiniButtons.OUTLINE_DP * density).roundToInt(), line)
+                applyButtonShape(this, heightPx, density)
+            }
+        }
+        button.colorFilter = if (screenButtonIconTintable[slotCode] ?: true) {
+            PorterDuffColorFilter(tint, PorterDuff.Mode.SRC_IN)
+        } else {
+            ColorMatrixColorFilter(AodMiniButtons.iconMatrix(tint))
+        }
+        val faint = if (slotCode in faintScreenButtons) LikeLook.FAINT_ALPHA / 255f else 1f
+        button.imageAlpha = (AodMiniButtons.ICON_ALPHA * faint * 255).roundToInt()
     }
 
     /** The form of a mini button [size] dp large that is no rectangle, by its place among the ones
@@ -5625,6 +5687,7 @@ class MainActivity : WearCompanionWatchActivity(),
         aodShowTransport = faceBool(MiscPreferences.WEAR_AOD_SHOW_TRANSPORT)
         aodShowProgress = faceBool(MiscPreferences.WEAR_AOD_SHOW_PROGRESS)
         aodShowPills = faceBool(MiscPreferences.WEAR_AOD_SHOW_PILLS)
+        aodShowMiniButtons = faceBool(MiscPreferences.WEAR_AOD_SHOW_MINI_BUTTONS)
         aodIntensity = faceInt(MiscPreferences.WEAR_AOD_INTENSITY)
                 .coerceIn(20, 100) / 100f
         // Global behaviour settings, read plainly rather than through the face scope.
@@ -5632,7 +5695,8 @@ class MainActivity : WearCompanionWatchActivity(),
                 Preferences.getString(preferences, MiscPreferences.WEAR_AOD_NIGHT_DIM))
         aodShift = AodShift.fromPref(
                 Preferences.getString(preferences, MiscPreferences.WEAR_AOD_SHIFT))
-        aodTouchCounts = Preferences.getBoolean(preferences, MiscPreferences.WEAR_AOD_TOUCH)
+        aodTap = AodTap.fromPref(
+                Preferences.getString(preferences, MiscPreferences.WEAR_AOD_TAP))
         updateFaceState {
             it.copy(
                     ambientShowTrackInfo = aodShowTrackInfo,
@@ -5640,8 +5704,7 @@ class MainActivity : WearCompanionWatchActivity(),
                     ambientTint = resolvedAodTint(),
                     ambientIntensity = effectiveAodIntensity(),
                     ambientShowTransport = aodShowTransport,
-                    ambientShowProgress = aodShowProgress,
-                    ambientShowPills = aodShowPills
+                    ambientShowProgress = aodShowProgress
             )
         }
 
@@ -6287,7 +6350,7 @@ class MainActivity : WearCompanionWatchActivity(),
         updateLyricsFeed()
         // Same rule, same reason: the phone reads a file (and, if the user switched it on,
         // queries a service) to answer this, so nobody who has not selected the face pays.
-        viewModel.setMetadataEnabled(screenFace == FACE_METADATA)
+        viewModel.setMetadataEnabled(showsFace(FACE_METADATA))
         // Ribbon and Carousel make the surrounding covers part of the face, not a secondary queue
         // screen. Warm the cached list immediately when one becomes visible, then refresh it
         // without changing the current player state. Both still degrade to the current cover alone
@@ -6986,6 +7049,8 @@ class MainActivity : WearCompanionWatchActivity(),
         }
         binding.ambientClock.alpha = intensity
         binding.classicTextBlock.alpha = intensity
+        // Still at 0 while it waits to be placed, which then gives it this.
+        if (binding.screenButtonsRow.alpha > 0f) binding.screenButtonsRow.alpha = intensity
         updateFaceState { it.copy(ambientIntensity = intensity) }
     }
 
@@ -6999,6 +7064,9 @@ class MainActivity : WearCompanionWatchActivity(),
         "minimal" -> "classic"
         else -> aodStyle
     }
+
+    /** Whether [face] is the player or its always-on screen, which can be that of another layout. */
+    private fun showsFace(face: String): Boolean = screenFace == face || effectiveAodStyle() == face
 
     /** Resolves [MiscPreferences.WEAR_AOD_COLOR_MODE] into the color the expressive AOD strokes
      *  its outlines/glyphs with. Album/custom colors get their lightness floored so a dark
@@ -7638,10 +7706,12 @@ class MainActivity : WearCompanionWatchActivity(),
                     ambientTint = resolvedAodTint(),
                     ambientIntensity = effectiveAodIntensity(),
                     ambientShowTransport = aodShowTransport,
-                    ambientShowProgress = aodShowProgress,
-                    ambientShowPills = aodShowPills
+                    ambientShowProgress = aodShowProgress
             )
         }
+        // The ones that are already on the screen stay in their place and only change their look.
+        styleScreenButtons()
+        syncScreenButtonsVisibility(keepPlace = true)
         // Drops the filled source-icon glyph from the Classic artist line for ambient.
         applyClassicSourceIcon()
         binding.expressiveFace.visibility = if (composeAod) View.VISIBLE else View.GONE
@@ -7703,7 +7773,6 @@ class MainActivity : WearCompanionWatchActivity(),
                     binding.iconBottom.visibility = View.GONE
                     binding.iconLeft.visibility = View.GONE
                     binding.iconRight.visibility = View.GONE
-                    binding.screenButtonsRow.visibility = View.GONE
 
                     applyAmbientPresentation()
 
@@ -7786,6 +7855,7 @@ class MainActivity : WearCompanionWatchActivity(),
                 }
 
                 override fun onExitAmbient() {
+                    leftAmbientPlaces = ambientPlaces()
                     inAmbient = false
                     leftAmbientAt = SystemClock.uptimeMillis()
                     PinchGestures.refresh()
@@ -7903,7 +7973,8 @@ class MainActivity : WearCompanionWatchActivity(),
                     // and the guarded applyScreenFace() silently no-oped - leaving the edge
                     // seek ring visible on the expressive face after every wake-up.
                     applyScreenFaceNow()
-                    syncScreenButtonsVisibility(forceInteractive = true)
+                    styleScreenButtons()
+                    syncScreenButtonsVisibility()
                     updateDeveloperOverlay()
                 }
 
@@ -8494,7 +8565,7 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun updateLyricsFeed() {
         val panelWantsLyrics = isQuickActionsPanelShowing() &&
                 panelShows(QuickPanelBlockType.LYRIC)
-        viewModel.setLyricsEnabled(screenFace == FACE_VERSE || panelWantsLyrics)
+        viewModel.setLyricsEnabled(showsFace(FACE_VERSE) || panelWantsLyrics)
     }
 
     /** Mirrors the user-configured Actions menu below the primary media controls. This turns the
@@ -10400,8 +10471,38 @@ class MainActivity : WearCompanionWatchActivity(),
     /** When the always-on screen last ended, on the clock of [MotionEvent.getDownTime]. */
     private var leftAmbientAt = 0L
 
-    /** [MiscPreferences.WEAR_AOD_TOUCH]: whether that first tap also counts. */
-    private var aodTouchCounts = false
+    /** [MiscPreferences.WEAR_AOD_TAP]: what that first tap does. */
+    private var aodTap = AodTap.AUTOMATIC
+
+    /** Where the face on the always-on screen drew its buttons. */
+    private val ambientControls = AmbientControls()
+
+    /** All the buttons the always-on screen had when it ended. */
+    private var leftAmbientPlaces: List<AmbientPlace> = emptyList()
+
+    /** What the finger that is on the always-on screen landed on. */
+    private var ambientTarget: AmbientControl? = null
+
+    /** Where this is in the window. The screen is moved a little now and then while it is dimmed, and
+     *  the mini buttons are tilted and scaled, so it is not enough to know where it was laid out. */
+    private fun View.boundsInWindow(): ComposeRect {
+        val bounds = RectF(0f, 0f, width.toFloat(), height.toFloat())
+        for (view in generateSequence(this) { it.parent as? View }) {
+            view.matrix.mapRect(bounds)
+            val container = view.parent as? View
+            bounds.offset((view.left - (container?.scrollX ?: 0)).toFloat(),
+                    (view.top - (container?.scrollY ?: 0)).toFloat())
+        }
+        return ComposeRect(bounds.left, bounds.top, bounds.right, bounds.bottom)
+    }
+
+    /** The buttons on the always-on screen, in the window. */
+    private fun ambientPlaces(): List<AmbientPlace> {
+        val drawn = binding.expressiveFace.takeIf { it.isShown }?.boundsInWindow()
+                ?.let { ambientControls.places(it.left, it.top) }.orEmpty()
+        return drawn + screenButtonViews().filter { (_, view) -> view.isShown }
+                .map { (slot, view) -> AmbientPlace(AmbientControl.Mini(slot), view.boundsInWindow()) }
+    }
 
     /** True when [event] belongs to the always-on screen and must go no further. */
     private fun takeAmbientTouch(event: MotionEvent): Boolean {
@@ -10409,19 +10510,44 @@ class MainActivity : WearCompanionWatchActivity(),
                 event.actionMasked, event.x, event.y, event.downTime, event.eventTime,
                 inAmbient, leftAmbientAt)
         if (verdict == AmbientTouch.Verdict.PASS) return false
-        // What the superclass would have done with it: a finger on the glass shakes the wrist, and
-        // the hand gestures have to know that it was one.
-        if (event.actionMasked == MotionEvent.ACTION_DOWN) onUserInteraction()
-        if (verdict == AmbientTouch.Verdict.TAP && aodTouchCounts) {
-            val offCentre = hypot(
-                    event.x - binding.root.width / 2f, event.y - binding.root.height / 2f)
-            if (offCentre <= binding.centerTapZone.layoutParams.width / 2f) {
-                expressiveFaceListener.onPlayPauseTap()
-            } else {
-                onSingleTap(binding.fourWayTouch.quadrantAt(event.x, event.y))
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+            // What the superclass would have done with it: a finger on the glass shakes the wrist,
+            // and the hand gestures have to know that it was one.
+            onUserInteraction()
+            // Now, because the always-on screen ends before the finger leaves, and its buttons with
+            // it. It can even have ended before the finger was reported.
+            ambientTarget = AmbientControls.at(
+                    if (inAmbient) ambientPlaces() else leftAmbientPlaces, event.x, event.y,
+                    TouchTargets.MIN_DP * resources.displayMetrics.density)
+        }
+        if (verdict == AmbientTouch.Verdict.TAP) tapAmbient(ambientTarget, event)
+        return true
+    }
+
+    /** A tap on the always-on screen, with the button it landed on. */
+    private fun tapAmbient(target: AmbientControl?, event: MotionEvent) {
+        val does = aodTap.on(Build.VERSION.SDK_INT)
+        if (does == AodTap.WAKE) return
+        when (target) {
+            AmbientControl.Previous -> expressiveFaceListener.onSkipPreviousTap()
+            AmbientControl.Next -> expressiveFaceListener.onSkipNextTap()
+            // The button of Glance and KitKat is always play. Around it the middle of their screen
+            // does what the user chose, as the whole of it does on the others.
+            AmbientControl.PlayPause ->
+                if (screenFace in TransportRow.faces) expressiveFaceListener.onPlayButtonTap()
+                else expressiveFaceListener.onPlayPauseTap()
+            AmbientControl.UpNext -> expressiveFaceListener.onQueueTap()
+            is AmbientControl.Mini -> expressiveFaceListener.onMiniButtonTap(target.slotCode)
+            null -> if (does == AodTap.PLAYER) {
+                val offCentre = hypot(
+                        event.x - binding.root.width / 2f, event.y - binding.root.height / 2f)
+                if (offCentre <= binding.centerTapZone.layoutParams.width / 2f) {
+                    expressiveFaceListener.onPlayPauseTap()
+                } else {
+                    onSingleTap(binding.fourWayTouch.quadrantAt(event.x, event.y))
+                }
             }
         }
-        return true
     }
 
     /** Wherever the held button is drawn, pressing it and letting it go pass through here. */

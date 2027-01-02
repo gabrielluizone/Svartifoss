@@ -3,6 +3,7 @@ package com.svartifoss.snfell.res
 import java.io.File
 import javax.xml.parsers.DocumentBuilderFactory
 import org.json.JSONObject
+import com.svartifoss.snfell.common.AodLayouts
 import com.svartifoss.snfell.common.BackgroundLayerColor
 import com.svartifoss.snfell.common.BackgroundLayerKind
 import com.svartifoss.snfell.common.BackgroundLayerStack
@@ -85,6 +86,15 @@ class CommunityThemeVocabularyParityTest {
                     "common/src/main/assets/community-theme-constraints.json, or archive them in " +
                     "WatchFacePrefsFragment if they should not spread.")
         }
+    }
+
+    /** `AppearanceOptionCatalog` adds these in code, where the sweep above cannot see them. */
+    @Test
+    fun theAlwaysOnScreenOfEveryLayoutIsInThePublicVocabulary() {
+        val accepted = constraints().getJSONObject("valueSets").getJSONArray("aodStyle").let { array ->
+            (0 until array.length()).map(array::getString)
+        }
+        assertEquals(emptyList<String>(), AodLayouts.KEYS - accepted.toSet())
     }
 
     /**

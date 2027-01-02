@@ -1,0 +1,158 @@
+package com.svartifoss.snfell.screenshots
+
+import android.app.Activity
+import android.app.Application
+import android.content.Context
+import android.os.Bundle
+import android.view.View
+import android.widget.FrameLayout
+import androidx.preference.PreferenceManager
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.github.takahirom.roborazzi.captureRoboImage
+import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.AodLayouts
+import com.svartifoss.snfell.view.SvtfsActivity
+import com.svartifoss.snfell.view.watchface.WatchFacePrefsFragment
+import com.svartifoss.snfell.view.watchface.WatchPreviewView
+import org.junit.Before
+import org.junit.Test
+import org.junit.runner.RunWith
+import org.robolectric.Robolectric
+import org.robolectric.annotation.Config
+import org.robolectric.annotation.GraphicsMode
+import org.robolectric.shadows.ShadowDialog
+import org.robolectric.shadows.ShadowLooper
+import java.io.File
+
+/** The always-on screen as the phone's preview draws it, and the page with its settings. */
+@RunWith(AndroidJUnit4::class)
+@GraphicsMode(GraphicsMode.Mode.NATIVE)
+@Config(sdk = [35], application = Application::class, qualifiers = "w393dp-h852dp-xhdpi")
+class AodPreviewScreenshotTest {
+
+    private val context: Context get() = ApplicationProvider.getApplicationContext()
+
+    @Before
+    fun startEmpty() = set("expressive")
+
+    private fun set(face: String, vararg settings: Pair<String, Any>) {
+        PreferenceManager.getDefaultSharedPreferences(context).edit().clear()
+                .putString("wear_screen_face", face)
+                .apply {
+                    settings.forEach { (key, value) ->
+                        if (value is Boolean) putBoolean("$key@$face", value)
+                        else putString("$key@$face", "$value")
+                    }
+                }.commit()
+    }
+
+    /** The styles of another layout, which the theme's own player has nothing to do with. */
+    @Test
+    fun styles() {
+        for (style in STYLES + AodLayouts.KEYS) {
+            set("expressive", "wear_aod_style" to style)
+            shootPreview("aod_preview_$style")
+        }
+    }
+
+    @Test
+    fun miniButtons() {
+        val shown = "wear_aod_show_mini_buttons" to true
+        val always = "wear_mini_buttons_mode" to "always"
+        for (face in listOf("expressive", "material", "classic", "chat", "basalt")) {
+            set(face, always)
+            shootPreview("aod_preview_buttons_${face}_without")
+            set(face, always, shown)
+            shootPreview("aod_preview_buttons_$face")
+        }
+        for (place in listOf("curved", "side_right", "side_split")) {
+            set("expressive", always, shown, "screen_buttons_curve_style" to place)
+            shootPreview("aod_preview_buttons_expressive_$place")
+        }
+        for (shape in listOf("cookie", "squircle", "circle")) {
+            set("expressive", always, shown, "screen_buttons_shape" to shape)
+            shootPreview("aod_preview_buttons_expressive_$shape")
+        }
+        set("expressive", always, shown, "screen_buttons_bg_style" to "transparent")
+        shootPreview("aod_preview_buttons_expressive_bare")
+    }
+
+    @Test
+    @Config(qualifiers = "w393dp-h1700dp-xhdpi")
+    fun settings() {
+        set("expressive", "wear_mini_buttons_mode" to "always", "wear_aod_show_mini_buttons" to true)
+        open(PageActivity::class.java) { activity ->
+            capture(activity.window.decorView, "aod_settings")
+            activity.findViewById<View>(R.id.aod_editor_style_button)?.performClick()
+            settle()
+            ShadowDialog.getLatestDialog()?.window?.decorView?.let { capture(it, "aod_settings_styles") }
+        }
+    }
+
+    private fun shootPreview(name: String) = open(PreviewActivity::class.java) { activity ->
+        capture(activity.findViewById(PreviewActivity.PREVIEW), name)
+    }
+
+    private fun capture(view: View, name: String) =
+            view.captureRoboImage(File(OUTPUT, "$name.png").path)
+
+    private fun settle() {
+        repeat(3) {
+            ShadowLooper.idleMainLooper()
+            Thread.sleep(40)
+        }
+        ShadowLooper.idleMainLooper()
+    }
+
+    private fun open(type: Class<out Activity>, use: (Activity) -> Unit) {
+        val controller = Robolectric.buildActivity(type).setup()
+        try {
+            settle()
+            use(controller.get())
+        } finally {
+            controller.pause().stop().destroy()
+        }
+    }
+
+    class PreviewActivity : SvtfsActivity() {
+        override fun onCreate(savedInstanceState: Bundle?) {
+            setTheme(R.style.AppTheme_NoActionBar)
+            super.onCreate(savedInstanceState)
+            val side = (233 * resources.displayMetrics.density).toInt()
+            setContentView(FrameLayout(this).apply {
+                addView(WatchPreviewView(context).apply {
+                    id = PREVIEW
+                    showPreviewSurface(WatchPreviewView.PreviewSurface.AOD)
+                }, side, side)
+            })
+        }
+
+        companion object {
+            const val PREVIEW = 0x5c2f1
+        }
+    }
+
+    class PageActivity : SvtfsActivity() {
+        override fun onCreate(savedInstanceState: Bundle?) {
+            setTheme(R.style.AppTheme_NoActionBar)
+            super.onCreate(savedInstanceState)
+            setContentView(FrameLayout(this).apply { id = PAGE })
+            supportFragmentManager.beginTransaction().replace(PAGE,
+                    WatchFacePrefsFragment.newInstance(WatchFacePrefsFragment.SECTION_AOD)).commitNow()
+        }
+
+        private companion object {
+            const val PAGE = 0x5c2f3
+        }
+    }
+
+    private companion object {
+        val OUTPUT = File(System.getProperty("screenshots.dir") ?: "build/screenshots/mobile")
+
+        /** The older list, as `wear_aod_style_values` has it. */
+        val STYLES = listOf("classic", "expressive", "material", "chrono", "minute_ring", "hex_frame",
+                "poster", "studio", "immersive", "carousel", "chat", "split", "note", "verse", "artist",
+                "ribbon", "frame", "eclipse")
+    }
+}

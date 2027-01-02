@@ -1368,9 +1368,9 @@ private fun upNextPillWidth(screen: Dp, height: Dp, designed: Dp): Dp {
 }
 
 /**
- * Static queue preview used by the visual AODs. It deliberately has no clickable/role semantics:
- * a tap in ambient mode only wakes the display, and advertising an action there would be
- * misleading. The hairline outline and two short text lines keep the emitted pixel budget low.
+ * Static queue preview used by the visual AODs. It is no button of its own: what a tap there does
+ * is for the host to say ([AmbientControls]). The hairline outline and two short text lines keep the
+ * emitted pixel budget low.
  *
  * It sits lower on the glass than any text does, so its size comes from [AmbientGeometry]: the
  * outline has to stay whole on a round screen, with the margin an always-on screen keeps. It also
@@ -1394,6 +1394,7 @@ internal fun BoxScope.AmbientUpNextPill(
             modifier = Modifier
                     .align(Alignment.BottomCenter)
                     .padding(bottom = screen * AmbientGeometry.PILL_BOTTOM_FRACTION)
+                    .ambientControl(AmbientControl.UpNext)
                     .size(width = AmbientGeometry.pillWidthDp(screen.value, round).dp,
                             height = AmbientGeometry.pillHeightDp(screen.value).dp)
                     .border(1.25.dp, tint.copy(alpha = .42f * alpha), RoundedCornerShape(50))

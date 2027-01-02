@@ -75,6 +75,7 @@ import com.svartifoss.snfell.common.FrostedEdges
 import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.MeterShape
 import com.svartifoss.snfell.common.MeterTrack
+import com.svartifoss.snfell.common.AodMiniButtons
 import com.svartifoss.snfell.common.MiniButtonCorners
 import com.svartifoss.snfell.common.MiniButtonForm
 import com.svartifoss.snfell.common.MiniButtonForms
@@ -478,6 +479,8 @@ class WatchPreviewView @JvmOverloads constructor(
         private val CHAT_ACTION_DIAMETER_FRACTION = FaceGeometry.Chat.ACTION_DIAMETER_FRACTION
         private val CHAT_ACTION_GAP_FRACTION = FaceGeometry.Chat.ACTION_GAP_FRACTION
         private val CHAT_ACTION_MIN_DIAMETER_DP = FaceGeometry.Chat.ACTION_MIN_DIAMETER_DP
+        /** What the watch keeps for a finger around each of them. */
+        private const val CHAT_TOUCH_DP = 48f
         private val CHAT_ACTION_MIN_DESIGNED_DIAMETER_DP =
                 FaceGeometry.Chat.ACTION_MIN_DESIGNED_DIAMETER_DP
         private val CHAT_ACTION_MAX_DESIGNED_DIAMETER_DP =
@@ -846,6 +849,7 @@ class WatchPreviewView @JvmOverloads constructor(
     private var aodShowTransport = true
     private var aodShowProgress = true
     private var aodShowPills = true
+    private var aodShowMiniButtons = false
     private var aodShowArt = true
     private var aodArtTreatment = AodArtTreatment.BLUR
     private var ambientArtOpacity = 55
@@ -2049,6 +2053,7 @@ class WatchPreviewView @JvmOverloads constructor(
         aodShowTransport = readBoolean("wear_aod_show_transport", true)
         aodShowProgress = readBoolean("wear_aod_show_progress", true)
         aodShowPills = readBoolean("wear_aod_show_pills", true)
+        aodShowMiniButtons = readBoolean("wear_aod_show_mini_buttons", false)
         aodShowArt = readBoolean("wear_aod_show_art", true)
         aodArtTreatment = AodArtTreatment.fromPreference(
                 readString("wear_aod_art_treatment", AodArtTreatment.BLUR.preferenceValue))
@@ -5812,10 +5817,82 @@ class WatchPreviewView @JvmOverloads constructor(
             else -> drawClassicAod(canvas, geometry, dp, minimal = false)
         }
 
+        drawAodMiniButtons(canvas, geometry, dp, style)
+
         // Some styles have a large clock of their own. The host's small one is above every other
         // face, whatever that face paints.
         if (aodShowClock && !AodStandaloneStyles.hasOwnClock(style)) {
             drawAmbientClock(canvas, geometry.cx, geometry.bounds.top + dp(20f), dp)
+        }
+    }
+
+    /** The mini buttons of the always-on screen, or none. They are those of the theme, so what the
+     *  player would not show is not here either. */
+    private fun aodMiniIcons(): List<PreviewActionIcon> {
+        val icons = activeMiniButtonIcons()
+        return if (AodMiniButtons.isShown(aodShowMiniButtons, icons.isNotEmpty(), buttonsOpacity / 100f)) icons
+        else emptyList()
+    }
+
+    /** Whether they have the bottom of it, where Up Next and the lower end of the ring are otherwise. */
+    private fun aodBottomRow(): Boolean = aodMiniIcons().isNotEmpty() &&
+            !MiniButtonPlacement.fromPreference(buttonsCurveStyle).isRail
+
+    /** Where that row begins, as a part of the height, or 1 without one. */
+    private fun aodRowTop(geometry: PreviewGeometry, dp: (Float) -> Float): Float {
+        val diameter = geometry.radius * 2f
+        return miniRowTopY(aodBottomRow(), geometry.radius, geometry.cy, dp)
+                ?.let { (it - geometry.cy) / diameter + .5f } ?: 1f
+    }
+
+    /** The mini buttons as the always-on screen has them, see [AodMiniButtons]. */
+    private fun drawAodMiniButtons(
+            canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float, style: String
+    ) {
+        val icons = aodMiniIcons()
+        if (icons.isEmpty()) return
+        val tint = resolvedAodTint()
+        val outlined = AodMiniButtons.hasOutline(
+                MiniButtonSurfaces.resolve(buttonsBgStyle, miniButtonPalette()))
+        val paint = MiniButtonPaint(
+                fill = if (outlined) Color.BLACK else Color.TRANSPARENT,
+                stroke = ambientColor(tint, AodMiniButtons.OUTLINE_ALPHA),
+                strokeWidth = if (outlined) dp(AodMiniButtons.OUTLINE_DP) else 0f,
+                surface = MiniButtonSurfaces.Surface(),
+                behind = null,
+                ambientTint = tint)
+        if (MiniButtonPlacement.isHostedByFace(style)) {
+            drawChatAodButtons(canvas, geometry, dp, icons, paint)
+        } else {
+            drawMiniButtonRow(canvas, geometry.cx, geometry.cy, geometry.radius, dp, icons, paint)
+        }
+    }
+
+    /** Chat's own row of circles, where `AmbientActionRow` has it on the watch. */
+    private fun drawChatAodButtons(
+            canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float,
+            icons: List<PreviewActionIcon>, paint: MiniButtonPaint
+    ) {
+        val screen = geometry.radius * 2f
+        val gap = screen * CHAT_ACTION_GAP_FRACTION
+        val diameter = chatActionDiameter(screen, icons.size, dp)
+        val designed = screen * (1f - CHAT_BOTTOM_PADDING_FRACTION) - maxOf(diameter, dp(CHAT_TOUCH_DP)) / 2f
+        val unit = dp(1f)
+        val centre = geometry.cy - geometry.radius + dp(AmbientGeometry.circleRowCentreDp(
+                screen / unit, diameter / unit, gap / unit, icons.size, designed / unit, geometry.round))
+        val iconSize = diameter * FaceGeometry.Chat.ACTION_GLYPH_FRACTION
+        icons.forEachIndexed { index, icon ->
+            val x = geometry.cx + (index - (icons.size - 1) / 2f) * (diameter + gap)
+            if (paint.strokeWidth > 0f) {
+                strokePaint.shader = null
+                strokePaint.pathEffect = null
+                strokePaint.style = Paint.Style.STROKE
+                strokePaint.strokeWidth = paint.strokeWidth
+                strokePaint.color = paint.stroke
+                canvas.drawCircle(x, centre, (diameter - paint.strokeWidth) / 2f, strokePaint)
+            }
+            iconDst.set(x - iconSize / 2f, centre - iconSize / 2f, x + iconSize / 2f, centre + iconSize / 2f)
+            drawMiniIcon(canvas, icon, paint)
         }
     }
 
@@ -6534,14 +6611,16 @@ class WatchPreviewView @JvmOverloads constructor(
             }
         } else {
             if (showsRing) {
+                val pillShown = aodShowPills && !aodBottomRow()
+                val rowTop = aodRowTop(geometry, dp)
                 val inset = radius * 2f * AmbientGeometry.RING_INSET_FRACTION
                 val arc = RectF(cx - radius + inset, cy - radius + inset,
                         cx + radius - inset, cy + radius - inset)
                 drawAmbientStyledProgressArc(
                         canvas = canvas,
                         arc = arc,
-                        startAngle = AmbientGeometry.ringStartDegrees(screenDp, aodShowPills),
-                        totalSweep = AmbientGeometry.ringSweepDegrees(screenDp, aodShowPills),
+                        startAngle = AmbientGeometry.ringStartDegrees(screenDp, pillShown, rowTop),
+                        totalSweep = AmbientGeometry.ringSweepDegrees(screenDp, pillShown, rowTop),
                         progress = progressFraction(),
                         baseWidth = dp(1.5f),
                         trackColor = ColorUtils.setAlphaComponent(
@@ -6989,7 +7068,8 @@ class WatchPreviewView @JvmOverloads constructor(
             geometry: PreviewGeometry,
             dp: (Float) -> Float
     ) {
-        if (!aodShowPills) return
+        // The mini buttons take its place, as on the player.
+        if (!aodShowPills || aodBottomRow()) return
         val diameter = geometry.radius * 2f
         val screenDp = diameter / geometry.dpScale
         val width = dp(AmbientGeometry.pillWidthDp(screenDp))
@@ -13360,7 +13440,9 @@ class WatchPreviewView @JvmOverloads constructor(
             val strokeWidth: Float,
             val surface: MiniButtonSurfaces.Surface,
             /** What lies behind a button of glass. */
-            val behind: GlassBehind?
+            val behind: GlassBehind?,
+            /** The one colour everything has on the always-on screen, or null on the player. */
+            val ambientTint: Int? = null
     ) {
         val glass: GlassStyle? get() = surface.glass
     }
@@ -13451,13 +13533,24 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         iconDst.set(cx - iconSize / 2f, cy - iconSize / 2f,
                 cx + iconSize / 2f, cy + iconSize / 2f)
-        bitmapPaint.colorFilter = paint.surface.iconColor(icon.tintable, icon.ink)?.let {
-            android.graphics.PorterDuffColorFilter(it, android.graphics.PorterDuff.Mode.SRC_IN)
-        }
-        bitmapPaint.alpha = ((screenThemeSpec().iconAlpha.takeIf { it > 0f } ?: 1f) * 255)
-                .toInt().coerceIn(0, 255)
-        canvas.drawBitmap(icon.bitmap, null, iconDst, bitmapPaint)
+        drawMiniIcon(canvas, icon, paint)
         canvas.restore()
+    }
+
+    /** The icon of a mini button in [iconDst], in the colour its surface gives it. */
+    private fun drawMiniIcon(canvas: Canvas, icon: PreviewActionIcon, paint: MiniButtonPaint) {
+        val ambient = paint.ambientTint
+        bitmapPaint.colorFilter = if (ambient != null && !icon.tintable) {
+            android.graphics.ColorMatrixColorFilter(AodMiniButtons.iconMatrix(ambient))
+        } else {
+            (ambient ?: paint.surface.iconColor(icon.tintable, icon.ink))?.let {
+                android.graphics.PorterDuffColorFilter(it, android.graphics.PorterDuff.Mode.SRC_IN)
+            }
+        }
+        val alpha = if (ambient != null) AodMiniButtons.ICON_ALPHA * aodIntensity / 100f
+                else screenThemeSpec().iconAlpha.takeIf { it > 0f } ?: 1f
+        bitmapPaint.alpha = (alpha * 255).toInt().coerceIn(0, 255)
+        canvas.drawBitmap(icon.bitmap, null, iconDst, bitmapPaint)
         bitmapPaint.colorFilter = null
         bitmapPaint.alpha = 255
     }
@@ -13489,14 +13582,28 @@ class WatchPreviewView @JvmOverloads constructor(
         if (MiniButtonPlacement.isHostedByFace(face)) {
             return false
         }
+        val opacityLayer = saveMiniOpacityLayer(canvas, cx, cy, radius)
+        drawMiniButtonRow(canvas, cx, cy, radius, dp, icons, miniButtonPaint(dp))
+        opacityLayer?.let(canvas::restoreToCount)
+        return true
+    }
 
+    /** The row itself, in the place and the shape the theme gives it. */
+    private fun drawMiniButtonRow(
+            canvas: Canvas,
+            cx: Float,
+            cy: Float,
+            radius: Float,
+            dp: (Float) -> Float,
+            icons: List<PreviewActionIcon>,
+            paint: MiniButtonPaint
+    ) {
         val geometry = previewMiniGeometry(icons.size, cy, radius, dp)
         val pillW = geometry.pillWidth
         val pillH = geometry.pillHeight
         val gap = geometry.gap
         val totalWidth = geometry.totalWidth
         val rowBottom = geometry.rowBottom
-        val paint = miniButtonPaint(dp)
 
         val placement = MiniButtonPlacement.fromPreference(buttonsCurveStyle)
         val curveFraction = if (deviceRound == false || !placement.followsCurve) {
@@ -13514,7 +13621,6 @@ class WatchPreviewView @JvmOverloads constructor(
             }
         }
         val maxRise = rises.maxOrNull() ?: 0f
-        val opacityLayer = saveMiniOpacityLayer(canvas, cx, cy, radius)
 
         for ((i, icon) in icons.withIndex()) {
             var pillCx = cx - totalWidth / 2f + pillW / 2f + i * (pillW + gap)
@@ -13594,8 +13700,6 @@ class WatchPreviewView @JvmOverloads constructor(
 
             drawMiniButton(canvas, icon, i, pillCx, pillCy, rotation, geometry, paint, dp)
         }
-        opacityLayer?.let(canvas::restoreToCount)
-        return true
     }
 
     /**
@@ -13700,6 +13804,15 @@ class WatchPreviewView @JvmOverloads constructor(
         opacityLayer?.let(canvas::restoreToCount)
         bitmapPaint.colorFilter = null
     }
+
+    /** The size of Chat's circles, which shrink only where a third one needs the room. */
+    private fun chatActionDiameter(screen: Float, count: Int, dp: (Float) -> Float): Float = minOf(
+            (screen * CHAT_ACTION_DIAMETER_FRACTION).coerceIn(
+                    dp(CHAT_ACTION_MIN_DESIGNED_DIAMETER_DP),
+                    dp(CHAT_ACTION_MAX_DESIGNED_DIAMETER_DP)),
+            (screen * (1f - CHAT_SIDE_PADDING_FRACTION * 2f) -
+                    screen * CHAT_ACTION_GAP_FRACTION * (count - 1)) / count
+    ).coerceAtLeast(dp(CHAT_ACTION_MIN_DIAMETER_DP))
 
     private data class MiniButtonSkin(
             val fill: Int,
@@ -15053,13 +15166,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val chatButtons = activeMiniButtonIcons()
         val chatActionCount = if (chatButtons.isEmpty()) 2 else chatButtons.size
         val actionGap = screen * CHAT_ACTION_GAP_FRACTION
-        val actionDiameter = minOf(
-                (screen * CHAT_ACTION_DIAMETER_FRACTION).coerceIn(
-                        dp(CHAT_ACTION_MIN_DESIGNED_DIAMETER_DP),
-                        dp(CHAT_ACTION_MAX_DESIGNED_DIAMETER_DP)),
-                (screen * (1f - CHAT_SIDE_PADDING_FRACTION * 2f) -
-                        actionGap * (chatActionCount - 1)) / chatActionCount
-        ).coerceAtLeast(dp(CHAT_ACTION_MIN_DIAMETER_DP))
+        val actionDiameter = chatActionDiameter(screen, chatActionCount, dp)
         val actionCy = cy + radius - screen * CHAT_BOTTOM_PADDING_FRACTION - actionDiameter / 2f
         val chatTimeVisible = trackTimeVisible()
         val chatTimeTypeface = trackTimeTypeface(trackTextFamily(title = false))

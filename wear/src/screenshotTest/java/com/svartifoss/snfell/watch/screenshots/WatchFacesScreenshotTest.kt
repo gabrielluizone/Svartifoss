@@ -34,6 +34,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
 import com.svartifoss.snfell.common.ActivityVisibility
+import com.svartifoss.snfell.common.AodLayouts
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.FaceScopedPreferences
@@ -135,6 +136,28 @@ class WatchFacesScreenshotTest {
         val ambient = playingState().copy(ambient = true)
         for (face in AMBIENT_FACES) {
             shoot("aod_$face") { Face(face, ambient) }
+        }
+    }
+
+    // review only
+    @Test
+    @Config(qualifiers = "w240dp-h240dp-round-xhdpi")
+    fun alwaysOnLargeScreen() {
+        val ambient = playingState().copy(ambient = true)
+        for (face in AMBIENT_FACES) {
+            shoot("aod240_$face") { Face(face, ambient) }
+        }
+    }
+
+    // review only
+    @Test
+    fun alwaysOnLongText() {
+        val ambient = playingState().copy(ambient = true,
+                title = "Uma Canção Com Um Nome Bem Comprido (Ao Vivo)",
+                artist = "Orquestra Sinfônica do Litoral e Convidados",
+                upNextTitle = "Outra Canção Com Nome Comprido", playing = false)
+        for (face in AMBIENT_FACES) {
+            shoot("aodlong_$face") { Face(face, ambient) }
         }
     }
 
@@ -385,8 +408,10 @@ class WatchFacesScreenshotTest {
         val PLAYER_FACES: List<String> =
                 (ThemeAppearance.ALLOWED_BASE_FACES - setOf("classic", "matejdro")).toList()
 
-        val AMBIENT_FACES =
-                listOf("expressive", "chrono", "minute_ring", "hex_frame") + SceneFaces.KEYS
+        /** Every always-on screen on the phone's list, except Classic's, which is a View. */
+        val AMBIENT_FACES = listOf("expressive", "chrono", "minute_ring", "hex_frame", "material",
+                "poster", "studio", "immersive", "carousel", "chat", "split", "note", "verse", "artist",
+                "ribbon", "frame", "eclipse") + AodLayouts.KEYS
 
         /** How long the pictures of one drawn layout may take on a busy machine. */
         const val SCENE_WAIT_MS = 20_000L

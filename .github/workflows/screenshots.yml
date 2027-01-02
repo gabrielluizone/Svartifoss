@@ -152,6 +152,11 @@ jobs:
             api: 33
             target: android-wear
             profile: wearos_small_round
+          - name: watch6
+            module: wear
+            api: 36
+            target: android-wear
+            profile: wearos_small_round
     steps:
       - name: Check out, with wearutils
         uses: actions/checkout@v4
@@ -174,6 +179,7 @@ jobs:
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
           yes | "$sdkmanager" --licenses > /dev/null || true
           "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
+          "$sdkmanager" --list | grep 'android-wear' || true
 
       # The phone app needs a google-services.json to build at all. This debug build exists only
       # inside this job: it is installed on the throwaway emulator and never uploaded; only the
