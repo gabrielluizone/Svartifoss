@@ -28,6 +28,12 @@ class ReadingSurveyDeviceTest {
 
     @Test fun paused() = survey("paused", FACES, listOf("white", "sunset"), bare = true, playing = false)
 
+    @Test fun views() {
+        val faces = listOf("matejdro", "classic")
+        survey("bare", faces, SONGS.keys.toList(), bare = true)
+        survey("own", faces, listOf("white", "paper", "sunset"), bare = false)
+    }
+
     @Test fun scenes() = survey("scene", listOf("swell", "side_a", "cassette", "satellite"), listOf("white", "citrus", "stairs"), bare = true)
 
     private fun survey(name: String, faces: List<String>, covers: List<String>, bare: Boolean, playing: Boolean = true) {
