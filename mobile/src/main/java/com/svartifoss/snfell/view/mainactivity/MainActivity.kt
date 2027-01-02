@@ -5,6 +5,7 @@ import android.content.Intent
 import android.media.MediaMetadata
 import android.media.session.MediaController
 import android.media.session.PlaybackState
+import android.os.Build
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
@@ -49,6 +50,7 @@ import com.svartifoss.snfell.view.CoverAccent
 import com.svartifoss.snfell.view.FabFragment
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.accent.AccentResources
+import com.svartifoss.snfell.view.animationsEnabled
 import com.svartifoss.snfell.view.watchface.WatchThemeAccent
 import com.svartifoss.snfell.view.SvtfsSheet
 import com.svartifoss.snfell.view.TitledActivity
@@ -63,6 +65,7 @@ import androidx.activity.result.contract.ActivityResultContracts
 import com.svartifoss.snfell.view.watchface.WatchFaceFragment
 import com.svartifoss.snfell.view.watchface.theme.OnlineThemesActivity
 import android.graphics.Bitmap
+import android.graphics.drawable.ColorDrawable
 import android.widget.SeekBar
 import android.widget.ImageButton
 import android.widget.TextView
@@ -73,6 +76,7 @@ import androidx.core.graphics.drawable.DrawableCompat
 import androidx.core.view.MenuItemCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.children
+import androidx.core.view.doOnPreDraw
 import androidx.core.view.isVisible
 import androidx.core.view.updateLayoutParams
 import androidx.core.view.updatePadding
@@ -87,6 +91,7 @@ import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.withResumed
 import com.svartifoss.snfell.update.UpdateGateway
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
@@ -141,6 +146,7 @@ class MainActivity : WearCompanionPhoneActivity(),
     private val opening = OpeningAnimation()
 
     private var waitingForWelcome = false
+    private var welcomeIsNext = false
     private val welcomeLauncher = registerForActivityResult(
             ActivityResultContracts.StartActivityForResult()) {
         waitingForWelcome = false
@@ -365,15 +371,36 @@ class MainActivity : WearCompanionPhoneActivity(),
             if (!UpdateGateway.SUPPORTS_SELF_UPDATE) {
                 com.svartifoss.snfell.whatsnew.WhatsNewPrompt.recordFreshInstall(this)
             }
-            welcomeLauncher.launch(Intent(this, WelcomeActivity::class.java)
-                    .addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
+            openWelcome()
             return
         }
         startMain(freshLaunch = savedInstanceState == null, afterWelcome = false)
     }
 
+    private fun openWelcome() {
+        // Below Android 12 no system splash covers the start. The launcher would leave as soon as
+        // the welcome screen is asked for, and the screen would be black until it is drawn. So the
+        // opening's background is on the screen first, and the welcome screen starts from the same.
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && animationsEnabled(this)) {
+            welcomeIsNext = true
+            window.setBackgroundDrawable(ColorDrawable(PhoneTheme.background(this)))
+            val decor = window.decorView
+            decor.doOnPreDraw {
+                // Once that first frame is up. Somebody who left during it gets the rest on return.
+                decor.postOnAnimation { lifecycleScope.launch { lifecycle.withResumed { launchWelcome() } } }
+            }
+        } else launchWelcome()
+    }
+
+    private fun launchWelcome() {
+        welcomeIsNext = false
+        welcomeLauncher.launch(Intent(this, WelcomeActivity::class.java)
+                .addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
+    }
+
     override fun onSaveInstanceState(outState: Bundle) {
-        outState.putBoolean(STATE_WAITING_FOR_WELCOME, waitingForWelcome)
+        // Created again before the welcome screen was asked for, this has to ask for it once more.
+        outState.putBoolean(STATE_WAITING_FOR_WELCOME, waitingForWelcome && !welcomeIsNext)
         super.onSaveInstanceState(outState)
     }
 
