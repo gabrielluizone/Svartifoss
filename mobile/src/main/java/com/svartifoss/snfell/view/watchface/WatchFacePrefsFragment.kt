@@ -83,9 +83,7 @@ import com.svartifoss.snfell.common.BackgroundLayerColor
 import com.svartifoss.snfell.common.BackgroundLayerKind
 import com.svartifoss.snfell.common.BackgroundLayerStack
 import com.svartifoss.snfell.common.AodTransportRow
-import com.svartifoss.snfell.common.AccentFloorStyle
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
-import com.svartifoss.snfell.common.PlayerShadingStyle
 import com.svartifoss.snfell.common.SHADING_MAX_PERCENT
 import com.svartifoss.snfell.common.SurfaceColorTreatment
 import com.svartifoss.snfell.common.SurfacePaletteResolver
@@ -3226,7 +3224,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 labels = labels,
                 values = values,
                 selected = preference.value,
-                companions = { value -> choiceCompanions(preference.key, value) },
+                companions = { value -> backgroundPick().companions(preference.key, value) },
                 onChosen = { value ->
                     if (value != preference.value && preference.callChangeListener(value)) {
                         preference.value = value
@@ -4617,7 +4615,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private fun renderBackgroundEditor(root: View) {
         // A drawn layout may lie on a ground of its own, which covers everything below it on this
         // page. So its switch leads here as well, and a pick turns it off - see uncoverBackground.
-        val covered = layoutGroundCovers()
+        val covered = backgroundPick().isCovered
         val grounded = readStringPreference("wear_screen_face", "classic") in SceneFaces.GROUNDED
         root.findViewById<SwitchMaterial>(R.id.background_editor_ground_switch).run {
             isVisible = grounded
@@ -4764,45 +4762,17 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
      */
     private fun currentBackgroundLayers(): List<BackgroundLayer> =
             BackgroundLayerStack.parse(readStringPreference(BACKGROUND_LAYERS_KEY, ""))
-                    ?: legacyBackground().implicitFor(PlayerBackgroundStyle.fromPreference(
+                    ?: backgroundPick().legacy.implicitFor(PlayerBackgroundStyle.fromPreference(
                             readStringPreference(
                                     MiscPreferences.ALBUM_ART_STYLE.key,
                                     MiscPreferences.ALBUM_ART_STYLE.defaultValue)))
 
-    /** The legacy settings the stack falls back to, read through [store] for this face. */
-    private fun legacyBackground() = AlbumArtStylePick.LegacyBackground(
-            dimEnabled = store.getBoolean(
-                    MiscPreferences.DIM_ALBUM_ART.key, MiscPreferences.DIM_ALBUM_ART.defaultValue),
-            dimPercent = store.getInt(
-                    MiscPreferences.ALBUM_ART_DIM_STRENGTH.key,
-                    MiscPreferences.ALBUM_ART_DIM_STRENGTH.defaultValue),
-            shading = PlayerShadingStyle.fromPreference(readStringPreference(
-                    MiscPreferences.WEAR_PLAYER_SHADING_STYLE.key,
-                    MiscPreferences.WEAR_PLAYER_SHADING_STYLE.defaultValue)),
-            shadingColor = BackgroundLayerColor.fromPreference(readStringPreference(
-                    MiscPreferences.WEAR_SHADING_COLOR_MODE.key,
-                    MiscPreferences.WEAR_SHADING_COLOR_MODE.defaultValue)),
-            floor = AccentFloorStyle.fromPreference(readStringPreference(
-                    MiscPreferences.WEAR_ACCENT_FLOOR.key,
-                    MiscPreferences.WEAR_ACCENT_FLOOR.defaultValue)),
-            floorColor = BackgroundLayerColor.fromPreference(readStringPreference(
-                    MiscPreferences.WEAR_ACCENT_FLOOR_COLOR_MODE.key,
-                    MiscPreferences.WEAR_ACCENT_FLOOR_COLOR_MODE.defaultValue)),
-            baseWashDrawn = readStringPreference("wear_screen_face", "classic") !in
-                    BackgroundLayerStack.SELF_BACKDROP_FACES)
-
-    /**
-     * What the background stack becomes when [style] is picked as the album art style, or null
-     * when it stays as it is - see [AlbumArtStylePick].
-     */
-    private fun backgroundStackForAlbumArtStyle(style: String): String? =
-            AlbumArtStylePick.stackAfter(
-                    storedRaw = readStringPreference(BACKGROUND_LAYERS_KEY, ""),
-                    oldStyle = readStringPreference(
-                            MiscPreferences.ALBUM_ART_STYLE.key,
-                            MiscPreferences.ALBUM_ART_STYLE.defaultValue),
-                    newStyle = style,
-                    legacy = legacyBackground())
+    /** What a background that is picked writes along, read through [store] for this face. */
+    private fun backgroundPick() = BackgroundPick(
+            face = readStringPreference("wear_screen_face", "classic"),
+            string = { readStringPreference(it.key, it.defaultValue) },
+            boolean = { store.getBoolean(it.key, it.defaultValue) },
+            int = { store.getInt(it.key, it.defaultValue) })
 
     /**
      * Makes a picked album art style the one the watch shows, by bringing its wash into the
@@ -4812,44 +4782,22 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
      */
     private fun showPickedAlbumArtStyle(style: String) {
         uncoverBackground()
-        val stack = backgroundStackForAlbumArtStyle(style) ?: return
+        val stack = backgroundPick().stackFor(style) ?: return
         store.putString(BACKGROUND_LAYERS_KEY, stack)
         refreshBackgroundEditor()
     }
-
-    /** Whether the layout's own ground is drawn, with the chosen background behind it. */
-    private fun layoutGroundCovers(): Boolean = FaceElements.groundCovers(
-            readStringPreference("wear_screen_face", "classic"),
-            store.getBoolean(MiscPreferences.WEAR_SCENE_GROUND.key,
-                    MiscPreferences.WEAR_SCENE_GROUND.defaultValue))
 
     /**
      * Switches the layout's own ground off for a background that was just picked. It would stay
      * hidden behind it otherwise, as if thirty layouts had a background that cannot be changed.
      */
     private fun uncoverBackground() {
-        if (!layoutGroundCovers()) return
+        if (!backgroundPick().isCovered) return
         val key = MiscPreferences.WEAR_SCENE_GROUND.key
         findPreference<TwoStatePreference>(key)?.isChecked = false
         notifyPreviewInteraction(key, false)
         refreshBackgroundEditor()
     }
-
-    /**
-     * Values a picture of [value] in [key]'s grid has to show alongside it, because picking that
-     * value writes them too.
-     */
-    private fun choiceCompanions(key: String, value: String): Map<String, Any?> = when (key) {
-        MiscPreferences.ALBUM_ART_STYLE.key -> backgroundStackForAlbumArtStyle(value)
-                ?.let { mapOf(BACKGROUND_LAYERS_KEY to it) }
-                .orEmpty() + uncovered()
-        BACKGROUND_LAYERS_KEY -> uncovered()
-        else -> emptyMap()
-    }
-
-    /** What [uncoverBackground] writes along with a background that is picked. */
-    private fun uncovered(): Map<String, Any?> =
-            if (layoutGroundCovers()) mapOf(MiscPreferences.WEAR_SCENE_GROUND.key to false) else emptyMap()
 
     /**
      * Persists [layers] and repaints both the list and the miniature.
@@ -4921,7 +4869,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 labels = labels,
                 values = offered.map<String, CharSequence> { it }.toTypedArray(),
                 selected = layer.style,
-                companions = { choiceCompanions(BACKGROUND_LAYERS_KEY, it) },
+                companions = { backgroundPick().companions(BACKGROUND_LAYERS_KEY, it) },
                 pictureValue = { style -> BackgroundLayerStack.encode(withStyle(style)) },
                 onChosen = { style ->
                     if (style != layer.style) writeBackgroundLayers(withStyle(style))
