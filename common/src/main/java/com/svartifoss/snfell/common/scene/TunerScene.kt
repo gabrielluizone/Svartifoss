@@ -229,7 +229,7 @@ internal object TunerScene : Scene() {
             pen.clock(it, CENTER, 120f, Lettering(SceneFont(now.clockFamily, 300), 42f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 146f, Lettering(SceneFont(now.titleFamily, 500), 17f), now.ink(.66f), 180f,
+            pen.line(now.title, CENTER, 146f, Lettering(SceneFont(now.titleFamily, 500), 17f), now.titleInk, 180f,
                     min = 12f)
         }
     }

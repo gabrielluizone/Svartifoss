@@ -309,9 +309,13 @@ internal object DeparturesScene : Scene() {
     }
 
     override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) {
-        now.clock?.let { outlined(pen, it, if (now.showTitle) 54f else 86f, 40f, 29f, now.clockFamily, now.ink(.9f), now) }
+        now.clock?.let {
+            val top = if (now.showTitle) 54f else 86f
+            outlined(pen, it, top, 40f, 29f, now.clockFamily, now.ink(.9f), now)
+            pen.notes(CENTER, top - 7f)
+        }
         if (now.showTitle) {
-            outlined(pen, cut(now.title.uppercase(), DASHES), 118f, 18f, 13f, now.titleFamily, now.ink(.66f), now)
+            outlined(pen, cut(now.title.uppercase(), DASHES), 118f, 18f, 13f, now.titleFamily, now.titleInk, now)
         }
         if (now.showProgress && !now.isMessage) {
             for (dash in 0 until DASHES) {

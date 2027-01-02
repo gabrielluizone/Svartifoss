@@ -165,6 +165,7 @@ internal object EightBitScene : Scene() {
         val canvas = pen.canvas
         now.clock?.let {
             pen.line(it, CENTER, 98f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.9f), 180f, 18f)
+            pen.notes(CENTER, 62f)
         }
         if (now.showProgress && !now.isMessage) {
             canvas.drawRect(LIFE, LIFE_TOP, LIFE + LIFE_WIDTH, LIFE_TOP + 8f, pen.stroke(now.ink(.5f), 1f))
@@ -173,6 +174,7 @@ internal object EightBitScene : Scene() {
         }
         if (!now.showTitle) return
         canvas.drawRect(26f, 128f, 199f, 178f, pen.stroke(now.ink(.55f), 1.6f))
+        pen.reaches(179f)
         val letters = Lettering(SceneFont(now.titleFamily), SceneMath.LEAST_TITLE)
         val said = TextFit.fit(now.title.uppercase(), letters.size, letters.size, 2,
                 width = { text, size -> pen.widthOf(text, letters.sized(size)) }) { _, _ -> 160f }
