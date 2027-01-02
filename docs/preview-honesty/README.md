@@ -35,6 +35,7 @@ Drawn on the watch, but not in the preview:
 - **Text shadow, outline and background on Classic and Matejdro** (the default face drew bare text), and artist case there; title outline, background and case on Chat and Metadata; the title's outline and background on Note's sentence; artist opacity, case, outline, background, overflow mode and alignment on Split.
 - **The shared mini-button row** on Split, Verse, Metadata, Ribbon and Frame (the watch draws it over every face but Chat); and **while paused**, where the preview returned no buttons although the watch shows the stopped config's.
 - **The clock** on Verse, Metadata and Artist.
+- **The full depth of a background's gradient**, on every layout but Classic and Matejdro: the phone saw it through the alpha of the tint drawn before it (`GradientPaint`).
 - **The progress ring while its style, layout, weight or gradient is picked** on faces whose resting ring is off but edge seek is on (Chat, Split, Note, Verse, Artist, Ribbon, Frame, Matejdro): every one of the 21 styles was the same picture.
 - **The play icon picker** previewed the playing state, where only the pause mark is drawn.
 - **Picker pictures without the user's own mini buttons and app mark**: the off-screen renderer behind the grids never received them (`WatchLookThumbnailer.setButtonIcons` / `setSourceGlyph`).
