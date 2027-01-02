@@ -68,6 +68,21 @@ class SimulatedSongReceiver : BroadcastReceiver() {
             connection.rawPlaybackConfig.postValue(threeButtons())
             connection.rawStoppedConfig.postValue(threeButtons())
         }
+        if (intent.getBooleanExtra("zones", false)) {
+            connection.rawPlaybackConfig.postValue(fourZones())
+            connection.rawStoppedConfig.postValue(fourZones())
+        }
+    }
+
+    private fun fourZones(): DataItem {
+        val config = WatchActions.newBuilder().setVolumeStep(.1f)
+        listOf(StandardActions.ACTION_SKIP_TO_PREV, StandardActions.ACTION_VOLUME_UP,
+                StandardActions.ACTION_SKIP_TO_NEXT, StandardActions.ACTION_VOLUME_DOWN).forEachIndexed { zone, action ->
+            config.addActions(WatchActions.ProtoButtonInfo.newBuilder().setPhysicalButton(false)
+                    .setButtonIndex(zone).setGesture(GESTURE_SINGLE_TAP)
+                    .setActionKey(action).setIconTintable(true))
+        }
+        return Sent(config.build().toByteArray())
     }
 
     private fun threeButtons(): DataItem {
