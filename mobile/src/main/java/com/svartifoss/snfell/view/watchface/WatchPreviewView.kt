@@ -17594,13 +17594,10 @@ class WatchPreviewView @JvmOverloads constructor(
         strokePaint.color = if (sheet == null) ground.ringRest(.18f) else colors.ringRest
         canvas.drawArc(ring, -90f, 360f, false, strokePaint)
         strokePaint.color = if (sheet != null) colors.ring
-<<<<<<< HEAD
-                else ground.ring(resolveTint(progressMode, progressCustom, progressDesaturated))
-        if (internalProgressVisible) canvas.drawArc(ring, -90f, progressFraction() * 360f, false, strokePaint)
-=======
                 else played(ground::ring)
-        canvas.drawArc(ring, -90f, progressFraction() * 360f, false, strokePaint)
->>>>>>> origin/master
+        if (internalProgressVisible) {
+            canvas.drawArc(ring, -90f, progressFraction() * 360f, false, strokePaint)
+        }
 
         drawPlayMark(canvas, playing, cx + if (playing) 0f else dp(1f), cy,
                 dp(if (playing) 34f else 38f) * scale, tints?.get(1)?.shownInk ?: colors.ink, alpha,
