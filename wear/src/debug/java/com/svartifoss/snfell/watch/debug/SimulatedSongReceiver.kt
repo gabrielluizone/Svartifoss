@@ -68,6 +68,33 @@ class SimulatedSongReceiver : BroadcastReceiver() {
             connection.rawPlaybackConfig.postValue(threeButtons())
             connection.rawStoppedConfig.postValue(threeButtons())
         }
+        connection.audioOutput.postValue(intent.getStringExtra("output")?.let { name ->
+            val icon = androidx.core.content.ContextCompat.getDrawable(context, when (intent.getStringExtra("outputKind")) {
+                "phone" -> com.svartifoss.snfell.common.R.drawable.trial_phone
+                "earbuds" -> com.svartifoss.snfell.common.R.drawable.trial_earbuds
+                else -> com.svartifoss.snfell.common.R.drawable.trial_headphones
+            })!!.mutate().apply { setTint(android.graphics.Color.WHITE); setBounds(0, 0, 96, 96) }
+            val picture = android.graphics.Bitmap.createBitmap(96, 96, android.graphics.Bitmap.Config.ARGB_8888)
+            icon.draw(android.graphics.Canvas(picture))
+            com.svartifoss.snfell.watch.communication.CustomListItemWithIcon(
+                    com.svartifoss.snfell.proto.CustomList.ListEntry.newBuilder()
+                            .setEntryId("x").setEntryTitle(name).build(), picture)
+        })
+        if (intent.getBooleanExtra("zones", false)) {
+            connection.rawPlaybackConfig.postValue(fourZones())
+            connection.rawStoppedConfig.postValue(fourZones())
+        }
+    }
+
+    private fun fourZones(): DataItem {
+        val config = WatchActions.newBuilder().setVolumeStep(.1f)
+        listOf(StandardActions.ACTION_SKIP_TO_PREV, StandardActions.ACTION_VOLUME_UP,
+                StandardActions.ACTION_SKIP_TO_NEXT, StandardActions.ACTION_VOLUME_DOWN).forEachIndexed { zone, action ->
+            config.addActions(WatchActions.ProtoButtonInfo.newBuilder().setPhysicalButton(false)
+                    .setButtonIndex(zone).setGesture(GESTURE_SINGLE_TAP)
+                    .setActionKey(action).setIconTintable(true))
+        }
+        return Sent(config.build().toByteArray())
     }
 
     private fun threeButtons(): DataItem {
