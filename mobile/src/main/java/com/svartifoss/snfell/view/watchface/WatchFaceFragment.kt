@@ -1366,7 +1366,7 @@ class WatchFaceFragment : Fragment() {
             if (customBackdrop != null || customBackdropKey != null) {
                 customBackdrop = null
                 customBackdropKey = null
-                pushNowPlaying(mediaController?.metadata)
+                pushCustomBackdrop()
             }
             return
         }
@@ -1381,7 +1381,7 @@ class WatchFaceFragment : Fragment() {
         customBackdropKey = key
         if (stored.isBlank()) {
             customBackdrop = null
-            pushNowPlaying(mediaController?.metadata)
+            pushCustomBackdrop()
             return
         }
         val appContext = context.applicationContext
@@ -1393,8 +1393,15 @@ class WatchFaceFragment : Fragment() {
             }
             if (_binding == null || key != customBackdropKey) return@launch
             customBackdrop = decoded
-            pushNowPlaying(mediaController?.metadata)
+            pushCustomBackdrop()
         }
+    }
+
+    /** Shows the picture that was picked or dropped, also over a sample that was being tried on. */
+    private fun pushCustomBackdrop() {
+        sampleOverSong = false
+        pushNowPlaying(mediaController?.metadata)
+        pushPlayback()
     }
 
     /**
