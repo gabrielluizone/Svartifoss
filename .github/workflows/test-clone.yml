@@ -127,7 +127,11 @@ jobs:
             adb shell pm list packages com.svartifoss.snfell >> out/install.txt || true
             adb shell cmd notification allow_listener com.svartifoss.snfell.test/com.svartifoss.snfell.NotificationService || true
             adb shell monkey -p com.svartifoss.snfell.test -c android.intent.category.LAUNCHER 1 >> out/install.txt 2>&1 || true
-            sleep 10
+            sleep 1
+            adb exec-out screencap -p > out/0-intro-1s.png || true
+            sleep 1
+            adb exec-out screencap -p > out/0-intro-2s.png || true
+            sleep 8
             adb exec-out screencap -p > out/1-opened.png || true
             /tmp/tap.sh id welcome_start >> out/steps.txt 2>&1 || true
             sleep 4
