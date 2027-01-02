@@ -14,7 +14,8 @@ import kotlin.math.sin
 
 /**
  * An instant photo lying on a table, with the next song's under it. The photo develops in the first
- * seconds of the song, and the title is written by hand on its margin.
+ * seconds of the song, and the title is written by hand on its margin. With the next song the photo
+ * is pulled away and the one under it is the one on top. No two in a row lie the same way, see [SceneDeal].
  */
 internal object InstantScene : Scene() {
     private const val CARD_Y = 104f
@@ -23,7 +24,8 @@ internal object InstantScene : Scene() {
     private const val PHOTO = 108f
     private const val EDGE = 8f
     private const val SHADOW = 10f
-    private const val TILT = -4f
+
+    /** How the next photo lies where nobody keeps a pile. */
     private const val UNDER_TILT = 9f
 
     /** The paper, which does not follow the cover: the text written on it is always dark. */
@@ -42,38 +44,66 @@ internal object InstantScene : Scene() {
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Instant(song, pen)
 
     private class Instant(song: SceneSong, pen: ScenePen) : Prepared() {
+        /** A message stands on a photo that was never taken. */
+        private val empty = song.title.isBlank()
         private val table = table(song, pen)
         private val blank = card(song, pen, null)
         private val photo = card(song, pen, stillCover(song, pen))
+
+        private val pose = ScenePose()
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
             if (now.ground) pen.picture(table)
             val next = now.next
-            if (next != null && !now.isMessage && now.details) {
+            val deal = now.deal
+            if (next != null && !now.isMessage && now.details && deal?.showsUnder != false) {
                 canvas.save()
-                canvas.rotate(UNDER_TILT, CENTER, CENTER_Y)
+                canvas.rotate(deal?.underTurn ?: UNDER_TILT, CENTER, CENTER_Y)
                 pen.picture(blank, CENTER - WIDE / 2f - SHADOW, CENTER_Y - TALL / 2f - SHADOW, WIDE + 2f * SHADOW, TALL + 2f * SHADOW)
                 pen.picture(next.bitmap, CENTER - PHOTO / 2f, CENTER_Y - TALL / 2f + EDGE, PHOTO, PHOTO)
                 canvas.restore()
             }
-            val sway = if (now.decorated && now.details) sin(now.seconds * .9f) * .7f * now.flow else 0f
+        }
+
+        override fun drawCard(pen: ScenePen, now: SceneMoment) {
+            val canvas = pen.canvas
+            val card = now.card
+            card?.follow(now)
             canvas.save()
-            canvas.rotate(TILT + sway, CENTER, CENTER_Y)
-            pen.picture(if (now.isMessage) blank else photo, CENTER - WIDE / 2f - SHADOW, CENTER_Y - TALL / 2f - SHADOW,
+            lies(SceneLine.Part.TITLE, now, pose)
+            pose.onto(canvas)
+            pen.picture(if (empty) blank else photo, CENTER - WIDE / 2f - SHADOW, CENTER_Y - TALL / 2f - SHADOW,
                     WIDE + 2f * SHADOW, TALL + 2f * SHADOW)
             val left = CENTER - PHOTO / 2f
             val top = CENTER_Y - TALL / 2f + EDGE
-            // A stream has no start to count from, so its photo is there at once.
-            val dark = 1f - if (now.isMessage || now.progress == null) 1f else developed(now.positionMs)
+            // A stream has no start to count from, so its photo is there at once. So is one that was
+            // on top before.
+            val done = empty || card?.returned == true || (card?.live ?: (now.progress == null))
+            val dark = if (done) 0f else (1f - developed(card?.positionMs ?: now.positionMs)) * (card?.shows ?: 1f)
             if (dark > 0f) {
                 canvas.drawRect(left, top, left + PHOTO, top + PHOTO, pen.fill(faded(0xFF26241E.toInt(), dark * .92f)))
                 canvas.drawRect(left, top, left + PHOTO, top + PHOTO, pen.fill(faded(0xFF5A786E.toInt(), dark * .25f)))
             }
-            if (!now.isMessage) pen.pausedMark(CENTER, top + PHOTO / 2f, 15f, shown = 1f - now.flow)
+            if (!empty) pen.pausedMark(CENTER, top + PHOTO / 2f, 15f, shown = 1f - (card?.flow ?: now.flow))
             canvas.restore()
         }
     }
+
+    override val onCard: Set<SceneLine.Part> = setOf(SceneLine.Part.TITLE, SceneLine.Part.ARTIST)
+
+    /** The photo sways on the table while the song plays, and the names on its margin with it. */
+    override fun lies(part: SceneLine.Part, now: SceneMoment, into: ScenePose): Boolean {
+        if (part !in onCard) return false
+        val sway = if (now.decorated && now.details) sin(now.seconds * .9f) * .7f * now.flow else 0f
+        val deal = now.deal
+        val card = now.card
+        return if (deal != null && card != null) deal.lay(card, CENTER, CENTER_Y, sway, into)
+                else into.lie(turnOf(now) + sway, CENTER, CENTER_Y)
+    }
+
+    private fun turnOf(now: SceneMoment): Float =
+            now.deal?.turnOf(now.title, now.artist) ?: SceneDeal.turnOf(now.title, now.artist)
 
     private const val CENTER_Y = CARD_Y
 
@@ -122,10 +152,8 @@ internal object InstantScene : Scene() {
         else -> now.pace(PHOTO)
     }
 
-    override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) {
+    override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) = pen.turned(turnOf(now), CENTER, CENTER_Y) {
         val canvas = pen.canvas
-        canvas.save()
-        canvas.rotate(TILT, CENTER, CENTER_Y)
         canvas.drawRect(CENTER - WIDE / 2f, CENTER_Y - TALL / 2f, CENTER + WIDE / 2f, CENTER_Y + TALL / 2f,
                 pen.stroke(now.ink(.45f), 1f))
         val top = CENTER_Y - TALL / 2f + EDGE
@@ -137,6 +165,5 @@ internal object InstantScene : Scene() {
             pen.line(now.title, CENTER, top + PHOTO + 22f, Lettering(SceneFont(now.titleFamily), 15f), now.ink(.6f),
                     WIDE - 14f, min = 12f)
         }
-        canvas.restore()
     }
 }

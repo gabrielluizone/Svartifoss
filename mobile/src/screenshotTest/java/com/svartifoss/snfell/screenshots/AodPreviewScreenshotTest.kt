@@ -69,7 +69,7 @@ class AodPreviewScreenshotTest {
         val always = "wear_mini_buttons_mode" to "always"
         // The always-on screens of other layouts, which were drawn with nothing below them.
         for (style in listOf("split", "artist", "ribbon", "frame", "carousel", "chrono", "minute_ring",
-                "cassette", "lunar", "side_a", "zine", "cypher", "calcadao", "lamplight")) {
+                "cassette", "lunar", "side_a", "zine", "cypher", "calcadao", "lamplight", "instant")) {
             set("expressive", always, shown, "wear_aod_style" to style)
             shootPreview("aod_preview_buttons_other_$style")
         }

@@ -29,6 +29,20 @@ abstract class Scene {
     open fun block(now: SceneMoment): SceneBlock? = null
 
     /**
+     * Whether the thing that [part] is written on lies askew, and how: then it is filled [into] a
+     * pose, and each app turns and moves the line with it, at every frame. Text beside such a thing,
+     * and not on it, stands straight. A [block] is asked about its title.
+     */
+    open fun lies(part: SceneLine.Part, now: SceneMoment, into: ScenePose): Boolean = false
+
+    /**
+     * The lines that are written on the card of the song, for a scene that deals its songs from a
+     * pile, see [SceneDeal]. Empty for the others, whose songs take each other's place.
+     */
+    open val onCard: Set<SceneLine.Part> get() = emptySet()
+    val deals: Boolean get() = onCard.isNotEmpty()
+
+    /**
      * The always-on version: outlines on black, in [SceneMoment.ink]. It draws its own text, and
      * shows no pictures.
      */
@@ -57,6 +71,12 @@ abstract class Scene {
     /** What was made for one song at one size. */
     abstract class Prepared {
         abstract fun draw(pen: ScenePen, now: SceneMoment)
+
+        /**
+         * The card of this song, [SceneMoment.card], where the scene [deals]. It lies over what [draw]
+         * draws, with its text on it, and more than one is drawn while a song gives way to another.
+         */
+        open fun drawCard(pen: ScenePen, now: SceneMoment) = Unit
 
         /**
          * [Scene.lines] for a scene that puts them where the pictures of this song leave room, or null
@@ -132,6 +152,10 @@ class SceneMoment {
     var next: SceneCover? = null
     var nextTitle = ""
     var previousTitle = ""
+
+    /** The pile the songs are dealt from and the card that is being drawn, where [Scene.deals]. */
+    var deal: SceneDeal? = null
+    var card: SceneDeal.Card? = null
 
     /** The icons of the four touch zones, by [ScreenQuadrant]. One that does nothing has none. */
     val zones = arrayOfNulls<SceneIcon>(ScreenQuadrant.COUNT)

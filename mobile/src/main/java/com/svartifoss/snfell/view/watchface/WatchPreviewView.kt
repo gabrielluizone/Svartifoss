@@ -14353,13 +14353,38 @@ class WatchPreviewView @JvmOverloads constructor(
                 titleInk = resolvedTitleColor(), artistInk = if (artistColorChosen()) artistTextColor() else null,
                 showTitle = now.showTitle, showArtist = now.showArtist, type = sceneTypes(),
                 fontRevision = UserFontStore.revision, coverShape = windowShape(key))
-        scenes.draw(canvas, face.scene, song, geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen, wait = !moves)
+        val left = geometry.cx - geometry.radius
+        val top = geometry.cy - geometry.radius
+        now.deal = scenes.deal
+        now.card = null
+        scenes.draw(canvas, face.scene, song, left, top, screen, wait = !moves,
+                dealt = moves && animated && albumArtFade && animationsEnabled(context),
+                nowMs = previewAnimationTimeMillis())
+        if (scenes.deal.isMoving) wavePreviewActive = true
         // Cut as a whole, its drawing with it, where it has no window.
         drawCoverFrame(canvas, geometry, key)
         textPaint.style = Paint.Style.FILL
         val timeFamily = WatchTypography.trackTimeFontKey(wearTrackTimeFontKey) ?: wearFontKey
-        scenes.linesOf(face.scene).forEach { drawSceneLine(canvas, geometry, dp, it.timedIn(timeFamily), now) }
-        face.scene.block(now)?.let { drawSceneBlock(canvas, geometry, dp, it, now) }
+        val (written, ordinary) = scenes.linesOf(face.scene).partition { it.part in face.scene.onCard }
+        for (card in scenes.deal.cards) {
+            now.card = card
+            scenes.drawCard(canvas, left, top, screen)
+            for (line in written) {
+                val says = card.says(line.part, now)
+                scenes.lying(canvas, face.scene, line.part, left, top, screen) {
+                    drawSceneLine(canvas, geometry, dp, if (says == null) line else line.copy(text = says), now)
+                }
+            }
+        }
+        now.card = null
+        for (line in ordinary) scenes.lying(canvas, face.scene, line.part, left, top, screen) {
+            drawSceneLine(canvas, geometry, dp, line.timedIn(timeFamily), now)
+        }
+        face.scene.block(now)?.let {
+            scenes.lying(canvas, face.scene, SceneLine.Part.TITLE, left, top, screen) {
+                drawSceneBlock(canvas, geometry, dp, it, now)
+            }
+        }
         if (face.scene.drawsOver) {
             scenes.drawOver(canvas, face.scene, geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen)
         }
@@ -14543,6 +14568,7 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun drawSceneAod(canvas: Canvas, geometry: PreviewGeometry, key: String, rowTop: Float) {
         val face = SceneFaces.of(key) ?: return
         val now = sceneMoment(face)
+        now.deal = scenes.deal
         now.flow = 1f
         now.seconds = 0f
         now.decorated = false
