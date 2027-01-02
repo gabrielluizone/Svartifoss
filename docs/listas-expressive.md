@@ -31,7 +31,3 @@ Situação em 1º de janeiro de 2027. A opção fica em Configurações → Comp
 - Linhas que deslizam para a esquerda e mostram a ação do toque longo: remover uma busca, pôr na fila, favoritar um tema.
 - As telas novas de confirmação, como "Continue no celular".
 - O botão da borda também em "Ver músicas", na página do atalho.
-
-## Para conferir: relógio da fila no visual atual
-
-Pelo código, o relógio da fila talvez nunca apareça no visual de sempre: ele só aparece com o cabeçalho no centro da tela, mas no topo da lista quem fica no centro é a primeira música. Não foi confirmado no relógio. Se for verdade, basta mostrar o relógio também quando `!listState.canScrollBackward`, em `QueueScreen.kt`.

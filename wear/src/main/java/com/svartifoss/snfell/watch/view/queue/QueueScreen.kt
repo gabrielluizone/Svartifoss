@@ -819,6 +819,9 @@ fun QueueScreen(
  *  Route style's line needs to find the covers. */
 internal val QUEUE_LIST_SIDE_PADDING = 10.dp
 
+/** Where the curved clock ends, from the top of the screen. It grows with the font. */
+private val QUEUE_CLOCK_FOOT = 18.sp
+
 @Composable
 private fun QueueList(
         items: List<QueueItemUi>?,
@@ -1014,11 +1017,20 @@ private fun QueueList(
             else -> list(26.dp)
         }
 
-        // Fades out as the user scrolls down (centerItemIndex > 0 means the header is no longer
-        // the center item) so it doesn't overlap the list content. derivedStateOf so this scope
-        // only recomposes when the boolean flips, not on every center-item change while scrolling.
-        val clockVisible by remember { derivedStateOf { listState.centerItemIndex == 0 } }
-        CurvedClock(visible = clockVisible, list = listState)
+        // Shown while the heading is below the place where it stands, and with nothing listed yet.
+        // The row at the centre can't say: with the list at its top that is the first track, never
+        // the heading. derivedStateOf: this scope recomposes when the boolean flips and not as the
+        // list moves.
+        val clockFoot = with(LocalDensity.current) { QUEUE_CLOCK_FOOT.toPx() }
+        val headingBelowClock by remember(clockFoot) {
+            derivedStateOf {
+                val info = listState.layoutInfo
+                val heading = info.visibleItemsInfo.firstOrNull()?.takeIf { it.index == 0 }
+                heading != null &&
+                        info.viewportSize.height / 2f + heading.offset - heading.size / 2f >= clockFoot
+            }
+        }
+        CurvedClock(visible = items.isNullOrEmpty() || headingBelowClock, list = listState)
 
         CurvedScrollIndicator(listState)
     }

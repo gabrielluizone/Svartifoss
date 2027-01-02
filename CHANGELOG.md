@@ -170,6 +170,7 @@
 - **Tips no longer cover the song.** The tips and short messages on the watch rest lower, the longest one is shorter, and on Classic and Matejdro the song shrinks a little to make room while one is shown.
 - **Small words in the quick panel are easier to read.** Neon, Terminal, Rail and the album outline wrote their labels in a color that was only strong enough for the icon.
 - **Quiet lines stay readable.** The artist, subtitles and notes in the queue, the menus and the other windows of the watch give up some of their transparency on a theme with a mid-tone ground, where they were close to disappearing.
+- **The queue shows the time again.** The clock at the top of the queue waited for the heading to be in the middle of the screen, which never happens. It now shows whenever the heading leaves it room.
 - **The queue window comes back to the song that plays.** Leaving it and returning with the played tracks shown put the list back at its very first row.
 - **Nothing floats over Settings.** The round play button covered the arrow of some rows, Credits among them. Every screen of the phone app now has the same back arrow.
 
