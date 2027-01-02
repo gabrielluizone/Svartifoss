@@ -112,9 +112,9 @@ def preview_own():
     sh(f"am force-stop {PKG}"); sh(f"pm clear {PKG}"); time.sleep(1); scales(1)
     sh(f"am start -n {PKG}/.view.mainactivity.MainActivity"); time.sleep(25)
     sh(f"am force-stop {PKG}"); time.sleep(1)
-    at = f"/data/data/{PKG}/shared_prefs/{PKG}_preferences.xml"
-    sh(f"""sed -i -e 's|name="app_theme">[a-z]*<|name="app_theme">dark<|' -e '/custom_accent_color"/d' -e 's|</map>|<string name="custom_accent_color">#E8799A</string></map>|' {at}""")
-    print(sh(f"ls -lZ {at}; grep -e app_theme -e custom_accent_color {at}"))
+    at = f"shared_prefs/{PKG}_preferences.xml"
+    sh(f"""run-as {PKG} sed -i -e 's|name="app_theme">[a-z]*<|name="app_theme">dark<|' -e '/custom_accent_color"/d' -e 's|</map>|<string name="custom_accent_color">#E8799A</string></map>|' {at}""")
+    print(sh(f"run-as {PKG} ls -lZ {at}; run-as {PKG} grep -e app_theme -e custom_accent_color {at}"))
     sh(f"am start -n {PKG}/.view.mainactivity.MainActivity"); time.sleep(15)
     scales(20); time.sleep(1)
     rec = subprocess.Popen(["adb", "shell", "screenrecord", "--bit-rate", "16000000", "--time-limit", "64", "/sdcard/p.mp4"])
