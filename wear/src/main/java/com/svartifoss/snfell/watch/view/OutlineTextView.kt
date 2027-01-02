@@ -6,7 +6,6 @@ import android.graphics.Color
 import android.graphics.LinearGradient
 import android.graphics.Paint
 import android.graphics.PorterDuff
-import android.graphics.PorterDuffColorFilter
 import android.graphics.PorterDuffXfermode
 import android.graphics.Shader
 import android.graphics.Typeface
@@ -112,10 +111,8 @@ class OutlineTextView : AppCompatTextView {
 
     private val backdropPaint = Paint(Paint.ANTI_ALIAS_FLAG)
 
-    // Made again only when what they depend on changes: both used to be new objects on every
-    // frame of a scrolling title, which is garbage the watch has to collect mid-animation.
-    private var strokeFilter: PorterDuffColorFilter? = null
-    private var strokeFilterColor = 0
+    // Made again only when what it depends on changes: it used to be a new object on every frame of
+    // a scrolling title, which is garbage the watch has to collect mid-animation.
     private var maskShader: LinearGradient? = null
     private val maskKey = FloatArray(4)
 
@@ -638,7 +635,6 @@ class OutlineTextView : AppCompatTextView {
             canvas.drawRect(line.getLineLeft(0), line.getLineTop(0).toFloat(),
                     line.getLineRight(0), line.getLineBottom(0).toFloat(), backdropPaint)
         }
-        paint.color = currentTextColor
         paint.drawableState = drawableState
         drawTextPasses { line.draw(canvas) }
         canvas.restore()
@@ -672,9 +668,8 @@ class OutlineTextView : AppCompatTextView {
      * already runs from the line's top to its bottom, which is taller than the glyphs and reads as
      * a highlight rather than as a tight outline of the letters.
      */
-    private fun drawTextBackdrop(canvas: Canvas) {
-        if (textBackdropColor == 0) return
-        val textLayout = layout ?: return
+    private fun drawTextBackdrop(canvas: Canvas, textLayout: Layout?) {
+        if (textBackdropColor == 0 || textLayout == null) return
         backdropPaint.color = textBackdropColor
         for (line in 0 until textLayout.lineCount) {
             canvas.drawRect(
@@ -688,53 +683,83 @@ class OutlineTextView : AppCompatTextView {
 
     override fun onDraw(canvas: Canvas) {
         if (marqueeActive && drawMarquee(canvas)) return
-        drawTextBackdrop(canvas)
-        drawTextPasses { super.onDraw(canvas) }
+        val cut = spacedCut()
+        drawTextBackdrop(canvas, cut ?: layout)
+        val lines = cut ?: layout.takeIf { !displayTextOutline && strokeOutlineWidthFraction > 0f }
+        if (lines == null) {
+            paint.style = if (displayTextOutline) Paint.Style.STROKE else Paint.Style.FILL
+            if (displayTextOutline) paint.strokeWidth = outlineWidth
+            super.onDraw(canvas)
+            return
+        }
+        // Where TextView puts its own.
+        canvas.save()
+        canvas.translate(totalPaddingLeft.toFloat(), totalPaddingTop.toFloat())
+        paint.drawableState = drawableState
+        drawTextPasses { lines.draw(canvas) }
+        canvas.restore()
+    }
+
+    private var cutLines: StaticLayout? = null
+    private var cutLinesKey: List<Any?>? = null
+
+    /**
+     * The text as this view cuts it, laid out again, or null while the view's own layout will do.
+     *
+     * With letters that are spaced, the system counts the spacing of the ones that an ellipsis
+     * stands for into the width of the line. A centred line then starts far to the left, outside
+     * of the view, and only its end was seen.
+     */
+    private fun spacedCut(): Layout? {
+        if (letterSpacing == 0f) return null
+        val own = layout ?: return null
+        val last = own.lineCount - 1
+        if (last < 0 || own.getEllipsisCount(last) == 0) return null
+        val end = (own.getLineStart(last) + own.getEllipsisStart(last)).coerceIn(0, text.length)
+        val shown = text.substring(0, end).trimEnd() + "\u2026"
+        val key = listOf(shown, own.width, own.alignment, paint.textSize, paint.typeface, letterSpacing)
+        cutLines?.let { if (key == cutLinesKey) return it }
+        return StaticLayout.Builder.obtain(shown, 0, shown.length, paint, own.width)
+                .setAlignment(own.alignment)
+                .setIncludePad(includeFontPadding)
+                .setLineSpacing(lineSpacingExtra, lineSpacingMultiplier)
+                .setBreakStrategy(breakStrategy)
+                .setHyphenationFrequency(hyphenationFrequency)
+                .setTextDirection(
+                        if (own.getParagraphDirection(0) == Layout.DIR_RIGHT_TO_LEFT) TextDirectionHeuristics.RTL
+                        else TextDirectionHeuristics.LTR)
+                .setMaxLines(last + 1)
+                .build().also {
+                    cutLines = it
+                    cutLinesKey = key
+                }
     }
 
     /**
      * Runs [draw] once per pass the text needs: a stroke alone for [displayTextOutline], a stroke
      * under a fill when [strokeOutlineWidthFraction] is set, otherwise just the fill. Shared by the
-     * static text (TextView's own draw) and the scrolling line, so a marquee keeps its outline.
+     * lines at rest and the scrolling one, so a marquee keeps its outline.
+     *
+     * [draw] draws a layout, not the view: TextView puts the text colour back on its paint at the
+     * top of every onDraw, and with a colour filter in its place the outline of every line after the
+     * first came out in the colour of the letters.
      */
     private inline fun drawTextPasses(draw: () -> Unit) {
-        if (displayTextOutline) {
+        val strokeWidth = when {
+            displayTextOutline -> outlineWidth
+            strokeOutlineWidthFraction > 0f ->
+                (textSize * strokeOutlineWidthFraction).coerceAtLeast(strokeOutlineMinWidthPx)
+            else -> 0f
+        }
+        if (strokeWidth > 0f) {
             paint.style = Paint.Style.STROKE
-            paint.strokeWidth = outlineWidth
+            paint.strokeWidth = strokeWidth
+            paint.strokeJoin = Paint.Join.ROUND
+            paint.color = if (displayTextOutline) currentTextColor else strokeOutlineColor
             draw()
-            return
         }
-
         paint.style = Paint.Style.FILL
-        val strokeWidth = if (strokeOutlineWidthFraction > 0f) {
-            (textSize * strokeOutlineWidthFraction).coerceAtLeast(strokeOutlineMinWidthPx)
-        } else {
-            0f
-        }
-        if (strokeWidth <= 0f) {
-            draw()
-            return
-        }
-
-        // Two passes, because no text API strokes and fills in one. The stroke's colour cannot be
-        // set through `paint.color`: TextView re-applies the current text colour to its own paint
-        // at the top of every onDraw, so the assignment would be overwritten before anything is
-        // drawn. A SRC_IN colour filter is applied *after* that and wins, without touching the
-        // text colour itself - which would invalidate() and re-enter this method.
-        paint.style = Paint.Style.STROKE
-        paint.strokeWidth = strokeWidth
-        paint.strokeJoin = Paint.Join.ROUND
-        val previousFilter = paint.colorFilter
-        val filter = strokeFilter?.takeIf { strokeFilterColor == strokeOutlineColor }
-                ?: PorterDuffColorFilter(strokeOutlineColor, PorterDuff.Mode.SRC_IN).also {
-                    strokeFilter = it
-                    strokeFilterColor = strokeOutlineColor
-                }
-        paint.colorFilter = filter
-        draw()
-
-        paint.colorFilter = previousFilter
-        paint.style = Paint.Style.FILL
-        draw()
+        paint.color = currentTextColor
+        if (!displayTextOutline) draw()
     }
 }

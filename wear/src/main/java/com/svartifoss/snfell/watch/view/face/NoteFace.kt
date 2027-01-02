@@ -287,6 +287,10 @@ private fun NoteLine(state: NowPlayingFaceState, screen: Dp, modifier: Modifier 
             state = state,
             fontSize = titleSpec.scaled(16f).sp,
             color = titleColor,
+            // Each part has its own. Compose only centres a cut line of spaced letters where the
+            // whole text has one as well.
+            letterSpacing = if (state.titleTypography.trackingEm != 0f) state.titleLetterSpacing
+                    else state.artistLetterSpacing,
             textAlign = TextAlign.Center,
             maxLines = FaceGeometry.Note.linesAt(titleSpec.scale),
             modifier = modifier

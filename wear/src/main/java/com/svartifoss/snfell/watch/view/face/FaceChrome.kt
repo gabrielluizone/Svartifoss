@@ -73,6 +73,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.asAndroidBitmap
 import androidx.compose.ui.graphics.asImageBitmap
+import androidx.compose.ui.graphics.isSpecified
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Shadow
@@ -1848,8 +1849,15 @@ internal fun AdaptiveTitleText(
             CompositionLocalProvider(
                     LocalTextStyle provides LocalTextStyle.current.copy(
                             drawStyle = Stroke(width = strokeWidth))) {
+                // The colours of a sentence in two would be drawn in the place of the outline's.
+                val bare = remember(text) {
+                    if (text.spanStyles.none { it.item.color.isSpecified }) text
+                    else AnnotatedString(text.text, text.spanStyles.map {
+                        it.copy(item = it.item.copy(color = Color.Unspecified))
+                    })
+                }
                 AdaptiveTitleText(
-                        text, mode, state, fontSize, outline.color, Modifier, fontWeight,
+                        bare, mode, state, fontSize, outline.color, Modifier, fontWeight,
                         fontStyle, fontFamily, letterSpacing, lineHeight, textAlign, minFontSize,
                         typography, maxLines, shadow = shadow, outline = null, backdrop = null,
                         onLineCount = null)
