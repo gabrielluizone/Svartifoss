@@ -1,0 +1,150 @@
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/AppearanceOptionCatalog.kt:15:13 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/AppearanceOptionCatalog.kt:16:13 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/BackgroundEditorPreference.kt:59:68 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/ColorEditorPreference.kt:65:68 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/EditorSettingRow.kt:212:18 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/MiniButtonEditorModel.kt:23:36 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/MiniButtonEditorModel.kt:65:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/MiniButtonEditorModel.kt:72:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/PanelEditorPreference.kt:65:68 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/PanelOptionCatalog.kt:22:13 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/PanelOptionCatalog.kt:23:13 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/PlayerEditorModel.kt:34:32 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/PlayerEditorModel.kt:134:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/QuickPanelEditorActivity.kt:125:35 'fun <T : Parcelable!> getParcelableExtra(p0: String!): T?' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/QuickPanelEditorActivity.kt:139:45 'static field VIBRATOR_SERVICE: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/QuickPanelEditorActivity.kt:347:50 'static field HAPTIC_FEEDBACK_ENABLED: String' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/TaggedEditorPreference.kt:61:68 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/TypographyEditorPreference.kt:61:68 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/VisualChoiceDialog.kt:383:30 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/WatchFacePrefsFragmentHome.kt:288:18 'var isChecked: Boolean' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/home/WatchHomeModel.kt:18:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/home/WatchHomeModel.kt:19:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/look/LookChangeSheet.kt:29:13 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/look/LookChangeSheet.kt:31:13 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/look/LookChangeSheet.kt:32:13 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/look/LookChangeSheet.kt:33:13 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/theme/CommunityGalleryView.kt:29:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/theme/CommunityGalleryView.kt:31:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/theme/CommunityGalleryView.kt:32:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/theme/CommunityGalleryView.kt:33:9 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/theme/ThemeCompareDialog.kt:82:32 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/theme/WatchThemesActivity.kt:513:19 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/view/watchface/theme/WatchThemesActivity.kt:604:19 'fun announceForAccessibility(p0: CharSequence!): Unit' is deprecated. Deprecated in Java.
+w: file:///home/runner/work/Svartifoss/Svartifoss/mobile/src/main/java/com/svartifoss/snfell/whatsnew/WhatsNewPrompt.kt:57:25 This annotation is currently applied to the value parameter only, but in the future it will also be applied to field.
+- To opt in to applying to both value parameter and field, add '-Xannotation-default-target=param-property' to your compiler arguments.
+- To keep applying to the value parameter only, use the '@param:' annotation target.
+
+See https://youtrack.jetbrains.com/issue/KT-73255 for more details.
+
+> Task :mobile:compileGithubReleaseJavaWithJavac
+> Task :mobile:mergeGithubReleaseGeneratedProguardFiles
+> Task :mobile:processGithubReleaseJavaRes
+> Task :mobile:expandGithubReleaseArtProfileWildcards
+> Task :mobile:mergeGithubReleaseJavaResource
+> Task :mobile:generateGithubReleaseLintVitalReportModel
+> Task :mobile:minifyGithubReleaseWithR8
+> Task :mobile:lintVitalAnalyzeGithubRelease
+> Task :mobile:lintVitalReportGithubRelease
+> Task :mobile:lintVitalGithubRelease
+> Task :mobile:uploadCrashlyticsMappingFileGithubRelease
+> Task :mobile:convertShrunkResourcesToBinaryGithubRelease
+> Task :mobile:l8DexDesugarLibGithubRelease
+> Task :mobile:compileGithubReleaseArtProfile
+> Task :mobile:optimizeGithubReleaseResources
+> Task :mobile:packageGithubRelease
+> Task :mobile:createGithubReleaseApkListingFileRedirect
+> Task :mobile:assembleGithubRelease
+gradle/actions: Writing build results to /home/runner/work/_temp/.gradle-actions/build-results/__run-1798881448727.json
+
+[Incubating] Problems report is available at: file:///home/runner/work/Svartifoss/Svartifoss/build/reports/problems/problems-report.html
+
+Deprecated Gradle features were used in this build, making it incompatible with Gradle 10.
+
+You can use '--warning-mode all' to show the individual deprecation warnings and determine if they come from your own scripts or plugins.
+
+For more on this, please refer to https://docs.gradle.org/9.2.1/userguide/command_line_interface.html#sec:command_line_warnings in the Gradle documentation.
+
+BUILD SUCCESSFUL in 6m 23s
+141 actionable tasks: 141 executed
+Consider enabling configuration cache to speed up this build: https://docs.gradle.org/9.2.1/userguide/configuration_cache_enabling.html

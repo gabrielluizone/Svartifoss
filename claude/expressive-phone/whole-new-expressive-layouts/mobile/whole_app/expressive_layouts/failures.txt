@@ -1,0 +1,18 @@
+activity_main: java.lang.IllegalArgumentException: DrawerLayout must be measured with MeasureSpec.EXACTLY.
+    androidx.drawerlayout.widget.DrawerLayout.onMeasure(DrawerLayout.java:1090)
+    android.view.View.measure(View.java:26358)
+    android.view.ViewGroup.measureChildWithMargins(ViewGroup.java:6981)
+    android.widget.LinearLayout.measureChildBeforeLayout(LinearLayout.java:1552)
+    android.widget.LinearLayout.measureVertical(LinearLayout.java:842)
+    android.widget.LinearLayout.onMeasure(LinearLayout.java:721)
+    android.view.View.measure(View.java:26358)
+    android.widget.ScrollView.measureChildWithMargins(ScrollView.java:1442)
+dialog_theme_compare: java.lang.IllegalArgumentException: The file name should not end with _compare because it is reserved for Roborazzi
+    com.github.takahirom.roborazzi.ProcessOutputImageAndReport_commonKt.validateGoldenFileNameOrThrow(processOutputImageAndReport.common.kt:55)
+    com.github.takahirom.roborazzi.ProcessOutputImageAndReportKt.processOutputImageAndReport(processOutputImageAndReport.kt:28)
+    com.github.takahirom.roborazzi.RoborazziKt.processOutputImageAndReportWithDefaults(Roborazzi.kt:800)
+    com.github.takahirom.roborazzi.RoborazziKt.captureRoboImage$lambda$0(Roborazzi.kt:61)
+    com.github.takahirom.roborazzi.ImageCaptureViewAction.perform$lambda$1(Roborazzi.kt:732)
+    com.github.takahirom.roborazzi.RoborazziKt.capture(Roborazzi.kt:774)
+    com.github.takahirom.roborazzi.ImageCaptureViewAction.perform(Roborazzi.kt:725)
+    androidx.test.espresso.ViewInteraction$SingleExecutionViewAction.perform(ViewInteraction.java:2)

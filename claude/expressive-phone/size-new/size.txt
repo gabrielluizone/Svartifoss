@@ -1,0 +1,2 @@
+75461765 mobile/build/outputs/apk/github/release/mobile-github-release.apk
+dex 9659900 arsc 10931896 res 53781955
