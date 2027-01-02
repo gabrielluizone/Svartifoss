@@ -36,6 +36,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.common.AdaptiveTextContrast
+import com.svartifoss.snfell.common.CoverInk
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.LyricLine
 import com.svartifoss.snfell.common.LyricsParser
@@ -292,7 +293,8 @@ private fun androidx.compose.foundation.layout.BoxWithConstraintsScope.VerseBand
 
 @Composable
 private fun NeighbourLine(line: LyricLine?, fontFamily: FontFamily, modifier: Modifier = Modifier) {
-    val color = Color.White.copy(alpha = NEIGHBOUR_ALPHA)
+    val place = rememberCoverLine()
+    val color = place.ink(Color.White.copy(alpha = NEIGHBOUR_ALPHA), CoverInk.Size.FAINT)
     Text(
             text = rememberLyricText(line?.let { it.text.ifBlank { INSTRUMENTAL_MARKER } } ?: ""),
             color = color,
@@ -307,7 +309,7 @@ private fun NeighbourLine(line: LyricLine?, fontFamily: FontFamily, modifier: Mo
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
             textAlign = TextAlign.Center,
-            modifier = modifier.fillMaxWidth())
+            modifier = modifier.fillMaxWidth().then(place.modifier))
 }
 
 /**
@@ -333,8 +335,10 @@ private fun CurrentLine(
         positionMs: Long,
         lineEndMs: Long,
 ) {
+    val place = rememberCoverLine()
+    val quiet = place.ink(Color.White.copy(alpha = NEIGHBOUR_ALPHA), CoverInk.Size.FAINT)
     val color by animateColorAsState(
-            targetValue = if (line == null) Color.White.copy(alpha = NEIGHBOUR_ALPHA) else accent,
+            targetValue = if (line == null) quiet else place.ink(accent, CoverInk.Size.LARGE),
             animationSpec = tween(260),
             label = "verseCurrentColor")
 
@@ -348,11 +352,11 @@ private fun CurrentLine(
                     positionMs = positionMs,
                     lineEndMs = lineEndMs,
                     sungColor = color,
-                    upcomingColor = Color.White.copy(alpha = NEIGHBOUR_ALPHA),
+                    upcomingColor = quiet,
                     fontFamily = fontFamily,
                     fontSize = FaceGeometry.Verse.CURRENT_SP.sp,
                     maxLines = FaceGeometry.Verse.CURRENT_MAX_LINES,
-                    modifier = Modifier.fillMaxWidth())
+                    modifier = Modifier.fillMaxWidth().then(place.modifier))
         } else {
             Text(
                     text = rememberLyricText(
@@ -373,7 +377,7 @@ private fun CurrentLine(
                     maxLines = FaceGeometry.Verse.CURRENT_MAX_LINES,
                     overflow = TextOverflow.Ellipsis,
                     textAlign = TextAlign.Center,
-                    modifier = Modifier.fillMaxWidth())
+                    modifier = Modifier.fillMaxWidth().then(place.modifier))
         }
 
         // It is a progress indicator, so it answers to the progress preferences like any other:
@@ -385,14 +389,18 @@ private fun CurrentLine(
             val fraction = rememberLineProgress(rawFraction, label = "verseLineProgress")
             Box(Modifier.height(screen * FaceGeometry.Verse.HAIRLINE_GAP_FRACTION))
 
+            val hairline = rememberCoverLine()
             Box(
                     modifier = Modifier
                             .fillMaxWidth(FaceGeometry.Verse.HAIRLINE_WIDTH_FRACTION)
                             .height(1.dp)
+                            .then(hairline.modifier)
                             .drawBehind {
-                                drawRect(color = progressColor.copy(alpha = 0.16f))
+                                drawRect(color = hairline.ink(
+                                        progressColor.copy(alpha = 0.16f), CoverInk.Size.FAINT))
                                 drawRect(
-                                        color = progressColor.copy(alpha = 0.85f),
+                                        color = hairline.ink(
+                                                progressColor.copy(alpha = 0.85f), CoverInk.Size.LARGE),
                                         topLeft = Offset.Zero,
                                         size = Size(size.width * fraction.value, size.height))
                             })

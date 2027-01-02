@@ -34,6 +34,7 @@ import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.CoverInk
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.RoundScreenText
 import com.svartifoss.snfell.common.FaceGeometry
@@ -243,13 +244,14 @@ private fun MetadataTable(state: NowPlayingFaceState) {
             (state.durationMs > 0L || state.positionMs > 0L)
 
     if (rows.isEmpty() && !showsPosition) {
+        val line = rememberCoverLine()
         Text(
                 text = stringResource(R.string.metadata_none),
-                color = Color.White.copy(alpha = LABEL_ALPHA),
+                color = line.ink(Color.White.copy(alpha = LABEL_ALPHA), CoverInk.Size.SMALL),
                 fontFamily = state.artistFont,
                 fontSize = 11.sp,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth())
+                modifier = Modifier.fillMaxWidth().then(line.modifier))
         return
     }
 
@@ -300,29 +302,30 @@ private fun LivePositionRow(state: NowPlayingFaceState) {
 private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState, isTime: Boolean = false) {
     // A wrapped value needs a smaller face to be worth wrapping to: at 11sp two lines hold barely
     // more than one, and the whole point of spending a second row is fitting more of the string.
+    val line = rememberCoverLine()
     val valueSize = (if (entry.lines > 1) FaceGeometry.Metadata.WRAPPED_VALUE_SP else FaceGeometry.Metadata.VALUE_SP).sp
 
     if (entry.wide) {
         Text(
                 text = entry.value,
-                color = Color.White.copy(alpha = VALUE_ALPHA),
+                color = line.ink(Color.White.copy(alpha = VALUE_ALPHA), CoverInk.Size.SMALL),
                 fontFamily = state.artistFont,
                 fontSize = valueSize,
                 lineHeight = valueSize * FaceGeometry.Metadata.VALUE_LINE_HEIGHT,
                 maxLines = entry.lines,
                 overflow = TextOverflow.Ellipsis,
                 textAlign = TextAlign.Center,
-                modifier = Modifier.fillMaxWidth().padding(vertical = FaceGeometry.Metadata.ROW_PADDING_DP.dp))
+                modifier = Modifier.fillMaxWidth().padding(vertical = FaceGeometry.Metadata.ROW_PADDING_DP.dp).then(line.modifier))
         return
     }
 
     Row(
-            modifier = Modifier.fillMaxWidth().padding(vertical = FaceGeometry.Metadata.ROW_PADDING_DP.dp),
+            modifier = Modifier.fillMaxWidth().padding(vertical = FaceGeometry.Metadata.ROW_PADDING_DP.dp).then(line.modifier),
             verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
                 text = entry.label,
-                color = Color.White.copy(alpha = LABEL_ALPHA),
+                color = line.ink(Color.White.copy(alpha = LABEL_ALPHA), CoverInk.Size.SMALL),
                 fontFamily = state.artistFont,
                 fontSize = FaceGeometry.Metadata.LABEL_SP.sp,
                 letterSpacing = FaceGeometry.Metadata.LABEL_TRACKING_EM.em,
@@ -333,7 +336,7 @@ private fun MetadataRow(entry: MetadataEntry, state: NowPlayingFaceState, isTime
         Box(Modifier.width(FaceGeometry.Metadata.LABEL_GAP_DP.dp))
         Text(
                 text = entry.value,
-                color = Color.White.copy(alpha = VALUE_ALPHA),
+                color = line.ink(Color.White.copy(alpha = VALUE_ALPHA), CoverInk.Size.SMALL),
                 fontFamily = state.trackTimeFont?.takeIf { isTime } ?: state.artistFont,
                 fontWeight = state.trackTimeFontWeight?.takeIf { isTime },
                 fontStyle = state.trackTimeFontStyle?.takeIf { isTime },

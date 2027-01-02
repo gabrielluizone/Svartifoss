@@ -153,10 +153,10 @@ import com.svartifoss.snfell.common.SHADING_MAX_MULTIPLIER
 import com.svartifoss.snfell.common.SHADING_MAX_PERCENT
 import com.svartifoss.snfell.common.SampledBitmaps
 import com.svartifoss.snfell.common.ScreenQuadrant
+import com.svartifoss.snfell.common.RowGround
 import com.svartifoss.snfell.common.TextBackdropSpec
 import com.svartifoss.snfell.common.TextArea
 import com.svartifoss.snfell.common.TextAreas
-import com.svartifoss.snfell.common.TextGround
 import com.svartifoss.snfell.common.TextOutlineSpec
 import com.svartifoss.snfell.common.TextOutlineStyle
 import com.svartifoss.snfell.common.TextShadowSpec
@@ -164,6 +164,7 @@ import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.SeekMarkerVisibility
 import com.svartifoss.snfell.common.SeekPanelPlaces
 import com.svartifoss.snfell.common.VolumePanelPlaces
+import com.svartifoss.snfell.common.CoverInk
 import com.svartifoss.snfell.common.GroundPicture
 import com.svartifoss.snfell.common.GroundVeil
 import com.svartifoss.snfell.common.RowSurface
@@ -334,6 +335,7 @@ import com.svartifoss.snfell.watch.view.face.AmbientControl
 import com.svartifoss.snfell.watch.view.face.AmbientControls
 import com.svartifoss.snfell.watch.view.face.AmbientPlace
 import com.svartifoss.snfell.watch.view.face.LocalAmbientControls
+import com.svartifoss.snfell.watch.view.face.LocalCoverGround
 import com.svartifoss.snfell.watch.view.face.NowPlayingFaceState
 import com.svartifoss.snfell.watch.view.face.TRACK_TEXT_SLIDE_IN_MS
 import com.svartifoss.snfell.watch.view.face.TRACK_TEXT_SLIDE_IN_RATIO
@@ -1291,7 +1293,8 @@ class MainActivity : WearCompanionWatchActivity(),
                     else state.withSystemFontScale(density.fontScale)
             CompositionLocalProvider(
                     LocalDensity provides Density(density.density, fontScale = 1f),
-                    LocalAmbientControls provides ambientControls) {
+                    LocalAmbientControls provides ambientControls,
+                    LocalCoverGround provides state.coverGround.takeUnless { state.ambient }) {
                 // One ComposeView hosts every Compose face; composeFaceKind picks which one renders
                 // (the interactive screenFace normally, or the AOD style's face while ambient - see
                 // applyScreenFaceNow/applyAmbientPresentation).
@@ -2765,9 +2768,14 @@ class MainActivity : WearCompanionWatchActivity(),
         // A face that paints its own ground under the line (Split's panel) is not measured on the
         // shared backdrop: the cover that band reads is hidden behind the panel there.
         if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) return base
-        val band = artistBand() ?: return base
-        return if (screenFace in composeFaces) AdaptiveTextContrast.adapt(base, band, Legibility.TEXT)
-        else AdaptiveTextContrast.overCover(base, band)
+        return when (screenFace) {
+            !in composeFaces ->
+                CoverInk.of(base, playerGround().band(classicArea(binding.textArtist)), CoverInk.Size.SMALL)
+            // The line settles its own colour, where it lies.
+            in CoverInk.LAYOUTS -> base
+            else -> sampleBackdropBand(TextAreas.ARTIST)
+                    ?.let { AdaptiveTextContrast.adapt(base, it, Legibility.TEXT) } ?: base
+        }
     }
 
     /**
@@ -2782,9 +2790,13 @@ class MainActivity : WearCompanionWatchActivity(),
         val lifted = WatchTheme.accentForText(base)
         if (!titleAdaptiveContrast) return lifted
         if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) return lifted
-        // Large text: WCAG asks 3:1 of a title set this size, where the artist line needs 4.5:1.
-        val band = titleBand() ?: return lifted
-        return AdaptiveTextContrast.adapt(lifted, band, Legibility.GLYPH)
+        return when (screenFace) {
+            !in composeFaces -> CoverInk.of(lifted, playerGround().band(classicArea(binding.textTitle)))
+            in CoverInk.LAYOUTS -> lifted
+            // Large text: WCAG asks 3:1 of a title set this size, where the artist needs 4.5:1.
+            else -> sampleBackdropBand(TextAreas.TITLE)
+                    ?.let { AdaptiveTextContrast.adapt(lifted, it, Legibility.GLYPH) } ?: lifted
+        }
     }
 
     private fun applyAccentColor(
@@ -3826,7 +3838,7 @@ class MainActivity : WearCompanionWatchActivity(),
         for ((zone, hint) in quadrantHintViews()) {
             val icon = faceState.value.zoneIcons.getOrNull(zone)?.takeIf { it.tinted }
             val designed = if (screenFace in composeFaces) Color.WHITE
-            else AdaptiveTextContrast.designedIcon(sampleBackdropBand(TextAreas.zone(zone)))
+            else CoverInk.of(Color.WHITE, playerGround().band(TextAreas.zone(zone)))
             if (icon != null && (icon.ink != null || designed != Color.WHITE)) {
                 hint.setColorFilter(icon.ink.over(designed))
             } else {
@@ -5389,7 +5401,7 @@ class MainActivity : WearCompanionWatchActivity(),
         // same buttons inside its own composition with Compose, and the phone previews them with
         // Canvas. Three surfaces answering "what does screen_buttons_bg_style look like?" from
         // three copies of one `when` is what let the preview and the wrist disagree.
-        val surface = MiniButtonSurfaces.resolve(screenButtonsBgStyle, miniButtonPalette())
+        val surface = MiniButtonSurfaces.resolve(screenButtonsBgStyle, miniButtonPalette()).on(miniButtonGround)
         val form = miniButtonForm(button, heightPx / density)
         val glass = surface.glass
         button.background = when {
@@ -6214,10 +6226,19 @@ class MainActivity : WearCompanionWatchActivity(),
         if (!overlayActive) binding.seekBar.ground = playerRingGround()
         applyClassicInk()
         if (inAmbient) return
-        val ground = textGround()
-        updateFaceState { it.copy(textGround = ground) }
-        val underButtons = if (screenFace in composeFaces && screenFace !in TextAreas.WITH_ROW) null
-        else sampleBackdropBand(TextAreas.MINI_BUTTONS)
+        val ground = playerGround()
+        updateFaceState {
+            it.copy(
+                    coverGround = if (screenFace in CoverInk.LAYOUTS) CoverInk.groundOf(screenFace, ground) else null,
+                    rowGround = if (screenFace in CoverInk.WITH_ROW) RowGround(ground.band(TextAreas.CONTROLS))
+                    else RowGround(),
+                    // A plate or an outline of the user's choice is what the line reads on instead.
+                    titleHeld = titleBackdropSpec.isNone && titleOutlineSpec.isNone &&
+                            (titleAdaptiveContrast || titleAccentColor == 0),
+                    artistHeld = artistBackdropSpec.isNone && artistAdaptiveContrast)
+        }
+        val underButtons = if (screenFace !in CoverInk.WITH_BUTTONS) null else ground.band(
+                TextAreas.miniButtons(MiniButtonPlacement.fromPreference(screenButtonsCurveStyle)))
         if (underButtons != miniButtonGround) {
             miniButtonGround = underButtons
             styleScreenButtons()
@@ -6241,8 +6262,9 @@ class MainActivity : WearCompanionWatchActivity(),
     private fun applyClassicInk() {
         if (inAmbient || screenFace in composeFaces) return
         val onCover = titleBackdropSpec.isNone && titleOutlineSpec.isNone
+        val ground = playerGround()
         fun inkOf(line: TextView): Int = if (!onCover) Color.WHITE
-        else AdaptiveTextContrast.designedWhite(sampleBackdropBand(classicArea(line)))
+        else CoverInk.of(Color.WHITE, ground.band(classicArea(line)))
         classicInk = inkOf(binding.textTitle)
         classicTimeInk = inkOf(binding.textPlaybackTime)
         classicStatusInk = inkOf(binding.textArtist)
@@ -6278,18 +6300,35 @@ class MainActivity : WearCompanionWatchActivity(),
         applyClassicInk()
     }
 
+    /** What the player lies on, read small: [composedBackdrop], or what hides the cover. */
+    private fun playerGround(): GroundPicture {
+        val small = composedBackdrop()
+        val fill = if (playerBackgroundStyle.hidesArtwork) hiddenGroundColor() else null
+        playerGround?.takeIf { playerGroundKey == composedBackdropKey && playerGroundFill == fill }?.let { return it }
+        val pixels = IntArray(small.width * small.height)
+        if (fill != null) pixels.fill(fill)
+        else small.getPixels(pixels, 0, small.width, 0, 0, small.width, small.height)
+        playerGroundKey = composedBackdropKey
+        playerGroundFill = fill
+        return GroundPicture(small.width, small.height, pixels).also { playerGround = it }
+    }
+
+    private var playerGround: GroundPicture? = null
+    private var playerGroundKey: Any? = null
+    private var playerGroundFill: Int? = null
+
+    /** What is painted where the background style shows no cover. */
+    private fun hiddenGroundColor(): Int = playerBackgroundStyle.flatAlbumFill?.let(::flatAlbumFillColor)
+            ?: Color.BLACK
+
     /**
      * What the player's own ring lies on where all of that is light: a pale cover that nothing
      * darkens, on which a ring in the cover's colours is pale too. Null anywhere else, and the ring
      * is drawn as its style has it.
      */
-    private fun playerRingGround(): GroundPicture? {
-        if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) return null
-        val small = composedBackdrop()
-        val pixels = IntArray(small.width * small.height)
-        small.getPixels(pixels, 0, small.width, 0, 0, small.width, small.height)
-        return GroundPicture(small.width, small.height, pixels).takeIf { it.ringInk != null }
-    }
+    private fun playerRingGround(): GroundPicture? =
+            if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) null
+            else playerGround().takeIf { it.ringInk != null }
 
     private val glassBackdrop by lazy(LazyThreadSafetyMode.NONE) {
         GlassBackdrop(lifecycleScope, onReady = ::publishGlass)
@@ -7315,34 +7354,10 @@ class MainActivity : WearCompanionWatchActivity(),
         return Rect(left, top, left + side, top + side)
     }
 
-    /**
-     * What is behind the artist line, for [MiscPreferences.WEAR_ARTIST_ADAPTIVE_CONTRAST]: read off
-     * the composed backdrop, so the shading under the line is part of the answer.
-     */
-    private fun artistBand(): BackdropBand? = sampleBackdropBand(
-            if (screenFace in composeFaces) TextAreas.artist(screenFace, textBlockPosition)
-            else classicArea(binding.textArtist))
-
-    /** What is behind the title. */
-    private fun titleBand(): BackdropBand? = sampleBackdropBand(
-            if (screenFace in composeFaces) TextAreas.title(screenFace, textBlockPosition)
-            else classicArea(binding.textTitle))
-
     private fun sampleBackdropBand(area: TextArea): BackdropBand? =
             sampleBackdropBand(area.left, area.right, area.top, area.bottom)
 
-    /** See [TextGround]. A plate or an outline of the user's choice is what its text reads on. */
-    private fun textGround(): TextGround? {
-        if (screenFace !in TextAreas.WITH_GROUND) return null
-        val row = screenFace in TextAreas.WITH_ROW
-        return TextGround(
-                title = if (titleBackdropSpec.isNone && titleOutlineSpec.isNone) titleBand() else null,
-                artist = if (artistAdaptiveContrast && artistBackdropSpec.isNone) artistBand() else null,
-                time = if (row) sampleBackdropBand(TextAreas.TIME) else null,
-                controls = if (row) sampleBackdropBand(TextAreas.CONTROLS) else null)
-    }
-
-    /** What the mini buttons of Expressive, Material and the View faces lie on, null on the others. */
+    /** What the mini buttons lie on, null on a layout that has something of its own under them. */
     private var miniButtonGround: BackdropBand? = null
 
     /**
