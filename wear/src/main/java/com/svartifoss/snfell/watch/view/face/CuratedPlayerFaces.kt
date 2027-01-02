@@ -1166,13 +1166,8 @@ private fun BoxScope.MaterialComposition(
                         size = arcSize,
                         style = Stroke(width = stroke)
                 )
-<<<<<<< HEAD
                 if (state.showInternalProgress) drawArc(
-                        color = Color(if (sheet == null) ground.ring(state.progressColor) else colors.ring),
-=======
-                drawArc(
                         color = if (sheet == null) state.ringColor() else Color(colors.ring),
->>>>>>> origin/master
                         startAngle = -90f,
                         sweepAngle = progress() * 360f,
                         useCenter = false,

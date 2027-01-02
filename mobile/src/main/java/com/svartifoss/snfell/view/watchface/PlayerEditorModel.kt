@@ -224,13 +224,14 @@ internal object PlayerEditorModel {
      * Classic and the icon-transport curated faces (Poster/Studio/Material) draw a persistent play/pause or transport row through it, Chat draws the
      * mark in its voice message through it, and Expressive always shows its cookie glyph at full
      * opacity (see its own `screenTheme` read - the one exception is that "Hidden" alone still
-     * zeroes it there). Every other face (Immersive, Carousel, Split, Note, Verse, Metadata,
-     * Artist, Frame, Ribbon) has no icon of its own that reads it, so the picker changed nothing for
-     * them - a picker that changes nothing reads as broken rather than as inapplicable, the same
-     * rule Carousel's card shape and Split's panel already follow.
+     * zeroes it there). Note and Metadata come with the mini buttons row, whose icons read it too.
+     * Every other face (Immersive, Carousel, Split, Verse, Artist, Frame, Ribbon) comes with no
+     * icon that reads it, so the picker changed nothing for them - a picker that changes nothing
+     * reads as broken rather than as inapplicable, the same rule Carousel's card shape and Split's
+     * panel already follow.
      */
     val CONTROL_STYLE_FACES: Set<String> = setOf(
-            "classic", "expressive", "poster", "studio",
+            "classic", "expressive", "poster", "studio", "note", "metadata",
             // Matejdro is the second View face and draws Classic's four quadrant hints through the
             // very same `applyScreenThemeNow` branch, so the picker restyles it identically.
             "material", "matejdro", "chat") + TransportRow.faces + SceneFaces.WITH_BUTTONS
