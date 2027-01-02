@@ -97,17 +97,18 @@ internal object CypherScene : Scene() {
             if (now.isMessage || !now.showHeard) return
             val start = CENTER - LINE
             val end = lerp(start, CENTER + LINE, heard)
+            val paint = now.open(WHITE)
             if (now.details) {
                 var index = 0
                 var x = start
                 while (x < end) {
                     canvas.drawCircle(x + mist[index % mist.size] * 2f, LINE_Y + (mist[(index + 7) % mist.size] - .5f) * 6f, .45f,
-                            pen.fill(faded(WHITE, .45f)))
+                            pen.fill(faded(paint, .45f)))
                     x += .45f
                     index++
                 }
             }
-            canvas.drawLine(start, LINE_Y, end, LINE_Y, pen.stroke(now.lit(faded(WHITE, .9f)), 2f, round = true))
+            canvas.drawLine(start, LINE_Y, end, LINE_Y, pen.stroke(now.lit(faded(paint, .9f)), 2f, round = true))
             canvas.drawCircle(end + 2f, LINE_Y, 3.2f, pen.fill(0xFFD8D8D8.toInt()))
         }
     }

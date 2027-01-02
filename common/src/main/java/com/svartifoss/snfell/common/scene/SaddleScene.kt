@@ -50,6 +50,7 @@ internal object SaddleScene : Scene() {
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
             if (now.ground) pen.picture(ground)
+            val waxed = now.open(thread)
             val sewn = if (now.isMessage) 0 else sewn(now.heard)
             for (stitch in 0 until STITCHES) {
                 val angle = -PI.toFloat() / 2f + stitch / STITCHES.toFloat() * 2f * PI.toFloat()
@@ -58,7 +59,7 @@ internal object SaddleScene : Scene() {
                 if (stitch < sewn) {
                     val dx = -sin(angle) * 1.7f
                     val dy = cos(angle) * 1.7f
-                    canvas.drawLine(x - dx, y - dy, x + dx, y + dy, pen.stroke(now.lit(thread), 1.3f, round = true))
+                    canvas.drawLine(x - dx, y - dy, x + dx, y + dy, pen.stroke(now.lit(waxed), 1.3f, round = true))
                 } else canvas.drawCircle(x, y, .55f, pen.fill(faded(BLACK, .55f)))
             }
             if (now.details && !now.isMessage && now.showHeard && now.flow > .01f) {

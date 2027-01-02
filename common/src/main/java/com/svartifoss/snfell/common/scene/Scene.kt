@@ -125,14 +125,22 @@ data class SceneSong(
         val coverShape: CoverShape? = null,
         /** Whether the two colours follow what they are written on, or stay as they were chosen. */
         val titleHeld: Boolean = true,
-        val artistHeld: Boolean = true
+        val artistHeld: Boolean = true,
+        /** The pale background somebody picked, where the drawing lies on it, see [SceneFace.pageOf]. */
+        val page: Int? = null
 ) {
+    /** What is [drawn] on the open ground, as it is seen on [page]. */
+    fun open(drawn: Int): Int = onPage(drawn, page)
+
     /** The colour chosen for the title on [ground], or null for the one of the drawing. */
     fun titleOn(ground: Int): Int? = titleInk?.let { if (titleHeld) Legibility.on(it, ground) else it }
 
     /** The same for the artist. */
     fun artistOn(ground: Int): Int? = artistInk?.let { if (artistHeld) Legibility.on(it, ground) else it }
 }
+
+/** A light colour of a drawing in a tone that is seen on a pale [page], and as it is without one. */
+internal fun onPage(drawn: Int, page: Int?): Int = if (page == null) drawn else Legibility.on(drawn, page)
 
 /** One of previous, play and next, by its place in `AodTransportRow`, [width] by [height] around [x], [y]. */
 class SceneButton(val index: Int, val x: Float, val y: Float, val width: Float, val height: Float)
@@ -184,6 +192,13 @@ class SceneMoment {
 
     /** The colour of what shows how far the song is, [drawn] in this one until another is chosen. */
     fun lit(drawn: Int): Int = heardInk ?: drawn
+
+    /** The pale background somebody picked, where the drawing lies on it, see [SceneFace.pageOf]. */
+    var page: Int? = null
+
+    /** What is [drawn] on the open ground, as it is seen on [page]. */
+    fun open(drawn: Int): Int = onPage(drawn, page)
+
     /** The song after this one, where it is known. */
     var next: SceneCover? = null
     var nextTitle = ""

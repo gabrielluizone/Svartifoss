@@ -14741,6 +14741,7 @@ class WatchPreviewView @JvmOverloads constructor(
         timeCount = this@WatchPreviewView.timeCount
         acousticStrings = this@WatchPreviewView.acousticStrings
         ground = this@WatchPreviewView.sceneGround
+        page = if (isPaleScene) scene.pageOf(playerGround(), ground) else null
         details = this@WatchPreviewView.sceneDetails
         countdownDrain = this@WatchPreviewView.countdownDrain
         showHeard = internalProgressVisible || !scene.drawsHeard
@@ -14796,7 +14797,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 titleInk = resolvedTitleColor(), artistInk = if (artistColorChosen()) artistTextColor() else null,
                 showTitle = now.showTitle, showArtist = now.showArtist, type = sceneTypes(),
                 fontRevision = UserFontStore.revision, coverShape = windowShape(key),
-                titleHeld = titleHeld, artistHeld = artistHeld)
+                titleHeld = titleHeld, artistHeld = artistHeld, page = now.page)
         val left = geometry.cx - geometry.radius
         val top = geometry.cy - geometry.radius
         now.deal = scenes.deal

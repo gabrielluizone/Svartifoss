@@ -174,10 +174,11 @@ internal object MovementScene : Scene() {
 
     /** What lies on the metal and never moves, the cover included. */
     private fun dial(song: SceneSong, pen: ScenePen, window: CoverWindow?): Bitmap = pen.paint(song.scale) {
+        val print = song.open(WHITE)
         for (minute in 0 until 60) {
             val five = minute % 5 == 0
             mark(this, minute / 60f, CENTER, CENTER, 109f, if (five) 103.5f else 105.5f,
-                    faded(WHITE, if (five) .85f else .4f), if (five) 1.2f else .7f)
+                    faded(print, if (five) .85f else .4f), if (five) 1.2f else .7f)
         }
         for (hour in 0 until 12) {
             if (hour == 3 || hour == 6 || hour == 9) continue

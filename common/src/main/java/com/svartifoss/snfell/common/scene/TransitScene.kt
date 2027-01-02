@@ -93,8 +93,9 @@ internal object TransitScene : Scene() {
                 canvas.drawRoundRect(LINE - 4.2f, train - 7.2f, LINE + 4.2f, train - .2f, 1.4f, 1.4f,
                         pen.fill(faded(BLACK, .78f)))
             }
-            before.draw(pen, now.previousTitle, NAMES, BEFORE + 4.4f, faded(WHITE, .5f), Paint.Align.LEFT)
-            next.draw(pen, now.nextTitle, NAMES, NEXT + 4.8f, faded(WHITE, .86f), Paint.Align.LEFT)
+            val name = now.open(WHITE)
+            before.draw(pen, now.previousTitle, NAMES, BEFORE + 4.4f, faded(name, .5f), Paint.Align.LEFT)
+            next.draw(pen, now.nextTitle, NAMES, NEXT + 4.8f, faded(name, .86f), Paint.Align.LEFT)
         }
 
         private fun station(pen: ScenePen, y: Float, radius: Float, color: Int) {
