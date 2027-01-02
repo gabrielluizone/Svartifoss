@@ -1,0 +1,13 @@
+--------- beginning of main
+--------- beginning of system
+01-02 05:56:38.860 I/ActivityTaskManager( 1962): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.HOME] flg=0x10000100 cmp=com.google.android.apps.nexuslauncher/.NexusLauncherActivity (has extras)} from uid 0
+01-02 05:56:42.731 I/ActivityTaskManager( 1962): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10000000 cmp=com.svartifoss.snfell/.view.mainactivity.MainActivity} from uid 0
+01-02 05:56:44.398 I/ActivityTaskManager( 1962): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10146
+01-02 05:56:44.823 I/Choreographer( 8567): Skipped 69 frames!  The application may be doing too much work on its main thread.
+01-02 05:56:44.906 W/ActivityTaskManager( 1962): Activity top resumed state loss timeout for ActivityRecord{c0483d5 u0 com.svartifoss.snfell/.view.mainactivity.MainActivity t7}
+01-02 05:56:44.937 W/ActivityTaskManager( 1962): Activity pause timeout for ActivityRecord{c0483d5 u0 com.svartifoss.snfell/.view.mainactivity.MainActivity t7}
+01-02 05:56:45.113 I/OpenGLRenderer( 8567): Davey! duration=1448ms; Flags=1, IntendedVsync=193565391986, Vsync=194715391940, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=194727018780, AnimationStart=194727089490, PerformTraversalsStart=194727332920, DrawStart=194895881910, SyncQueued=194896437590, SyncStart=194898840660, IssueDrawCommandsStart=194898912470, SwapBuffers=194899526170, FrameCompleted=195016661380, DequeueBufferDuration=233000, QueueBufferDuration=1590000, 
+01-02 05:56:46.421 I/ActivityTaskManager( 1962): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity: +2s387ms
+01-02 05:56:46.508 I/OpenGLRenderer( 8567): Davey! duration=731ms; Flags=0, IntendedVsync=195665522597, Vsync=196048855915, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=196059968590, AnimationStart=196060133470, PerformTraversalsStart=196066632000, DrawStart=196066765680, SyncQueued=196066913450, SyncStart=196081355130, IssueDrawCommandsStart=196081426410, SwapBuffers=196402188250, FrameCompleted=196411185290, DequeueBufferDuration=265000, QueueBufferDuration=4923000, 
+01-02 05:56:49.255 I/Choreographer( 2125): Skipped 31 frames!  The application may be doing too much work on its main thread.
+01-02 05:57:07.287 I/ActivityTaskManager( 1962): START u0 {flg=0x10000000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity (has extras)} from uid 0
