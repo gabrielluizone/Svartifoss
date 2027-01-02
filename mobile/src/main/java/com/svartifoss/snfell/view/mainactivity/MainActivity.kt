@@ -28,6 +28,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.settings.PhoneTheme
+import com.svartifoss.snfell.view.settings.PhoneTypeface
 import com.svartifoss.snfell.music.QueueArtworkResolver
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.MiscPreferences
@@ -277,6 +278,10 @@ class MainActivity : WearCompanionPhoneActivity(),
     }
 
     private val preferenceChangeListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
+        if (key == PhoneTypeface.KEY) {
+            // Let the picker dismiss before the activity restores its settings page.
+            binding.root.post { if (!isFinishing && !isDestroyed) recreate() }
+        }
         val followsWatch = key == SvtfsAccent.FOLLOWS_WATCH_PREF ||
                 (WatchThemeAccent.affectedBy(key) &&
                         PreferenceManager.getDefaultSharedPreferences(this)
@@ -1272,6 +1277,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         }
 
         val downloadBtn = android.widget.Button(this).apply {
+            PhoneTypeface.applyTo(this)
             text = getString(R.string.download_album_art)
             setTextColor(android.graphics.Color.WHITE)
             setBackgroundColor(0xCC000000.toInt())

@@ -8,6 +8,7 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.svartifoss.snfell.view.settings.PhoneTypeface
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import com.svartifoss.snfell.R
@@ -84,6 +85,7 @@ internal class PlaybackGlyphs(val face: String, private val store: FaceScopedPre
         fun group(label: String, key: String, options: List<String>, icon: (String) -> Int) {
             val selected = options.indexOf(values[key]).coerceAtLeast(0)
             val title = TextView(context).apply {
+                PhoneTypeface.applyTo(this)
                 setTextColor(ink)
                 textSize = 14f
                 setPadding(dp(4), dp(10), dp(4), dp(4))

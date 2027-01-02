@@ -14,6 +14,7 @@ import android.widget.BaseAdapter
 import android.widget.EditText
 import android.widget.LinearLayout
 import android.widget.ListView
+import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AlertDialog
@@ -22,6 +23,7 @@ import androidx.preference.ListPreference
 import androidx.preference.PreferenceDialogFragmentCompat
 import com.matejdro.wearutils.preferences.compat.PreferenceWithDialog
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.DeviceLocalAppearance
 import com.svartifoss.snfell.view.SvtfsAccent
 
 /**
@@ -42,7 +44,8 @@ class DescribedListPreference @JvmOverloads constructor(
 ) : ListPreference(context, attrs), PreferenceWithDialog {
 
     /** Per-entry descriptions, parallel to [getEntries] / [getEntryValues]. May be shorter. */
-    val descriptions: List<CharSequence>
+    private val entryDescriptions: Lazy<List<CharSequence>>
+    val descriptions: List<CharSequence> get() = entryDescriptions.value
 
     /**
      * Whether each dialog row renders its own label in the typeface its *value* names (see
@@ -50,11 +53,16 @@ class DescribedListPreference @JvmOverloads constructor(
      * uniform UI font tells the user nothing about what they are choosing.
      */
     val previewTypeface: Boolean
+    internal var addFont: (() -> Unit)? = null
+    internal var removeFont: ((String, String, () -> Unit) -> Unit)? = null
 
     init {
         val typed = context.obtainStyledAttributes(attrs, R.styleable.DescribedListPreference)
-        val descRes = typed.getResourceId(R.styleable.DescribedListPreference_descriptions, 0)
-        descriptions = if (descRes != 0) context.resources.getTextArray(descRes).toList() else emptyList()
+        val descriptionsRes = typed.getResourceId(R.styleable.DescribedListPreference_descriptions, 0)
+        entryDescriptions = lazy(LazyThreadSafetyMode.NONE) {
+            if (descriptionsRes != 0) context.resources.getTextArray(descriptionsRes).asList()
+            else emptyList()
+        }
         previewTypeface = typed.getBoolean(
                 R.styleable.DescribedListPreference_previewTypeface, false)
         typed.recycle()
@@ -62,7 +70,7 @@ class DescribedListPreference @JvmOverloads constructor(
         summaryProvider = SummaryProvider<DescribedListPreference> { pref ->
             val index = pref.findIndexOfValue(pref.value)
             val name = pref.entry ?: pref.entries?.firstOrNull() ?: ""
-            val description = descriptions.getOrNull(index)
+            val description = if (pref.previewTypeface) null else descriptions.getOrNull(index)
             if (description.isNullOrBlank()) {
                 name
             } else {
@@ -95,9 +103,6 @@ class DescribedListPreference @JvmOverloads constructor(
 
     class DescribedListPreferenceDialog : PreferenceDialogFragmentCompat() {
         companion object {
-            /** Lists longer than this get a search field, when they are a font list. */
-            private const val SEARCH_FROM = 20
-
             /** [text] in lower case and without accents, so "Ensō" is found by "enso". */
             internal fun fold(text: CharSequence): String =
                     java.text.Normalizer.normalize(text.toString().trim().lowercase(), java.text.Normalizer.Form.NFD)
@@ -116,8 +121,19 @@ class DescribedListPreference @JvmOverloads constructor(
             val accent = SvtfsAccent.contrastSafe(requireContext(), SvtfsAccent.resolve(requireContext()))
             val onSurface = ContextCompat.getColor(requireContext(), R.color.svtfs_on_surface)
 
-            // The rows on show, as indices into the entries. All of them until a search narrows it.
+            val removed = mutableSetOf<Int>()
             var shown = entries.indices.toList()
+            var hasImports = pref.previewTypeface && values.any { DeviceLocalAppearance.isUserFont(it.toString()) }
+            fun group(index: Int): Int? {
+                if (!hasImports || index < 0) return null
+                val key = values[index].toString()
+                return when {
+                    key == "follow" || (pref.key == PhoneTypeface.KEY &&
+                            (key == PhoneTypeface.SYSTEM || key == PhoneTypeface.DEFAULT)) -> null
+                    DeviceLocalAppearance.isUserFont(key) -> R.string.font_group_imported
+                    else -> R.string.font_group_included
+                }
+            }
             val adapter = object : BaseAdapter() {
                 override fun getCount() = shown.size
                 override fun getItem(row: Int): Any = entries[shown[row]]
@@ -125,8 +141,9 @@ class DescribedListPreference @JvmOverloads constructor(
 
                 override fun getView(row: Int, convertView: View?, parent: ViewGroup): View {
                     val position = shown[row]
-                    val row = convertView ?: LayoutInflater.from(parent.context)
-                            .inflate(R.layout.item_described_choice, parent, false)
+                    val previous = shown.getOrNull(row - 1) ?: -1
+                    val layout = if (pref.previewTypeface) R.layout.item_font_choice else R.layout.item_described_choice
+                    val row = convertView ?: LayoutInflater.from(parent.context).inflate(layout, parent, false)
                     val title = row.findViewById<TextView>(R.id.choice_title)
                     val check = row.findViewById<ImageView>(R.id.choice_check)
 
@@ -135,18 +152,40 @@ class DescribedListPreference @JvmOverloads constructor(
                         // Each row shows its own font, resolved per row and deliberately not kept:
                         // the catalog has over a hundred bundled fonts, and the rows' own loader
                         // lets the ones scrolled past be freed - see listRowTypefaceFor.
-                        title.typeface = WatchFontCatalog.listRowTypefaceFor(
-                                parent.context, values.getOrNull(position)?.toString())
+                        val key = values[position].toString()
+                        title.typeface = WatchFontCatalog.listRowTypefaceFor(parent.context, key)
+                        val section = group(position)
+                        row.findViewById<TextView>(R.id.font_group).apply {
+                            visibility = if (section != null && section != group(previous)) View.VISIBLE else View.GONE
+                            if (section != null) setText(section)
+                            setTextColor(accent)
+                        }
+                        val remove = row.findViewById<ImageButton>(R.id.font_remove)
+                        remove.visibility = if (pref.removeFont != null && DeviceLocalAppearance.isUserFont(key))
+                            View.VISIBLE else View.GONE
+                        remove.imageTintList = ColorStateList.valueOf(onSurface)
+                        remove.contentDescription = getString(R.string.user_font_remove_named, entries[position])
+                        remove.setOnClickListener {
+                            pref.removeFont?.invoke(key, entries[position].toString()) {
+                                removed.add(position)
+                                hasImports = pref.entryValues.orEmpty().any { DeviceLocalAppearance.isUserFont(it.toString()) }
+                                shown = shown - position
+                                notifyDataSetChanged()
+                            }
+                        }
                     }
 
-                    val selected = position == selectedIndex
+                    val selected = if (pref.previewTypeface) values[position].toString() == pref.value
+                            else position == selectedIndex
                     check.visibility = if (selected) View.VISIBLE else View.INVISIBLE
                     check.imageTintList = ColorStateList.valueOf(accent)
                     title.setTextColor(if (selected) accent else onSurface)
                     // The description isn't shown in the dialog (kept short and scannable, like
                     // every other picker) but is still worth announcing to TalkBack here.
-                    val desc = pref.descriptions.getOrNull(position)
-                    row.contentDescription = if (desc.isNullOrBlank()) {
+                    val desc = if (pref.previewTypeface) null else pref.descriptions.getOrNull(position)
+                    row.contentDescription = if (pref.previewTypeface) {
+                        null // Keep the separate remove button accessible.
+                    } else if (desc.isNullOrBlank()) {
                         entries[position]
                     } else {
                         "${entries[position]}. $desc"
@@ -155,10 +194,23 @@ class DescribedListPreference @JvmOverloads constructor(
                 }
             }
 
-            if (pref.previewTypeface && entries.size > SEARCH_FROM) {
+            if (pref.previewTypeface) {
+                val heading = LayoutInflater.from(requireContext()).inflate(R.layout.dialog_font_title, null)
+                heading.findViewById<TextView>(R.id.font_dialog_title).text = pref.dialogTitle
+                heading.findViewById<ImageButton>(R.id.font_add).apply {
+                    visibility = if (pref.addFont == null) View.GONE else View.VISIBLE
+                    imageTintList = ColorStateList.valueOf(accent)
+                    setOnClickListener {
+                        pref.addFont?.invoke()
+                        dismiss()
+                    }
+                }
+                builder.setCustomTitle(heading)
                 // A font list runs past a hundred and fifty names, so it can be searched by name.
-                builder.setView(searchableList(pref, entries, values, adapter, selectedIndex, accent) { filtered ->
-                    shown = filtered
+                // With a library, open at the top so the imported group is immediately visible.
+                val start = if (hasImports || pref.key == PhoneTypeface.KEY) 0 else selectedIndex
+                builder.setView(searchableList(pref, entries, values, adapter, start, accent) { filtered ->
+                    shown = filtered.filterNot { it in removed }
                     adapter.notifyDataSetChanged()
                 })
             } else {
@@ -187,6 +239,7 @@ class DescribedListPreference @JvmOverloads constructor(
             val context = requireContext()
             val density = context.resources.displayMetrics.density
             val search = EditText(context).apply {
+                PhoneTypeface.applyTo(this)
                 hint = context.getString(R.string.font_search_hint)
                 inputType = InputType.TYPE_CLASS_TEXT or InputType.TYPE_TEXT_FLAG_NO_SUGGESTIONS
                 isSingleLine = true
@@ -209,6 +262,7 @@ class DescribedListPreference @JvmOverloads constructor(
                     val wanted = fold(text ?: "")
                     show(if (wanted.isEmpty()) entries.indices.toList()
                             else names.indices.filter { names[it].contains(wanted) })
+                    list.setSelection(0)
                 }
             })
             if (selectedIndex >= 0) list.setSelection(selectedIndex)

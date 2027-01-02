@@ -3043,14 +3043,8 @@ Vibration Center сағатты дірілдеткен сайын, Svartifoss х
     <string name="wear_font_dancing_script_description">Жанды, жеке әсері бар ағынды қолжазба script</string>
     <string name="setting_wear_artist_text_mode">Орындаушы мәтінінің әрекеті</string>
     <string name="setting_wear_album_art_source">Альбом мұқабасының көзі</string>
-    <string name="setting_user_font">Менің жеке қарпім</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Осы телефоннан .ttf немесе .otf файлын импорттаңыз</string>
-    <string name="setting_user_font_loaded">%1$s · ауыстыру немесе жою үшін түртіңіз</string>
     <string name="user_font_pick">Қаріп файлын таңдаңыз</string>
-    <string name="user_font_replace">Ауыстыру</string>
     <string name="user_font_remove">Жою</string>
-    <string name="user_font_imported">«%1$s» импортталды. Оны кез келген қаріп тізімінен таңдаңыз; ол қазір сағатыңызға жіберіліп жатыр.</string>
     <string name="user_font_removed">Импортталған қаріп жойылды.</string>
     <string name="user_font_error_too_large">Бұл файлдың өлшемі %1$s. Сағатқа жылдам жетуі үшін қаріп %2$s шамасынан кіші болуы керек.</string>
     <string name="user_font_error_not_a_font">Бұл файл осы телефон оқи алатын қаріп емес. TrueType және OpenType (.ttf, .otf) жұмыс істейді; веб-қаріптер (.woff, .woff2) жұмыс істемейді.</string>

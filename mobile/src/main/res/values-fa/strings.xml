@@ -3007,14 +3007,8 @@
     <string name="wear_font_dancing_script_description">یک دست‌خط روان با حس شخصی و زنده</string>
     <string name="setting_wear_artist_text_mode">رفتار متن هنرمند</string>
     <string name="setting_wear_album_art_source">منبع تصویر آلبوم</string>
-    <string name="setting_user_font">فونت خودم</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">وارد کردن فایل .ttf یا .otf از این تلفن</string>
-    <string name="setting_user_font_loaded">%1$s · برای جایگزینی یا حذف ضربه بزنید</string>
     <string name="user_font_pick">انتخاب فایل فونت</string>
-    <string name="user_font_replace">جایگزینی</string>
     <string name="user_font_remove">حذف</string>
-    <string name="user_font_imported">«%1$s» وارد شد. آن را از هر فهرست فونتی انتخاب کنید؛ در حال ارسال به ساعت شما است.</string>
     <string name="user_font_removed">فونت واردشده شما حذف شد.</string>
     <string name="user_font_error_too_large">اندازه آن فایل %1$s است. فونت باید کوچک‌تر از %2$s باشد تا سریع به ساعت برسد.</string>
     <string name="user_font_error_not_a_font">آن فایل فونتی نیست که این تلفن بتواند بخواند. TrueType و OpenType (.ttf، .otf) کار می‌کنند؛ فونت‌های وب (.woff، .woff2) کار نمی‌کنند.</string>

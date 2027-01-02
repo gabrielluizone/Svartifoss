@@ -3028,14 +3028,8 @@
     <string name="wear_font_dancing_script_description">כתב יד זורם עם תחושה חיה ואישית</string>
     <string name="setting_wear_artist_text_mode">התנהגות טקסט האמן</string>
     <string name="setting_wear_album_art_source">מקור תמונת האלבום</string>
-    <string name="setting_user_font">הגופן שלי</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">ייבוא קובץ .ttf או .otf מהטלפון הזה</string>
-    <string name="setting_user_font_loaded">%1$s · הקש כדי להחליף או להסיר</string>
     <string name="user_font_pick">בחירת קובץ גופן</string>
-    <string name="user_font_replace">החלפה</string>
     <string name="user_font_remove">הסרה</string>
-    <string name="user_font_imported">“%1$s” יובא. אפשר לבחור אותו בכל רשימת גופנים; הוא נשלח כעת לשעון שלך.</string>
     <string name="user_font_removed">הגופן שייבאת הוסר.</string>
     <string name="user_font_error_too_large">גודל הקובץ הוא %1$s. גופן חייב להיות קטן מ־%2$s כדי להגיע במהירות לשעון.</string>
     <string name="user_font_error_not_a_font">הקובץ הזה אינו גופן שהטלפון יכול לקרוא. TrueType ו־OpenType (.ttf, .otf) נתמכים; גופני אינטרנט (.woff, .woff2) אינם נתמכים.</string>

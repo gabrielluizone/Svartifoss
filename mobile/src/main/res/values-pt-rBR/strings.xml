@@ -10,6 +10,8 @@
 
     <!-- Appearance -->
     <string name="category_appearance">Aparência</string>
+    <string name="setting_app_font">Fonte do app</string>
+    <string name="app_font_system">Fonte do sistema</string>
     <string name="setting_theme">Tema</string>
     <string name="theme_light">Branco Puro</string>
     <string name="theme_dark">Preto Absoluto</string>
@@ -3034,14 +3036,14 @@
     </string-array>
 
     <!-- Fonte importada e imagens da galeria -->
-    <string name="setting_user_font">Minha própria fonte</string>
-    <string name="setting_user_font_empty">Importe um arquivo .ttf ou .otf deste celular</string>
-    <string name="setting_user_font_loaded">%1$s · toque para trocar ou remover</string>
-    <string name="wear_font_user_import">Minha própria fonte…</string>
+    <string name="font_group_imported">Fontes importadas</string>
+    <string name="font_group_included">Fontes do app</string>
+    <string name="user_font_remove_named">Remover %1$s</string>
+    <string name="user_font_confirm_remove">Remover “%1$s” do app? Os textos que usam essa fonte passarão a usar Google Sans. O arquivo original será mantido no celular.</string>
+    <string name="user_font_remove_failed">Não foi possível remover esta fonte.</string>
+    <string name="user_font_ready">“%1$s” está pronta para usar.</string>
     <string name="user_font_pick">Escolher um arquivo de fonte</string>
-    <string name="user_font_replace">Trocar</string>
     <string name="user_font_remove">Remover</string>
-    <string name="user_font_imported">“%1$s” importada. Escolha-a em qualquer lista de fontes; ela está sendo enviada ao seu relógio.</string>
     <string name="user_font_removed">Sua fonte importada foi removida.</string>
     <string name="user_font_error_too_large">Esse arquivo tem %1$s. Uma fonte precisa ter menos de %2$s para chegar rápido ao relógio.</string>
     <string name="user_font_error_not_a_font">Esse arquivo não é uma fonte que este celular consiga ler. TrueType e OpenType (.ttf, .otf) funcionam; fontes web (.woff, .woff2) não.</string>

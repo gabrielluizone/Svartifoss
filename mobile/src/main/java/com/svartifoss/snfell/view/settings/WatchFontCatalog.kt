@@ -227,11 +227,7 @@ object WatchFontCatalog {
     fun typefaceFor(context: Context, key: String?): Typeface? =
             bundledResourceFor(key)?.let { bundledTypeface(context, it) }
                     ?: when (key) {
-                        "roboto" -> Typeface.DEFAULT
-                        // The typeface imported from this phone's storage. Resolving it here is
-                        // what makes the preview honest: the watch reads the same key out of the
-                        // same file, so a face previewed in an imported font renders in it.
-                        DeviceLocalAppearance.USER_FONT_KEY -> UserFontStore.typeface(context)
+                        PhoneTypeface.SYSTEM, "roboto" -> Typeface.DEFAULT
                         "rounded" -> Typeface.create("sans-serif-rounded", Typeface.NORMAL)
                         "sans_light" -> Typeface.create("sans-serif-light", Typeface.NORMAL)
                         "sans_thin" -> Typeface.create("sans-serif-thin", Typeface.NORMAL)
@@ -251,7 +247,9 @@ object WatchFontCatalog {
                         "condensed" -> Typeface.create("sans-serif-condensed", Typeface.NORMAL)
                         "condensed_light" -> Typeface.create("sans-serif-condensed-light", Typeface.NORMAL)
                         "condensed_medium" -> Typeface.create("sans-serif-condensed-medium", Typeface.NORMAL)
-                        else -> null
+                        else -> if (key != null && DeviceLocalAppearance.isUserFont(key)) {
+                            UserFontStore.typeface(context, key)
+                        } else null
                     }
 
     /**

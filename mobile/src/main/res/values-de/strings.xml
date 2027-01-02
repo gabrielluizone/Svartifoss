@@ -3008,14 +3008,8 @@
     <string name="wear_font_dancing_script_description">Eine fließende Handschrift mit lebendigem, persönlichem Charakter</string>
     <string name="setting_wear_artist_text_mode">Verhalten des Künstlertexts</string>
     <string name="setting_wear_album_art_source">Quelle des Albumcovers</string>
-    <string name="setting_user_font">Meine eigene Schriftart</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Eine .ttf- oder .otf-Datei von diesem Smartphone importieren</string>
-    <string name="setting_user_font_loaded">%1$s · zum Ersetzen oder Entfernen tippen</string>
     <string name="user_font_pick">Schriftdatei auswählen</string>
-    <string name="user_font_replace">Ersetzen</string>
     <string name="user_font_remove">Entfernen</string>
-    <string name="user_font_imported">„%1$s“ wurde importiert. Wähle die Schrift in einer beliebigen Schriftartenliste aus; sie wird gerade an deine Uhr gesendet.</string>
     <string name="user_font_removed">Deine importierte Schriftart wurde entfernt.</string>
     <string name="user_font_error_too_large">Diese Datei ist %1$s groß. Eine Schriftart muss kleiner als %2$s sein, damit sie schnell die Uhr erreicht.</string>
     <string name="user_font_error_not_a_font">Diese Datei ist keine Schriftart, die dieses Smartphone lesen kann. TrueType und OpenType (.ttf, .otf) funktionieren; Webfonts (.woff, .woff2) nicht.</string>

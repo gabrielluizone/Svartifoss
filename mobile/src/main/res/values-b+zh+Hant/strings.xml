@@ -3020,14 +3020,8 @@
     <string name="wear_font_dancing_script_description">流暢的手寫字型，感覺活潑而個人化</string>
     <string name="setting_wear_artist_text_mode">藝人文字行為</string>
     <string name="setting_wear_album_art_source">專輯封面來源</string>
-    <string name="setting_user_font">我自己的字型</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">從此手機匯入 .ttf 或 .otf 檔案</string>
-    <string name="setting_user_font_loaded">%1$s · 輕觸以取代或移除</string>
     <string name="user_font_pick">選擇字型檔案</string>
-    <string name="user_font_replace">取代</string>
     <string name="user_font_remove">移除</string>
-    <string name="user_font_imported">已匯入「%1$s」。可在任何字型清單中選擇它；字型正在傳送到你的手錶。</string>
     <string name="user_font_removed">你匯入的字型已移除。</string>
     <string name="user_font_error_too_large">該檔案大小為 %1$s。字型必須小於 %2$s，才能快速傳送到手錶。</string>
     <string name="user_font_error_not_a_font">該檔案不是此手機可讀取的字型。支援 TrueType 和 OpenType（.ttf、.otf）；不支援網頁字型（.woff、.woff2）。</string>

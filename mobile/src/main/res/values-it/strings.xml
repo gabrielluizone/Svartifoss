@@ -3007,14 +3007,8 @@
     <string name="wear_font_dancing_script_description">Una scrittura a mano fluida dal carattere vivace e personale</string>
     <string name="setting_wear_artist_text_mode">Comportamento testo artista</string>
     <string name="setting_wear_album_art_source">Origine copertina album</string>
-    <string name="setting_user_font">Il mio font</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Importa un file .ttf o .otf da questo telefono</string>
-    <string name="setting_user_font_loaded">%1$s · tocca per sostituire o rimuovere</string>
     <string name="user_font_pick">Scegli un file font</string>
-    <string name="user_font_replace">Sostituisci</string>
     <string name="user_font_remove">Rimuovi</string>
-    <string name="user_font_imported">“%1$s” importato. Sceglilo in qualsiasi elenco di font; lo stiamo inviando al tuo orologio.</string>
     <string name="user_font_removed">Il font importato è stato rimosso.</string>
     <string name="user_font_error_too_large">Quel file occupa %1$s. Un font deve essere inferiore a %2$s per poter raggiungere rapidamente l’orologio.</string>
     <string name="user_font_error_not_a_font">Quel file non è un font leggibile da questo telefono. TrueType e OpenType (.ttf, .otf) funzionano; i font web (.woff, .woff2) no.</string>

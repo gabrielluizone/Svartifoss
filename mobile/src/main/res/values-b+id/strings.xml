@@ -3003,14 +3003,8 @@
     <string name="wear_font_dancing_script_description">Aksara tulisan tangan mengalir dengan nuansa hidup dan personal</string>
     <string name="setting_wear_artist_text_mode">Perilaku teks artis</string>
     <string name="setting_wear_album_art_source">Sumber sampul album</string>
-    <string name="setting_user_font">Font saya sendiri</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Impor file .ttf atau .otf dari ponsel ini</string>
-    <string name="setting_user_font_loaded">%1$s · ketuk untuk mengganti atau menghapus</string>
     <string name="user_font_pick">Pilih file font</string>
-    <string name="user_font_replace">Ganti</string>
     <string name="user_font_remove">Hapus</string>
-    <string name="user_font_imported">“%1$s” diimpor. Pilih di daftar font mana pun; font sedang dikirim ke jam tangan Anda.</string>
     <string name="user_font_removed">Font yang Anda impor telah dihapus.</string>
     <string name="user_font_error_too_large">Ukuran file itu %1$s. Font harus lebih kecil dari %2$s agar dapat dikirim ke jam tangan dengan cepat.</string>
     <string name="user_font_error_not_a_font">File itu bukan font yang dapat dibaca ponsel ini. TrueType dan OpenType (.ttf, .otf) didukung; font web (.woff, .woff2) tidak.</string>

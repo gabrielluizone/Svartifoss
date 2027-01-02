@@ -3055,14 +3055,8 @@ Kdykoli Vibration Center zavibruje hodinkami, Svartifoss zobrazí vyskakovací o
     <string name="wear_font_dancing_script_description">Plynulé ručně psané písmo s živým osobním dojmem</string>
     <string name="setting_wear_artist_text_mode">Chování textu interpreta</string>
     <string name="setting_wear_album_art_source">Zdroj obrázku alba</string>
-    <string name="setting_user_font">Můj vlastní font</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Importovat z tohoto telefonu soubor .ttf nebo .otf</string>
-    <string name="setting_user_font_loaded">%1$s · klepnutím nahradit nebo odebrat</string>
     <string name="user_font_pick">Vybrat soubor fontu</string>
-    <string name="user_font_replace">Nahradit</string>
     <string name="user_font_remove">Odebrat</string>
-    <string name="user_font_imported">„%1$s“ byl importován. Vyberte ho v libovolném seznamu fontů; právě se odesílá do hodinek.</string>
     <string name="user_font_removed">Importovaný font byl odebrán.</string>
     <string name="user_font_error_too_large">Velikost souboru je %1$s. Font musí mít méně než %2$s, aby se mohl rychle dostat do hodinek.</string>
     <string name="user_font_error_not_a_font">Tento soubor není font, který by telefon dokázal přečíst. TrueType a OpenType (.ttf, .otf) fungují; webové fonty (.woff, .woff2) nikoli.</string>

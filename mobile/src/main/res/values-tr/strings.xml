@@ -3043,14 +3043,8 @@ Vibration Center saati titrettiğinde Svartifoss bildirim metnini bir açılır 
     <string name="wear_font_dancing_script_description">Canlı ve kişisel his veren akıcı bir el yazısı</string>
     <string name="setting_wear_artist_text_mode">Sanatçı metni davranışı</string>
     <string name="setting_wear_album_art_source">Albüm kapağı kaynağı</string>
-    <string name="setting_user_font">Kendi yazı tipim</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Bu telefondan bir .ttf veya .otf dosyası içe aktar</string>
-    <string name="setting_user_font_loaded">%1$s · değiştirmek veya kaldırmak için dokunun</string>
     <string name="user_font_pick">Yazı tipi dosyası seç</string>
-    <string name="user_font_replace">Değiştir</string>
     <string name="user_font_remove">Kaldır</string>
-    <string name="user_font_imported">“%1$s” içe aktarıldı. Herhangi bir yazı tipi listesinden seçin; saatinize gönderiliyor.</string>
     <string name="user_font_removed">İçe aktardığınız yazı tipi kaldırıldı.</string>
     <string name="user_font_error_too_large">Bu dosya %1$s. Saatin hızlıca alabilmesi için bir yazı tipi %2$s değerinden küçük olmalıdır.</string>
     <string name="user_font_error_not_a_font">Bu dosya telefonun okuyabildiği bir yazı tipi değil. TrueType ve OpenType (.ttf, .otf) çalışır; web yazı tipleri (.woff, .woff2) çalışmaz.</string>

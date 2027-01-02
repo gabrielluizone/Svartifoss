@@ -505,14 +505,8 @@
     <string name="wear_font_dancing_script_description">చురుకైన, వ్యక్తిగత అనుభూతితో ప్రవహించే చేతిరాత script</string>
     <string name="setting_wear_artist_text_mode">ఆర్టిస్ట్ టెక్స్ట్ ప్రవర్తన</string>
     <string name="setting_wear_album_art_source">ఆల్బమ్ ఆర్ట్ మూలం</string>
-    <string name="setting_user_font">నా స్వంత ఫాంట్</string>
-    <string name="wear_font_user_import">నా స్వంత ఫాంట్…</string>
-    <string name="setting_user_font_empty">ఈ ఫోన్ నుంచి .ttf లేదా .otf ఫైల్‌ను దిగుమతి చేయండి</string>
-    <string name="setting_user_font_loaded">%1$s · మార్చడానికి లేదా తొలగించడానికి ట్యాప్ చేయండి</string>
     <string name="user_font_pick">ఫాంట్ ఫైల్‌ను ఎంచుకోండి</string>
-    <string name="user_font_replace">మార్చు</string>
     <string name="user_font_remove">తొలగించు</string>
-    <string name="user_font_imported">“%1$s” దిగుమతి చేయబడింది. ఏ ఫాంట్ జాబితాలోనైనా దాన్ని ఎంచుకోండి; అది మీ వాచ్‌కు పంపబడుతోంది.</string>
     <string name="user_font_removed">మీరు దిగుమతి చేసిన ఫాంట్ తొలగించబడింది.</string>
     <string name="user_font_error_too_large">ఆ ఫైల్ %1$s. వాచ్‌కు త్వరగా చేరాలంటే ఫాంట్ %2$s కన్నా చిన్నదిగా ఉండాలి.</string>
     <string name="user_font_error_not_a_font">ఆ ఫైల్ ఈ ఫోన్ చదవగల ఫాంట్ కాదు. TrueType మరియు OpenType (.ttf, .otf) పనిచేస్తాయి; web fonts (.woff, .woff2) పనిచేయవు.</string>

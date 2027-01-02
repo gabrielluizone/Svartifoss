@@ -3020,14 +3020,8 @@
     <string name="wear_font_dancing_script_description">สคริปต์ลายมือที่ไหลลื่นพร้อมความรู้สึกมีชีวิตชีวาและเป็นส่วนตัว</string>
     <string name="setting_wear_artist_text_mode">ลักษณะข้อความศิลปิน</string>
     <string name="setting_wear_album_art_source">แหล่งภาพปกอัลบั้ม</string>
-    <string name="setting_user_font">แบบอักษรของฉันเอง</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">นำเข้าไฟล์ .ttf หรือ .otf จากโทรศัพท์นี้</string>
-    <string name="setting_user_font_loaded">%1$s · แตะเพื่อแทนที่หรือลบ</string>
     <string name="user_font_pick">เลือกไฟล์แบบอักษร</string>
-    <string name="user_font_replace">แทนที่</string>
     <string name="user_font_remove">ลบ</string>
-    <string name="user_font_imported">นำเข้า “%1$s” แล้ว เลือกได้จากรายการแบบอักษรใดก็ได้ ขณะนี้กำลังส่งไปยังนาฬิกาของคุณ</string>
     <string name="user_font_removed">ลบแบบอักษรที่คุณนำเข้าแล้ว</string>
     <string name="user_font_error_too_large">ไฟล์นั้นมีขนาด %1$s แบบอักษรต้องมีขนาดต่ำกว่า %2$s เพื่อให้ส่งไปยังนาฬิกาได้อย่างรวดเร็ว</string>
     <string name="user_font_error_not_a_font">ไฟล์นั้นไม่ใช่แบบอักษรที่โทรศัพท์นี้อ่านได้ รองรับ TrueType และ OpenType (.ttf, .otf) แต่ไม่รองรับแบบอักษรเว็บ (.woff, .woff2)</string>

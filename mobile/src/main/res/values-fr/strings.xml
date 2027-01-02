@@ -3047,14 +3047,8 @@ Chaque fois que Vibration Center fait vibrer la montre, Svartifoss affiche une f
     <string name="wear_font_dancing_script_description">Une écriture manuscrite fluide au caractère vivant et personnel</string>
     <string name="setting_wear_artist_text_mode">Comportement du texte de l’artiste</string>
     <string name="setting_wear_album_art_source">Source de la pochette d’album</string>
-    <string name="setting_user_font">Ma propre police</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Importer un fichier .ttf ou .otf depuis ce téléphone</string>
-    <string name="setting_user_font_loaded">%1$s · appuyez pour remplacer ou supprimer</string>
     <string name="user_font_pick">Choisir un fichier de police</string>
-    <string name="user_font_replace">Remplacer</string>
     <string name="user_font_remove">Supprimer</string>
-    <string name="user_font_imported">« %1$s » a été importée. Sélectionnez-la dans n’importe quelle liste de polices ; elle est en cours d’envoi vers votre montre.</string>
     <string name="user_font_removed">Votre police importée a été supprimée.</string>
     <string name="user_font_error_too_large">Ce fichier fait %1$s. Une police doit faire moins de %2$s pour pouvoir atteindre rapidement la montre.</string>
     <string name="user_font_error_not_a_font">Ce fichier n’est pas une police que ce téléphone peut lire. TrueType et OpenType (.ttf, .otf) fonctionnent ; les polices web (.woff, .woff2) ne fonctionnent pas.</string>

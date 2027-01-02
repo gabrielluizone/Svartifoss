@@ -3007,14 +3007,8 @@
     <string name="wear_font_dancing_script_description">Een vloeiend handschrift met een levendig, persoonlijk gevoel</string>
     <string name="setting_wear_artist_text_mode">Gedrag van artiesttekst</string>
     <string name="setting_wear_album_art_source">Bron voor albumhoes</string>
-    <string name="setting_user_font">Mijn eigen lettertype</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Een .ttf- of .otf-bestand van deze telefoon importeren</string>
-    <string name="setting_user_font_loaded">%1$s · tik om te vervangen of verwijderen</string>
     <string name="user_font_pick">Lettertypebestand kiezen</string>
-    <string name="user_font_replace">Vervangen</string>
     <string name="user_font_remove">Verwijderen</string>
-    <string name="user_font_imported">“%1$s” geïmporteerd. Kies het in een willekeurige lettertypenlijst; het wordt naar je horloge verzonden.</string>
     <string name="user_font_removed">Je geïmporteerde lettertype is verwijderd.</string>
     <string name="user_font_error_too_large">Dat bestand is %1$s. Een lettertype moet kleiner zijn dan %2$s om snel het horloge te kunnen bereiken.</string>
     <string name="user_font_error_not_a_font">Dat bestand is geen lettertype dat deze telefoon kan lezen. TrueType en OpenType (.ttf, .otf) werken; webfonts (.woff, .woff2) niet.</string>

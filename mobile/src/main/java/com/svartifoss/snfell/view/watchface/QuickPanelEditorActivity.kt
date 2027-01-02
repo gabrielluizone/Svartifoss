@@ -44,6 +44,7 @@ import com.matejdro.wearutils.preferences.definition.Preferences
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.NullAction
 import com.svartifoss.snfell.actions.PhoneAction
+import com.svartifoss.snfell.view.settings.PhoneTypeface
 import com.svartifoss.snfell.common.ActionsMode
 import com.svartifoss.snfell.common.FavoritesMode
 import com.svartifoss.snfell.common.MiscPreferences
@@ -755,7 +756,7 @@ class QuickPanelEditorActivity : SvtfsActivity(),
     private fun addSectionLabel(content: LinearLayout, label: Int) {
         content.addView(TextView(this).apply {
             setText(label)
-            typeface = ResourcesCompat.getFont(this@QuickPanelEditorActivity, R.font.google_sans)
+            PhoneTypeface.applyTo(this)
             textSize = 12f
             includeFontPadding = false
             setTextColor(SvtfsAccent.contrastSafe(this@QuickPanelEditorActivity, accent))
@@ -804,7 +805,7 @@ class QuickPanelEditorActivity : SvtfsActivity(),
     ) {
         content.addView(SwitchMaterial(this).apply {
             setText(label)
-            typeface = ResourcesCompat.getFont(this@QuickPanelEditorActivity, R.font.google_sans)
+            PhoneTypeface.applyTo(this)
             textSize = 14f
             includeFontPadding = false
             setTextColor(ContextCompat.getColor(this@QuickPanelEditorActivity, R.color.svtfs_on_surface))
@@ -820,7 +821,7 @@ class QuickPanelEditorActivity : SvtfsActivity(),
     private fun addHint(content: LinearLayout, text: Int) {
         content.addView(TextView(this).apply {
             setText(text)
-            typeface = ResourcesCompat.getFont(this@QuickPanelEditorActivity, R.font.google_sans)
+            PhoneTypeface.applyTo(this)
             textSize = 12f
             includeFontPadding = false
             setLineSpacing(0f, 1.15f)

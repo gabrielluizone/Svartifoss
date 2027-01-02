@@ -3007,14 +3007,8 @@
     <string name="wear_font_dancing_script_description">Ρευστή χειρόγραφη γραμματοσειρά με ζωντανή, προσωπική αίσθηση</string>
     <string name="setting_wear_artist_text_mode">Συμπεριφορά κειμένου καλλιτέχνη</string>
     <string name="setting_wear_album_art_source">Πηγή εξωφύλλου άλμπουμ</string>
-    <string name="setting_user_font">Η δική μου γραμματοσειρά</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Εισαγωγή αρχείου .ttf ή .otf από αυτό το τηλέφωνο</string>
-    <string name="setting_user_font_loaded">%1$s · πατήστε για αντικατάσταση ή αφαίρεση</string>
     <string name="user_font_pick">Επιλογή αρχείου γραμματοσειράς</string>
-    <string name="user_font_replace">Αντικατάσταση</string>
     <string name="user_font_remove">Αφαίρεση</string>
-    <string name="user_font_imported">Η γραμματοσειρά «%1$s» εισήχθη. Επιλέξτε την από οποιαδήποτε λίστα γραμματοσειρών· αποστέλλεται στο ρολόι σας.</string>
     <string name="user_font_removed">Η εισαγόμενη γραμματοσειρά σας αφαιρέθηκε.</string>
     <string name="user_font_error_too_large">Αυτό το αρχείο είναι %1$s. Μια γραμματοσειρά πρέπει να είναι μικρότερη από %2$s για να φτάσει γρήγορα στο ρολόι.</string>
     <string name="user_font_error_not_a_font">Αυτό το αρχείο δεν είναι γραμματοσειρά που μπορεί να διαβάσει αυτό το τηλέφωνο. Τα TrueType και OpenType (.ttf, .otf) λειτουργούν· οι γραμματοσειρές web (.woff, .woff2) όχι.</string>

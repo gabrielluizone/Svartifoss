@@ -3032,14 +3032,8 @@
     <string name="wear_font_dancing_script_description">Płynny krój odręczny o żywym, osobistym charakterze</string>
     <string name="setting_wear_artist_text_mode">Zachowanie tekstu wykonawcy</string>
     <string name="setting_wear_album_art_source">Źródło grafiki albumu</string>
-    <string name="setting_user_font">Moja własna czcionka</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Zaimportuj plik .ttf lub .otf z tego telefonu</string>
-    <string name="setting_user_font_loaded">%1$s · dotknij, aby zastąpić lub usunąć</string>
     <string name="user_font_pick">Wybierz plik czcionki</string>
-    <string name="user_font_replace">Zastąp</string>
     <string name="user_font_remove">Usuń</string>
-    <string name="user_font_imported">Zaimportowano „%1$s”. Wybierz ją na dowolnej liście czcionek; jest właśnie wysyłana na zegarek.</string>
     <string name="user_font_removed">Zaimportowana czcionka została usunięta.</string>
     <string name="user_font_error_too_large">Ten plik ma %1$s. Czcionka musi mieć mniej niż %2$s, aby mogła szybko trafić na zegarek.</string>
     <string name="user_font_error_not_a_font">Ten plik nie jest czcionką, którą ten telefon potrafi odczytać. Obsługiwane są TrueType i OpenType (.ttf, .otf); czcionki internetowe (.woff, .woff2) nie są obsługiwane.</string>

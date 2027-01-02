@@ -3032,14 +3032,8 @@
     <string name="wear_font_dancing_script_description">Plynulé ručne písané písmo so živým osobným dojmom</string>
     <string name="setting_wear_artist_text_mode">Správanie textu interpreta</string>
     <string name="setting_wear_album_art_source">Zdroj obrázku alba</string>
-    <string name="setting_user_font">Môj vlastný font</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Importovať z tohto telefónu súbor .ttf alebo .otf</string>
-    <string name="setting_user_font_loaded">%1$s · ťuknutím nahradit nebo odstrániť</string>
     <string name="user_font_pick">Vybrať súbor fontu</string>
-    <string name="user_font_replace">Nahradiť</string>
     <string name="user_font_remove">Odstrániť</string>
-    <string name="user_font_imported">„%1$s“ bol importovaný. Vyberte ho v ľubovoľnom zozname fontov; práve sa odosiela do hodiniek.</string>
     <string name="user_font_removed">Importovaný font bol odstránený.</string>
     <string name="user_font_error_too_large">Veľkosť súboru je %1$s. Font musí mať menej než %2$s, aby sa mohol rýchlo dostať do hodiniek.</string>
     <string name="user_font_error_not_a_font">Tento súbor nie je font, ktorý by telefón dokázal prečítať. TrueType a OpenType (.ttf, .otf) fungujú; webové fonty (.woff, .woff2) nie.</string>

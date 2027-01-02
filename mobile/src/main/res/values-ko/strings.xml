@@ -3020,14 +3020,8 @@
     <string name="wear_font_dancing_script_description">생동감 있고 개인적인 느낌의 흐르는 손글씨 스크립트</string>
     <string name="setting_wear_artist_text_mode">아티스트 텍스트 동작</string>
     <string name="setting_wear_album_art_source">앨범 아트 소스</string>
-    <string name="setting_user_font">내 글꼴</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">이 휴대전화에서 .ttf 또는 .otf 파일 가져오기</string>
-    <string name="setting_user_font_loaded">%1$s · 탭하여 교체 또는 제거</string>
     <string name="user_font_pick">글꼴 파일 선택</string>
-    <string name="user_font_replace">교체</string>
     <string name="user_font_remove">제거</string>
-    <string name="user_font_imported">“%1$s”을(를) 가져왔습니다. 모든 글꼴 목록에서 선택할 수 있으며 현재 시계로 전송 중입니다.</string>
     <string name="user_font_removed">가져온 글꼴이 제거되었습니다.</string>
     <string name="user_font_error_too_large">해당 파일의 크기는 %1$s입니다. 시계로 빠르게 전송하려면 글꼴이 %2$s보다 작아야 합니다.</string>
     <string name="user_font_error_not_a_font">해당 파일은 이 휴대전화가 읽을 수 있는 글꼴이 아닙니다. TrueType 및 OpenType(.ttf, .otf)은 지원되지만 웹 글꼴(.woff, .woff2)은 지원되지 않습니다.</string>

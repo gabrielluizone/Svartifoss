@@ -637,6 +637,25 @@ class WatchThemeRepository(context: Context) {
         return renamed
     }
 
+    /** A saved layout must not bring a removed font back when it is applied again. */
+    @Synchronized
+    internal fun replaceRemovedFont(key: String) {
+        require(DeviceLocalAppearance.isUserFont(key))
+        val state = loadState()
+        val removed = WatchThemeValue.Text(key)
+        val updated = state.profiles.map { profile ->
+            if (DeviceLocalAppearance.FONT_KEYS.none { profile.settings[it] == removed }) return@map profile
+            val settings = profile.settings.mapValues { (setting, value) ->
+                if (setting in DeviceLocalAppearance.FONT_KEYS && value == removed) {
+                    WatchThemeValue.Text("google_sans")
+                } else value
+            }
+            profile.copy(settings = immutableThemeSettings(settings), updatedAt = System.currentTimeMillis(),
+                    revision = nextRevision(profile.revision))
+        }
+        if (updated != state.profiles) saveState(state.copy(profiles = updated))
+    }
+
     @Synchronized
     fun delete(profile: WatchThemeProfile): Boolean = delete(profile.id)
 

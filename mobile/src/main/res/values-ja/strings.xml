@@ -3020,14 +3020,8 @@
     <string name="wear_font_dancing_script_description">活発で個人的な雰囲気を持つ、流れるような手書きスクリプト</string>
     <string name="setting_wear_artist_text_mode">アーティストテキストの動作</string>
     <string name="setting_wear_album_art_source">アルバムアートのソース</string>
-    <string name="setting_user_font">自分のフォント</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">このスマートフォンから .ttf または .otf ファイルをインポート</string>
-    <string name="setting_user_font_loaded">%1$s · タップして置換または削除</string>
     <string name="user_font_pick">フォントファイルを選択</string>
-    <string name="user_font_replace">置換</string>
     <string name="user_font_remove">削除</string>
-    <string name="user_font_imported">「%1$s」をインポートしました。任意のフォント一覧から選択できます。時計へ送信中です。</string>
     <string name="user_font_removed">インポートしたフォントを削除しました。</string>
     <string name="user_font_error_too_large">そのファイルは %1$s です。時計へ素早く送るには、フォントを %2$s 未満にする必要があります。</string>
     <string name="user_font_error_not_a_font">そのファイルはこのスマートフォンで読み取れるフォントではありません。TrueType と OpenType（.ttf、.otf）は使用できますが、Web フォント（.woff、.woff2）は使用できません。</string>

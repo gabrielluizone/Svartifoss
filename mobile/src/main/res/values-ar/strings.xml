@@ -3063,14 +3063,8 @@ Svartifoss — أعمدة بازلت سوداء
     <string name="wear_font_dancing_script_description">خط يدوي متدفق بإحساس شخصي وحيوي</string>
     <string name="setting_wear_artist_text_mode">سلوك نص الفنان</string>
     <string name="setting_wear_album_art_source">مصدر صورة الألبوم</string>
-    <string name="setting_user_font">خطي الخاص</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">استيراد ملف .ttf أو .otf من هذا الهاتف</string>
-    <string name="setting_user_font_loaded">%1$s · اضغط للاستبدال أو الإزالة</string>
     <string name="user_font_pick">اختيار ملف خط</string>
-    <string name="user_font_replace">استبدال</string>
     <string name="user_font_remove">إزالة</string>
-    <string name="user_font_imported">تم استيراد «%1$s». اختره من أي قائمة خطوط؛ يجري إرساله إلى ساعتك.</string>
     <string name="user_font_removed">تمت إزالة الخط الذي استوردته.</string>
     <string name="user_font_error_too_large">حجم ذلك الملف %1$s. يجب أن يكون الخط أصغر من %2$s حتى يصل إلى الساعة بسرعة.</string>
     <string name="user_font_error_not_a_font">ذلك الملف ليس خطًا يمكن لهذا الهاتف قراءته. تعمل TrueType وOpenType (.ttf، .otf)؛ أما خطوط الويب (.woff، .woff2) فلا تعمل.</string>

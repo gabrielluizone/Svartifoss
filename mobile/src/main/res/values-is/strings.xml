@@ -3018,14 +3018,8 @@
     <string name="wear_font_dancing_script_description">Flæðandi handskrift með líflegri, persónulegri tilfinningu</string>
     <string name="setting_wear_artist_text_mode">Hegðun flytjandatexta</string>
     <string name="setting_wear_album_art_source">Uppruni plötuumslags</string>
-    <string name="setting_user_font">Mitt eigið letur</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Flytja inn .ttf- eða .otf-skrá úr þessum síma</string>
-    <string name="setting_user_font_loaded">%1$s · pikkaðu til að skipta út eða fjarlægja</string>
     <string name="user_font_pick">Veldu leturskrá</string>
-    <string name="user_font_replace">Skipta út</string>
     <string name="user_font_remove">Fjarlægja</string>
-    <string name="user_font_imported">„%1$s“ flutt inn. Veldu það í hvaða leturlista sem er; verið er að senda það í úrið þitt.</string>
     <string name="user_font_removed">Innflutta letrið þitt var fjarlægt.</string>
     <string name="user_font_error_too_large">Skráin er %1$s. Letur þarf að vera undir %2$s svo það komist hratt í úrið.</string>
     <string name="user_font_error_not_a_font">Skráin er ekki letur sem þessi sími getur lesið. TrueType og OpenType (.ttf, .otf) virka; vefletur (.woff, .woff2) virka ekki.</string>

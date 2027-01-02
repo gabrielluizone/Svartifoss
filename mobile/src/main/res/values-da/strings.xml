@@ -3024,14 +3024,8 @@
     <string name="wear_font_dancing_script_description">En flydende håndskrift med livlig, personlig følelse</string>
     <string name="setting_wear_artist_text_mode">Adfærd for kunstnertekst</string>
     <string name="setting_wear_album_art_source">Kilde til albumcover</string>
-    <string name="setting_user_font">Min egen skrifttype</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Importér en .ttf- eller .otf-fil fra denne telefon</string>
-    <string name="setting_user_font_loaded">%1$s · tryk for at erstatte eller fjerne</string>
     <string name="user_font_pick">Vælg en skrifttypefil</string>
-    <string name="user_font_replace">Erstat</string>
     <string name="user_font_remove">Fjern</string>
-    <string name="user_font_imported">“%1$s” blev importeret. Vælg den på en hvilken som helst skrifttypeliste; den sendes til dit ur.</string>
     <string name="user_font_removed">Din importerede skrifttype blev fjernet.</string>
     <string name="user_font_error_too_large">Filen er %1$s. En skrifttype skal være under %2$s for hurtigt at kunne nå uret.</string>
     <string name="user_font_error_not_a_font">Filen er ikke en skrifttype, som denne telefon kan læse. TrueType og OpenType (.ttf, .otf) virker; webskrifttyper (.woff, .woff2) gør ikke.</string>

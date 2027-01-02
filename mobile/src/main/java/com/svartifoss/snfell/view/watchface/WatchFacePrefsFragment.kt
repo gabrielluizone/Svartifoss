@@ -90,6 +90,7 @@ import com.svartifoss.snfell.common.SurfacePaletteResolver
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.TrackMetadataFields
 import com.svartifoss.snfell.common.UserFontContract
+import com.svartifoss.snfell.view.settings.DescribedListPreference
 import com.svartifoss.snfell.view.settings.UserFontStore
 import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.music.PlaylistShortcutStorage
@@ -146,6 +147,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         private const val HOME_PAGES_KEY = "home_pages_surface"
         private const val ARG_SECTION = "watchAppearanceSection"
         private const val ARG_HIGHLIGHT_KEY = "watchAppearanceHighlightKey"
+        private const val STATE_FONT_TARGET = "pendingFontTarget"
         private const val STATE_TYPOGRAPHY_TARGET = "watchTypographyTarget"
         private const val STATE_COLOR_TARGET = "watchColorTarget"
         private const val STATE_HOME_QUICK = "watchHomeQuick"
@@ -407,6 +409,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         section = arguments?.getString(ARG_SECTION) ?: SECTION_STYLE
+        pendingUserFontTarget = savedInstanceState?.getString(STATE_FONT_TARGET)
         homeShowsQuick = savedInstanceState?.getBoolean(STATE_HOME_QUICK) ?: false
         typographyTarget = savedInstanceState?.getString(STATE_TYPOGRAPHY_TARGET)
                 ?.let { saved -> runCatching { TypographyTarget.valueOf(saved) }.getOrNull() }
@@ -428,6 +431,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
+        outState.putString(STATE_FONT_TARGET, pendingUserFontTarget)
         outState.putBoolean(STATE_HOME_QUICK, homeShowsQuick)
         outState.putString(STATE_TYPOGRAPHY_TARGET, typographyTarget.name)
         outState.putString(STATE_COLOR_TARGET, colorTarget.name)
@@ -438,6 +442,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     /** Everything that turns the inflated preference tree into a working screen. Extracted so
      *  [resetCurrentFaceAppearance] can rebuild the screen from the (now cleared) values. */
     private fun wirePreferences() {
+        fontCatalogRevision = null
         applyArchivedOptionFilters()
         initListSummaries()
         initFaceDependencies()
@@ -504,7 +509,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 customColorDescription = R.string.setting_wear_accent_floor_custom_color_description
         )
         initAppearanceResetActions()
-        initUserFontRow()
+        initFontLibrary()
         initCustomArtworkRows()
         initAccentColorTarget(
                 modeKey = "wear_aod_color_mode",
@@ -653,6 +658,9 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             focusTypographyTarget(typographyTarget)
         }
 
+        root.findViewById<ImageButton>(R.id.font_add).setOnClickListener {
+            launchFontPicker(MiscPreferences.WEAR_FONT.key)
+        }
         root.findViewById<MaterialButton>(R.id.typography_font_button).setOnClickListener {
             openPreferenceDialog(MiscPreferences.WEAR_FONT.key)
         }
@@ -1101,6 +1109,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         val strokes = ColorStateList(checkedStates, intArrayOf(divider, accent, divider))
 
         root.findViewById<TextView>(R.id.typography_font_heading).setTextColor(textAccent)
+        root.findViewById<ImageButton>(R.id.font_add).imageTintList = ColorStateList.valueOf(textAccent)
 
         listOf(
                 R.id.typography_target_title,
@@ -3473,7 +3482,23 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 showArchived = showArchived)
         // "typewriter" has no row in wear_font_values at all any more (see archivedFonts's doc),
         // so it is never offered here regardless of showArchived.
-        applyGlobalFontEntries(showArchived)
+        val revision = UserFontStore.revision
+        if ((section == SECTION_HOME || section == SECTION_TYPOGRAPHY) &&
+                (revision != fontCatalogRevision || showArchived != lastShowArchivedFonts ||
+                        section != fontCatalogSection)) {
+            importedFonts = UserFontStore.entries(requireContext()).map { it.name to it.key }
+            applyGlobalFontEntries(showArchived)
+            if (section == SECTION_TYPOGRAPHY) {
+                applyTitleFontEntries(showArchived)
+                applyArtistFontEntries(showArchived)
+                applyClockFontEntries(showArchived)
+                applyTrackTimeFontEntries(showArchived)
+                applyLyricsFontEntries(showArchived)
+            }
+            fontCatalogSection = section
+            fontCatalogRevision = revision
+            lastShowArchivedFonts = showArchived
+        }
         filterArchivedListPreference(
                 key = "screen_buttons_bg_style",
                 entriesRes = R.array.screen_buttons_bg_entries,
@@ -3496,9 +3521,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 archived = archivedMiniButtonShapes,
                 defaultValue = "pill",
                 showArchived = showArchived)
-        // The imported font's row is archived too, and its visibility is not a picker filter, so
-        // it is refreshed here - the one function every "Show archived options" change runs.
-        refreshUserFontRow()
         filterArchivedListPreference(
                 key = "wear_album_art_source",
                 entriesRes = R.array.wear_album_art_source_entries,
@@ -3506,11 +3528,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 archived = archivedAlbumArtSources,
                 defaultValue = AlbumArtSource.DEFAULT.preferenceValue,
                 showArchived = showArchived)
-        applyTitleFontEntries(showArchived)
-        applyArtistFontEntries(showArchived)
-        applyClockFontEntries(showArchived)
-        applyTrackTimeFontEntries(showArchived)
-        applyLyricsFontEntries(showArchived)
         applyTitleColorEntries()
         applyElementToneEntries()
         // Before the additive catalog, which appends the queue's newer styles to what this leaves.
@@ -3650,11 +3667,13 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
     }
 
-    /** Returns the localized font names paired with their stable preference keys in display order. */
-    private fun sortedFontChoices(): List<Pair<String, String>> {
+    private var fontCatalogSection: String? = null
+    private var fontCatalogRevision: Int? = null
+    private var lastShowArchivedFonts = false
+    private val sortedFontChoices by lazy(LazyThreadSafetyMode.NONE) {
         val entries = resources.getStringArray(R.array.wear_font_entries)
         val values = resources.getStringArray(R.array.wear_font_values)
-        return entries.zip(values).sortedBy { it.first.lowercase() }
+        entries.zip(values).sortedBy { it.first.lowercase() }
     }
 
     private fun availableFontChoices(
@@ -3662,90 +3681,14 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             current: String,
             keepCurrentArchived: Boolean = true
     ): List<Pair<String, String>> {
-        val catalog = sortedFontChoices().filter { (_, value) ->
+        val catalog = sortedFontChoices.filter { (_, value) ->
             showArchived || value !in archivedFonts || (keepCurrentArchived && value == current)
         }
-        // The imported font is injected at runtime rather than declared in `wear_font_entries`,
-        // because whether it exists is a property of this phone: an XML row would offer a font that
-        // is not there on every install that has not imported one, and would also have to be
-        // translated into forty-five locales to say a name the user chose themselves. It leads the list
-        // - it is the one entry the person put there, and an alphabetical position among 143
-        // families would bury it.
-        val userFont = importedFontChoice(showArchived, current) ?: return catalog
-        return listOf(userFont) + catalog
+        return importedFonts + catalog
     }
 
-    /**
-     * The imported font's picker row, or null without a context.
-     *
-     * It was archived once, behind the developer "Show archived options" switch, and is offered on
-     * every install again. It has no entry in `wear_font_values`: the row is injected here at
-     * runtime, since whether an imported font exists is a property of this phone rather than of the
-     * catalogue. Before an import it reads "Import a font..." and opens the file picker.
-     */
-    @Suppress("UNUSED_PARAMETER")
-    private fun importedFontChoice(showArchived: Boolean, current: String): Pair<String, String>? {
-        val context = context ?: return null
-        val name = UserFontStore.displayName(context)
-        // Offered on every install again, since 2026-12-31: the owner asked for it back, and the
-        // row is how an import starts from inside any font list.
-        return (name ?: getString(R.string.wear_font_user_import)) to
-                DeviceLocalAppearance.USER_FONT_KEY
-    }
-
-    /**
-     * The font key whose picker asked for an import, so the chosen file can be applied to it.
-     *
-     * Without it, importing from inside the Artist picker would leave the font imported and the
-     * artist still on its previous family - the person did not open a file browser for its own
-     * sake, they were choosing a typeface for one element.
-     */
+    private var importedFonts: List<Pair<String, String>> = emptyList()
     private var pendingUserFontTarget: String? = null
-
-    /**
-     * Lets every font picker offer "My own font" whether or not one has been imported yet.
-     *
-     * The row is always listed, because a control that only appears once you have already found
-     * some other screen is a control nobody discovers. Choosing it with nothing imported must not
-     * persist `user_font` - that value would resolve through the catalogue's unknown-key fallback
-     * and quietly select the default typeface - so the change is **rejected** and the importer
-     * opened instead; the value is written afterwards, from [importUserFont], only if a real font
-     * arrived.
-     *
-     * Each listener chains to whatever was already installed ([initTypographyDependencies] owns
-     * `wear_font`'s), so this cannot silently drop an existing dependency callback.
-     */
-    private fun installUserFontPickerInterceptors() {
-        DeviceLocalAppearance.FONT_KEYS.forEach { key ->
-            val preference = findPreference<ListPreference>(key) ?: return@forEach
-            val existing = preference.onPreferenceChangeListener
-            preference.onPreferenceChangeListener =
-                    Preference.OnPreferenceChangeListener { changed, candidate ->
-                        if (candidate == DeviceLocalAppearance.USER_FONT_KEY &&
-                                context?.let(UserFontStore::hasFont) != true) {
-                            pendingUserFontTarget = key
-                            launchFontPicker()
-                            false
-                        } else {
-                            existing?.onPreferenceChange(changed, candidate) ?: true
-                        }
-                    }
-        }
-    }
-
-    /**
-     * Selects the freshly imported font for the picker that asked for it.
-     *
-     * Written through the `ListPreference` rather than into preferences directly, so the
-     * face-scoped data store, the row's summary and the contextual editor all learn about it -
-     * and after [refreshFontPickers], so the entry it is being set to already exists in the list.
-     */
-    private fun applyImportedFontTo(key: String) {
-        val preference = findPreference<ListPreference>(key) ?: return
-        preference.value = DeviceLocalAppearance.USER_FONT_KEY
-        refreshTypographyEditor()
-        notifyPreviewInteraction(key, DeviceLocalAppearance.USER_FONT_KEY)
-    }
 
     private fun applyGlobalFontEntries(showArchived: Boolean) {
         val pref = findPreference<ListPreference>(MiscPreferences.WEAR_FONT.key) ?: return
@@ -5274,42 +5217,22 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
 
     // ------------------------------------------------------ imported font / own pictures
 
-    /**
-     * Wires the "My own font" row: import when empty, replace-or-remove when loaded.
-     *
-     * A dialog rather than two rows, because "remove" is only meaningful once something is loaded
-     * and a permanently-present remove button on an empty slot reads as broken. The summary carries
-     * the loaded name so the row answers "which font" without being opened.
-     */
-    private fun initUserFontRow() {
-        val preference = findPreference<Preference>("user_font_import") ?: return
-        preference.onPreferenceClickListener = Preference.OnPreferenceClickListener {
-            val context = requireContext()
-            if (UserFontStore.hasFont(context)) {
-                AlertDialog.Builder(context)
-                        .setTitle(R.string.setting_user_font)
-                        .setMessage(UserFontStore.displayName(context))
-                        .setNegativeButton(android.R.string.cancel, null)
-                        .setNeutralButton(R.string.user_font_remove) { _, _ -> removeUserFont() }
-                        .setPositiveButton(R.string.user_font_replace) { _, _ -> launchFontPicker() }
-                        .show()
-                        .tintSvtfsButtons()
-            } else {
-                launchFontPicker()
-            }
-            true
+    private fun initFontLibrary() {
+        DeviceLocalAppearance.FONT_KEYS.forEach { key ->
+            val preference = findPreference<DescribedListPreference>(key) ?: return@forEach
+            preference.addFont = { launchFontPicker(key) }
+            preference.removeFont = ::confirmFontRemoval
         }
-        refreshUserFontRow()
-        // After initTypographyDependencies, so chaining picks up the listener it installed.
-        installUserFontPickerInterceptors()
     }
 
-    private fun launchFontPicker() {
+    private fun launchFontPicker(key: String) {
+        pendingUserFontTarget = key
         try {
             importFontLauncher.launch(UserFontContract.PICKER_MIME_TYPES)
         } catch (e: android.content.ActivityNotFoundException) {
             // A watch-paired phone without any documents provider is unusual but not impossible,
             // and an unhandled crash here would take down the settings screen.
+            pendingUserFontTarget = null
             Timber.w(e, "No document picker is available for the font import")
             Notice.error(requireContext(), R.string.user_font_error_unreadable)
         }
@@ -5331,11 +5254,12 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             }
             when (result) {
                 is UserFontStore.ImportResult.Imported -> {
-                    Notice.done(context, getString(R.string.user_font_imported, result.displayName))
-                    // Rebuild the lists first: applyImportedFontTo selects an entry, and it has to
-                    // be one the picker already carries.
                     refreshFontPickers()
-                    pendingUserFontTarget?.let(::applyImportedFontTo)
+                    pendingUserFontTarget?.let { key ->
+                        findPreference<DescribedListPreference>(key)?.applyChoice(result.key)
+                        refreshTypographyEditor()
+                    }
+                    Notice.done(context, getString(R.string.user_font_ready, result.displayName))
                 }
                 is UserFontStore.ImportResult.TooLarge -> Notice.error(context, getString(R.string.user_font_error_too_large,
                                 android.text.format.Formatter.formatShortFileSize(
@@ -5351,42 +5275,36 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
     }
 
-    private fun removeUserFont() {
-        val context = requireContext().applicationContext
-        lifecycleScope.launch {
-            withContext(Dispatchers.IO) { UserFontStore.clear(context) }
-            if (!isAdded) return@launch
-            Notice.done(context, R.string.user_font_removed)
-            refreshFontPickers()
-        }
+    private fun confirmFontRemoval(key: String, name: String, onRemoved: () -> Unit) {
+        AlertDialog.Builder(requireContext())
+                .setTitle(R.string.user_font_remove)
+                .setMessage(getString(R.string.user_font_confirm_remove, name))
+                .setNegativeButton(android.R.string.cancel, null)
+                .setPositiveButton(R.string.user_font_remove) { _, _ ->
+                    val app = requireContext().applicationContext
+                    viewLifecycleOwner.lifecycleScope.launch {
+                        val removed = withContext(Dispatchers.IO) { UserFontStore.remove(app, key) }
+                        if (!removed) {
+                            Notice.error(app, R.string.user_font_remove_failed)
+                            return@launch
+                        }
+                        // ListPreference caches its own selection even after scoped prefs change.
+                        DeviceLocalAppearance.FONT_KEYS.forEach { prefKey ->
+                            val pref = findPreference<ListPreference>(prefKey)
+                            if (pref?.value == key) pref.value = "google_sans"
+                        }
+                        refreshFontPickers()
+                        onRemoved()
+                        Notice.done(app, R.string.user_font_removed)
+                    }
+                }
+                .show().tintSvtfsButtons()
     }
 
-    /**
-     * Re-derives every picker that can offer the imported font, and the row that manages it.
-     *
-     * All six font controls, not only the global one: each is built from the same catalog, so an
-     * import that refreshed one would leave the other five unable to select the font that is now
-     * on the phone.
-     */
     private fun refreshFontPickers() {
-        // The one function that rebuilds every font picker from the catalog, so an import cannot
-        // reach some of the six and not others.
         applyArchivedOptionFilters()
-        refreshUserFontRow()
         refreshTypographyEditor()
         notifyPreviewInteraction(MiscPreferences.WEAR_FONT.key, null)
-    }
-
-    private fun refreshUserFontRow() {
-        val preference = findPreference<Preference>("user_font_import") ?: return
-        val name = context?.let(UserFontStore::displayName)
-        // No longer archived: the import is offered to everyone, beside the font lists it feeds.
-        preference.isVisible = true
-        preference.summary = if (name == null) {
-            getString(R.string.setting_user_font_empty)
-        } else {
-            getString(R.string.setting_user_font_loaded, name)
-        }
     }
 
     /** Opens the picker for each device-local artwork source, and keeps both summaries current. */

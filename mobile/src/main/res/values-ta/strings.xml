@@ -505,14 +505,8 @@
     <string name="wear_font_dancing_script_description">உயிரோட்டமான, தனிப்பட்ட உணர்வுள்ள ஓடும் கையெழுத்து script</string>
     <string name="setting_wear_artist_text_mode">கலைஞர் உரை நடத்தை</string>
     <string name="setting_wear_album_art_source">ஆல்பம் கலைப்பட மூலம்</string>
-    <string name="setting_user_font">என் சொந்த எழுத்துரு</string>
-    <string name="wear_font_user_import">என் சொந்த எழுத்துரு…</string>
-    <string name="setting_user_font_empty">இந்த தொலைபேசியிலிருந்து .ttf அல்லது .otf கோப்பை இறக்குமதி செய்</string>
-    <string name="setting_user_font_loaded">%1$s · மாற்ற அல்லது அகற்ற தட்டவும்</string>
     <string name="user_font_pick">எழுத்துரு கோப்பைத் தேர்ந்தெடு</string>
-    <string name="user_font_replace">மாற்று</string>
     <string name="user_font_remove">அகற்று</string>
-    <string name="user_font_imported">“%1$s” இறக்குமதி செய்யப்பட்டது. எந்த எழுத்துரு பட்டியலிலும் அதைத் தேர்ந்தெடுக்கவும்; அது உங்கள் கடிகாரத்திற்கு அனுப்பப்படுகிறது.</string>
     <string name="user_font_removed">நீங்கள் இறக்குமதி செய்த எழுத்துரு அகற்றப்பட்டது.</string>
     <string name="user_font_error_too_large">அந்த கோப்பு %1$s. கடிகாரத்திற்கு விரைவாக அனுப்ப எழுத்துரு %2$s-க்கு கீழ் இருக்க வேண்டும்.</string>
     <string name="user_font_error_not_a_font">இந்த தொலைபேசி படிக்கக்கூடிய எழுத்துரு அந்த கோப்பு அல்ல. TrueType மற்றும் OpenType (.ttf, .otf) வேலை செய்யும்; web fonts (.woff, .woff2) வேலை செய்யாது.</string>

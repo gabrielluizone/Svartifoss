@@ -505,14 +505,8 @@
     <string name="wear_font_dancing_script_description">Script ـێکی دەستنووسی ڕەوان بە هەستی زیندوو و کەسی</string>
     <string name="setting_wear_artist_text_mode">هەڵسوکەوتی دەقی هونەرمەند</string>
     <string name="setting_wear_album_art_source">سەرچاوەی وێنەی ئالبوم</string>
-    <string name="setting_user_font">فۆنتی خۆم</string>
-    <string name="wear_font_user_import">فۆنتی خۆم…</string>
-    <string name="setting_user_font_empty">فایلی .ttf یان .otf لەم مۆبایلەوە هاوردە بکە</string>
-    <string name="setting_user_font_loaded">%1$s · بۆ گۆڕین یان لابردن تاپ بکە</string>
     <string name="user_font_pick">فایلی فۆنت هەڵبژێرە</string>
-    <string name="user_font_replace">جێگۆڕکێ</string>
     <string name="user_font_remove">لابردن</string>
-    <string name="user_font_imported">“%1$s” هاوردە کرا. لە هەر لیستێکی فۆنتدا هەڵیبژێرە؛ بۆ کاتژمێرەکەت دەنێردرێت.</string>
     <string name="user_font_removed">فۆنتە هاوردەکراوەکەت لابرا.</string>
     <string name="user_font_error_too_large">ئەو فایلە %1$s ـە. فۆنت دەبێت لە %2$s بچووکتر بێت بۆ ئەوەی بە خێرایی بگاتە کاتژمێر.</string>
     <string name="user_font_error_not_a_font">ئەو فایلە فۆنتێک نییە کە ئەم مۆبایلە بتوانێت بیخوێنێتەوە. TrueType و OpenType (.ttf, .otf) کاردەکەن؛ web fonts (.woff, .woff2) کارناکەن.</string>

@@ -3011,14 +3011,8 @@
     <string name="wear_font_dancing_script_description">Un script de mână cursiv, cu o senzație vie și personală</string>
     <string name="setting_wear_artist_text_mode">Comportamentul textului artistului</string>
     <string name="setting_wear_album_art_source">Sursa copertei albumului</string>
-    <string name="setting_user_font">Fontul meu</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Importă un fișier .ttf sau .otf de pe acest telefon</string>
-    <string name="setting_user_font_loaded">%1$s · atinge pentru a înlocui sau elimina</string>
     <string name="user_font_pick">Alege un fișier de font</string>
-    <string name="user_font_replace">Înlocuiește</string>
     <string name="user_font_remove">Elimină</string>
-    <string name="user_font_imported">„%1$s” a fost importat. Alege-l din orice listă de fonturi; este trimis către ceasul tău.</string>
     <string name="user_font_removed">Fontul importat a fost eliminat.</string>
     <string name="user_font_error_too_large">Fișierul are %1$s. Un font trebuie să aibă sub %2$s pentru a putea ajunge rapid pe ceas.</string>
     <string name="user_font_error_not_a_font">Fișierul nu este un font pe care acest telefon îl poate citi. TrueType și OpenType (.ttf, .otf) funcționează; fonturile web (.woff, .woff2) nu.</string>

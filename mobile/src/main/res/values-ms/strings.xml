@@ -3020,14 +3020,8 @@
     <string name="wear_font_dancing_script_description">Aksara tulisan tangan mengalir dengan nuansa hidup dan personal</string>
     <string name="setting_wear_artist_text_mode">Tingkah laku teks artis</string>
     <string name="setting_wear_album_art_source">Sumber sampul album</string>
-    <string name="setting_user_font">Fon saya sendiri</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Import fail .ttf atau .otf daripada telefon ini</string>
-    <string name="setting_user_font_loaded">%1$s · ketik untuk mengganti atau mengalih keluar</string>
     <string name="user_font_pick">Pilih fail fon</string>
-    <string name="user_font_replace">Ganti</string>
     <string name="user_font_remove">Alih keluar</string>
-    <string name="user_font_imported">“%1$s” diimport. Pilihnya dalam mana-mana senarai fon; ia sedang dihantar ke jam tangan anda.</string>
     <string name="user_font_removed">Fon yang anda import telah dialih keluar.</string>
     <string name="user_font_error_too_large">Fail itu bersaiz %1$s. Fon mestilah kurang daripada %2$s supaya ia boleh sampai ke jam tangan dengan cepat.</string>
     <string name="user_font_error_not_a_font">Fail itu bukan fon yang boleh dibaca oleh telefon ini. TrueType dan OpenType (.ttf, .otf) berfungsi; fon web (.woff, .woff2) tidak.</string>

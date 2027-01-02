@@ -3047,14 +3047,8 @@ Tuwing pina-vibrate ng Vibration Center ang relo, magpapakita ang Svartifoss ng 
     <string name="wear_font_dancing_script_description">Dumadaloy na handwritten script na may masigla at personal na pakiramdam</string>
     <string name="setting_wear_artist_text_mode">Gawi ng text ng artist</string>
     <string name="setting_wear_album_art_source">Pinagmulan ng album art</string>
-    <string name="setting_user_font">Sarili kong font</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Mag-import ng .ttf o .otf file mula sa teleponong ito</string>
-    <string name="setting_user_font_loaded">%1$s · i-tap para palitan o alisin</string>
     <string name="user_font_pick">Pumili ng font file</string>
-    <string name="user_font_replace">Palitan</string>
     <string name="user_font_remove">Alisin</string>
-    <string name="user_font_imported">Na-import ang “%1$s”. Piliin ito sa anumang font list; ipinapadala na ito sa iyong relo.</string>
     <string name="user_font_removed">Inalis ang na-import mong font.</string>
     <string name="user_font_error_too_large">%1$s ang file na iyon. Kailangang mas maliit sa %2$s ang font para mabilis itong maipadala sa relo.</string>
     <string name="user_font_error_not_a_font">Hindi font na kayang basahin ng teleponong ito ang file na iyon. Gumagana ang TrueType at OpenType (.ttf, .otf); hindi gumagana ang mga web font (.woff, .woff2).</string>

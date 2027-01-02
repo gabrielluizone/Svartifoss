@@ -3047,14 +3047,8 @@ Amikor a Vibration Center megrezegteti az órát, a Svartifoss felugró ablakban
     <string name="wear_font_dancing_script_description">Folyó kézírásos script élénk, személyes érzettel</string>
     <string name="setting_wear_artist_text_mode">Előadószöveg viselkedése</string>
     <string name="setting_wear_album_art_source">Albumborító forrása</string>
-    <string name="setting_user_font">Saját betűtípusom</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">.tt﻿f vagy .otf fájl importálása erről a telefonról</string>
-    <string name="setting_user_font_loaded">%1$s · koppints a cseréhez vagy eltávolításhoz</string>
     <string name="user_font_pick">Betűtípusfájl kiválasztása</string>
-    <string name="user_font_replace">Csere</string>
     <string name="user_font_remove">Eltávolítás</string>
-    <string name="user_font_imported">A(z) „%1$s” importálva. Válaszd ki bármely betűtípuslistából; a rendszer éppen elküldi az órádra.</string>
     <string name="user_font_removed">Az importált betűtípus eltávolítva.</string>
     <string name="user_font_error_too_large">A fájl mérete %1$s. A betűtípusnak %2$s alatt kell lennie, hogy gyorsan eljusson az órára.</string>
     <string name="user_font_error_not_a_font">Ez a fájl nem olyan betűtípus, amelyet ez a telefon olvasni tud. A TrueType és OpenType (.ttf, .otf) működik; a webes betűtípusok (.woff, .woff2) nem.</string>

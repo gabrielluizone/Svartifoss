@@ -8,6 +8,8 @@
 
     <!-- Appearance -->
     <string name="category_appearance">Aparência</string>
+    <string name="setting_app_font">Tipo de letra da aplicação</string>
+    <string name="app_font_system">Tipo de letra do sistema</string>
     <string name="setting_theme">Tema</string>
     <string name="theme_light">Branco Nítido</string>
     <string name="theme_dark">Preto Total</string>
@@ -3138,14 +3140,14 @@
     <string name="wear_font_dancing_script_description">Uma escrita manuscrita fluida com um caráter vivo e pessoal</string>
     <string name="setting_wear_artist_text_mode">Comportamento do texto do artista</string>
     <string name="setting_wear_album_art_source">Fonte da capa do álbum</string>
-    <string name="setting_user_font">O meu tipo de letra</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Importar um ficheiro .ttf ou .otf deste telemóvel</string>
-    <string name="setting_user_font_loaded">%1$s · toque para substituir ou remover</string>
+    <string name="font_group_imported">Tipos de letra importados</string>
+    <string name="font_group_included">Tipos de letra da aplicação</string>
+    <string name="user_font_remove_named">Remover %1$s</string>
+    <string name="user_font_confirm_remove">Remover “%1$s” da aplicação? Os textos que utilizam este tipo de letra passarão a usar Google Sans. O ficheiro original será mantido no telemóvel.</string>
+    <string name="user_font_remove_failed">Não foi possível remover este tipo de letra.</string>
+    <string name="user_font_ready">“%1$s” já está disponível.</string>
     <string name="user_font_pick">Escolher um ficheiro de tipo de letra</string>
-    <string name="user_font_replace">Substituir</string>
     <string name="user_font_remove">Remover</string>
-    <string name="user_font_imported">“%1$s” importado. Selecione-o em qualquer lista de tipos de letra; está a ser enviado para o relógio.</string>
     <string name="user_font_removed">O tipo de letra importado foi removido.</string>
     <string name="user_font_error_too_large">Esse ficheiro tem %1$s. Um tipo de letra tem de ter menos de %2$s para chegar rapidamente ao relógio.</string>
     <string name="user_font_error_not_a_font">Esse ficheiro não é um tipo de letra que este telemóvel consiga ler. TrueType e OpenType (.ttf, .otf) funcionam; tipos de letra Web (.woff, .woff2) não.</string>

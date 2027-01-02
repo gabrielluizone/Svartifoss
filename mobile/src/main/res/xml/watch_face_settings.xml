@@ -450,19 +450,6 @@
         <com.svartifoss.snfell.view.watchface.TypographyEditorPreference
             android:key="typography_editor_surface" />
 
-        <!-- Imports a .ttf/.otf from the user's own storage and adds it to every font picker.
-             It sits in the *editor* category rather than with the legacy font rows below for the
-             reason those rows are hidden: this one has to stay on screen. It is also not a
-             typography setting - it stores a file plus a display name in `user_font_name`, and
-             the pickers gain their row at runtime - so it has no editor spec to be given, which
-             is exactly what every row in the hidden categories must have. -->
-        <Preference
-            android:key="user_font_import"
-            android:icon="@drawable/ic_upload_file"
-            android:title="@string/setting_user_font"
-            android:summary="@string/setting_user_font_empty"
-            android:layout="@layout/pref_item" />
-
     </PreferenceCategory>
 
     <PreferenceCategory

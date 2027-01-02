@@ -3,6 +3,7 @@
 
     <!-- Svartifoss Control — Material Design 2, day/night adaptive -->
     <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="viewInflaterClass">com.svartifoss.snfell.view.settings.PhoneFontInflater</item>
         <item name="colorPrimary">@color/svtfs_accent</item>
         <item name="colorPrimaryDark">@color/svtfs_sage_dark</item>
         <item name="colorAccent">@color/svtfs_accent</item>
@@ -143,6 +144,7 @@
          ActionEditorActivity down on launch. Claiming the no-title branch never reaches that
          question. The title strip it gives up is one neither dialog activity ever set. -->
     <style name="SvtfsDialogBase" parent="Theme.MaterialComponents.DayNight.Dialog">
+        <item name="viewInflaterClass">com.svartifoss.snfell.view.settings.PhoneFontInflater</item>
         <item name="svtfsPageBackground">@color/svtfs_background</item>
         <item name="windowNoTitle">true</item>
         <item name="android:windowNoTitle">true</item>
@@ -172,6 +174,7 @@
          screen, so the card's corners and inset would frame a face that should be floating on
          the app background. No title bar, no dim scrim over an opaque full-screen background. -->
     <style name="SvtfsFullScreenPreviewDialog" parent="Theme.MaterialComponents.DayNight.Dialog">
+        <item name="viewInflaterClass">com.svartifoss.snfell.view.settings.PhoneFontInflater</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
         <item name="android:windowIsFloating">false</item>
@@ -197,6 +200,7 @@
          corners and the metric-fixed bar buttons. Colors that must follow the runtime accent
          are still applied per-dialog after show(). -->
     <style name="SvtfsAlertDialogTheme" parent="ThemeOverlay.MaterialComponents.Dialog.Alert">
+        <item name="viewInflaterClass">com.svartifoss.snfell.view.settings.PhoneFontInflater</item>
         <item name="android:windowBackground">@drawable/dialog_bg_svtfs</item>
         <item name="buttonBarPositiveButtonStyle">@style/SvtfsDialogButton</item>
         <item name="buttonBarNegativeButtonStyle">@style/SvtfsDialogButton</item>

@@ -13,6 +13,7 @@ import com.google.android.gms.wearable.WearableListenerService
 import com.matejdro.wearutils.messages.sendMessageToNearestClient
 import com.svartifoss.snfell.common.CatalogFontContract
 import com.svartifoss.snfell.common.CommPaths
+import com.svartifoss.snfell.common.DeviceLocalAppearance
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.watch.config.PreferencesBus
@@ -32,6 +33,10 @@ import timber.log.Timber
 /** A stored item and a live notification can describe the same revision of a font. */
 internal class CatalogFontTransfers(private val holds: (String) -> Boolean) {
     private val lock = Mutex()
+
+    suspend fun remove(key: String) {
+        lock.withLock { FetchedFonts.removeImported(key) }
+    }
 
     suspend fun receive(key: String, download: suspend () -> Unit) {
         lock.withLock {
@@ -62,11 +67,19 @@ internal class CatalogFontAsks(private val pauseMs: Long) {
 class CatalogFontReceiver : WearableListenerService() {
 
     override fun onDataChanged(dataEvents: DataEventBuffer) {
-        val arrived = dataEvents.filter { it.type == DataEvent.TYPE_CHANGED }
-                .mapNotNull { fontIn(it.dataItem) }
-        if (arrived.isEmpty()) return
+        val changes = dataEvents.mapNotNull { event ->
+            if (event.type == DataEvent.TYPE_DELETED) {
+                val key = CatalogFontContract.keyFrom(event.dataItem.uri.path)
+                key?.takeIf(DeviceLocalAppearance::isLibraryFont)?.let { it to null }
+            } else fontIn(event.dataItem)
+        }
+        if (changes.isEmpty()) return
         val context = applicationContext
-        scope.launch { arrived.forEach { (key, asset) -> receive(context, key, asset) } }
+        scope.launch {
+            changes.forEach { (key, asset) ->
+                if (asset == null) transfers.remove(key) else receive(context, key, asset)
+            }
+        }
     }
 
     companion object {

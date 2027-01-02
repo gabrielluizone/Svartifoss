@@ -9,6 +9,8 @@
 
     <!-- Appearance -->
     <string name="category_appearance">Appearance</string>
+    <string name="setting_app_font">App font</string>
+    <string name="app_font_system">System font</string>
     <string name="setting_theme">Theme</string>
     <string name="theme_light">Clearly White</string>
     <string name="theme_dark">Just Black</string>
@@ -3481,17 +3483,14 @@
     <string name="setting_wear_album_art_source">Album art source</string>
 
     <!-- Imported font -->
-    <string name="setting_user_font">My own font</string>
-    <!-- The row every font picker carries when nothing has been imported yet: selecting it opens
-         the file picker instead of persisting a value. Once a font is loaded the picker shows its
-         own file name here instead. -->
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Import a .ttf or .otf file from this phone</string>
-    <string name="setting_user_font_loaded">%1$s · tap to replace or remove</string>
+    <string name="font_group_imported">Imported fonts</string>
+    <string name="font_group_included">Included fonts</string>
+    <string name="user_font_remove_named">Remove %1$s</string>
+    <string name="user_font_confirm_remove">Remove “%1$s” from the app? Any text using it will switch to Google Sans. The original file will stay on your phone.</string>
+    <string name="user_font_remove_failed">Could not remove this font.</string>
+    <string name="user_font_ready">“%1$s” is ready to use.</string>
     <string name="user_font_pick">Choose a font file</string>
-    <string name="user_font_replace">Replace</string>
     <string name="user_font_remove">Remove</string>
-    <string name="user_font_imported">“%1$s” imported. Pick it in any font list; it is being sent to your watch.</string>
     <string name="user_font_removed">Your imported font was removed.</string>
     <string name="user_font_error_too_large">That file is %1$s. A font has to be under %2$s so it can reach the watch quickly.</string>
     <string name="user_font_error_not_a_font">That file isn’t a font this phone can read. TrueType and OpenType (.ttf, .otf) work; web fonts (.woff, .woff2) do not.</string>

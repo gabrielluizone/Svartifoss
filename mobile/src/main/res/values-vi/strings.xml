@@ -3043,14 +3043,8 @@ Mỗi khi Vibration Center làm đồng hồ rung, Svartifoss sẽ hiển thị 
     <string name="wear_font_dancing_script_description">Kiểu chữ viết tay trôi chảy với cảm giác sinh động, cá nhân</string>
     <string name="setting_wear_artist_text_mode">Cách hiển thị chữ nghệ sĩ</string>
     <string name="setting_wear_album_art_source">Nguồn ảnh album</string>
-    <string name="setting_user_font">Phông chữ của tôi</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Nhập tệp .ttf hoặc .otf từ điện thoại này</string>
-    <string name="setting_user_font_loaded">%1$s · chạm để thay thế hoặc xóa</string>
     <string name="user_font_pick">Chọn tệp phông chữ</string>
-    <string name="user_font_replace">Thay thế</string>
     <string name="user_font_remove">Xóa</string>
-    <string name="user_font_imported">Đã nhập “%1$s”. Chọn nó trong bất kỳ danh sách phông chữ nào; phông đang được gửi đến đồng hồ của bạn.</string>
     <string name="user_font_removed">Phông chữ bạn đã nhập đã bị xóa.</string>
     <string name="user_font_error_too_large">Tệp đó có kích thước %1$s. Phông chữ phải nhỏ hơn %2$s để có thể chuyển nhanh đến đồng hồ.</string>
     <string name="user_font_error_not_a_font">Tệp đó không phải phông chữ mà điện thoại này có thể đọc. TrueType và OpenType (.ttf, .otf) dùng được; phông web (.woff, .woff2) thì không.</string>

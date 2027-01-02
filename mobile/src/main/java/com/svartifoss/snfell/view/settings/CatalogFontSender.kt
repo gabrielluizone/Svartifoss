@@ -1,12 +1,14 @@
 package com.svartifoss.snfell.view.settings
 
 import android.content.Context
+import android.net.Uri
 import com.google.android.gms.wearable.Asset
 import com.google.android.gms.wearable.MessageEvent
 import com.google.android.gms.wearable.PutDataRequest
 import com.google.android.gms.wearable.Wearable
 import com.svartifoss.snfell.common.CatalogFontContract
 import com.svartifoss.snfell.common.CommPaths
+import com.svartifoss.snfell.common.DeviceLocalAppearance
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -54,13 +56,33 @@ internal object CatalogFontSender {
         }
     }
 
-    private suspend fun send(context: Context, key: String) {
-        val resource = WatchFontCatalog.bundledResourceFor(key) ?: run {
-            Timber.i("The watch asked for a font this version does not have: %s", key)
-            return
+    /** Serialize removal with replies to requests that were already in flight. */
+    fun removeImported(context: Context, key: String) {
+        require(DeviceLocalAppearance.isLibraryFont(key))
+        scope.launch {
+            lock.withLock {
+                try {
+                    val node = Wearable.getNodeClient(context).localNode.await()
+                    val uri = Uri.Builder().scheme("wear").authority(node.id)
+                            .path(CatalogFontContract.pathFor(key)).build()
+                    Wearable.getDataClient(context).deleteDataItems(uri).await()
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (e: Exception) {
+                    Timber.w(e, "Could not remove a watch font")
+                }
+            }
         }
+    }
+
+    private suspend fun send(context: Context, key: String) {
         try {
-            val bytes = context.resources.openRawResource(resource).use { it.readBytes() }
+            val bytes = if (DeviceLocalAppearance.isLibraryFont(key)) {
+                UserFontStore.bytesForWatch(context, key) ?: return
+            } else {
+                val resource = WatchFontCatalog.bundledResourceFor(key) ?: return
+                context.resources.openRawResource(resource).use { it.readBytes() }
+            }
             val request = PutDataRequest.create(CatalogFontContract.pathFor(key)).apply {
                 // New every time: a put equal to the stored one is not announced, and a watch that
                 // asks does not have the file.

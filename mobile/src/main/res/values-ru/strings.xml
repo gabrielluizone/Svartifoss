@@ -3015,14 +3015,8 @@
     <string name="wear_font_dancing_script_description">Плавный рукописный шрифт с живым личным характером</string>
     <string name="setting_wear_artist_text_mode">Поведение текста исполнителя</string>
     <string name="setting_wear_album_art_source">Источник обложки альбома</string>
-    <string name="setting_user_font">Мой шрифт</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Импортировать файл .ttf или .otf с этого телефона</string>
-    <string name="setting_user_font_loaded">%1$s · нажмите, чтобы заменить или удалить</string>
     <string name="user_font_pick">Выбрать файл шрифта</string>
-    <string name="user_font_replace">Заменить</string>
     <string name="user_font_remove">Удалить</string>
-    <string name="user_font_imported">«%1$s» импортирован. Выберите его в любом списке шрифтов; он отправляется на ваши часы.</string>
     <string name="user_font_removed">Импортированный шрифт удалён.</string>
     <string name="user_font_error_too_large">Размер файла — %1$s. Шрифт должен быть меньше %2$s, чтобы быстро передаться на часы.</string>
     <string name="user_font_error_not_a_font">Этот файл не является шрифтом, который может прочитать телефон. TrueType и OpenType (.ttf, .otf) поддерживаются; веб-шрифты (.woff, .woff2) — нет.</string>

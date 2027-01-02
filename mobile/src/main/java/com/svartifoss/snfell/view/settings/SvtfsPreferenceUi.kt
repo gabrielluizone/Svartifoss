@@ -93,6 +93,7 @@ internal fun Fragment.showSvtfsColorPickerDialog(
     // The hint is the value's own shape rather than a word, so it needs no translation and says
     // more than a label would about what may be typed here.
     val hexField = EditText(ctx).apply {
+        PhoneTypeface.applyTo(this)
         setSingleLine()
         hint = "#RRGGBB"
         filters = arrayOf(InputFilter.LengthFilter(9))
@@ -194,6 +195,7 @@ internal fun Fragment.showSvtfsColorPickerDialog(
     val recent = ColorHistory.parse(prefs.getString(ColorHistory.PREFERENCE_KEY, null))
     if (recent.isNotEmpty()) {
         root.addView(TextView(ctx).apply {
+            PhoneTypeface.applyTo(this)
             setText(R.string.color_picker_recent)
             setTextColor(secondary)
             setTextSize(TypedValue.COMPLEX_UNIT_SP, 12f)

@@ -41,25 +41,15 @@ package com.svartifoss.snfell.common
  */
 object DeviceLocalAppearance {
 
-    /**
-     * The [MiscPreferences.WEAR_FONT] catalog key meaning "the typeface I imported".
-     *
-     * One slot rather than a library. A per-element override ([MiscPreferences.WEAR_TITLE_FONT] and
-     * its four siblings) may select it exactly like any bundled family, so the imported face can be
-     * given to the title alone; they all resolve to the same file, because the question a second
-     * imported font would answer - "which of my fonts" - is one a watch with no file browser cannot
-     * ask, and the phone would then have to name and manage a collection to serve a control that
-     * shows one line of text.
-     *
-     * Deliberately not `"custom"`: that word already means an explicitly-picked *colour* across
-     * this codebase ([MiscPreferences.WEAR_ARTIST_COLOR_MODE] and every sibling), and a font key
-     * reading `custom` beside a colour mode reading `custom` invites exactly the confusion where
-     * one is migrated as the other.
-     */
+    /** Existing installations and backups use this one fixed file. */
     const val USER_FONT_KEY: String = "user_font"
 
-    /** True when [fontKey] names the user's own imported typeface. */
-    fun isUserFont(fontKey: String?): Boolean = fontKey == USER_FONT_KEY
+    // Content IDs fit the fetched-font protocol and never contain user-supplied path components.
+    private val importedKey = Regex("user_font_[0-9a-f]{30}")
+
+    fun isLibraryFont(key: String?): Boolean = key != null && importedKey.matches(key)
+
+    fun isUserFont(fontKey: String?): Boolean = fontKey == USER_FONT_KEY || isLibraryFont(fontKey)
 
     /**
      * Every preference that can hold [USER_FONT_KEY].
@@ -90,7 +80,7 @@ object DeviceLocalAppearance {
                                     .map { it.preferenceValue }
                                     .toSet())
 
-    /** Every value any key may hold that makes a theme unpublishable, without the pairing. */
+    /** Fixed device-local values. Imported IDs are checked by [isDeviceLocal]. */
     val ALL_VALUES: Set<String> = VALUES_BY_KEY.values.flatten().toSet()
 
     /**
@@ -101,7 +91,8 @@ object DeviceLocalAppearance {
      * another, and a set-wide check would punch a hole in the vocabulary sweep.
      */
     fun isDeviceLocal(key: String, value: String?): Boolean =
-            value != null && VALUES_BY_KEY[key]?.contains(value) == true
+            if (key in FONT_KEYS) isUserFont(value)
+            else value != null && VALUES_BY_KEY[key]?.contains(value) == true
 
     /**
      * The first device-local setting in [settings], or null when the theme can be published.
@@ -111,9 +102,9 @@ object DeviceLocalAppearance {
      * single thing to say either way.
      */
     fun firstDeviceLocal(settings: Map<String, String?>): Pair<String, String>? {
-        for ((key, values) in VALUES_BY_KEY) {
+        for (key in VALUES_BY_KEY.keys) {
             val value = settings[key] ?: continue
-            if (value in values) return key to value
+            if (isDeviceLocal(key, value)) return key to value
         }
         return null
     }

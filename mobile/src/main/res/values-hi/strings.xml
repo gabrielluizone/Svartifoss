@@ -3047,14 +3047,8 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string name="wear_font_dancing_script_description">जीवंत, निजी एहसास वाली बहती हस्तलिखित स्क्रिप्ट</string>
     <string name="setting_wear_artist_text_mode">आर्टिस्ट टेक्स्ट व्यवहार</string>
     <string name="setting_wear_album_art_source">एल्बम आर्ट स्रोत</string>
-    <string name="setting_user_font">मेरा अपना फ़ॉन्ट</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">इस फ़ोन से .ttf या .otf फ़ाइल इंपोर्ट करें</string>
-    <string name="setting_user_font_loaded">%1$s · बदलने या हटाने के लिए टैप करें</string>
     <string name="user_font_pick">फ़ॉन्ट फ़ाइल चुनें</string>
-    <string name="user_font_replace">बदलें</string>
     <string name="user_font_remove">हटाएँ</string>
-    <string name="user_font_imported">“%1$s” इंपोर्ट किया गया। इसे किसी भी फ़ॉन्ट सूची में चुनें; इसे आपकी घड़ी पर भेजा जा रहा है।</string>
     <string name="user_font_removed">आपका इंपोर्ट किया गया फ़ॉन्ट हटा दिया गया।</string>
     <string name="user_font_error_too_large">उस फ़ाइल का आकार %1$s है। फ़ॉन्ट %2$s से छोटा होना चाहिए ताकि वह घड़ी तक जल्दी पहुँच सके।</string>
     <string name="user_font_error_not_a_font">वह फ़ाइल ऐसा फ़ॉन्ट नहीं है जिसे यह फ़ोन पढ़ सके। TrueType और OpenType (.ttf, .otf) काम करते हैं; वेब फ़ॉन्ट (.woff, .woff2) नहीं।</string>

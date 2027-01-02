@@ -3028,14 +3028,8 @@
     <string name="wear_font_dancing_script_description">Текуће рукописно писмо живахног, особног дојма</string>
     <string name="setting_wear_artist_text_mode">Понашање текста извођача</string>
     <string name="setting_wear_album_art_source">Извор слике албума</string>
-    <string name="setting_user_font">Мој сопствени фонт</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Увезите .ttf или .otf датотеку са овог телефона</string>
-    <string name="setting_user_font_loaded">%1$s · додирните да замените или уклоните</string>
     <string name="user_font_pick">Изаберите датотеку фонта</string>
-    <string name="user_font_replace">Замени</string>
     <string name="user_font_remove">Уклони</string>
-    <string name="user_font_imported">„%1$s” је увезен. Изаберите га на било којој листи фонтова; управо се шаље на ваш сат.</string>
     <string name="user_font_removed">Ваш увезени фонт је уклоњен.</string>
     <string name="user_font_error_too_large">Та датотека има %1$s. Фонт мора бити мањи од %2$s како би брзо стигао на сат.</string>
     <string name="user_font_error_not_a_font">Та датотека није фонт који овај телефон може да прочита. TrueType и OpenType (.ttf, .otf) раде; веб-фонтови (.woff, .woff2) не раде.</string>

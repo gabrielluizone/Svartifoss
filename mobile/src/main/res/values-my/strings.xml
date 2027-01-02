@@ -505,14 +505,8 @@
     <string name="wear_font_dancing_script_description">သက်ဝင်ပြီး ကိုယ်ပိုင်ခံစားချက်ရှိသော စီးဆင်းသည့် လက်ရေး script</string>
     <string name="setting_wear_artist_text_mode">အနုပညာရှင်စာသား အပြုအမူ</string>
     <string name="setting_wear_album_art_source">အယ်လ်ဘမ်အနုပညာ အရင်းအမြစ်</string>
-    <string name="setting_user_font">ကျွန်ုပ်၏ကိုယ်ပိုင် font</string>
-    <string name="wear_font_user_import">ကျွန်ုပ်၏ကိုယ်ပိုင် font…</string>
-    <string name="setting_user_font_empty">ဤဖုန်းမှ .ttf သို့မဟုတ် .otf ဖိုင်ကို တင်သွင်းမည်</string>
-    <string name="setting_user_font_loaded">%1$s · အစားထိုးရန် သို့မဟုတ် ဖယ်ရှားရန် ထိပါ</string>
     <string name="user_font_pick">Font ဖိုင် ရွေးမည်</string>
-    <string name="user_font_replace">အစားထိုးမည်</string>
     <string name="user_font_remove">ဖယ်ရှားမည်</string>
-    <string name="user_font_imported">“%1$s” ကို တင်သွင်းပြီးပါပြီ။ မည်သည့် font စာရင်းတွင်မဆို ရွေးနိုင်သည်။ သင့်နာရီသို့ ပို့နေပါသည်။</string>
     <string name="user_font_removed">သင်တင်သွင်းထားသော font ကို ဖယ်ရှားပြီးပါပြီ။</string>
     <string name="user_font_error_too_large">ထိုဖိုင်သည် %1$s ဖြစ်သည်။ နာရီသို့ မြန်မြန်ပို့နိုင်ရန် font သည် %2$s ထက် သေးရမည်။</string>
     <string name="user_font_error_not_a_font">ထိုဖိုင်သည် ဤဖုန်းက ဖတ်နိုင်သော font မဟုတ်ပါ။ TrueType နှင့် OpenType (.ttf, .otf) သုံးနိုင်သော်လည်း web fonts (.woff, .woff2) မသုံးနိုင်ပါ။</string>

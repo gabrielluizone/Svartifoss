@@ -3028,14 +3028,8 @@
     <string name="wear_font_dancing_script_description">Tekuće rukopisno pismo živahnog, osobnog dojma</string>
     <string name="setting_wear_artist_text_mode">Ponašanje teksta izvođača</string>
     <string name="setting_wear_album_art_source">Izvor slike albuma</string>
-    <string name="setting_user_font">Moj vlastiti font</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Uvezite .ttf ili .otf datoteku s ovog telefona</string>
-    <string name="setting_user_font_loaded">%1$s · dodirnite za zamjenu ili uklanjanje</string>
     <string name="user_font_pick">Odaberite datoteku fonta</string>
-    <string name="user_font_replace">Zamijeni</string>
     <string name="user_font_remove">Ukloni</string>
-    <string name="user_font_imported">„%1$s” je uvezen. Odaberite ga na bilo kojem popisu fontova; upravo se šalje na vaš sat.</string>
     <string name="user_font_removed">Vaš uvezeni font je uklonjen.</string>
     <string name="user_font_error_too_large">Ta datoteka ima %1$s. Font mora biti manji od %2$s kako bi brzo stigao na sat.</string>
     <string name="user_font_error_not_a_font">Ta datoteka nije font koji ovaj telefon može pročitati. TrueType i OpenType (.ttf, .otf) rade; web-fontovi (.woff, .woff2) ne rade.</string>

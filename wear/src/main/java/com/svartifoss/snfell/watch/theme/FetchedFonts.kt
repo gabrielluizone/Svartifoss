@@ -9,6 +9,7 @@ import androidx.compose.ui.text.font.Font
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import com.svartifoss.snfell.common.CatalogFontContract
+import com.svartifoss.snfell.common.DeviceLocalAppearance
 import com.svartifoss.snfell.common.STAGED_FONT_SUFFIX
 import com.svartifoss.snfell.common.copyFontTo
 import com.svartifoss.snfell.common.deleteStagedFonts
@@ -81,6 +82,15 @@ object FetchedFonts {
         arrivals++
         prune(folder, inUse, key)
         return true
+    }
+
+    @Synchronized
+    internal fun removeImported(key: String) {
+        require(DeviceLocalAppearance.isLibraryFont(key))
+        file(key)?.delete()
+        families.remove(key)
+        typefaces.remove(key)
+        arrivals++
     }
 
     private fun prune(folder: File, inUse: () -> Set<String>, arrived: String) {

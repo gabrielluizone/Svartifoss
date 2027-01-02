@@ -3024,14 +3024,8 @@
     <string name="wear_font_dancing_script_description">Virtaava käsinkirjoitustyyli eloisan henkilökohtaisella tunnelmalla</string>
     <string name="setting_wear_artist_text_mode">Esittäjätekstin toiminta</string>
     <string name="setting_wear_album_art_source">Albumikuvan lähde</string>
-    <string name="setting_user_font">Oma fonttini</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Tuo .ttf- tai .otf-tiedosto tästä puhelimesta</string>
-    <string name="setting_user_font_loaded">%1$s · napauta korvataksesi tai poistaaksesi</string>
     <string name="user_font_pick">Valitse fonttitiedosto</string>
-    <string name="user_font_replace">Korvaa</string>
     <string name="user_font_remove">Poista</string>
-    <string name="user_font_imported">”%1$s” tuotu. Valitse se mistä tahansa fonttiluettelosta; sitä lähetetään kellollesi.</string>
     <string name="user_font_removed">Tuotu fonttisi poistettiin.</string>
     <string name="user_font_error_too_large">Tiedoston koko on %1$s. Fontin on oltava alle %2$s, jotta se voidaan siirtää nopeasti kelloon.</string>
     <string name="user_font_error_not_a_font">Tiedosto ei ole fontti, jota tämä puhelin osaa lukea. TrueType ja OpenType (.ttf, .otf) toimivat; verkkofontit (.woff, .woff2) eivät.</string>

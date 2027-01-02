@@ -307,6 +307,9 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     }
 
     private fun initAppearanceSection() {
+        if (section == SECTION_GENERAL) {
+            findPreference<DescribedListPreference>(PhoneTypeface.KEY)?.let(PhoneTypeface::configure)
+        }
         findPreference<ListPreference>(PhoneTheme.KEY)?.let { theme ->
             theme.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
                 PhoneTheme.change(newValue as String)

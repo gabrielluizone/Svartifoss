@@ -3047,14 +3047,8 @@ Når Vibration Center får klokken til å vibrere, viser Svartifoss en popup med
     <string name="wear_font_dancing_script_description">En flytende håndskrift med livlig, personlig preg</string>
     <string name="setting_wear_artist_text_mode">Oppførsel for artisttekst</string>
     <string name="setting_wear_album_art_source">Kilde for albumomslag</string>
-    <string name="setting_user_font">Min egen skrifttype</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">Importer en .ttf- eller .otf-fil fra denne telefonen</string>
-    <string name="setting_user_font_loaded">%1$s · trykk for å erstatte eller fjerne</string>
     <string name="user_font_pick">Velg en skriftfil</string>
-    <string name="user_font_replace">Erstatt</string>
     <string name="user_font_remove">Fjern</string>
-    <string name="user_font_imported">«%1$s» ble importert. Velg den i en hvilken som helst skrifttypeliste; den sendes til klokken din.</string>
     <string name="user_font_removed">Den importerte skrifttypen din ble fjernet.</string>
     <string name="user_font_error_too_large">Filen er %1$s. En skrifttype må være under %2$s for å kunne nå klokken raskt.</string>
     <string name="user_font_error_not_a_font">Filen er ikke en skrifttype denne telefonen kan lese. TrueType og OpenType (.ttf, .otf) fungerer; webskrifter (.woff, .woff2) gjør ikke det.</string>

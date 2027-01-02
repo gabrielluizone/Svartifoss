@@ -3024,14 +3024,8 @@
     <string name="wear_font_dancing_script_description">প্রাণবন্ত, ব্যক্তিগত অনুভূতির প্রবাহমান হাতে লেখা স্ক্রিপ্ট</string>
     <string name="setting_wear_artist_text_mode">আর্টিস্ট টেক্সটের আচরণ</string>
     <string name="setting_wear_album_art_source">অ্যালবাম আর্টের উৎস</string>
-    <string name="setting_user_font">আমার নিজস্ব ফন্ট</string>
-    <string name="wear_font_user_import">My own font…</string>
-    <string name="setting_user_font_empty">এই ফোন থেকে .ttf বা .otf ফাইল ইমপোর্ট করুন</string>
-    <string name="setting_user_font_loaded">%1$s · বদলাতে বা সরাতে ট্যাপ করুন</string>
     <string name="user_font_pick">ফন্ট ফাইল বেছে নিন</string>
-    <string name="user_font_replace">বদলান</string>
     <string name="user_font_remove">সরান</string>
-    <string name="user_font_imported">“%1$s” ইমপোর্ট হয়েছে। যেকোনো ফন্ট তালিকা থেকে এটি বেছে নিন; এটি আপনার ঘড়িতে পাঠানো হচ্ছে।</string>
     <string name="user_font_removed">আপনার ইমপোর্ট করা ফন্ট সরানো হয়েছে।</string>
     <string name="user_font_error_too_large">ওই ফাইলটির আকার %1$s। ঘড়িতে দ্রুত পাঠাতে ফন্টটি %2$s-এর কম হতে হবে।</string>
     <string name="user_font_error_not_a_font">ওই ফাইলটি এমন কোনো ফন্ট নয় যা এই ফোন পড়তে পারে। TrueType এবং OpenType (.ttf, .otf) কাজ করে; ওয়েব ফন্ট (.woff, .woff2) কাজ করে না।</string>
