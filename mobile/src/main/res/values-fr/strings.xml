@@ -802,7 +802,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string name="setting_wear_aod_intensity">Luminosité de l’affichage permanent</string>
     <string name="setting_wear_aod_intensity_description">Luminosité de rendu de l’affichage permanent (20–100%%). Une valeur plus faible est plus sombre et consomme moins de batterie. Valeur actuelle : <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Boutons de transport sur l’affichage permanent</string>
-    <string name="setting_wear_aod_show_transport_description">Afficher les boutons contour précédent/lecture/suivant dans les styles visuels d’affichage permanent compatibles. Ils ne peuvent pas être touchés lorsque l’écran est atténué, mais un toucher réveille la montre avec le bouton déjà sous votre doigt.</string>
     <string name="setting_wear_aod_show_progress">Anneau de progression sur l’affichage permanent</string>
     <string name="setting_wear_aod_show_progress_description">Afficher l’anneau de progression autour du bouton de lecture en mode ambiant — sa position n’y est actualisée qu’environ une fois par minute</string>
     <string name="setting_wear_aod_show_pills">À suivre sur l’affichage permanent</string>

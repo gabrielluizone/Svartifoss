@@ -1712,7 +1712,7 @@
             android:key="wear_aod_show_transport"
             android:icon="@drawable/ic_transport_controls"
             android:title="@string/setting_wear_aod_show_transport"
-            android:summary="@string/setting_wear_aod_show_transport_description"
+            android:summary="@string/setting_wear_aod_show_transport_about"
             android:layout="@layout/pref_switch_item" />
 
         <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx

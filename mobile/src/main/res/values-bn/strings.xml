@@ -781,7 +781,6 @@
     <string name="setting_wear_aod_intensity">অলওয়েজ-অন উজ্জ্বলতা</string>
     <string name="setting_wear_aod_intensity_description">অলওয়েজ-অন ডিসপ্লের উজ্জ্বলতা (20–100%%) নির্ধারণ করে। কম মানে বেশি ম্লান ও কম ব্যাটারি ব্যবহার। বর্তমানে <![CDATA[<b>%1$s%%</b>]]>।</string>
     <string name="setting_wear_aod_show_transport">অলওয়েজ-অন ডিসপ্লেতে প্লেব্যাক বোতাম</string>
-    <string name="setting_wear_aod_show_transport_description">সমর্থিত ভিজ্যুয়াল অলওয়েজ-অন স্টাইলে আউটলাইন করা পূর্ববর্তী/প্লে/পরবর্তী বোতাম দেখান। স্ক্রিন ম্লান থাকলে এগুলো ট্যাপ করা যায় না, তবে ট্যাপ করলে ঘড়ি জেগে ওঠে এবং বোতামটি ইতিমধ্যেই আঙুলের নিচে থাকে।</string>
     <string name="setting_wear_aod_show_progress">অলওয়েজ-অন ডিসপ্লেতে প্রগ্রেস রিং</string>
     <string name="setting_wear_aod_show_progress_description">অ্যাম্বিয়েন্ট মোডে প্লে বোতামের চারপাশে প্রগ্রেস রিং দেখান — সেখানে অবস্থান প্রায় মিনিটে একবারই আপডেট হয়</string>
     <string name="setting_wear_aod_show_pills">অলওয়েজ-অন ডিসপ্লেতে আপ নেক্সট</string>

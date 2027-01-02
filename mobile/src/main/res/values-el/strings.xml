@@ -703,7 +703,6 @@
     <string name="setting_wear_aod_intensity">Φωτεινότητα πάντα ενεργό</string>
     <string name="setting_wear_aod_intensity_description">Πόσο φωτεινά αποδίδεται η οθόνη πάντα ενεργή (20–100%%). Χαμηλότερο είναι πιο σκούρο και χρησιμοποιεί λιγότερη μπαταρία. Αυτή τη στιγμή <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Κουμπιά μεταφοράς στην οθόνη πάντα ενεργή</string>
-    <string name="setting_wear_aod_show_transport_description">Εμφάνιση των κουμπιών με περίγραμμα προηγούμενο/αναπαραγωγή/επόμενο σε υποστηριζόμενα οπτικά στυλ πάντα ενεργά. Δεν μπορούν να πατηθούν όσο η οθόνη είναι σκοτεινιασμένη, αλλά ένα πάτημα ξυπνά το ρολόι με το κουμπί ήδη κάτω από το δάχτυλό σας.</string>
     <string name="setting_wear_aod_show_progress">Δακτύλιος προόδου στην οθόνη πάντα ενεργή</string>
     <string name="setting_wear_aod_show_progress_description">Εμφάνιση του δακτυλίου προόδου γύρω από το κουμπί αναπαραγωγής σε λειτουργία αδράνειας — η θέση ανανεώνεται εκεί περίπου μία φορά το λεπτό</string>
     <string name="setting_wear_aod_show_pills">Ακολουθεί στην οθόνη πάντα ενεργή</string>

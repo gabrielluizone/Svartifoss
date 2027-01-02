@@ -819,6 +819,8 @@ private fun BoxScope.AmbientActionRow(state: NowPlayingFaceState, screen: Dp) {
 private fun ChatAmbient(state: NowPlayingFaceState) {
     val geo = FaceGeometry.Chat.Ambient
     val tint = Color(state.ambientTint).copy(alpha = state.ambientIntensity.coerceIn(.2f, 1f))
+    val showTitle = state.showTitle && state.title.isNotEmpty()
+    val showArtist = state.showArtist && state.artist.isNotEmpty()
     BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)) {
         val screen = maxWidth
         Column(
@@ -828,7 +830,7 @@ private fun ChatAmbient(state: NowPlayingFaceState) {
                 horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally),
                 verticalArrangement = Arrangement.Center
         ) {
-            if (state.ambientShowTrackInfo && state.title.isNotEmpty()) {
+            if (state.ambientShowTrackInfo && (showTitle || showArtist)) {
                 Box(
                         modifier = Modifier
                                 .widthIn(max = geo.BUBBLE_MAX_WIDTH_DP.dp)
@@ -845,17 +847,19 @@ private fun ChatAmbient(state: NowPlayingFaceState) {
                                         vertical = geo.BUBBLE_VERTICAL_PADDING_DP.dp)
                 ) {
                     Column(horizontalAlignment = Alignment.Start) {
-                        Text(
-                                text = state.title,
-                                color = tint,
-                                fontFamily = state.titleFont,
-                                fontWeight = FontWeight.SemiBold,
-                                fontSize = geo.TITLE_SP.sp,
-                                maxLines = 1,
-                                overflow = TextOverflow.Ellipsis,
-                                textAlign = TextAlign.Start
-                        )
-                        if (state.artist.isNotEmpty()) {
+                        if (showTitle) {
+                            Text(
+                                    text = state.title,
+                                    color = tint,
+                                    fontFamily = state.titleFont,
+                                    fontWeight = FontWeight.SemiBold,
+                                    fontSize = geo.TITLE_SP.sp,
+                                    maxLines = 1,
+                                    overflow = TextOverflow.Ellipsis,
+                                    textAlign = TextAlign.Start
+                            )
+                        }
+                        if (showArtist) {
                             Text(
                                     text = state.artist,
                                     color = tint.copy(alpha = tint.alpha * geo.ARTIST_ALPHA),

@@ -426,7 +426,7 @@ private fun SplitAmbient(state: NowPlayingFaceState) {
                             .padding(top = screen * geo.TEXT_TOP_FRACTION),
                     horizontalAlignment = Alignment.Start
             ) {
-                if (state.artist.isNotEmpty()) {
+                if (state.showArtist && state.artist.isNotEmpty()) {
                     Text(
                             text = state.artist,
                             color = tint.copy(alpha = tint.alpha * geo.ARTIST_ALPHA),
@@ -438,7 +438,7 @@ private fun SplitAmbient(state: NowPlayingFaceState) {
                             modifier = Modifier.padding(horizontal = screen * lines.artistInset)
                     )
                 }
-                if (state.title.isNotEmpty()) {
+                if (state.showTitle && state.title.isNotEmpty()) {
                     Text(
                             text = state.title,
                             color = tint,

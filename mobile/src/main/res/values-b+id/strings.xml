@@ -702,7 +702,6 @@
     <string name="setting_wear_aod_intensity">Kecerahan selalu aktif</string>
     <string name="setting_wear_aod_intensity_description">Seberapa terang layar selalu aktif dirender (20–100%%). Lebih rendah lebih redup dan menggunakan lebih sedikit baterai. Saat ini <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Tombol transportasi pada layar selalu aktif</string>
-    <string name="setting_wear_aod_show_transport_description">Tampilkan tombol garis luar sebelumnya/putar/berikutnya pada gaya visual selalu aktif yang didukung. Tidak dapat diketuk saat layar diredupkan, tetapi ketukan membangunkan jam tangan dengan tombol sudah di bawah jari Anda.</string>
     <string name="setting_wear_aod_show_progress">Cincin kemajuan pada layar selalu aktif</string>
     <string name="setting_wear_aod_show_progress_description">Tampilkan cincin kemajuan di sekitar tombol putar dalam mode ambient — posisi hanya diperbarui sekitar sekali per menit di sana</string>
     <string name="setting_wear_aod_show_pills">Berikutnya pada layar selalu aktif</string>

@@ -781,7 +781,6 @@
     <string name="setting_wear_aod_intensity">Lysstyrke på altid aktiv skærm</string>
     <string name="setting_wear_aod_intensity_description">Bestemmer lysstyrken på altid aktiv skærm (20–100%%). Lavere er mørkere og bruger mindre batteri. Aktuelt <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Transportknapper på altid aktiv skærm</string>
-    <string name="setting_wear_aod_show_transport_description">Vis de omridsede forrige/afspil/næste-knapper i understøttede visuelle altid-aktive stilarter. De kan ikke trykkes, mens skærmen er dæmpet, men et tryk vækker uret med knappen allerede under fingeren.</string>
     <string name="setting_wear_aod_show_progress">Fremdriftsring på altid aktiv skærm</string>
     <string name="setting_wear_aod_show_progress_description">Vis fremdriftsringen omkring afspilningsknappen i omgivelsestilstand — positionen opdateres kun cirka én gang i minuttet der</string>
     <string name="setting_wear_aod_show_pills">Næste på altid aktiv skærm</string>

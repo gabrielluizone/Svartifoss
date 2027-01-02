@@ -6737,7 +6737,8 @@ class WatchPreviewView @JvmOverloads constructor(
             geometry: PreviewGeometry,
             dp: (Float) -> Float
     ) {
-        if (!aodShowTrackInfo || !showTrackTitle) return
+        val artistShown = showTrackArtist || !isPlayingShown()
+        if (!aodShowTrackInfo || !(showTrackTitle || artistShown)) return
         val geo = FaceGeometry.Chat.Ambient
         val screen = geometry.radius * 2f
         val tint = resolvedAodTint()
@@ -6753,11 +6754,11 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.textAlign = Paint.Align.LEFT
         textPaint.typeface = titleTypeface(bold = true)
         textPaint.textSize = dp(geo.TITLE_SP)
-        val title = ellipsize(displayTitle(), maxText)
+        val title = if (showTrackTitle) ellipsize(displayTitle(), maxText) else ""
         val titleFm = textPaint.fontMetrics
         val titleWidth = textPaint.measureText(title)
+        val titleHeight = if (showTrackTitle) titleFm.descent - titleFm.ascent else 0f
 
-        val artistShown = showTrackArtist || !isPlayingShown()
         textPaint.typeface = artistTypeface(bold = false)
         textPaint.textSize = dp(geo.ARTIST_SP)
         val artist = if (artistShown) {
@@ -6774,7 +6775,7 @@ class WatchPreviewView @JvmOverloads constructor(
 
         // The bubble wraps its content, as the Compose Box does, and stops at the max width.
         val bubbleWidth = (maxOf(titleWidth, artistWidth) + padX * 2f).coerceAtMost(maxBubble)
-        val bubbleHeight = (titleFm.descent - titleFm.ascent) + artistHeight + padY * 2f
+        val bubbleHeight = titleHeight + artistHeight + padY * 2f
         val bubble = RectF(
                 geometry.cx - bubbleWidth / 2f, geometry.cy - bubbleHeight / 2f,
                 geometry.cx + bubbleWidth / 2f, geometry.cy + bubbleHeight / 2f)
@@ -6793,17 +6794,19 @@ class WatchPreviewView @JvmOverloads constructor(
         }, strokePaint)
 
         val textLeft = bubble.left + padX
-        textPaint.typeface = titleTypeface(bold = true)
-        textPaint.textSize = dp(geo.TITLE_SP)
-        textPaint.color = ambientColor(tint)
-        canvas.drawText(title, textLeft, bubble.top + padY - titleFm.ascent, textPaint)
+        if (showTrackTitle) {
+            textPaint.typeface = titleTypeface(bold = true)
+            textPaint.textSize = dp(geo.TITLE_SP)
+            textPaint.color = ambientColor(tint)
+            canvas.drawText(title, textLeft, bubble.top + padY - titleFm.ascent, textPaint)
+        }
         if (artistShown) {
             textPaint.typeface = artistTypeface(bold = false)
             textPaint.textSize = dp(geo.ARTIST_SP)
             textPaint.color = ambientColor(tint, geo.ARTIST_ALPHA)
             canvas.drawText(
                     artist, textLeft,
-                    bubble.top + padY + (titleFm.descent - titleFm.ascent) - artistFm.ascent,
+                    bubble.top + padY + titleHeight - artistFm.ascent,
                     textPaint)
         }
         textPaint.textAlign = Paint.Align.CENTER
@@ -16123,7 +16126,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val side = screen * ARTIST_SIDE_PADDING_FRACTION
         val edge = screen * ARTIST_EDGE_PADDING_FRACTION
         val available = screen - side * 2f
-        val tint = ambientColor(resolvedAodTint())
+        val tint = resolvedAodTint()
 
         val align = blockAlign(Paint.Align.LEFT)
         val anchorX = when (align) {

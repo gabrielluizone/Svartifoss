@@ -756,7 +756,6 @@
     <string name="setting_wear_aod_intensity">Birta alltaf-virks skjás</string>
     <string name="setting_wear_aod_intensity_description">Hversu björt myndbirting alltaf-virka skjásins er (20–100%%). Lægra er dekkra og notar minni rafhlöðu. Núna <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Stýrihnappar á alltaf-virkum skjá</string>
-    <string name="setting_wear_aod_show_transport_description">Sýna útlínuhnappana fyrra/spila/næsta í studdum sjónrænum stílum alltaf-virks skjás. Ekki er hægt að ýta á þá á meðan skjárinn er dofinn, en ýti vekur úrið með hnappinn nú þegar undir fingrinum.</string>
     <string name="setting_wear_aod_show_progress">Framvinduhringur á alltaf-virkum skjá</string>
     <string name="setting_wear_aod_show_progress_description">Sýna framvinduhringinn í kringum spila-hnappinn í hvíldarham — staðan uppfærist þar aðeins um það bil einu sinni á mínútu</string>
     <string name="setting_wear_aod_show_pills">Næst á alltaf-virkum skjá</string>

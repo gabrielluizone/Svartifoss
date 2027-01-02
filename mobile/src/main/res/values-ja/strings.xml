@@ -780,7 +780,6 @@
     <string name="setting_wear_aod_intensity">常時表示の明るさ</string>
     <string name="setting_wear_aod_intensity_description">常時表示ディスプレイの明るさ（20～100%%）を設定します。低いほど暗くなり、バッテリー消費が少なくなります。現在は <![CDATA[<b>%1$s%%</b>]]> です。</string>
     <string name="setting_wear_aod_show_transport">常時表示でトランスポートボタン</string>
-    <string name="setting_wear_aod_show_transport_description">対応するビジュアル常時表示スタイルで、枠線付きの前へ／再生／次へボタンを表示します。画面が暗い間はタップできませんが、タップするとウォッチが起動し、指の下にあるボタンがそのまま反応できます。</string>
     <string name="setting_wear_aod_show_progress">常時表示でプログレスリング</string>
     <string name="setting_wear_aod_show_progress_description">アンビエントモードで再生ボタンの周囲にプログレスリングを表示します。ここでは位置がおよそ1分に1回だけ更新されます</string>
     <string name="setting_wear_aod_show_pills">常時表示で「次へ」</string>
