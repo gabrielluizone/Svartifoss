@@ -77,13 +77,6 @@ internal class WelcomeIntroView(context: Context, curtain: Int, private val acce
     override fun dispatchDraw(canvas: Canvas) {
         super.dispatchDraw(canvas)
         val place = place ?: return
-<<<<<<< HEAD
-        val color = ColorUtils.blendARGB(accent, Color.WHITE,
-                WelcomeIntroMotion.white(frame.curtain, light = ColorUtils.calculateLuminance(curtain) > 0.5))
-        val line = MarkPlace.LINE * (1f - frame.rise)
-        canvas.save()
-        canvas.translate(place.x, place.y)
-=======
         if (frame.outline <= 0f || place.unit <= 0f) return
         val reach = ceil(MarkPlace.REACH * place.unit).toInt() + 1
         // On whole pixels, with what is left over inside the picture, so it is never resampled.
@@ -106,7 +99,6 @@ internal class WelcomeIntroView(context: Context, curtain: Int, private val acce
         picture.eraseColor(Color.TRANSPARENT)
         val canvas = Canvas(picture)
         canvas.translate(place.x - left, place.y - top)
->>>>>>> claude/welcome-intro
         canvas.scale(place.unit, place.unit)
         canvas.translate(-MarkPlace.MIDDLE_X, -MarkPlace.MIDDLE_Y)
         if (frame.fill > 0f) {

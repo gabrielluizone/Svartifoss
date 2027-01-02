@@ -84,11 +84,7 @@ internal object WelcomeIntroMotion {
      * white.
      */
     fun white(curtain: Float, light: Boolean): Float =
-<<<<<<< HEAD
-            if (light) ((0.76f - curtain) / 0.18f).coerceIn(0f, 1f) else 1f - curtain
-=======
             if (light) ((0.66f - curtain) / 0.16f).coerceIn(0f, 1f) else 1f - curtain
->>>>>>> claude/welcome-intro
 
     private fun arrive(ms: Float, from: Long): Float = ease(part(ms, from, 440), 0.2f, 0.3f, 0.1f, 1f)
 
