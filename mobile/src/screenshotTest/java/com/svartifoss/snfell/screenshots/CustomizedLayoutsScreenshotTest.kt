@@ -105,7 +105,6 @@ class CustomizedLayoutsScreenshotTest {
             }, tintable = true)
             setSourceGlyph(dot.bitmap, true)
             setButtonIcons(PreviewButtonIcons(listOf(dot, dot, dot), (0..3).associateWith { dot }, emptyMap()))
-            showPreviewSurface(PreviewSurface.PLAYER)
         }
         LayoutPieces.facesOf(ThemeAppearance.ALLOWED_BASE_FACES)
                 .filterIndexed { index, _ -> index % 2 == part }
@@ -117,6 +116,7 @@ class CustomizedLayoutsScreenshotTest {
                         preview.setNowPlaying(cover,
                                 if (long) LayoutPieces.LONG_TITLE else SampleSong.SUNSET.title,
                                 if (long) LayoutPieces.LONG_ARTIST else SampleSong.SUNSET.artist)
+                        preview.showPreviewSurface(PreviewSurface.PLAYER)
                         val picture = Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888)
                         preview.draw(Canvas(picture))
                         Canvas(strip).drawBitmap(picture, (at * SIZE).toFloat(), 0f, null)
