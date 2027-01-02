@@ -88,7 +88,7 @@ internal object EnsoScene : Scene() {
             val canvas = pen.canvas
             if (now.ground) pen.picture(paper)
             val heard = if (now.isMessage) 0f else now.heard.coerceIn(.01f, 1f)
-            val ink = now.lit(ink)
+            val ink = now.lit(now.open(ink))
             if (ink != dipped) {
                 dipped = ink
                 for (strand in 0 until STRANDS) brushes[strand].color = hairOf(strand, ink)

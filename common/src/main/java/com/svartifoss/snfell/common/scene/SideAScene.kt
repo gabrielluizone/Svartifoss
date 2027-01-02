@@ -47,17 +47,18 @@ internal object SideAScene : Scene() {
         private val artistType = song.type.artist
         private val letters = song.title.length
         private val others = song.artist.length
+        private val open = song.open(WHITE)
         private val title = ArcText(pen, song.type.title.said(song.title, TextCase.UPPERCASE),
                 song.type.title.lettering(Lettering(SceneFont("jost", 600), 21f, 3.2f), most = 1.2f),
                 TITLE_RADIUS, UP, TITLE_SPAN, SceneMath.LEAST_TITLE)
-                .Light(song.type.title.ink(song.titleInk ?: WHITE), unlit(song.type.title, song.titleInk))
+                .Light(song.type.title.ink(song.titleInk ?: song.open(WHITE)), unlit(song.type.title, song.titleInk))
         private val artist = ArcText(pen, song.type.artist.said(song.artist, TextCase.UPPERCASE),
                 song.type.artist.lettering(Lettering(SceneFont("jost"), 17f, 3f), most = 1.2f),
                 ARTIST_RADIUS, DOWN, ARTIST_SPAN, clockwise = false)
-                .Light(song.type.artist.ink(song.artistInk ?: song.colors.m[80]), unlit(song.type.artist, song.artistInk))
+                .Light(song.type.artist.ink(song.artistInk ?: song.open(song.colors.m[80])), unlit(song.type.artist, song.artistInk))
 
         /** What has not been read yet, in the chosen colour too: most of a song passes before the artist is lit. */
-        private fun unlit(type: SceneType, ink: Int?): Int = type.ink(faded(ink ?: WHITE, UNLIT))
+        private fun unlit(type: SceneType, ink: Int?): Int = type.ink(faded(ink ?: open, UNLIT))
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             pen.picture(label, CENTER - LABEL, CENTER - LABEL, 2f * LABEL, 2f * LABEL)
@@ -67,7 +68,7 @@ internal object SideAScene : Scene() {
                 window.night(pen.canvas, now.moonHeard)
                 pen.canvas.restore()
             }
-            pen.canvas.drawCircle(CENTER, CENTER, LABEL + 4.5f, pen.stroke(faded(WHITE, .22f), .9f))
+            pen.canvas.drawCircle(CENTER, CENTER, LABEL + 4.5f, pen.stroke(faded(open, .22f), .9f))
             pen.zone(now, ScreenQuadrant.LEFT, CENTER - ICON_X)
             pen.zone(now, ScreenQuadrant.RIGHT, CENTER + ICON_X)
             if (now.isMessage) return
@@ -81,7 +82,7 @@ internal object SideAScene : Scene() {
         }
 
         private fun ScenePen.zone(now: SceneMoment, zone: Int, x: Float) {
-            now.zones[zone]?.let { icon(it, x, CENTER, ICON, faded(WHITE, .8f)) }
+            now.zones[zone]?.let { icon(it, x, CENTER, ICON, faded(open, .8f)) }
         }
     }
 

@@ -57,8 +57,8 @@ internal object SwellScene : Scene() {
 
         private val words = Words(song, pen).takeUnless { it.isEmpty }
         private val dry = words?.picture(song, pen,
-                song.type.title.ink(song.titleInk ?: song.colors.m[80]),
-                song.type.artist.ink(song.artistInk ?: faded(song.colors.m[80], .72f)), wet = false)
+                song.type.title.ink(song.titleInk ?: song.open(song.colors.m[80])),
+                song.type.artist.ink(song.artistInk ?: faded(song.open(song.colors.m[80]), .72f)), wet = false)
         private val wet = words?.let {
             val picture = it.picture(song, pen, song.type.title.ink(song.titleInk ?: WHITE),
                     song.type.artist.ink(song.artistInk ?: faded(WHITE, .86f)), wet = true)

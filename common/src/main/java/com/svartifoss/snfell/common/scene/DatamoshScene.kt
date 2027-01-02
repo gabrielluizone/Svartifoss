@@ -96,11 +96,12 @@ internal object DatamoshScene : Scene() {
             val wide = BARS_WIDE / BARS
             val left = CENTER - BARS_WIDE / 2f
             val current = (now.heard.coerceIn(0f, 1f) * BARS).toInt()
+            val white = now.open(WHITE)
             for (bar in 0 until BARS) {
                 val color = when {
                     bar == current && now.playing && now.decorated && now.details -> if (step % 2 == 0) cyan else magenta
-                    (bar + .5f) / BARS <= now.heard -> now.lit(WHITE)
-                    else -> faded(WHITE, .18f)
+                    (bar + .5f) / BARS <= now.heard -> now.lit(white)
+                    else -> faded(white, .18f)
                 }
                 canvas.drawRect(left + bar * wide + .4f, BARS_Y - heights[bar] / 2f, left + (bar + 1) * wide - .5f,
                         BARS_Y + heights[bar] / 2f, pen.fill(color))

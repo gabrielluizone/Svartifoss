@@ -205,6 +205,7 @@ private fun SceneMoment.take(face: SceneFace, state: NowPlayingFaceState, colors
     timeCount = state.timeCount
     acousticStrings = state.acousticStrings
     ground = state.sceneGround
+    page = face.pageOf(state.coverGround, state.sceneGround)
     details = state.sceneDetails
     countdownDrain = state.countdownDrain
     showHeard = state.showInternalProgress || !face.drawsHeard
@@ -345,7 +346,8 @@ private fun ScenePictures(
             artistInk = state.song?.artistColor?.takeIf { state.artistColorChosen },
             showTitle = state.showTitle, showArtist = state.song?.showArtist != false,
             type = typesOf(state, LocalDensity.current.density), fontRevision = FetchedFonts.revision * 31 + UserFont.changes, coverShape = state.windowShape,
-            titleHeld = state.titleHeld, artistHeld = state.artistHeld)
+            titleHeld = state.titleHeld, artistHeld = state.artistHeld,
+            page = face.pageOf(state.coverGround, state.sceneGround))
     val shown = SceneStudio.shown
     LaunchedEffect(face, song, shown == null) {
         // A new song brings its name, its cover and its colours one after the other.

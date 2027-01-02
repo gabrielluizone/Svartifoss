@@ -94,8 +94,9 @@ internal object HoarfrostScene : Scene() {
             }
             if (!now.isMessage && now.showHeard) {
                 val end = lerp(left, right, now.heard.coerceIn(.004f, 1f))
-                canvas.drawLine(left, HORIZON, right, HORIZON, pen.stroke(faded(snow, .12f), .8f))
-                canvas.drawLine(left, HORIZON, end, HORIZON, pen.stroke(now.lit(faded(snow, .75f)), 1f))
+                val frost = now.open(snow)
+                canvas.drawLine(left, HORIZON, right, HORIZON, pen.stroke(faded(frost, .12f), .8f))
+                canvas.drawLine(left, HORIZON, end, HORIZON, pen.stroke(now.lit(faded(frost, .75f)), 1f))
                 var x = left + 8f
                 while (x < end) {
                     for (arm in 0 until 3) {
@@ -103,7 +104,7 @@ internal object HoarfrostScene : Scene() {
                         crystal.rewind()
                         crystal.moveTo(x - cos(angle) * 2.2f, HORIZON - sin(angle) * 2.2f)
                         crystal.lineTo(x + cos(angle) * 2.2f, HORIZON + sin(angle) * 2.2f)
-                        canvas.drawPath(crystal, pen.stroke(now.lit(faded(snow, .6f)), .5f))
+                        canvas.drawPath(crystal, pen.stroke(now.lit(faded(frost, .6f)), .5f))
                     }
                     x += 14f
                 }

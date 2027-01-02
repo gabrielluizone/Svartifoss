@@ -1046,8 +1046,10 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             return flexPreviewTypeface(if (title) titleTypographySpec else artistTypographySpec, axes)
         }
+        // The View faces make the regular Google Sans bold themselves, which is narrower and lighter
+        // than its own bold: a name that fits its line there was cut here.
         val base = trackTextFontBase(title) ?: return styledPreviewTypeface(
-                if (bold) fontBold else fontRegular, bold, spec)
+                if (bold && face != "classic" && face != "matejdro") fontBold else fontRegular, bold, spec)
         return styledPreviewTypeface(base, bold, spec)
     }
 
@@ -14739,6 +14741,7 @@ class WatchPreviewView @JvmOverloads constructor(
         timeCount = this@WatchPreviewView.timeCount
         acousticStrings = this@WatchPreviewView.acousticStrings
         ground = this@WatchPreviewView.sceneGround
+        page = if (isPaleScene) scene.pageOf(playerGround(), ground) else null
         details = this@WatchPreviewView.sceneDetails
         countdownDrain = this@WatchPreviewView.countdownDrain
         showHeard = internalProgressVisible || !scene.drawsHeard
@@ -14794,7 +14797,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 titleInk = resolvedTitleColor(), artistInk = if (artistColorChosen()) artistTextColor() else null,
                 showTitle = now.showTitle, showArtist = now.showArtist, type = sceneTypes(),
                 fontRevision = UserFontStore.revision, coverShape = windowShape(key),
-                titleHeld = titleHeld, artistHeld = artistHeld)
+                titleHeld = titleHeld, artistHeld = artistHeld, page = now.page)
         val left = geometry.cx - geometry.radius
         val top = geometry.cy - geometry.radius
         now.deal = scenes.deal

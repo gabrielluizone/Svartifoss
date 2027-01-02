@@ -47,6 +47,7 @@ internal object ConsoleScene : Scene() {
         private var written = ""
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
+            val ink = now.open(ink)
             if (now.ground) pen.canvas.drawColor(mix(0xFF050403.toInt(), song6, .4f))
             if (now.details) pen.picture(art, alpha = .2f)
             pen.text(prompt, LEFT - 4f, PROMPT_Y, letters, faded(ink, .7f), Paint.Align.LEFT)

@@ -75,7 +75,7 @@ internal object ZineScene : Scene() {
                 val x = CENTER - LINE + index * 2f * LINE / 63f
                 if (index == 0) line.moveTo(x, LINE_Y + wobble[0]) else line.lineTo(x, LINE_Y + wobble[index])
             }
-            canvas.drawPath(line, pen.stroke(now.lit(inkOn(now.ground)), 2.4f, round = true))
+            canvas.drawPath(line, pen.stroke(now.lit(now.open(inkOn(now.ground))), 2.4f, round = true))
         }
 
         private fun strip(pen: ScenePen, x: Float, y: Float, degrees: Float) {

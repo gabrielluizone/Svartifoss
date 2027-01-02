@@ -138,8 +138,8 @@ internal object CountdownScene : Scene() {
         private val artist = Label(pen, song.type.artist.said(song.artist),
                 song.type.artist.lettering(ARTIST, most = 1.2f), layout.artist, layout.artistY,
                 inner = layout.together, minimum = SceneMath.LEAST_TEXT)
-        private val titleInk = song.type.title.ink(song.titleInk ?: WHITE)
-        private val artistInk = song.type.artist.ink(song.artistInk ?: song.colors.m[80])
+        private val titleInk = song.type.title.ink(song.titleInk ?: song.open(WHITE))
+        private val artistInk = song.type.artist.ink(song.artistInk ?: song.open(song.colors.m[80]))
 
         // The digits change once a second, and a frame that shows the same ones makes no new text.
         private var number = -1
