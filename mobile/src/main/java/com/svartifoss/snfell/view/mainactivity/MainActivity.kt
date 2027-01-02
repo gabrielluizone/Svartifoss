@@ -122,7 +122,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         /** How long the first frame gets to reach the screen where Android does not say that it has
          *  (before Android 10), and how long it is waited for where it does. */
         const val FIRST_FRAME_MS = 100L
-        const val FIRST_FRAME_AT_MOST_MS = 500L
+        const val FIRST_FRAME_AT_MOST_MS = 1_500L
 
         /** Fallback refresh for a player that moves the active entry without publishing a new
          *  PlaybackState. The controller callback normally beats this. */
