@@ -32,57 +32,53 @@ class KeptLookMigrationTest {
         assertEquals(none, KeptLookMigration.rewritesOfTheme(mapOf(progress to false), "studio"))
     }
 
+    /** The real ones need Android's colours: nothing under a middle grey, and a dark brown. */
+    private val seen = KeptLookMigration.Seen(
+            words = { color -> if (color and 0xFF < 0x9E) 0xFF9E9E9E.toInt() else color },
+            shade = { 0xFF33260F.toInt() })
+
+    private fun rewrites(vararg settings: Pair<String, Any>) = KeptLookMigration.rewrites(settings.toMap(), null, seen)
+
+    private fun ofTheme(vararg settings: Pair<String, Any>) =
+            KeptLookMigration.rewritesOfTheme(settings.toMap(), "bento", seen)
+
     @Test
     fun `a dark colour that was shown lighter is stored as it was shown`() {
-        val seen = "#9E9E9E"
-        assertEquals(
-                mapOf("wear_title_custom_color@poster" to seen),
-                KeptLookMigration.rewrites(mapOf(
-                        "wear_title_color_mode@poster" to "custom",
-                        "wear_title_custom_color@poster" to "#101010",
-                        "wear_title_adaptive_contrast@poster" to false), null))
+        val shown = "#9E9E9E"
+        assertEquals(mapOf("wear_title_custom_color@poster" to shown), rewrites(
+                "wear_title_color_mode@poster" to "custom",
+                "wear_title_custom_color@poster" to "#101010",
+                "wear_title_adaptive_contrast@poster" to false))
         // One of the three from what all the layouts share.
-        assertEquals(
-                mapOf("wear_artist_custom_color@bento" to seen),
-                KeptLookMigration.rewrites(mapOf(
-                        "wear_artist_color_mode@bento" to "custom",
-                        "wear_artist_custom_color" to "#101010",
-                        "wear_artist_adaptive_contrast@bento" to false), null))
-        assertEquals(mapOf("wear_artist_custom_color" to seen), KeptLookMigration.rewritesOfTheme(mapOf(
+        assertEquals(mapOf("wear_artist_custom_color@bento" to shown), rewrites(
+                "wear_artist_color_mode@bento" to "custom",
+                "wear_artist_custom_color" to "#101010",
+                "wear_artist_adaptive_contrast@bento" to false))
+        assertEquals(mapOf("wear_artist_custom_color" to shown), ofTheme(
                 "wear_artist_color_mode" to "custom", "wear_artist_custom_color" to "#101010",
-                "wear_artist_adaptive_contrast" to false), "bento"))
+                "wear_artist_adaptive_contrast" to false))
+    }
+
+    @Test
+    fun `a colour that was shown as it is stays, and so does one that is adapted`() {
+        assertEquals(none, rewrites("wear_title_color_mode" to "custom", "wear_title_adaptive_contrast" to false,
+                "wear_title_custom_color" to "#FFE9A8"))
+        assertEquals(none, rewrites("wear_title_color_mode" to "custom", "wear_title_custom_color" to "#101010"))
+        assertEquals(none, rewrites("wear_title_color_mode" to "expressive", "wear_title_custom_color" to "#101010",
+                "wear_title_adaptive_contrast" to false))
     }
 
     @Test
     fun `a pale shading that was drawn dark is stored as the dark one`() {
-        val stack = "1|w.sunset|s.full_filter.120.custom.#F4E8D0|f.flood.100.custom.#F4E8D0"
-        val dark = BackgroundLayerStack.encode(BackgroundLayerStack.parse(stack)!!.map {
-            if (it.kind == BackgroundLayerKind.SHADE) it.copy(customColor = tone("#F4E8D0")) else it
-        })
-        assertEquals(
-                mapOf("wear_shading_custom_color@poster" to tone("#F4E8D0"), "wear_background_layers@poster" to dark),
-                KeptLookMigration.rewrites(mapOf(
-                        "wear_shading_color_mode@poster" to "custom",
+        val pale = "1|w.sunset|s.full_filter.120.custom.#F4E8D0|f.flood.100.custom.#F4E8D0"
+        val dark = "1|w.sunset|s.full_filter.120.custom.#33260F|f.flood.100.custom.#F4E8D0"
+        assertEquals(mapOf("wear_shading_custom_color@poster" to "#33260F", "wear_background_layers@poster" to dark),
+                rewrites("wear_shading_color_mode@poster" to "custom",
                         "wear_shading_custom_color@poster" to "#F4E8D0",
                         "wear_shading_custom_color@bento" to "#F4E8D0",
-                        "wear_background_layers@poster" to stack, "wear_background_layers@bento" to ""), null))
-        assertEquals(mapOf("wear_background_layers" to dark),
-                KeptLookMigration.rewritesOfTheme(mapOf("wear_background_layers" to stack), "bento"))
+                        "wear_background_layers@poster" to pale, "wear_background_layers@bento" to ""))
+        assertEquals(mapOf("wear_background_layers" to dark), ofTheme("wear_background_layers" to pale))
         // And once it is, there is nothing more to do.
-        assertEquals(none, KeptLookMigration.rewritesOfTheme(mapOf("wear_background_layers" to dark), "bento"))
-    }
-
-    private fun tone(color: String): String = String.format("#%06X",
-            PaletteTransforms.shadingTone(color.removePrefix("#").toInt(16) or 0xFF000000.toInt()) and 0xFFFFFF)
-
-    @Test
-    fun `a colour that was shown as it is stays, and so does one that is adapted`() {
-        val picked = mapOf("wear_title_color_mode" to "custom", "wear_title_adaptive_contrast" to false)
-        assertEquals(none, KeptLookMigration.rewrites(picked + ("wear_title_custom_color" to "#FFE9A8"), null))
-        assertEquals(none, KeptLookMigration.rewrites(mapOf(
-                "wear_title_color_mode" to "custom", "wear_title_custom_color" to "#101010"), null))
-        assertEquals(none, KeptLookMigration.rewrites(mapOf(
-                "wear_title_color_mode" to "expressive", "wear_title_custom_color" to "#101010",
-                "wear_title_adaptive_contrast" to false), null))
+        assertEquals(none, ofTheme("wear_background_layers" to dark))
     }
 }

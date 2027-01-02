@@ -48,6 +48,7 @@ import androidx.core.graphics.ColorUtils
 import androidx.palette.graphics.Palette
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.scene.TextFit
 import com.svartifoss.snfell.music.WatchCoverPicture
 import com.svartifoss.snfell.view.animationsEnabled
 import com.svartifoss.snfell.view.settings.WatchFontCatalog
@@ -3370,13 +3371,15 @@ class WatchPreviewView @JvmOverloads constructor(
         // band the full size is for a short word, so there a name gives way before it is cut.
         val designedWidth = labelWidth(maxSize)
         if (wrapLines != null && maxHeight == null) {
-            textPaint.textSize = maxSize
-            val lines = splitLines(text, designedWidth, wrapLines).ifEmpty { listOf(text) }
+            val size = if (wrapLines == 1) maxSize else sizeForWords(text, maxSize, designedWidth)
+            val width = labelWidth(size)
+            textPaint.textSize = size
+            val lines = splitLines(text, width, wrapLines).ifEmpty { listOf(text) }
             return ClassicArtistPlan(
-                    maxSize,
-                    lines.dropLast(1) + ellipsize(lines.last(), designedWidth),
+                    size,
+                    lines.dropLast(1) + ellipsize(lines.last(), width),
                     marquee = false,
-                    labelWidth = designedWidth)
+                    labelWidth = width)
         }
         if (TitleTextMode.isMarquee(artistTextMode)) {
             textPaint.textSize = maxSize
@@ -3406,13 +3409,15 @@ class WatchPreviewView @JvmOverloads constructor(
             return ClassicArtistPlan(
                     minSize, listOf(text), marquee = true, labelWidth = minimumWidth)
         }
-        textPaint.textSize = minSize
-        val lines = splitLines(text, minimumWidth, mostLines).ifEmpty { listOf(text) }
+        val least = sizeForWords(text, minSize, minimumWidth)
+        val leastWidth = labelWidth(least)
+        textPaint.textSize = least
+        val lines = splitLines(text, leastWidth, mostLines).ifEmpty { listOf(text) }
         return ClassicArtistPlan(
-                minSize,
-                lines.dropLast(1) + ellipsize(lines.last(), minimumWidth),
+                least,
+                lines.dropLast(1) + ellipsize(lines.last(), leastWidth),
                 marquee = false,
-                labelWidth = minimumWidth)
+                labelWidth = leastWidth)
     }
 
     /**
@@ -3522,7 +3527,7 @@ class WatchPreviewView @JvmOverloads constructor(
             // One line for a title that asked for more: the size gives way, as on the watch.
             wrapLines != null && wrapLines > 1 && maxLines == 1 -> linesPlan(
                     findFittingTextSize(text, availWidth, maxSize, floorSize) ?: floorSize, 1)
-            wrapLines != null -> linesPlan(maxSize, capped(wrapLines))
+            wrapLines != null -> capped(wrapLines).let { linesPlan(if (it > 1) sizeForWords(text, maxSize, availWidth) else maxSize, it) }
             titleTextMode == "shrink" -> {
                 // OutlineTextView's shrink mode accepts a word-safe wrapped block before it
                 // reaches the floor; it is not a single-line-only mode. Keep the miniature in
@@ -3884,6 +3889,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 picked = SurfaceColorTreatment.fromPreference(artistMode).isPicked,
                 adapts = artistAdaptiveContrast)
         if (!artistAdaptiveContrast) return base
+        artistBackdropSpec.ground(albumAccent().takeIf { it != 0 })
+                ?.let { return AdaptiveTextContrast.adapt(base, it, Legibility.TEXT) }
         // Mirrors the watch: Split's panel, not the shared backdrop, is under its artist line, and a
         // layout that writes on the cover settles the colour where the line lies (see onCover).
         if (face in BackgroundLayerStack.SELF_BACKDROP_FACES || face == "chat") return base
@@ -3906,6 +3913,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 picked = SurfaceColorTreatment.fromPreference(titleColorMode).isPicked,
                 adapts = titleAdaptiveContrast)
         if (!titleAdaptiveContrast) return base
+        titleBackdropSpec.ground(albumAccent().takeIf { it != 0 })
+                ?.let { return AdaptiveTextContrast.adapt(base, it, Legibility.GLYPH) }
         if (face in BackgroundLayerStack.SELF_BACKDROP_FACES || face == "chat") return base
         val cover = sampleBackdropBand(TextAreas.title(face))
         if (face in CoverInk.LAYOUTS) return CoverInk.startOf(base, cover, CoverInk.Size.LARGE)
@@ -4054,7 +4063,7 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun classicTitle(band: BackdropBand?): Int {
         val free = titleShadowSpec.isNone && titleBackdropSpec.isNone && titleOutlineSpec.isNone
         val ink = titleAlpha(classicInk(band, free))
-        return if (titleAdaptiveContrast && resolvedTitleColor() != null) {
+        return if (titleAdaptiveContrast && titleBackdropSpec.isNone && resolvedTitleColor() != null) {
             holdLetters(CoverInk.letters(ink, band), free)
         } else ink
     }
@@ -4063,7 +4072,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val free = artistShadowSpec.isNone && artistBackdropSpec.isNone && artistOutlineSpec.isNone
         return when {
             !isPlayingShown() -> classicInk(band, free)
-            artistAdaptiveContrast ->
+            artistAdaptiveContrast && artistBackdropSpec.isNone ->
                 holdLetters(CoverInk.letters(artistTextColor(), band, CoverInk.Size.SMALL), free)
             else -> artistTextColor()
         }
@@ -13026,6 +13035,13 @@ class WatchPreviewView @JvmOverloads constructor(
         return plan
     }
 
+    /** [largest], or less where a word of [text] would be wider than its line, as on the watch. */
+    private fun sizeForWords(text: String, largest: Float, width: Float): Float = TextFit.sizeForWords(
+            text, largest, minOf(largest, WatchTextSize.MIN_TITLE_SP * previewDpScale), width, previewDpScale) { word, size ->
+        textPaint.textSize = size
+        textPaint.measureText(word)
+    }
+
     /** A title of at most [most] lines in a band, as OutlineTextView's wrap mode has it there: as
      *  large as its lines allow, and cut at the smallest size only. */
     private fun planBandTitle(
@@ -13035,7 +13051,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val smallest = titleTypographySpec.scaled(minSize)
         textPaint.typeface = titleTypeface(bold = true)
         textPaint.letterSpacing = titleTypographySpec.trackingEm
-        var size = titleTypographySpec.scaled(maxSize)
+        var size = sizeForWords(text, titleTypographySpec.scaled(maxSize), availWidth)
         while (true) {
             textPaint.textSize = size
             val height = textPaint.fontMetrics.let { it.descent - it.ascent }
@@ -13146,7 +13162,9 @@ class WatchPreviewView @JvmOverloads constructor(
 
     /** How many lines of its full size a wrapped title has room for between the artist and the time,
      *  the watch's `classicTitleRoom`. Null for the ways that find a size by themselves. */
-    private fun classicTitleLines(geometry: PreviewGeometry, artistHeight: Float, dp: (Float) -> Float): Int? {
+    private fun classicTitleLines(
+            geometry: PreviewGeometry, textWidth: Float, artistHeight: Float, dp: (Float) -> Float
+    ): Int? {
         if (TitleTextMode.wrapLines(titleTextMode) == null) return null
         fun lineHeight(typeface: Typeface?, size: Float): Float {
             textPaint.typeface = typeface
@@ -13155,7 +13173,11 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         val time = if (!trackTimeVisible()) 0f else dp(4f) + lineHeight(
                 trackTimeTypeface(fontRegular), trackTimeTypographySpec.scaled(dp(CLASSIC_TRACK_TIME_SP)))
-        val line = lineHeight(titleTypeface(bold = true), titleTypographySpec.scaled(dp(CLASSIC_TITLE_MAX_SP)))
+        val largest = titleTypographySpec.scaled(dp(CLASSIC_TITLE_MAX_SP))
+        textPaint.typeface = titleTypeface(bold = true)
+        textPaint.letterSpacing = titleTypographySpec.trackingEm
+        val line = lineHeight(textPaint.typeface,
+                sizeForWords(titleTypographySpec.case.apply(displayTitle()), largest, textWidth))
         val room = geometry.bounds.height() - 2f * classicTextInset(geometry, dp) - artistHeight - time
         return (room / line).toInt().coerceAtLeast(1)
     }
@@ -13203,7 +13225,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 dp(CLASSIC_TITLE_MAX_SP),
                 dp(CLASSIC_TITLE_MIN_SP),
                 smartFallsBackToMarquee = true,
-                maxLines = classicTitleLines(geometryFor(cx, cy), artistH, dp)
+                maxLines = classicTitleLines(geometryFor(cx, cy), textWidth, artistH, dp)
         )
 
         val classicTitleTypeface = titleTypeface(bold = true)
@@ -17445,11 +17467,16 @@ class WatchPreviewView @JvmOverloads constructor(
                 val artistStep = if (!artistVisible) 0f else dp(
                         IMMERSIVE_ARTIST_TOP_PADDING_DP +
                                 IMMERSIVE_ARTIST_LINE_HEIGHT_SP * maxOf(1f, artistTypographySpec.scale))
+                val titleLines = FaceGeometry.Immersive.titleLines(min(deviceWidthDp, deviceHeightDp), alwaysShowTime,
+                        titleTypographySpec.scale,
+                        if (artistVisible) artistTypographySpec.scale else 0f,
+                        if (trackTimeVisible()) trackTimeTypographySpec.scale else 0f)
                 // Moved, the block hangs from the clock's clearance or stands on the buttons, as
                 // the watch's blockPlacement puts it.
                 fun blockHeight(): Float {
                     val title = if (!titleVisible) return artistStep + timeStep
-                            else planTitle(immersiveTextWidth, dp(IMMERSIVE_TITLE_SP), titleFloor(dp(IMMERSIVE_TITLE_SP)))
+                            else planTitle(immersiveTextWidth, dp(IMMERSIVE_TITLE_SP), titleFloor(dp(IMMERSIVE_TITLE_SP)),
+                                    maxLines = titleLines)
                     return title.leading(dp(IMMERSIVE_TITLE_LINE_HEIGHT_SP)) * title.lines.size + artistStep + timeStep
                 }
                 val descent = dp(3f)
@@ -17495,7 +17522,8 @@ class WatchPreviewView @JvmOverloads constructor(
                             dp(IMMERSIVE_TITLE_SP),
                             titleAlpha(Color.WHITE),
                             bottomAnchored = true,
-                            lineHeight = dp(IMMERSIVE_TITLE_LINE_HEIGHT_SP))
+                            lineHeight = dp(IMMERSIVE_TITLE_LINE_HEIGHT_SP),
+                            maxLines = titleLines)
                 }
             }
             "poster" -> {

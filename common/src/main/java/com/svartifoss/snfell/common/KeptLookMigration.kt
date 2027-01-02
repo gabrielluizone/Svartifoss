@@ -37,8 +37,16 @@ object KeptLookMigration {
     private val SHADE_MODE = MiscPreferences.WEAR_SHADING_COLOR_MODE.key
     private val LAYERS = MiscPreferences.WEAR_BACKGROUND_LAYERS.key
 
+    /** How the two were drawn: what [words] were made of a colour, and what a [shade] was. */
+    internal class Seen(
+            val words: (Int) -> Int = PaletteTransforms::textAccent,
+            val shade: (Int) -> Int = PaletteTransforms::shadingTone
+    )
+
     /** What has to be written over [all] the settings. [custom] is the layout of the saved theme in use. */
-    fun rewrites(all: Map<String, *>, custom: String?): Map<String, Any> {
+    fun rewrites(all: Map<String, *>, custom: String?): Map<String, Any> = rewrites(all, custom, Seen())
+
+    internal fun rewrites(all: Map<String, *>, custom: String?, seen: Seen): Map<String, Any> {
         val kept = LinkedHashMap<String, Any>()
         RINGS.map { FaceScopedPreferences.scopedKey(PROGRESS, it) }
                 .filter { (all[it] ?: all[PROGRESS]) == false }
@@ -54,54 +62,57 @@ object KeptLookMigration {
                     .forEach { scope ->
                         fun key(name: String) = if (scope.isEmpty()) name else "$name@$scope"
                         fun value(name: String) = all[key(name)] ?: all[name]
-                        lighter(value(words.mode), value(words.color), value(words.adapts))
+                        lighter(value(words.mode), value(words.color), value(words.adapts), seen)
                                 ?.let { kept[key(words.color)] = it }
                     }
         }
         all.keys.filter { it.substringBefore('@') == SHADE || it.substringBefore('@') == SHADE_MODE }
                 .map { it.removePrefix(SHADE_MODE).removePrefix(SHADE) }.distinct()
                 .forEach { scope ->
-                    darker(all[SHADE_MODE + scope] ?: all[SHADE_MODE], all[SHADE + scope] ?: all[SHADE])
+                    darker(all[SHADE_MODE + scope] ?: all[SHADE_MODE], all[SHADE + scope] ?: all[SHADE], seen)
                             ?.let { kept[SHADE + scope] = it }
                 }
         all.filterKeys { it.substringBefore('@') == LAYERS }.forEach { (key, stack) ->
-            darkened(stack)?.let { kept[key] = it }
+            darkened(stack, seen)?.let { kept[key] = it }
         }
         return kept
     }
 
     /** The same for the [settings] of one saved theme on [face], which have no layout in their names. */
-    fun rewritesOfTheme(settings: Map<String, *>, face: String): Map<String, Any> {
+    fun rewritesOfTheme(settings: Map<String, *>, face: String): Map<String, Any> = rewritesOfTheme(settings, face, Seen())
+
+    internal fun rewritesOfTheme(settings: Map<String, *>, face: String, seen: Seen): Map<String, Any> {
         val kept = LinkedHashMap<String, Any>()
         if (face in RINGS && settings[PROGRESS] == false) kept[PROGRESS] = true
         for (words in WORDS) {
-            lighter(settings[words.mode], settings[words.color], settings[words.adapts])
+            lighter(settings[words.mode], settings[words.color], settings[words.adapts], seen)
                     ?.let { kept[words.color] = it }
         }
-        darker(settings[SHADE_MODE], settings[SHADE])?.let { kept[SHADE] = it }
-        darkened(settings[LAYERS])?.let { kept[LAYERS] = it }
+        darker(settings[SHADE_MODE], settings[SHADE], seen)?.let { kept[SHADE] = it }
+        darkened(settings[LAYERS], seen)?.let { kept[LAYERS] = it }
         return kept
     }
 
     /** The tone that a shading in the [picked] colour was drawn in, or null where that was the same. */
-    private fun darker(mode: Any?, picked: Any?): String? =
-            if (mode != "custom") null else colorOf(picked)?.let { hexUnlessSame(it, PaletteTransforms.shadingTone(it)) }
+    private fun darker(mode: Any?, picked: Any?, seen: Seen): String? =
+            if (mode != "custom") null else colorOf(picked)?.let { hexUnlessSame(it, seen.shade(it)) }
 
     /** The same for the shadings in a [stack], which comes back whole, or null where nothing changes. */
-    private fun darkened(stack: Any?): String? {
+    private fun darkened(stack: Any?, seen: Seen): String? {
         val layers = BackgroundLayerStack.parse(stack as? String) ?: return null
-        val seen = layers.map { layer ->
-            val tone = if (layer.kind != BackgroundLayerKind.SHADE) null else darker(layer.color.preferenceValue, layer.customColor)
+        val kept = layers.map { layer ->
+            val tone = if (layer.kind != BackgroundLayerKind.SHADE) null
+                    else darker(layer.color.preferenceValue, layer.customColor, seen)
             if (tone == null) layer else layer.copy(customColor = tone)
         }
-        return if (seen == layers) null else BackgroundLayerStack.encode(seen)
+        return if (kept == layers) null else BackgroundLayerStack.encode(kept)
     }
 
     /** The colour that was shown for the [picked] one, or null where that was the same. */
-    private fun lighter(mode: Any?, picked: Any?, adapts: Any?): String? {
+    private fun lighter(mode: Any?, picked: Any?, adapts: Any?, seen: Seen): String? {
         if (adapts != false || !SurfaceColorTreatment.fromPreference(mode as? String).isPicked) return null
         val color = colorOf(picked) ?: return null
-        return hexUnlessSame(color, PaletteTransforms.textAccent(color))
+        return hexUnlessSame(color, seen.words(color))
     }
 
     private fun colorOf(picked: Any?): Int? = (picked as? String)?.removePrefix("#")?.takeIf { it.length == 6 }
