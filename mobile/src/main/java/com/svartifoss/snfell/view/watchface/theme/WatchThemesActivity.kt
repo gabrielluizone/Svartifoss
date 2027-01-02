@@ -1138,7 +1138,6 @@ class WatchThemesActivity : SvtfsActivity() {
                         }
                     }
                 }
-                activePreview = preview
                 card.setOnClickListener { openCompare(appliedKey()) }
                 covers.setOnClickListener { changeCover() }
             }
@@ -1163,6 +1162,7 @@ class WatchThemesActivity : SvtfsActivity() {
                         AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK,
                         getString(R.string.watch_preview_expand), null)
                 buttonIcons?.let(preview::setButtonIcons)
+                activePreview = preview
                 preview.animated = compare == null
                 preview.refresh()
                 covers.showSample()
