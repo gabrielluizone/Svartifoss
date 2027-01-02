@@ -1869,6 +1869,8 @@
     <string name="notification_access_banner_summary">Toque para conceder — o controle de reprodução fica inativo até você conceder</string>
 
     <string name="setting_wear_rotary_action">Coroa giratória / bezel</string>
+    <string name="setting_wear_album_color_fade">Transição de cores do álbum</string>
+    <string name="setting_wear_album_color_fade_description">Suaviza a mudança de cores do player do relógio quando a capa muda.</string>
     <string name="setting_wear_native_volume_steps">Usar níveis reais de volume</string>
     <string name="setting_wear_native_volume_steps_description">Cada passo da coroa ajusta um nível de volume do fone, alto-falante ou player remoto em uso.</string>
     <string name="wear_rotary_action_volume">Alterar volume</string>

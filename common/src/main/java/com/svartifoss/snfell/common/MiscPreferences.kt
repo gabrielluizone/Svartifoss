@@ -53,6 +53,10 @@ object MiscPreferences {
     val WEAR_ROTARY_ACTION: PreferenceDefinition<String> =
             SimplePreferenceDefinition("wear_rotary_action", "")
 
+    /** Global motion preference, independent of each face's cover effect. */
+    val WEAR_ALBUM_COLOR_FADE: PreferenceDefinition<Boolean> =
+            SimplePreferenceDefinition("wear_album_color_fade", true)
+
     /** Let the active media session choose the size of each crown volume step. */
     val WEAR_NATIVE_VOLUME_STEPS: PreferenceDefinition<Boolean> =
             SimplePreferenceDefinition("wear_native_volume_steps", true)
@@ -1882,7 +1886,7 @@ object MiscPreferences {
             WEAR_LYRICS_FONT_FLEX_GRADE, WEAR_LYRICS_FONT_FLEX_ROUNDNESS,
             WEAR_TRACK_TIME_FONT_FLEX_WIDTH, WEAR_TRACK_TIME_FONT_FLEX_OPTICAL_SIZE,
             WEAR_TRACK_TIME_FONT_FLEX_GRADE, WEAR_TRACK_TIME_FONT_FLEX_ROUNDNESS,
-            WEAR_ALBUM_ART_FADE, WEAR_SCREEN_BUTTONS_OFFSET, WEAR_SCREEN_BUTTONS_CURVE_STYLE,
+            WEAR_ALBUM_COLOR_FADE, WEAR_ALBUM_ART_FADE, WEAR_SCREEN_BUTTONS_OFFSET, WEAR_SCREEN_BUTTONS_CURVE_STYLE,
             WEAR_SCREEN_BUTTONS_BG, WEAR_SCREEN_BUTTONS_OPACITY, WEAR_SCREEN_BUTTONS_SHAPE,
             WEAR_CENTER_TOUCH_SIZE, WEAR_TRANSPORT_STYLE, WEAR_SKIP_ICON,
             WEAR_MINI_BUTTONS_MODE, WEAR_GESTURES_MODE,

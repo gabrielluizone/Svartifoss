@@ -1808,6 +1808,8 @@
     <string name="setting_wear_progress_gradient">Misturar a paleta no anel</string>
     <string name="setting_wear_progress_gradient_description">Com um tratamento de cor de vários matizes (Complementar, Tríade, Análoga, Duotone), o anel sólido esbate-se pelas três cores. Desativa isto para um anel de uma só cor, mantendo a paleta do álbum em tudo o resto.</string>
     <string name="setting_wear_rotary_action">Coroa rotativa / aro</string>
+    <string name="setting_wear_album_color_fade">Transição de cores do álbum</string>
+    <string name="setting_wear_album_color_fade_description">Suaviza a mudança de cores do leitor do relógio quando a capa muda.</string>
     <string name="setting_wear_native_volume_steps">Usar níveis reais de volume</string>
     <string name="setting_wear_native_volume_steps_description">Cada passo da coroa ajusta um nível do volume dos auscultadores, da coluna ou do leitor remoto em uso.</string>
     <string name="setting_wear_source_icon_opacity">Opacidade do ícone da aplicação</string>

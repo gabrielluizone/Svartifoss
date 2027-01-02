@@ -100,6 +100,14 @@
             android:defaultValue="false"
             android:layout="@layout/pref_switch_item" />
 
+        <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
+            android:key="wear_album_color_fade"
+            android:icon="@drawable/ic_paint_roller"
+            android:title="@string/setting_wear_album_color_fade"
+            android:summary="@string/setting_wear_album_color_fade_description"
+            android:defaultValue="true"
+            android:layout="@layout/pref_switch_item" />
+
         <!-- Synced to the watch (it is in MiscPreferences.EXPORTABLE), so both apps follow one
              choice instead of each following its own device locale. -->
         <ListPreference

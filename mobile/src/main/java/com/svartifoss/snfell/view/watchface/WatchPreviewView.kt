@@ -158,6 +158,8 @@ import com.svartifoss.snfell.common.SpecialEliteKeywordPolicy
 import android.os.Build
 import com.svartifoss.snfell.common.AlbumAccentSource
 import com.svartifoss.snfell.common.AlbumArtFilter
+import com.svartifoss.snfell.common.AlbumColorMotion
+import com.svartifoss.snfell.common.AlbumColorTransition
 import com.svartifoss.snfell.common.ColorHarmony
 import com.svartifoss.snfell.common.color.AlbumSeedExtraction
 import com.svartifoss.snfell.common.color.BackdropBand
@@ -804,6 +806,13 @@ class WatchPreviewView @JvmOverloads constructor(
     private var queueBackdropStyle = OverlayBackdropResolver.SHARED
     private var lyricsBackdropStyle = OverlayBackdropResolver.SHARED
     private var albumArtFade = true
+    private val colorTransition = AlbumColorTransition()
+    private var changingTriad: ColorHarmony.Triad? = null
+
+    private fun stopColorTransition() {
+        colorTransition.cancel()
+        changingTriad = null
+    }
 
     private var aodStyle = "follow"
     private var aodColorMode = "white"
@@ -852,6 +861,7 @@ class WatchPreviewView @JvmOverloads constructor(
     private val advanceMarquee = Runnable { invalidate() }
 
     override fun onDetachedFromWindow() {
+        stopColorTransition()
         removeCallbacks(advanceMarquee)
         super.onDetachedFromWindow()
     }
@@ -1712,6 +1722,7 @@ class WatchPreviewView @JvmOverloads constructor(
             else TransportGlyphs.drawableFor(TransportMark.PLAY, playIconChoice, face)
 
     private fun readPreferenceSnapshot() {
+        stopColorTransition()
         val previousAlbumBlur = albumBlurRadius
         val previousOverlayBlur = overlayArtRadius()
 
@@ -2150,9 +2161,22 @@ class WatchPreviewView @JvmOverloads constructor(
         nowPlayingTitle = title?.takeIf { it.isNotBlank() }
         nowPlayingArtist = artist?.takeIf { it.isNotBlank() }
         if (art !== nowPlayingSource) {
+            val fade = art != null && nowPlayingSource != null && isShown && isAttachedToWindow &&
+                    windowVisibility == VISIBLE && surface == PreviewSurface.PLAYER &&
+                    !moderationPreviewMode && !usesSyntheticGalleryMedia() &&
+                    prefs.getBoolean(MiscPreferences.WEAR_ALBUM_COLOR_FADE.key, true)
+            val from = if (fade) globalTriad() else null
+            stopColorTransition()
             nowPlayingSource = art
             rebuildLiveArt()
             extractLiveAccent()
+            if (from != null) {
+                val target = globalTriad()
+                if (from != target) colorTransition.start { fraction ->
+                    changingTriad = if (fraction >= 1f) null else AlbumColorMotion.blend(from, target, fraction)
+                    invalidate()
+                }
+            }
         }
         invalidate()
     }
@@ -2263,6 +2287,7 @@ class WatchPreviewView @JvmOverloads constructor(
 
     /** Called when the owner has stopped and will feed the current song again on start. */
     internal fun releaseArtwork() {
+        stopColorTransition()
         previewIcons.evictAll()
         nowPlayingSource = null
         rebuildLiveArt()
@@ -2787,7 +2812,7 @@ class WatchPreviewView @JvmOverloads constructor(
      * treat any unrecognised value as Expressive - so a treatment the phone offers but this `when`
      * had not learned yet would preview as a plain album accent while the watch rendered it.
      */
-    internal fun globalTriad(): ColorHarmony.Triad = SurfacePaletteResolver.derive(
+    internal fun globalTriad(): ColorHarmony.Triad = changingTriad ?: SurfacePaletteResolver.derive(
             SurfaceColorTreatment.fromPreference(
                     colorTreatment, default = SurfaceColorTreatment.EXPRESSIVE),
             ColorModifier.fromPreference(colorModifier),
@@ -3550,6 +3575,9 @@ class WatchPreviewView @JvmOverloads constructor(
             modifier: ColorModifier = ColorModifier.fromPreference(colorModifier)
     ): ColorHarmony.Triad {
         val selected = SurfaceColorTreatment.fromPreference(mode, legacyDesaturated)
+        if (selected == SurfaceColorTreatment.FOLLOW && modifier == ColorModifier.fromPreference(colorModifier)) {
+            return globalTriad()
+        }
         val fixed = (if (selected == SurfaceColorTreatment.FOLLOW) null else parseHexOrNull(custom))
                 ?: parseHexOrNull(normalColor)
                 ?: ACCENT_NEUTRAL

@@ -612,6 +612,8 @@
     <string name="setting_rotary_seek">Seek with rotary crown</string>
     <string name="setting_rotary_seek_description">When enabled, rotating the crown scrubs through the current track instead of changing volume. Volume can still be changed with on-screen or physical buttons.</string>
     <string name="setting_wear_rotary_action">Rotary crown / bezel</string>
+    <string name="setting_wear_album_color_fade">Album color transition</string>
+    <string name="setting_wear_album_color_fade_description">Gradually change the watch player colors when the album artwork changes.</string>
     <string name="setting_wear_native_volume_steps">Use device volume steps</string>
     <string name="setting_wear_native_volume_steps_description">Each crown step adjusts the volume by one level on the active headphones, speaker or remote player.</string>
     <string name="wear_rotary_action_volume">Change volume</string>

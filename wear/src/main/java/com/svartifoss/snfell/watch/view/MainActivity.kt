@@ -312,6 +312,8 @@ import com.svartifoss.snfell.watch.view.face.ImmersiveFace
 import com.svartifoss.snfell.watch.view.face.FaceMiniButton
 import com.svartifoss.snfell.watch.view.face.NowPlayingFaceListener
 import com.svartifoss.snfell.watch.view.face.MetadataFace
+import com.svartifoss.snfell.common.AlbumColorTransition
+import com.svartifoss.snfell.watch.view.face.AlbumFaceColors
 import com.svartifoss.snfell.watch.view.face.NowPlayingFaceState
 import com.svartifoss.snfell.watch.view.face.TRACK_TEXT_SLIDE_IN_MS
 import com.svartifoss.snfell.watch.view.face.TRACK_TEXT_SLIDE_IN_RATIO
@@ -774,6 +776,23 @@ class MainActivity : WearCompanionWatchActivity(),
     /** Single state snapshot driving the Compose face. Kept up to date by the same observers
      *  that update the classic views, so switching faces is purely a visibility change. */
     private val faceState = mutableStateOf(NowPlayingFaceState())
+    private val colorTransition = AlbumColorTransition()
+    private val changingColors = mutableStateOf<AlbumFaceColors?>(null)
+
+    private fun stopColorTransition() {
+        colorTransition.cancel()
+        changingColors.value = null
+    }
+
+    private fun transitionAlbumColors(from: AlbumFaceColors) {
+        val target = AlbumFaceColors(faceState.value)
+        if (from == target) return
+        // Do not re-run palette extraction, rebind the panels or republish artwork each frame.
+        colorTransition.start { fraction ->
+            changingColors.value = if (fraction >= 1f) null else from.towards(target, fraction)
+        }
+    }
+
 
     /** Which Compose face the shared ComposeView renders ("expressive"/"vinyl"/"poster"/...).
      *  Tracks [screenFace] while interactive and the effective AOD style while ambient. */
@@ -1216,7 +1235,8 @@ class MainActivity : WearCompanionWatchActivity(),
             // drawn (WO-V16: nothing cut at a large font). The always-on screen is sized by its own
             // settings, and Chat's thread already fills the glass at the designed size.
             val density = LocalDensity.current
-            val state = faceState.value
+            val current = faceState.value
+            val state = changingColors.value?.applyTo(current) ?: current
             val sized = if (state.ambient || composeFaceKind.value == "chat") state
                     else state.withSystemFontScale(density.fontScale)
             CompositionLocalProvider(LocalDensity provides Density(density.density, fontScale = 1f)) {
@@ -1714,6 +1734,7 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
     override fun onStop() {
+        stopColorTransition()
         handler.removeCallbacks(showTip)
         Wearable.getMessageClient(this).removeListener(previewListener)
         handler.removeCallbacks(clearCenterGuide)
@@ -2693,6 +2714,12 @@ class MainActivity : WearCompanionWatchActivity(),
             art: Bitmap? = null,
             publishArt: Boolean = false
     ) {
+        val animate = publishArt && art != null && faceState.value.albumArt != null &&
+                wearDynamicAccentEnabled && !ambientObserver.isAmbient && binding.expressiveFace.isShown &&
+                lifecycle.currentState.isAtLeast(Lifecycle.State.STARTED) &&
+                Preferences.getBoolean(preferences, MiscPreferences.WEAR_ALBUM_COLOR_FADE)
+        val from = if (animate) changingColors.value ?: AlbumFaceColors(faceState.value) else null
+        stopColorTransition()
         rawAccentColor = color
         secondaryColor?.let { rawSecondaryAccentColor = it }
         tertiaryColor?.let { rawTertiaryAccentColor = it }
@@ -2881,6 +2908,7 @@ class MainActivity : WearCompanionWatchActivity(),
             // change happened to refresh it. AOD already had this covered by the branch above.
             applyClockAppearance()
         }
+        if (from != null) transitionAlbumColors(from)
     }
 
     private fun resolvedSecondaryAccent(): Int = currentSecondaryAccentColor.takeIf { it != 0 }
@@ -7510,6 +7538,7 @@ class MainActivity : WearCompanionWatchActivity(),
 
     private val ambientCallback = object : AmbientLifecycleObserver.AmbientLifecycleCallback {
                 override fun onEnterAmbient(ambientDetails: AmbientLifecycleObserver.AmbientDetails) {
+                    stopColorTransition()
                     clearCenterGuide.run()
                     endHeldSeek()
                     // Own ambient flag, set before anything else runs. AmbientLifecycleObserver's
