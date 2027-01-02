@@ -7438,7 +7438,9 @@ class MainActivity : WearCompanionWatchActivity(),
         val art = latestAlbumArt?.takeIf { !it.isRecycled }
         val layers = playerBackgroundLayers()
         val filter = resolveAlbumArtFilter(albumArtFilter, playerBackgroundStyle)
-        val blurred = blurAlbumArtBackground || playerBackgroundStyle.blurredArtwork
+        // Split draws its cover sharp down to the seam and blurred below it, whatever the style says.
+        val sharpTop = screenFace == "split"
+        val blurred = sharpTop || blurAlbumArtBackground || playerBackgroundStyle.blurredArtwork
         val shown = art != null && !albumArtHidden && !playerBackgroundStyle.hidesArtwork
         val split = if (screenFace != "split") null else CoverInk.splitWash(
                 faceTonal(currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor,
@@ -7464,13 +7466,16 @@ class MainActivity : WearCompanionWatchActivity(),
             if (blurred) {
                 // A blur keeps each region's average and loses its detail, which is what drawing
                 // the cover a few pixels wide and stretching it back does.
-                val small = Bitmap.createBitmap(BLUR_PROXY_PX, BLUR_PROXY_PX, Bitmap.Config.ARGB_8888)
-                Canvas(small).drawBitmap(art, source, Rect(0, 0, BLUR_PROXY_PX, BLUR_PROXY_PX), paint)
+                val small = averagedArt(art, source, BLUR_PROXY_PX, paint)
                 canvas.drawBitmap(small, null, Rect(0, 0, size, size),
                         android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))
                 small.recycle()
-            } else {
+            }
+            if (!blurred || sharpTop) {
+                canvas.save()
+                if (sharpTop) canvas.clipRect(0f, 0f, size.toFloat(), size * FaceGeometry.Split.SEAM_FRACTION)
                 canvas.drawBitmap(art, source, Rect(0, 0, size, size), paint)
+                canvas.restore()
             }
         }
         split?.let {
