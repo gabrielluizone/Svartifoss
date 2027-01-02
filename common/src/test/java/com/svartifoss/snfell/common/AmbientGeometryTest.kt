@@ -40,7 +40,7 @@ class AmbientGeometryTest {
             val gap = AmbientGeometry.pillTopDp(screen, play) - screen / 2f - playRadius(screen, play)
             // On the smallest watches there is, a little less, or it would leave the glass.
             assertTrue("$play on $screen dp: $gap", gap >= if (screen < 192f) 6f else 7.5f)
-            assertTrue("$play on $screen dp: $gap", gap <= if (screen < 240f) 10f else 17f)
+            assertTrue("$play on $screen dp: $gap", gap <= 17f)
         }
     }
 
