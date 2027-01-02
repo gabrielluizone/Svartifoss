@@ -1,34 +1,61 @@
 package com.svartifoss.snfell.watch.input
 
+import kotlin.math.abs
+import kotlin.math.sign
+
 /**
- * A stepped bezel reports detents. A smooth crown can emit several samples per detent. Let
- * sensitivity control the repeat speed on those crowns, without queuing a burst after release.
+ * Turns the crown's movement into steps of the volume.
+ *
+ * A bezel reports one event for each click. A smooth crown reports its movement in many small
+ * pieces, so those are added up: a short way is enough for the first step, which makes the crown
+ * answer at once, and each further one takes the same way again, which makes a longer turn worth
+ * more than a short one.
  */
 internal class CrownVolumeSteps {
-    private var lastRequestMs = 0L
-    private var lastDirection = 0
-    private var pendingFrom: Float? = null
+    private var travel = 0f
+    private var direction = 0
+    private var lastTurnMs = Long.MIN_VALUE
 
-    fun accept(delta: Float, sensitivity: Float, timeMs: Long, discrete: Boolean): Boolean {
-        if (!delta.isFinite() || delta == 0f || sensitivity <= 0f) return false
-        val direction = if (delta > 0f) 1 else -1
-        // The default sensitivity (0.4) gives an 80 ms interval. Reversals are immediate.
-        val interval = (32f / sensitivity).toLong().coerceIn(40L, 240L)
-        if (!discrete && direction == lastDirection && timeMs - lastRequestMs < interval) return false
-        lastDirection = direction
-        lastRequestMs = timeMs
-        return true
+    /**
+     * How many steps an event of [delta] adds, down when negative. [sensitivity] is the setting as
+     * a fraction and [deadzone] the movement that is too small to be meant, in the unit of [delta].
+     */
+    fun turned(delta: Float, sensitivity: Float, deadzone: Float, timeMs: Long, clicks: Boolean): Int {
+        if (!delta.isFinite() || delta == 0f || sensitivity <= 0f) return 0
+        if (clicks) return delta.sign.toInt()
+
+        if (lastTurnMs == Long.MIN_VALUE || timeMs - lastTurnMs > REST_MS) {
+            travel = 0f
+            direction = 0
+        }
+        lastTurnMs = timeMs
+        // What was left over from turning the other way says nothing about this one.
+        if (travel * delta < 0f) travel = 0f
+        travel += delta
+
+        val step = STEP_TRAVEL / sensitivity
+        var steps = 0
+        if (travel.sign.toInt() != direction) {
+            val first = maxOf(step * FIRST_STEP, deadzone)
+            if (abs(travel) < first) return 0
+            direction = travel.sign.toInt()
+            travel -= direction * first
+            steps = direction
+        }
+        val further = (travel / step).toInt()
+        travel -= further * step
+        return steps + further
     }
 
-    fun awaitConfirmation(before: Float) {
-        pendingFrom = before
-    }
+    private companion object {
+        /** At the default sensitivity of 0.4 a step takes 48 px, the distance that Google's own
+         *  media controls ask of a smooth crown: about 19 degrees on the TicWatch Pro 5. */
+        const val STEP_TRAVEL = 48f * 0.4f
 
-    /** Only a timely change in the requested direction can give the turn haptic feedback. */
-    fun confirm(volume: Float, timeMs: Long): Float? {
-        val before = pendingFrom ?: return null
-        if ((volume - before) * lastDirection <= 0f) return null
-        pendingFrom = null
-        return before.takeIf { timeMs - lastRequestMs in 0L..1000L }
+        /** The part of that way after which the first step is taken. */
+        const val FIRST_STEP = 0.25f
+
+        /** A crown that has not moved for this long starts again with a first step. */
+        const val REST_MS = 200L
     }
 }

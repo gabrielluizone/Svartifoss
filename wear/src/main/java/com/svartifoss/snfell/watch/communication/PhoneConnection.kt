@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
+import androidx.lifecycle.LiveData
 import androidx.lifecycle.MutableLiveData
 import com.google.android.gms.wearable.CapabilityClient
 import com.google.android.gms.wearable.CapabilityInfo
@@ -24,10 +25,12 @@ import com.svartifoss.snfell.common.FavoriteThemes
 import com.svartifoss.snfell.common.MediaActionIcons
 import com.svartifoss.snfell.common.SleepTimerPolicy
 import com.svartifoss.snfell.common.TransportRefusal
+import com.svartifoss.snfell.common.PhoneAudioBlock
 import com.svartifoss.snfell.common.PlaybackSyncPolicy
 import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.QueuePaging
 import com.svartifoss.snfell.common.SampledBitmaps
+import com.svartifoss.snfell.common.VolumeLevels
 import com.svartifoss.snfell.common.WatchVisibility
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.util.FloatPacker
@@ -324,6 +327,23 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
     private var sendingVolume = false
     private var nextVolume = -1f
 
+    /**
+     * The phone's volume as it is shown: what the phone last said, or what was just asked of it.
+     * Changed through [changeVolume], and by the phone's reports.
+     */
+    val volume: LiveData<Float> get() = shownVolume
+    private val shownVolume = MutableLiveData(0.5f)
+
+    /** How many levels the phone's output has - see [VolumeLevels] - or 0 when it has not said. */
+    var volumeLevels = 0
+        private set
+
+    private val volumeHold = VolumeHold()
+    private val volumeHandler = Handler(Looper.getMainLooper())
+    private val volumeRested = Runnable {
+        volumeHold.rested(SystemClock.elapsedRealtime())?.let { shownVolume.value = it }
+    }
+
     private var sendingSeek = false
     private var nextSeekPositionMs = -1L
 
@@ -604,15 +624,38 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         }
     }
 
-    /** Each turn is relative to the phone's live session, even while a reply is in flight. */
-    fun stepVolume(up: Boolean) {
-        val direction = if (up) android.media.AudioManager.ADJUST_RAISE else android.media.AudioManager.ADJUST_LOWER
-        scope?.launchWithErrorHandling(context, musicState) {
-            sendToPhone(CommPaths.MESSAGE_ADJUST_VOLUME, ByteBuffer.allocate(Int.SIZE_BYTES).putInt(direction).array())
+    /**
+     * Sets the volume, from 0 to 1. Shown at once and sent after it, and while one is on its way
+     * only the newest of those that follow is kept, so a fast turn of the crown never leaves the
+     * phone with a row of levels to work through.
+     */
+    fun changeVolume(newVolume: Float) {
+        val asked = newVolume.coerceIn(0f, 1f)
+        // The phone has said that it will not go louder. It is asked all the same, since somebody
+        // may have allowed it there by now, but what it will most likely refuse is not drawn.
+        val refused = asked > (shownVolume.value ?: 0f) &&
+                musicState.value?.data?.audioBlock == PhoneAudioBlock.SAFE_VOLUME_HELD.code
+        if (!refused) {
+            volumeHold.asked(asked, SystemClock.elapsedRealtime())
+            shownVolume.value = asked
+            volumeHandler.removeCallbacks(volumeRested)
+            volumeHandler.postDelayed(volumeRested, VolumeHold.HOLD_MS)
+        }
+        sendVolume(asked)
+    }
+
+    /** For a button: changes the volume by [change], and by one level at least. */
+    fun changeVolumeBy(change: Float) =
+            changeVolume(VolumeLevels.changedBy(shownVolume.value ?: 0f, change, volumeLevels))
+
+    private fun onVolumeReported(state: MusicState) = volumeHandler.post {
+        volumeLevels = state.volumeLevels
+        volumeHold.reported(state.volume, SystemClock.elapsedRealtime())?.let {
+            if (it != shownVolume.value) shownVolume.value = it
         }
     }
 
-    fun sendVolume(newVolume: Float) {
+    private fun sendVolume(newVolume: Float) {
         scope?.launchWithErrorHandling(context, musicState) {
             nextVolume = -1f
 
@@ -978,6 +1021,9 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
 
     @Synchronized
     private fun deliverMusicState(state: MusicState) {
+        // Before the check below: a phone that refused a level repeats the state it was in, and
+        // the watch has drawn another volume since.
+        onVolumeReported(state)
         // Clear seq too: the two puts of one track change differ only in albumArtPending and seq,
         // and comparing seq would defeat the dedupe and re-run every observer twice per change.
         val comparable = state.toBuilder().setAlbumArtPending(false).clearSeq().build()

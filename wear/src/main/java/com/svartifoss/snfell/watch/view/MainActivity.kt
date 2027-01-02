@@ -6366,10 +6366,7 @@ class MainActivity : WearCompanionWatchActivity(),
 
     private val phoneVolumeListener = Observer<Float> {
         binding.volumeBar.volume = it
-        if (overlayActive && activeOverlayKind == OverlayKind.VOLUME) {
-            applyVolumeOverlayStyle()
-            volumeCrownFeedback.confirmed(it)
-        }
+        if (overlayActive && activeOverlayKind == OverlayKind.VOLUME) applyVolumeOverlayStyle()
         panelBlockViews?.onVolume(it)
     }
 
@@ -7884,6 +7881,21 @@ class MainActivity : WearCompanionWatchActivity(),
                 }
             }
 
+            val rotaryAction = rotaryAction()
+
+            // Ahead of the deadzone, which looks at one event at a time: a crown turned slowly
+            // sends only small ones, and here they add up to a step.
+            val levels = viewModel.volumeLevels
+            if (levels > 0 && Preferences.getBoolean(preferences, MiscPreferences.WEAR_NATIVE_VOLUME_STEPS) &&
+                    (rotaryAction == RotaryAction.VOLUME ||
+                            rotaryAction == RotaryAction.SEEK && !playbackSeekable)) {
+                volumeCrownFeedback.stepped(binding.volumeBar.volume, delta, levels, ev.eventTime)?.let {
+                    viewModel.updateVolume(it)
+                    showVolumeBar()
+                }
+                return true
+            }
+
             // getScaledScrollFactor() is tuned for scrolling lists by a full screen-ish amount
             // per detent, so even a tiny/accidental crown nudge produces a surprisingly large
             // delta for fine-grained volume control - a deadzone filters out that noise, and the
@@ -7894,8 +7906,6 @@ class MainActivity : WearCompanionWatchActivity(),
 
             val multipler =
                     Preferences.getInt(preferences, MiscPreferences.ROTATING_CROWN_SENSITIVITY) / 100f
-
-            val rotaryAction = rotaryAction()
 
             // Swallowed rather than passed on: on a touch-bezel watch the rim gesture would
             // otherwise reach whatever is underneath, which is the opposite of "off".
@@ -7919,16 +7929,8 @@ class MainActivity : WearCompanionWatchActivity(),
             }
 
             val volumeBefore = binding.volumeBar.volume
-            if (Preferences.getBoolean(preferences, MiscPreferences.WEAR_NATIVE_VOLUME_STEPS)) {
-                if (volumeCrownFeedback.requestStep(volumeBefore, delta, multipler, ev.eventTime)) {
-                    viewModel.stepVolume(delta > 0f)
-                    showVolumeBar()
-                }
-                return true
-            }
             val volumeChange = delta * 0.0011f * multipler
-            binding.volumeBar.incrementVolume(volumeChange)
-            viewModel.updateVolume(binding.volumeBar.volume)
+            viewModel.updateVolume(volumeBefore + volumeChange)
             showVolumeBar()
             volumeCrownFeedback.turned(volumeBefore, binding.volumeBar.volume, volumeChange)
 
@@ -8594,7 +8596,7 @@ class MainActivity : WearCompanionWatchActivity(),
 
     private val quickPanelHost = object : QuickPanelHost {
         override fun volume(): Float = viewModel.volume.value ?: 0f
-        override fun setVolume(volume: Float) = viewModel.updateVolume(volume)
+        override fun changeVolumeBy(change: Float) = viewModel.changeVolumeBy(change)
         override fun skipBy(deltaMs: Long) = viewModel.skipBy(deltaMs)
         override fun cycleSpeed() {
             // The chip shows the speed just chosen at once. Once the phone has had time to answer
@@ -9925,7 +9927,8 @@ class MainActivity : WearCompanionWatchActivity(),
 
         binding.textSeekTime.visibility = View.GONE
         binding.textVolumePercent.visibility = View.VISIBLE
-        applyVolumeOverlayStyle()
+        // Once it is up, phoneVolumeListener writes each new level.
+        if (!continuingVolumeOverlay) applyVolumeOverlayStyle()
         applyVolumePanelLayout()
         val volumeChromeTint = WindowColors.onGround(
                 binding.volumeBar.barStyle.glyphInk, panelReadingBand)

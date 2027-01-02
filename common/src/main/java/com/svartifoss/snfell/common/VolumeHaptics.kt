@@ -29,6 +29,9 @@ enum class VolumeHaptics(val token: String) {
     fun ticksBetween(before: Float, after: Float): Boolean =
             this != OFF && stepIndex(before) != stepIndex(after)
 
+    /** The same for a crown that moves by the output's own levels, each of which is a step. */
+    fun ticksAtLevel(before: Float, after: Float): Boolean = this != OFF && before != after
+
     /**
      * True when the crown asked for [requested] more but the level could not move, at either end.
      * The caller rate-limits it; this only answers whether the *situation* is a limit.

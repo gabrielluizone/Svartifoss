@@ -19,6 +19,7 @@ import com.svartifoss.snfell.common.PlayerIconBitmaps
 import com.svartifoss.snfell.common.ScreenButtons
 import com.svartifoss.snfell.common.SleepTimerPolicy
 import com.svartifoss.snfell.common.TransportRefusal
+import com.svartifoss.snfell.common.VolumeLevels
 import com.svartifoss.snfell.watch.communication.SleepTimerReading
 import com.svartifoss.snfell.common.logging.logSummary
 import com.svartifoss.snfell.watch.view.lyrics.LyricsFeed
@@ -62,8 +63,6 @@ import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
-import kotlin.math.max
-import kotlin.math.min
 
 /**
  * Where playback is, for whoever draws the progress and the time.
@@ -166,7 +165,8 @@ class MusicViewModel @Inject constructor(
         actionRefused.value = incoming.refusal
     }
 
-    val volume = MutableLiveData<Float>()
+    val volume get() = phoneConnection.volume
+    val volumeLevels get() = phoneConnection.volumeLevels
     val playbackPosition = MutableLiveData<PlaybackPosition>()
     private var latestMusicState: MusicState? = null
     private var continuousTickingEnabled = true
@@ -428,8 +428,10 @@ class MusicViewModel @Inject constructor(
                 buttonInfo.buttonCode == SpecialButtonCodes.TURN_ROTARY_CCW
         if (rotary && (action.key == StandardActions.ACTION_VOLUME_UP ||
                         action.key == StandardActions.ACTION_VOLUME_DOWN) &&
+                volumeLevels > 0 &&
                 Preferences.getBoolean(preferences.value!!, MiscPreferences.WEAR_NATIVE_VOLUME_STEPS)) {
-            stepVolume(action.key == StandardActions.ACTION_VOLUME_UP)
+            val step = if (action.key == StandardActions.ACTION_VOLUME_UP) 1 else -1
+            updateVolume(VolumeLevels.stepped(volume.value ?: 0f, step, volumeLevels))
             popupVolumeBar.call()
             return true
         }
@@ -453,15 +455,12 @@ class MusicViewModel @Inject constructor(
     private fun executeActionOnWatch(action: ButtonAction, multiplier: Float): Boolean {
         return when (action.key) {
             StandardActions.ACTION_VOLUME_UP -> {
-                val volumeStep = (currentButtonConfig.value?.volumeStep ?: 0.1f) * multiplier
-                updateVolume(min(1f, volume.value!! + volumeStep))
+                changeVolumeBy(currentButtonConfig.value?.volumeStep ?: 0.1f, multiplier)
                 popupVolumeBar.call()
                 true
             }
             StandardActions.ACTION_VOLUME_DOWN -> {
-                val volumeStep = (currentButtonConfig.value?.volumeStep ?: 0.1f) * multiplier
-
-                updateVolume(max(0f, volume.value!! - volumeStep))
+                changeVolumeBy(-(currentButtonConfig.value?.volumeStep ?: 0.1f), multiplier)
                 popupVolumeBar.call()
                 true
             }
@@ -527,12 +526,15 @@ class MusicViewModel @Inject constructor(
         }
     }
 
-    fun stepVolume(up: Boolean) = phoneConnection.stepVolume(up)
+    fun updateVolume(newVolume: Float) = phoneConnection.changeVolume(newVolume)
 
-    fun updateVolume(newVolume: Float) {
-        volume.value = newVolume
-        phoneConnection.sendVolume(newVolume)
-    }
+    /** For a button that changes the volume by [change], which is one level at least. */
+    fun changeVolumeBy(change: Float) = phoneConnection.changeVolumeBy(change)
+
+    /** The crown turned by percentage asks for a part of a step, which then adds up. */
+    private fun changeVolumeBy(change: Float, multiplier: Float) =
+            if (multiplier == 1f) changeVolumeBy(change)
+            else updateVolume((volume.value ?: 0f) + change * multiplier)
 
     /**
      * Skips playback by [deltaMs] (negative goes back) from a control that the phone does not know
@@ -1500,12 +1502,6 @@ class MusicViewModel @Inject constructor(
         }
 
         val newMusicState = it?.data
-        if (it?.status == Resource.Status.SUCCESS && newMusicState != null) {
-            if (volume.value != newMusicState.volume) {
-                volume.value = newMusicState.volume
-            }
-        }
-
         if (newMusicState != null) {
             val jump = TrackButtonJump.of(
                     newMusicState.trackBackSeconds, newMusicState.trackForwardSeconds)
@@ -1578,9 +1574,6 @@ class MusicViewModel @Inject constructor(
         }
 
         swapConfig(stoppedConfig)
-
-
-        volume.value = 0.5f
     }
 
     private val closeRunnable = Runnable {

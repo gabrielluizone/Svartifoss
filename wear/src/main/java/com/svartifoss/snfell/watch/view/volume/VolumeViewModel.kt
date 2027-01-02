@@ -32,11 +32,8 @@ class VolumeViewModel @Inject constructor(
     /** The image a theme can put in the cover's place - see `playerArtwork`. */
     val backdropArt get() = phoneConnection.backdropArt
 
-    val volume = MediatorLiveData<Float>().apply {
-        addSource(phoneConnection.musicState) { resource ->
-            resource?.data?.volume?.let { value = it }
-        }
-    }
+    val volume get() = phoneConnection.volume
+    val volumeLevels get() = phoneConnection.volumeLevels
 
     /** Why the phone may not be heard, as it last said - see [PhoneAudioBlock]. */
     val audioBlock = MediatorLiveData<PhoneAudioBlock>().apply {
@@ -47,19 +44,11 @@ class VolumeViewModel @Inject constructor(
         }
     }
 
-    fun stepVolume(up: Boolean) = phoneConnection.stepVolume(up)
+    /** Sets an absolute volume (0f..1f), shown before the phone confirms it. */
+    fun setVolume(newVolume: Float) = phoneConnection.changeVolume(newVolume)
 
-    /** Sets an absolute volume (0f..1f), optimistically reflected before the phone confirms it -
-     *  the same shape `MusicViewModel.updateVolume` uses for the primary player. */
-    fun setVolume(newVolume: Float) {
-        val clamped = newVolume.coerceIn(0f, 1f)
-        volume.value = clamped
-        phoneConnection.sendVolume(clamped)
-    }
-
-    fun step(delta: Float) {
-        setVolume((volume.value ?: 0f) + delta)
-    }
+    /** For the two buttons of the screen. */
+    fun step(delta: Float) = phoneConnection.changeVolumeBy(delta)
 
     fun togglePlayPause() {
         viewModelScope.launch {

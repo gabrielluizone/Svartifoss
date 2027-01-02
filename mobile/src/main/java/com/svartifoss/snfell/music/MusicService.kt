@@ -1429,27 +1429,30 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
      * Reads back, a moment after a volume command, whether it landed - and if more was asked for
      * than applied with headphones as the output, records the hold so the watch can say why the
      * volume will go no higher. A later command that lands, or one asking for less, clears it.
+     *
+     * Whatever kept it from landing, the watch has drawn the level it asked for by then. Nothing
+     * has changed here since the last state, so only forgetting that one sends the correction.
      */
     private fun checkVolumeLanded(controller: MediaController, requested: Int) {
         volumeCheckHandler.removeCallbacksAndMessages(null)
         volumeCheckHandler.postDelayed({
             if (controller != currentMediaController) return@postDelayed
             val info = controller.playbackInfo ?: return@postDelayed
-            if (info.playbackType != MediaController.PlaybackInfo.PLAYBACK_TYPE_LOCAL) {
-                safeVolumeHeldAt = null
-                return@postDelayed
-            }
+            val asked = requested.coerceAtMost(info.maxVolume)
             val applied = info.currentVolume
-            val held = PhoneAudioBlock.heldBySafetyLimit(
-                    requested = requested.coerceAtMost(info.maxVolume),
-                    applied = applied,
-                    headphonesOutput = headphonesAreOutput())
+            val held = info.playbackType == MediaController.PlaybackInfo.PLAYBACK_TYPE_LOCAL &&
+                    PhoneAudioBlock.heldBySafetyLimit(
+                            requested = asked,
+                            applied = applied,
+                            headphonesOutput = headphonesAreOutput())
             val wasHeld = safeVolumeHeldAt != null
             safeVolumeHeldAt = if (held) requested else null
-            if (held != wasHeld) {
+            if (held != wasHeld || applied != asked) {
                 Timber.i("Volume %d of %d asked for, %d applied: %s", requested, info.maxVolume, applied,
-                        if (held) "held by the hearing-safety limit" else "landed")
-                buildMusicStateAndTransmit(currentMediaController, "hearing-safety check")
+                        if (held) "held by the hearing-safety limit"
+                        else if (applied != asked) "not taken" else "landed")
+                if (applied != asked) previousMusicState = null
+                buildMusicStateAndTransmit(currentMediaController, "volume check")
             }
         }, VOLUME_LANDED_CHECK_MS)
     }
@@ -2319,6 +2322,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             val maxVolume = info?.maxVolume ?: 0
             musicStateBuilder.volume =
                     if (maxVolume > 0) currentVolume.toFloat() / maxVolume else 0f
+            musicStateBuilder.volumeLevels = maxVolume.coerceAtLeast(0)
 
             musicStateBuilder.audioBlock = phoneAudioBlock(info).code
             musicStateBuilder.audioOutputs = PhoneAudioOutputs.allowed(this)

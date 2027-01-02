@@ -49,6 +49,7 @@ object MusicStateDedupe {
                 ?: changed("app", previous.sourceAppName, current.sourceAppName)
                 ?: changed("title", previous.title, current.title)
                 ?: changed("volume", previous.volume, current.volume)
+                ?: changed("volume levels", previous.volumeLevels, current.volumeLevels)
                 ?: changed("error", previous.error, current.error)
                 ?: changed("duration", previous.durationMs, current.durationMs)
                 ?: changed("seekable", previous.seekable, current.seekable)

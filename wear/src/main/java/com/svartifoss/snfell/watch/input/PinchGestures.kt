@@ -433,8 +433,8 @@ object PinchGestures {
                     phone.executeButtonAction(detector.button)
                 }
                 is PinchCommand.ChangeVolume -> {
-                    val volume = phone.musicState.value?.data?.volume ?: return false
-                    phone.sendVolume((volume + command.by).coerceIn(0f, 1f))
+                    if (phone.musicState.value?.data == null) return false
+                    phone.changeVolumeBy(command.by)
                 }
                 is PinchCommand.Jump -> jump(command.seconds)
                 is PinchCommand.PlayShortcut -> ShortcutPlayRequest.start(

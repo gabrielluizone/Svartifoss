@@ -83,7 +83,7 @@ interface QuickPanelHost {
     /** The phone's current volume, 0..1. */
     fun volume(): Float
 
-    fun setVolume(volume: Float)
+    fun changeVolumeBy(change: Float)
 
     /** Moves playback by [deltaMs] (negative goes back). */
     fun skipBy(deltaMs: Long)
@@ -479,9 +479,8 @@ class QuickPanelBlockViews(
     }
 
     private fun stepVolume(delta: Float) {
-        val next = (host.volume() + delta).coerceIn(0f, 1f)
-        host.setVolume(next)
-        onVolume(next)
+        host.changeVolumeBy(delta)
+        onVolume(host.volume())
     }
 
     // --- Skip and position ---

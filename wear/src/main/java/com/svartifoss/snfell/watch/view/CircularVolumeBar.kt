@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.view
 
+import android.animation.ValueAnimator
 import android.content.Context
 import android.graphics.Canvas
 import android.graphics.Color
@@ -11,6 +12,7 @@ import android.graphics.Shader
 import android.util.AttributeSet
 import android.graphics.SweepGradient
 import android.view.MotionEvent
+import android.view.animation.DecelerateInterpolator
 import androidx.core.graphics.ColorUtils
 import android.graphics.Path
 import com.svartifoss.snfell.R
@@ -24,6 +26,7 @@ import com.svartifoss.snfell.common.panel.PanelColors
 import com.svartifoss.snfell.common.panel.PanelSkin
 import com.svartifoss.snfell.common.panel.SkinPen
 import com.svartifoss.snfell.common.WavyProgress
+import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.view.panel.MeterGround
 import kotlin.math.atan2
 import kotlin.math.cos
@@ -213,9 +216,8 @@ private val TERMINAL_GREEN = 0xFF33FF66.toInt()
 /**
  * Volume indicator styled after the stock Wear OS media controls: a vertical arc hugging the
  * left edge of the screen (not the old screen-spanning ring, nor a bottom arc), filling from the
- * bottom upwards as volume increases. Supports both the rotary crown (via [incrementVolume],
- * driven from [MainActivity][com.svartifoss.snfell.watch.view.MainActivity]'s
- * `onGenericMotionEvent`) and direct touch-drag along the arc itself.
+ * bottom upwards as volume increases. It shows the level the crown sets and takes a drag along the
+ * arc itself.
  */
 class CircularVolumeBar : android.view.View {
     companion object {
@@ -228,6 +230,9 @@ class CircularVolumeBar : android.view.View {
         private const val DIAL_START_DEG = 120f
         private const val DIAL_SWEEP_DEG = 300f
         private const val LIGHT_TRACK = 0x88CCCCCC.toInt()
+
+        /** Shorter than the time between two steps of a steady turn, so the bar stays with the crown. */
+        private const val GLIDE_MS = 120L
     }
 
     private data class ArcGeometry(
@@ -329,11 +334,35 @@ class CircularVolumeBar : android.view.View {
     constructor(context: Context?, attrs: AttributeSet?, defStyleAttr: Int) : this(context, attrs, defStyleAttr, 0)
     constructor(context: Context?, attrs: AttributeSet?, defStyleAttr: Int, defStyleRes: Int) : super(context, attrs, defStyleAttr, defStyleRes)
 
+    /**
+     * The level. The bar glides to a new one, as Android's own volume does: a phone has few of
+     * them, and jumping from one to the next looks like a screen that cannot keep up. Under a
+     * finger it stays with the finger.
+     */
     var volume = 0.5f
         set(value) {
             field = value.coerceIn(0f, 1f)
-            invalidate()
+            glide?.cancel()
+            if (isDragging || !isShown || WatchMotion.batterySaver) {
+                shown = field
+                invalidate()
+                return
+            }
+            if (shown == field) return
+            glide = ValueAnimator.ofFloat(shown, field).apply {
+                duration = GLIDE_MS
+                interpolator = DecelerateInterpolator()
+                addUpdateListener {
+                    shown = it.animatedValue as Float
+                    invalidate()
+                }
+                start()
+            }
         }
+
+    /** Where the bar is drawn, on its way to [volume]. */
+    private var shown = 0.5f
+    private var glide: ValueAnimator? = null
 
     /** Tints the filled arc, e.g. with the same color extracted from the current album art. */
     var progressColor: Int
@@ -357,10 +386,6 @@ class CircularVolumeBar : android.view.View {
             tertiaryColorInt = value
             invalidate()
         }
-
-    fun incrementVolume(change: Float) {
-        volume = min(1f, max(0f, volume + change))
-    }
 
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
@@ -527,9 +552,9 @@ class CircularVolumeBar : android.view.View {
     /** The wave stands higher the louder it is. */
     private fun drawWave(canvas: Canvas, track: MeterTrack, stroke: Float, trackColor: Int, fillColor: Int) {
         WavyProgress.draw(
-                canvas, track, volume, stroke, resources.displayMetrics.density,
+                canvas, track, shown, stroke, resources.displayMetrics.density,
                 trackColor, fillColor, strokePaint, scratchPath,
-                wave.height * MeterShape.waveAmplitude(volume), wave.phase)
+                wave.height * MeterShape.waveAmplitude(shown), wave.phase)
     }
 
     private fun drawVolume(canvas: Canvas) {
@@ -551,7 +576,7 @@ class CircularVolumeBar : android.view.View {
                 VolumeFx.basalt(
                         canvas,
                         basaltBounds.left, basaltBounds.top, basaltBounds.right, basaltBounds.bottom,
-                        volume, meterTrackColor(), meterFillColor(),
+                        shown, meterTrackColor(), meterFillColor(),
                         MeterShape.BASALT_OUTLINE_COLOR,
                         MeterShape.BASALT_OUTLINE_DP * resources.displayMetrics.density,
                         fillPaint, scratchPath)
@@ -654,7 +679,7 @@ class CircularVolumeBar : android.view.View {
             }
             VolumeStyle.RULER -> activeArcGeometries().forEach { geometry ->
                 VolumeFx.ruler(
-                        canvas, arcTrack(geometry), volume, baseStroke * 1.4f,
+                        canvas, arcTrack(geometry), shown, baseStroke * 1.4f,
                         measuredWidth / 2f, measuredHeight / 2f,
                         0x40FFFFFF, accentColorInt, Color.WHITE, strokePaint, scratchPath)
             }
@@ -676,19 +701,19 @@ class CircularVolumeBar : android.view.View {
             VolumeLayout.METER_TOP,
             VolumeLayout.METER_BOTTOM -> {
                 val bounds = activeHorizontalMeterBounds()
-                chosen.meter(pen, lineTrack(bounds, false), volume,
+                chosen.meter(pen, lineTrack(bounds, false), shown,
                         min(bounds.width(), bounds.height()), cx, cy, colors)
             }
             VolumeLayout.VERTICAL_LEFT,
             VolumeLayout.VERTICAL_RIGHT,
             VolumeLayout.PILLAR -> {
                 val bounds = activeVerticalMeterBounds()
-                chosen.meter(pen, lineTrack(bounds, true), volume,
+                chosen.meter(pen, lineTrack(bounds, true), shown,
                         min(bounds.width(), bounds.height()), cx, cy, colors)
             }
             VolumeLayout.BASALT -> return false
             else -> activeArcGeometries().forEach { geometry ->
-                chosen.meter(pen, arcTrack(geometry), volume, baseStroke * 1.6f, cx, cy, colors)
+                chosen.meter(pen, arcTrack(geometry), shown, baseStroke * 1.6f, cx, cy, colors)
             }
         }
         return true
@@ -823,7 +848,7 @@ class CircularVolumeBar : android.view.View {
                     geometry.bounds, geometry.start, geometry.sweep, false, strokePaint)
         }
 
-        if (volume > 0.001f) {
+        if (shown > 0.001f) {
             if (fillShader != null) {
                 strokePaint.shader = fillShader
                 // A blend is drawn as clear as the paint's own colour, which was still the track's:
@@ -837,7 +862,7 @@ class CircularVolumeBar : android.view.View {
                 canvas.drawArc(
                         geometry.bounds,
                         geometry.start,
-                        volume * geometry.sweep,
+                        shown * geometry.sweep,
                         false,
                         strokePaint)
             }
@@ -878,11 +903,11 @@ class CircularVolumeBar : android.view.View {
                 Paint.Cap.ROUND,
                 ColorUtils.setAlphaComponent(accentColorInt, 0x22),
                 accentColorInt)
-        if (volume <= .001f) return
+        if (shown <= .001f) return
 
         fillPaint.shader = null
         activeArcGeometries().forEach { geometry ->
-            val angle = Math.toRadians((geometry.start + volume * geometry.sweep).toDouble())
+            val angle = Math.toRadians((geometry.start + shown * geometry.sweep).toDouble())
             val radius = geometry.bounds.width() / 2f
             val x = geometry.bounds.centerX() + radius * cos(angle).toFloat()
             val y = geometry.bounds.centerY() + radius * sin(angle).toFloat()
@@ -911,7 +936,7 @@ class CircularVolumeBar : android.view.View {
                 val cosAngle = cos(angle).toFloat()
                 val sinAngle = sin(angle).toFloat()
                 strokePaint.strokeWidth = baseStroke * (.38f + .35f * fraction)
-                strokePaint.color = if (fraction <= volume + .001f) {
+                strokePaint.color = if (fraction <= shown + .001f) {
                     accentColorInt
                 } else {
                     ColorUtils.setAlphaComponent(accentColorInt, 0x2C)
@@ -932,7 +957,7 @@ class CircularVolumeBar : android.view.View {
         fillPaint.shader = null
         activeArcGeometries().forEach { geometry ->
             val angleRad = Math.toRadians(
-                    (geometry.start + volume * geometry.sweep).toDouble())
+                    (geometry.start + shown * geometry.sweep).toDouble())
             val radius = geometry.bounds.width() / 2f
             canvas.drawCircle(
                     geometry.bounds.centerX() + radius * cos(angleRad).toFloat(),
@@ -1002,7 +1027,7 @@ class CircularVolumeBar : android.view.View {
     /** The dial layout adds a real radial pointer and hub instead of reading as a smaller halo. */
     private fun drawDialNeedle(canvas: Canvas) {
         val geometry = activeArcGeometries().first()
-        val angle = Math.toRadians((geometry.start + geometry.sweep * volume).toDouble())
+        val angle = Math.toRadians((geometry.start + geometry.sweep * shown).toDouble())
         val cosAngle = cos(angle).toFloat()
         val sinAngle = sin(angle).toFloat()
         val radius = geometry.bounds.width() / 2f
@@ -1086,7 +1111,7 @@ class CircularVolumeBar : android.view.View {
             }
             VolumeStyle.RULER -> {
                 VolumeFx.ruler(
-                        canvas, lineTrack(bounds, vertical), volume, thicknessPx * 1.1f,
+                        canvas, lineTrack(bounds, vertical), shown, thicknessPx * 1.1f,
                         measuredWidth / 2f, measuredHeight / 2f,
                         trackColor, fillColor, Color.WHITE, strokePaint, scratchPath)
                 return
@@ -1122,14 +1147,14 @@ class CircularVolumeBar : android.view.View {
         drawBasicLinearMeter(
                 canvas, bounds, vertical, trackColor, fillColor, fillShader)
 
-        if (barStyle == VolumeStyle.CHROME && volume > .001f) {
+        if (barStyle == VolumeStyle.CHROME && shown > .001f) {
             // A single offset highlight turns the neutral gradient into a visibly polished rail.
             strokePaint.shader = null
             strokePaint.pathEffect = null
             strokePaint.strokeCap = Paint.Cap.ROUND
             strokePaint.strokeWidth = min(bounds.width(), bounds.height()) * .16f
             strokePaint.color = 0xB3FFFFFF.toInt()
-            val point = linearPoint(bounds, vertical, volume)
+            val point = linearPoint(bounds, vertical, shown)
             if (vertical) {
                 val x = bounds.centerX() - bounds.width() * .18f
                 canvas.drawLine(x, bounds.bottom, x, point.second, strokePaint)
@@ -1140,7 +1165,7 @@ class CircularVolumeBar : android.view.View {
         }
 
         if (barStyle in setOf(VolumeStyle.MATERIAL, VolumeStyle.GLASS, VolumeStyle.TONAL)) {
-            val point = linearPoint(bounds, vertical, volume)
+            val point = linearPoint(bounds, vertical, shown)
             fillPaint.shader = null
             fillPaint.color = Color.WHITE
             canvas.drawCircle(
@@ -1164,18 +1189,18 @@ class CircularVolumeBar : android.view.View {
         fillPaint.color = trackColor
         canvas.drawRoundRect(bounds, radius, radius, fillPaint)
 
-        if (volume > .001f) {
+        if (shown > .001f) {
             val fill = if (vertical) {
                 RectF(
                         bounds.left,
-                        bounds.bottom - bounds.height() * volume,
+                        bounds.bottom - bounds.height() * shown,
                         bounds.right,
                         bounds.bottom)
             } else {
                 RectF(
                         bounds.left,
                         bounds.top,
-                        bounds.left + bounds.width() * volume,
+                        bounds.left + bounds.width() * shown,
                         bounds.bottom)
             }
             fillPaint.shader = fillShader
@@ -1251,7 +1276,7 @@ class CircularVolumeBar : android.view.View {
         repeat(count) { index ->
             val fraction = (index + 1f) / count
             fillPaint.shader = null
-            fillPaint.color = if (fraction <= volume + .001f) {
+            fillPaint.color = if (fraction <= shown + .001f) {
                 fillColor
             } else {
                 ColorUtils.setAlphaComponent(fillColor, 0x28)
@@ -1280,7 +1305,7 @@ class CircularVolumeBar : android.view.View {
         repeat(count) { index ->
             val fraction = index.toFloat() / (count - 1)
             val point = linearPoint(bounds, vertical, fraction, beadRadius)
-            fillPaint.color = if (volume > .001f && fraction <= volume + .001f) {
+            fillPaint.color = if (shown > .001f && fraction <= shown + .001f) {
                 fillColor
             } else {
                 ColorUtils.setAlphaComponent(fillColor, 0x2C)
@@ -1330,8 +1355,8 @@ class CircularVolumeBar : android.view.View {
                 vertical,
                 ColorUtils.setAlphaComponent(accentColorInt, 0x22),
                 accentColorInt)
-        if (volume <= .001f) return
-        val point = linearPoint(bounds, vertical, volume)
+        if (shown <= .001f) return
+        val point = linearPoint(bounds, vertical, shown)
         val base = min(bounds.width(), bounds.height())
         fillPaint.shader = null
         fillPaint.color = ColorUtils.setAlphaComponent(accentColorInt, 0x20)
@@ -1356,7 +1381,7 @@ class CircularVolumeBar : android.view.View {
         repeat(count) { index ->
             val fraction = (index + 1f) / count
             val crossScale = .3f + .7f * fraction
-            fillPaint.color = if (fraction <= volume + .001f) {
+            fillPaint.color = if (fraction <= shown + .001f) {
                 fillColor
             } else {
                 ColorUtils.setAlphaComponent(fillColor, 0x2C)

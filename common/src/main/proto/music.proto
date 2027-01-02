@@ -112,6 +112,11 @@ message MusicState {
   // both here whatever the music does, so the watch has the next one before it is needed and a
   // pause changes nothing. Presentation only: the commands come from the button configuration.
   map<string, string> playerIconKeys = 30;
+
+  // How many levels the volume of the output has, above silence. [volume] always stands on one of
+  // them, so with this the watch can work out the next one and draw it before the phone answers.
+  // See VolumeLevels. 0 (and absent, from an older phone) means it is not known.
+  optional int32 volumeLevels = 31 [default = 0];
 }
 
 enum LikeState {

@@ -14,6 +14,7 @@ import com.svartifoss.snfell.actions.playback.PlayAction
 import com.svartifoss.snfell.actions.playback.PlayPauseToggleAction
 import com.svartifoss.snfell.actions.playback.SkipToNextAction
 import com.svartifoss.snfell.actions.playback.SkipToPrevAction
+import com.svartifoss.snfell.common.VolumeLevels
 import timber.log.Timber
 
 /**
@@ -37,8 +38,8 @@ internal object TransportCommands {
 
     /** [fraction] (0..1) of the session's maximum, as the absolute level `setVolumeTo` takes. */
     fun absoluteVolume(controller: MediaController, fraction: Float): Int {
-        val maxVolume = controller.playbackInfo?.maxVolume ?: 0
-        return (maxVolume * fraction).toInt()
+        // The nearest level, not the one below: 7 / 25 of 25 is a hair under 7 in floating point.
+        return VolumeLevels.levelOf(fraction, controller.playbackInfo?.maxVolume ?: 0)
     }
 }
 

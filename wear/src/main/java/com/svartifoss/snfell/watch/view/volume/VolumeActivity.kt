@@ -92,16 +92,15 @@ class VolumeActivity : ComponentActivity() {
                     RotaryEncoderHelper.getScaledScrollFactor(this)
             // The player's own mapping: the user's sensitivity and deadzone included.
             val prefs = PreferenceManager.getDefaultSharedPreferences(this)
+            val before = viewModel.volume.value ?: 0f
+            val levels = viewModel.volumeLevels
+            if (levels > 0 && Preferences.getBoolean(prefs, MiscPreferences.WEAR_NATIVE_VOLUME_STEPS)) {
+                crownFeedback.stepped(before, delta, levels, ev.eventTime)?.let(viewModel::setVolume)
+                return true
+            }
             val change = CrownSensitivity.scaled(delta, prefs)
             if (change != 0f) {
-                val before = viewModel.volume.value ?: 0f
-                if (Preferences.getBoolean(prefs, MiscPreferences.WEAR_NATIVE_VOLUME_STEPS)) {
-                    if (crownFeedback.requestStep(before, delta, CrownSensitivity.multiplier(prefs), ev.eventTime)) {
-                        viewModel.stepVolume(delta > 0f)
-                    }
-                    return true
-                }
-                viewModel.step(change)
+                viewModel.setVolume(before + change)
                 crownFeedback.turned(before, viewModel.volume.value ?: before, change)
             }
             return true
@@ -117,7 +116,6 @@ class VolumeActivity : ComponentActivity() {
         // unmistakable from its arc and percentage, so the label reads better as chrome nobody has
         // to look past.
         setTitle(R.string.volume_screen_title)
-        viewModel.volume.observe(this) { crownFeedback.confirmed(it) }
 
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
         // The panel settings are face-scoped, so they are read through the *same* appearance

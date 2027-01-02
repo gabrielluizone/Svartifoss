@@ -48,13 +48,13 @@ class WatchMediaSession(
             object : VolumeProviderCompat(VOLUME_CONTROL_ABSOLUTE, VOLUME_MAX, 0) {
                 override fun onSetVolumeTo(volume: Int) {
                     currentVolume = volume.coerceIn(0, VOLUME_MAX)
-                    phoneConnection.sendVolume(currentVolume / VOLUME_MAX.toFloat())
+                    phoneConnection.changeVolume(currentVolume / VOLUME_MAX.toFloat())
                 }
 
                 override fun onAdjustVolume(direction: Int) {
                     currentVolume = (currentVolume + direction * VOLUME_ADJUST_STEP)
                             .coerceIn(0, VOLUME_MAX)
-                    phoneConnection.sendVolume(currentVolume / VOLUME_MAX.toFloat())
+                    phoneConnection.changeVolume(currentVolume / VOLUME_MAX.toFloat())
                 }
             }
 
