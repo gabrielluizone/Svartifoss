@@ -6,7 +6,7 @@ import android.util.Base64
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
 import com.svartifoss.snfell.common.MiscPreferences
-import com.svartifoss.snfell.common.OwnProgressMigration
+import com.svartifoss.snfell.common.KeptLookMigration
 import com.svartifoss.snfell.common.RemadeFacesMigration
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.config.buttons.SharedControls
@@ -128,7 +128,7 @@ object ConfigBackup {
             "shortcut_artwork_store_repaired",
             MatejdroArtistAutosizeMigration.MARKER_KEY,
             RemadeFacesMigration.MARKER_KEY,
-            OwnProgressMigration.MARKER_KEY,
+            KeptLookMigration.MARKER_KEY,
             "notification_access_prompted",
             "face_reset_prompt_handled",
             "update_last_check_ms",
@@ -406,10 +406,10 @@ object ConfigBackup {
                 !prefsJson.has(RemadeFacesMigration.MARKER_KEY)) {
             RemadeFacesMigration.run(preferences, again = true)
         }
-        // The same for a switch that three layouts did not obey yet.
+        // The same for the looks that two settings had before they were obeyed.
         if (ConfigBackupSection.WATCH_APPEARANCE in selectedSections &&
-                !prefsJson.has(OwnProgressMigration.MARKER_KEY)) {
-            OwnProgressMigration.run(preferences, again = true)
+                !prefsJson.has(KeptLookMigration.MARKER_KEY)) {
+            KeptLookMigration.run(preferences, again = true)
         }
 
         // Push the restored shortcut library to the watch's dedicated cache so it appears there

@@ -72,6 +72,10 @@ object LayoutPieces {
                         given = shown, long = true),
                 piece("$name.color", "wear_${name}_custom_color", RED, GREEN,
                         given = shown + ("wear_${name}_color_mode" to "custom")),
+                // As dark as it was picked, where it is not adapted to what is behind it.
+                piece("$name.dark", "wear_${name}_custom_color", "#000000", "#707070",
+                        given = shown + mapOf("wear_${name}_color_mode" to "custom",
+                                "wear_${name}_adaptive_contrast" to false)),
                 piece("$name.tone", "wear_${name}_color_modifier", "none", "greyscale",
                         given = shown + ("wear_${name}_color_mode" to "expressive")),
                 piece("$name.shadow", "wear_${name}_shadow_style", "none", "neon",

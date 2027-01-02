@@ -85,6 +85,9 @@ internal object AlbumArtStylePick {
             withWash(stored ?: legacyLook, picked, legacy.dimPercent) ?: return null
         }
         if (result == legacyLook) return if (stored == null) null else ""
+        // On a layout whose arrangement draws no wash, the pick alone wrote the stack, so with the
+        // wash gone there is nothing left in it that is the user's.
+        if (picked.isPlainArtworkTreatment && result == legacy.implicitFor(previous)) return ""
         return BackgroundLayerStack.encode(result)
     }
 

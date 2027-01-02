@@ -15,8 +15,8 @@ import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.ArchivedFaces
 import com.svartifoss.snfell.common.DeviceLocalAppearance
 import com.svartifoss.snfell.common.FaceScopedPreferences
+import com.svartifoss.snfell.common.KeptLookMigration
 import com.svartifoss.snfell.common.MiscPreferences
-import com.svartifoss.snfell.common.OwnProgressMigration
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.ThemeKey
 import com.svartifoss.snfell.common.scene.SceneFaces
@@ -1233,18 +1233,22 @@ class WatchThemeRepository(context: Context) {
         }
     }
 
-    /** What [OwnProgressMigration] does for the settings in use, for the saved themes. */
+    /** What [KeptLookMigration] does for the settings in use, for the saved themes. */
     @Synchronized
-    fun keepOwnProgress() {
-        val key = MiscPreferences.WEAR_INTERNAL_PROGRESS_VISIBLE.key
-        val off = WatchThemeValue.Flag(false)
+    fun keepLooks() {
         val state = loadState()
         val kept = state.profiles.map { profile ->
-            if (profile.baseFace in OwnProgressMigration.KEYS && profile.settings[key] == off) {
-                profile.copy(settings = profile.settings + (key to WatchThemeValue.Flag(true)))
-            } else {
-                profile
+            val plain = profile.settings.mapValues { (_, value) ->
+                when (value) {
+                    is WatchThemeValue.Flag -> value.value
+                    is WatchThemeValue.Text -> value.value
+                    else -> null
+                }
             }
+            val rewrites = KeptLookMigration.rewritesOfTheme(plain, profile.baseFace)
+            if (rewrites.isEmpty()) profile else profile.copy(settings = profile.settings + rewrites.mapValues { (_, value) ->
+                if (value is Boolean) WatchThemeValue.Flag(value) else WatchThemeValue.Text(value as String)
+            })
         }
         if (kept != state.profiles) saveState(state.copy(profiles = kept))
     }

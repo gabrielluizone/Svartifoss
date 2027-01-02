@@ -56,9 +56,9 @@ internal object HourglassScene : Scene() {
         private val light = song.colors.m[30]
 
         private fun sand(pen: ScenePen, now: SceneMoment, top: Float) {
-            val ink = now.heardInk
-            if (ink == null) pen.picture(sand, CENTER - 40f, top, 80f, 130f)
-            else pen.canvas.drawRect(CENTER - 40f, top, CENTER + 40f, top + 130f, pen.fill(ink))
+            pen.through(now.heardInk)
+            pen.picture(sand, CENTER - 40f, top, 80f, 130f)
+            pen.through(null)
         }
 
         override fun draw(pen: ScenePen, now: SceneMoment) {

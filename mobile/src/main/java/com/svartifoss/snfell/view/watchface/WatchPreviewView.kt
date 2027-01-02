@@ -3879,8 +3879,10 @@ class WatchPreviewView @JvmOverloads constructor(
      * tint and the queue accent also use - only the artist line has a measured background band.
      */
     private fun artistTextColor(): Int {
-        val base = accentForText(
-                resolveTint(artistMode, artistCustom, artistDesaturated, artistColorModifier))
+        val base = PaletteTransforms.wordsAccent(
+                resolveTint(artistMode, artistCustom, artistDesaturated, artistColorModifier),
+                picked = SurfaceColorTreatment.fromPreference(artistMode).isPicked,
+                adapts = artistAdaptiveContrast)
         if (!artistAdaptiveContrast) return base
         // Mirrors the watch: Split's panel, not the shared backdrop, is under its artist line, and a
         // layout that writes on the cover settles the colour where the line lies (see onCover).
@@ -3899,8 +3901,10 @@ class WatchPreviewView @JvmOverloads constructor(
      */
     private fun resolvedTitleColor(): Int? {
         if (titleColorMode == MiscPreferences.TITLE_COLOR_FACE_DEFAULT) return null
-        val base = accentForText(
-                resolveTint(titleColorMode, titleCustomColor, false, titleColorModifier))
+        val base = PaletteTransforms.wordsAccent(
+                resolveTint(titleColorMode, titleCustomColor, false, titleColorModifier),
+                picked = SurfaceColorTreatment.fromPreference(titleColorMode).isPicked,
+                adapts = titleAdaptiveContrast)
         if (!titleAdaptiveContrast) return base
         if (face in BackgroundLayerStack.SELF_BACKDROP_FACES || face == "chat") return base
         val cover = sampleBackdropBand(TextAreas.title(face))
@@ -13498,10 +13502,11 @@ class WatchPreviewView @JvmOverloads constructor(
             alpha: Float = 1f,
             sizeSp: Float = CLASSIC_CLOCK_SP,
             /** What a panel with a ground of its own has behind the clock. */
-            ground: BackdropBand? = null
+            ground: BackdropBand? = null,
+            align: Paint.Align = Paint.Align.CENTER
     ) {
         textPaint.style = Paint.Style.FILL
-        textPaint.textAlign = Paint.Align.CENTER
+        textPaint.textAlign = align
         textPaint.typeface = clockTypeface(clockTypographySpec)
         textPaint.letterSpacing = clockTypographySpec.trackingEm
         val (clock, shadowed) = resolveClock()
@@ -14867,10 +14872,18 @@ class WatchPreviewView @JvmOverloads constructor(
                 SceneLine.Part.ARTIST -> drawArtistLine(
                         canvas, line.text ?: displayArtist(), x, y, width,
                         if (artistColorChosen()) artistTextColor() else line.color, size, align = align)
-                SceneLine.Part.CLOCK -> drawSmallClock(canvas, x, y, dp, sizeSp = size / dp(1f))
-                SceneLine.Part.TIME -> drawTrackTimeText(
-                        canvas, line.text ?: timeText(), x, y, size, line.color, align = align,
-                        tabularFigures = true)
+                SceneLine.Part.CLOCK -> {
+                    textPaint.typeface = clockTypeface(spec)
+                    val fit = fitOf(previewClockText(), line, spec, size, scale)
+                    drawSmallClock(canvas, x, y, dp, sizeSp = size * fit / dp(1f), align = align)
+                }
+                SceneLine.Part.TIME -> {
+                    val time = line.text ?: timeText()
+                    textPaint.typeface = trackTimeTypeface(fontRegular)
+                    drawTrackTimeText(
+                            canvas, time, x, y, size * fitOf(time, line, spec, size, scale), line.color,
+                            align = align, tabularFigures = true)
+                }
             }
             if (marked) {
                 val clock = line.part == SceneLine.Part.CLOCK
@@ -14891,6 +14904,13 @@ class WatchPreviewView @JvmOverloads constructor(
         } finally {
             sceneLine = null
         }
+    }
+
+    /** What is left of the [size] of a clock or a time in the typeface that is set, to stay in its room. */
+    private fun fitOf(text: String, line: SceneLine, spec: WatchTypography.TextSpec, size: Float, scale: Float): Float {
+        textPaint.textSize = spec.scaled(size)
+        textPaint.letterSpacing = spec.trackingEm
+        return line.fit(textPaint.measureText(text), scale).also { resetTrackTextPaint() }
     }
 
     /** The title and the artist of a scene that has them in one room. */
