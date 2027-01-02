@@ -288,7 +288,7 @@ private fun NoteLine(state: NowPlayingFaceState, screen: Dp, modifier: Modifier 
             fontSize = titleSpec.scaled(16f).sp,
             color = titleColor,
             textAlign = TextAlign.Center,
-            maxLines = NOTE_MAX_LINES,
+            maxLines = FaceGeometry.Note.linesAt(titleSpec.scale),
             modifier = modifier
                     .fillMaxWidth()
                     .padding(horizontal = (screen * inset - screen * NOTE_TEXT_INSET)

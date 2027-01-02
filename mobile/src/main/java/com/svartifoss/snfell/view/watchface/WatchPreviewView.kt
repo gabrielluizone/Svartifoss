@@ -14951,9 +14951,15 @@ class WatchPreviewView @JvmOverloads constructor(
 
     /** What is left of the [size] of a clock or a time in the typeface that is set, to stay in its room. */
     private fun fitOf(text: String, line: SceneLine, spec: WatchTypography.TextSpec, size: Float, scale: Float): Float {
+        val features = textPaint.fontFeatureSettings
+        // All the figures of a time are as wide as the widest, which in some families is a lot more.
+        if (line.part == SceneLine.Part.TIME) textPaint.fontFeatureSettings = "tnum"
         textPaint.textSize = spec.scaled(size)
         textPaint.letterSpacing = spec.trackingEm
-        return line.fit(textPaint.measureText(text), scale).also { resetTrackTextPaint() }
+        return line.fit(textPaint.measureText(text), scale).also {
+            textPaint.fontFeatureSettings = features
+            resetTrackTextPaint()
+        }
     }
 
     /** The title and the artist of a scene that has them in one room. */
@@ -16829,7 +16835,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 titleFloor(dp(16f)),
                 textOverride = sentence,
                 bold = false,
-                maxLines = NOTE_MAX_LINES,
+                maxLines = FaceGeometry.Note.linesAt(titleTypographySpec.scale),
                 applyCase = false)
         textPaint.typeface = titleTypeface(bold = false)
         textPaint.textSize = plan.size
