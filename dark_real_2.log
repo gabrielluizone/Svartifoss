@@ -1,0 +1,11 @@
+--------- beginning of system
+01-02 06:11:04.109 I/ActivityTaskManager(  547): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[415,715][512,892]} with LAUNCH_MULTIPLE from uid 10169 (BAL_ALLOW_ALLOWLISTED_COMPONENT) result code=0
+01-02 06:11:11.475 I/ActivityTaskManager(  547): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} with LAUNCH_MULTIPLE from uid 10192 (BAL_ALLOW_VISIBLE_WINDOW) result code=0
+01-02 06:11:11.978 W/ActivityTaskManager(  547): Activity top resumed state loss timeout for ActivityRecord{6098554 u0 com.svartifoss.snfell/.LauncherIconOriginal t10}
+01-02 06:11:11.978 W/ActivityTaskManager(  547): Activity pause timeout for ActivityRecord{6098554 u0 com.svartifoss.snfell/.LauncherIconOriginal t10}
+--------- beginning of main
+01-02 06:11:12.003 W/OpenGLRenderer( 6546): Unknown dataspace 0
+01-02 06:11:12.029 I/Choreographer( 6546): Skipped 332 frames!  The application may be doing too much work on its main thread.
+01-02 06:11:12.770 I/ActivityTaskManager(  547): Activity reported stop, but no longer stopping: ActivityRecord{fedda19 u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t8} STOPPED
+01-02 06:11:12.806 W/OpenGLRenderer( 6546): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 06:11:13.201 I/ActivityTaskManager(  547): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity for user 0: +9s153ms
