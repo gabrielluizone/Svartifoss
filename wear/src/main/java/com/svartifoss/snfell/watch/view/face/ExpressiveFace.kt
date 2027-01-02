@@ -451,6 +451,7 @@ private fun ExpressiveAmbientFace(state: NowPlayingFaceState) {
                     horizontalArrangement = Arrangement.spacedBy(metrics.spacing)
             ) {
                 OutlinedAmbientButton(
+                        control = AmbientControl.Previous,
                         iconRes = commonR.drawable.action_skip_prev,
                         width = metrics.side,
                         height = metrics.sideHeight,
@@ -468,6 +469,7 @@ private fun ExpressiveAmbientFace(state: NowPlayingFaceState) {
                         glyph = glyph
                 )
                 OutlinedAmbientButton(
+                        control = AmbientControl.Next,
                         iconRes = commonR.drawable.action_skip_next,
                         width = metrics.side,
                         height = metrics.sideHeight,
@@ -479,9 +481,8 @@ private fun ExpressiveAmbientFace(state: NowPlayingFaceState) {
             }
         }
 
-        // One useful, glanceable row fills the lower AOD band without pretending to be
-        // interactive. It is independent of configured mini buttons because those are hidden in
-        // ambient mode anyway.
+        // One useful, glanceable row fills the lower AOD band. The host switches it off while the
+        // mini buttons are there, as on the player.
         if (state.ambientShowPills) {
             AmbientUpNextPill(state = state, screen = screen, tint = tint, intensity = i)
         }
@@ -489,11 +490,12 @@ private fun ExpressiveAmbientFace(state: NowPlayingFaceState) {
     }
 }
 
-/** A transport button reduced to a hairline capsule outline and a dim glyph - no fill, no
- *  interaction. Same flattened geometry as the awake [RoundTransportButton] so a wake-up tap
- *  lands on the button the AOD showed. */
+/** A transport button reduced to a hairline capsule outline and a dim glyph, with no fill. Same
+ *  flattened geometry as the awake [RoundTransportButton], so a tap lands on the button the AOD
+ *  showed whether it only wakes the watch or also counts. */
 @Composable
 private fun OutlinedAmbientButton(
+        control: AmbientControl,
         iconRes: Int,
         width: Dp,
         height: Dp,
@@ -502,7 +504,7 @@ private fun OutlinedAmbientButton(
         iconOverride: androidx.compose.ui.graphics.ImageBitmap? = null,
         iconOverrideTintable: Boolean = true
 ) {
-    Box(Modifier.size(width, height), contentAlignment = Alignment.Center) {
+    Box(Modifier.ambientControl(control).size(width, height), contentAlignment = Alignment.Center) {
         Canvas(Modifier.fillMaxSize()) {
             val inset = 1.dp.toPx()
             // Corner radius = half the SMALLER dimension, so the capsule fully rounds along its
@@ -546,7 +548,8 @@ private fun AmbientCookie(
         stroke: Color,
         glyph: Color
 ) {
-    Box(Modifier.size(boxSize), contentAlignment = Alignment.Center) {
+    Box(Modifier.ambientControl(AmbientControl.PlayPause).size(boxSize),
+            contentAlignment = Alignment.Center) {
         if (state.ambientShowProgress) {
             Canvas(Modifier.fillMaxSize()) {
                 val strokePx = 2.dp.toPx()

@@ -433,6 +433,17 @@ class WatchSearchTargetResolverTest {
     }
 
     @Test
+    fun `mini buttons on the AOD lead to the row they come from`() {
+        assertRedirect(
+                resolve(key = "wear_aod_show_mini_buttons",
+                        strings = mapOf("wear_mini_buttons_mode" to "never")),
+                WatchFacePrefsFragment.SECTION_MINI_BUTTONS,
+                "wear_mini_buttons_mode")
+        assertFalse(resolve(key = "wear_aod_show_mini_buttons",
+                strings = mapOf("wear_mini_buttons_mode" to "playing")).redirected)
+    }
+
+    @Test
     fun `legacy minimal AOD uses Classic capability routing`() {
         assertRedirect(
                 resolve(

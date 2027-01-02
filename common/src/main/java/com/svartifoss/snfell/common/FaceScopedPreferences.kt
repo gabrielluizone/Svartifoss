@@ -93,6 +93,7 @@ object FaceScopedPreferences {
             "wear_aod_intensity",
             "wear_aod_show_art",
             "wear_aod_show_clock",
+            "wear_aod_show_mini_buttons",
             "wear_aod_show_pills",
             "wear_aod_show_progress",
             "wear_aod_show_track_info",
