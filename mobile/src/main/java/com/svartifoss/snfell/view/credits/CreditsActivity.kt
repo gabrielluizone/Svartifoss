@@ -4,16 +4,20 @@ import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.os.Bundle
+import android.widget.TextView
 import androidx.annotation.DrawableRes
 import androidx.preference.Preference
 import androidx.preference.PreferenceCategory
 import androidx.preference.PreferenceFragmentCompat
 import androidx.preference.PreferenceScreen
+import androidx.preference.PreferenceViewHolder
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.quickstart.WelcomeSlideshow
 import com.svartifoss.snfell.view.Notice
+import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.settings.OpenSourceLicenses
+import com.svartifoss.snfell.view.settings.PhoneTheme
 
 /**
  * Who and what Svartifoss is built on, from Settings → Data & support: Music Center for Wear and
@@ -87,7 +91,13 @@ class CreditsActivity : SvtfsActivity() {
         }
 
         private fun PreferenceScreen.category(title: Int): PreferenceCategory =
-                PreferenceCategory(context).also { category ->
+                object : PreferenceCategory(context) {
+                    override fun onBindViewHolder(holder: PreferenceViewHolder) {
+                        super.onBindViewHolder(holder)
+                        val accent = SvtfsAccent.contrastSafe(SvtfsAccent.resolve(context), PhoneTheme.background(context))
+                        (holder.findViewById(android.R.id.title) as? TextView)?.setTextColor(accent)
+                    }
+                }.also { category ->
                     category.layoutResource = R.layout.pref_category_header
                     category.isIconSpaceReserved = false
                     category.title = getString(title)

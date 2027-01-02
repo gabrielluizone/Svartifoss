@@ -5,6 +5,8 @@ import android.util.AttributeSet
 import android.view.View
 import android.widget.RelativeLayout
 import android.widget.TextView
+import androidx.core.content.res.use
+import com.svartifoss.snfell.R
 
 /**
  * A settings row (pref_item, pref_switch_item) whose icon stands level with the title's letters.
@@ -21,6 +23,10 @@ class IconRowLayout @JvmOverloads constructor(
         attrs: AttributeSet? = null
 ) : RelativeLayout(context, attrs) {
 
+    private val alignIconToTitleTop = context.obtainStyledAttributes(attrs, R.styleable.IconRowLayout).use {
+        it.getBoolean(R.styleable.IconRowLayout_alignIconToTitleTop, false)
+    }
+
     init {
         // The icon may be moved up into the row's top padding (a title with a description is
         // taller than the icon only by a little), so neither the padding nor the row clips it.
@@ -35,15 +41,15 @@ class IconRowLayout @JvmOverloads constructor(
         icon.translationY = 0f
         if (icon.visibility != View.VISIBLE || title.visibility != View.VISIBLE || icon.height == 0) return
         val lettersTop = title.visibleTop() ?: return
-        // Where the middle of the title's first line is, in this row, after the text block has
-        // centred itself (CenteredTextBlock moves its text with translationY).
-        var middle = (lettersTop + title.baseline) / 2f + title.top + title.translationY
+        // Centre small glyphs on the first line. Taller portraits extend down towards the summary.
+        val offset = if (alignIconToTitleTop) 0f else (title.baseline - lettersTop - icon.height) / 2f
+        var iconTop = title.y + lettersTop + offset
         var parent = title.parent as? View
         while (parent != null && parent !== this) {
-            middle += parent.top + parent.translationY
+            iconTop += parent.y
             parent = parent.parent as? View
         }
         if (parent !== this) return
-        icon.translationY = middle - (icon.top + icon.height / 2f)
+        icon.translationY = iconTop - icon.top
     }
 }

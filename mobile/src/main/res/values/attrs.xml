@@ -2,6 +2,10 @@
 <resources>
     <attr name="svtfsPageBackground" format="color" />
 
+    <declare-styleable name="IconRowLayout">
+        <attr name="alignIconToTitleTop" format="boolean" />
+    </declare-styleable>
+
     <!-- A single-choice ListPreference whose modal dialog shows a per-option description under
          each name, instead of hiding the descriptions the way a stock ListPreference does. -->
     <declare-styleable name="DescribedListPreference">
