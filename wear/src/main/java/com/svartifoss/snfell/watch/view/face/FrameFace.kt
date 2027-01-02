@@ -13,7 +13,6 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.BoxWithConstraintsScope
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -32,9 +31,11 @@ import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.layout.Layout
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -163,21 +164,36 @@ private fun BoxScope.FrameHeaderRow(state: NowPlayingFaceState, screen: Dp, cont
             verticalAlignment = Alignment.CenterVertically
     ) {
         if (showChip) FrameArtistChip(state)
-        // Always present, so the readout stays on the right edge whether or not the chip is drawn.
-        Spacer(Modifier.weight(1f))
-        if (state.showTrackTime) {
-            TrackTimeText(
-                    text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH),
-                    state = state,
-                    // The card is a dark tonal surface, so this is the one label here that reads
-                    // against the card itself rather than against a filled chip.
-                    color = Color.White.copy(alpha = .62f),
-                    fontFamily = state.artistFont,
-                    fontSize = FaceGeometry.Frame.TRACK_TIME_TEXT_SIZE_SP.sp,
-                    textAlign = TextAlign.End)
+        if (!state.showTrackTime) return@Row
+        val time = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH)
+        // Beside a long name the whole readout was cut in the middle of the length. There it gives
+        // up the length, and then its place.
+        FirstThatFits(Modifier.weight(1f)) {
+            listOf(time, TrackTimeFormat.withoutLength(time)).distinct().forEach { text ->
+                TrackTimeText(
+                        text = text,
+                        state = state,
+                        // The card is a dark tonal surface, so this is the one label here that
+                        // reads against the card itself rather than against a filled chip.
+                        color = Color.White.copy(alpha = .62f),
+                        fontFamily = state.artistFont,
+                        fontSize = FaceGeometry.Frame.TRACK_TIME_TEXT_SIZE_SP.sp,
+                        textAlign = TextAlign.End)
+            }
         }
     }
 }
+
+/** At its end, the first of [content] that the width holds whole, a small gap before it. */
+@Composable
+private fun FirstThatFits(modifier: Modifier, content: @Composable () -> Unit) =
+        Layout(content, modifier) { measurables, constraints ->
+            val room = constraints.maxWidth - FaceGeometry.Frame.TIME_GAP_DP.dp.roundToPx()
+            val shown = measurables.map { it.measure(Constraints()) }.firstOrNull { it.width <= room }
+            layout(constraints.maxWidth, shown?.height ?: 0) {
+                shown?.placeRelative(constraints.maxWidth - shown.width, 0)
+            }
+        }
 
 @Composable
 private fun FrameArtistChip(state: NowPlayingFaceState) {

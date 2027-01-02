@@ -205,7 +205,8 @@ object FaceGeometry {
      * element bind the chord identically (see `RoundScreenText.lineSideInsets`).
      */
     object CuratedText {
-        const val VINYL_WIDTH_FRACTION = .62f
+        /** Its title has one line, so it takes the width the glass has there. */
+        const val VINYL_WIDTH_FRACTION = .74f
         const val POSTER_WIDTH_FRACTION = .72f
         const val STUDIO_WIDTH_FRACTION = .72f
         const val HALO_WIDTH_FRACTION = .66f
@@ -268,6 +269,20 @@ object FaceGeometry {
         /** Tighter than Poster's, so the time still fits between the sides of the progress orb. */
         const val STUDIO_TIME_TRACKING_EM = .02f
 
+        /** How wide the subject in the middle is, which the text above it has to stop at. */
+        const val VINYL_DISC_FRACTION = .46f
+        const val HALO_COVER_FRACTION = .43f
+        const val ECLIPSE_CORE_FRACTION = .29f
+
+        /** How far from the middle that text may reach: short of the glass, and on Eclipse short of
+         *  the arc its progress runs along. */
+        const val HUNG_REACH = .48f
+        const val ECLIPSE_ARC_REACH = .415f
+
+        /** Where the card of Aurora and the bars of Spectrum end. */
+        const val AURORA_CARD_BOTTOM = .75f
+        const val SPECTRUM_FIELD_BOTTOM = .72f
+
         /** Artist row above the title, hung from the top of the screen. */
         const val VINYL_TOP_FRACTION = .14f
         const val VINYL_TITLE_SP = WatchTextSize.MIN_TITLE_SP
@@ -287,7 +302,7 @@ object FaceGeometry {
         const val HALO_ARTIST_ROW_DP = 18f
 
         const val ECLIPSE_TOP_FRACTION = .15f
-        const val ECLIPSE_TITLE_LINE_DP = 17f
+        const val ECLIPSE_TITLE_LINE_DP = 15f
         const val ECLIPSE_ARTIST_ROW_DP = 14f
 
         const val SPECTRUM_TOP_FRACTION = .15f
@@ -356,7 +371,8 @@ object FaceGeometry {
         const val PLAY_GLYPH_ICON_DP = 22f
 
         const val TIME_TOP_PADDING_DP = 3f
-        const val TIME_END_PADDING_DP = 4f
+        /** On a round screen of 192 dp the glass already narrows here: at 4 the second tick was cut. */
+        const val TIME_END_PADDING_DP = 12f
         const val TIME_TO_TICKS_GAP_DP = 4f
         const val TIME_TEXT_SP = 10f
         const val TICK_WIDTH_DP = 13f
@@ -764,6 +780,9 @@ object FaceGeometry {
         /** The elapsed/total readout shares the chip's row, right-aligned - the one band inside
          *  the card with space to spare, and where a notification puts its timestamp. */
         const val TRACK_TIME_TEXT_SIZE_SP = 10f
+
+        /** Between the artist and the time beside it. */
+        const val TIME_GAP_DP = 4f
 
         /** The played fraction, along the cover's own bottom edge. A card has no spare row for a
          *  progress bar, and the cover is the one element wide enough to carry one. */

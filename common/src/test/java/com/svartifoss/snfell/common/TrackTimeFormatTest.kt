@@ -107,4 +107,10 @@ class TrackTimeFormatTest {
         assertEquals("0:00", TrackTimeFormat.readout(TrackTimeFormat.Count.REMAINING_UNSIGNED,
                 200_000, 180_000, TrackTimeFormat.Count.ELAPSED, Locale.US))
     }
+
+    @Test
+    fun `a readout gives up its length and nothing else`() {
+        assertEquals("1:36", TrackTimeFormat.withoutLength("1:36 / 3:48"))
+        assertEquals("\u22122:12", TrackTimeFormat.withoutLength("\u22122:12"))
+    }
 }

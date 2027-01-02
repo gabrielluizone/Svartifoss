@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.common
 
 import kotlin.math.floor
+import kotlin.math.sqrt
 
 /**
  * How many lines a face's title may wrap to before its text block reaches the face's own controls.
@@ -68,6 +69,43 @@ object TitleBand {
         if (!(needed > 0f) || !(room > 0f)) return 1f
         return (room / needed).coerceAtMost(1f)
     }
+
+    /**
+     * The room of a text that hangs from the top of the screen over a subject in its middle: the
+     * disc of Vinyl, the cover of Halo and the core of Eclipse. In fractions of the screen.
+     *
+     * The text used to hang from one fixed place whatever its height, so a second line of the title,
+     * or Halo's artist at the size it has now, went behind the subject.
+     */
+    class Hung(private val designed: Float, private val highest: Float, val floor: Float) {
+
+        fun bandDp(screenDp: Float): Float = (floor - highest) * screenDp
+
+        /** Where a text [textDp] tall begins: where the face drew it, or higher when it is taller. */
+        fun top(textDp: Float, screenDp: Float): Float =
+                minOf(designed, floor - textDp / screenDp).coerceAtLeast(highest)
+    }
+
+    /** [Hung] from [designed] over a subject [subject] wide. It stays there under a clock. */
+    fun hung(designed: Float, subject: Float, clockShown: Boolean): Hung = Hung(
+            designed, if (clockShown) designed else minOf(designed, HUNG_HIGHEST), .5f - subject / 2f)
+
+    /** A little under the progress arc of Eclipse, and where a line still has 60% of the width. */
+    private const val HUNG_HIGHEST = .10f
+
+    /**
+     * How wide a line may be that begins at [top] and is [line] tall, where nothing may be further
+     * than [reach] from the middle of the screen. Measured near the top of its letters, which is
+     * the narrow end of a line in the upper half.
+     */
+    fun widthWithin(reach: Float, top: Float, line: Float): Float {
+        val above = .5f - (top + line * .3f)
+        return 2f * sqrt((reach * reach - above * above).coerceAtLeast(0f))
+    }
+
+    /** Whether a track time [sizeDp] tall, [offset] below the middle, lies on what ends at [bottom]. */
+    fun timeLiesOn(bottom: Float, offset: Float, sizeDp: Float, screenDp: Float): Boolean =
+            .5f + offset - sizeDp / 2f / screenDp < bottom
 
     /** The height of a block centred on the screen that must stop at [floor]. */
     fun centredBand(floor: Float): Float = (2f * (floor - .5f)).coerceAtLeast(0f)

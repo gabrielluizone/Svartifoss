@@ -50,6 +50,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.Shape
 import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.input.pointer.pointerInput
@@ -254,7 +255,7 @@ private fun BoxScope.VinylComposition(
     if (state.showTitle || state.showArtist) {
         VinylMetadata(state, screen)
     }
-    val disc = screen * .46f
+    val disc = screen * FaceGeometry.CuratedText.VINYL_DISC_FRACTION
     InteractiveFocus(
             state, listener, CircleShape,
             modifier = Modifier.align(Alignment.Center).size(disc)
@@ -301,6 +302,7 @@ private fun BoxScope.VinylComposition(
             AlbumArtwork(state, CircleShape, p)
             Canvas(Modifier.fillMaxSize()) {
                 drawCircle(Color.Black.copy(alpha = .26f))
+                if (state.showControls) markShade(size.minDimension / 2f)
                 drawCircle(Color.White.copy(alpha = .22f), style = Stroke(.7.dp.toPx()))
                 drawCircle(Color.Black.copy(alpha = .72f), radius = size.minDimension * .07f)
             }
@@ -308,7 +310,8 @@ private fun BoxScope.VinylComposition(
         PlayPauseGlyph(state, Color.White, screen * .078f)
     }
     TrackFooter(state, y = screen * FaceGeometry.CuratedText.VINYL_TIME_OFFSET,
-            screen = screen, width = screen * .68f)
+            screen = screen, width = screen * .68f,
+            subjectBottom = .5f + FaceGeometry.CuratedText.VINYL_DISC_FRACTION / 2f)
 }
 
 /**
@@ -690,7 +693,7 @@ private fun BoxScope.HaloComposition(
     if (state.showTitle || state.showArtist) {
         HaloMetadata(state, screen)
     }
-    val halo = screen * .43f
+    val halo = screen * FaceGeometry.CuratedText.HALO_COVER_FRACTION
     val hasMiniButtons = !state.showDefaultBottomPills
     val haloFieldScale = if (hasMiniButtons) 1.15f else 1.42f
     Box(Modifier.align(Alignment.Center).size(halo * haloFieldScale),
@@ -718,12 +721,14 @@ private fun BoxScope.HaloComposition(
                 }
             }
             if (state.showControls) {
+                Canvas(Modifier.fillMaxSize()) { markShade(size.minDimension * .34f) }
                 PlayPauseGlyph(state, Color.White, halo * .24f)
             }
         }
     }
     TrackFooter(state, y = screen * FaceGeometry.CuratedText.HALO_TIME_OFFSET,
-            screen = screen, width = screen * .68f)
+            screen = screen, width = screen * .68f,
+            subjectBottom = .5f + FaceGeometry.CuratedText.HALO_COVER_FRACTION / 2f)
 }
 
 @Composable
@@ -881,7 +886,8 @@ private fun BoxScope.AuroraComposition(
         )
     }
     TrackFooter(state, y = screen * FaceGeometry.CuratedText.AURORA_TIME_OFFSET,
-            screen = screen, width = screen * .60f)
+            screen = screen, width = screen * .60f,
+            subjectBottom = FaceGeometry.CuratedText.AURORA_CARD_BOTTOM)
 }
 
 @Composable
@@ -904,7 +910,7 @@ private fun BoxScope.EclipseComposition(
     if (state.showTitle || state.showArtist) {
         EclipseMetadata(state, screen)
     }
-    val core = screen * .29f
+    val core = screen * FaceGeometry.CuratedText.ECLIPSE_CORE_FRACTION
     InteractiveFocus(state, listener, CircleShape,
             Modifier.align(Alignment.Center).size(core)) {
         if (state.showControls) {
@@ -922,7 +928,8 @@ private fun BoxScope.EclipseComposition(
         }
     }
     TrackFooter(state, y = screen * FaceGeometry.CuratedText.ECLIPSE_TIME_OFFSET,
-            screen = screen, width = screen * .61f)
+            screen = screen, width = screen * .61f,
+            subjectBottom = .5f + FaceGeometry.CuratedText.ECLIPSE_CORE_FRACTION / 2f)
 }
 
 @Composable
@@ -1021,7 +1028,8 @@ private fun BoxScope.SpectrumComposition(
         }
     }
     TrackFooter(state, y = screen * FaceGeometry.CuratedText.SPECTRUM_TIME_OFFSET,
-            screen = screen, width = screen * .64f)
+            screen = screen, width = screen * .64f,
+            subjectBottom = FaceGeometry.CuratedText.SPECTRUM_FIELD_BOTTOM)
 }
 
 @Composable
@@ -1071,24 +1079,79 @@ private fun BoxScope.SpectrumHeader(
     }
 }
 
+/** A soft shade under the white play mark, which a pale cover would swallow. */
+private fun DrawScope.markShade(radius: Float) = drawCircle(
+        Brush.radialGradient(
+                0f to Color.Black.copy(alpha = .46f), .45f to Color.Black.copy(alpha = .42f),
+                1f to Color.Transparent, radius = radius),
+        radius = radius)
+
+/** The text Vinyl, Halo and Eclipse hang over the middle, as large and as high as it has room for. */
+private class HungText(
+        /** The state with the sizes to write the text in. */
+        val state: NowPlayingFaceState,
+        /** The most lines of the title, or null where the user has moved the text. */
+        val titleLines: Int?,
+        val wrapped: MutableIntState,
+        val top: Float,
+        val insets: BlockLineInsets
+)
+
+@Composable
+private fun rememberHungText(
+        state: NowPlayingFaceState, screen: Dp, designedTop: Float, subject: Float,
+        titleLineDp: Float, artistRowDp: Float, widthFraction: Float, artistFirst: Boolean = false,
+        reach: Float = FaceGeometry.CuratedText.HUNG_REACH
+): HungText {
+    val moved = state.blockPlacementOverridden
+    val room = TitleBand.hung(designedTop, subject, state.showClock)
+    val titleDp = if (state.showTitle) titleLineDp else 0f
+    val artistDp = if (state.showArtist) artistRowDp else 0f
+    val text = if (moved) state else state.withTextFit(TitleBand.fitScale(
+            room.bandDp(screen.value), titleDp, state.titleTypography.scale,
+            artistDp, state.artistTypography.scale))
+    val titleLines = if (moved) null else TitleBand.lineCeiling(
+            room.bandDp(screen.value), titleLineDp, text.titleTypography.scale,
+            artistDp, text.artistTypography.scale)
+    val wrapped = rememberWrappedTitleLines(text)
+    val lines = minOf(wrapped.intValue, titleLines ?: wrapped.intValue)
+    val title = titleDp * text.titleTypography.scale * lines
+    val artist = artistDp * text.artistTypography.scale
+    val top = if (moved) designedTop else room.top(
+            title + artist + metadataSingleLineOffset(state).value, screen.value)
+    val insets = if (moved) {
+        state.blockLineInsets(screen, BlockAnchor.TOP, top,
+                if (artistFirst) listOf(artist.dp, title.dp) else listOf(title.dp, artist.dp))
+                .limitToWidth(screen, screen * widthFraction)
+    } else {
+        // Both lines have the width the glass leaves at their own height.
+        fun inset(above: Float, line: Float): Dp = screen * (.5f - minOf(widthFraction,
+                TitleBand.widthWithin(reach, top + above / screen.value, line / screen.value)) / 2f)
+        val titleInset = inset(if (artistFirst) artist else 0f, title / lines)
+        val artistInset = inset(if (artistFirst) 0f else title, artist)
+        val outer = minOf(titleInset, artistInset)
+        BlockLineInsets(outer, if (artistFirst) listOf(artistInset - outer, titleInset - outer)
+                else listOf(titleInset - outer, artistInset - outer))
+    }
+    return HungText(text, titleLines, wrapped, top, insets)
+}
+
 @Composable
 private fun BoxScope.VinylMetadata(state: NowPlayingFaceState, screen: Dp) {
-    // Artist above title here, so the artist row is element 0. Both get their own chord answer:
-    // the lower of the two is one line further from the centre of the circle, which is where a
-    // shared inset either clipped it or robbed the line above it of width it was entitled to.
-    val insets = state.blockLineInsets(
-            screen,
-            BlockAnchor.TOP,
-            FaceGeometry.CuratedText.VINYL_TOP_FRACTION,
-            listOf(FaceGeometry.CuratedText.VINYL_ARTIST_ROW_DP.dp, FaceGeometry.CuratedText.VINYL_TITLE_ROW_DP.dp))
-            .limitToWidth(screen, screen * FaceGeometry.CuratedText.VINYL_WIDTH_FRACTION)
+    val hung = rememberHungText(
+            state, screen, FaceGeometry.CuratedText.VINYL_TOP_FRACTION,
+            FaceGeometry.CuratedText.VINYL_DISC_FRACTION,
+            FaceGeometry.CuratedText.VINYL_TITLE_ROW_DP,
+            FaceGeometry.CuratedText.VINYL_ARTIST_ROW_DP,
+            FaceGeometry.CuratedText.VINYL_WIDTH_FRACTION, artistFirst = true)
+    val text = hung.state
+    val insets = hung.insets
     Column(
             Modifier.align(state.blockPlacement(Alignment.TopCenter))
                     .padding(horizontal = insets.outer)
                     .padding(vertical = state.blockSafeVerticalInset(screen))
                     .padding(top = state.blockDesignedTopPadding(
-                            screen * FaceGeometry.CuratedText.VINYL_TOP_FRACTION +
-                                    metadataSingleLineOffset(state)))
+                            screen * hung.top + metadataSingleLineOffset(state)))
                     .fillMaxWidth(),
             horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally)
     ) {
@@ -1096,10 +1159,10 @@ private fun BoxScope.VinylMetadata(state: NowPlayingFaceState, screen: Dp) {
             Row(modifier = Modifier.padding(horizontal = insets.extra(0)),
                     verticalAlignment = Alignment.CenterVertically,
                     horizontalArrangement = state.blockArrangement(Arrangement.Center)) {
-                SourceIconGlyph(state, 10.dp, artistOrStatusColor(state, .58f))
+                SourceIconGlyph(text, 10.dp, artistOrStatusColor(state, .58f))
                 ArtistLineText(
                         text = artistOrStatus(state).uppercase(),
-                        state = state,
+                        state = text,
                         color = artistOrStatusColor(state, .58f),
                         fontSize = FaceGeometry.CuratedText.CAPTION_SP.sp,
                         lineHeight = FaceGeometry.CuratedText.CAPTION_LINE_SP.sp,
@@ -1112,8 +1175,10 @@ private fun BoxScope.VinylMetadata(state: NowPlayingFaceState, screen: Dp) {
             AdaptiveTitleText(
                     state.title.uppercase(),
                     mode = state.titleTextMode,
-                    state = state,
-                    typography = state.titleTypography,
+                    state = text,
+                    typography = text.titleTypography,
+                    maxLines = hung.titleLines,
+                    onLineCount = { if (it > hung.wrapped.intValue) hung.wrapped.intValue = it },
                     color = titleTextColor(state, Color.White),
                     fontSize = FaceGeometry.CuratedText.VINYL_TITLE_SP.sp,
                     lineHeight = FaceGeometry.CuratedText.VINYL_TITLE_LINE_SP.sp,
@@ -1430,18 +1495,20 @@ private fun BoxScope.StudioMetadata(state: NowPlayingFaceState, screen: Dp, p: C
 
 @Composable
 private fun BoxScope.HaloMetadata(state: NowPlayingFaceState, screen: Dp) {
-    val insets = state.blockLineInsets(
-            screen,
-            BlockAnchor.TOP,
-            FaceGeometry.CuratedText.HALO_TOP_FRACTION,
-            listOf(FaceGeometry.CuratedText.HALO_TITLE_LINE_DP.dp, FaceGeometry.CuratedText.HALO_ARTIST_ROW_DP.dp))
-            .limitToWidth(screen, screen * FaceGeometry.CuratedText.HALO_WIDTH_FRACTION)
+    val hung = rememberHungText(
+            state, screen, FaceGeometry.CuratedText.HALO_TOP_FRACTION,
+            FaceGeometry.CuratedText.HALO_COVER_FRACTION,
+            FaceGeometry.CuratedText.HALO_TITLE_LINE_DP,
+            FaceGeometry.CuratedText.HALO_ARTIST_ROW_DP,
+            FaceGeometry.CuratedText.HALO_WIDTH_FRACTION)
+    val text = hung.state
+    val insets = hung.insets
     Column(
             Modifier.align(state.blockPlacement(Alignment.TopCenter))
                     .padding(horizontal = insets.outer)
                     .padding(vertical = state.blockSafeVerticalInset(screen))
                     .padding(top = state.blockDesignedTopPadding(
-                            screen * FaceGeometry.CuratedText.HALO_TOP_FRACTION + metadataSingleLineOffset(state)))
+                            screen * hung.top + metadataSingleLineOffset(state)))
                     .fillMaxWidth(),
             horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally)
     ) {
@@ -1449,8 +1516,10 @@ private fun BoxScope.HaloMetadata(state: NowPlayingFaceState, screen: Dp) {
             AdaptiveTitleText(
                     state.title,
                     mode = state.titleTextMode,
-                    state = state,
-                    typography = state.titleTypography,
+                    state = text,
+                    typography = text.titleTypography,
+                    maxLines = hung.titleLines,
+                    onLineCount = { if (it > hung.wrapped.intValue) hung.wrapped.intValue = it },
                     color = titleTextColor(state, Color.White.copy(alpha = .94f)),
                     fontSize = 14.sp,
                     lineHeight = 16.sp,
@@ -1471,10 +1540,10 @@ private fun BoxScope.HaloMetadata(state: NowPlayingFaceState, screen: Dp) {
                             .clip(RoundedCornerShape(20.dp))
                             .background(Color.White.copy(alpha = .09f))
                             .padding(horizontal = 8.dp, vertical = 2.dp)) {
-                SourceIconGlyph(state, 10.dp, artistOrStatusColor(state, .70f))
+                SourceIconGlyph(text, 10.dp, artistOrStatusColor(state, .70f))
                 ArtistLineText(
                         text = artistOrStatus(state),
-                        state = state,
+                        state = text,
                         color = artistOrStatusColor(state, .70f),
                         fontSize = FaceGeometry.CuratedText.CAPTION_SP.sp,
                         lineHeight = FaceGeometry.CuratedText.CAPTION_LINE_SP.sp,
@@ -1488,18 +1557,22 @@ private fun BoxScope.HaloMetadata(state: NowPlayingFaceState, screen: Dp) {
 
 @Composable
 private fun BoxScope.EclipseMetadata(state: NowPlayingFaceState, screen: Dp) {
-    val insets = state.blockLineInsets(
-            screen,
-            BlockAnchor.TOP,
-            FaceGeometry.CuratedText.ECLIPSE_TOP_FRACTION,
-            listOf(FaceGeometry.CuratedText.ECLIPSE_TITLE_LINE_DP.dp, FaceGeometry.CuratedText.ECLIPSE_ARTIST_ROW_DP.dp))
-            .limitToWidth(screen, screen * FaceGeometry.CuratedText.ECLIPSE_WIDTH_FRACTION)
+    val hung = rememberHungText(
+            state, screen, FaceGeometry.CuratedText.ECLIPSE_TOP_FRACTION,
+            FaceGeometry.CuratedText.ECLIPSE_CORE_FRACTION,
+            FaceGeometry.CuratedText.ECLIPSE_TITLE_LINE_DP,
+            FaceGeometry.CuratedText.ECLIPSE_ARTIST_ROW_DP,
+            FaceGeometry.CuratedText.ECLIPSE_WIDTH_FRACTION,
+            reach = if (state.showInternalProgress) FaceGeometry.CuratedText.ECLIPSE_ARC_REACH
+                    else FaceGeometry.CuratedText.HUNG_REACH)
+    val text = hung.state
+    val insets = hung.insets
     Column(
             Modifier.align(state.blockPlacement(Alignment.TopCenter))
                     .padding(horizontal = insets.outer)
                     .padding(vertical = state.blockSafeVerticalInset(screen))
                     .padding(top = state.blockDesignedTopPadding(
-                            screen * FaceGeometry.CuratedText.ECLIPSE_TOP_FRACTION + metadataSingleLineOffset(state)))
+                            screen * hung.top + metadataSingleLineOffset(state)))
                     .fillMaxWidth(),
             horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally)
     ) {
@@ -1507,11 +1580,13 @@ private fun BoxScope.EclipseMetadata(state: NowPlayingFaceState, screen: Dp) {
             AdaptiveTitleText(
                     state.title.uppercase(),
                     mode = state.titleTextMode,
-                    state = state,
-                    typography = state.titleTypography,
+                    state = text,
+                    typography = text.titleTypography,
+                    maxLines = hung.titleLines,
+                    onLineCount = { if (it > hung.wrapped.intValue) hung.wrapped.intValue = it },
                     color = titleTextColor(state, Color.White.copy(alpha = .88f)),
                     fontSize = 14.sp,
-                    lineHeight = 17.sp,
+                    lineHeight = FaceGeometry.CuratedText.ECLIPSE_TITLE_LINE_DP.sp,
                     letterSpacing = 2.sp,
                     fontWeight = FontWeight.Light,
                     fontFamily = state.titleFont,
@@ -1524,10 +1599,10 @@ private fun BoxScope.EclipseMetadata(state: NowPlayingFaceState, screen: Dp) {
                     horizontalArrangement = state.blockArrangement(Arrangement.Center),
                     modifier = Modifier.padding(horizontal = insets.extra(1))
                             .padding(top = if (state.showTitle) 3.dp else 0.dp)) {
-                SourceIconGlyph(state, 10.dp, artistOrStatusColor(state, .48f))
+                SourceIconGlyph(text, 10.dp, artistOrStatusColor(state, .48f))
                 ArtistLineText(
                         text = artistOrStatus(state).uppercase(),
-                        state = state,
+                        state = text,
                         color = artistOrStatusColor(state, .48f),
                         fontSize = FaceGeometry.CuratedText.CAPTION_SP.sp,
                         lineHeight = FaceGeometry.CuratedText.CAPTION_LINE_SP.sp,
@@ -1565,7 +1640,9 @@ private fun BoxScope.TrackFooter(
         fontSize: androidx.compose.ui.unit.TextUnit = FaceGeometry.CuratedText.FOOTER_TIME_SP.sp,
         color: Color = Color.White,
         letterSpacing: androidx.compose.ui.unit.TextUnit = androidx.compose.ui.unit.TextUnit.Unspecified,
-        fontFamily: androidx.compose.ui.text.font.FontFamily = GoogleSansFamily
+        fontFamily: androidx.compose.ui.text.font.FontFamily = GoogleSansFamily,
+        /** Where what the face draws in the middle ends, if the time can be lifted onto it. */
+        subjectBottom: Float = 0f
 ) {
     // Matches Classic's track-time line exactly (text_playback_time in activity_main.xml):
     // fully opaque white at 13sp, visible whenever there's a position to show - Classic never
@@ -1578,13 +1655,20 @@ private fun BoxScope.TrackFooter(
     // coerceAtLeast keeps this from yanking the time up over the face's central focus. The floor
     // is the caller's desired y, but never above screen*0.16f, so it always stays below center.
     // TitleBand holds the clamp so a block of text above this line can stop where it really is.
-    val clampedY = screen * state.trackFooterOffset(y / screen, screen)
+    val offset = state.trackFooterOffset(y / screen, screen)
+    val place = Modifier.align(Alignment.Center).offset(y = screen * offset)
+    // Over the row of mini buttons the time lies on the disc or the cover, across its progress ring.
+    val liesOnSubject = TitleBand.timeLiesOn(
+            subjectBottom, offset, fontSize.value * state.trackTimeTypography.scale, screen.value)
     TrackTimeText(
             text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH),
             state = state,
             color = color, fontSize = fontSize, lineHeight = fontSize, fontFamily = fontFamily,
             letterSpacing = letterSpacing,
-            modifier = Modifier.align(Alignment.Center).offset(y = clampedY).width(width),
+            modifier = if (!liesOnSubject) place.width(width) else {
+                place.clip(CircleShape).background(Color.Black.copy(alpha = .66f))
+                        .padding(horizontal = 7.dp, vertical = 2.dp)
+            },
             textAlign = TextAlign.Center, maxLines = 1
     )
 }

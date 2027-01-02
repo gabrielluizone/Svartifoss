@@ -131,7 +131,7 @@ internal object SonarScene : Scene() {
                 SceneLine(SceneLine.Part.ARTIST, y = 176f, size = 10.5f, color = lit,
                         width = SceneMath.lineWidth(176f, 10.5f, 28f), top = 162f),
                 SceneLine(SceneLine.Part.TIME, now.time(drawnUp = false), y = 193f, size = 10f,
-                        color = faded(lit, .7f), width = SceneMath.lineWidth(193f, 10f, 30f), top = 178f,
+                        color = faded(lit, .7f), width = SceneMath.lineWidth(193f, 10f, 20f), top = 178f,
                         marksPause = true))
     }
 

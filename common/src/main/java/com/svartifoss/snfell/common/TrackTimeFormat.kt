@@ -101,11 +101,16 @@ object TrackTimeFormat {
         val known = durationMs > 0L
         return when {
             shown.withLength && (known || chosen == Count.DESIGN) ->
-                format(positionMs, locale) + " / " + format(durationMs, locale)
+                format(positionMs, locale) + BEFORE_LENGTH + format(durationMs, locale)
             shown.countsUp == false && known ->
                 (if (shown.signed) MINUS else "") +
                         format((durationMs - positionMs).coerceAtLeast(0L), locale)
             else -> format(positionMs, locale)
         }
     }
+
+    private const val BEFORE_LENGTH = " / "
+
+    /** [readout] without the length after it, for a place too narrow for both. */
+    fun withoutLength(readout: String): String = readout.substringBefore(BEFORE_LENGTH)
 }
