@@ -65,6 +65,7 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.LayoutDirection
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.svartifoss.snfell.common.AmbientGeometry
 import com.svartifoss.snfell.common.CenterTouchSize
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.FaceGeometry
@@ -484,7 +485,9 @@ private fun ExpressiveAmbientFace(state: NowPlayingFaceState) {
         // One useful, glanceable row fills the lower AOD band. The host switches it off while the
         // mini buttons are there, as on the player.
         if (state.ambientShowPills) {
-            AmbientUpNextPill(state = state, screen = screen, tint = tint, intensity = i)
+            AmbientUpNextPill(state = state, screen = screen, tint = tint, intensity = i,
+                    play = if (state.ambientShowTransport) AmbientGeometry.Play.COOKIE
+                            else AmbientGeometry.Play.NONE)
         }
 
     }

@@ -22,20 +22,26 @@ object AmbientGeometry {
      */
     const val EDGE_MARGIN_DP = 6f
 
-    /** How far the pill's lower edge rests above the bottom of the screen. */
-    const val PILL_BOTTOM_FRACTION = .13f
-
-    /** The pill's width where the glass does not decide it. */
-    private const val PILL_WIDTH_FRACTION = .88f
-
     /**
-     * Lower than the awake pill, which has to be tall enough for a finger. Where a tap counts here,
-     * it has the room a finger needs around it, and the height given up is what lets the whole
-     * outline sit on a round screen without its top edge moving up into the transport row.
+     * The pill as it was until December 2026: wide, and low enough for the round glass to cut its
+     * lower corners. It was made narrow and flat for a while to be whole, and that was worse: a small
+     * lozenge that touched the play button. Only its words keep clear of the edge.
      */
-    private const val PILL_HEIGHT_FRACTION = .21f
-    private const val PILL_MIN_HEIGHT_DP = 40f
-    private const val PILL_MAX_HEIGHT_DP = 46f
+    private const val PILL_BOTTOM_FRACTION = .06f
+    private const val PILL_WIDTH_FRACTION = .88f
+    private const val PILL_HEIGHT_FRACTION = .25f
+    private const val PILL_MIN_HEIGHT_DP = 44f
+    private const val PILL_MAX_HEIGHT_DP = 52f
+
+    /** The space beside its words, and how far under its middle the second line ends. */
+    const val PILL_PADDING_DP = 12f
+    private const val PILL_WORDS_END_DP = 13f
+
+    /** The least there is between play and the pill. */
+    private const val PLAY_TO_PILL_GAP_DP = 8f
+
+    /** What plays and pauses over the pill, or nothing. */
+    enum class Play { NONE, COOKIE, RING, CIRCLE }
 
     /** The ring's distance from the edge, as a fraction of the screen. */
     const val RING_INSET_FRACTION = .16f
@@ -54,6 +60,15 @@ object AmbientGeometry {
 
     /** Material's ring around play. */
     const val MATERIAL_RING_FRACTION = .30f
+
+    /** The circle around the play mark of the other layouts that have one, from its middle. */
+    const val CENTRE_RADIUS_FRACTION = .12f
+
+    /** What the line around Expressive's cookie stays inside its box. */
+    private const val COOKIE_RING_INSET_DP = 3f
+
+    /** From the top of the title to the foot of the artist's letters. */
+    private const val WRITTEN_DP = 33.5f
 
     /** The height of those two lines, and of the small clock above them. */
     private const val TOP_TEXT_DP = 37f
@@ -77,30 +92,49 @@ object AmbientGeometry {
      * How far a block [heightDp] tall goes up from the middle of the screen to end above the pill or
      * the mini buttons, in dp. Two lines of title are enough to reach them on a small watch.
      */
-    fun centredLiftDp(screenDp: Float, heightDp: Float, pillShown: Boolean, rowTop: Float = 1f): Float {
-        val limit = screenDp * lowerChromeTop(screenDp, pillShown, rowTop) - RING_TO_PILL_GAP_DP
+    fun centredLiftDp(screenDp: Float, heightDp: Float, pillTopDp: Float?, rowTop: Float = 1f): Float {
+        val limit = lowerChromeTopDp(screenDp, pillTopDp, rowTop) - RING_TO_PILL_GAP_DP
         return max(0f, (screenDp + heightDp) / 2f - limit)
     }
 
-    /** Where the pill or the mini buttons begin, as a part of the height, or 1 without any. */
-    private fun lowerChromeTop(screenDp: Float, pillShown: Boolean, rowTop: Float): Float {
-        val pillTop = if (pillShown) 1f - PILL_BOTTOM_FRACTION - pillHeightDp(screenDp) / screenDp else 1f
-        return min(pillTop, rowTop)
-    }
+    /** Where the pill or the mini buttons begin, in dp from the top, or the bottom without any. */
+    private fun lowerChromeTopDp(screenDp: Float, pillTopDp: Float?, rowTop: Float): Float =
+            min(pillTopDp ?: screenDp, screenDp * rowTop)
 
     fun pillHeightDp(screenDp: Float): Float =
             (screenDp * PILL_HEIGHT_FRACTION).coerceIn(PILL_MIN_HEIGHT_DP, PILL_MAX_HEIGHT_DP)
 
-    /** The widest pill whose outline stays [EDGE_MARGIN_DP] inside a [round] screen. */
-    fun pillWidthDp(screenDp: Float, round: Boolean = true): Float {
-        val designed = screenDp * PILL_WIDTH_FRACTION
-        if (!round) return designed
-        val corner = pillHeightDp(screenDp) / 2f
-        // The corner is a half circle, so it is inside the glass exactly while its centre is within
-        // this distance of the middle of the screen.
-        val reach = screenDp / 2f - EDGE_MARGIN_DP - corner
-        val below = screenDp * (.5f - PILL_BOTTOM_FRACTION) - corner
-        return min(designed, 2f * (sqrt(max(0f, reach * reach - below * below)) + corner))
+    fun pillWidthDp(screenDp: Float): Float = screenDp * PILL_WIDTH_FRACTION
+
+    /**
+     * Where the pill begins, in dp from the top. Play has the artist as far above it as the pill
+     * below, and where that line nearly touches it, on a small watch, the pill still keeps its
+     * distance. Without [play] it is as low as it goes.
+     */
+    fun pillTopDp(screenDp: Float, play: Play): Float {
+        val lowest = screenDp * (1f - PILL_BOTTOM_FRACTION) - pillHeightDp(screenDp)
+        val radius = when (play) {
+            Play.NONE -> return lowest
+            Play.COOKIE -> FaceGeometry.Expressive.ringBoxDp(screenDp) / 2f - COOKIE_RING_INSET_DP
+            Play.RING -> screenDp * MATERIAL_RING_FRACTION / 2f
+            Play.CIRCLE -> screenDp * CENTRE_RADIUS_FRACTION
+        }
+        val artistEnd = WRITTEN_DP + if (play == Play.COOKIE) screenDp * FaceGeometry.Expressive.TEXT_TOP_FRACTION
+                else topTextDp(screenDp, aboveRing = play == Play.RING)
+        val gap = max(PLAY_TO_PILL_GAP_DP, screenDp / 2f - radius - artistEnd)
+        return min(lowest, screenDp / 2f + radius + gap)
+    }
+
+    /**
+     * How far from the pill's end its words stop. On a [round] screen that is where the glass does,
+     * at the height of the second line.
+     */
+    fun pillWordsEndDp(screenDp: Float, topDp: Float, round: Boolean = true): Float {
+        if (!round) return PILL_PADDING_DP
+        val radius = screenDp / 2f - EDGE_MARGIN_DP
+        val below = topDp + pillHeightDp(screenDp) / 2f + PILL_WORDS_END_DP - screenDp / 2f
+        val reach = sqrt(max(0f, radius * radius - below * below))
+        return max(PILL_PADDING_DP, pillWidthDp(screenDp) / 2f - reach)
     }
 
     /**
@@ -108,17 +142,17 @@ object AmbientGeometry {
      *
      * @param rowTop where a row of mini buttons begins, as a part of the height, or 1 without one.
      */
-    fun ringStartDegrees(screenDp: Float, pillShown: Boolean, rowTop: Float = 1f): Float =
-            90f + ringOpening(screenDp, pillShown, rowTop)
+    fun ringStartDegrees(screenDp: Float, pillTopDp: Float?, rowTop: Float = 1f): Float =
+            90f + ringOpening(screenDp, pillTopDp, rowTop)
 
-    fun ringSweepDegrees(screenDp: Float, pillShown: Boolean, rowTop: Float = 1f): Float =
-            360f - 2f * ringOpening(screenDp, pillShown, rowTop)
+    fun ringSweepDegrees(screenDp: Float, pillTopDp: Float?, rowTop: Float = 1f): Float =
+            360f - 2f * ringOpening(screenDp, pillTopDp, rowTop)
 
     /** With something below it the ring stops above that. It used to run on behind the pill. */
-    private fun ringOpening(screenDp: Float, pillShown: Boolean, rowTop: Float): Float {
-        if (!pillShown && rowTop >= 1f) return RING_OPENING_DEGREES
+    private fun ringOpening(screenDp: Float, pillTopDp: Float?, rowTop: Float): Float {
+        if (pillTopDp == null && rowTop >= 1f) return RING_OPENING_DEGREES
         val radius = screenDp * (.5f - RING_INSET_FRACTION)
-        val lowest = screenDp * (lowerChromeTop(screenDp, pillShown, rowTop) - .5f) - RING_TO_PILL_GAP_DP
+        val lowest = lowerChromeTopDp(screenDp, pillTopDp, rowTop) - screenDp / 2f - RING_TO_PILL_GAP_DP
         val below = Math.toDegrees(asin((lowest / radius).coerceIn(0f, 1f)).toDouble()).toFloat()
         return max(RING_OPENING_DEGREES, 90f - below)
     }

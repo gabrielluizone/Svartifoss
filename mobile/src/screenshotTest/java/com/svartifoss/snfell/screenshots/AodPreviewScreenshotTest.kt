@@ -91,6 +91,30 @@ class AodPreviewScreenshotTest {
         shootPreview("aod_preview_buttons_expressive_bare")
     }
 
+    /** The buttons and Up Next over the cover and over black, in white and in the cover's colour. */
+    @Test
+    fun outlines() {
+        val always = "wear_mini_buttons_mode" to "always"
+        val shown = "wear_aod_show_mini_buttons" to true
+        for (face in listOf("expressive", "classic", "material", "chat")) for (cover in listOf(true, false))
+            for (tint in listOf("white", "album")) {
+                val seen = arrayOf("wear_aod_show_art" to cover, "wear_aod_color_mode" to tint)
+                val name = "${face}_${if (cover) "cover" else "black"}_$tint"
+                set(face, always, shown, *seen)
+                shootPreview("aod_preview_outline_$name")
+                set(face, always, *seen)
+                shootPreview("aod_preview_up_next_$name")
+            }
+        for (face in listOf("expressive", "classic", "material")) for (place in listOf("side_right", "side_split")) {
+            set(face, always, shown, "screen_buttons_curve_style" to place)
+            shootPreview("aod_preview_outline_${face}_$place")
+        }
+        for (face in listOf("expressive", "material")) {
+            set(face)
+            shootPreview("aod_preview_up_next_${face}_192", watchDp = 192)
+        }
+    }
+
     /** Chat awake, with the circles where its always-on screen has them too. */
     @Test
     fun chatCircles() {

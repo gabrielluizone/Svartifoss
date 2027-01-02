@@ -2,11 +2,13 @@ package com.svartifoss.snfell.common
 
 /**
  * The mini buttons on the always-on screen: the same ones in the same place and shape as on the
- * player, as an outline on black.
+ * player, as an outline, in the one colour everything has there.
  *
- * Nothing is filled there, because the panel stays lit for hours, and the inside of a button is
- * black so that no line of the layout behind it runs through its icon. The watch draws them as
- * Views, or in Compose on Chat, and the phone on a Canvas, so the numbers are here.
+ * What is behind a button is seen inside it, the cover above all, as in the buttons beside play. The
+ * lines and the words of the layout end at its edge, so that none runs through the icon: both apps
+ * take them out from under it. Over black there is nothing to see and it is simply painted black. The
+ * watch draws the buttons as Views, or in Compose on Chat, and the phone on a Canvas, so the numbers
+ * are here.
  */
 object AodMiniButtons {
     const val OUTLINE_DP = 1.25f

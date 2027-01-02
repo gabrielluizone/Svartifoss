@@ -1834,15 +1834,26 @@ private fun spectrumUnitHash(seed: Int, index: Int, salt: Int): Float {
     return (value ushr 8) / 16_777_215f
 }
 
-/** The circle around the play mark of the curated always-on screens, as a part of the screen. */
-private const val AMBIENT_CENTRE_RADIUS_FRACTION = .12f
+/** What plays and pauses over the Up Next of the always-on screen, which keeps its distance to it. */
+private fun ambientPlay(state: NowPlayingFaceState, layout: CuratedLayout): AmbientGeometry.Play = when {
+    !state.ambientShowTransport -> AmbientGeometry.Play.NONE
+    layout == CuratedLayout.MATERIAL -> AmbientGeometry.Play.RING
+    layout in setOf(CuratedLayout.POSTER, CuratedLayout.STUDIO, CuratedLayout.ECLIPSE,
+            CuratedLayout.IMMERSIVE, CuratedLayout.DEPTH) -> AmbientGeometry.Play.NONE
+    else -> AmbientGeometry.Play.CIRCLE
+}
+
+/** Where Up Next begins there, in dp from the top, or null without it. */
+private fun ambientPillTop(screen: Dp, state: NowPlayingFaceState, layout: CuratedLayout): Float? =
+        if (state.ambientShowPills) AmbientGeometry.pillTopDp(screen.value, ambientPlay(state, layout))
+        else null
 
 /** Raises a block in the middle of the screen until it ends above Up Next or the mini buttons. */
-private fun Modifier.aboveAmbientChrome(screen: Dp, state: NowPlayingFaceState): Modifier =
+private fun Modifier.aboveAmbientChrome(screen: Dp, state: NowPlayingFaceState, pillTop: Float?): Modifier =
         layout { measurable, constraints ->
             val block = measurable.measure(constraints)
             val lift = AmbientGeometry.centredLiftDp(
-                    screen.value, block.height.toDp().value, state.ambientShowPills, state.ambientRowTop)
+                    screen.value, block.height.toDp().value, pillTop, state.ambientRowTop)
             layout(block.width, block.height) { block.place(0, -lift.dp.roundToPx()) }
         }
 
@@ -1855,6 +1866,7 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
         val screen = maxWidth
         val showsRing = layout != CuratedLayout.MATERIAL &&
                 state.ambientShowTransport && state.ambientShowProgress
+        val pillTop = ambientPillTop(screen, state, layout)
         Canvas(Modifier.fillMaxSize()) {
             // Non-AMOLED layouts leave the host's optional ambient artwork visible. Eclipse is
             // deliberately the exception: its identity is a true-black, low-emission canvas.
@@ -1870,9 +1882,9 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                             playedColor = tint.copy(alpha = .68f * intensity),
                             baseWidth = stroke,
                             startAngle = AmbientGeometry.ringStartDegrees(
-                                    screen.value, state.ambientShowPills, state.ambientRowTop),
+                                    screen.value, pillTop, state.ambientRowTop),
                             totalSweep = AmbientGeometry.ringSweepDegrees(
-                                    screen.value, state.ambientShowPills, state.ambientRowTop),
+                                    screen.value, pillTop, state.ambientRowTop),
                             topLeft = Offset(inset, inset),
                             arcSize = Size(size.width - inset * 2, size.height - inset * 2)
                     )
@@ -1888,7 +1900,7 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                                 CuratedLayout.DEPTH
                         )) {
                     drawCircle(tint.copy(alpha = .42f * intensity),
-                            radius = size.minDimension * AMBIENT_CENTRE_RADIUS_FRACTION,
+                            radius = size.minDimension * AmbientGeometry.CENTRE_RADIUS_FRACTION,
                             style = Stroke(1.5.dp.toPx()))
                 }
             }
@@ -1922,7 +1934,7 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                 Modifier.align(state.blockPlacement(
                                 if (centredMetadata) Alignment.Center else Alignment.TopCenter))
                         .then(if (centredMetadata && state.textBlockPosition == TextBlockPosition.FOLLOW) {
-                            Modifier.aboveAmbientChrome(screen, state)
+                            Modifier.aboveAmbientChrome(screen, state, pillTop)
                         } else Modifier)
                         .fillMaxWidth()
                         .padding(horizontal = side)
@@ -2056,7 +2068,7 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                 // As large as the circle around the mark, which is what the finger aims at.
                 Box(Modifier.align(Alignment.Center)
                         .ambientControl(AmbientControl.PlayPause)
-                        .size(screen * AMBIENT_CENTRE_RADIUS_FRACTION * 2f),
+                        .size(screen * AmbientGeometry.CENTRE_RADIUS_FRACTION * 2f),
                         contentAlignment = Alignment.Center) {
                     Icon(painterResource(if (state.playing) commonR.drawable.action_pause else commonR.drawable.action_play),
                             null, tint = tint.copy(alpha = .66f * intensity), modifier = Modifier.size(screen * .09f))
@@ -2067,7 +2079,8 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
         // bottom in any of them, and the ring opens wider while the pill is there, so the one
         // placement clears the centre glyph, the ring and the centred metadata alike.
         if (state.ambientShowPills) {
-            AmbientUpNextPill(state = state, screen = screen, tint = tint, intensity = intensity)
+            AmbientUpNextPill(state = state, screen = screen, tint = tint, intensity = intensity,
+                    play = ambientPlay(state, layout))
         }
     }
 }

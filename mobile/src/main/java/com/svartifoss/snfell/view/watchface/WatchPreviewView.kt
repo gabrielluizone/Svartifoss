@@ -209,6 +209,7 @@ import com.svartifoss.snfell.common.TrackMetadataFields
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.TransportMark
 import com.svartifoss.snfell.common.TransportGlyphs
+import com.svartifoss.snfell.common.isBehind
 import com.svartifoss.snfell.common.resolveAodArtwork
 import com.svartifoss.snfell.common.resolveAlbumArtFilter
 import com.svartifoss.snfell.common.R as commonR
@@ -494,15 +495,6 @@ class WatchPreviewView @JvmOverloads constructor(
         private val VERSE_BAND_CENTER = FaceGeometry.Verse.BAND_CENTER
         const val VERSE_PREVIEW_LINE_PROGRESS = 0.55f
 
-        /**
-         * The always-on styles whose watch composable paints its own black canvas.
-         *
-         * Carousel keeps the cover as a single card; Ribbon, Frame, Chat, Split and Note draw no
-         * artwork at all in ambient. Either way the host's full-screen AOD backdrop never reaches
-         * the screen on the wrist, so the miniature must not draw one.
-         */
-        private val AOD_STYLES_OVER_BLACK =
-                setOf("ribbon", "frame", "carousel", "chat", "split", "note", "artist")
 
 
         /** The layouts that have a [TextGround]. */
@@ -4371,7 +4363,7 @@ class WatchPreviewView @JvmOverloads constructor(
             val diameter = (2f * geometry.radius * CHAT_ACTION_DIAMETER_FRACTION).coerceIn(
                     dp(CHAT_ACTION_MIN_DESIGNED_DIAMETER_DP),
                     dp(CHAT_ACTION_MAX_DESIGNED_DIAMETER_DP))
-            drawChatMiniButtons(canvas, listOf(icon), { geometry.cx }, geometry.cy, diameter,
+            drawChatMiniButtons(canvas, listOf(icon), { geometry.cx }, { geometry.cy }, diameter,
                     albumAccent(), dp)
             return
         }
@@ -5872,7 +5864,8 @@ class WatchPreviewView @JvmOverloads constructor(
         // backdrop would erase the black negative space that defines both compositions - and the
         // four after them paint their own black canvas on the wrist (Carousel keeps its cover as a
         // card, the rest drop the artwork entirely), so drawing one here would only be covered up.
-        if (artwork.visible && style !in AOD_STYLES_OVER_BLACK) {
+        val overCover = artwork.isBehind(style)
+        if (overCover) {
             drawArtwork(
                     canvas,
                     if (artwork.blurred) {
@@ -5893,6 +5886,8 @@ class WatchPreviewView @JvmOverloads constructor(
         // always-on picker changed nothing the miniature could show.
         val rowTop = aodRowTop(geometry, dp)
         val place = AmbientRoom.of(style, rowTop, textBlockPosition)
+        // The lines and words of the layout end at the mini buttons, and the cover does not.
+        val layer = if (overCover && aodMiniIcons().isNotEmpty()) canvas.saveLayer(geometry.bounds, null) else null
         canvas.save()
         if (!AmbientRoom.outlineStays(style)) canvas.moveInto(place, geometry)
         when (style) {
@@ -5915,8 +5910,13 @@ class WatchPreviewView @JvmOverloads constructor(
             else -> drawClassicAod(canvas, geometry, dp, minimal = false)
         }
         canvas.restore()
+        if (layer != null) {
+            drawAodMiniButtons(canvas, geometry, dp, style, AodButtonPart.HOLE)
+            canvas.restoreToCount(layer)
+        }
 
-        drawAodMiniButtons(canvas, geometry, dp, style)
+        drawAodMiniButtons(canvas, geometry, dp, style,
+                if (overCover) AodButtonPart.OUTLINE else AodButtonPart.OUTLINE_ON_BLACK)
 
         // Some styles have a large clock of their own. The host's small one is above every other
         // face, whatever that face paints.
@@ -5945,6 +5945,9 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun aodBottomRow(): Boolean = aodMiniIcons().isNotEmpty() &&
             !MiniButtonPlacement.fromPreference(buttonsCurveStyle).isRail
 
+    /** Whether Up Next is there. The mini buttons take its place, as they do on the player. */
+    private fun aodPillShown(): Boolean = aodShowPills && aodMiniIcons().isEmpty()
+
     /** Where that row begins, as a part of the height, or 1 without one. */
     private fun aodRowTop(geometry: PreviewGeometry, dp: (Float) -> Float): Float {
         val diameter = geometry.radius * 2f
@@ -5952,22 +5955,28 @@ class WatchPreviewView @JvmOverloads constructor(
                 ?.let { (it - geometry.cy) / diameter + .5f } ?: 1f
     }
 
+    /** What [drawAodMiniButtons] draws of each: the button, or what it takes out from under it. */
+    private enum class AodButtonPart { HOLE, OUTLINE, OUTLINE_ON_BLACK }
+
     /** The mini buttons as the always-on screen has them, see [AodMiniButtons]. */
     private fun drawAodMiniButtons(
-            canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float, style: String
+            canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float, style: String,
+            part: AodButtonPart
     ) {
         val icons = aodMiniIcons()
         if (icons.isEmpty()) return
         val tint = resolvedAodTint()
         val outlined = AodMiniButtons.hasOutline(
                 MiniButtonSurfaces.resolve(buttonsBgStyle, miniButtonPalette()))
+        if (part == AodButtonPart.HOLE && !outlined) return
         val paint = MiniButtonPaint(
-                fill = if (outlined) Color.BLACK else Color.TRANSPARENT,
+                fill = if (outlined && part != AodButtonPart.OUTLINE) Color.BLACK else Color.TRANSPARENT,
                 stroke = ambientColor(tint, AodMiniButtons.OUTLINE_ALPHA),
                 strokeWidth = if (outlined) dp(AodMiniButtons.OUTLINE_DP) else 0f,
                 surface = MiniButtonSurfaces.Surface(),
                 behind = null,
-                ambientTint = tint)
+                ambientTint = tint,
+                isHole = part == AodButtonPart.HOLE)
         if (MiniButtonPlacement.isHostedByFace(style)) {
             drawChatAodButtons(canvas, geometry, dp, icons, paint)
         } else {
@@ -6589,7 +6598,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 }
             }
         }
-        drawAmbientUpNextPill(canvas, geometry, dp)
+        drawAmbientUpNextPill(canvas, geometry, dp,
+                if (aodShowTransport) AmbientGeometry.Play.COOKIE else AmbientGeometry.Play.NONE)
     }
 
     /** Burn-in-conscious AOD shared by the curated collection: static track info and a thin
@@ -6611,6 +6621,12 @@ class WatchPreviewView @JvmOverloads constructor(
         val centeredMetadata = style in setOf("poster", "studio", "eclipse", "immersive", "depth")
         val showsRing = style != "material" && aodShowTransport && aodShowProgress
         val screenDp = geometry.radius * 2f / geometry.dpScale
+        val play = when {
+            !aodShowTransport || centeredMetadata -> AmbientGeometry.Play.NONE
+            style == "material" -> AmbientGeometry.Play.RING
+            else -> AmbientGeometry.Play.CIRCLE
+        }
+        val pillTop = if (aodPillShown()) AmbientGeometry.pillTopDp(screenDp, play) else null
 
         if (aodShowTrackInfo) {
             textPaint.typeface = titleTypeface(bold = true)
@@ -6647,7 +6663,7 @@ class WatchPreviewView @JvmOverloads constructor(
             var top = if (centeredMetadata) {
                 val lift = if (textBlockPosition != TextBlockPosition.FOLLOW) 0f
                         else AmbientGeometry.centredLiftDp(screenDp, height / geometry.dpScale,
-                                aodShowPills && !aodBottomRow(), aodRowTop(geometry, dp))
+                                pillTop, aodRowTop(geometry, dp))
                 cy - height / 2f - dp(lift)
             } else {
                 cy - radius + dp(AmbientGeometry.topTextDp(
@@ -6733,7 +6749,6 @@ class WatchPreviewView @JvmOverloads constructor(
             }
         } else {
             if (showsRing) {
-                val pillShown = aodShowPills && !aodBottomRow()
                 val rowTop = aodRowTop(geometry, dp)
                 val inset = radius * 2f * AmbientGeometry.RING_INSET_FRACTION
                 val arc = RectF(cx - radius + inset, cy - radius + inset,
@@ -6741,8 +6756,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 drawAmbientStyledProgressArc(
                         canvas = canvas,
                         arc = arc,
-                        startAngle = AmbientGeometry.ringStartDegrees(screenDp, pillShown, rowTop),
-                        totalSweep = AmbientGeometry.ringSweepDegrees(screenDp, pillShown, rowTop),
+                        startAngle = AmbientGeometry.ringStartDegrees(screenDp, pillTop, rowTop),
+                        totalSweep = AmbientGeometry.ringSweepDegrees(screenDp, pillTop, rowTop),
                         progress = progressFraction(),
                         baseWidth = dp(1.5f),
                         trackColor = ColorUtils.setAlphaComponent(
@@ -6757,7 +6772,7 @@ class WatchPreviewView @JvmOverloads constructor(
             if (aodShowTransport && !centeredMetadata) {
                 strokePaint.color = ColorUtils.setAlphaComponent(tint, (107f * intensity).toInt())
                 strokePaint.strokeWidth = dp(1.5f)
-                canvas.drawCircle(cx, cy, dp(23f), strokePaint)
+                canvas.drawCircle(cx, cy, radius * 2f * AmbientGeometry.CENTRE_RADIUS_FRACTION, strokePaint)
                 drawIcon(canvas,
                         if (isPlayingShown()) commonR.drawable.action_pause else commonR.drawable.action_play,
                         cx, cy, dp(16f), tint, (168f * intensity).toInt().coerceIn(0, 255))
@@ -6765,7 +6780,7 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         // Every curated face offers the pill, matching CuratedPlayerFaces, and the ring above
         // opens wider while it is there.
-        drawAmbientUpNextPill(canvas, geometry, dp)
+        drawAmbientUpNextPill(canvas, geometry, dp, play)
     }
 
     /**
@@ -7194,16 +7209,15 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun drawAmbientUpNextPill(
             canvas: Canvas,
             geometry: PreviewGeometry,
-            dp: (Float) -> Float
+            dp: (Float) -> Float,
+            play: AmbientGeometry.Play
     ) {
-        // The mini buttons take its place, as on the player.
-        if (!aodShowPills || aodBottomRow()) return
-        val diameter = geometry.radius * 2f
-        val screenDp = diameter / geometry.dpScale
+        if (!aodPillShown()) return
+        val screenDp = geometry.radius * 2f / geometry.dpScale
         val width = dp(AmbientGeometry.pillWidthDp(screenDp))
         val height = dp(AmbientGeometry.pillHeightDp(screenDp))
-        val centerY = geometry.bounds.bottom -
-                diameter * AmbientGeometry.PILL_BOTTOM_FRACTION - height / 2f
+        val top = AmbientGeometry.pillTopDp(screenDp, play)
+        val centerY = geometry.cy - geometry.radius + dp(top) + height / 2f
         val bounds = RectF(
                 geometry.cx - width / 2f,
                 centerY - height / 2f,
@@ -7214,17 +7228,17 @@ class WatchPreviewView @JvmOverloads constructor(
         strokePaint.color = ambientColor(resolvedAodTint(), .42f)
         canvas.drawRoundRect(bounds, height / 2f, height / 2f, strokePaint)
 
-        val iconX = bounds.left + dp(22f)
+        val iconX = bounds.left + dp(AmbientGeometry.PILL_PADDING_DP + 12f)
         // The watch's AmbientUpNextPill uses the queue-music glyph, not playlist-play.
         drawIcon(
                 canvas,
                 R.drawable.ic_queue_music,
                 iconX,
                 centerY,
-                dp(20f),
+                dp(24f),
                 ambientColor(resolvedAodTint(), .68f)
         )
-        val textLeft = iconX + dp(18f)
+        val textLeft = iconX + dp(22f)
         textPaint.textAlign = Paint.Align.LEFT
         textPaint.typeface = fontBold
         textPaint.textSize = dp(11f)
@@ -7236,7 +7250,8 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.color = ambientColor(resolvedAodTint(), .82f)
         val nextDetail = nextSongTitle() + " · " + nextSongArtist()
         canvas.drawText(
-                ellipsize(nextDetail, bounds.right - dp(12f) - textLeft),
+                ellipsize(nextDetail, bounds.right - dp(AmbientGeometry.pillWordsEndDp(
+                        screenDp, top, geometry.round)) - textLeft),
                 textLeft,
                 centerY + dp(12f),
                 textPaint
@@ -13550,6 +13565,8 @@ class WatchPreviewView @JvmOverloads constructor(
         }
     }
 
+    private val holeMode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.DST_OUT)
+
     /** How one mini button is painted: the chosen background style resolved for this face. */
     private class MiniButtonPaint(
             val fill: Int,
@@ -13559,7 +13576,9 @@ class WatchPreviewView @JvmOverloads constructor(
             /** What lies behind a button of glass. */
             val behind: GlassBehind?,
             /** The one colour everything has on the always-on screen, or null on the player. */
-            val ambientTint: Int? = null
+            val ambientTint: Int? = null,
+            /** Takes its shape out of what was drawn, and draws nothing. */
+            val isHole: Boolean = false
     ) {
         val glass: GlassStyle? get() = surface.glass
     }
@@ -13640,7 +13659,13 @@ class WatchPreviewView @JvmOverloads constructor(
         if (paint.glass == null && paint.fill != Color.TRANSPARENT) {
             fillPaint.style = Paint.Style.FILL
             fillPaint.color = paint.fill
+            fillPaint.xfermode = if (paint.isHole) holeMode else null
             drawMiniShape(canvas, fillPaint, rect, index, dp)
+            fillPaint.xfermode = null
+        }
+        if (paint.isHole) {
+            canvas.restore()
+            return
         }
         if (paint.strokeWidth > 0f) {
             strokePaint.style = Paint.Style.STROKE
@@ -16252,7 +16277,7 @@ class WatchPreviewView @JvmOverloads constructor(
      * The Artist always-on: the two lines on black, no picture.
      *
      * Mirrors `ArtistAmbient`, which drops the photograph rather than dimming it - so this must
-     * draw no cover either. "artist" is in [AOD_STYLES_OVER_BLACK] for that reason.
+     * draw no cover either. "artist" is in `AOD_STYLES_OVER_BLACK` for that reason.
      */
     private fun drawArtistAod(
             canvas: Canvas,
