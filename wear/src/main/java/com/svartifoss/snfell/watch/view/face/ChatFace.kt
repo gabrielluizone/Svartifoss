@@ -144,17 +144,11 @@ fun ChatFace(
         CenterGestureRegion(listener, touchScale = state.centerTouchScale, size = screen * FaceGeometry.Chat.CENTER_REGION_FRACTION)
 
         // Wide side padding: bubbles are rectangles on a round screen, so their corners are the
-        // first thing the bezel eats. Once the thread has been raised or grounded that fixed .09
-        // stops being enough - the chord at the top and bottom of the glass is far narrower than at
-        // the centre this was tuned for - so the measured answer takes over as a floor above it.
-        // Chat offers the vertical control only: a bubble's side is who is speaking, not a
-        // preference, so the band never moves horizontally.
-        val side = maxOf(
-                screen * SIDE_PADDING_FRACTION,
-                state.blockSafeSideInset(
-                        screen,
-                        designedTop = CHAT_THREAD_TOP_FRACTION,
-                        designedHeight = CHAT_THREAD_HEIGHT_FRACTION))
+        // first thing the bezel eats. Chat offers the vertical control only: a bubble's side is who
+        // is speaking, not a preference, so the band never moves horizontally. It keeps its width
+        // there too. The thread has next to no room to move in, and the width that is safe at the
+        // very top of the glass left three letters of the title.
+        val side = screen * SIDE_PADDING_FRACTION
         // One circle per configured mini button; the face's own pair only when there are none.
         val circles = chatCircles(screen, if (state.miniButtons.isEmpty()) 2 else state.miniButtons.size)
         // Just the day chip, the current track and its voice note. The thread used to draw past
@@ -234,15 +228,6 @@ private const val ACTION_DIAMETER_FRACTION = FaceGeometry.Chat.ACTION_DIAMETER_F
 private const val GLYPH_FRACTION = FaceGeometry.Chat.ACTION_GLYPH_FRACTION
 private const val SIDE_PADDING_FRACTION = FaceGeometry.Chat.SIDE_PADDING_FRACTION
 
-/**
- * The band the thread occupies, as screen-height fractions - the day chip, the current-track
- * bubble, the voice bubble and the action row, which between them fill most of the glass.
- *
- * Only consulted to measure the round screen's chord once the user has moved the thread; the
- * designed composition is bottom-anchored and keeps its own fixed margin.
- */
-private const val CHAT_THREAD_TOP_FRACTION = .18f
-private const val CHAT_THREAD_HEIGHT_FRACTION = .74f
 private const val ACTION_GAP_FRACTION = FaceGeometry.Chat.ACTION_GAP_FRACTION
 
 /** Floor on a circle's diameter once three of them have to share the row. Below this the target

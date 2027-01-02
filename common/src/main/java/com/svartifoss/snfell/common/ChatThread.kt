@@ -53,8 +53,10 @@ class ChatThread private constructor(
         private const val LEAST_TIME_GAP = 1f
         private const val LEAST_VOICE = 48f
 
-        /** The day is short and can go closer to the edge than a message, which is cut there. */
+        /** The day is short and can go closer to the edge than a message, which is cut there, but
+         *  not over the clock. */
         private const val DAY_TOP = .05f
+        private const val CLOCK_END = 22f
         private const val MESSAGE_TOP = .14f
 
         fun circles(screen: Float, count: Int, diameter: Float, gap: Float, round: Boolean): Circles {
@@ -73,7 +75,8 @@ class ChatThread private constructor(
                 position: TextBlockPosition = TextBlockPosition.FOLLOW
         ): ChatThread {
             val inRow = time > 0f && circles.gapEnd - circles.top >= time * LEAST_RISE
-            val highestDay = screen * if (clock) geometry.TOP_PADDING_FRACTION else DAY_TOP
+            val highestDay = if (clock) max(screen * geometry.TOP_PADDING_FRACTION, CLOCK_END)
+                    else screen * DAY_TOP
 
             val timeRow = if (inRow) 0f else time
             var timeGap = 0f

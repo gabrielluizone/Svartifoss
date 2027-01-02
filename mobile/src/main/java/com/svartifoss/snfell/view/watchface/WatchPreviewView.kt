@@ -6335,33 +6335,37 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.style = Paint.Style.FILL
     }
 
+    /** The two lines of Expressive's always-on screen, where and as large as the watch has them. */
     private fun drawAmbientTrackInfo(
             canvas: Canvas,
             geometry: PreviewGeometry,
             dp: (Float) -> Float
     ) {
         if (!aodShowTrackInfo) return
+        val width = geometry.radius * 2f - dp(52f)
+        var top = geometry.cy - geometry.radius +
+                geometry.radius * 2f * FaceGeometry.Expressive.TEXT_TOP_FRACTION
+        fun line(text: String, color: Int) {
+            val metrics = textPaint.fontMetrics
+            val bottom = top + metrics.descent - metrics.ascent
+            val place = blockLine(Paint.Align.CENTER, geometry.cx, width, top, bottom)
+            textPaint.textAlign = place.align
+            drawAmbientOutlinedText(
+                    canvas, ellipsize(text, place.width), place.x, top - metrics.ascent, color, dp)
+            top = bottom
+        }
+        if (showTrackTitle) {
+            textPaint.typeface = titleTypeface(bold = true)
+            textPaint.textSize = dp(16f)
+            line(displayTitle(), ambientColor(resolvedAodTint(), .85f))
+        }
+        if (showTrackArtist || !isPlayingShown()) {
+            textPaint.typeface = artistTypeface(bold = false)
+            textPaint.textSize = dp(13f)
+            line(if (isPlayingShown()) displayArtist() else context.getString(R.string.preview_playback_stopped),
+                    ambientColor(resolvedAodTint(), .55f))
+        }
         textPaint.textAlign = Paint.Align.CENTER
-        textPaint.typeface = titleTypeface(bold = true)
-        textPaint.textSize = dp(14f)
-        drawAmbientOutlinedText(
-                canvas,
-                ellipsize(displayTitle(), geometry.radius * 1.45f),
-                geometry.cx,
-                geometry.bounds.top + dp(43f),
-                ambientColor(resolvedAodTint()),
-                dp
-        )
-        textPaint.typeface = artistTypeface(bold = false)
-        textPaint.textSize = dp(10f)
-        drawAmbientOutlinedText(
-                canvas,
-                ellipsize(displayArtist(), geometry.radius * 1.45f),
-                geometry.cx,
-                geometry.bounds.top + dp(57f),
-                ambientColor(resolvedAodTint(), 0.55f),
-                dp
-        )
     }
 
     private fun drawAmbientOutlinedText(
@@ -6546,7 +6550,11 @@ class WatchPreviewView @JvmOverloads constructor(
     ) {
         drawAmbientTrackInfo(canvas, geometry, dp)
         if (aodShowTransport) {
-            configureAmbientStroke(dp)
+            configureAmbientStroke(dp, 1.5f)
+            // As bright as on the watch, where the lines are as quiet as those of the mini buttons.
+            val line = ambientColor(resolvedAodTint(), .50f)
+            val glyph = ambientColor(resolvedAodTint(), .75f)
+            strokePaint.color = line
             val largeScreen = min(deviceWidthDp, deviceHeightDp) >= 225f
             val sideWidth = dp(if (largeScreen) 48f else 42f)
             val sideHeight = dp(if (largeScreen) 58f else 50f)
@@ -6573,26 +6581,25 @@ class WatchPreviewView @JvmOverloads constructor(
             )
             drawActionIcon(canvas, quadrantIcons[ScreenQuadrant.LEFT],
                         commonR.drawable.action_skip_prev, geometry.cx - sideOffset, geometry.cy,
-                    sideHeight * .5f, ambientColor(resolvedAodTint()), forceTint = true
+                    sideHeight * .5f, glyph, forceTint = true
             )
             drawActionIcon(canvas, quadrantIcons[ScreenQuadrant.RIGHT],
                         commonR.drawable.action_skip_next, geometry.cx + sideOffset, geometry.cy,
-                    sideHeight * .5f, ambientColor(resolvedAodTint()), forceTint = true
+                    sideHeight * .5f, glyph, forceTint = true
             )
             drawIcon(canvas,
                     if (isPlayingShown()) commonR.drawable.action_pause_expressive
                     else commonR.drawable.action_play,
-                    geometry.cx, geometry.cy, cookieSize * .48f,
-                    ambientColor(resolvedAodTint()))
+                    geometry.cx, geometry.cy, cookieSize * .48f, glyph)
             if (aodShowProgress) {
                 val ringStroke = dp(2f)
                 val ringModulation = if (isPlayingShown()) RING_MODULATION else 0f
                 val ringRadius = (ringBox / 2f - ringStroke * 2f) / (1f + RING_MODULATION)
                 strokePaint.strokeWidth = ringStroke
                 strokePaint.strokeCap = Paint.Cap.ROUND
-                val tint = ambientColor(resolvedAodTint())
                 FaceGeometry.Expressive.ringArcs(progressFraction()) { from, to, played ->
-                    strokePaint.color = if (played) tint else ColorUtils.setAlphaComponent(tint, 72)
+                    strokePaint.color = if (played) line
+                            else ColorUtils.setAlphaComponent(line, (Color.alpha(line) * .4f).toInt())
                     canvas.drawPath(contourPath(geometry.cx, geometry.cy, ringRadius, ringModulation,
                             from, to), strokePaint)
                 }
@@ -15436,6 +15443,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val artistText = ellipsize(artistLabel, maxContent)
         val artistW = if (namesArtist) textPaint.measureText(artistText) else 0f
         val artistLineH = textPaint.fontMetrics.let { it.descent - it.ascent }
+        val artistAscent = textPaint.fontMetrics.ascent
 
         // Wraps its content rather than spanning the row: a bubble sized to the text is what
         // makes the thread read as messages instead of as stacked bars.
@@ -15488,7 +15496,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 // in on top, exactly as ArtistLineText multiplies its own.
                 drawArtistLine(
                         canvas, artistText, textLeft,
-                        lineY - artistLineH * .22f, maxContent,
+                        lineY - artistAscent, maxContent,
                         ColorUtils.setAlphaComponent(artistTextColor(), 0xB3),
                         dp(CHAT_ARTIST_SP), align = Paint.Align.LEFT)
             }
