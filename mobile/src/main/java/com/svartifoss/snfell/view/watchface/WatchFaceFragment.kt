@@ -71,6 +71,11 @@ import com.svartifoss.snfell.view.mainactivity.MainActivity
 import com.svartifoss.snfell.view.settings.FaceScopedPreferenceDataStore
 import com.svartifoss.snfell.view.settings.SectionNavigationItem
 import com.svartifoss.snfell.view.watchface.WatchPreviewView.PreviewSurface
+import com.svartifoss.snfell.view.watchface.sample.SampleCoverButton
+import com.svartifoss.snfell.view.watchface.sample.SampleCovers
+import com.svartifoss.snfell.view.watchface.sample.SampleSong
+import com.svartifoss.snfell.view.watchface.sample.SampleSongChoice
+import com.svartifoss.snfell.view.watchface.sample.nextSample
 import com.svartifoss.snfell.view.watchface.home.PreviewCaption
 import com.svartifoss.snfell.view.watchface.home.WatchLook
 import com.svartifoss.snfell.view.watchface.home.WatchLookThumbnailer
@@ -134,9 +139,10 @@ private val WATCH_APPEARANCE_PREF_KEYS = FaceScopedPreferences.SCOPED_KEYS + set
  * When music is playing on the phone, the miniature shows the *actual* current track - album
  * art, title and artist from the active media session (the same one the mini player uses),
  * plus live playback state: a 500ms ticker (the watch's own position cadence) advances the
- * progress ring and track time, and pausing morphs the preview just like the real face. Falls
- * back to a built-in sample when nothing is playing. The theme strip's pictures are drawn on the
- * same cover.
+ * progress ring and track time, and pausing morphs the preview just like the real face. When
+ * nothing is playing it shows one of the sample songs, and the covers by the watch's corner go
+ * through them - over a song that plays too, which comes back at the end of a round. The theme
+ * strip's pictures are drawn on the same cover.
  */
 class WatchFaceFragment : Fragment() {
 
@@ -234,6 +240,21 @@ class WatchFaceFragment : Fragment() {
 
     /** The large previews of the picture picker, while it is open. */
     private val pickerPreviews = LinkedHashSet<WatchPreviewView>()
+
+    /** Whether something is playing that the previews can show. */
+    private var songPlaying = false
+
+    /** Whether a sample song is on show although [songPlaying]. */
+    private var sampleOverSong = false
+
+    /** The cover of the song that plays, also while a sample is shown over it. */
+    private var songCover: Bitmap? = null
+
+    /** The sample the strip's pictures were last asked for on. */
+    private var stripSample: SampleSong? = null
+
+    /** The pile of covers under the enlarged copy, while that is open. */
+    private var fullScreenCovers: SampleCoverButton? = null
 
     /** Every preview currently on screen. Content and surface changes must reach all of them. */
     private fun previews(action: (WatchPreviewView) -> Unit) {
@@ -390,9 +411,11 @@ class WatchFaceFragment : Fragment() {
         thumbnailer?.trim()
         artworkReleased = thumbnailArtwork != null
         thumbnailArtwork = null
+        songCover = null
         customBackdrop = null
         customBackdropKey = null
         contentPreviews { it.releaseArtwork() }
+        _binding?.watchPreviewCover?.show(null, null, "")
     }
 
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
@@ -532,6 +555,7 @@ class WatchFaceFragment : Fragment() {
                 AccessibilityActionCompat.ACTION_CLICK,
                 getString(R.string.watch_preview_expand),
                 null)
+        bindCovers(binding.watchPreviewCover)
         tintNavigation()
         refreshCaptionName()
 
@@ -989,11 +1013,76 @@ class WatchFaceFragment : Fragment() {
                 host = viewLifecycleOwner,
                 onDismiss = {
                     fullScreenPreview = null
+                    fullScreenCovers = null
                     docked.visibility = View.VISIBLE
+                },
+                covers = {
+                    fullScreenCovers = it
+                    bindCovers(it)
                 }
         ) { large -> large.mirrorPreview(docked) }
         // The opaque dialog draws the same face. Keep feeding the dock, but stop its frame loop.
         if (fullScreenPreview != null) docked.visibility = View.INVISIBLE
+    }
+
+    // ------------------------------------------------------------------ the covers
+
+    private fun bindCovers(button: SampleCoverButton) {
+        button.setOnClickListener { turnCover() }
+        button.setOnLongClickListener { showSongAgain() }
+        ViewCompat.replaceAccessibilityAction(
+                button,
+                AccessibilityActionCompat.ACTION_LONG_CLICK,
+                getString(R.string.preview_cover_back)) { _, _ -> showSongAgain() }
+        renderCovers()
+    }
+
+    /** Draws every preview and every theme on the next cover. Nothing of a theme changes. */
+    private fun turnCover() {
+        val context = context ?: return
+        val next = nextSample(SampleSongChoice.current(context), songPlaying, sampleOverSong)
+        if (next == null) {
+            showSongAgain()
+            return
+        }
+        SampleSongChoice.choose(context, next)
+        sampleOverSong = songPlaying
+        contentPreviews { it.showChosenSample() }
+        // The sample has a time of its own.
+        pushPlayback()
+        drawStripOn(null)
+        renderCovers()
+    }
+
+    /** Takes the sample off the song that is playing. False where there is none to take off. */
+    private fun showSongAgain(): Boolean {
+        if (!sampleOverSong) return false
+        sampleOverSong = false
+        pushNowPlaying(mediaController?.metadata, fromSample = true)
+        pushPlayback()
+        return true
+    }
+
+    private fun renderCovers() {
+        val context = context ?: return
+        val chosen = SampleSongChoice.current(context)
+        val song = songCover.takeIf { songPlaying && !sampleOverSong }
+        val next = nextSample(chosen, songPlaying, sampleOverSong)
+        val name = if (songPlaying && !sampleOverSong) "" else chosen.title
+        for (button in listOfNotNull(_binding?.watchPreviewCover, fullScreenCovers)) {
+            button.show(song ?: SampleCovers.small(chosen),
+                    next?.let(SampleCovers::small) ?: songCover ?: SampleCovers.small(chosen), name)
+        }
+    }
+
+    /** By the lower corner of a round watch, where the square around it is empty. */
+    private fun placeCovers(previewSize: Int) {
+        val covers = binding.watchPreviewCover
+        val density = resources.displayMetrics.density
+        // Never further in than the rim of the watch, however small the preview is.
+        val away = maxOf(previewSize / 2f - 22f * density, previewSize * .33f + 6f * density)
+        covers.translationX = away * readingDirection()
+        covers.translationY = away
     }
 
     /** Loads the device-local backdrop for whatever source the current face has, so the miniature
@@ -1150,6 +1239,7 @@ class WatchFaceFragment : Fragment() {
             previewParams.height = size
             binding.watchPreview.layoutParams = previewParams
         }
+        placeCovers(size)
 
         if (landscape) {
             val panelWidth = size + sideSpace
@@ -1194,19 +1284,21 @@ class WatchFaceFragment : Fragment() {
         }
     }
 
-    private fun pushNowPlaying(metadata: MediaMetadata?) {
+    private fun pushNowPlaying(metadata: MediaMetadata?, fromSample: Boolean = false) {
         trackDurationMs = metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION) ?: -1L
         val art = keepIfSame(customBackdrop
                 ?: (activity as? MainActivity)?.activeMediaSession()?.artworkFor(mediaController, metadata))
-        contentPreviews {
-            it.setNowPlaying(
-                    art,
-                    metadata?.getString(MediaMetadata.METADATA_KEY_TITLE),
-                    metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST)
-            )
-        }
-        pushThumbnailArtwork(art)
+        val title = metadata?.getString(MediaMetadata.METADATA_KEY_TITLE)
+        val artist = metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST)
+        val playing = art != null || !title.isNullOrBlank() || !artist.isNullOrBlank()
+        // Music that starts shows its own cover, whatever was being tried on before it.
+        if (playing != songPlaying) sampleOverSong = false
+        songPlaying = playing
+        songCover = art
+        if (!sampleOverSong) contentPreviews { it.setNowPlaying(art, title, artist, fromSample) }
+        drawStripOn(art.takeUnless { sampleOverSong })
         pushSourceGlyph()
+        renderCovers()
     }
 
     /**
@@ -1215,18 +1307,26 @@ class WatchFaceFragment : Fragment() {
      * new one crops it, blurs it and reads its colours again, and the strip redraws every theme.
      */
     private fun keepIfSame(art: Bitmap?): Bitmap? {
-        val shown = thumbnailArtwork
+        val shown = songCover
         if (art == null || shown == null || art === shown) return art
         if (art.width != shown.width || art.height != shown.height) return art
         return if (runCatching { art.sameAs(shown) }.getOrDefault(false)) shown else art
     }
 
-    /** Gives the theme strip the cover now playing, redrawing its pictures when it is another one. */
-    private fun pushThumbnailArtwork(art: Bitmap?) {
+    /**
+     * Draws the theme strip on [art], or on the chosen sample where it is null, so that the strip is
+     * always on the cover of the preview above it. It redraws its pictures when that is another one.
+     */
+    private fun drawStripOn(art: Bitmap?) {
+        val sample = context?.let(SampleSongChoice::current)
+        val otherSample = art == null && sample != stripSample
         // A session may have ended while stopped. Even a null cover must then redraw the strip.
-        if (art === thumbnailArtwork && !artworkReleased) return
+        if (art === thumbnailArtwork && !artworkReleased && !otherSample) return
         thumbnailArtwork = art
-        if (thumbnailer?.setArtwork(art) == true || artworkReleased) looksAdapter?.redrawAll()
+        stripSample = sample
+        val otherCover = thumbnailer?.setArtwork(art) == true
+        if (otherSample) thumbnailer?.sampleChanged()
+        if (otherCover || otherSample || artworkReleased) looksAdapter?.redrawAll()
         artworkReleased = false
         val home = childFragmentManager.findFragmentByTag(HOME_FRAGMENT_TAG) as? WatchFacePrefsFragment
         home?.refreshHomeValues()
@@ -1374,7 +1474,9 @@ class WatchFaceFragment : Fragment() {
         } else {
             state.position
         }
-        contentPreviews { it.setPlayback(playing, position, trackDurationMs) }
+        // A sample shown over the song keeps its own time, and plays and pauses with the song.
+        if (sampleOverSong) contentPreviews { it.setPlayback(playing, -1, -1) }
+        else contentPreviews { it.setPlayback(playing, position, trackDurationMs) }
     }
 
     private fun restartPlaybackTicker() {
@@ -1427,6 +1529,7 @@ class WatchFaceFragment : Fragment() {
         // The dialog holds a view that would outlive this fragment's view tree, and it is fed by
         // the ticker being torn down here, so it cannot be left standing.
         fullScreenPreview = null
+        fullScreenCovers = null
         pickerPreviews.clear()
         // Unanswered, so it is asked again when the tab is rebuilt.
         trackDetailsQuestion?.dismiss()
@@ -1450,6 +1553,10 @@ class WatchFaceFragment : Fragment() {
         thumbnailer?.release()
         thumbnailer = null
         thumbnailArtwork = null
+        songCover = null
+        stripSample = null
+        songPlaying = false
+        sampleOverSong = false
         artworkReleased = false
         customBackdrop = null
         customBackdropKey = null

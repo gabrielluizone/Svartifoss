@@ -35,6 +35,19 @@ enum class SampleSong(val title: String, val artist: String, val durationMs: Lon
 }
 
 /**
+ * What a tap on the covers beside a preview brings up, or null for the song that is playing.
+ *
+ * With nothing playing ([live] false) the samples simply go round. Over a song that plays, its own
+ * cover comes first and the samples follow it in order, so it is met again on every round.
+ */
+internal fun nextSample(chosen: SampleSong, live: Boolean, sampleShown: Boolean): SampleSong? = when {
+    !live -> chosen.next
+    !sampleShown -> SampleSong.FIRST
+    chosen == SampleSong.entries.last() -> null
+    else -> chosen.next
+}
+
+/**
  * The sample song every preview on the phone shows, so that themes are always compared on one cover
  * and trying another cover changes them all.
  *
