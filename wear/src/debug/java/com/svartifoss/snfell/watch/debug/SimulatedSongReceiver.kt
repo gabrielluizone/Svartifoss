@@ -35,7 +35,7 @@ import timber.log.Timber
  * ```
  *
  * `--ez live true` makes it a stream without a length, and `--ez buttons true` adds the row of three
- * mini buttons. Exists in debug builds only (`src/debug`), and its manifest entry requires `DUMP`.
+ * mini buttons. `--ez shuffled true` has shuffle on. Exists in debug builds only (`src/debug`), and its manifest entry requires `DUMP`.
  */
 class SimulatedSongReceiver : BroadcastReceiver() {
     @EntryPoint
@@ -56,6 +56,7 @@ class SimulatedSongReceiver : BroadcastReceiver() {
                 .setPositionAgeMs(0L)
                 .setLive(intent.getBooleanExtra("live", false))
                 .setSeekable(true)
+                .setShuffleEnabled(intent.getBooleanExtra("shuffled", false))
                 .setVolume(.5f)
                 .build()
         val cover = intent.getStringExtra("cover")?.let(BitmapFactory::decodeFile)

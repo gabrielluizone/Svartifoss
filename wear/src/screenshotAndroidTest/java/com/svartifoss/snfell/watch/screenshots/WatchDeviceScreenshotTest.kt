@@ -109,7 +109,9 @@ class WatchDeviceScreenshotTest {
                 SimulatedSongReceiver().onReceive(context, Intent()
                         .putExtra("title", "Harbour Lights").putExtra("artist", "The Long Weekend")
                         .putExtra("cover", cover.path).putExtra("position", 83_000L)
-                        .putExtra("duration", 236_000L).putExtra("playing", true))
+                        .putExtra("duration", 236_000L).putExtra("playing", true)
+                        // One button of the quick panel is on, next to others that are not.
+                        .putExtra("shuffled", true))
             }
             SystemClock.sleep(2_200)
             shoot()

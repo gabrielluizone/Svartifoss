@@ -1,8 +1,12 @@
 package com.svartifoss.snfell.screenshots
 
 import android.os.SystemClock
+import androidx.appcompat.content.res.AppCompatResources
 import androidx.preference.PreferenceManager
+import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.svartifoss.snfell.actions.playback.ShuffleAction
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.notifications.Announcement
 import com.svartifoss.snfell.notifications.AnnouncementStore
 import com.svartifoss.snfell.quickstart.QuickStartActivity
@@ -11,6 +15,9 @@ import com.svartifoss.snfell.screenshots.DeviceScreenshots.context
 import com.svartifoss.snfell.screenshots.DeviceScreenshots.intentFor
 import com.svartifoss.snfell.screenshots.DeviceScreenshots.shell
 import com.svartifoss.snfell.screenshots.DeviceScreenshots.shootActivity
+import com.svartifoss.snfell.view.BuiltInIconPicker
+import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.actionlist.ActionEditorActivity
 import com.svartifoss.snfell.view.credits.CreditsActivity
 import com.svartifoss.snfell.view.mainactivity.MainActivity
 import com.svartifoss.snfell.view.notifications.NotificationsActivity
@@ -27,7 +34,7 @@ import org.junit.runner.RunWith
  * The real phone app on an emulator, `SvartifossApp` and all: the opening and main screen, the
  * theme library, Community themes in each of its four views (live catalogue from GitHub Pages),
  * the welcome screen with each of its photos, the quick guide, What's new, Settings search, Settings'
- * Data & support, the bell's window and Credits, in light and then dark, and the welcome screen once more with large
+ * Data & support, the icon window, a menu action's window, the bell's window and Credits, in light and then dark, and the welcome screen once more with large
  * text on a narrow screen. Run by the emulator
  * workflow; pictures are pulled from [DeviceScreenshots.DIR].
  */
@@ -59,6 +66,7 @@ class MobileDeviceScreenshotTest {
                         intentFor(OnlineThemesActivity::class.java), settleMs = 9_000)
             }
             shootSettingsData(suffix)
+            shootIconWindows(suffix)
             shootBell(suffix)
             shootWelcome(suffix, photos = WELCOME_PHOTOS)
             shootActivity("quick_start$suffix", intentFor(QuickStartActivity::class.java))
@@ -86,7 +94,7 @@ class MobileDeviceScreenshotTest {
      *  and without a description show together. */
     private fun shootSettingsData(suffix: String) {
         try {
-            androidx.test.core.app.ActivityScenario.launch<MainActivity>(intentFor(MainActivity::class.java)).use { scenario ->
+            ActivityScenario.launch<MainActivity>(intentFor(MainActivity::class.java)).use { scenario ->
                 SystemClock.sleep(4_000)
                 scenario.onActivity { activity ->
                     val target = android.content.Intent()
@@ -104,6 +112,35 @@ class MobileDeviceScreenshotTest {
             DeviceScreenshots.capture("settings_data${suffix}__failed")
             DeviceScreenshots.failures += "settings_data$suffix: ${e.javaClass.simpleName}: ${e.message}"
         }
+    }
+
+    /** The window where an icon and its colour are picked, as it opens, then with a colour and a
+     *  search, and the window of one action of the watch's menu. */
+    private fun shootIconWindows(suffix: String) {
+        val accent = SvtfsAccent.resolve(context)
+        val red = IconInk(0xFFE5484D.toInt())
+        try {
+            for ((name, ink) in listOf("icons" to null, "icons_red" to red)) {
+                ActivityScenario.launch<WatchThemesActivity>(intentFor(WatchThemesActivity::class.java)).use { scenario ->
+                    SystemClock.sleep(1_500)
+                    scenario.onActivity { activity ->
+                        BuiltInIconPicker.show(activity, accent, BuiltInIconPicker.Now(
+                                AppCompatResources.getDrawable(activity, com.svartifoss.snfell.common.R.drawable.action_like),
+                                tintable = true, ink = ink, restore = if (ink == null) null else ({})),
+                                onChosen = { _, _ -> }, onGalleryRequested = {})
+                    }
+                    SystemClock.sleep(3_000)
+                    DeviceScreenshots.capture("$name$suffix")
+                }
+            }
+        } catch (e: Throwable) {
+            DeviceScreenshots.capture("icons${suffix}__failed")
+            DeviceScreenshots.failures += "icons$suffix: ${e.javaClass.simpleName}: ${e.message}"
+        }
+        val action = ShuffleAction(context).apply { iconInk = red }
+        shootActivity("menu_action$suffix", intentFor(ActionEditorActivity::class.java)
+                .putExtra(ActionEditorActivity.EXTRA_ACTION, action.serialize())
+                .putExtra(ActionEditorActivity.EXTRA_ACCENT, accent))
     }
 
     /** The bell: its window with nothing in it, then two announcements (the main screen showing
@@ -127,7 +164,7 @@ class MobileDeviceScreenshotTest {
      *  the fade finish, so neither a slow decode nor the time a picture takes skips one. */
     private fun shootWelcome(suffix: String, photos: Int) {
         try {
-            androidx.test.core.app.ActivityScenario.launch<WelcomeActivity>(
+            ActivityScenario.launch<WelcomeActivity>(
                     intentFor(WelcomeActivity::class.java)).use { scenario ->
                 val index = WelcomeActivity::class.java.getDeclaredField("index").apply { isAccessible = true }
                 for (photo in 1..photos) {
