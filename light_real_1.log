@@ -1,0 +1,6 @@
+--------- beginning of main
+--------- beginning of system
+01-02 06:34:33.531 I/ActivityTaskManager( 1957): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[395,636][520,800]} from uid 10109
+01-02 06:34:34.665 I/ActivityTaskManager( 1957): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10146
+01-02 06:34:34.665 I/ActivityTaskManager( 1957): Displayed com.svartifoss.snfell/.LauncherIconOriginal: +1s84ms
+01-02 06:34:35.757 I/Choreographer( 9351): Skipped 32 frames!  The application may be doing too much work on its main thread.
