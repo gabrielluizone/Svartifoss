@@ -5,6 +5,7 @@
 ### Added
 
 - Settings → Behavior has **Material 3 Expressive lists** for the watch, off by default. It brings the newest look of Wear OS to the queue, the menu and the other lists: a scroll bar in three pieces, the clock on a pill, a **Load more** button that grows from the bottom of the screen and an arrow back to the top. Each part can be turned off.
+- **A new icon window, with colors.** Icon selection fills the screen: your icon on a dark and on a light surface, its color, and the icons in groups. The marks of your music apps come first, and Restore default brings back the icon a button came with. A color can adapt to the background, lighter on dark surfaces and darker on light ones. It shows on the buttons, the menu and the quick panel.
 - **The crown moves the volume in steps you can hear.** One step of the crown is one level of the phone, or of the headphones or speaker it plays on. It used to be 1%, which often changed nothing. The bar and the number follow the crown at once. To go back to percentages, turn off Use device volume steps under Settings → Behavior.
 - **The colors change together with the cover.** A new song faded its cover in but switched the colors at once. Now both fade. Album color transition, under Settings → General, turns it off.
 - **Leave the player only from the left edge.** A new option under Settings → Behavior, off by default. A swipe to the right then closes the app only when it starts at the edge of the screen.
@@ -91,6 +92,8 @@
 
 ### Changed
 
+- **A button that is on turns dark.** In Expressive and the other light panel looks, Like, Shuffle and Repeat stayed light when they were on, beside light ones that were off.
+- **A new window for the actions in the watch menu.** Tapping one under Actions → Menu on watch opens the same sheet as Saved shortcuts, with its picture on top.
 - **Much less memory.** On a Pixel 3 the phone app uses half the memory in the background (357 MB before, 171 MB now) and 41% less while you edit the watch. On a TicWatch Pro 5 the player uses 9% less, and less of the processor.
 - **The songs of a playlist look like your queue.** On the screen of a playlist, an album or an artist, the songs have the pills, the colors and the depth of the theme's queue, and Shuffle and Open on phone lie on the same surface.
 - **The pictures in the quick panel take the theme's cover shape.** Shortcuts, favorites and Up Next always showed round covers, even beside square pills.
