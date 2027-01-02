@@ -21,6 +21,7 @@ import android.widget.LinearLayout
 import android.widget.TextView
 import androidx.core.graphics.ColorUtils
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.common.CoverCorners
 import com.svartifoss.snfell.common.LyricsParser
 import com.svartifoss.snfell.common.QuickPanelBlock
 import com.svartifoss.snfell.common.QuickPanelGeometry
@@ -52,6 +53,8 @@ import kotlin.math.roundToInt
 interface QuickPanelSkin {
     /** Surface of a full-width row, per the panel's style. */
     fun rowBackground(): Drawable
+
+    fun coverCorners(): CoverCorners
 
     /** Surface of an idle round control. */
     fun roundBackground(): Drawable
@@ -863,14 +866,8 @@ class QuickPanelBlockViews(
             }
             setOnTouchListener(pressFeedback)
         }
-        // The disc a glyph or an app icon sits on. Drawn from the pill's own ink rather than taken
-        // from the round-button surface, which in most styles is the very colour the pill already
-        // is - a tile that is there but cannot be seen.
-        val disc = GradientDrawable().apply {
-            shape = GradientDrawable.OVAL
-            setColor(ColorUtils.setAlphaComponent(skin.tint(), DISC_ALPHA))
-        }
-        val art = ImageView(context).apply {
+        val art = QuickPanelArtworkView(context).apply {
+            corners = skin.coverCorners()
             layoutParams = LinearLayout.LayoutParams(size, size)
             importantForAccessibility = View.IMPORTANT_FOR_ACCESSIBILITY_NO
         }
@@ -879,26 +876,18 @@ class QuickPanelBlockViews(
             icon != null && action.isCoverArt -> {
                 art.scaleType = ImageView.ScaleType.CENTER_CROP
                 art.setImageDrawable(icon)
-                art.outlineProvider = CircleOutline
-                art.clipToOutline = true
-            }
-            icon != null && !action.iconTintable -> {
-                // A full-colour app icon: kept in its own colours, on the disc.
-                art.scaleType = ImageView.ScaleType.FIT_CENTER
-                art.setPadding(dp(11f), dp(11f), dp(11f), dp(11f))
-                art.background = disc
-                art.setImageDrawable(icon)
             }
             else -> {
                 art.scaleType = ImageView.ScaleType.FIT_CENTER
-                art.setPadding(dp(14f), dp(14f), dp(14f), dp(14f))
-                art.background = disc
+                val padding = dp(if (action.iconTintable || icon == null) 14f else 11f)
+                art.setPadding(padding, padding, padding, padding)
+                art.setBackgroundColor(ColorUtils.setAlphaComponent(skin.tint(), DISC_ALPHA))
                 if (icon != null) {
                     art.setImageDrawable(icon)
                 } else {
                     art.setImageResource(com.svartifoss.snfell.common.R.drawable.action_custom)
                 }
-                art.setColorFilter(skin.tint())
+                if (action.iconTintable || icon == null) art.setColorFilter(skin.tint())
             }
         }
         val label = TextView(context).apply {
@@ -1083,12 +1072,5 @@ internal class LevelBarView(context: Context) : View(context) {
             rect.set(0f, 0f, min(w, max(h, w * fraction)), h)
             canvas.drawRoundRect(rect, radius, radius, paint)
         }
-    }
-}
-
-/** Clips a view to the circle inscribed in its bounds. */
-private object CircleOutline : android.view.ViewOutlineProvider() {
-    override fun getOutline(view: View, outline: android.graphics.Outline) {
-        outline.setOval(0, 0, view.width, view.height)
     }
 }

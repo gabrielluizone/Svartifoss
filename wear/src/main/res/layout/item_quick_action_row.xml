@@ -15,7 +15,7 @@
     android:paddingEnd="18dp"
     android:paddingBottom="5dp">
 
-    <ImageView
+    <com.svartifoss.snfell.watch.view.panel.QuickPanelArtworkView
         android:id="@+id/quick_extra_icon"
         android:layout_width="30dp"
         android:layout_height="30dp"

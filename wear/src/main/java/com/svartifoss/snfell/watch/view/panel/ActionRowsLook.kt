@@ -1,6 +1,7 @@
 package com.svartifoss.snfell.watch.view.panel
 
 import android.graphics.Typeface
+import com.svartifoss.snfell.common.CoverCorners
 import com.svartifoss.snfell.watch.config.ButtonAction
 import com.svartifoss.snfell.watch.config.LikeLook
 import com.svartifoss.snfell.watch.view.queue.QueueRowSize
@@ -23,6 +24,7 @@ internal data class ActionRowsLook(
         val typeface: Typeface?,
         val rowSize: QueueRowSize,
         val panelStyle: String,
+        val coverCorners: CoverCorners,
         val accents: List<Int>,
         /** How a cover fills its row, or null while covers stay beside the text. */
         val coverStyle: QueueStyle?

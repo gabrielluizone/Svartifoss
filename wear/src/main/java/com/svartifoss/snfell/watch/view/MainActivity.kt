@@ -255,6 +255,8 @@ import com.svartifoss.snfell.common.panel.PanelSkin
 import com.svartifoss.snfell.common.panel.PanelSkins
 import com.svartifoss.snfell.common.panel.SeekSkinMeter
 import com.svartifoss.snfell.watch.view.panel.PanelSkinDrawable
+import com.svartifoss.snfell.common.QueueAppearance
+import com.svartifoss.snfell.watch.view.panel.QuickPanelArtworkView
 import com.svartifoss.snfell.watch.view.panel.QuickPanelSkin
 import com.svartifoss.snfell.watch.view.progress.ProgressActivity
 import com.svartifoss.snfell.watch.view.volume.VolumeActivity
@@ -1027,6 +1029,7 @@ class MainActivity : WearCompanionWatchActivity(),
     /** Selected quick-actions panel style (see [MiscPreferences.WEAR_QUICK_PANEL_STYLE]):
      *  "glass"/"minimal"/"material"/"tonal". Themes the round slot buttons and the long row. */
     private var quickPanelStyle: String = "glass"
+    private var quickPanelCoverCorners = QueueAppearance.resolve(quickPanelStyle, null, null).coverCorners
     /** Dedicated Up Next pill background style (MiscPreferences.WEAR_UP_NEXT_PILL_STYLE); "follow"
      *  defers to [quickPanelStyle]. See [upNextPillBackground]. */
     private var upNextPillStyle: String = "follow"
@@ -5690,6 +5693,10 @@ class MainActivity : WearCompanionWatchActivity(),
         seekPanelLayout = faceString(MiscPreferences.WEAR_SEEK_LAYOUT)
         quickPanelStyle = faceString(MiscPreferences.WEAR_QUICK_PANEL_STYLE)
         upNextPillStyle = faceString(MiscPreferences.WEAR_UP_NEXT_PILL_STYLE)
+        val panelCoverShape = faceString(MiscPreferences.WEAR_QUEUE_COVER_SHAPE)
+        quickPanelCoverCorners = QueueAppearance.resolve(quickPanelStyle, null, panelCoverShape).coverCorners
+        binding.quickActionUpNextArtwork.corners = if (upNextPillStyle == "follow") quickPanelCoverCorners
+                else QueueAppearance.resolve(upNextPillStyle, null, panelCoverShape).coverCorners
         // The awake player pill shares the quick-panel Up Next style; refresh its resolved colours
         // so a style change updates the player pill too, not only the quick panel.
         updateFaceState {
@@ -8453,7 +8460,7 @@ class MainActivity : WearCompanionWatchActivity(),
             )
             row.tag = look
             row.minimumHeight = listRowHeightPx()
-            val icon = row.findViewById<ImageView>(R.id.quick_extra_icon)
+            val icon = row.findViewById<QuickPanelArtworkView>(R.id.quick_extra_icon)
             val title = row.findViewById<TextView>(R.id.quick_extra_title)
             // Inflated rows are created here rather than existing in the layout, so applyQuickPanelFont
             // (which walks fixed binding views) never reached them - the panel's own labels followed
@@ -8493,14 +8500,12 @@ class MainActivity : WearCompanionWatchActivity(),
                 icon.visibility = View.VISIBLE
                 icon.clearColorFilter()
                 icon.scaleType = ImageView.ScaleType.CENTER_CROP
-                icon.outlineProvider = circularOutlineProvider
-                icon.clipToOutline = true
+                icon.corners = look.coverCorners
                 applyListRowArtworkSize(row, icon)
             } else {
                 icon.visibility = View.VISIBLE
                 if (action.iconTintable) icon.setColorFilter(tint) else icon.clearColorFilter()
                 icon.scaleType = ImageView.ScaleType.FIT_CENTER
-                icon.clipToOutline = false
                 if (isAppIcon) {
                     // No circular clip either: an app icon carries its own shape and its own
                     // background, so cropping it to a circle cuts the corners off a squircle
@@ -8555,6 +8560,7 @@ class MainActivity : WearCompanionWatchActivity(),
             typeface = quickPanelTypeface(),
             rowSize = listRowSize,
             panelStyle = quickPanelStyle,
+            coverCorners = quickPanelCoverCorners,
             accents = listOf(resolvedQuickPanelAccent(), resolvedQuickPanelSecondaryAccent(),
                     resolvedQuickPanelTertiaryAccent()),
             coverStyle = coverPillStyle.takeIf { coverPillsActive && quickPanelShortcutCoverEnabled })
@@ -8574,6 +8580,7 @@ class MainActivity : WearCompanionWatchActivity(),
      *  rows use so a block can never disagree with them about what the chosen style looks like. */
     private val quickPanelSkin = object : QuickPanelSkin {
         override fun rowBackground() = quickPanelRowBackground()
+        override fun coverCorners() = quickPanelCoverCorners
         override fun roundBackground() = inactiveQuickButtonBackground()
         override fun activeRoundBackground() = activeQuickButtonBackground()
         override fun tint() = quickPanelInactiveTint()
@@ -8881,7 +8888,7 @@ class MainActivity : WearCompanionWatchActivity(),
         // The text padding squeezes a cover out of round, and this runs every time the panel is
         // rebuilt - after the artwork update as often as before it. Hand the row back to the
         // artwork ruler whenever there is artwork, so whichever of the two ran last, the cover
-        // still ends up circular.
+        // keeps its square bounds.
         if (binding.quickActionUpNextArtwork.visibility == View.VISIBLE) {
             applyListRowArtworkSize(upNext, binding.quickActionUpNextArtwork)
         } else {
@@ -8951,14 +8958,22 @@ class MainActivity : WearCompanionWatchActivity(),
         container.removeAllViews()
         val tint = quickPanelInactiveTint()
 
-        quickPanelViews().filter { it.visibility == View.VISIBLE }.forEach { button ->
+        for ((index, button) in quickPanelViews.withIndex()) {
+            if (button.visibility != View.VISIBLE) continue
             val row = layoutInflater.inflate(R.layout.item_quick_action_row, container, false)
             row.minimumHeight = listRowHeightPx()
-            val icon = row.findViewById<ImageView>(R.id.quick_extra_icon)
+            val icon = row.findViewById<QuickPanelArtworkView>(R.id.quick_extra_icon)
             val title = row.findViewById<TextView>(R.id.quick_extra_title)
-
-            icon.setImageDrawable(button.drawable)
-            icon.setColorFilter(tint)
+            icon.setImageDrawable(button.drawable?.constantState?.newDrawable(resources)?.mutate()
+                    ?: button.drawable)
+            if (!quickSlotUsesRealIcon[index]) {
+                icon.setColorFilter(tint)
+            } else if (quickSlotModes[index] == QuickSlotMode.CUSTOM) {
+                // Button slots carry an icon, with no distinction between a photo and a launcher
+                // mark. Keep their normal size and apply the same cut as the other leading images.
+                icon.corners = quickPanelCoverCorners
+                icon.scaleType = ImageView.ScaleType.FIT_CENTER
+            }
             title.text = button.contentDescription ?: getString(R.string.action_name_custom)
             title.setTextColor(tint)
             row.background = quickPanelRowBackground()
@@ -8984,13 +8999,6 @@ class MainActivity : WearCompanionWatchActivity(),
     private val TERMINAL_GREEN = 0xFF33FF66.toInt()
     /** Soft rounded-rectangle corner shared by the quick-panel rows, matching the Menu screen. */
     private val QUICK_PANEL_ROW_CORNER_DP = 26f
-
-    /** Circular clip for a full-colour thumbnail shown in a quick-panel row. */
-    private val circularOutlineProvider = object : android.view.ViewOutlineProvider() {
-        override fun getOutline(view: View, outline: android.graphics.Outline) {
-            outline.setOval(0, 0, view.width, view.height)
-        }
-    }
 
     /** A dark, accent-tinted surface for the tonal/gradient quick-panel chrome (saturation clamped
      *  so the white icons/text keep enough contrast). Delegates to the shared transform so the
@@ -9191,12 +9199,11 @@ class MainActivity : WearCompanionWatchActivity(),
         // result to fit. applyQuickPanelLayout gives the Up Next pill 11dp top and bottom for its
         // two lines of text; carrying that forward left the cover 22dp less height than it had been
         // sized for, and a LinearLayout clamps a child's height while honouring its width - so the
-        // circular outline came out an oval with centerCrop slicing the artwork's top and bottom
+        // image came out shorter than wide with centerCrop slicing the artwork's top and bottom
         // off. The inflated extra rows never hit this because nothing gives them vertical padding.
         row.setPaddingRelative(inset, inset, row.paddingEnd, inset)
         // Belt and braces: never ask for more height than the row can actually give, so any future
-        // change to the row's padding or minimum height degrades to a smaller circle rather than
-        // back to an oval.
+        // change to the row's padding or minimum height keeps the cover square.
         val available = (listRowHeightPx() - inset * 2).coerceAtLeast(1)
         val sizePx = minOf(
                 (listRowArtworkSize(listRowSize.contentHeight + 24.dp).value * density).roundToInt(),

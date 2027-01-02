@@ -641,13 +641,11 @@
                 android:paddingStart="18dp"
                 android:paddingEnd="20dp">
 
-                <ImageView
+                <com.svartifoss.snfell.watch.view.panel.QuickPanelArtworkView
                     android:id="@+id/quick_action_up_next_artwork"
                     android:layout_width="30dp"
                     android:layout_height="30dp"
                     android:layout_marginEnd="10dp"
-                    android:background="@drawable/artwork_round_mask"
-                    android:clipToOutline="true"
                     android:scaleType="centerCrop"
                     android:visibility="gone"
                     tools:ignore="ContentDescription"

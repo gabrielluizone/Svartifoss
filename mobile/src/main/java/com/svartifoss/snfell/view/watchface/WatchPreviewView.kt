@@ -853,6 +853,7 @@ class WatchPreviewView @JvmOverloads constructor(
     /** The queue rows' outline and cover cut, apart from [queueStyle] - see QueueAppearance. */
     private var queueRowShape = QueueAppearance.FOLLOW
     private var queueCoverShape = QueueAppearance.FOLLOW
+    private var quickPanelCoverCorners = QueueAppearance.resolve(quickPanelStyle, null, null).coverCorners
     private var coverShapeValue = CoverCut.AS_DESIGNED
     private val coverFrame = CoverFrame()
     private var queueDimPlayed = false
@@ -2052,6 +2053,7 @@ class WatchPreviewView @JvmOverloads constructor(
         queueCoverShape = readString(
                 MiscPreferences.WEAR_QUEUE_COVER_SHAPE.key,
                 MiscPreferences.WEAR_QUEUE_COVER_SHAPE.defaultValue)
+        quickPanelCoverCorners = QueueAppearance.resolve(quickPanelStyle, null, queueCoverShape).coverCorners
         queueDimPlayed = readGlobalBoolean("wear_queue_dim_played", false)
         listRowSize = readString("wear_list_row_size", "normal")
 
@@ -10035,17 +10037,14 @@ class WatchPreviewView @JvmOverloads constructor(
             line.forEach { entry ->
                 val disc = RectF(x + cell / 2f - art / 2f, y, x + cell / 2f + art / 2f, y + art)
                 if (entry.icon.coverArt) {
-                    val saved = canvas.save()
-                    canvas.clipPath(Path().apply { addOval(disc, Path.Direction.CW) })
-                    canvas.drawBitmap(entry.icon.bitmap, null, disc, bitmapPaint)
-                    canvas.restoreToCount(saved)
+                    drawThumbnail(canvas, disc, quickPanelCoverCorners, entry.icon.bitmap)
                 } else {
                     // The disc a glyph sits on is drawn from the pill's own ink, as on the watch:
                     // the round-button surface is, in most styles, the colour the pill already is.
                     fillPaint.style = Paint.Style.FILL
                     fillPaint.shader = null
                     fillPaint.color = ColorUtils.setAlphaComponent(skin.onColor, 0x26)
-                    canvas.drawOval(disc, fillPaint)
+                    canvas.drawPath(CoverShapePaths.path(quickPanelCoverCorners, disc), fillPaint)
                     drawActionIcon(canvas, entry.icon, R.drawable.ic_playlist_play,
                             disc.centerX(), disc.centerY(), dp(26f), skin.onColor)
                 }
@@ -10062,6 +10061,23 @@ class WatchPreviewView @JvmOverloads constructor(
             y += dp(QuickPanelGeometry.FAVORITES_LINE_DP + QuickPanelGeometry.FAVORITES_ROW_GAP_DP)
         }
         return pill.bottom
+    }
+
+    private fun drawPanelRowIcon(
+            canvas: Canvas, icon: PreviewActionIcon?, fallback: Int, row: RectF,
+            dp: (Float) -> Float, glyphSize: Float, tint: Int
+    ): Float {
+        if (icon?.coverArt != true) {
+            drawActionIcon(canvas, icon, fallback, row.left + dp(glyphSize * 1.25f),
+                    row.centerY(), dp(glyphSize), tint)
+            return row.left + dp(52f)
+        }
+        val inset = dp(QueueRowLayout.ARTWORK_INSET_DP)
+        val size = min(row.height() - inset * 2, dp(QueueRowLayout.ARTWORK_MAX_DP))
+        val left = row.left + inset
+        val top = row.centerY() - size / 2
+        drawThumbnail(canvas, RectF(left, top, left + size, top + size), quickPanelCoverCorners, icon.bitmap)
+        return left + size + dp(10f)
     }
 
     /** Full-width rows for [entries] - the favourites in rows mode, and the full actions list. */
@@ -10083,14 +10099,16 @@ class WatchPreviewView @JvmOverloads constructor(
             val rect = RectF(left, y + gap, right, y + gap + rowHeight)
             val cover = coverPillFor(entry.icon)
             val onColor: Int
+            val titleX: Float
             if (cover != null) {
                 drawCoverPill(canvas, rect, cover, dp)
+                titleX = rect.left + dp(52f)
                 onColor = Color.WHITE
             } else {
                 val skin = quickSkin(quickPanelStyle, active = false, row = true, accent = accent)
                 drawSkin(canvas, rect, skin, dp)
-                drawActionIcon(canvas, entry.icon, R.drawable.ic_playlist_play,
-                        rect.left + dp(30f), rect.centerY(), dp(24f), skin.onColor)
+                titleX = drawPanelRowIcon(canvas, entry.icon, R.drawable.ic_playlist_play,
+                        rect, dp, 24f, skin.onColor)
                 onColor = skin.onColor
             }
             textPaint.textAlign = Paint.Align.LEFT
@@ -10098,8 +10116,8 @@ class WatchPreviewView @JvmOverloads constructor(
             textPaint.textSize = dp(12f)
             textPaint.color = onColor
             canvas.drawText(
-                    ellipsize(entry.icon.title, rect.width() - dp(66f)),
-                    rect.left + dp(52f), rect.centerY() + dp(4f), textPaint)
+                    ellipsize(entry.icon.title, rect.right - titleX - dp(14f)),
+                    titleX, rect.centerY() + dp(4f), textPaint)
             y = rect.bottom
         }
         textPaint.textAlign = Paint.Align.CENTER
@@ -10820,7 +10838,7 @@ class WatchPreviewView @JvmOverloads constructor(
         if (route != null) {
             drawPreviewStation(canvas, coverBox, node, appearance.coverCorners, route, unit)
         } else if (appearance.style.drawsThumbnail) {
-            drawQueueThumbnail(canvas, coverBox, appearance.coverCorners)
+            drawThumbnail(canvas, coverBox, appearance.coverCorners)
             if (panel != null && pen != null && displayedArt() != null) {
                 panel.cover(pen, coverBox, Path(CoverShapePaths.path(appearance.coverCorners, coverBox)))
             }
@@ -10947,8 +10965,10 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     /** A row's own cover, cut as the queue cuts its covers. */
-    private fun drawQueueThumbnail(canvas: Canvas, box: RectF, corners: CoverCorners) {
-        val art = displayedArt() ?: return
+    private fun drawThumbnail(
+            canvas: Canvas, box: RectF, corners: CoverCorners, art: Bitmap? = displayedArt()
+    ) {
+        if (art == null) return
         val saved = canvas.save()
         canvas.clipPath(CoverShapePaths.path(corners, box))
         drawArtwork(canvas, art, box, 255, filter = AlbumArtFilter.NONE)
@@ -10975,7 +10995,7 @@ class WatchPreviewView @JvmOverloads constructor(
             fillPaint.color = colors.halo
             canvas.drawPath(CoverShapePaths.path(corners, halo), fillPaint)
         }
-        drawQueueThumbnail(canvas, box, corners)
+        drawThumbnail(canvas, box, corners)
         strokePaint.style = Paint.Style.STROKE
         strokePaint.shader = null
         strokePaint.pathEffect = null
@@ -11491,8 +11511,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 drawCoverPill(canvas, rect, coverPillFor(action)!!, dp)
             } else {
                 drawSkin(canvas, rect, skin, dp)
-                val iconX = rect.left + dp(24f)
-                drawActionIcon(canvas, action, fallbackIcon, iconX, y, dp(20f), skin.onColor)
+                drawPanelRowIcon(canvas, action, fallbackIcon, rect, dp, 20f, skin.onColor)
             }
             y += rowHeight + spacing
         }
