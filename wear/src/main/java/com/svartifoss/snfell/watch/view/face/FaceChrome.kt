@@ -157,7 +157,7 @@ import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.AnimationVector1D
 
 /**
- * Small building blocks shared by the Beta Compose faces ([VinylFace], [PosterFace]).
+ * Small building blocks shared by the Compose faces.
  * [ExpressiveFace] predates this file and keeps private copies of its own equivalents -
  * fold them in here only if a change ever has to touch all faces at once.
  */
