@@ -5,7 +5,11 @@ import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.AodTransportRow
 import com.svartifoss.snfell.common.AlbumArtSource
-
+import com.svartifoss.snfell.common.AccentFloorStyle
+import com.svartifoss.snfell.common.BackgroundLayer
+import com.svartifoss.snfell.common.BackgroundLayerColor
+import com.svartifoss.snfell.common.BackgroundLayerStack
+import com.svartifoss.snfell.common.PlayerShadingStyle
 import com.svartifoss.snfell.common.MiniButtonPlacement
 import com.svartifoss.snfell.common.OverlayBackdropResolver
 import com.svartifoss.snfell.common.MiscPreferences
@@ -116,6 +120,22 @@ internal object WatchSearchTargetResolver {
     /** The rows that only act on the elapsed/total readout: its mode and the Text page's controls. */
     private fun isTrackTimeRow(key: String): Boolean =
             key == "wear_track_time_mode" || key.startsWith("wear_track_time_font")
+
+    /** The washes of [face]'s background, as far as they say whether its cover can be seen. */
+    private fun washOf(face: String, readString: (String, String) -> String): List<BackgroundLayer> =
+            BackgroundLayerStack.parse(readString(MiscPreferences.WEAR_BACKGROUND_LAYERS.key, ""))
+                    ?: BackgroundLayerStack.implicitStack(
+                            background = PlayerBackgroundStyle.fromPreference(readString(
+                                    MiscPreferences.ALBUM_ART_STYLE.key, MiscPreferences.ALBUM_ART_STYLE.defaultValue)),
+                            dimEnabled = false,
+                            dimPercent = MiscPreferences.ALBUM_ART_DIM_STRENGTH.defaultValue,
+                            shading = PlayerShadingStyle.fromPreference(readString(
+                                    MiscPreferences.WEAR_PLAYER_SHADING_STYLE.key,
+                                    MiscPreferences.WEAR_PLAYER_SHADING_STYLE.defaultValue)),
+                            shadingColor = BackgroundLayerColor.DEFAULT,
+                            floor = AccentFloorStyle.OFF,
+                            floorColor = BackgroundLayerColor.DEFAULT,
+                            baseWashDrawn = face !in BackgroundLayerStack.SELF_BACKDROP_FACES)
 
     fun resolve(
             section: String,
@@ -249,7 +269,7 @@ internal object WatchSearchTargetResolver {
         if (key == MiscPreferences.ALBUM_ART_FILTER.key &&
                 !FaceElements.artworkFilterApplies(face, readString(
                         MiscPreferences.ALBUM_ART_STYLE.key,
-                        MiscPreferences.ALBUM_ART_STYLE.defaultValue), ground)) {
+                        MiscPreferences.ALBUM_ART_STYLE.defaultValue), ground, washOf(face, readString))) {
             return redirect(WatchFacePrefsFragment.SECTION_BACKGROUND,
                     MiscPreferences.ALBUM_ART_STYLE.key)
         }

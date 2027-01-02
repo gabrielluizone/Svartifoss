@@ -4682,7 +4682,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 readStringPreference(
                         MiscPreferences.WEAR_SCREEN_FACE.key,
                         MiscPreferences.WEAR_SCREEN_FACE.defaultValue),
-                artworkValue, covered)
+                artworkValue, covered, currentBackgroundLayers())
         val filterValue = readStringPreference(
                 filterKey, MiscPreferences.ALBUM_ART_FILTER.defaultValue)
         filterButton.text = choiceLabel(filterKey, filterValue)

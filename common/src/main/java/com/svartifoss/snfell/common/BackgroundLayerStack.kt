@@ -253,6 +253,11 @@ object BackgroundLayerStack {
             ((dimPercent.coerceIn(0, SHADING_MAX_PERCENT) / 0.8f) + 0.5f).toInt()
                     .coerceIn(0, MAX_OPACITY_PERCENT)
 
+    /** Whether one of [layers] lies over the cover like a lid, see [PlayerBackgroundStyle.washCoversArtwork]. */
+    fun coversArtwork(layers: List<BackgroundLayer>): Boolean = layers.any {
+        it.kind == BackgroundLayerKind.WASH && PlayerBackgroundStyle.fromPreference(it.style).washCoversArtwork
+    }
+
     /** True when [style] is one [kind] accepts, i.e. the pairing survives [parse]. */
     fun accepts(kind: BackgroundLayerKind, style: String): Boolean = when (kind) {
         BackgroundLayerKind.WASH -> washStyles.any { it.preferenceValue == style }

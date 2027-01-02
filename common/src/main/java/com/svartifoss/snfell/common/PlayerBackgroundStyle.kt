@@ -209,6 +209,9 @@ enum class PlayerBackgroundStyle(
     ECLIPSE("eclipse", hidesArtwork = true),
     HIDDEN("hidden", hidesArtwork = true);
 
+    /** Whether its wash is a solid field at any strength, with nothing of the cover to be seen under it. */
+    val washCoversArtwork: Boolean get() = this == MATERIAL
+
     val usesBlurRadius: Boolean
         get() = blurredArtwork || frostedEdges
 
