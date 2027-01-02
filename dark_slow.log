@@ -1,0 +1,12 @@
+--------- beginning of system
+01-02 05:54:03.805 I/ActivityTaskManager(  547): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[320,485][420,634]} from uid 10133
+01-02 05:54:03.806 W/ActivityTaskManager(  547): Can't find TaskDisplayArea to determine support for multi window. Task id=13 attached=false
+01-02 05:54:06.025 I/ActivityTaskManager(  547): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10145
+--------- beginning of main
+01-02 05:54:06.158 I/Choreographer( 6246): Skipped 88 frames!  The application may be doing too much work on its main thread.
+01-02 05:54:06.337 W/OpenGLRenderer( 6246): Failed to initialize 101010-2 format, error = EGL_SUCCESS
+01-02 05:54:06.554 W/ActivityTaskManager(  547): Activity top resumed state loss timeout for ActivityRecord{32d018b u0 com.svartifoss.snfell/.LauncherIconOriginal t13}
+01-02 05:54:06.554 W/ActivityTaskManager(  547): Activity pause timeout for ActivityRecord{32d018b u0 com.svartifoss.snfell/.LauncherIconOriginal t13}
+01-02 05:54:06.554 W/ActivityTaskManager(  547): Tried to set launchTime (0) < mLastActivityLaunchTime (63228)
+01-02 05:54:06.593 I/OpenGLRenderer( 6246): Davey! duration=1866ms; Flags=1, FrameTimelineVsyncId=2551, IntendedVsync=64034102872, Vsync=65500769480, InputEventId=0, HandleInputStart=65507919158, AnimationStart=65507922002, PerformTraversalsStart=65507990995, DrawStart=65817211527, FrameDeadline=64050769538, FrameInterval=65507868713, FrameStartTime=16666666, SyncQueued=65817745985, SyncStart=65817915007, IssueDrawCommandsStart=65818167434, SwapBuffers=65821843386, FrameCompleted=65900671216, DequeueBufferDuration=9936732, QueueBufferDuration=1830302, GpuCompleted=65890665942, SwapBuffersCompleted=65900671216, DisplayPresentTime=0, 
+01-02 05:54:07.290 I/ActivityTaskManager(  547): Displayed com.svartifoss.snfell/.quickstart.WelcomeActivity: +3s474ms
