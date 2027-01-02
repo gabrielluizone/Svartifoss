@@ -2766,7 +2766,8 @@ class MainActivity : WearCompanionWatchActivity(),
         // shared backdrop: the cover that band reads is hidden behind the panel there.
         if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) return base
         val band = artistBand() ?: return base
-        return AdaptiveTextContrast.adapt(base, band, Legibility.TEXT)
+        return if (screenFace in composeFaces) AdaptiveTextContrast.adapt(base, band, Legibility.TEXT)
+        else AdaptiveTextContrast.overCover(base, band)
     }
 
     /**
@@ -3825,7 +3826,7 @@ class MainActivity : WearCompanionWatchActivity(),
         for ((zone, hint) in quadrantHintViews()) {
             val icon = faceState.value.zoneIcons.getOrNull(zone)?.takeIf { it.tinted }
             val designed = if (screenFace in composeFaces) Color.WHITE
-            else AdaptiveTextContrast.designedWhite(sampleBackdropBand(TextAreas.zone(zone)))
+            else AdaptiveTextContrast.designedIcon(sampleBackdropBand(TextAreas.zone(zone)))
             if (icon != null && (icon.ink != null || designed != Color.WHITE)) {
                 hint.setColorFilter(icon.ink.over(designed))
             } else {
@@ -6215,7 +6216,7 @@ class MainActivity : WearCompanionWatchActivity(),
         if (inAmbient) return
         val ground = textGround()
         updateFaceState { it.copy(textGround = ground) }
-        val underButtons = if (ground == null && screenFace in composeFaces) null
+        val underButtons = if (screenFace in composeFaces && screenFace !in TextAreas.WITH_ROW) null
         else sampleBackdropBand(TextAreas.MINI_BUTTONS)
         if (underButtons != miniButtonGround) {
             miniButtonGround = underButtons
@@ -7319,25 +7320,29 @@ class MainActivity : WearCompanionWatchActivity(),
      * the composed backdrop, so the shading under the line is part of the answer.
      */
     private fun artistBand(): BackdropBand? = sampleBackdropBand(
-            if (screenFace in composeFaces) TextAreas.artist(screenFace) else classicArea(binding.textArtist))
+            if (screenFace in composeFaces) TextAreas.artist(screenFace, textBlockPosition)
+            else classicArea(binding.textArtist))
 
     /** What is behind the title. */
     private fun titleBand(): BackdropBand? = sampleBackdropBand(
-            if (screenFace in composeFaces) TextAreas.title(screenFace) else classicArea(binding.textTitle))
+            if (screenFace in composeFaces) TextAreas.title(screenFace, textBlockPosition)
+            else classicArea(binding.textTitle))
 
     private fun sampleBackdropBand(area: TextArea): BackdropBand? =
             sampleBackdropBand(area.left, area.right, area.top, area.bottom)
 
     /** See [TextGround]. A plate or an outline of the user's choice is what its text reads on. */
-    private fun textGround(): TextGround? =
-            if (screenFace != TransportRow.EXPRESSIVE && screenFace != TransportRow.MATERIAL) null
-            else TextGround(
-                    title = if (titleBackdropSpec.isNone && titleOutlineSpec.isNone) titleBand() else null,
-                    artist = if (artistAdaptiveContrast && artistBackdropSpec.isNone) artistBand() else null,
-                    time = sampleBackdropBand(TextAreas.TIME),
-                    controls = sampleBackdropBand(TextAreas.CONTROLS))
+    private fun textGround(): TextGround? {
+        if (screenFace !in TextAreas.WITH_GROUND) return null
+        val row = screenFace in TextAreas.WITH_ROW
+        return TextGround(
+                title = if (titleBackdropSpec.isNone && titleOutlineSpec.isNone) titleBand() else null,
+                artist = if (artistAdaptiveContrast && artistBackdropSpec.isNone) artistBand() else null,
+                time = if (row) sampleBackdropBand(TextAreas.TIME) else null,
+                controls = if (row) sampleBackdropBand(TextAreas.CONTROLS) else null)
+    }
 
-    /** What the mini buttons of those two and of the View faces lie on, null on every other layout. */
+    /** What the mini buttons of Expressive, Material and the View faces lie on, null on the others. */
     private var miniButtonGround: BackdropBand? = null
 
     /**

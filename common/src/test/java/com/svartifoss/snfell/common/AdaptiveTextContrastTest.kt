@@ -214,6 +214,29 @@ class AdaptiveTextContrastTest {
     }
 
     @Test
+    fun `an icon goes by most of what is behind it`() {
+        // Black dots on yellow: a line of text keeps its white there, and an icon between them does not.
+        val dots = BackdropBand(.6f, .01f, .8f)
+        assertEquals(Legibility.WHITE, AdaptiveTextContrast.designedWhite(dots))
+        assertEquals(Legibility.BLACK, AdaptiveTextContrast.designedIcon(dots))
+        assertEquals(Legibility.WHITE, AdaptiveTextContrast.designedIcon(BackdropBand(.1f, .01f, .8f)))
+        assertEquals(Legibility.WHITE, AdaptiveTextContrast.designedIcon(null))
+    }
+
+    @Test
+    fun `the artist of Classic stays light as long as white reads there`() {
+        val lilac = 0xFFD9CCFF.toInt()
+        for (mean in listOf(.02f, .1f, .2f, .28f)) {
+            val ink = AdaptiveTextContrast.overCover(lilac, BackdropBand(mean, mean / 2f, mean * 1.5f))
+            assertTrue("$mean", Legibility.luminance(ink) > mean)
+            assertTrue("$mean", Legibility.ratioToLuminance(ink, mean.toDouble()) >= Legibility.GLYPH)
+        }
+        val pale = BackdropBand(.8f, .7f, .9f)
+        val ink = AdaptiveTextContrast.overCover(lilac, pale)
+        assertTrue(Legibility.isLegibleOver(ink, pale, Legibility.TEXT))
+    }
+
+    @Test
     fun `a face's white turns black where most of the band is pale and black reads on all of it`() {
         assertEquals(Legibility.BLACK,
                 AdaptiveTextContrast.designedWhite(BackdropBand(.85f, .7f, .95f)))

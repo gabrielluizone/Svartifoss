@@ -69,6 +69,18 @@ class TextGroundTest {
     }
 
     @Test
+    fun `Poster and Studio are measured where the user put the text`() {
+        for (face in listOf("poster", "studio")) {
+            assertTrue(TextAreas.artist(face).top in .5f..TextAreas.artist("halo").top)
+            assertTrue(TextAreas.title(face).bottom <= TextAreas.artist(face).top)
+            assertEquals(TextAreas.artist("halo"), TextAreas.artist(face, TextBlockPosition.BOTTOM))
+            assertEquals(TextAreas.artist("expressive"), TextAreas.artist(face, TextBlockPosition.TOP))
+        }
+        // Another layout keeps its place whatever that setting says.
+        assertEquals(TextAreas.artist("halo"), TextAreas.artist("halo", TextBlockPosition.TOP))
+    }
+
+    @Test
     fun `every zone and every line is measured on the glass`() {
         val areas = (0 until ScreenQuadrant.COUNT).map(TextAreas::zone) +
                 listOf(TextAreas.line(-.1f, .1f), TextAreas.line(.3f, .7f), TextAreas.line(.95f, 1.2f))
