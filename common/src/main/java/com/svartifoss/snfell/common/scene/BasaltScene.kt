@@ -366,7 +366,7 @@ internal object BasaltScene : Scene() {
             }
         }
         now.clock?.let {
-            pen.text(it, SceneMath.CENTER, 56f, Lettering(SceneFont(now.clockFamily, 300), 32f), now.ink(.9f))
+            pen.clock(it, SceneMath.CENTER, 56f, Lettering(SceneFont(now.clockFamily, 300), 32f), now.ink(.9f))
         }
         if (now.showTitle) {
             pen.line(now.title, SceneMath.CENTER, 183f, Lettering(SceneFont(now.titleFamily, 500), 15f),

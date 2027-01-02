@@ -207,7 +207,7 @@ internal object HerbariumScene : Scene() {
             canvas.drawPath(line, pen.stroke(now.ink(.6f), 1.4f, round = true))
         }
         now.clock?.let {
-            pen.text(it, CENTER, 98f, Lettering(SceneFont(now.clockFamily), 34f), now.ink(.85f))
+            pen.clock(it, CENTER, 98f, Lettering(SceneFont(now.clockFamily), 34f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 176f, Lettering(SceneFont(now.titleFamily), 14f), now.ink(.55f), 150f, min = 12f)

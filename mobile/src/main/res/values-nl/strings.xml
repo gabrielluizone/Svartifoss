@@ -707,7 +707,6 @@
     <string name="setting_wear_aod_intensity">Altijd-aan-helderheid</string>
     <string name="setting_wear_aod_intensity_description">Hoe helder het altijd-aan-scherm wordt weergegeven (20–100%%). Lager is dimmer en gebruikt minder batterij. Momenteel <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Transportknoppen op altijd-aan-scherm</string>
-    <string name="setting_wear_aod_show_transport_description">Toon de omlijnde vorige/afspelen/volgende-knoppen in ondersteunde visuele altijd-aan-stijlen. Ze kunnen niet worden aangetikt terwijl het scherm gedimd is, maar een tik wekt het horloge met de knop al onder je vinger.</string>
     <string name="setting_wear_aod_show_progress">Voortgangsring op altijd-aan-scherm</string>
     <string name="setting_wear_aod_show_progress_description">Toon de voortgangsring rond de afspeelknop in ambient-modus — de positie wordt daar slechts ongeveer eens per minuut vernieuwd</string>
     <string name="setting_wear_aod_show_pills">Volgende op altijd-aan-scherm</string>

@@ -163,7 +163,7 @@ internal object PenzanceScene : Scene() {
         val half = SceneMath.halfWidth(HORIZON, 30f)
         canvas.drawLine(CENTER - half, HORIZON, CENTER + half, HORIZON, pen.stroke(now.ink(.18f), .8f))
         now.clock?.let {
-            pen.text(it, CENTER, 102f, Lettering(SceneFont(now.clockFamily), 28f), now.ink(.85f))
+            pen.clock(it, CENTER, 102f, Lettering(SceneFont(now.clockFamily), 28f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 160f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 140f, min = 12f)

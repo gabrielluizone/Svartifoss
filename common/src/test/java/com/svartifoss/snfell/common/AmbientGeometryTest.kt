@@ -106,4 +106,30 @@ class AmbientGeometryTest {
         // A band outside the ring has no room at all, rather than a negative one.
         assertEquals(0f, AmbientGeometry.widthInsideRing(0f, .1f), 0f)
     }
+
+    /** Two lines of 37 dp under the clock and over Material's ring, on the smallest watch there is. */
+    @Test
+    fun materialWritesBetweenTheClockAndItsRing() {
+        for (screen in listOf(192f, 213f, 227f, 240f)) {
+            val top = AmbientGeometry.topTextDp(screen, aboveRing = true)
+            val ring = screen * (1f - AmbientGeometry.MATERIAL_RING_FRACTION) / 2f
+            assertTrue("$screen dp: $top", top + 37f <= ring)
+            assertTrue("$screen dp: $top", top >= 23f)
+            assertEquals(screen * .2f, AmbientGeometry.topTextDp(screen, aboveRing = false), .01f)
+        }
+    }
+
+    @Test
+    fun aTitleOfTwoLinesEndsAboveThePill() {
+        for (screen in listOf(192f, 213f, 227f, 240f)) for (height in listOf(36f, 60f)) {
+            val end = (screen + height) / 2f - AmbientGeometry.centredLiftDp(screen, height, pillShown = true)
+            val pill = screen * (1f - AmbientGeometry.PILL_BOTTOM_FRACTION) - AmbientGeometry.pillHeightDp(screen)
+            assertTrue("$screen dp, $height tall", end <= pill - 4.9f)
+        }
+        assertEquals("with nothing below it stays in the middle",
+                0f, AmbientGeometry.centredLiftDp(192f, 60f, pillShown = false), 0f)
+        assertEquals("one line never reached it",
+                0f, AmbientGeometry.centredLiftDp(192f, 36f, pillShown = true), 0f)
+        assertTrue(AmbientGeometry.centredLiftDp(192f, 60f, pillShown = false, rowTop = .64f) > 0f)
+    }
 }

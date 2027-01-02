@@ -296,7 +296,8 @@ private fun BoxWithConstraintsScope.RibbonMetadata(state: NowPlayingFaceState, s
 private fun RibbonAmbient(state: NowPlayingFaceState) {
     val tint = Color(state.ambientTint)
     val intensity = state.ambientIntensity.coerceIn(.2f, 1f)
-    BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)
+            .ambientRoom(state, "ribbon")) {
         val screen = maxWidth
         Canvas(Modifier.fillMaxSize()) {
             val width = size.width * FaceGeometry.Ribbon.COLUMN_WIDTH_FRACTION
@@ -361,15 +362,15 @@ private fun RibbonAmbient(state: NowPlayingFaceState) {
                         fontFamily = state.titleFont,
                         fontWeight = FontWeight.SemiBold,
                         fontSize = 15.sp,
-                        maxLines = 2,
+                        maxLines = 1,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Center,
                         modifier = Modifier
                                 .align(Alignment.TopCenter)
                                 .padding(
                                         top = screen * (FaceGeometry.Ribbon.TITLE_BASELINE_FRACTION - .10f),
-                                        start = screen * .16f,
-                                        end = screen * .16f)
+                                        start = screen * FaceGeometry.Ribbon.AMBIENT_TITLE_INSET_FRACTION,
+                                        end = screen * FaceGeometry.Ribbon.AMBIENT_TITLE_INSET_FRACTION)
                                 .fillMaxWidth())
             }
         }

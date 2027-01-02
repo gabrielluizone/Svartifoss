@@ -801,7 +801,6 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="setting_wear_aod_intensity">Độ sáng luôn bật</string>
     <string name="setting_wear_aod_intensity_description">Độ sáng kết xuất của màn hình luôn bật (20–100%%). Thấp hơn sẽ tối hơn và dùng ít pin hơn. Hiện tại <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Nút phát trên màn hình luôn bật</string>
-    <string name="setting_wear_aod_show_transport_description">Hiển thị các nút viền trước/phát/tiếp theo trong các kiểu luôn bật trực quan được hỗ trợ. Không thể chạm khi màn hình đang mờ, nhưng một lần chạm sẽ đánh thức đồng hồ với nút đã ở ngay dưới ngón tay.</string>
     <string name="setting_wear_aod_show_progress">Vòng tiến trình trên màn hình luôn bật</string>
     <string name="setting_wear_aod_show_progress_description">Hiển thị vòng tiến trình quanh nút phát trong chế độ môi trường — vị trí chỉ cập nhật khoảng một lần mỗi phút tại đó</string>
     <string name="setting_wear_aod_show_pills">Tiếp theo trên màn hình luôn bật</string>

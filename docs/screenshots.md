@@ -25,6 +25,11 @@ git fetch --depth 1 origin screenshots && git checkout FETCH_HEAD -- <branch>/em
 A new screen goes in the matching test's list (`MobileDeviceScreenshotTest`,
 `WatchDeviceScreenshotTest`). The watch emulator has no phone, so it shows the no-phone states.
 
+`AodDeviceScreenshotTest` takes the always-on screen of the real player. Its second test lets the
+system dim the watch, taps play and writes down what happened (`aod_touch.txt`). On the Wear OS 4
+emulator that tap does nothing, as on such a watch. To see it on Wear OS 6, give the workflow's matrix
+one more entry for a run: `api: 36`, `target: android-wear-signed`, the rest as for `watch`.
+
 ## The personal test copy
 
 `./gradlew :mobile:assembleGithubCloneTest -PtestClone` (`gradle/test-clone.gradle`) builds a copy

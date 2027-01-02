@@ -50,8 +50,12 @@ class AodDeviceScreenshotTest {
                 "material" to look("material"),
                 "chat" to look("chat"),
                 "basalt" to look("basalt"),
-                "other_layout" to look("expressive", "wear_aod_style" to "cassette"),
-                "other_chat" to look("expressive", "wear_aod_style" to "chat"))
+                "other_chat" to look("expressive", "wear_aod_style" to "chat")) +
+                // Always-on screens that were drawn with nothing below them.
+                listOf("cassette", "lunar", "side_a", "carousel", "split", "artist", "ribbon", "frame",
+                        "chrono", "minute_ring").associate {
+                    "other_$it" to look("expressive", "wear_aod_style" to it)
+                }
         looks.forEach { (name, settings) ->
             settings.write()
             player { activity ->

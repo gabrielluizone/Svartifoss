@@ -154,7 +154,7 @@ internal object StackScene : Scene() {
                     pen.stroke(now.ink(.7f), 1.6f, round = true))
         }
         now.clock?.let {
-            pen.text(it, CENTER, CONE_Y + 12f, Lettering(SceneFont(now.clockFamily), 32f), now.ink(.85f))
+            pen.clock(it, CENTER, CONE_Y + 12f, Lettering(SceneFont(now.clockFamily), 32f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 186f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.5f), 150f, min = 12f)

@@ -230,7 +230,7 @@ internal object CassetteScene : Scene() {
             canvas.drawCircle(x, 92f, HUB - 4f, pen.stroke(now.ink(.55f), 1.1f))
         }
         now.clock?.let {
-            pen.text(it, CENTER, 178f, Lettering(SceneFont(now.clockFamily, 500), 32f), now.ink(.88f))
+            pen.clock(it, CENTER, 178f, Lettering(SceneFont(now.clockFamily, 500), 32f), now.ink(.88f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 199f, Lettering(SceneFont(now.titleFamily, 500), 17f), now.ink(.62f), 130f,

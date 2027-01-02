@@ -324,16 +324,16 @@ private fun BoxScope.ArtistTextBlock(state: NowPlayingFaceState, screen: Dp) {
  *
  * It drops the photograph rather than dimming it, the same call every other ambient variant here
  * makes about the cover - a full-screen image is the worst thing to leave lit for hours on an AMOLED
- * panel, and the name is what this face is for. It reads `ambientShowTrackInfo` rather than the
- * awake `showTitle`/`showArtist`: AOD has its own element switches, and a face consulting the awake
- * ones makes the AOD controls silently do nothing on that one style - the failure
+ * panel, and the name is what this face is for. `ambientShowTrackInfo` is asked before the theme's own
+ * `showTitle`/`showArtist`, or the always-on switch would do nothing on this one style - the failure
  * `AmbientFaceContractTest` sweeps for.
  */
 @Composable
 private fun ArtistAmbient(state: NowPlayingFaceState) {
     val geo = FaceGeometry.Artist.Ambient
     val tint = Color(state.ambientTint).copy(alpha = state.ambientIntensity.coerceIn(.2f, 1f))
-    BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)) {
+    BoxWithConstraints(Modifier.fillMaxSize().background(Color.Black)
+            .ambientRoom(state, "artist")) {
         if (!state.ambientShowTrackInfo) return@BoxWithConstraints
         val screen = maxWidth
         // The same chord measurement the awake block makes, and needed just as much: this variant
@@ -360,25 +360,29 @@ private fun ArtistAmbient(state: NowPlayingFaceState) {
                         ),
                 horizontalAlignment = state.blockAlignment(Alignment.Start)
         ) {
-            Text(
-                    text = artistOrStatus(state),
-                    color = tint.copy(alpha = tint.alpha * geo.NAME_ALPHA),
-                    fontFamily = state.artistFont,
-                    fontSize = geo.NAME_SP.sp,
-                    fontWeight = FontWeight.Bold,
-                    textAlign = state.blockTextAlign(TextAlign.Start),
-                    maxLines = 2,
-                    overflow = TextOverflow.Ellipsis
-            )
-            Text(
-                    text = state.title,
-                    color = tint.copy(alpha = tint.alpha * geo.TRACK_ALPHA),
-                    fontFamily = state.titleFont,
-                    fontSize = geo.TRACK_SP.sp,
-                    textAlign = state.blockTextAlign(TextAlign.Start),
-                    maxLines = 1,
-                    overflow = TextOverflow.Ellipsis
-            )
+            if (state.showArtist) {
+                Text(
+                        text = artistOrStatus(state),
+                        color = tint.copy(alpha = tint.alpha * geo.NAME_ALPHA),
+                        fontFamily = state.artistFont,
+                        fontSize = geo.NAME_SP.sp,
+                        fontWeight = FontWeight.Bold,
+                        textAlign = state.blockTextAlign(TextAlign.Start),
+                        maxLines = 2,
+                        overflow = TextOverflow.Ellipsis
+                )
+            }
+            if (state.showTitle) {
+                Text(
+                        text = state.title,
+                        color = tint.copy(alpha = tint.alpha * geo.TRACK_ALPHA),
+                        fontFamily = state.titleFont,
+                        fontSize = geo.TRACK_SP.sp,
+                        textAlign = state.blockTextAlign(TextAlign.Start),
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis
+                )
+            }
         }
     }
 }
