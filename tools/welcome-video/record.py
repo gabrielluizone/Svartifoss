@@ -38,8 +38,19 @@ def icon():
         sh(f"input swipe {w//2} {int(h*.75)} {w//2} {int(h*.35)} 400"); time.sleep(1.5)
     return None
 
-def record(name, seconds, during, tap_icon=True):
+PREFS = """<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map><string name="app_theme">dark</string><string name="custom_accent_color">#E8799A</string></map>
+"""
+
+def own_look():
+    """The dark theme and an accent of one's own, as somebody who chose them in Settings has them."""
+    pathlib.Path("/tmp/prefs.xml").write_text(PREFS)
+    subprocess.run(["adb", "push", "/tmp/prefs.xml", "/data/local/tmp/prefs.xml"]); sh("chmod 644 /data/local/tmp/prefs.xml")
+    print(sh(f"run-as {PKG} sh -c 'mkdir -p shared_prefs; cat /data/local/tmp/prefs.xml > shared_prefs/{PKG}_preferences.xml; ls -l shared_prefs' 2>&1"))
+
+def record(name, seconds, during, tap_icon=True, own=False):
     sh(f"am force-stop {PKG}"); sh(f"pm clear {PKG}"); time.sleep(1)
+    if own: own_look()
     at = icon() if tap_icon else None
     print(name, "icon", at)
     if at is None:
@@ -91,13 +102,16 @@ def landscape():
     record("landscape", 64, nothing, tap_icon=False)
     sh("wm size 540x1200"); time.sleep(4)
 @case
+def own_slow():
+    scales(20); record("own_slow", 64, nothing, tap_icon=False, own=True)
+@case
 def preview():
+    subprocess.run(["adb", "root"]); time.sleep(6); subprocess.run(["adb", "wait-for-device"])
     def go():
-        time.sleep(20)
-        subprocess.run(["adb", "root"]); time.sleep(4)
-        scales(20)
-        sh(f"am start -n {PKG}/.quickstart.WelcomeActivity --ez welcome_preview true")
-    scales(1); record("preview", 90, go)
+        time.sleep(22)
+        scales(20); time.sleep(1)
+        print(sh(f"am start -n {PKG}/.quickstart.WelcomeActivity --ez welcome_preview true 2>&1"))
+    scales(1); record("preview", 100, go, tap_icon=False, own=True)
 @case
 def tablet():
     sh("wm size 800x1280"); sh("wm density 160"); time.sleep(4); scales(20)

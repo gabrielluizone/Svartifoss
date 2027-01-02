@@ -42,22 +42,26 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - api: 29
-            target: google_apis
-            part: a
-            cases: light_slow dark_slow
           - api: 34
             target: google_apis
             part: a
-            cases: light_slow dark_slow
-          - api: 29
-            target: google_apis
-            part: d
-            cases: landscape no_animations turn preview
+            cases: dark_slow light_slow
           - api: 34
             target: google_apis
-            part: d
-            cases: landscape no_animations turn preview
+            part: e
+            cases: own_slow preview
+          - api: 29
+            target: google_apis
+            part: e
+            cases: own_slow preview
+          - api: 31
+            target: google_apis
+            part: a
+            cases: dark_slow
+          - api: 33
+            target: google_apis
+            part: a
+            cases: dark_slow light_slow
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4

@@ -117,7 +117,7 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         super.onCreate(savedInstanceState)
         animate = animationsEnabled(this)
         val introduces = animate && savedInstanceState == null
-        window.setBackgroundDrawable(ColorDrawable(if (introduces) PhoneTheme.background(this) else Color.BLACK))
+        window.setBackgroundDrawable(ColorDrawable(if (introduces) openingBackground() else Color.BLACK))
         setContentView(R.layout.activity_welcome)
 
         root = findViewById(R.id.welcome_root)
@@ -325,7 +325,7 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
      *  of the screen with it. Nothing waits for it: a touch goes to its end. */
     private fun introduce() {
         val host = root as FrameLayout
-        val view = WelcomeIntroView(this, PhoneTheme.background(this), SvtfsAccent.resolve(this))
+        val view = WelcomeIntroView(this, openingBackground(), SvtfsAccent.resolve(this))
         // Over the photo and its shade, and under the words and the logo's own place.
         host.addView(view, host.indexOfChild(findViewById(R.id.welcome_scroll)))
         brand.alpha = 1f
@@ -342,6 +342,13 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         })
         intro?.start(afterSplash = !intent.getBooleanExtra(EXTRA_PREVIEW, false))
     }
+
+    /** From Android 12 on the system draws the first strokes, in front of a colour of its own. The same
+     *  one behind it keeps the screen still while the system hands them over. */
+    private fun openingBackground(): Int =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !intent.getBooleanExtra(EXTRA_PREVIEW, false)) {
+                getColor(R.color.launch_background)
+            } else PhoneTheme.background(this)
 
     private fun place(frame: WelcomeIntroFrame) {
         val density = resources.displayMetrics.density
