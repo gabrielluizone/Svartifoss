@@ -277,6 +277,15 @@ class MainActivity : WearCompanionPhoneActivity(),
         }
     }
 
+    private var accentRefreshPending = false
+    private val refreshAccent = Runnable {
+        accentRefreshPending = false
+        // The same cover may resolve differently after an appearance change.
+        lastPaletteArt = null
+        lastPaletteDescription = null
+        updateMiniPlayerMetadata(miniPlayerController?.metadata)
+    }
+
     private val preferenceChangeListener = android.content.SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == PhoneTypeface.KEY) {
             // Let the picker dismiss before the activity restores its settings page.
@@ -288,11 +297,11 @@ class MainActivity : WearCompanionPhoneActivity(),
                                 .getBoolean(SvtfsAccent.FOLLOWS_WATCH_PREF, false))
         if (key == "dynamic_accent_color" || key == "desaturated_color" || key == "custom_accent_color" ||
                 followsWatch) {
-            // Same artwork, a different rule for turning it into a colour: forget the last
-            // extraction so it runs again instead of being recognised as already done.
-            lastPaletteArt = null
-            lastPaletteDescription = null
-            updateMiniPlayerMetadata(miniPlayerController?.metadata)
+            // Applying one theme changes several accent keys together.
+            if (!accentRefreshPending) {
+                accentRefreshPending = true
+                binding.root.post(refreshAccent)
+            }
         }
         if (key == MiscPreferences.MINI_PLAYER_ENABLED.key) {
             refreshMiniPlayerVisibility()
@@ -696,6 +705,7 @@ class MainActivity : WearCompanionPhoneActivity(),
 
     override fun onDestroy() {
         progressHandler.removeCallbacksAndMessages(null)
+        if (::binding.isInitialized) binding.root.removeCallbacks(refreshAccent)
         // Neither window outlives the activity: left open over a rotation they leaked.
         mediaDetailsDialog?.dismiss()
         mediaDetailsDialog = null
@@ -1416,10 +1426,8 @@ class MainActivity : WearCompanionPhoneActivity(),
         applyAccentColorToViewTree(view, color)
 
         if (fragment is androidx.preference.PreferenceFragmentCompat) {
+            // The traversal above already visited every attached row.
             val recyclerView = fragment.listView ?: return
-            for (i in 0 until recyclerView.childCount) {
-                applyAccentColorToViewTree(recyclerView.getChildAt(i), color)
-            }
             trackAccentOnPreferenceList(recyclerView)
         }
     }
@@ -1482,7 +1490,22 @@ class MainActivity : WearCompanionPhoneActivity(),
     private fun accentTextColor(accent: Int): Int = SvtfsAccent.contrastSafe(
             accent, PhoneTheme.background(this), minimumContrast = 4.5)
 
-    private fun applyAccentColorToViewTree(view: View, color: Int) {
+    /** Resolve resource history and text contrast once for the entire view tree. */
+    private inner class TreeAccent(val color: Int, val staticAccent: Set<Int>) {
+        val previousAccent = lastAppliedAccentColor
+        val csl = android.content.res.ColorStateList.valueOf(color)
+        val readableAccent = accentTextColor(color)
+        val readableCsl = android.content.res.ColorStateList.valueOf(readableAccent)
+        val switchAccent by lazy(LazyThreadSafetyMode.NONE) {
+            SvtfsAccent.contrastSafe(this@MainActivity, color)
+        }
+    }
+
+    private fun applyAccentColorToViewTree(view: View, color: Int) =
+            applyAccentToSubtree(view, TreeAccent(color, AccentResources.staticAccentValues(this)))
+
+    private fun applyAccentToSubtree(view: View, palette: TreeAccent) {
+        val color = palette.color
         // Complex controls with stateful foreground/background pairs must recolor themselves as a
         // unit. Traversing their children would flatten those state lists to one accent color and
         // can produce accent text on an accent fill (the compact Watch Text editor is one such
@@ -1492,7 +1515,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         if (view is TabLayout) {
             view.setSelectedTabIndicatorColor(color)
             val inactive = ContextCompat.getColor(this, R.color.svtfs_text_secondary)
-            val selected = accentTextColor(color)
+            val selected = palette.readableAccent
             val currentColors = view.tabTextColors
             val currentSelected = currentColors?.getColorForState(
                 intArrayOf(android.R.attr.state_selected),
@@ -1511,15 +1534,13 @@ class MainActivity : WearCompanionPhoneActivity(),
             return
         }
 
-        // Every colour svtfs_accent has had here: the app's green, and each accent AccentResources
-        // has since put in its place, any of which a view may have been inflated with.
-        val staticAccent = AccentResources.staticAccentValues(this)
-        val previousAccent = lastAppliedAccentColor
-        val csl = android.content.res.ColorStateList.valueOf(color)
-        val readableAccent = accentTextColor(color)
-        val readableCsl = android.content.res.ColorStateList.valueOf(readableAccent)
+        val staticAccent = palette.staticAccent
+        val previousAccent = palette.previousAccent
+        val csl = palette.csl
+        val readableAccent = palette.readableAccent
+        val readableCsl = palette.readableCsl
         if (view is SwitchCompat) {
-            SvtfsAccent.applyToSwitch(view, SvtfsAccent.contrastSafe(this, color))
+            SvtfsAccent.applyToSwitch(view, palette.switchAccent)
             view.jumpDrawablesToCurrentState()
         } else if (view is android.widget.CompoundButton) {
             view.buttonTintList = csl
@@ -1625,7 +1646,7 @@ class MainActivity : WearCompanionPhoneActivity(),
 
         if (view is android.view.ViewGroup) {
             for (i in 0 until view.childCount) {
-                applyAccentColorToViewTree(view.getChildAt(i), color)
+                applyAccentToSubtree(view.getChildAt(i), palette)
             }
         }
     }

@@ -194,17 +194,35 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
 
         devModeEnabled = preferenceManager.sharedPreferences?.getBoolean(PREF_DEV_MODE, false) == true
 
-        initAppearanceSection()
-        initYouTubeApiKey()
+        // Migrations must still run regardless of which settings tab opens first.
         migrateRotarySeekSetting()
-        initNavigationLinks()
-        initAppsSection()
-        initAutomationSection()
-        initBackupSection()
-        initCommunityThemesSection()
-        initAboutSection()
-        initDevSection()
+        migrateStreamingOpenMode()
+        migrateOldAutoStartSetting()
+        prepareSection()
         applySectionVisibility()
+    }
+
+    private val preparedSections = mutableSetOf<String>()
+
+    private fun prepareSection() {
+        if (!preparedSections.add(section)) return
+        when (section) {
+            SECTION_WATCH -> initNavigationLinks()
+            SECTION_APPS -> {
+                initYouTubeApiKey()
+                initAppsSection()
+            }
+            SECTION_AUTOMATION -> initAutomationSection()
+            SECTION_DATA -> {
+                initBackupSection()
+                initAboutSection()
+                initDevSection()
+            }
+            else -> {
+                initAppearanceSection()
+                initCommunityThemesSection()
+            }
+        }
     }
 
     /** Keeps the API credential usable without displaying the credential itself in the list. */
@@ -244,7 +262,9 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
 
     fun showSection(newSection: String) {
         section = newSection
+        prepareSection()
         applySectionVisibility()
+        if (isResumed) refreshSection()
         updateNoWatchBanner()
         listView?.scrollToPosition(0)
     }
@@ -307,6 +327,12 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     }
 
     private fun initAppearanceSection() {
+        findPreference<Preference>("update_check_now")?.onPreferenceClickListener =
+            Preference.OnPreferenceClickListener {
+                UpdateGateway.openUpdateScreen(requireContext())
+                true
+            }
+
         if (section == SECTION_GENERAL) {
             findPreference<DescribedListPreference>(PhoneTypeface.KEY)?.let(PhoneTypeface::configure)
         }
@@ -482,7 +508,10 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     }
 
     private fun initAppsSection() {
-        migrateStreamingOpenMode()
+        findPreference<Preference>("music_apps_check")?.setOnPreferenceClickListener {
+            startActivity(Intent(requireContext(), MusicAppsCheckActivity::class.java))
+            true
+        }
 
         findPreference<Preference>("playlist_shortcuts")?.onPreferenceClickListener =
             Preference.OnPreferenceClickListener {
@@ -507,13 +536,11 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                 }
                 true
             }
-        refreshQueueArtworkSummary()
 
         findPreference<Preference>("watch_audio_output")?.let { row ->
             row.isVisible = WatchAudioAccess.offered(requireContext())
             row.setOnPreferenceClickListener { changeWatchAudioOutput(); true }
         }
-        refreshWatchAudioOutput()
 
         findPreference<Preference>("notification_access")?.onPreferenceClickListener =
             Preference.OnPreferenceClickListener {
@@ -568,8 +595,6 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                 }
                 true
             }
-
-        refreshAppsSection()
     }
 
     /** Converts the former boolean into the richer three-way routing preference once. */
@@ -591,47 +616,55 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                 .apply()
     }
 
+    private var appsSummaryJob: Job? = null
+
     /** Summaries are live because the user may install an app or grant notification access while
      * this fragment is in the background. Package visibility is covered by manifest queries for
      * every service listed in [StreamingService]. */
     private fun refreshAppsSection() {
-        if (preferenceScreen == null || !isAdded) return
+        if (preferenceScreen == null || !isAdded || view == null || section != SECTION_APPS) return
 
         // The grant can also be changed from Android's own app settings, so re-read it on every
         // return to this screen rather than only after our own request completes.
         refreshQueueArtworkSummary()
 
-        val supportedServices = StreamingService.values().filter { it.packageName != null }
-        val installedServices = supportedServices.filter { service ->
-            val packageName = service.packageName ?: return@filter false
-            try {
-                requireContext().packageManager.getPackageInfo(packageName, 0)
-                true
-            } catch (_: PackageManager.NameNotFoundException) {
-                false
-            } catch (_: SecurityException) {
-                false
-            }
-        }
-        findPreference<Preference>("apps_integrations_info")?.summary =
-                if (installedServices.isEmpty()) {
-                    getString(R.string.setting_apps_integrations_none)
-                } else {
-                    getString(
-                            R.string.setting_apps_integrations_installed,
-                            installedServices.size,
-                            supportedServices.size,
-                            installedServices.joinToString(", ") { streamingServiceName(it) }
-                    )
+        val app = requireContext().applicationContext
+        appsSummaryJob?.cancel()
+        appsSummaryJob = viewLifecycleOwner.lifecycleScope.launch {
+            val supportedServices = StreamingService.values().filter { it.packageName != null }
+            val (installedServices, shortcutCount) = withContext(Dispatchers.IO) {
+                val installedServices = supportedServices.filter { service ->
+                    val packageName = service.packageName ?: return@filter false
+                    try {
+                        app.packageManager.getPackageInfo(packageName, 0)
+                        true
+                    } catch (_: PackageManager.NameNotFoundException) {
+                        false
+                    } catch (_: SecurityException) {
+                        false
+                    }
                 }
+                installedServices to PlaylistShortcutStorage.load(app).size
+            }
+            findPreference<Preference>("apps_integrations_info")?.summary =
+                    if (installedServices.isEmpty()) {
+                        getString(R.string.setting_apps_integrations_none)
+                    } else {
+                        getString(
+                                R.string.setting_apps_integrations_installed,
+                                installedServices.size,
+                                supportedServices.size,
+                                installedServices.joinToString(", ") { streamingServiceName(it) }
+                        )
+                    }
 
-        val shortcutCount = PlaylistShortcutStorage.load(requireContext()).size
-        findPreference<Preference>("playlist_shortcuts")?.summary =
-                resources.getQuantityString(
-                        R.plurals.setting_playlist_shortcuts_count,
-                        shortcutCount,
-                        shortcutCount
-                )
+            findPreference<Preference>("playlist_shortcuts")?.summary =
+                    resources.getQuantityString(
+                            R.plurals.setting_playlist_shortcuts_count,
+                            shortcutCount,
+                            shortcutCount
+                    )
+        }
 
         val selectedRouteCount = StreamingService.values().count { service ->
             service.packageName != null && StreamingShortcutRoutes.selectedPackage(
@@ -704,14 +737,16 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     }
 
     /** Remote URIs are cached in the watch's action and shortcut-list DataItems. */
-    private fun retransmitShortcutDestinations() {
+    private fun retransmitShortcutDestinations(): Boolean {
         try {
             actionConfig.getActionList().retransmit()
             actionConfig.getPlayingConfig().retransmit()
             actionConfig.getStoppedConfig().retransmit()
             PlaylistShortcutStorage.syncToWatch(requireContext())
+            return true
         } catch (e: RuntimeException) {
             Timber.w(e, "Could not update shortcut destinations on watch")
+            return false
         }
     }
 
@@ -734,8 +769,6 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     )
 
     private fun initAutomationSection() {
-        migrateOldAutoStartSetting()
-
         // AndroidX shows a dialog message in place of the single-choice list. Keep the
         // explanation beside the chosen value so all options remain reachable.
         fun describeList(key: String, description: Int) {
@@ -807,14 +840,13 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
             }
     }
 
-    /** Community identity is phone-local and never a watch setting, so it belongs in Data & support. */
+    /** The General tab links to the phone-local community identity. */
     private fun initCommunityThemesSection() {
         findPreference<Preference>("community_theme_account")?.onPreferenceClickListener =
             Preference.OnPreferenceClickListener {
                 startActivity(Intent(requireContext(), CommunityThemeAccountActivity::class.java))
                 true
             }
-        refreshCommunityThemeAccountSummary()
     }
 
     /** Reflects the Firebase session when returning from the Community account screen. */
@@ -858,22 +890,11 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     }
 
     private fun initAboutSection() {
-        findPreference<Preference>("update_check_now")?.onPreferenceClickListener =
-            Preference.OnPreferenceClickListener {
-                UpdateGateway.openUpdateScreen(requireContext())
-                true
-            }
-
         findPreference<Preference>("privacy_policy")?.onPreferenceClickListener =
             Preference.OnPreferenceClickListener {
                 startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(PRIVACY_POLICY_URL)))
                 true
             }
-
-        findPreference<Preference>("music_apps_check")?.setOnPreferenceClickListener {
-            startActivity(Intent(requireContext(), MusicAppsCheckActivity::class.java))
-            true
-        }
 
         findPreference<Preference>("setup_check")?.setOnPreferenceClickListener {
             startActivity(Intent(requireContext(), SetupCheckActivity::class.java))
@@ -1232,13 +1253,23 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
 
     override fun onResume() {
         super.onResume()
-        refreshAppsSection()
-        refreshWatchAudioOutput()
-        refreshCommunityThemeAccountSummary()
+        refreshSection()
+    }
+
+    private fun refreshSection() {
+        appsSummaryJob?.cancel()
+        when (section) {
+            SECTION_APPS -> {
+                refreshAppsSection()
+                refreshWatchAudioOutput()
+            }
+            SECTION_GENERAL -> refreshCommunityThemeAccountSummary()
+        }
     }
 
     override fun onStop() {
         pendingNoWatchBannerJob?.cancel()
+        appsSummaryJob?.cancel()
         super.onStop()
     }
 }

@@ -249,95 +249,59 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     private var homeThemesEditor: HomeThemesPreference? = null
     private var homePagesEditor: HomePagesPreference? = null
 
-    /** Re-reads scoped values after a face change and refreshes archived lists when their
-     *  developer switch changes, even if this fragment remained alive beside Settings. */
+    // SharedPreferences emits one callback per key, even for a single theme transaction.
+    // Wait until that transaction has finished before reading controls or rebuilding editors.
+    private val pendingKeys = PendingAppearanceChanges()
+    private val applyPendingChanges = Runnable {
+        val keys = pendingKeys.take()
+        if (isResumed && keys.isNotEmpty()) refreshAfterChanges(keys)
+    }
     private val faceChangeListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
-        val baseKey = key?.substringBefore(FaceScopedPreferences.SCOPE_SEPARATOR)
-        when (baseKey) {
-            MiscPreferences.WEAR_SCREEN_FACE.key,
-            MiscPreferences.WEAR_ACTIVE_CUSTOM_THEME_ID.key,
-            MiscPreferences.WEAR_CUSTOM_THEME_SCHEMA.key,
-            MiscPreferences.WEAR_CUSTOM_THEME_COMPLETE.key -> {
-                migrateLegacyColorSettings()
-                rebindScopedValues()
-                refreshColorTargetSummaries()
-                refreshConditionalPreferences()
-                refreshTypographyEditor()
-                refreshColorEditor()
-                refreshPanelEditor()
-                refreshPlayerEditor()
-                refreshBackgroundEditor()
-                // The ambient style resolves through the awake face when it is set to "follow",
-                // and the mini-button arrangement rows depend on whether the face hosts the row.
-                refreshAodEditor()
-                refreshMiniButtonEditor()
-                // The scope line, switch availability and all seven summaries follow the theme.
-                if (section == SECTION_HOME) refreshHomeValues()
-                return@OnSharedPreferenceChangeListener
-            }
-            "dev_show_archived" -> {
-                applyArchivedOptionFilters()
-                refreshTypographyEditor()
-                // The overlay backdrop list hides an archived value, so its label can change here.
-                refreshPanelEditor()
-                // The face picker hides archived faces the same way.
-                refreshPlayerEditor()
-                // Every layer's style label comes from a picker that filters archived values.
-                refreshBackgroundEditor()
-                // The mini-button background and shape lists each hide an archived value.
-                refreshMiniButtonEditor()
-            }
-            in TypographyEditorModel.keys,
-            MiscPreferences.WEAR_SHOW_SOURCE_ICON.key -> {
-                rebindScopedValues()
-                refreshTypographyEditor()
-                // The title/artist visibility switches live on Text but disable colour rows here.
-                refreshColorEditor()
-            }
-            in ColorEditorModel.keys -> {
-                rebindScopedValues()
-                refreshColorEditor()
-                if (baseKey == MiscPreferences.WEAR_PROGRESS_COLOR_MODE.key ||
-                        baseKey == MiscPreferences.WEAR_PROGRESS_CUSTOM_COLOR.key) refreshPlayerEditor()
-            }
-            in PanelEditorModel.keys -> {
-                rebindScopedValues()
-                refreshPanelEditor()
-            }
-            in PlayerEditorModel.keys -> {
-                rebindScopedValues()
-                refreshPlayerEditor()
-            }
-            // The stack has no Preference of its own, so nothing else would repaint the list -
-            // and the artwork rows it sits over are edited from that same surface.
-            MiscPreferences.WEAR_BACKGROUND_LAYERS.key,
-            in BackgroundEditorModel.keys -> {
-                rebindScopedValues()
-                refreshBackgroundEditor()
-            }
-            in AodEditorModel.keys -> {
-                rebindScopedValues()
-                refreshAodEditor()
-            }
-            in MiniButtonEditorModel.keys -> {
-                rebindScopedValues()
-                refreshMiniButtonEditor()
-            }
-            else -> if (SvtfsAccent.affectsResolvedColor(baseKey)) {
-                refreshTypographyEditor()
-                refreshColorEditor()
-                refreshPanelEditor()
-                refreshPlayerEditor()
-                refreshBackgroundEditor()
-                refreshAodEditor()
-                refreshMiniButtonEditor()
-                refreshHomeEditor()
-            }
+        if (key != null && isResumed) {
+            val base = key.substringBefore(FaceScopedPreferences.SCOPE_SEPARATOR)
+            if (pendingKeys.add(base)) view?.postOnAnimation(applyPendingChanges)
         }
-        // Read picker labels only after the page has rebound its scoped values.
-        if (section == SECTION_HOME && (baseKey in WatchHomeModel.keys ||
-                        baseKey in WatchHomeModel.areaKeys || baseKey == "dev_show_archived")) {
-            refreshHomeValues()
+    }
+
+    private fun refreshAfterChanges(keys: Set<String>) {
+        val scopeChanged = MiscPreferences.WEAR_SCREEN_FACE.key in keys ||
+                MiscPreferences.WEAR_ACTIVE_CUSTOM_THEME_ID.key in keys ||
+                MiscPreferences.WEAR_CUSTOM_THEME_SCHEMA.key in keys ||
+                MiscPreferences.WEAR_CUSTOM_THEME_COMPLETE.key in keys
+        val archived = "dev_show_archived" in keys
+        val accent = keys.any { baseKey -> SvtfsAccent.affectsResolvedColor(baseKey) }
+        if (scopeChanged) {
+            migrateLegacyColorSettings()
+            rebindScopedValues()
+            refreshColorTargetSummaries()
+            refreshConditionalPreferences()
+        } else {
+            if (keys.any { it in scopedControls }) rebindScopedValues(keys)
+            if (archived) applyArchivedOptionFilters()
+        }
+        // Off-screen pages refresh from storage when they resume.
+        val all = scopeChanged || accent || archived
+        when (section) {
+            SECTION_TYPOGRAPHY -> if (all || keys.any { it in TypographyEditorModel.keys ||
+                    it == MiscPreferences.WEAR_SHOW_SOURCE_ICON.key }) refreshTypographyEditor()
+            SECTION_COLORS -> if (all || keys.any { it in ColorEditorModel.keys ||
+                    it in TypographyEditorModel.keys ||
+                    it == MiscPreferences.WEAR_SHOW_SOURCE_ICON.key }) refreshColorEditor()
+            SECTION_PANELS -> if (all || keys.any { it in PanelEditorModel.keys }) refreshPanelEditor()
+            SECTION_STYLE -> if (all || keys.any { it in PlayerEditorModel.keys ||
+                    it == MiscPreferences.WEAR_PROGRESS_COLOR_MODE.key ||
+                    it == MiscPreferences.WEAR_PROGRESS_CUSTOM_COLOR.key }) refreshPlayerEditor()
+            SECTION_BACKGROUND -> if (all || keys.any { it in BackgroundEditorModel.keys ||
+                    it == MiscPreferences.WEAR_BACKGROUND_LAYERS.key }) refreshBackgroundEditor()
+            SECTION_AOD -> if (all || keys.any { it in AodEditorModel.keys }) refreshAodEditor()
+            SECTION_MINI_BUTTONS -> if (all || keys.any { it in MiniButtonEditorModel.keys }) {
+                refreshMiniButtonEditor()
+            }
+            SECTION_HOME -> if (accent) {
+                refreshHomeEditor()
+            } else if (all || keys.any { it in WatchHomeModel.keys || it in WatchHomeModel.areaKeys }) {
+                refreshHomeValues()
+            }
         }
     }
 
@@ -426,7 +390,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         store = FaceScopedPreferenceDataStore(rawPrefs)
         migrateLegacyColorSettings()
         preferenceManager.preferenceDataStore = store
-        addPreferencesFromResource(R.xml.watch_face_settings)
+        store.withReadScope { addPreferencesFromResource(R.xml.watch_face_settings) }
         wirePreferences()
     }
 
@@ -3157,6 +3121,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
 
     fun showSection(newSection: String) {
         section = newSection
+        applyArchivedOptionFilters()
+        if (section == SECTION_PANELS) refreshStreamingShortcutsGuide()
         applySectionVisibility()
         listView?.scrollToPosition(0)
     }
@@ -3327,7 +3293,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     /** Builds the page again, so its rows show what was written past them, without scrolling it. */
     private fun reloadKeepingPlace() {
         val place = listView.layoutManager?.onSaveInstanceState()
-        setPreferencesFromResource(R.xml.watch_face_settings, null)
+        store.withReadScope { setPreferencesFromResource(R.xml.watch_face_settings, null) }
         wirePreferences()
         listView.layoutManager?.onRestoreInstanceState(place)
     }
@@ -3372,21 +3338,26 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         rebindScopedValues()
         refreshColorTargetSummaries()
         refreshConditionalPreferences()
-        refreshStreamingShortcutsGuide()
-        refreshTypographyEditor()
-        refreshColorEditor()
-        // Reads the shortcut count refreshed just above, so it must follow that call.
-        refreshPanelEditor()
-        refreshPlayerEditor()
-        refreshBackgroundEditor()
-        refreshAodEditor()
-        refreshMiniButtonEditor()
-        refreshHomeEditor()
+        when (section) {
+            SECTION_TYPOGRAPHY -> refreshTypographyEditor()
+            SECTION_COLORS -> refreshColorEditor()
+            SECTION_PANELS -> {
+                refreshStreamingShortcutsGuide()
+                refreshPanelEditor()
+            }
+            SECTION_STYLE -> refreshPlayerEditor()
+            SECTION_BACKGROUND -> refreshBackgroundEditor()
+            SECTION_AOD -> refreshAodEditor()
+            SECTION_MINI_BUTTONS -> refreshMiniButtonEditor()
+            SECTION_HOME -> refreshHomeEditor()
+        }
     }
 
     override fun onPause() {
         super.onPause()
         rawPrefs.unregisterOnSharedPreferenceChangeListener(faceChangeListener)
+        view?.removeCallbacks(applyPendingChanges)
+        pendingKeys.clear()
     }
 
     override fun onDestroyView() {
@@ -3406,18 +3377,11 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         super.onDestroyView()
     }
 
-    /** Re-reads every scoped preference from [store] for the current face and pushes the value
-     *  into its control, so switching the face shows that face's own configuration. */
-    private fun rebindScopedValues(group: PreferenceGroup? = preferenceScreen) {
-        group ?: return
-        for (index in 0 until group.preferenceCount) {
-            val pref = group.getPreference(index)
-            if (pref is PreferenceGroup) {
-                rebindScopedValues(pref)
-                continue
-            }
-            val key = pref.key?.takeIf { it.isNotBlank() } ?: continue
-            if (!FaceScopedPreferences.isScoped(key)) continue
+    private val scopedControls = LinkedHashMap<String, Preference>()
+
+    private fun rebindScopedValues(changed: Set<String>? = null) = store.withReadScope {
+        for (key in changed ?: scopedControls.keys) {
+            val pref = scopedControls[key] ?: continue
             when (pref) {
                 is ListPreference -> store.getString(key, pref.value)?.let {
                     if (it != pref.value) pref.value = it
@@ -3879,7 +3843,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                     (activity as? com.svartifoss.snfell.view.mainactivity.MainActivity)?.openSavedShortcuts()
                     true
                 }
-        refreshStreamingShortcutsGuide()
+        if (section == SECTION_PANELS && isResumed) refreshStreamingShortcutsGuide()
     }
 
     private fun refreshStreamingShortcutsGuide() {
@@ -3993,6 +3957,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
      */
     private fun wirePreviewInteractions() {
         val root = preferenceScreen ?: return
+        scopedControls.clear()
         wirePreviewInteractions(root)
     }
 
@@ -4002,6 +3967,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             if (preference is PreferenceGroup) {
                 wirePreviewInteractions(preference)
             } else {
+                val key = preference.key
+                if (key != null && FaceScopedPreferences.isScoped(key)) scopedControls[key] = preference
                 wrapPreviewInteraction(preference)
             }
         }
@@ -5542,7 +5509,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         // The preference controls cache their shown values; re-inflate the screen so it reflects
         // the defaults immediately instead of only after a re-open. The data store binding on the
         // preference manager persists across this, so the rebuilt controls read the cleared values.
-        setPreferencesFromResource(R.xml.watch_face_settings, null)
+        store.withReadScope { setPreferencesFromResource(R.xml.watch_face_settings, null) }
         wirePreferences()
     }
 

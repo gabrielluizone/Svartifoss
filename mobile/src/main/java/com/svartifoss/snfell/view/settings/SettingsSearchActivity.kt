@@ -12,12 +12,16 @@ import android.widget.EditText
 import android.widget.ImageButton
 import android.widget.TextView
 import androidx.core.widget.doAfterTextChanged
+import androidx.lifecycle.lifecycleScope
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.SystemBars
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 /**
  * Search across both preference screens.
@@ -52,7 +56,6 @@ class SettingsSearchActivity : SvtfsActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_settings_search)
 
-        entries = SettingsSearchIndex.build(this)
 
         val accent = SvtfsAccent.resolve(this)
         message = findViewById(R.id.search_message)
@@ -71,6 +74,12 @@ class SettingsSearchActivity : SvtfsActivity() {
 
         input.doAfterTextChanged { text -> applyQuery(text?.toString().orEmpty()) }
         applyQuery("")
+        lifecycleScope.launch {
+            entries = withContext(Dispatchers.Default) {
+                SettingsSearchIndex.build(this@SettingsSearchActivity)
+            }
+            applyQuery(input.text.toString())
+        }
 
         // The screen exists only to be typed into, so open focused with the keyboard up rather
         // than costing an extra tap on arrival.
@@ -81,6 +90,12 @@ class SettingsSearchActivity : SvtfsActivity() {
 
     private fun applyQuery(query: String) {
         clearButton.visibility = if (query.isEmpty()) View.GONE else View.VISIBLE
+        if (!::entries.isInitialized) {
+            // Keep input active and avoid flashing “no results” while building the index.
+            message.visibility = if (query.isBlank()) View.VISIBLE else View.GONE
+            message.setText(R.string.settings_search_prompt)
+            return
+        }
         val results = SettingsSearchIndex.rank(entries, query)
         adapter.submit(results)
 
@@ -110,6 +125,7 @@ class SettingsSearchActivity : SvtfsActivity() {
         private var items: List<SettingsSearchEntry> = emptyList()
 
         fun submit(newItems: List<SettingsSearchEntry>) {
+            if (items == newItems) return
             items = newItems
             notifyDataSetChanged()
         }

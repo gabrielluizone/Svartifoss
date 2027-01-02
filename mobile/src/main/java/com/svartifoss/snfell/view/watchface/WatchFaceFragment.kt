@@ -410,19 +410,17 @@ class WatchFaceFragment : Fragment() {
                     NotificationService.updateQuickActionsBinding(appContext)
                 }
             }
-            if (changedAppearance.isEmpty()) tickHandler.post(showAppearanceChanges)
-            changedAppearance += baseKey
+            if (changedAppearance.add(baseKey)) tickHandler.post(showAppearanceChanges)
         }
     }
 
     /** What the edit being told has changed so far. Android names its settings one by one, and a
      *  theme or a reset changes hundreds. */
-    private val changedAppearance = LinkedHashSet<String>()
+    private val changedAppearance = PendingAppearanceChanges()
 
     /** Shows a whole edit at once, right after its last setting has been named. */
     private val showAppearanceChanges = Runnable {
-        val changed = changedAppearance.toList()
-        changedAppearance.clear()
+        val changed = changedAppearance.take()
         if (_binding == null) return@Runnable
         // Switching the face changes every scoped value at once - refresh the whole preview so
         // it re-reads the new face's configuration, not just the one key that changed.
@@ -1415,6 +1413,9 @@ class WatchFaceFragment : Fragment() {
         val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
         themeRepository.captureActive(prefs)
         prefs.unregisterOnSharedPreferenceChangeListener(prefListener)
+        thumbnailer?.pause(true)
+        tickHandler.removeCallbacks(showAppearanceChanges)
+        changedAppearance.clear()
         unregisterMediaCallback()
         tickHandler.removeCallbacks(playbackTick)
         tickHandler.removeCallbacks(activeThumbnailRefresh)

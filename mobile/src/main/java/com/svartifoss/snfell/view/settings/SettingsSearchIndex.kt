@@ -36,7 +36,13 @@ data class SettingsSearchEntry(
         val sectionTitle: String,
         val categoryTitle: String,
         val destination: SettingsSearchDestination
-)
+) {
+    // Constructed once with the index. Only the query changes while typing.
+    internal val searchTitle = SettingsSearchIndex.normalize(title)
+    internal val searchCategory = SettingsSearchIndex.normalize(categoryTitle)
+    internal val searchSection = SettingsSearchIndex.normalize(sectionTitle)
+    internal val searchSummary = SettingsSearchIndex.normalize(SettingsSearchIndex.cleanSummary(summary))
+}
 
 /**
  * Makes the ~190 preferences across the Settings and Watch face tabs findable by name.
@@ -65,6 +71,7 @@ object SettingsSearchIndex {
     private val EXCLUDED_CATEGORIES: Set<String> =
             if (UpdateGateway.SUPPORTS_SELF_UPDATE) emptySet() else setOf("cat_updates")
 
+    private val DIACRITICS = Regex("\\p{Mn}+")
     private val BOLD_TAG = Regex("</?b>")
 
     private val FORMAT_PLACEHOLDER =
@@ -219,11 +226,10 @@ object SettingsSearchIndex {
         if (terms.isEmpty()) return emptyList()
 
         return entries.mapNotNull { entry ->
-            val title = normalize(entry.title)
-            val category = normalize(entry.categoryTitle)
-            val section = normalize(entry.sectionTitle)
-            val summary = normalize(cleanSummary(entry.summary))
-
+            val title = entry.searchTitle
+            val category = entry.searchCategory
+            val section = entry.searchSection
+            val summary = entry.searchSummary
             var total = 0
             for (term in terms) {
                 val score = when {
@@ -248,7 +254,7 @@ object SettingsSearchIndex {
     /** Lowercases and strips diacritics, so "Reproducao" finds "Reprodução". */
     internal fun normalize(text: String): String =
             Normalizer.normalize(text.lowercase(), Normalizer.Form.NFD)
-                    .replace(Regex("\\p{Mn}+"), "")
+                    .replace(DIACRITICS, "")
                     .trim()
 
     /** The description of a numeric setting, which its page fills in and sets partly in bold. */

@@ -2,6 +2,7 @@ package com.svartifoss.snfell.view.settings
 
 import android.content.SharedPreferences
 import androidx.preference.PreferenceDataStore
+import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
@@ -21,12 +22,24 @@ class FaceScopedPreferenceDataStore(
         private val prefs: SharedPreferences
 ) : PreferenceDataStore() {
 
+    private var readScope: AppearanceContext? = null
     private val context
-        get() = ThemeAppearance.resolve(prefs)
+        get() = readScope ?: ThemeAppearance.resolve(prefs)
+
+    /** Inflation and rebinding read many controls synchronously for the same face. */
+    internal fun withReadScope(block: () -> Unit) {
+        val previous = readScope
+        readScope = previous ?: ThemeAppearance.resolve(prefs)
+        try {
+            block()
+        } finally {
+            readScope = previous
+        }
+    }
 
     private fun effectiveWriteKey(key: String): String =
             if (FaceScopedPreferences.isScoped(key)) {
-                FaceScopedPreferences.scopedKey(key, FaceScopedPreferences.scopeFor(context))
+                FaceScopedPreferences.scopedKey(key, FaceScopedPreferences.scopeFor(ThemeAppearance.resolve(prefs)))
             } else {
                 key
             }
