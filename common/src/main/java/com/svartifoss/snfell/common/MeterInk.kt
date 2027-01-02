@@ -98,6 +98,9 @@ class MeterInk private constructor(
         /** How much more black than white goes under it, of 255, to keep it in the colours it has. */
         private const val TRUER_ON_DARK = 50
 
+        /** Enough to take the white out of a track of [TRACK] or clearer. */
+        private const val REST = 1.27f
+
         private const val MAX_STEPS = 12
         private const val SLACK = .05
 
@@ -109,6 +112,17 @@ class MeterInk private constructor(
                 1f - 2f * .299f, -2f * .587f, -2f * .114f, 0f, 255f,
                 -2f * .299f, 1f - 2f * .587f, -2f * .114f, 0f, 255f,
                 -2f * .299f, -2f * .587f, 1f - 2f * .114f, 0f, 255f,
+                0f, 0f, 0f, 1f, 0f)
+
+        /**
+         * [MIRROR] for a meter in a colour that the user picked: what is solid keeps its colour, and
+         * the clear white of the track, the clearer the more, turns as dark as it was light. Taken
+         * by how much of it is let through, so a picked white is not mistaken for the track.
+         */
+        val MIRROR_REST: FloatArray = floatArrayOf(
+                1f, 0f, 0f, REST, -255f * REST,
+                0f, 1f, 0f, REST, -255f * REST,
+                0f, 0f, 1f, REST, -255f * REST,
                 0f, 0f, 0f, 1f, 0f)
 
         /** One colour through [MIRROR], as the screen would. */

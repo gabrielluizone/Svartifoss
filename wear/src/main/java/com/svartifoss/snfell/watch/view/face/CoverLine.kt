@@ -21,6 +21,7 @@ import com.svartifoss.snfell.common.CoverInk
 import com.svartifoss.snfell.common.GroundPicture
 import com.svartifoss.snfell.common.TextArea
 import com.svartifoss.snfell.common.TextAreas
+import com.svartifoss.snfell.common.color.BackdropBand
 
 /**
  * What the layout on the screen writes on, where that is the cover itself ([CoverInk.LAYOUTS]).
@@ -61,10 +62,17 @@ internal class CoverLine(
 
     /** Letters, which a soft shadow holds where no ink reads from end to end. [lead] is the colour
      *  that they share a sentence with, see [CoverInk.letters]. */
-    fun letters(designed: Color, size: CoverInk.Size, lead: Color = designed): CoverLetters {
+    fun letters(designed: Color, size: CoverInk.Size, lead: Color = designed): CoverLetters =
+            letters(designed) { CoverInk.letters(designed.toArgb(), it, size, lead.toArgb()) }
+
+    /** Letters in a colour the user picked, see [CoverInk.picked]. */
+    fun picked(color: Color, size: CoverInk.Size): CoverLetters =
+            letters(color) { CoverInk.picked(color.toArgb(), it, size) }
+
+    private inline fun letters(designed: Color, over: (BackdropBand) -> CoverInk.Letters): CoverLetters {
         val area = spot.area
         if (ground == null || area == null) return CoverLetters(designed, null)
-        val drawn = CoverInk.letters(designed.toArgb(), ground.band(area), size, lead.toArgb())
+        val drawn = over(ground.band(area))
         return CoverLetters(Color(drawn.ink), shadow.takeIf { drawn.shadowed })
     }
 }
@@ -77,8 +85,11 @@ internal data class CoverLetters(val color: Color, val shadow: Shadow?)
 internal fun TextStyle.held(letters: CoverLetters): TextStyle =
         if (letters.shadow == null) this else copy(shadow = letters.shadow)
 
-/** What a progress line is drawn in: what has been played, and what is still to come. */
-internal fun CoverLine.played(color: Int): Color = ink(Color(color), CoverInk.Size.LARGE)
+/** What a progress line is drawn in: what has been played, and what is still to come. A colour that
+ *  the user picked for the first stays as it is. */
+internal fun CoverLine.played(state: NowPlayingFaceState, opacity: Float = 1f): Color =
+        Color(state.progressColor).copy(alpha = opacity)
+                .let { if (state.progressPicked) it else ink(it, CoverInk.Size.LARGE) }
 
 internal fun CoverLine.toCome(designed: Float): Color =
         ink(Color.White.copy(alpha = designed), CoverInk.Size.FAINT)

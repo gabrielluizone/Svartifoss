@@ -94,7 +94,6 @@
     <string name="tutorial_quick_panel_title">חלונית פעולות מהירות</string>
     <string name="tutorial_quick_panel_desc">הקש פעמיים במרכז מסך \"מתנגן כעת\" כדי לפתוח חלונית עם ארבעה תאים — שלושה כפתורים עגולים ושורה רחבה אחת מתחתיהם. אם לא משנים אותם, התאים משקפים את הכפתורים שאפליקציית הניגון מציגה בהתראה שלה, כך שמתקבלים פקדי הלייק, הערבוב והחזרה האמיתיים שלה. הקצה כל פעולה לתא, או הגדר אותו ל\"ללא\" כדי להסתירו, תחת פעולות בטלפון.</string>
     <string name="tutorial_gestures_title">לחיצה יחידה, כפולה וארוכה</string>
-    <string name="tutorial_gestures_desc">כל אחד מארבעת אזורי הקצה תומך בפעולות נפרדות ללחיצה יחידה, כפולה וארוכה. גם הקשה יחידה במרכז ניתנת להגדרה; הקשה כפולה תמיד פותחת פעולות מהירות, ולחיצה ארוכה פותחת את בורר פני השעון, את התור או לא עושה דבר בהתאם להגדרות → התנהגות.</string>
 
     <string name="tutorial_buttons_title">כפתורים פיזיים</string>
     <string name="tutorial_buttons_desc">אם לשעון יש כפתורי צד, אפשר להקצות גם להם פעולות ללחיצה יחידה, כפולה וארוכה. הם ממשיכים לפעול גם כשהמסך כבוי.</string>
@@ -442,20 +441,6 @@
     <string name="quick_panel_default_repeat">חזרה</string>
     <string name="quick_panel_default_up_next">הבא בתור</string>
     <string name="setting_wear_center_long_press">לחיצה ארוכה במרכז</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>החלף פני שעון</item>
-        <item>פתח את התור</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>כלום</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">פריסת בסיס</string>
     <string name="setting_wear_screen_face_description">בחר את המבנה שבו ערכת נושא זו משתמשת. ערכות נושא שמורות יכולות לשלב את הפריסה הזו עם גופן, צבעים, טשטוש, הצללה, AOD ולוחות משלהן.</string>
     <string name="setting_wear_show_track_title">הצג את שם השיר</string>

@@ -101,7 +101,6 @@ som vatten över sten.
     <string name="tutorial_quick_panel_title">Panelen Snabbåtgärder</string>
     <string name="tutorial_quick_panel_desc">Dubbeltryck mitt på skärmen Spelas nu för att öppna en panel med fyra platser — tre runda knappar och en bred rad under dem. Om du lämnar platserna orörda speglar de knapparna som den spelande appen visar i sin egen avisering, så att du får dess riktiga kontroller för gilla, blanda och upprepa. Tilldela valfri åtgärd till en plats eller ställ in den på \"Ingen\" för att dölja den under Åtgärder på telefonen.</string>
     <string name="tutorial_gestures_title">Enkel-, dubbel- &amp; långtryck</string>
-    <string name="tutorial_gestures_desc">De fyra kantzonerna stöder separata åtgärder för enkeltryck, dubbeltryck och långtryck. Ett enkeltryck i mitten kan också konfigureras; ett dubbeltryck där öppnar alltid Snabbåtgärder, medan ett långtryck öppnar urtavleväljaren, kön eller ingenting beroende på Inställningar → Beteende.</string>
 
     <string name="tutorial_buttons_title">Fysiska knappar</string>
     <string name="tutorial_buttons_desc">Om klockan har sidoknappar kan du tilldela åtgärder för enkeltryck, dubbeltryck och långtryck även till dem. De fortsätter att fungera även när skärmen är avstängd.</string>
@@ -462,20 +461,6 @@ Om du upplever detta kan du aktivera alternativet för att helt inaktivera dubbe
     <string name="quick_panel_default_repeat">Upprepa</string>
     <string name="quick_panel_default_up_next">Härnäst</string>
     <string name="setting_wear_center_long_press">Långtryck i mitten</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Byt urtavla</item>
-        <item>Öppna kön</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Ingenting</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Baslayout</string>
     <string name="setting_wear_screen_face_description">Välj strukturen som används av det här temat. Sparade teman kan kombinera den här layouten med egna typsnitt, färger, oskärpa, skuggning, AOD och paneler.</string>
     <string name="setting_wear_show_track_title">Visa låttitel</string>

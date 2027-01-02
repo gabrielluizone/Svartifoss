@@ -61,4 +61,9 @@
     <color name="notice_surface">#FFFFFF</color>
     <!-- The edge of what lies flat on the page: a notice, a button that is not the main one. -->
     <color name="svtfs_outline">#DADADA</color>
+
+    <!-- The watch that Controls is set up on, and what is drawn on it: the icons, and at a part of
+         their strength the lines between the zones and the edge (color/controls_watch_rim). -->
+    <color name="controls_watch_glass">@color/svtfs_surface</color>
+    <color name="controls_watch_ink">@color/svtfs_on_surface</color>
 </resources>

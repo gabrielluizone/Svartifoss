@@ -99,6 +99,7 @@ import com.svartifoss.snfell.common.ProgressShape
 import com.svartifoss.snfell.common.OverlayBackdropPatterns
 import com.svartifoss.snfell.common.GlassEdge
 import com.svartifoss.snfell.common.CoverInk
+import com.svartifoss.snfell.common.GradientPaint
 import com.svartifoss.snfell.common.GroundPicture
 import com.svartifoss.snfell.common.GroundVeil
 import com.svartifoss.snfell.common.MeterInk
@@ -516,7 +517,7 @@ class WatchPreviewView @JvmOverloads constructor(
 
     private val prefs: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
 
-    private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val fillPaint = GradientPaint(Paint.ANTI_ALIAS_FLAG)
 
     /** The shadow of a cover cut as a moon, mirroring the watch's `moonShadow`. One follows the
      *  song and one stands still, so that neither is made again for the other. */
@@ -749,12 +750,17 @@ class WatchPreviewView @JvmOverloads constructor(
     private var coverTreatment = CoverTreatment()
     private var accentFloor = AccentFloorStyle.DEFAULT
     /**
-     * The resolved background stack - see [BackgroundLayerStack].
+     * The background stack - see [BackgroundLayerStack].
      *
      * Read here rather than derived at draw time because this miniature exists to show what the
      * watch will do, and "which treatments, in which order" is now a preference like any other.
      */
-    private var backgroundLayers: List<ResolvedBackgroundLayer> = emptyList()
+    private var layerStack: List<BackgroundLayer> = emptyList()
+
+    /** [layerStack] in the colours of the cover on show, which change with the song and not with a
+     *  setting. Kept from the settings they were another cover's. */
+    private val backgroundLayers: List<ResolvedBackgroundLayer>
+        get() = layerStack.resolveLayers(shadeColor = ::layerShadingColor, floorColor = ::layerFloorColor)
     private var accentFloorColorMode = "album"
     private var accentFloorCustomColor = ""
     private var splitPanel = SplitPanelStyle.DEFAULT
@@ -1922,9 +1928,10 @@ class WatchPreviewView @JvmOverloads constructor(
             dimStrength
         }
         playerShadingIntensity = shadingPercent.coerceIn(0, SHADING_MAX_PERCENT) / 100f
+        shadingColorMode = readString("wear_shading_color_mode", "black")
         // After every value it is composed from. Split is told its base treatment never reaches
         // the screen - drawSplitPlayer paints an opaque two-band backdrop over the shared layer.
-        backgroundLayers = BackgroundLayerStack.resolve(
+        layerStack = BackgroundLayerStack.resolve(
                 raw = readString("wear_background_layers", ""),
                 background = PlayerBackgroundStyle.fromPreference(artStyle),
                 dimEnabled = dimArt,
@@ -1934,10 +1941,6 @@ class WatchPreviewView @JvmOverloads constructor(
                 floor = accentFloor,
                 floorColor = BackgroundLayerColor.fromPreference(accentFloorColorMode),
                 baseWashDrawn = face !in BackgroundLayerStack.SELF_BACKDROP_FACES)
-                .resolveLayers(
-                        shadeColor = ::layerShadingColor,
-                        floorColor = ::layerFloorColor)
-        shadingColorMode = readString("wear_shading_color_mode", "black")
         shadingCustomColor = readString("wear_shading_custom_color", "")
         albumArtFade = readBoolean("wear_album_art_fade", true)
         overlayBlurRadius = readInt("overlay_blur_radius", 35).coerceIn(5, 120)
@@ -3929,7 +3932,7 @@ class WatchPreviewView @JvmOverloads constructor(
     /** [onCover] for letters. */
     private fun lettersAt(
             designed: Int, left: Float, top: Float, right: Float, bottom: Float, size: CoverInk.Size,
-            lead: Int = designed
+            lead: Int = designed, picked: Boolean = false
     ): CoverInk.Letters {
         val ground = coverGround() ?: return CoverInk.Letters(designed)
         val bounds = frameGeometry?.bounds?.takeIf { it.height() > 0f } ?: return CoverInk.Letters(designed)
@@ -3940,17 +3943,18 @@ class WatchPreviewView @JvmOverloads constructor(
             if (!titleBackdropSpec.isNone || !titleOutlineSpec.isNone) return CoverInk.Letters(designed)
             return CoverInk.letters(designed, ground.band(TextAreas.line(from, to)), size, lead)
         }
-        return CoverInk.letters(designed, ground.band(TextAreas.row(
-                (left - bounds.left) / bounds.width(), (right - bounds.left) / bounds.width(), from, to)), size, lead)
+        val behind = ground.band(TextAreas.row(
+                (left - bounds.left) / bounds.width(), (right - bounds.left) / bounds.width(), from, to))
+        return if (picked) CoverInk.picked(designed, behind, size) else CoverInk.letters(designed, behind, size, lead)
     }
 
     /** The ink of [lettersAt], with the soft shadow that goes with it on [textPaint]. [free] says that
-     *  the user has not chosen a shadow of their own. */
+     *  the user has not chosen a shadow of their own, and [picked] that the colour is one they have. */
     private fun lettersOnCover(
             designed: Int, left: Float, top: Float, right: Float, bottom: Float, size: CoverInk.Size,
-            free: Boolean = true
+            free: Boolean = true, picked: Boolean = false
     ): Int = if (faceOnCover == null) designed
-            else holdLetters(lettersAt(designed, left, top, right, bottom, size), free)
+            else holdLetters(lettersAt(designed, left, top, right, bottom, size, picked = picked), free)
 
     private fun holdLetters(drawn: CoverInk.Letters, free: Boolean): Int {
         if (free) {
@@ -3985,6 +3989,14 @@ class WatchPreviewView @JvmOverloads constructor(
         get() = titleBackdropSpec.isNone && titleOutlineSpec.isNone &&
                 (titleAdaptiveContrast || titleColorMode == MiscPreferences.TITLE_COLOR_FACE_DEFAULT)
     private val artistHeld: Boolean get() = artistBackdropSpec.isNone && artistAdaptiveContrast
+
+    /** As the watch's `progressPicked` and `accentPicked`. */
+    private val progressPicked: Boolean get() = resolvedTreatment(progressMode, progressDesaturated).isPicked
+    private val accentPicked: Boolean get() = resolvedTreatment("follow", false).isPicked
+
+    /** The colour of what has been played, held over the cover by [held] unless the user picked it. */
+    private inline fun played(held: (Int) -> Int): Int =
+            resolveTint(progressMode, progressCustom, progressDesaturated).let { if (progressPicked) it else held(it) }
 
     /** What lies behind the row of buttons of the layouts with one, as the watch's `rowGround` has it. */
     private fun rowGround(): RowGround =
@@ -4102,11 +4114,19 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun composeBackdrop(bitmap: Bitmap) = drawSmall(bitmap) { canvas, geometry ->
         drawPlayerBackdrop(canvas, geometry) { value -> value * geometry.dpScale }
         if (face == "split") {
+            // Sharp down to the seam and blurred below it, whatever the style says.
+            val art = faceArtwork()?.takeUnless { PlayerBackgroundStyle.fromPreference(artStyle).hidesArtwork }
+            if (art != null) {
+                canvas.save()
+                canvas.clipRect(geometry.bounds.left, geometry.bounds.top, geometry.bounds.right,
+                        geometry.bounds.height() * SPLIT_SEAM_FRACTION)
+                drawArtwork(canvas, art, geometry.bounds, 255, filter = AlbumArtFilter.NONE)
+                canvas.restore()
+            }
             fillPaint.shader = null
             fillPaint.color = CoverInk.splitWash(
                     tonal(albumAccent(), SPLIT_PANEL_LIGHTNESS, .18f, .62f),
-                    showsCover = splitPanel == SplitPanelStyle.BLUR && faceArtwork() != null &&
-                            !PlayerBackgroundStyle.fromPreference(artStyle).hidesArtwork)
+                    showsCover = splitPanel == SplitPanelStyle.BLUR && art != null)
             canvas.drawRect(geometry.bounds.left, geometry.bounds.height() * SPLIT_SEAM_FRACTION,
                     geometry.bounds.right, geometry.bounds.bottom, fillPaint)
         }
@@ -4155,6 +4175,9 @@ class WatchPreviewView @JvmOverloads constructor(
 
     private val turnedOver by lazy {
         Paint().apply { colorFilter = ColorMatrixColorFilter(MeterInk.MIRROR) }
+    }
+    private val turnedRest by lazy {
+        Paint().apply { colorFilter = ColorMatrixColorFilter(MeterInk.MIRROR_REST) }
     }
 
     private fun panelGround(panel: PreviewSurface): PanelGround? {
@@ -4233,8 +4256,9 @@ class WatchPreviewView @JvmOverloads constructor(
      *  Mirrors the watch's `playerRingGround`. */
     private fun drawPlayerRing(canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float) {
         val ink = playerRingInk()
-        val layer = if (ink == null) -1 else canvas.saveLayer(null, turnedOver)
-        meterInk = ink
+        val layer = if (ink == null) -1
+                else canvas.saveLayer(null, if (progressPicked) turnedRest else turnedOver)
+        meterInk = ink.takeUnless { progressPicked }
         drawEdgeSeekRing(canvas, geometry.cx, geometry.cy, geometry.radius, dp)
         meterInk = null
         if (layer >= 0) canvas.restoreToCount(layer)
@@ -4794,8 +4818,11 @@ class WatchPreviewView @JvmOverloads constructor(
      *
      * The watch draws these in one pass for a reason the preview inherits: the order is a choice
      * now, so it cannot be expressed by which function this file happens to call first.
+     *
+     * Every layout but Classic and Matejdro draws its gradients with Compose there: [GradientPaint].
      */
     private fun drawBackgroundLayers(canvas: Canvas, geometry: PreviewGeometry) {
+        fillPaint.whole = face != "classic" && face != "matejdro"
         backgroundLayers.forEach { layer ->
             when (layer) {
                 is ResolvedBackgroundLayer.Wash ->
@@ -4809,6 +4836,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     drawAccentFloor(canvas, geometry, layer.style, layer.color, layer.strength)
             }
         }
+        fillPaint.whole = false
     }
 
     /** A shading layer's tint, mirroring the watch's own `layerShadingColor`. */
@@ -14326,7 +14354,9 @@ class WatchPreviewView @JvmOverloads constructor(
                 resolveTint(progressMode, progressCustom, progressDesaturated))
         // As the watch's `rowColors`. Glass has an ink of its own.
         val glazed = TransportRow.sheet(layout, transportStyle) ?: TransportRow.glass(layout, transportStyle)
-        return if (glazed == null) rowGround().row(colors) else colors
+        // The outlines are in the colour of the progress, and a picked one stays as it is.
+        val picked = progressPicked && transportStyle == TransportColors.ACCENT_OUTLINE
+        return if (glazed == null && !picked) rowGround().row(colors) else colors
     }
 
     /** A button rounded by half its shorter side. A colour of 0 paints nothing. */
@@ -14394,7 +14424,7 @@ class WatchPreviewView @JvmOverloads constructor(
             val head = barX - half + 2f * half * progressFraction()
             fun ink(designed: Int, size: CoverInk.Size) =
                     onCover(designed, barX - half, barY - dp(4f), barX + half, barY + dp(4f), size)
-            val tint = ink(resolveTint(progressMode, progressCustom, progressDesaturated), CoverInk.Size.LARGE)
+            val tint = played { ink(it, CoverInk.Size.LARGE) }
             fillPaint.color = ink(0x61FFFFFF, CoverInk.Size.FAINT)
             canvas.drawRect(barX - half, barY - dp(.5f), barX + half, barY + dp(.5f), fillPaint)
             fillPaint.color = ColorUtils.setAlphaComponent(tint, 82)
@@ -15033,7 +15063,7 @@ class WatchPreviewView @JvmOverloads constructor(
             strokePaint.color = when {
                 !played -> if (sheet == null) ground.ringRest(.30f) else colors.ringRest
                 sheet != null -> colors.ring
-                else -> ground.ring(resolveTint(progressMode, progressCustom, progressDesaturated))
+                else -> played(ground::ring)
             }
             canvas.drawPath(contourPath(cx, cy, ringRadius, ringModulation, from, to), strokePaint)
         }
@@ -15246,8 +15276,7 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas.drawRoundRect(bar, barHeight, barHeight, fillPaint)
             val filled = bar.width() * progressFraction()
             if (filled > 0f) {
-                fillPaint.color = ink(resolveTint(progressMode, progressCustom, progressDesaturated),
-                        CoverInk.Size.LARGE)
+                fillPaint.color = played { ink(it, CoverInk.Size.LARGE) }
                 canvas.drawRoundRect(
                         RectF(bar.left, bar.top, bar.left + filled, bar.bottom),
                         barHeight, barHeight, fillPaint)
@@ -16059,7 +16088,7 @@ class WatchPreviewView @JvmOverloads constructor(
         y += reelGap
         textPaint.textSize = dp(geo.CURRENT_SP)
         textPaint.color = lettersOnCover(accent, cx - available / 2f, y, cx + available / 2f,
-                y + sungLine * sung.size, CoverInk.Size.LARGE)
+                y + sungLine * sung.size, CoverInk.Size.LARGE, picked = accentPicked)
         sung.forEach { line ->
             canvas.drawText(line, cx, baselineUnder(y, sungLine), textPaint)
             y += sungLine
@@ -16078,7 +16107,8 @@ class WatchPreviewView @JvmOverloads constructor(
                     ColorUtils.setAlphaComponent(ruleColor, alpha), left, y, right, y + ruleHeight, size)
             fillPaint.color = ink(0x29, CoverInk.Size.FAINT)
             canvas.drawRect(left, y, right, y + ruleHeight, fillPaint)
-            fillPaint.color = ink(0xD9, CoverInk.Size.LARGE)
+            fillPaint.color = if (progressPicked) ColorUtils.setAlphaComponent(ruleColor, 0xD9)
+                    else ink(0xD9, CoverInk.Size.LARGE)
             canvas.drawRect(left, y, left + (right - left) * VERSE_PREVIEW_LINE_PROGRESS,
                     y + ruleHeight, fillPaint)
             y += ruleHeight
@@ -17263,7 +17293,7 @@ class WatchPreviewView @JvmOverloads constructor(
             val filled = width * progressFraction()
             if (filled > 0f) {
                 fillPaint.shader = null
-                fillPaint.color = ink(progressColor, CoverInk.Size.LARGE)
+                fillPaint.color = played { ink(it, CoverInk.Size.LARGE) }
                 canvas.drawRoundRect(cx - width / 2f, y - height / 2f,
                         cx - width / 2f + filled, y + height / 2f, height, height, fillPaint)
                 fillPaint.shader = null
@@ -17427,7 +17457,7 @@ class WatchPreviewView @JvmOverloads constructor(
                             onCover(designed, arc.left, arc.top, arc.right, arc.bottom, size)
                     strokePaint.color = ink(0x3DFFFFFF, CoverInk.Size.FAINT)
                     canvas.drawArc(arc, -90f, 360f, false, strokePaint)
-                    strokePaint.color = ink(progressColor, CoverInk.Size.LARGE)
+                    strokePaint.color = played { ink(it, CoverInk.Size.LARGE) }
                     canvas.drawArc(arc, -90f, progressFraction() * 360f, false, strokePaint)
                 }
                 // PlayPauseGlyph(state, White, orbR * .55f), bottom-centred .04 of the screen off
@@ -17515,8 +17545,13 @@ class WatchPreviewView @JvmOverloads constructor(
         strokePaint.color = if (sheet == null) ground.ringRest(.18f) else colors.ringRest
         canvas.drawArc(ring, -90f, 360f, false, strokePaint)
         strokePaint.color = if (sheet != null) colors.ring
+<<<<<<< HEAD
                 else ground.ring(resolveTint(progressMode, progressCustom, progressDesaturated))
         if (internalProgressVisible) canvas.drawArc(ring, -90f, progressFraction() * 360f, false, strokePaint)
+=======
+                else played(ground::ring)
+        canvas.drawArc(ring, -90f, progressFraction() * 360f, false, strokePaint)
+>>>>>>> origin/master
 
         drawPlayMark(canvas, playing, cx + if (playing) 0f else dp(1f), cy,
                 dp(if (playing) 34f else 38f) * scale, tints?.get(1)?.shownInk ?: colors.ink, alpha,

@@ -89,7 +89,6 @@
     <string name="tutorial_taps_desc">Layar jam tangan dibagi menjadi empat zona — atas, bawah, kiri, dan kanan. Mengetuk zona menjalankan aksi yang Anda tetapkan padanya. Secara default, zona kiri memutar atau menjeda, kanan melompat ke trek berikutnya, dan atas serta bawah mengubah volume.</string>
 
     <string name="tutorial_gestures_title">Tekan satu, dua &amp; lama</string>
-    <string name="tutorial_gestures_desc">Keempat zona tepi masing-masing mendukung aksi ketuk sekali, ketuk dua kali, dan tekan lama. Ketuk sekali di tengah juga dapat diatur; ketuk dua kali selalu membuka Aksi cepat, sedangkan tekan lama membuka pemilih tampilan jam, antrean, atau tidak melakukan apa pun sesuai Pengaturan → Perilaku.</string>
 
     <string name="tutorial_buttons_title">Tombol fisik</string>
     <string name="tutorial_buttons_desc">Jika jam tangan Anda memiliki tombol samping, Anda juga dapat menetapkan aksi tekan satu, dua, dan lama padanya. Tombol tetap berfungsi bahkan saat layar mati.</string>
@@ -1609,20 +1608,6 @@
     <string name="wear_rotary_action_volume">Ubah volume</string>
     <string name="wear_title_color_face_default">Default wajah jam (sesuai rancangan)</string>
 
-    <string-array name="wear_center_long_press_entries">
-        <item>Ganti wajah jam</item>
-        <item>Buka antrean</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Tidak ada</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string-array name="wear_color_modifier_entries">
         <item>Tidak ada</item>
         <item>Cerah</item>

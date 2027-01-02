@@ -390,6 +390,10 @@ data class NowPlayingFaceState(
         /** Whether somebody chose [progressColor], and it is not only the accent: a drawn layout
          *  shows the song in a colour of its own until then. */
         val progressColorChosen: Boolean = false,
+        /** Whether the user picked the colour of the progress, and that of everything that follows
+         *  the watch's own. It is then kept over any cover, see [CoverInk.picked]. */
+        val progressPicked: Boolean = false,
+        val accentPicked: Boolean = false,
         /** Raw universal progress-ring style (solid/dashed/dots/hairline/comet). Interactive
          *  bezel and low-power visual rings consume the same choice; AOD has no duplicate picker. */
         val progressRingStyle: String = "solid",
