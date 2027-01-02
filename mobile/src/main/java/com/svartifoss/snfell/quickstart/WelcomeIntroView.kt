@@ -71,8 +71,8 @@ internal class WelcomeIntroView(context: Context, curtain: Int, private val acce
     override fun dispatchDraw(canvas: Canvas) {
         super.dispatchDraw(canvas)
         val place = place ?: return
-        // White by the time it stands on the photo.
-        val color = ColorUtils.blendARGB(accent, Color.WHITE, 1f - frame.curtain)
+        val color = ColorUtils.blendARGB(accent, Color.WHITE,
+                WelcomeIntroMotion.white(frame.curtain, light = ColorUtils.calculateLuminance(curtain) > 0.5))
         val line = MarkPlace.LINE * (1f - frame.rise)
         canvas.save()
         canvas.translate(place.x, place.y)
