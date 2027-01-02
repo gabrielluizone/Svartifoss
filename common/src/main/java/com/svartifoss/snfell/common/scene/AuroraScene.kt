@@ -12,6 +12,7 @@ import com.svartifoss.snfell.common.scene.SceneMath.lerp
 import com.svartifoss.snfell.common.scene.SceneMath.smooth
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.BLACK
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
+import kotlin.math.abs
 import kotlin.math.pow
 import kotlin.math.sin
 
@@ -23,7 +24,8 @@ import kotlin.math.sin
 internal object AuroraScene : Scene() {
     /** Where the lake begins. */
     private const val SHORE = 150f
-    private const val PEAKS = 26
+    private const val SUMMITS = 6
+    private const val CRAGS = 4
     private const val STARS = 46
     private const val LEFT = 4f
     private const val RIGHT = SIZE - 4f
@@ -35,37 +37,70 @@ internal object AuroraScene : Scene() {
     /** Where the light on the ridge has come to when [heard] of the song is. */
     fun litTo(heard: Float): Float = lerp(LEFT, RIGHT, heard.coerceIn(0f, 1f))
 
-    /** How high the ridge is at each of its [PEAKS] points, the same for a song on both devices. */
-    private fun ridgeOf(title: String, artist: String): FloatArray {
+    /**
+     * The mountains, as points from left to right that reach past both edges. [summits] are the
+     * points that are one, and every other main point is the pass between two of them.
+     */
+    private class Ridge(private val xs: FloatArray, private val ys: FloatArray, val summits: IntArray) {
+        fun x(point: Int) = xs[point]
+        fun y(point: Int) = ys[point]
+
+        fun outline(into: Path): Path = into.apply {
+            rewind()
+            xs.indices.forEach { if (it == 0) moveTo(xs[it], ys[it]) else lineTo(xs[it], ys[it]) }
+        }
+
+        /** How high it is at [x]. */
+        fun heightAt(x: Float): Float {
+            var point = 0
+            while (point < xs.size - 2 && xs[point + 1] < x) point++
+            return lerp(ys[point], ys[point + 1], ((x - xs[point]) / (xs[point + 1] - xs[point])).coerceIn(0f, 1f))
+        }
+    }
+
+    /** A ridge of the song's own, the same on both devices: one massif, lower mountains beside it. */
+    private fun ridgeOf(title: String, artist: String): Ridge {
         val random = SongRandom(SongRandom.seedOf(title, artist) + 17)
-        val summit = .28f + random.next() * .44f
-        return FloatArray(PEAKS + 1) { point ->
-            val along = point / PEAKS.toFloat()
-            val rise = 1f - smooth(0f, .42f, kotlin.math.abs(along - summit))
-            val crag = (random.next() - .5f) * (5f + 7f * rise) + if (point % 2 == 0) -2.4f else 2.4f
-            SHORE - 7f - 19f * rise - 5f * sin(along * 9f + summit * 20f) + crag
+        fun off(by: Float) = (random.next() - .5f) * 2f * by
+        val apart = (SIZE + 32f) / SUMMITS
+        val massif = .3f + random.next() * .4f
+        // The ends, the summits, and a pass between two of them.
+        val x = FloatArray(SUMMITS * 2 + 1)
+        val high = FloatArray(SUMMITS * 2 + 1)
+        for (summit in 0 until SUMMITS) {
+            val at = summit * 2 + 1
+            x[at] = -16f + apart * (summit + .5f) + off(apart * .2f)
+            val rise = 1f - smooth(0f, .5f, abs(x[at] / SIZE - massif))
+            high[at] = 11f + random.next() * 5f + (21f + random.next() * 7f) * rise
         }
-    }
-
-    private fun ridgeLine(into: Path, ridge: FloatArray): Path = into.apply {
-        rewind()
-        for (point in 0..PEAKS) {
-            val x = SIZE * point / PEAKS
-            if (point == 0) moveTo(x, ridge[point]) else lineTo(x, ridge[point])
+        for (pass in 0..SUMMITS) {
+            val at = pass * 2
+            x[at] = when (pass) {
+                0 -> -16f
+                SUMMITS -> SIZE + 16f
+                else -> (x[at - 1] + x[at + 1]) / 2f + off(apart * .1f)
+            }
+            high[at] = if (pass == 0 || pass == SUMMITS) 6f else minOf(high[at - 1], high[at + 1]) * (.3f + random.next() * .25f)
         }
-    }
-
-    /** The height of [ridge] at [x]. */
-    private fun heightAt(ridge: FloatArray, x: Float): Float {
-        val at = (x / SIZE * PEAKS).coerceIn(0f, PEAKS - .001f)
-        return lerp(ridge[at.toInt()], ridge[at.toInt() + 1], at - at.toInt())
+        // Crags between them, as rough as the slope is long.
+        val xs = FloatArray((x.size - 1) * CRAGS + 1)
+        val ys = FloatArray(xs.size)
+        for (point in xs.indices) {
+            val from = minOf(point / CRAGS, x.size - 2)
+            val part = (point - from * CRAGS) / CRAGS.toFloat()
+            val crag = part > 0f && part < 1f
+            val wide = x[from + 1] - x[from]
+            xs[point] = lerp(x[from], x[from + 1], part) + if (crag) off(wide / CRAGS * .35f) else 0f
+            ys[point] = SHORE - lerp(high[from], high[from + 1], part) + if (crag) off(wide * .1f) else 0f
+        }
+        return Ridge(xs, ys, IntArray(SUMMITS) { (it * 2 + 1) * CRAGS })
     }
 
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Aurora(song, pen)
 
     private class Aurora(song: SceneSong, pen: ScenePen) : Prepared() {
         private val ridge = ridgeOf(song.title, song.artist)
-        private val outline = ridgeLine(Path(), ridge)
+        private val outline = ridge.outline(Path())
         private val sky = sky(song, pen)
         private val land = land(song, pen, ridge)
         private val near = curtain(song, pen, 0)
@@ -109,7 +144,7 @@ internal object AuroraScene : Scene() {
             canvas.drawPath(outline, pen.stroke(faded(light, .35f), 3.4f))
             canvas.drawPath(outline, pen.stroke(core, 1.5f))
             canvas.restore()
-            val y = heightAt(ridge, end)
+            val y = ridge.heightAt(end)
             if (now.details) pen.glow(end, y, 13f + 4f * beat, light, .75f)
             canvas.drawCircle(end, y, 2.4f, pen.fill(core))
         }
@@ -186,20 +221,36 @@ internal object AuroraScene : Scene() {
     }
 
     /** The mountains, snow on the sides that face the light, and the lake, dark where the text lies. */
-    private fun land(song: SceneSong, pen: ScenePen, ridge: FloatArray): Bitmap = pen.paint(song.scale) {
+    private fun land(song: SceneSong, pen: ScenePen, ridge: Ridge): Bitmap = pen.paint(song.scale) {
         val rock = mix(0xFF060A10.toInt(), song.colors.m[8], .4f)
         val snow = mix(0xFF31465A.toInt(), song.colors.m[50], .4f)
-        for (point in 0 until PEAKS) {
-            val x = SIZE * point / PEAKS
-            val next = SIZE * (point + 1) / PEAKS
-            val falls = ridge[point + 1] > ridge[point]
-            canvas.drawPath(polygon(x - .2f, ridge[point], next + .2f, ridge[point + 1], next + .2f, SHORE + .5f, x - .2f, SHORE + .5f),
-                    shade(LinearGradient(0f, minOf(ridge[point], ridge[point + 1]), 0f, SHORE,
-                            if (falls) mix(rock, snow, .2f) else mix(rock, snow, .75f), rock, Shader.TileMode.CLAMP)))
+        val random = SongRandom(89)
+        for (summit in ridge.summits) {
+            val left = summit - CRAGS
+            val right = summit + CRAGS
+            val x = ridge.x(summit)
+            val y = ridge.y(summit)
+            val high = SHORE - y
+            // The edge that comes down from the summit parts the side in the light from the other.
+            val lean = high * (.1f + random.next() * .3f)
+            val edge = FloatArray(4) { x + lean * (it + 1) / 4f + (if (it % 2 == 0) 1f else -1f) * high * .07f }
+            for (lit in listOf(false, true)) {
+                val side = shape {
+                    moveTo(x, y)
+                    for (point in 1..CRAGS) {
+                        val at = if (lit) summit + point else summit - point
+                        lineTo(ridge.x(at), ridge.y(at))
+                    }
+                    lineTo(ridge.x(if (lit) right else left), SHORE + .5f)
+                    for (step in 3 downTo 0) lineTo(edge[step], lerp(y, SHORE + .5f, (step + 1) / 4f))
+                    close()
+                }
+                canvas.drawPath(side, shade(LinearGradient(0f, y, 0f, SHORE,
+                        mix(rock, snow, if (lit) .9f else .3f), mix(rock, snow, if (lit) .22f else 0f), Shader.TileMode.CLAMP)))
+            }
         }
         canvas.drawRect(0f, SHORE, SIZE, SIZE, shade(LinearGradient(0f, SHORE, 0f, SIZE,
                 intArrayOf(faded(rock, .35f), faded(rock, .74f), faded(rock, .94f)), floatArrayOf(0f, .24f, 1f), Shader.TileMode.CLAMP)))
-        val random = SongRandom(89)
         repeat(15) {
             val y = SHORE + 1.5f + it * 1.5f + random.next() * 2f
             val x = random.next() * SIZE
@@ -239,11 +290,11 @@ internal object AuroraScene : Scene() {
         val edge = SceneMath.halfWidth(SHORE, 6f)
         canvas.save()
         canvas.clipRect(CENTER - edge, 0f, CENTER + edge, SIZE)
-        canvas.drawPath(ridgeLine(pen.shape { }, ridge), pen.stroke(now.ink(.24f), 1f))
+        canvas.drawPath(ridge.outline(pen.shape { }), pen.stroke(now.ink(.24f), 1f))
         if (now.showProgress && !now.isMessage) {
             val end = litTo(now.heard)
             canvas.clipRect(0f, 0f, end, SIZE)
-            canvas.drawPath(ridgeLine(pen.shape { }, ridge), pen.stroke(now.ink(.7f), 1.5f))
+            canvas.drawPath(ridge.outline(pen.shape { }), pen.stroke(now.ink(.7f), 1.5f))
         }
         canvas.restore()
         now.clock?.let {

@@ -62,16 +62,19 @@ class RemadeThemesScreenshotTest {
     private class Shot(
             val song: SampleSong = SampleSong.SUNSET, val title: String = song.title, val artist: String = song.artist,
             val heard: Float = .42f, val playing: Boolean = true, val cover: Boolean = true,
-            val surface: PreviewSurface = PreviewSurface.PLAYER, val set: Map<String, Any> = emptyMap())
+            val surface: PreviewSurface = PreviewSurface.PLAYER, val white: Boolean = false,
+            val set: Map<String, Any> = emptyMap())
 
     private fun sheet(face: String) {
         val covers = SampleSong.entries.associateWith { SampleCovers.draw(it, COVER) }
+        val white = Bitmap.createBitmap(COVER, COVER, Bitmap.Config.ARGB_8888).apply { eraseColor(0xFFFFFFFF.toInt()) }
         val sheet = Bitmap.createBitmap(WATCH * COLUMNS, WATCH * ((SHOTS.size + COLUMNS - 1) / COLUMNS), Bitmap.Config.ARGB_8888)
         val canvas = Canvas(sheet).apply { drawColor(0xFF2A2A2E.toInt()) }
         SHOTS.forEachIndexed { index, shot ->
             wear(face, shot.set)
             val preview = preview()
-            preview.setNowPlaying(covers.getValue(shot.song).takeIf { shot.cover }, shot.title, shot.artist)
+            val cover = if (shot.white) white else covers.getValue(shot.song)
+            preview.setNowPlaying(cover.takeIf { shot.cover }, shot.title, shot.artist)
             preview.setPlayback(shot.playing, (shot.heard * LENGTH_MS).toLong(), LENGTH_MS)
             preview.showPreviewSurface(shot.surface)
             preview.refresh()
@@ -131,6 +134,12 @@ class RemadeThemesScreenshotTest {
                 Shot(SampleSong.SMOKE, surface = PreviewSurface.VOLUME),
                 Shot(SampleSong.PAPER, surface = PreviewSurface.QUICK_PANEL),
                 Shot(SampleSong.SMOKE, surface = PreviewSurface.QUEUE),
-                Shot(SampleSong.CLAY, surface = PreviewSurface.PLAYER, set = mapOf("wear_show_up_next_pill" to true)))
+                Shot(SampleSong.CLAY, set = mapOf("wear_show_up_next_pill" to true)),
+                Shot(title = "White Album", artist = "Nobody", white = true),
+                Shot(title = "White Album", artist = "Nobody", white = true, playing = false),
+                Shot(title = "White Album", artist = "Nobody", white = true,
+                        set = mapOf("wear_scene_ground" to false, "album_art_style" to "cover")),
+                Shot(SampleSong.PAPER, set = mapOf("wear_scene_ground" to false, "album_art_style" to "cover")),
+                Shot(title = "White Album", artist = "Nobody", white = true, surface = PreviewSurface.QUEUE))
     }
 }

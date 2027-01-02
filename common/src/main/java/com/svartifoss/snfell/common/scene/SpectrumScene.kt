@@ -13,6 +13,7 @@ import com.svartifoss.snfell.common.scene.ScenePen.Companion.BLACK
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
 import kotlin.math.exp
 import kotlin.math.floor
+import kotlin.math.pow
 
 /**
  * The spectrum analyzer of a hi-fi, with the cover behind its glass: the bars are the only windows
@@ -62,7 +63,8 @@ internal object SpectrumScene : Scene() {
         }
         val rising = smooth(0f, .16f, part)
         val level = maxOf(hit(step) * rising * exp(-part * fall), hit(step - 1) * exp(-(part + 1f) * fall))
-        return (level * lerp(1f, .74f, high)).coerceIn(0f, 1f)
+        // A meter shows loudness, which rises much faster than the sound does.
+        return (level * lerp(1f, .8f, high)).coerceIn(0f, 1f).pow(.58f)
     }
 
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Spectrum(song, pen)

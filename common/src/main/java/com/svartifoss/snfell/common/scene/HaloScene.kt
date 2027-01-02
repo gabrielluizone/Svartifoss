@@ -5,6 +5,7 @@ import android.graphics.LinearGradient
 import android.graphics.Path
 import android.graphics.RectF
 import android.graphics.Shader
+import android.graphics.SweepGradient
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.mix
 import com.svartifoss.snfell.common.scene.SceneMath.CENTER
@@ -13,6 +14,7 @@ import com.svartifoss.snfell.common.scene.SceneMath.smooth
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.BLACK
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
 import kotlin.math.PI
+import kotlin.math.abs
 import kotlin.math.asin
 import kotlin.math.cos
 import kotlin.math.exp
@@ -25,9 +27,9 @@ import kotlin.math.sin
  * dog, climbs out of the snow on one side as the song begins and sets on the other as it ends.
  */
 internal object HaloScene : Scene() {
-    private const val SUN_Y = 96f
-    private const val SUN = 31f
-    private const val RING = 77f
+    private const val SUN_Y = 99f
+    private const val SUN = 37f
+    private const val RING = 79f
     private const val HORIZON = 140f
     private const val CRYSTALS = 34
     private const val AROUND = 2f * PI.toFloat()
@@ -51,15 +53,12 @@ internal object HaloScene : Scene() {
         private val edge = coverEdge(song, CENTER, SUN_Y, SUN, .6f)
         private val light = song.colors.m[80]
         private val core = mix(song.colors.m[90], WHITE, .6f)
-        private val tail = LinearGradient(0f, 0f, 26f, 0f, faded(core, .7f), faded(core, 0f), Shader.TileMode.CLAMP)
+        // The spot is drawn out along the ring, and is gone a little way to each side.
+        private val drawnOut = SweepGradient(0f, 0f, intArrayOf(core, faded(core, 0f), faded(core, 0f), core),
+                floatArrayOf(0f, .045f, .955f, 1f))
         private val wide = RectF(CENTER - SIZE, SUN_Y - SIZE, CENTER + SIZE, SUN_Y + SIZE)
         private val heard = Path()
         private var heardTo = -1f
-        private val tangent = Path().apply {
-            moveTo(CENTER - 46f, SUN_Y - RING - 7f)
-            cubicTo(CENTER - 26f, SUN_Y - RING - 6f, CENTER - 14f, SUN_Y - RING - 1f, CENTER, SUN_Y - RING - 1f)
-            cubicTo(CENTER + 14f, SUN_Y - RING - 1f, CENTER + 26f, SUN_Y - RING - 6f, CENTER + 46f, SUN_Y - RING - 7f)
-        }
         private val glint = Path()
         private val tempo = tempoOf(song, 72f, 104f)
 
@@ -67,12 +66,8 @@ internal object HaloScene : Scene() {
             val canvas = pen.canvas
             val beat = if (now.details) beatOf(now, tempo, decay = 2.4f) else 0f
             if (now.ground) pen.picture(ground)
-            pen.glow(CENTER, SUN_Y, SUN + 26f + 5f * beat, light, .42f + .14f * beat)
+            pen.glow(CENTER, SUN_Y, SUN + 24f + 5f * beat, light, .42f + .14f * beat)
             pen.picture(ring, if (now.isMessage) .5f else .34f)
-            if (now.details) {
-                canvas.drawPath(tangent, pen.stroke(faded(core, .2f), 2.6f, round = true))
-                canvas.drawPath(tangent, pen.stroke(faded(core, .3f), .8f, round = true))
-            }
             if (!now.isMessage) {
                 val at = dogAt(now.heard)
                 canvas.save()
@@ -103,14 +98,18 @@ internal object HaloScene : Scene() {
             val canvas = pen.canvas
             val x = CENTER + RING * cos(at)
             val y = SUN_Y + RING * sin(at)
-            pen.glow(x, y, 17f + 4f * beat, light, .6f + .3f * beat)
+            // Its light runs out away from the sun.
+            pen.glow(x + 5f * cos(at), y + 5f * sin(at), 20f + 4f * beat, light, .55f + .3f * beat)
+            pen.glow(x, y, 9f + 2f * beat, core, .8f)
             canvas.save()
-            canvas.translate(x, y)
+            canvas.translate(CENTER, SUN_Y)
             canvas.rotate(degrees(at))
-            // Light is drawn out away from the sun.
-            if (now.details) canvas.drawRect(0f, -1.5f, 26f, 1.5f, pen.shade(tail))
-            canvas.drawOval(-3f, -5f, 4f, 5f, pen.fill(core))
+            val line = pen.stroke(WHITE, 3.4f)
+            line.shader = drawnOut
+            canvas.drawArc(-RING, -RING, RING, RING, -16f, 32f, false, line)
+            line.shader = null
             canvas.restore()
+            canvas.drawCircle(x, y, 3.1f, pen.fill(mix(core, WHITE, .6f)))
         }
 
         /** Crystals sink through the air and flash where they turn towards the light. */
@@ -134,7 +133,7 @@ internal object HaloScene : Scene() {
 
     /**
      * The ring alone. Its inner edge is sharp and its light runs out beyond it, as in the sky, where
-     * the colours lie in that order too.
+     * the colours lie in that order too. A second arc opens away from it at its top, where they touch.
      */
     private fun ring(song: SceneSong, pen: ScenePen): Bitmap {
         val inner = mix(song.colors.m[70], WHITE, .1f)
@@ -143,7 +142,10 @@ internal object HaloScene : Scene() {
         return pen.dots(song.scale * .75f, SIZE, SIZE) { x, y ->
             val from = hypot(x - CENTER, y - SUN_Y) - RING
             val rise = smooth(-4.5f, 0f, from)
-            val strength = rise * exp(-maxOf(0f, from) / 7.5f) * smooth(HORIZON + 1f, HORIZON - 9f, y)
+            val aside = abs(x - CENTER)
+            val above = SUN_Y - RING - aside * aside / 190f - y
+            val arc = .5f * exp(-aside / 20f) * smooth(-3f, 0f, above) * exp(-maxOf(0f, above) / 5f)
+            val strength = maxOf(rise * exp(-maxOf(0f, from) / 7.5f), arc) * smooth(HORIZON + 1f, HORIZON - 9f, y)
             if (strength < .004f) 0 else {
                 val color = if (from < 2f) mix(inner, middle, smooth(-3f, 2f, from)) else mix(middle, outer, smooth(2f, 11f, from))
                 faded(color, strength)
@@ -193,9 +195,9 @@ internal object HaloScene : Scene() {
     }
 
     override fun lines(now: SceneMoment): List<SceneLine> = listOf(
-            SceneLine(SceneLine.Part.CLOCK, y = 50f, size = 13f, color = faded(WHITE, .88f), width = 70f, top = 36f),
-            SceneLine(SceneLine.Part.TITLE, y = 171f, size = 18f, color = WHITE,
-                    width = SceneMath.lineWidth(171f, 18f, 16f), top = 155f, min = 12f),
+            SceneLine(SceneLine.Part.CLOCK, y = 51f, size = 13f, color = faded(WHITE, .9f), width = 70f, top = 37f),
+            SceneLine(SceneLine.Part.TITLE, y = 170f, size = 18f, color = WHITE,
+                    width = SceneMath.lineWidth(170f, 18f, 16f), top = 154f, min = 12f),
             SceneLine(SceneLine.Part.ARTIST, y = 187f, size = 12f, color = mix(now.colors.m[90], WHITE, .4f),
                     width = SceneMath.lineWidth(187f, 12f, 16f), top = 176f),
             SceneLine(SceneLine.Part.TIME, now.time(drawnUp = false), y = 202f, size = 10.5f,

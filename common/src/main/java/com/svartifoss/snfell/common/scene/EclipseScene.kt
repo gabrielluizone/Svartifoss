@@ -66,7 +66,7 @@ internal object EclipseScene : Scene() {
             if (now.isMessage) return
             val at = beadAt(now.heard)
             canvas.drawArc(CENTER - MOON, CENTER - MOON, CENTER + MOON, CENTER + MOON, -90f, at, false,
-                    pen.stroke(mix(fire, WHITE, .35f), 2.4f, round = true))
+                    pen.stroke(mix(fire, WHITE, .5f), 2.2f, round = true))
             diamond(pen, now, at, beat)
         }
 

@@ -15,7 +15,9 @@ import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
 import kotlin.math.PI
 import kotlin.math.acos
 import kotlin.math.atan2
+import kotlin.math.cos
 import kotlin.math.hypot
+import kotlin.math.sin
 
 /**
  * A turntable seen from above. The record is pressed in the cover's colour and the cover is its
@@ -23,20 +25,21 @@ import kotlin.math.hypot
  * once in a song, and the grooves already played shine in the cover's light.
  */
 internal object VinylScene : Scene() {
-    private const val DISC_X = 106f
-    private const val DISC_Y = 113f
-    private const val PLATTER = 101f
-    private const val DISC = 95f
+    // Left of the middle, so that the whole arm is on the glass. The names are on the record's axis.
+    private const val DISC_X = 104f
+    private const val DISC_Y = 114f
+    private const val PLATTER = 98.5f
+    private const val DISC = 93f
     private const val LABEL = 37f
     private const val COVER = 32f
 
     /** The first and the last groove the needle is on. */
-    private const val FIRST = 90f
+    private const val FIRST = 88f
     private const val LAST = 45f
     private const val GAPS = 5
 
-    private const val PIVOT_X = 199f
-    private const val PIVOT_Y = 48f
+    private const val PIVOT_X = 192f
+    private const val PIVOT_Y = 48.5f
     private const val ARM = 110f
     private const val TURN = 33.333f / 60f * 360f
 
@@ -49,6 +52,12 @@ internal object VinylScene : Scene() {
     /** Which way the arm points, in degrees from three o'clock, for its needle to be on [groove]. */
     fun armAt(groove: Float): Float =
             towardDisc - degrees(acos((reach * reach + ARM * ARM - groove * groove) / (2f * reach * ARM)))
+
+    /** Where the needle then is around the record, in degrees from three o'clock. */
+    private fun needleAt(arm: Float): Float {
+        val angle = arm / 180f * PI.toFloat()
+        return degrees(atan2(PIVOT_Y + ARM * sin(angle) - DISC_Y, PIVOT_X + ARM * cos(angle) - DISC_X))
+    }
 
     /** Beside the record, where the arm waits while there is no song. */
     private val REST = armAt(FIRST) - 12f
@@ -69,6 +78,10 @@ internal object VinylScene : Scene() {
         private val steel = LinearGradient(0f, -2.6f, 0f, 2.6f,
                 intArrayOf(mix(0xFFF4F5F7.toInt(), song.colors.m[90], .2f), mix(0xFF8E939B.toInt(), song.colors.m[60], .15f)),
                 null, Shader.TileMode.CLAMP)
+        // The groove comes into light on its way to the needle, and is dark again behind it: a whole
+        // ring would run through the clock and the names.
+        private val coming = SweepGradient(0f, 0f, intArrayOf(groove, faded(groove, 0f), faded(groove, 0f), groove),
+                floatArrayOf(0f, .03f, .72f, 1f))
         private val dark = mix(0xFF23252A.toInt(), song.colors.m[20], .2f)
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
@@ -76,10 +89,18 @@ internal object VinylScene : Scene() {
             if (now.ground) pen.picture(ground)
             pen.picture(record)
             val at = grooveAt(now.heard)
+            val arm = if (now.isMessage) REST else armAt(at)
             if (!now.isMessage) {
-                // What was played, from the edge to the needle, and the groove the needle is in.
+                // What was played, from the edge to the needle, and the groove it is in.
                 canvas.drawCircle(DISC_X, DISC_Y, (DISC + at) / 2f, pen.stroke(faded(shine, .2f), DISC - at))
-                canvas.drawCircle(DISC_X, DISC_Y, at, pen.stroke(faded(groove, .55f + .35f * now.flow), .9f))
+                canvas.save()
+                canvas.translate(DISC_X, DISC_Y)
+                canvas.rotate(needleAt(arm))
+                val line = pen.stroke(faded(WHITE, .6f + .4f * now.flow), 1.2f)
+                line.shader = coming
+                canvas.drawArc(-at, -at, at, at, -100f, 111f, false, line)
+                line.shader = null
+                canvas.restore()
             }
             canvas.save()
             canvas.translate(DISC_X, DISC_Y)
@@ -96,7 +117,7 @@ internal object VinylScene : Scene() {
             canvas.restore()
             pen.pausedMark(DISC_X, DISC_Y, 14f, shown = if (now.isMessage) 0f else 1f - now.flow)
             canvas.drawCircle(DISC_X, DISC_Y, 2.1f, pen.fill(if (now.flow < .5f && !now.isMessage) 0 else 0xFFD9DCE0.toInt()))
-            arm(pen, if (now.isMessage) REST else armAt(at))
+            arm(pen, arm)
         }
 
         private fun arm(pen: ScenePen, angle: Float) {
@@ -110,13 +131,13 @@ internal object VinylScene : Scene() {
             canvas.restore()
             canvas.save()
             canvas.translate(PIVOT_X, PIVOT_Y)
-            canvas.drawCircle(0f, 0f, 14f, pen.fill(dark))
-            canvas.drawCircle(0f, 0f, 14f, pen.stroke(faded(WHITE, .18f), .8f))
+            canvas.drawCircle(0f, 0f, 11f, pen.fill(dark))
+            canvas.drawCircle(0f, 0f, 11f, pen.stroke(faded(WHITE, .22f), .8f))
             canvas.rotate(angle)
-            canvas.drawRoundRect(-30f, -7f, -14f, 7f, 2f, 2f, pen.fill(mix(dark, WHITE, .16f)))
-            canvas.drawRect(-15f, -2.3f, ARM - 13f, 2.3f, pen.shade(steel))
-            canvas.drawCircle(0f, 0f, 7.5f, pen.fill(mix(dark, WHITE, .3f)))
-            canvas.drawCircle(0f, 0f, 7.5f, pen.stroke(faded(BLACK, .4f), .8f))
+            canvas.drawRoundRect(-27f, -6f, -13f, 6f, 2f, 2f, pen.fill(mix(dark, WHITE, .16f)))
+            canvas.drawRect(-14f, -2.3f, ARM - 13f, 2.3f, pen.shade(steel))
+            canvas.drawCircle(0f, 0f, 6.6f, pen.fill(mix(dark, WHITE, .3f)))
+            canvas.drawCircle(0f, 0f, 6.6f, pen.stroke(faded(BLACK, .4f), .8f))
             canvas.drawCircle(0f, 0f, 2.4f, pen.fill(dark))
             // The head, turned a little inwards as real ones are, with the needle under its end.
             canvas.translate(ARM - 15f, 0f)
@@ -176,13 +197,16 @@ internal object VinylScene : Scene() {
     }
 
     override fun lines(now: SceneMoment): List<SceneLine> = listOf(
-            SceneLine(SceneLine.Part.CLOCK, y = 47f, size = 12f, color = faded(WHITE, .8f), width = 66f, top = 33f),
-            SceneLine(SceneLine.Part.TITLE, y = 177f, size = 17f, color = WHITE,
-                    width = SceneMath.lineWidth(177f, 17f, 18f), top = 162f, min = 12f),
-            SceneLine(SceneLine.Part.ARTIST, y = 192f, size = 11.5f, color = mix(now.colors.m[80], WHITE, .25f),
-                    width = SceneMath.lineWidth(192f, 11.5f, 18f), top = 181f),
-            SceneLine(SceneLine.Part.TIME, now.time(drawnUp = false), y = 206f, size = 10.5f,
-                    color = faded(WHITE, .7f), width = SceneMath.lineWidth(206f, 10.5f, 14f), top = 195f))
+            SceneLine(SceneLine.Part.CLOCK, x = DISC_X, y = 47f, size = 12.5f, color = faded(WHITE, .85f), width = 66f, top = 33f),
+            SceneLine(SceneLine.Part.TITLE, x = DISC_X, y = 174f, size = 17f, color = WHITE,
+                    width = room(174f, 17f, 12f), top = 159f, min = 12f),
+            SceneLine(SceneLine.Part.ARTIST, x = DISC_X, y = 188.5f, size = 11.5f, color = mix(now.colors.m[80], WHITE, .25f),
+                    width = room(188.5f, 11.5f, 13f), top = 178f),
+            SceneLine(SceneLine.Part.TIME, now.time(drawnUp = false), x = DISC_X, y = 201.5f, size = 10.5f,
+                    color = faded(WHITE, .72f), width = room(201.5f, 10.5f, 12f), top = 191f))
+
+    /** The widest a line around the record's axis may be, as [SceneMath.lineWidth] is around the glass's. */
+    private fun room(y: Float, size: Float, margin: Float) = SceneMath.lineWidth(y, size, margin) - 2f * (CENTER - DISC_X)
 
     override fun speed(now: SceneMoment): Float = when {
         !now.playing || now.isMessage -> 0f
@@ -207,7 +231,7 @@ internal object VinylScene : Scene() {
             pen.text(it, DISC_X, DISC_Y + 10f, Lettering(SceneFont(now.clockFamily), 29f), now.ink(.88f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 180f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.6f), 128f, min = 12f)
+            pen.line(now.title, DISC_X, 180f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.6f), 128f, min = 12f)
         }
     }
 
