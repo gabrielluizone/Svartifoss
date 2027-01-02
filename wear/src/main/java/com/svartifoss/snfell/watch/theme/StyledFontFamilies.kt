@@ -16,6 +16,12 @@ private val WITH_WEIGHTS = setOf(
         "roboto", "google_sans", "google_sans_flex", "poppins", "montserrat", "serif", "monospace", "cursive")
 
 /**
+ * Off until Snafell has seen it: "OutThere", a theme in the gallery, chose the heaviest title and the
+ * watch has always drawn it light, so its look changes with this.
+ */
+private const val FOLLOWS_WEIGHT = false
+
+/**
  * The family [key] with the weight and the slant that [spec] has for one text.
  *
  * Most families of the app are one file each, and [watchFontFamily] tells Compose that it is the
@@ -30,11 +36,12 @@ private val WITH_WEIGHTS = setOf(
 fun watchFontFamily(key: String?, spec: WatchTypography.TextSpec): FontFamily {
     val shown = watchFontFamily(key)
     if (key == null || key in WITH_WEIGHTS) return shown
+    val weight = if (FOLLOWS_WEIGHT) spec.weight.coerceIn(1, 1000) else 400
     // Compose slants the letters of a file by itself.
-    if (spec.weight == 400 && (!spec.italic || bundledFontFile(key) != null)) return shown
+    if (weight == 400 && (!spec.italic || bundledFontFile(key) != null)) return shown
     // The plain one is for what borrows the family of a text but not its weight, as the table of
     // Metadata does.
-    return FontFamily(StyledFont(key, spec.weight.coerceIn(1, 1000), spec.italic, shown),
+    return FontFamily(StyledFont(key, weight, spec.italic, shown),
             StyledFont(key, 400, italic = false, shown))
 }
 
