@@ -2465,10 +2465,11 @@ internal fun NowPlayingFaceState.blockVerticalArrangement(
 
 private fun NowPlayingFaceState.blockTopClearanceFraction(): Float = TitleBand.movedTop(showClock)
 
-/** The shared mini-button row or Up Next pill occupies the bottom band when its top is below 1. */
+/** The shared mini-button row or Up Next pill occupies the bottom band when its top is below 1, and
+ *  on the always-on screen the playback buttons can. */
 private fun NowPlayingFaceState.blockBottomClearanceFraction(): Float = maxOf(
         EDGE_MARGIN_FRACTION,
-        (1f - miniButtonsTopFraction).coerceAtLeast(0f))
+        (1f - minOf(miniButtonsTopFraction, ambientTransportTop ?: 1f)).coerceAtLeast(0f))
 
 /** Roughly two lines of track text plus its breathing room - the block most faces compose. */
 private const val ASSUMED_BLOCK_FRACTION = 0.20f

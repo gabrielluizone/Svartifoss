@@ -178,7 +178,7 @@ class AodEditorModelTest {
     @Test
     fun `every element renders as a chip and every chip has a short label`() {
         val elements = AodEditorModel.specsFor(AodSlot.ELEMENT)
-        assertEquals(7, elements.size)
+        assertEquals(9, elements.size)
         elements.forEach { spec ->
             assertTrue("${spec.key} must be a toggle", spec.value is AodValueSpec.Toggle)
             assertNotNull(

@@ -58,7 +58,7 @@ internal fun AmbientExtras(state: NowPlayingFaceState) {
 }
 
 /** The small clock of the host, which is a View: how wide it is and what it stands on, in dp. */
-internal data class AmbientSmallClock(val width: Float, val baseline: Float, val size: Float)
+data class AmbientSmallClock(val width: Float, val baseline: Float, val size: Float)
 
 @Composable
 private fun AmbientTransportRow(state: NowPlayingFaceState, screen: Dp) {

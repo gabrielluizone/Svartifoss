@@ -121,6 +121,8 @@ class AodDeviceScreenshotTest {
         for (style in styles) shootDimmed("aod_all_${watch}_$style", of(style))
         for (style in listOf("classic", "chrono", "verse", "metadata", "basalt", "lunar", "cassette"))
             shootDimmed("aod_paused_${watch}_$style", of(style), playing = false)
+        for (style in listOf("chrono", "minute_ring", "artist")) for (place in listOf("top", "bottom"))
+            shootDimmed("aod_text_${watch}_${style}_$place", of(style, "wear_text_block_position" to place))
         for (style in listOf("poster", "studio", "immersive"))
             shootDimmed("aod_no_up_next_${watch}_$style", of(style, "wear_aod_show_pills" to false))
         for (style in listOf("classic", "chrono", "basalt"))

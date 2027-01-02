@@ -126,6 +126,11 @@ class AodPreviewScreenshotTest {
             set("expressive", "wear_aod_style" to style, "wear_aod_show_pills" to false)
             shootPreview("aod_preview_no_up_next_$style")
         }
+        for (style in listOf("chrono", "minute_ring", "artist")) for (place in listOf("top", "bottom")) {
+            set("expressive", "wear_aod_style" to style, "wear_text_block_position" to place,
+                    "wear_aod_show_date" to true)
+            shootPreview("aod_preview_text_${style}_$place")
+        }
         for (style in listOf("classic", "verse", "basalt", "chrono")) for (cover in listOf(true, false)) {
             set("expressive", "wear_aod_style" to style, "wear_aod_show_art" to cover, "wear_aod_color_mode" to "album",
                     "wear_aod_show_date" to true)

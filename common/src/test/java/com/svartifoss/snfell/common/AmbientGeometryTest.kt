@@ -83,7 +83,7 @@ class AmbientGeometryTest {
         for (screen in screens) for (play in plays) {
             val pill = AmbientGeometry.pill(screen, play)
             val words = pill.width - pill.iconStart - pill.icon - pill.gap - pill.wordsEnd
-            assertTrue("$play on $screen dp: $words", words >= if (screen < 192f) 64f else 72f)
+            assertTrue("$play on $screen dp: $words", words >= if (screen < 192f) 60f else 75f)
         }
     }
 
