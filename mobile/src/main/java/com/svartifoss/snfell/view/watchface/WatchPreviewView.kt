@@ -99,6 +99,7 @@ import com.svartifoss.snfell.common.ProgressShape
 import com.svartifoss.snfell.common.OverlayBackdropPatterns
 import com.svartifoss.snfell.common.GlassEdge
 import com.svartifoss.snfell.common.CoverInk
+import com.svartifoss.snfell.common.GradientPaint
 import com.svartifoss.snfell.common.GroundPicture
 import com.svartifoss.snfell.common.GroundVeil
 import com.svartifoss.snfell.common.MeterInk
@@ -515,7 +516,7 @@ class WatchPreviewView @JvmOverloads constructor(
 
     private val prefs: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
 
-    private val fillPaint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val fillPaint = GradientPaint(Paint.ANTI_ALIAS_FLAG)
 
     /** The shadow of a cover cut as a moon, mirroring the watch's `moonShadow`. One follows the
      *  song and one stands still, so that neither is made again for the other. */
@@ -4793,8 +4794,11 @@ class WatchPreviewView @JvmOverloads constructor(
      *
      * The watch draws these in one pass for a reason the preview inherits: the order is a choice
      * now, so it cannot be expressed by which function this file happens to call first.
+     *
+     * Every layout but Classic and Matejdro draws its gradients with Compose there: [GradientPaint].
      */
     private fun drawBackgroundLayers(canvas: Canvas, geometry: PreviewGeometry) {
+        fillPaint.whole = face != "classic" && face != "matejdro"
         backgroundLayers.forEach { layer ->
             when (layer) {
                 is ResolvedBackgroundLayer.Wash ->
@@ -4808,6 +4812,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     drawAccentFloor(canvas, geometry, layer.style, layer.color, layer.strength)
             }
         }
+        fillPaint.whole = false
     }
 
     /** A shading layer's tint, mirroring the watch's own `layerShadingColor`. */
