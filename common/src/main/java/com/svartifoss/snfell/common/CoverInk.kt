@@ -42,9 +42,10 @@ object CoverInk {
 
     /** The [ink] of some letters, and whether they need the soft shadow as well. */
     data class Letters(val ink: Int, val shadowed: Boolean = false) {
-        /** The ink at the [opacity] the user gave the line. Over a cover that takes some of it away it
-         *  comes out as a little more, by the [shadowPasses]. */
-        fun at(opacity: Float): Int = (ink and 0x00FFFFFF) or ((opacity.coerceIn(0f, 1f) * 255f).roundToInt() shl 24)
+        /** The ink at the [opacity] the user gave the line, which is a little more where the cover
+         *  takes some of it away. */
+        fun at(opacity: Float): Int = (ink and 0x00FFFFFF) or
+                (((if (shadowed) opacity * 1.5f else opacity).coerceIn(0f, 1f) * 255f).roundToInt() shl 24)
     }
 
     /**
