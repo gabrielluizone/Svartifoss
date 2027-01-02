@@ -64,6 +64,15 @@ class QuickPanelStackTest {
     }
 
     @Test
+    fun `the output in use is a block to add, and no panel has it before that`() {
+        val output = QuickPanelStack.newBlock(QuickPanelBlockType.OUTPUT)
+        assertTrue(QuickPanelBlockType.OUTPUT in QuickPanelStack.missingTypes(QuickPanelStack.implicitStack()))
+        val encoded = QuickPanelStack.encode(QuickPanelStack.add(QuickPanelStack.implicitStack(), output))
+        assertEquals("1|header|buttons|upnext|actions|output", encoded)
+        assertEquals(output, QuickPanelStack.parse(encoded)!!.last())
+    }
+
+    @Test
     fun `one panel has one encoding`() {
         // Defaults are dropped, so a block that was tuned back to its default encodes the same as
         // one never touched - and an explicit default in an incoming value reads back the same too.

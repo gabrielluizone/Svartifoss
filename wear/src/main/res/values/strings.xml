@@ -46,6 +46,7 @@
          chip about 50dp wide, so they are kept to one short word. -->
     <string name="quick_block_all_actions">All actions</string>
     <string name="quick_block_favorites">Favorites</string>
+    <string name="quick_block_output">Audio output</string>
     <string name="quick_tool_speed">Speed</string>
     <string name="quick_tool_lyrics">Lyrics</string>
     <string name="quick_tool_queue">Queue</string>

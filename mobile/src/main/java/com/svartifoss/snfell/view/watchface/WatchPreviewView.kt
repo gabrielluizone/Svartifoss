@@ -41,6 +41,8 @@ import android.text.TextUtils
 import android.util.AttributeSet
 import android.view.View
 import android.view.ViewGroup
+import androidx.annotation.DrawableRes
+import androidx.annotation.StringRes
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.core.graphics.ColorUtils
 import androidx.palette.graphics.Palette
@@ -9997,9 +9999,14 @@ class WatchPreviewView @JvmOverloads constructor(
                     drawPanelBlockFavorites(canvas, geometry, dp, y, left, right, block, accent)
                 QuickPanelBlockType.LYRIC ->
                     drawPanelBlockLyric(canvas, dp, y, left, right, accent)
+                // A sample, as the song is: the name of a real device stays on this phone's screens.
+                QuickPanelBlockType.OUTPUT ->
+                    drawPanelBlockPill(canvas, dp, y, left, right, accent,
+                            R.drawable.ic_headphones, R.string.audio_output_wired)
                 QuickPanelBlockType.ACTIONS ->
                     if (block.actionsMode == ActionsMode.BUTTON) {
-                        drawPanelBlockActionsButton(canvas, dp, y, left, right, accent)
+                        drawPanelBlockPill(canvas, dp, y, left, right, accent,
+                                commonR.drawable.action_open_menu, R.string.quick_block_all_actions)
                     } else {
                         drawPanelRows(
                                 canvas, geometry, dp, y, left, right,
@@ -10392,27 +10399,29 @@ class WatchPreviewView @JvmOverloads constructor(
         return y
     }
 
-    /** The actions block in its button mode: one pill that opens the menu. */
-    private fun drawPanelBlockActionsButton(
+    /** A block that is one pill to tap: the output in use, and the actions in their button mode. */
+    private fun drawPanelBlockPill(
             canvas: Canvas,
             dp: (Float) -> Float,
             top: Float,
             left: Float,
             right: Float,
-            accent: Int
+            accent: Int,
+            @DrawableRes icon: Int,
+            @StringRes label: Int
     ): Float {
         val rectTop = top + dp(QuickPanelGeometry.GAP_DP)
         val rect = RectF(left, rectTop, right, rectTop + dp(54f))
         val skin = quickSkin(quickPanelStyle, active = false, row = true, accent = accent)
         drawSkin(canvas, rect, skin, dp)
-        drawActionIcon(canvas, null, commonR.drawable.action_open_menu,
+        drawActionIcon(canvas, null, icon,
                 rect.left + dp(30f), rect.centerY(), dp(24f), skin.onColor)
         textPaint.textAlign = Paint.Align.LEFT
         textPaint.typeface = watchUiTypeface(bold = true)
         textPaint.textSize = dp(13f)
         textPaint.color = skin.onColor
         canvas.drawText(
-                ellipsize(context.getString(R.string.quick_block_all_actions), rect.width() - dp(66f)),
+                ellipsize(context.getString(label), rect.width() - dp(66f)),
                 rect.left + dp(52f), rect.centerY() + dp(4f), textPaint)
         textPaint.textAlign = Paint.Align.CENTER
         return rect.bottom

@@ -235,6 +235,7 @@ import com.svartifoss.snfell.watch.view.shortcut.showContinueOnPhone
 import com.svartifoss.snfell.common.PhoneAudioBlock
 import com.svartifoss.snfell.common.TransportRefusal
 import com.svartifoss.snfell.watch.communication.WatchAppShutdown
+import com.svartifoss.snfell.watch.communication.CustomListItemWithIcon
 import com.svartifoss.snfell.watch.communication.CustomListWithBitmaps
 import com.svartifoss.snfell.watch.communication.UiOpenServiceConnection
 import com.svartifoss.snfell.watch.communication.WatchInfoSender
@@ -1533,6 +1534,7 @@ class MainActivity : WearCompanionWatchActivity(),
         viewModel.preferences.observeForever(preferencesChangeObserver)
         viewModel.volume.observe(this, phoneVolumeListener)
         viewModel.sleepTimer.observe(this, sleepTimerListener)
+        viewModel.audioOutput.observe(this, audioOutputListener)
         viewModel.popupVolumeBar.observe(this, volumeBarPopupListener)
         viewModel.openActionsMenu.observe(this, openActionsMenuListener)
         viewModel.openQuickActionsPanel.observe(this, openQuickActionsPanelListener)
@@ -6510,6 +6512,10 @@ class MainActivity : WearCompanionWatchActivity(),
         panelBlockViews?.onSleepTimer(reading)
     }
 
+    private val audioOutputListener = Observer<CustomListItemWithIcon?> { output ->
+        panelBlockViews?.onAudioOutput(output?.listItem?.entryTitle, output?.icon)
+    }
+
     private val playbackPositionObserver = Observer<PlaybackPosition?> { position ->
         // While the crown or a held button moves through the track, the ring shows the pending seek
         // target - don't let the live position ticker yank it back to the playing position. The
@@ -8556,6 +8562,7 @@ class MainActivity : WearCompanionWatchActivity(),
         // The phone keeps the sleep timer. If this app restarted while one was running, the chip
         // would otherwise say "off" until the next time the timer changed.
         if (panelOffersSleepTimer()) viewModel.requestSleepTimer()
+        if (panelShows(QuickPanelBlockType.OUTPUT)) viewModel.requestAudioOutput()
 
         updateQuickActionButtonStates()
 
@@ -8828,6 +8835,10 @@ class MainActivity : WearCompanionWatchActivity(),
                     .putExtra(ProgressActivity.EXTRA_FINE_SPEED, true))
         }
         override fun openTool(tool: QuickPanelTool) = runQuickPanelTool(tool)
+        override fun openAudioOutputs() {
+            hideOverlay()
+            viewModel.openPhoneAudioOutput.call()
+        }
         override fun runMenuAction(index: Int) {
             hideOverlay()
             runMenuEntry(index)
@@ -8917,6 +8928,7 @@ class MainActivity : WearCompanionWatchActivity(),
                 QuickPanelBlockType.TOOLS -> order += blockViews.bindTools(block)
                 QuickPanelBlockType.FAVORITES -> order += bindFavorites(block, blockViews)
                 QuickPanelBlockType.LYRIC -> order += blockViews.bindLyric(block)
+                QuickPanelBlockType.OUTPUT -> order += blockViews.bindOutput()
             }
         }
         // Bound blocks start from whatever they last drew; bring them up to what is true now.
@@ -8925,6 +8937,7 @@ class MainActivity : WearCompanionWatchActivity(),
         blockViews.onSpeed(latestPlaybackSpeed)
         blockViews.onSleepTimer(viewModel.sleepTimer.value ?: SleepTimerReading())
         blockViews.onLyrics(viewModel.lyricsState.value)
+        audioOutputListener.onChanged(viewModel.audioOutput.value)
         return order
     }
 

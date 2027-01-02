@@ -56,6 +56,11 @@ class QuickPanelFoldTest {
     }
 
     @Test
+    fun `the output in use is one row`() {
+        assertEquals(60f, QuickPanelFold.heightDp(QuickPanelBlock(QuickPanelBlockType.OUTPUT), none), 0f)
+    }
+
+    @Test
     fun `the actions block as a button is one row however long the menu is`() {
         val list = QuickPanelBlock(QuickPanelBlockType.ACTIONS)
         val button = list.withActionsMode(ActionsMode.BUTTON)
