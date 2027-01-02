@@ -14,7 +14,7 @@ Comparação de 02/01/2027 com o guia de design do Google para Wear OS (layout a
 | Contraste de 4,5 para 1 em texto pequeno | Artista no Material: 3,5 com capa escura e 3,9 sem capa | Perde transparência até chegar a 4,5 |
 | O mesmo | No Expressive, no Material, no Glance e no KitKat, a cor do artista era medida na parte de baixo da capa, e o texto fica em cima | Medida onde o texto está |
 | O mesmo | Título, tempo e botões brancos sobre capa quase branca sem escurecimento | Pretos só nesse caso |
-| O mesmo | No Classic e no Matejdro, título, artista, tempo e ícones das bordas brancos sobre uma capa clara, também com o escurecimento de fábrica | Cada linha e cada ícone medidos onde estão, e pretos só onde o branco some |
+| O mesmo | Em todos os layouts que escrevem sobre a capa: título, artista, tempo, ícones, progresso e mini buttons somem numa capa clara, e as linhas fracas também num tom médio | Uma regra só (`CoverInk`): cada linha medida onde está. O que se lê não muda, o que está fraco fica mais forte e o que some fica escuro. Tamanhos e desenhos iguais |
 | O mesmo | Hora do alto da tela em White sobre uma capa dessas, em todos os layouts com essa hora | Preta só nesse caso |
 
 Uma cor de relógio escolhida pelo usuário, como Gold ou Custom, fica como foi escolhida. As cenas desenham a própria hora sobre o próprio fundo e não mudam.

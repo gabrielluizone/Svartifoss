@@ -70,16 +70,24 @@ object CoverInk {
     }
 
     /**
-     * A colour of the cover or of the user's, held to [ratio]. On a middle tone no light colour gets
-     * that far and the nearest one that does is almost black, beside a title that stays white there.
-     * So it stays light too, and has to stand out as much as the title.
+     * A colour of the cover or of the user's, on the side of [band] that a white title is on. It is
+     * held to [ratio] over the part it has least to stand out from, and where no tone gets that far,
+     * over most of the band. On a middle tone white itself only reads as a title does, and so does a
+     * colour there: the one that reaches more is almost black, beside a title that stays white.
      */
-    private fun coloured(solid: Int, band: BackdropBand, ratio: Double): Int =
-            if (reads(Legibility.WHITE, band) && !reads(Legibility.WHITE, band, ratio)) {
-                Legibility.over(solid, BackdropBand.uniform(band.typical), Legibility.GLYPH)
-            } else {
-                Legibility.over(solid, band, ratio)
-            }
+    private fun coloured(solid: Int, band: BackdropBand, ratio: Double): Int {
+        val light = reads(Legibility.WHITE, band)
+        val luminance = Legibility.luminance(solid)
+        if (light && luminance < band.typical && reads(solid, band, ratio)) return solid
+        val best = if (light) Legibility.WHITE else Legibility.BLACK
+        val hard = if (light) band.lightest else band.darkest
+        fun reaches(ground: Float) = Legibility.ratioToLuminance(best, ground.toDouble()) >= ratio
+        return when {
+            reaches(hard) -> Legibility.onSide(solid, hard, light, ratio)
+            reaches(band.typical) -> Legibility.onSide(solid, band.typical, light, ratio)
+            else -> Legibility.onSide(solid, band.typical, light, Legibility.GLYPH)
+        }
+    }
 
     private fun isNeutral(color: Int): Boolean {
         val channels = listOf(color shr 16 and 0xFF, color shr 8 and 0xFF, color and 0xFF)

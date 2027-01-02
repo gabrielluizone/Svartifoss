@@ -269,6 +269,23 @@ object Legibility {
     }
 
     /**
+     * [foreground] on the [light] or the dark side of a flat ground, whichever of the two is nearer:
+     * at the nearest tone there that reaches [minRatio], or the extreme where none does. Returned
+     * unchanged when it already reads on that side.
+     */
+    fun onSide(foreground: Int, backgroundLuminance: Float, light: Boolean, minRatio: Double = TEXT): Int {
+        val opaque = foreground or OPAQUE
+        val groundY = backgroundLuminance.coerceIn(0f, 1f) * 100.0
+        val fgY = y(opaque)
+        if ((if (light) fgY >= groundY else fgY <= groundY) &&
+                Contrast.ratioOfYs(fgY, groundY) >= minRatio - RATIO_SLACK) return foreground
+        val groundTone = ColorMath.lstarFromY(groundY)
+        val target = if (light) Contrast.lighterUnsafe(groundTone, minRatio)
+                else Contrast.darkerUnsafe(groundTone, minRatio)
+        return (settle(opaque, target, light, groundY, minRatio) and 0x00FFFFFF) or (foreground and OPAQUE)
+    }
+
+    /**
      * [over], for ink on a translucent capsule of [fill] laid over [band]: each end of the band is
      * mixed with the fill by its alpha before the ink is judged - an opaque fill is a flat ground,
      * a clear one is the band itself. The mix is in luminance rather than in sRGB as the canvas

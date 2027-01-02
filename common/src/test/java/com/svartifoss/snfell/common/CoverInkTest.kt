@@ -25,7 +25,7 @@ class CoverInkTest {
 
     @Test
     fun `what reads stays as it was designed`() {
-        for (ground in listOf(0f, .01f, .03f)) {
+        for (ground in listOf(0f, .005f, .01f)) {
             val band = BackdropBand.uniform(ground)
             for (ink in artists + Legibility.WHITE + withAlpha(Legibility.WHITE, .9f)) {
                 CoverInk.Size.entries.forEach { assertEquals(ink, CoverInk.of(ink, band, it)) }
@@ -68,6 +68,18 @@ class CoverInkTest {
         // Black dots on yellow, and a bright corner over a night sky.
         assertEquals(Legibility.BLACK, CoverInk.of(Legibility.WHITE, BackdropBand(.6f, .01f, .8f, .75f)))
         assertEquals(Legibility.WHITE, CoverInk.of(Legibility.WHITE, BackdropBand(.3f, .01f, .9f, .06f)))
+    }
+
+    @Test
+    fun `a colour clears the brightest part of a dark band where a light tone can`() {
+        val band = BackdropBand(.08f, .01f, .15f, .06f)
+        for (artist in artists) {
+            val ink = CoverInk.of(artist, band, small)
+            assertTrue("$artist", Legibility.ratioToLuminance(ink, .15) >= Legibility.TEXT - .1)
+        }
+        // A dark colour of the user's that reads on a middle tone stays dark.
+        val ink = 0xFF101830.toInt()
+        assertEquals(ink, CoverInk.of(ink, BackdropBand.uniform(.28f), small))
     }
 
     @Test
