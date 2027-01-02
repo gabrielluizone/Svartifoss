@@ -276,7 +276,9 @@ object SceneFaces {
                 SonarScene
             },
             SceneFace(dressed = true, grounded = true, key = "instant", label = R.string.scene_instant, font = "shadows_into_light", clockFont = "dm_sans",
-                    clockWeight = 500, drawsHeard = false) { InstantScene },
+                    clockWeight = 500, drawsHeard = false,
+                    // The photo as drawn has no bar on the always-on screen. It gets one when asked for.
+                    own = mapOf(MiscPreferences.WEAR_AOD_SHOW_PROGRESS.key to "false")) { InstantScene },
             SceneFace(dressed = true, grounded = true, key = "rose_window", label = R.string.scene_rose_window, font = "cinzel", titleWeight = 700,
                     artistWeight = 500, clockWeight = 500, drawsTime = false, hasCoverWindow = true,
                     own = mapOf(

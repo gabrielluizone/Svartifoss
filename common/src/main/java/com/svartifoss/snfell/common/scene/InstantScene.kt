@@ -159,6 +159,9 @@ internal object InstantScene : Scene() {
         pen.reaches(CENTER_Y + TALL / 2f)
         val top = CENTER_Y - TALL / 2f + EDGE
         canvas.drawRect(CENTER - PHOTO / 2f, top, CENTER + PHOTO / 2f, top + PHOTO, pen.stroke(now.ink(.2f), 1f))
+        if (now.showProgress && !now.isMessage) {
+            pen.heardLine(CENTER - PHOTO / 2f, CENTER + PHOTO / 2f, top + PHOTO, now.heard, now.ink(.7f), 1.4f)
+        }
         now.clock?.let {
             pen.clock(it, CENTER, top + PHOTO / 2f + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.88f))
         }

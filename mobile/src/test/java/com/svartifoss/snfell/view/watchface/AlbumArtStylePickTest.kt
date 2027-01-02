@@ -133,8 +133,10 @@ class AlbumArtStylePickTest {
     }
 
     @Test
-    fun `a layout that paints its own backdrop is never given a wash`() {
-        val split = vignette.copy(baseWashDrawn = false)
-        assertNull(AlbumArtStylePick.stackAfter("", "cover", "poster", split))
+    fun `a style picked on Split is seen there, and a plain one gives its cover back`() {
+        val split = following.copy(baseWashDrawn = false)
+        val picked = AlbumArtStylePick.stackAfter("", "cover", "poster", split)!!
+        assertEquals(listOf("poster"), washes(BackgroundLayerStack.parse(picked)!!))
+        assertEquals("", AlbumArtStylePick.stackAfter(picked, "poster", "cover", split))
     }
 }
