@@ -6,6 +6,7 @@ import android.util.Base64
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.common.RemadeFacesMigration
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.config.buttons.SharedControls
 import com.svartifoss.snfell.music.PlaylistShortcutStorage
@@ -125,6 +126,7 @@ object ConfigBackup {
             "center_long_press_repaired",
             "shortcut_artwork_store_repaired",
             MatejdroArtistAutosizeMigration.MARKER_KEY,
+            RemadeFacesMigration.MARKER_KEY,
             "notification_access_prompted",
             "face_reset_prompt_handled",
             "update_last_check_ms",
@@ -397,6 +399,11 @@ object ConfigBackup {
             editor.remove(GlobalActionConfig.hardwarePendingKey(playing = false))
         }
         editor.apply()
+        // A backup from before those layouts were drawn again brings their old look back.
+        if (ConfigBackupSection.WATCH_APPEARANCE in selectedSections &&
+                !prefsJson.has(RemadeFacesMigration.MARKER_KEY)) {
+            RemadeFacesMigration.run(preferences, again = true)
+        }
 
         // Push the restored shortcut library to the watch's dedicated cache so it appears there
         // without waiting for the next manual edit.

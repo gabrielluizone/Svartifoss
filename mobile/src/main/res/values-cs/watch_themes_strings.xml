@@ -61,16 +61,10 @@
 
     <string name="watch_theme_face_classic">Klasický</string>
     <string name="watch_theme_face_expressive">Expresivní</string>
-    <string name="watch_theme_face_vinyl">Vinyl</string>
     <string name="watch_theme_face_poster">Plakát</string>
     <string name="watch_theme_face_studio">Studio</string>
-    <string name="watch_theme_face_halo">Halo</string>
-    <string name="watch_theme_face_aurora">Aurora</string>
-    <string name="watch_theme_face_eclipse">Eclipse AMOLED</string>
-    <string name="watch_theme_face_spectrum">Spektrum</string>
     <string name="watch_theme_face_material">Material</string>
     <string name="watch_theme_face_immersive">Pohlcující</string>
-    <string name="watch_theme_face_depth">Hloubka</string>
     <string name="watch_theme_face_carousel">Karusel</string>
     <string name="watch_theme_face_chat">Chat</string>
     <string name="watch_theme_face_split">Rozdělený</string>

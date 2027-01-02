@@ -14,9 +14,7 @@ class ThemeAppearanceTest {
     fun `allowlist contains every renderer and no custom scope`() {
         assertEquals(
                 setOf(
-                        "classic", "expressive", "vinyl", "poster", "studio",
-                        "halo", "aurora", "eclipse", "spectrum", "material", "immersive",
-                        "depth", "carousel", "chat", "split", "note", "verse", "metadata",
+                        "classic", "expressive", "poster", "studio", "material", "immersive", "carousel", "chat", "split", "note", "verse", "metadata",
                         "artist", "ribbon", "frame", "matejdro", "now_playing", "kitkat") +
                         SceneFaces.KEYS,
                 ThemeAppearance.ALLOWED_BASE_FACES)

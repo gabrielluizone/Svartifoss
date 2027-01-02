@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">青図</string>
     <string name="panel_skin_stitched">ステッチ</string>
     <string name="panel_skin_pager">ポケベル</string>
+    <string name="scene_vinyl">ビニール</string>
+    <string name="scene_halo">ハロー</string>
+    <string name="scene_aurora">オーロラ</string>
+    <string name="scene_eclipse">エクリプス</string>
+    <string name="scene_spectrum">スペクトラム</string>
+    <string name="scene_depth">奥行き</string>
 </resources>

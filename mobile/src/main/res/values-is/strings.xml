@@ -553,16 +553,10 @@
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
         <item>Expressive</item>
-        <item>Vinyl</item>
         <item>Poster</item>
         <item>Studio</item>
-        <item>Halo</item>
-        <item>Aurora</item>
-        <item>Eclipse AMOLED</item>
-        <item>Spectrum</item>
         <item>Material</item>
         <item>Immersive</item>
-        <item>Dýpt</item>
         <item>Hringekja</item>
         <item>Chat</item>
         <item>Split</item>
@@ -579,16 +573,10 @@
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -624,7 +612,6 @@
         <item>Klassískt</item>
         <item>Expressive (útlína)</item>
         <item>Material (útlína)</item>
-        <item>AMOLED-stýringar</item>
         <item>Chrono (stór klukka)</item>
         <item>Mínútuhringur</item>
         <item>Stuðlabergsrammi</item>
@@ -645,7 +632,6 @@
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

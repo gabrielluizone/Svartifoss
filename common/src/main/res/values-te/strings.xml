@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">బ్లూప్రింట్</string>
     <string name="panel_skin_stitched">కుట్టు</string>
     <string name="panel_skin_pager">పేజర్</string>
+    <string name="scene_vinyl">Vinyl</string>
+    <string name="scene_halo">Halo</string>
+    <string name="scene_aurora">Aurora</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">Spectrum</string>
+    <string name="scene_depth">Depth</string>
 </resources>

@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">Bản vẽ kỹ thuật</string>
     <string name="panel_skin_stitched">Đường may</string>
     <string name="panel_skin_pager">Máy nhắn tin</string>
+    <string name="scene_vinyl">Vinyl</string>
+    <string name="scene_halo">Halo</string>
+    <string name="scene_aurora">Aurora</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">Spectrum</string>
+    <string name="scene_depth">Chiều sâu</string>
 </resources>

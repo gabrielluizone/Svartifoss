@@ -72,9 +72,11 @@ internal object PanelOptionCatalog {
                     resources.getStringArray(extension.values))
         }
         // The layouts' own panels, named after the layouts in every language.
-        val names = SceneFaces.ALL.associate { it.key to resources.getString(it.label) }
+        val names = SceneFaces.ALL.associate { it.panels to it.label }
         val values = PanelSkins.ALL.map { it.key }.toTypedArray()
-        val entries = values.map { names.getValue(it) }.toTypedArray()
+        val entries = PanelSkins.ALL.map { skin ->
+            resources.getString(if (skin.label != 0) skin.label else names.getValue(skin.key))
+        }.toTypedArray()
         // Then the looks that belong to no layout, each under its own name.
         val extraValues = PanelSkins.EXTRA.map { it.key }.toTypedArray()
         val extraEntries = PanelSkins.EXTRA.map { resources.getString(it.label) }.toTypedArray()

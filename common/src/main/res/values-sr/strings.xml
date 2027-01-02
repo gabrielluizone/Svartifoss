@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">Нацрт</string>
     <string name="panel_skin_stitched">Прошивено</string>
     <string name="panel_skin_pager">Пејџер</string>
+    <string name="scene_vinyl">Винил</string>
+    <string name="scene_halo">Ореол</string>
+    <string name="scene_aurora">Аурора</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">Спектар</string>
+    <string name="scene_depth">Дубина</string>
 </resources>

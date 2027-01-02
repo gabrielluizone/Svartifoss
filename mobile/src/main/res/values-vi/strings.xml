@@ -598,16 +598,10 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string-array name="wear_screen_face_entries">
         <item>Cổ điển</item>
         <item>Biểu cảm</item>
-        <item>Vinyl</item>
         <item>Poster</item>
         <item>Studio</item>
-        <item>Halo</item>
-        <item>Aurora</item>
-        <item>Eclipse AMOLED</item>
-        <item>Spectrum</item>
         <item>Material</item>
         <item>Đắm chìm</item>
-        <item>Chiều sâu</item>
         <item>Băng chuyền</item>
         <item>Trò chuyện</item>
         <item>Chia đôi</item>
@@ -624,16 +618,10 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -669,7 +657,6 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
         <item>Cổ điển</item>
         <item>Biểu cảm (viền)</item>
         <item>Material (viền)</item>
-        <item>Điều khiển AMOLED</item>
         <item>Chrono (đồng hồ lớn)</item>
         <item>Vòng phút</item>
         <item>Khung bazan</item>
@@ -690,7 +677,6 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

@@ -41,7 +41,7 @@ object AmbientGeometry {
     private const val PLAY_TO_PILL_GAP_DP = 8f
 
     /** What plays and pauses over the pill, or nothing. */
-    enum class Play { NONE, COOKIE, RING, CIRCLE }
+    enum class Play { NONE, COOKIE, RING }
 
     /** The ring's distance from the edge, as a fraction of the screen. */
     const val RING_INSET_FRACTION = .16f
@@ -60,9 +60,6 @@ object AmbientGeometry {
 
     /** Material's ring around play. */
     const val MATERIAL_RING_FRACTION = .30f
-
-    /** The circle around the play mark of the other layouts that have one, from its middle. */
-    const val CENTRE_RADIUS_FRACTION = .12f
 
     /** What the line around Expressive's cookie stays inside its box. */
     private const val COOKIE_RING_INSET_DP = 3f
@@ -117,10 +114,9 @@ object AmbientGeometry {
             Play.NONE -> return lowest
             Play.COOKIE -> FaceGeometry.Expressive.ringBoxDp(screenDp) / 2f - COOKIE_RING_INSET_DP
             Play.RING -> screenDp * MATERIAL_RING_FRACTION / 2f
-            Play.CIRCLE -> screenDp * CENTRE_RADIUS_FRACTION
         }
         val artistEnd = WRITTEN_DP + if (play == Play.COOKIE) screenDp * FaceGeometry.Expressive.TEXT_TOP_FRACTION
-                else topTextDp(screenDp, aboveRing = play == Play.RING)
+                else topTextDp(screenDp, aboveRing = true)
         val gap = max(PLAY_TO_PILL_GAP_DP, screenDp / 2f - radius - artistEnd)
         return min(lowest, screenDp / 2f + radius + gap)
     }

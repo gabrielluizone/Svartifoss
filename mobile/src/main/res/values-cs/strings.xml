@@ -601,16 +601,10 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
     <string-array name="wear_screen_face_entries">
         <item>Klasický</item>
         <item>Expresivní</item>
-        <item>Vinyl</item>
         <item>Plakát</item>
         <item>Studio</item>
-        <item>Halo</item>
-        <item>Aurora</item>
-        <item>Eclipse AMOLED</item>
-        <item>Spektrum</item>
         <item>Material</item>
         <item>Pohlcující</item>
-        <item>Hloubka</item>
         <item>Karusel</item>
         <item>Chat</item>
         <item>Rozdělený</item>
@@ -627,16 +621,10 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -672,7 +660,6 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
         <item>Klasický</item>
         <item>Expressive (obrys)</item>
         <item>Material (obrys)</item>
-        <item>Ovládání AMOLED</item>
         <item>Chrono (velké hodiny)</item>
         <item>Minutový prstenec</item>
         <item>Čedičový rám</item>
@@ -693,7 +680,6 @@ Pokud se s tím setkáváte, můžete touto možností dvojité stisknutí v amb
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

@@ -178,7 +178,7 @@ class CoverInkTest {
 
     @Test
     fun `a layout with a ground of its own is left alone`() {
-        for (face in listOf("chat", "frame", "vinyl", "halo", "aurora", "eclipse", "spectrum", "depth")) {
+        for (face in listOf("chat", "frame")) {
             assertTrue(face, face !in CoverInk.LAYOUTS)
         }
         assertTrue(SceneFaces.KEYS.none { it in CoverInk.LAYOUTS })

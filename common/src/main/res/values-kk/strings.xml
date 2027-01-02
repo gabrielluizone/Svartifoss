@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">Сызба</string>
     <string name="panel_skin_stitched">Тігілген</string>
     <string name="panel_skin_pager">Пейджер</string>
+    <string name="scene_vinyl">Винил</string>
+    <string name="scene_halo">Гало</string>
+    <string name="scene_aurora">Аврора</string>
+    <string name="scene_eclipse">Тұтылуы</string>
+    <string name="scene_spectrum">Спектр</string>
+    <string name="scene_depth">Тереңдік</string>
 </resources>

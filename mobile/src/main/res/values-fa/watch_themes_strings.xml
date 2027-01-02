@@ -60,16 +60,10 @@
 
     <string name="watch_theme_face_classic">کلاسیک</string>
     <string name="watch_theme_face_expressive">اکسپرسیو</string>
-    <string name="watch_theme_face_vinyl">صفحهٔ گرام</string>
     <string name="watch_theme_face_poster">پوستر</string>
     <string name="watch_theme_face_studio">استودیو</string>
-    <string name="watch_theme_face_halo">هاله</string>
-    <string name="watch_theme_face_aurora">آرورا</string>
-    <string name="watch_theme_face_eclipse">خسوف آمولد</string>
-    <string name="watch_theme_face_spectrum">طیف</string>
     <string name="watch_theme_face_material">متریال</string>
     <string name="watch_theme_face_immersive">غوطه‌ور</string>
-    <string name="watch_theme_face_depth">عمق</string>
     <string name="watch_theme_face_carousel">چرخ‌فلک</string>
     <string name="watch_theme_face_chat">گفتگو</string>
     <string name="watch_theme_face_split">دو‌تکه</string>

@@ -579,16 +579,10 @@
     <string-array name="wear_screen_face_entries">
         <item>קלאסי</item>
         <item>אקספרסיבי</item>
-        <item>ויניל</item>
         <item>פוסטר</item>
         <item>סטודיו</item>
-        <item>הילה</item>
-        <item>זוהר קוטבי</item>
-        <item>Eclipse AMOLED</item>
-        <item>ספקטרום</item>
         <item>Material</item>
         <item>סוחף</item>
-        <item>עומק</item>
         <item>קרוסלה</item>
         <item>צ׳אט</item>
         <item>מפוצל</item>
@@ -605,16 +599,10 @@
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -650,7 +638,6 @@
         <item>קלאסי</item>
         <item>אקספרסיבי (מתאר)</item>
         <item>Material (מתאר)</item>
-        <item>פקדי AMOLED</item>
         <item>Chrono (שעון גדול)</item>
         <item>טבעת דקות</item>
         <item>מסגרת בזלת</item>
@@ -671,7 +658,6 @@
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

@@ -46,7 +46,9 @@ class CoverCutTest {
                 // The twenty of 2026-12-31 all take the chosen shape.
                 "herbarium", "saddle", "stack", "zine", "choir", "lumen", "datamosh", "cypher", "eight_oh_eight",
                 "overture", "keys", "hoarfrost", "penzance", "anvil", "porteira", "paredao", "calcadao", "laser",
-                "photocard", "lamplight"),
+                "photocard", "lamplight",
+                // Of the six that came back from the archive, those that show the cover in a window.
+                "vinyl", "halo", "depth"),
                 SceneFaces.ALL.filter { it.hasCoverWindow }.map { it.key }.toSet())
     }
 }

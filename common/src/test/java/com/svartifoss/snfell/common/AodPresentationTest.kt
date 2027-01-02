@@ -76,13 +76,10 @@ class AodPresentationTest {
     }
 
     @Test
-    fun chronoEclipseAndDisabledArtNeverRequestArtworkWork() {
+    fun chronoScenesAndDisabledArtNeverRequestArtworkWork() {
         assertEquals(
                 AodArtworkSpec(visible = false),
                 resolveAodArtwork(true, "chrono", AodArtTreatment.BLUR, "cover"))
-        assertEquals(
-                AodArtworkSpec(visible = false),
-                resolveAodArtwork(true, "eclipse", AodArtTreatment.BLUR, "cover"))
         assertEquals(
                 AodArtworkSpec(visible = false),
                 resolveAodArtwork(false, "material", AodArtTreatment.BLUR, "cover"))

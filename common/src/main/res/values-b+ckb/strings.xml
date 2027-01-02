@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">نەخشەی شین</string>
     <string name="panel_skin_stitched">دوورراو</string>
     <string name="panel_skin_pager">پەیجەر</string>
+    <string name="scene_vinyl">Vinyl</string>
+    <string name="scene_halo">Halo</string>
+    <string name="scene_aurora">Aurora</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">Spectrum</string>
+    <string name="scene_depth">Depth</string>
 </resources>

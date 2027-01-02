@@ -37,16 +37,10 @@ class FaceElementsContractTest {
                 "artist" to ("ArtistFace.kt" to "ArtistFace"),
                 "frame" to ("FrameFace.kt" to "FrameFace"),
                 "ribbon" to ("RibbonFace.kt" to "RibbonFace"),
-                "vinyl" to ("CuratedPlayerFaces.kt" to "VinylComposition"),
                 "poster" to ("CuratedPlayerFaces.kt" to "PosterComposition"),
                 "studio" to ("CuratedPlayerFaces.kt" to "StudioComposition"),
-                "halo" to ("CuratedPlayerFaces.kt" to "HaloComposition"),
-                "aurora" to ("CuratedPlayerFaces.kt" to "AuroraComposition"),
-                "eclipse" to ("CuratedPlayerFaces.kt" to "EclipseComposition"),
-                "spectrum" to ("CuratedPlayerFaces.kt" to "SpectrumComposition"),
                 "material" to ("CuratedPlayerFaces.kt" to "MaterialComposition"),
-                "immersive" to ("CuratedPlayerFaces.kt" to "ImmersiveComposition"),
-                "depth" to ("CuratedPlayerFaces.kt" to "DepthComposition"))
+                "immersive" to ("CuratedPlayerFaces.kt" to "ImmersiveComposition"))
 
         val VIEW_FACES = setOf("classic", "matejdro")
 

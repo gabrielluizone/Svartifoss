@@ -18,7 +18,7 @@ object CenterTapFeedback {
      * and a second one over it would only hide the change.
      */
     private val MARK_IN_THE_MIDDLE =
-            setOf("expressive", "material", "vinyl", "halo", "eclipse") + TransportRow.faces
+            setOf("expressive", "material") + TransportRow.faces
 
     /** The layouts whose button in the middle moves when it is pressed, so a ring adds nothing. */
     private val BUTTON_MOVES = setOf("expressive") + TransportRow.faces
@@ -30,13 +30,9 @@ object CenterTapFeedback {
      *
      * @param actionKey the action assigned to a tap in the middle, null for play or pause
      * @param markShown whether the layout is drawing its own mark at all
-     * @param textShown whether it is drawing a title or an artist: without either, Aurora's button
-     *   moves to the middle
      */
-    fun showsIcon(face: String, actionKey: String?, markShown: Boolean, textShown: Boolean): Boolean {
-        val markInTheMiddle = face in MARK_IN_THE_MIDDLE || face == "aurora" && !textShown
-        return !(markShown && markInTheMiddle && mark(actionKey, playing = false) != null)
-    }
+    fun showsIcon(face: String, actionKey: String?, markShown: Boolean): Boolean =
+            !(markShown && face in MARK_IN_THE_MIDDLE && mark(actionKey, playing = false) != null)
 
     /**
      * The mark for what a tap with this action does, or null when the action has an icon of its

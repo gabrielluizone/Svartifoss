@@ -20,7 +20,6 @@ class AmbientGeometryTest {
         AmbientGeometry.Play.NONE -> 0f
         AmbientGeometry.Play.COOKIE -> if (screen >= 225f) 36f else 28f
         AmbientGeometry.Play.RING -> screen * .15f
-        AmbientGeometry.Play.CIRCLE -> screen * .12f
     }
 
     /** The size it had before it was made to fit the round glass, which he asked to have back. */
@@ -78,7 +77,7 @@ class AmbientGeometryTest {
     fun `the ring ends above the pill`() {
         screens.forEach { screen ->
             val radius = screen * (.5f - AmbientGeometry.RING_INSET_FRACTION)
-            val pill = AmbientGeometry.pillTopDp(screen, AmbientGeometry.Play.CIRCLE)
+            val pill = AmbientGeometry.pillTopDp(screen, AmbientGeometry.Play.NONE)
             val pillTop = pill - screen / 2f
             val start = Math.toRadians(
                     AmbientGeometry.ringStartDegrees(screen, pill).toDouble())

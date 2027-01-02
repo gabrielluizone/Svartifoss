@@ -577,16 +577,10 @@
     <string-array name="wear_screen_face_entries">
         <item>經典</item>
         <item>表現式</item>
-        <item>黑膠</item>
         <item>海報</item>
         <item>錄音室</item>
-        <item>光環</item>
-        <item>極光</item>
-        <item>Eclipse AMOLED</item>
-        <item>光譜</item>
         <item>Material</item>
         <item>沉浸式</item>
-        <item>景深</item>
         <item>輪播</item>
         <item>聊天</item>
         <item>分割</item>
@@ -603,16 +597,10 @@
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -648,7 +636,6 @@
         <item>經典</item>
         <item>表現式（外框）</item>
         <item>Material（外框）</item>
-        <item>AMOLED 控制項</item>
         <item>Chrono（大型時鐘）</item>
         <item>分鐘環</item>
         <item>玄武岩框</item>
@@ -669,7 +656,6 @@
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

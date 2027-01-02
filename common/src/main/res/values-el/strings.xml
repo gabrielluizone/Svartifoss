@@ -12,4 +12,10 @@
     <string name="panel_skin_blueprint">Σχέδιο</string>
     <string name="panel_skin_stitched">Ραφή</string>
     <string name="panel_skin_pager">Βομβητής</string>
+    <string name="scene_vinyl">Βινύλιο</string>
+    <string name="scene_halo">Φωτοστέφανο</string>
+    <string name="scene_aurora">Aurora</string>
+    <string name="scene_eclipse">Έκλειψη</string>
+    <string name="scene_spectrum">Φάσμα</string>
+    <string name="scene_depth">Βάθος</string>
 </resources>

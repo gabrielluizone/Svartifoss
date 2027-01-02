@@ -598,16 +598,10 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string-array name="wear_screen_face_entries">
         <item>Классикалық</item>
         <item>Экспрессивті</item>
-        <item>Винил</item>
         <item>Постер</item>
         <item>Студия</item>
-        <item>Гало</item>
-        <item>Аврора</item>
-        <item>AMOLED тұтылуы</item>
-        <item>Спектр</item>
         <item>Материал</item>
         <item>Иммерсивті</item>
-        <item>Тереңдік</item>
         <item>Карусель</item>
         <item>Чат</item>
         <item>Бөлінген</item>
@@ -624,16 +618,10 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -669,7 +657,6 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
         <item>Классикалық</item>
         <item>Expressive (жиектелген)</item>
         <item>Material (жиектелген)</item>
-        <item>AMOLED басқарулары</item>
         <item>Chrono (үлкен сағат)</item>
         <item>Минут сақинасы</item>
         <item>Базальт жақтауы</item>
@@ -690,7 +677,6 @@ Svartifoss хабарландыруларыңыздың мазмұнын ешқ�
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

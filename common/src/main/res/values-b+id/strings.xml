@@ -12,4 +12,10 @@
     <string name="panel_skin_blueprint">Cetak biru</string>
     <string name="panel_skin_stitched">Jahitan</string>
     <string name="panel_skin_pager">Pager</string>
+    <string name="scene_vinyl">Vinyl</string>
+    <string name="scene_halo">Halo</string>
+    <string name="scene_aurora">Aurora</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">Spectrum</string>
+    <string name="scene_depth">Kedalaman</string>
 </resources>

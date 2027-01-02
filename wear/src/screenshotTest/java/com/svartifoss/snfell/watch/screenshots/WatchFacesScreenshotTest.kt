@@ -41,22 +41,19 @@ import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.common.RemadeFacesMigration
 import com.svartifoss.snfell.common.TextBlockPosition
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.watch.view.face.ArtistFace
-import com.svartifoss.snfell.watch.view.face.AuroraFace
 import com.svartifoss.snfell.watch.view.face.CarouselFace
 import com.svartifoss.snfell.watch.view.face.ChatFace
 import com.svartifoss.snfell.watch.view.face.ChronoAmbientFace
-import com.svartifoss.snfell.watch.view.face.DepthFace
-import com.svartifoss.snfell.watch.view.face.EclipseFace
 import com.svartifoss.snfell.watch.view.face.ExpressiveFace
 import com.svartifoss.snfell.watch.view.face.FaceMiniButton
 import com.svartifoss.snfell.watch.view.face.FaceSong
 import com.svartifoss.snfell.watch.view.face.FrameFace
-import com.svartifoss.snfell.watch.view.face.HaloFace
 import com.svartifoss.snfell.watch.view.face.HexFrameAmbientFace
 import com.svartifoss.snfell.watch.view.face.ImmersiveFace
 import com.svartifoss.snfell.watch.view.face.MaterialFace
@@ -70,12 +67,10 @@ import com.svartifoss.snfell.watch.view.face.QueueCard
 import com.svartifoss.snfell.watch.view.face.RibbonFace
 import com.svartifoss.snfell.watch.view.face.ScenePlayerFace
 import com.svartifoss.snfell.watch.view.face.SceneStudio
-import com.svartifoss.snfell.watch.view.face.SpectrumFace
 import com.svartifoss.snfell.watch.view.face.SplitFace
 import com.svartifoss.snfell.watch.view.face.StudioFace
 import com.svartifoss.snfell.watch.view.face.TransportFace
 import com.svartifoss.snfell.watch.view.face.VerseFace
-import com.svartifoss.snfell.watch.view.face.VinylFace
 import com.svartifoss.snfell.watch.view.face.withSystemFontScale
 import com.svartifoss.snfell.common.R as commonR
 import org.json.JSONObject
@@ -129,8 +124,8 @@ class WatchFacesScreenshotTest {
 
     @Test
     fun nothingPlaying() {
-        for (face in listOf("expressive", "poster", "studio", "material")) {
-            shoot("idle_$face") {
+        for (face in listOf("expressive", "poster", "studio", "material") + RemadeFacesMigration.KEYS) {
+            shoot("idle_$face", face) {
                 Face(face, NowPlayingFaceState(idle = true, idleMessage = "Nothing playing"))
             }
         }
@@ -294,16 +289,10 @@ class WatchFacesScreenshotTest {
     private fun Face(face: String, state: NowPlayingFaceState) {
         val listener = NoOpListener
         when (face) {
-            "vinyl" -> VinylFace(state = state, listener = listener)
             "poster" -> PosterFace(state = state, listener = listener)
             "studio" -> StudioFace(state = state, listener = listener)
-            "halo" -> HaloFace(state = state, listener = listener)
-            "aurora" -> AuroraFace(state = state, listener = listener)
-            "eclipse" -> EclipseFace(state = state, listener = listener)
-            "spectrum" -> SpectrumFace(state = state, listener = listener)
             "material" -> MaterialFace(state = state, listener = listener)
             "immersive" -> ImmersiveFace(state = state, listener = listener)
-            "depth" -> DepthFace(state = state, listener = listener)
             "now_playing", "kitkat" -> TransportFace(face, state, listener)
             "chat" -> ChatFace(state = state, listener = listener,
                     coverShape = CoverShape.CIRCLE, showCover = true)
@@ -425,7 +414,7 @@ class WatchFacesScreenshotTest {
         /** Every always-on screen on the phone's list, except Classic's, which is a View. */
         val AMBIENT_FACES = listOf("expressive", "chrono", "minute_ring", "hex_frame", "material",
                 "poster", "studio", "immersive", "carousel", "chat", "split", "note", "verse", "artist",
-                "ribbon", "frame", "eclipse") + AodLayouts.KEYS
+                "ribbon", "frame") + AodLayouts.KEYS
 
         /** How long the pictures of one drawn layout may take on a busy machine. */
         const val SCENE_WAIT_MS = 20_000L

@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">พิมพ์เขียว</string>
     <string name="panel_skin_stitched">ลายเย็บ</string>
     <string name="panel_skin_pager">เพจเจอร์</string>
+    <string name="scene_vinyl">ไวนิล</string>
+    <string name="scene_halo">ฮาโล</string>
+    <string name="scene_aurora">ออโรรา</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">สเปกตรัม</string>
+    <string name="scene_depth">ความลึก</string>
 </resources>

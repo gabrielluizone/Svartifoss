@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">مخطط أزرق</string>
     <string name="panel_skin_stitched">مخيط</string>
     <string name="panel_skin_pager">جهاز نداء</string>
+    <string name="scene_vinyl">فينيل</string>
+    <string name="scene_halo">هالة</string>
+    <string name="scene_aurora">شفق قطبي</string>
+    <string name="scene_eclipse">كسوف</string>
+    <string name="scene_spectrum">طيف</string>
+    <string name="scene_depth">عمق</string>
 </resources>

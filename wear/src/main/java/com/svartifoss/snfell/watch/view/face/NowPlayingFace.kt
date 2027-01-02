@@ -100,14 +100,10 @@ internal fun shouldEnableCentralSeek(expressiveSeekMode: String): Boolean =
  *    views directly; MainActivity *is* its implementation.
  *  - "expressive" - [ExpressiveFace], a Compose face styled after the Material 3 Expressive
  *    system media controls.
- *  - "vinyl" - [VinylFace], a real dark record whose label is the current cover.
  *  - "poster" - [PosterFace], full-bleed artwork with editorial typography.
  *  - "studio" - [StudioFace], a restrained, legibility-first player.
- *  - "halo" - [HaloFace], compact artwork surrounded by album-color progress rings.
- *  - "aurora" - [AuroraFace], layered album-color gradients and a single play focus.
- *  - "eclipse" - [EclipseFace], a near-black AMOLED composition.
- *  - "spectrum" - [SpectrumFace], an animated per-track bar field whose color fill can show
- *    progress without changing its full-width seek interaction.
+ *  - the keys of [com.svartifoss.snfell.common.scene.SceneFaces] - [ScenePlayerFace], the layouts
+ *    that both apps draw with the same code.
  * The curated faces keep their composition stable when mini buttons are configured and only
  * protect lower chrome from the shortcut row. They do not add their own fixed rows of
  * queue/menu/volume actions: those actions remain user-configurable through mini buttons and

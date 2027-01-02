@@ -599,16 +599,10 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string-array name="wear_screen_face_entries">
         <item>Klassisk</item>
         <item>Uttrykksfull</item>
-        <item>Vinyl</item>
         <item>Plakat</item>
         <item>Studio</item>
-        <item>Halo</item>
-        <item>Nordlys</item>
-        <item>Eclipse AMOLED</item>
-        <item>Spektrum</item>
         <item>Material</item>
         <item>Oppslukende</item>
-        <item>Dybde</item>
         <item>Karusell</item>
         <item>Chat</item>
         <item>Delt</item>
@@ -625,16 +619,10 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -670,7 +658,6 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
         <item>Klassisk</item>
         <item>Expressive (kontur)</item>
         <item>Material (kontur)</item>
-        <item>AMOLED-kontroller</item>
         <item>Chrono (stor klokke)</item>
         <item>Minuttring</item>
         <item>Basaltramme</item>
@@ -691,7 +678,6 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

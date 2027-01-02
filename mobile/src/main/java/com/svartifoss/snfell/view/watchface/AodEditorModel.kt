@@ -106,8 +106,7 @@ internal object AodEditorModel {
      * being treated as a visual face.
      */
     val VISUAL_STYLES: Set<String> = setOf(
-            "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse",
-            "spectrum", "material", "immersive", "depth") + TransportRow.faces
+            "expressive", "poster", "studio", "material", "immersive") + TransportRow.faces
 
     // Carousel, Chat, Split, Note, Verse, Metadata, Ribbon and Frame are Compose faces too, and
     // used to be listed above - but their ambient variants draw no transport, no ring and no pill
@@ -123,7 +122,7 @@ internal object AodEditorModel {
      * seen whatever these controls say.
      */
     val ARTLESS_STYLES: Set<String> = setOf(
-            "chrono", "minute_ring", "hex_frame", "eclipse", "artist",
+            "chrono", "minute_ring", "hex_frame", "artist",
             "chat", "split", "note", "ribbon", "frame") + SceneFaces.KEYS
 
     // Artist is deliberately absent from VISUAL_STYLES above and present here, which together say

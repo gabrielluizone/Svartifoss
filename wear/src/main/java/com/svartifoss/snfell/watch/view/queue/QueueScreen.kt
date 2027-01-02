@@ -306,6 +306,12 @@ enum class QueueStyle(val token: String) {
     LASER("laser"),
     PHOTOCARD("photocard"),
     LAMPLIGHT("lamplight"),
+    VINYL("vinyl"),
+    HALO("halo"),
+    NORTHERN_LIGHTS("northern_lights"),
+    ECLIPSE("eclipse"),
+    ANALYZER("analyzer"),
+    DEPTH("depth"),
 
     /** The looks that belong to no layout, drawn by their panel skins too. */
     NEON_TUBE("neon_tube"),

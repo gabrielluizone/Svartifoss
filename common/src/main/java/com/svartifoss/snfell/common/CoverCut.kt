@@ -17,7 +17,7 @@ object CoverCut {
     const val AS_DESIGNED = "follow"
 
     /** Layouts whose cover has a shape setting of its own, or is drawn in a way of its own. */
-    private val OWN = setOf("carousel", "note", "chat", "metadata", "vinyl", "halo", "depth")
+    private val OWN = setOf("carousel", "note", "chat", "metadata")
 
     /** Layouts other than the drawn ones that show the cover in a window of their own. */
     private val WINDOWED = setOf("frame", "ribbon")

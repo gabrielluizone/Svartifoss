@@ -61,16 +61,10 @@
 
     <string name="watch_theme_face_classic">كلاسيكي</string>
     <string name="watch_theme_face_expressive">تعبيري</string>
-    <string name="watch_theme_face_vinyl">فينيل</string>
     <string name="watch_theme_face_poster">ملصق</string>
     <string name="watch_theme_face_studio">استوديو</string>
-    <string name="watch_theme_face_halo">هالة</string>
-    <string name="watch_theme_face_aurora">شفق قطبي</string>
-    <string name="watch_theme_face_eclipse">كسوف AMOLED</string>
-    <string name="watch_theme_face_spectrum">طيف</string>
     <string name="watch_theme_face_material">مادي</string>
     <string name="watch_theme_face_immersive">غامر</string>
-    <string name="watch_theme_face_depth">عمق</string>
     <string name="watch_theme_face_carousel">دوّار</string>
     <string name="watch_theme_face_chat">دردشة</string>
     <string name="watch_theme_face_split">منقسم</string>

@@ -57,10 +57,18 @@
     <string name="scene_laser">Laser</string>
     <string name="scene_photocard">Photocard</string>
     <string name="scene_lamplight">Lamplight</string>
+    <string name="scene_vinyl">Vinyl</string>
+    <string name="scene_halo">Halo</string>
+    <string name="scene_aurora">Aurora</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">Spectrum</string>
+    <string name="scene_depth">Depth</string>
     <string name="panel_skin_neon_tube">Neon tube</string>
     <string name="panel_skin_brushed">Brushed steel</string>
     <string name="panel_skin_jelly">Jelly</string>
     <string name="panel_skin_blueprint">Blueprint</string>
     <string name="panel_skin_stitched">Stitched</string>
     <string name="panel_skin_pager">Pager</string>
+    <string name="panel_skin_northern_lights">Northern lights</string>
+    <string name="panel_skin_analyzer">Analyzer</string>
 </resources>

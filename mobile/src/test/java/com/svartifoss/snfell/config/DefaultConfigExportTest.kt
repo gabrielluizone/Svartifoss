@@ -2,6 +2,7 @@ package com.svartifoss.snfell.config
 
 import com.svartifoss.snfell.common.MatejdroArtistAutosizeMigration
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.common.RemadeFacesMigration
 import com.svartifoss.snfell.music.ShortcutArtworkFetcher
 import org.json.JSONArray
 import org.json.JSONObject
@@ -45,7 +46,8 @@ class DefaultConfigExportTest {
                 "center_long_press_repaired", "update_last_check_ms",
                 GlobalActionConfig.hardwarePendingKey(playing = true),
                 GlobalActionConfig.hardwarePendingKey(playing = false),
-                MatejdroArtistAutosizeMigration.MARKER_KEY).forEach { key ->
+                MatejdroArtistAutosizeMigration.MARKER_KEY,
+                RemadeFacesMigration.MARKER_KEY).forEach { key ->
             assertFalse(
                     "$key must not ship as a default",
                     ConfigBackup.sectionForPreference(key) in DefaultConfigExport.INCLUDED_SECTIONS)

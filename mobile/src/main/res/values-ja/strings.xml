@@ -577,16 +577,10 @@
     <string-array name="wear_screen_face_entries">
         <item>クラシック</item>
         <item>エクスプレッシブ</item>
-        <item>ビニール</item>
         <item>ポスター</item>
         <item>スタジオ</item>
-        <item>ハロー</item>
-        <item>オーロラ</item>
-        <item>エクリプス AMOLED</item>
-        <item>スペクトラム</item>
         <item>Material</item>
         <item>没入型</item>
-        <item>奥行き</item>
         <item>カルーセル</item>
         <item>チャット</item>
         <item>分割</item>
@@ -603,16 +597,10 @@
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -648,7 +636,6 @@
         <item>クラシック</item>
         <item>エクスプレッシブ（アウトライン）</item>
         <item>Material（アウトライン）</item>
-        <item>AMOLED コントロール</item>
         <item>クロノ（大きな時計）</item>
         <item>分リング</item>
         <item>玄武岩フレーム</item>
@@ -669,7 +656,6 @@
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

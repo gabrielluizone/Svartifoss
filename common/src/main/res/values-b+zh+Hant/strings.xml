@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">藍圖</string>
     <string name="panel_skin_stitched">縫線</string>
     <string name="panel_skin_pager">呼叫器</string>
+    <string name="scene_vinyl">黑膠</string>
+    <string name="scene_halo">光環</string>
+    <string name="scene_aurora">極光</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">光譜</string>
+    <string name="scene_depth">景深</string>
 </resources>

@@ -578,16 +578,10 @@
     <string-array name="wear_screen_face_entries">
         <item>Klassisk</item>
         <item>Ekspressiv</item>
-        <item>Vinyl</item>
         <item>Plakat</item>
         <item>Studio</item>
-        <item>Halo</item>
-        <item>Aurora</item>
-        <item>Eclipse AMOLED</item>
-        <item>Spektrum</item>
         <item>Material</item>
         <item>Fordybende</item>
-        <item>Dybde</item>
         <item>Karrusel</item>
         <item>Chat</item>
         <item>Delt</item>
@@ -604,16 +598,10 @@
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -649,7 +637,6 @@
         <item>Klassisk</item>
         <item>Ekspressiv (omrids)</item>
         <item>Material (omrids)</item>
-        <item>AMOLED-kontroller</item>
         <item>Chrono (stort ur)</item>
         <item>Minutring</item>
         <item>Basaltramme</item>
@@ -670,7 +657,6 @@
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

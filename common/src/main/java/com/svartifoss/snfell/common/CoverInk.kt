@@ -50,9 +50,8 @@ object CoverInk {
 
     /**
      * The layouts that write on the cover, or on a panel that lets it through. Chat and Frame have
-     * bubbles and a card with inks of their own, the scenes keep theirs ([sceneVeil]), and the archived
-     * layouts are left as they are. Chat writes the time under its bubble on the cover and asks for
-     * that line itself.
+     * bubbles and a card with inks of their own, and the scenes keep theirs ([sceneVeil]). Chat writes
+     * the time under its bubble on the cover and asks for that line itself.
      */
     val LAYOUTS: Set<String> = TransportRow.faces + setOf(
             "classic", "matejdro", TransportRow.EXPRESSIVE, TransportRow.MATERIAL, "poster", "studio",
