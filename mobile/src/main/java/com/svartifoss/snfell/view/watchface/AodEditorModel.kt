@@ -3,6 +3,7 @@ package com.svartifoss.snfell.view.watchface
 import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.TransportRow
+import com.svartifoss.snfell.common.ActivityVisibility
 import com.svartifoss.snfell.common.AppearanceNumericRanges
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.WearPlatform
@@ -44,9 +45,10 @@ internal enum class AodControl {
     SHOW_TRANSPORT,
     SHOW_PROGRESS,
     SHOW_PILLS,
+    SHOW_MINI_BUTTONS,
     ART_TREATMENT,
     ART_OPACITY,
-    TOUCH
+    TAP
 }
 
 /**
@@ -154,7 +156,7 @@ internal object AodEditorModel {
     val globalKeys: Set<String> = setOf(
             MiscPreferences.WEAR_AOD_NIGHT_DIM.key,
             MiscPreferences.WEAR_AOD_SHIFT.key,
-            MiscPreferences.WEAR_AOD_TOUCH.key)
+            MiscPreferences.WEAR_AOD_TAP.key)
 
     val specs: List<AodSettingSpec> = listOf(
             // The style leads because it is the page's subject rather than one setting among many:
@@ -214,6 +216,10 @@ internal object AodEditorModel {
                     MiscPreferences.WEAR_AOD_SHOW_PILLS,
                     AodControl.SHOW_PILLS,
                     R.string.aod_element_up_next),
+            element(
+                    MiscPreferences.WEAR_AOD_SHOW_MINI_BUTTONS,
+                    AodControl.SHOW_MINI_BUTTONS,
+                    R.string.watch_section_mini_buttons),
 
             choice(
                     MiscPreferences.WEAR_AOD_ART_TREATMENT,
@@ -226,11 +232,10 @@ internal object AodEditorModel {
                     AodControl.ART_OPACITY,
                     R.string.aod_control_art_opacity),
 
-            AodSettingSpec(
-                    MiscPreferences.WEAR_AOD_TOUCH.key,
+            choice(
+                    MiscPreferences.WEAR_AOD_TAP,
                     AodSlot.TOUCH,
-                    AodControl.TOUCH,
-                    AodValueSpec.Toggle(MiscPreferences.WEAR_AOD_TOUCH.defaultValue)))
+                    AodControl.TAP))
 
     private val specsByKey: Map<String, AodSettingSpec> =
             specs.associateBy(AodSettingSpec::key).also { indexed ->
@@ -277,9 +282,13 @@ internal object AodEditorModel {
     /** Whether the progress is a ring around the transport, and so goes with it. */
     fun progressNeedsTransport(effectiveStyle: String): Boolean = effectiveStyle !in SceneFaces.KEYS
 
+    /** Whether the theme has mini buttons that could be shown there, in this
+     *  [MiscPreferences.WEAR_MINI_BUTTONS_MODE]. */
+    fun hasMiniButtons(mode: String): Boolean = mode != ActivityVisibility.NEVER
+
     /**
      * Whether the paired watch lets the app have the tap that wakes it, given the platform it
-     * reported, or null when it has not said. Null keeps the switch usable: an older watch app
+     * reported, or null when it has not said. Null keeps the choice usable: an older watch app
      * never reports its platform, and saying "your watch cannot" would then be a guess.
      */
     fun touchReachesPlayer(platformApiLevel: Int?): Boolean =

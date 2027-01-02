@@ -47,6 +47,12 @@ object WearPlatform {
     fun deliversWakingTouch(apiLevel: Int): Boolean = apiLevel >= WEAR_5
 
     /**
+     * Whether the system keeps an app usable while the watch is dimmed. Wear OS 6 leaves the
+     * activity visible and resumed there, and its own media controls answer to the first tap.
+     */
+    fun worksWhileDimmed(apiLevel: Int): Boolean = apiLevel >= WEAR_6
+
+    /**
      * The Wear OS generation an API level belongs to, or null when it is not one this knows.
      *
      * Null rather than a guess: the mapping is a published fact per release, not a formula, and a

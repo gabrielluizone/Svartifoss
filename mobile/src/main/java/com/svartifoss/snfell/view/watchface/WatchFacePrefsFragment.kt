@@ -69,6 +69,7 @@ import com.svartifoss.snfell.common.DeviceLocalAppearance
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiniButtonPlacement
 import com.svartifoss.snfell.common.ColorModifier
+import com.svartifoss.snfell.common.AodTap
 import com.svartifoss.snfell.common.AppearanceNumericRanges
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.QueueAppearance
@@ -4104,17 +4105,24 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 root.findViewById(R.id.aod_editor_intensity_button),
                 MiscPreferences.WEAR_AOD_INTENSITY.key)
 
-        // The transport's own progress ring is the one element gated by a preference rather than
-        // by the ambient style, so it is filtered here where a value can be read - the same split
-        // the Player page makes for the seek marker, and what keeps appliesToStyle pure.
+        // The transport's own progress ring and the mini buttons are gated by a preference rather
+        // than by the ambient style, so they are filtered here where a value can be read - the same
+        // split the Player page makes for the seek marker, and what keeps appliesToStyle pure.
         val transportShown = store.getBoolean(
                 MiscPreferences.WEAR_AOD_SHOW_TRANSPORT.key,
                 MiscPreferences.WEAR_AOD_SHOW_TRANSPORT.defaultValue)
+        val hasMiniButtons = AodEditorModel.hasMiniButtons(readStringPreference(
+                MiscPreferences.WEAR_MINI_BUTTONS_MODE.key,
+                MiscPreferences.WEAR_MINI_BUTTONS_MODE.defaultValue))
         renderAodChips(
                 root.findViewById(R.id.aod_editor_element_chips),
                 AodEditorModel.visibleIn(AodSlot.ELEMENT, style).filter { spec ->
-                    spec.control != AodControl.SHOW_PROGRESS || transportShown ||
-                            !AodEditorModel.progressNeedsTransport(style)
+                    when (spec.control) {
+                        AodControl.SHOW_PROGRESS -> transportShown ||
+                                !AodEditorModel.progressNeedsTransport(style)
+                        AodControl.SHOW_MINI_BUTTONS -> hasMiniButtons
+                        else -> true
+                    }
                 })
 
         // Gone entirely when the style draws no artwork, or when the chip above has turned it off:
@@ -4133,7 +4141,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                     MiscPreferences.AMBIENT_ALBUM_ART_OPACITY.key)
         }
 
-        renderAodTouchRow(root.findViewById(R.id.aod_editor_touch))
+        renderAodTapRow(root.findViewById(R.id.aod_editor_touch))
 
         tintAodEditor(root)
         // Must run after the chips are built, not only in bindAodEditor: those views are created
@@ -4142,22 +4150,26 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     /** The one row here that is not about how the dimmed screen looks. */
-    private fun renderAodTouchRow(container: LinearLayout) {
+    private fun renderAodTapRow(container: LinearLayout) {
         container.removeAllViews()
-        val spec = AodEditorModel.specsFor(AodSlot.TOUCH).single()
+        val key = MiscPreferences.WEAR_AOD_TAP.key
         val works = AodEditorModel.touchReachesPlayer(watchApiLevel)
+        val stored = readStringPreference(key, MiscPreferences.WEAR_AOD_TAP.defaultValue)
+        val value = if (works) stored else AodTap.WAKE.token
+        val descriptions = resources.getStringArray(R.array.wear_aod_tap_descriptions)
         val palette = editorPalette()
         val rows = inflateEditorGroupCard(container, null, palette)
-        rows.addView(EditorSettingRow.inflate(rows, editorRowColors(palette)).bindToggle(
-                key = spec.key,
-                titleText = getString(R.string.setting_wear_aod_touch),
-                descriptionText = getString(
-                        if (works) R.string.setting_wear_aod_touch_description
-                        else R.string.setting_wear_aod_touch_unsupported),
-                checked = works &&
-                        store.getBoolean(spec.key, MiscPreferences.WEAR_AOD_TOUCH.defaultValue),
+        rows.addView(EditorSettingRow.inflate(rows, editorRowColors(palette)).bindChoice(
+                key = key,
+                titleText = getString(R.string.setting_wear_aod_tap),
+                valueText = choiceLabel(key, value),
+                descriptionText = if (works) {
+                    descriptions.getOrNull(AodTap.fromPref(value).ordinal)
+                } else {
+                    getString(R.string.setting_wear_aod_tap_unsupported)
+                },
                 enabled = works,
-                onToggle = { checked -> commitAodBoolean(spec.key, checked) }).view)
+                onClick = { openPreferenceDialog(key) }).view)
     }
 
     /** A picker row reads "<what it is> · <what it is set to>", unless its heading already says. */

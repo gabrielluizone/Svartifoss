@@ -1171,7 +1171,7 @@
     <string name="setting_wear_aod_intensity">Always-on brightness</string>
     <string name="setting_wear_aod_intensity_description">How bright the always-on display renders (20–100%%). Lower is dimmer and uses less battery. Currently <![CDATA[<b>%1$s%%</b>]]>.</string>
     <string name="setting_wear_aod_show_transport">Transport buttons on always-on display</string>
-    <string name="setting_wear_aod_show_transport_description">Show the outlined previous/play/next buttons in supported visual always-on styles. They can\'t be tapped while the screen is dimmed, but a tap wakes the watch with the button already under your finger.</string>
+    <string name="setting_wear_aod_show_transport_description">Show the outlined previous, play and next buttons in the always-on styles that have them. \"Tap on the dimmed screen\" says whether they work before the watch lights up.</string>
     <string name="setting_wear_aod_show_progress">Progress ring on always-on display</string>
     <string name="setting_wear_aod_show_progress_description">Show the progress ring around the play button in ambient mode — the position only refreshes about once a minute there</string>
     <string name="setting_wear_aod_show_pills">Up Next on always-on display</string>
@@ -1210,9 +1210,28 @@
     <string name="setting_wear_aod_show_clock_description">Display the clock when the watch is in ambient mode</string>
     <string name="setting_wear_aod_show_track_info">Track info on always-on display</string>
     <string name="setting_wear_aod_show_track_info_description">Show the track title and artist in ambient mode</string>
-    <string name="setting_wear_aod_touch">Act on the first tap</string>
-    <string name="setting_wear_aod_touch_description">A tap on the dimmed screen only wakes the watch. With this on, the same tap also does what that spot does on the player, such as pause or next track.</string>
-    <string name="setting_wear_aod_touch_unsupported">Needs Wear OS 5 or newer. On your watch the system keeps the tap that wakes the screen.</string>
+    <string name="setting_wear_aod_show_mini_buttons">Mini buttons on always-on display</string>
+    <string name="setting_wear_aod_show_mini_buttons_description">Keep this layout\'s mini buttons on the dimmed screen, as outlines. At the bottom of the screen they take the place of Up Next.</string>
+    <string name="setting_wear_aod_tap">Tap on the dimmed screen</string>
+    <string-array name="wear_aod_tap_entries">
+        <item>Automatic</item>
+        <item>Only wakes the watch</item>
+        <item>Works the buttons</item>
+        <item>Works the whole screen</item>
+    </string-array>
+    <string-array name="wear_aod_tap_descriptions">
+        <item>From Wear OS 6, the buttons on the dimmed screen work with the first tap. On Wear OS 5, that tap only wakes the watch.</item>
+        <item>Nothing plays, pauses or skips until the screen is lit.</item>
+        <item>A button you can see works with the first tap. Anywhere else, that tap only wakes the watch.</item>
+        <item>The first tap does what that spot does on the player, such as pause or next track.</item>
+    </string-array>
+    <string-array name="wear_aod_tap_values" translatable="false">
+        <item>auto</item>
+        <item>wake</item>
+        <item>buttons</item>
+        <item>player</item>
+    </string-array>
+    <string name="setting_wear_aod_tap_unsupported">Needs Wear OS 5 or newer. On your watch the system keeps the tap that wakes the screen.</string>
 
     <string name="category_wf_panel_shared">Shared panel appearance</string>
     <string name="category_wf_panel_volume">Volume panel</string>

@@ -61,6 +61,15 @@ class AodScheduleTest {
         assertFalse(AodStandaloneStyles.isStandalone("expressive"))
     }
 
+    @Test
+    fun `a layout is offered with an always-on screen of its own or has that of another`() {
+        assertEquals("offered twice", AodLayouts.KEYS.size, AodLayouts.KEYS.toSet().size)
+        assertEquals(emptySet<String>(), AodLayouts.KEYS.toSet() intersect AodLayouts.SHARED.keys)
+        assertTrue(AodLayouts.KEYS.containsAll(SceneFaces.KEYS))
+        assertTrue(ThemeAppearance.ALLOWED_BASE_FACES.containsAll(
+                AodLayouts.KEYS + AodLayouts.SHARED.keys + AodLayouts.SHARED.values))
+    }
+
     /** The small clock is above every other style, and would be a second one on these. */
     @Test
     fun `a style with a large clock of its own goes without the small one`() {

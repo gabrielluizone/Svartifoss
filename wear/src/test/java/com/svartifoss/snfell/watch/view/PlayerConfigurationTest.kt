@@ -94,6 +94,17 @@ class PlayerConfigurationTest {
                 overlayActive = true, enabledForFace = true))
     }
 
+    @Test
+    fun miniButtonsAreOnTheAlwaysOnScreenOnlyWhenAskedFor() {
+        fun shown(onAmbient: Boolean, ambient: Boolean = true, enabled: Boolean = true) =
+                shouldShowMiniButtons(configured = true, idle = false, ambient = ambient,
+                        overlayActive = false, enabledForFace = enabled, onAmbient = onAmbient)
+        assertTrue(shown(onAmbient = true))
+        assertFalse(shown(onAmbient = false))
+        assertFalse(shown(onAmbient = true, enabled = false))
+        assertTrue("the player does not ask", shown(onAmbient = false, ambient = false))
+    }
+
     /**
      * The idle screen used to suppress the mini buttons, which left "Nothing playing" with no
      * visible control at all - even though its slots come from the stopped config, i.e. exactly
@@ -105,7 +116,7 @@ class PlayerConfigurationTest {
         assertTrue(shouldShowMiniButtons(configured = true, idle = true, ambient = false,
                 overlayActive = false, enabledForFace = true))
 
-        // Ambient still wins: burn-in protection is not negotiable.
+        // The always-on screen has them only where the theme says so.
         assertFalse(shouldShowMiniButtons(configured = true, idle = true, ambient = true,
                 overlayActive = false, enabledForFace = true))
     }
