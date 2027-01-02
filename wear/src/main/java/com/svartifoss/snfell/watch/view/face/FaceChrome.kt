@@ -1413,9 +1413,9 @@ internal fun BoxScope.AmbientUpNextPill(
                 painter = painterResource(R.drawable.ic_queue_music),
                 contentDescription = null,
                 tint = tint.copy(alpha = .68f * alpha),
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(if (AmbientGeometry.era == 1) 20.dp else 24.dp)
         )
-        Column(Modifier.padding(start = 10.dp).weight(1f)) {
+        Column(Modifier.padding(start = if (AmbientGeometry.era == 1) 8.dp else 10.dp).weight(1f)) {
             Text(
                     text = label,
                     color = tint.copy(alpha = .58f * alpha),

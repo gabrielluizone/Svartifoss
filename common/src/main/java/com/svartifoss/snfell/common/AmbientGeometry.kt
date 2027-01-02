@@ -101,10 +101,18 @@ object AmbientGeometry {
     private fun lowerChromeTopDp(screenDp: Float, pillTopDp: Float?, rowTop: Float): Float =
             min(pillTopDp ?: screenDp, screenDp * rowTop)
 
-    fun pillHeightDp(screenDp: Float): Float =
+    @JvmField var era = 2
+    fun pillHeightDp(screenDp: Float): Float = if (era == 1) (screenDp * .21f).coerceIn(40f, 46f) else
             (screenDp * PILL_HEIGHT_FRACTION).coerceIn(PILL_MIN_HEIGHT_DP, PILL_MAX_HEIGHT_DP)
 
-    fun pillWidthDp(screenDp: Float): Float = screenDp * PILL_WIDTH_FRACTION
+    fun pillWidthDp(screenDp: Float): Float {
+        val designed = screenDp * PILL_WIDTH_FRACTION
+        if (era != 1) return designed
+        val corner = pillHeightDp(screenDp) / 2f
+        val reach = screenDp / 2f - EDGE_MARGIN_DP - corner
+        val below = screenDp * (.5f - .13f) - corner
+        return min(designed, 2f * (sqrt(max(0f, reach * reach - below * below)) + corner))
+    }
 
     /**
      * Where the pill begins, in dp from the top. Play has the artist as far above it as the pill
@@ -113,6 +121,8 @@ object AmbientGeometry {
      */
     fun pillTopDp(screenDp: Float, play: Play): Float {
         val lowest = screenDp * (1f - PILL_BOTTOM_FRACTION) - pillHeightDp(screenDp)
+        if (era == 0) return lowest
+        if (era == 1) return screenDp * .87f - pillHeightDp(screenDp)
         val radius = when (play) {
             Play.NONE -> return lowest
             Play.COOKIE -> FaceGeometry.Expressive.ringBoxDp(screenDp) / 2f - COOKIE_RING_INSET_DP
@@ -130,7 +140,7 @@ object AmbientGeometry {
      * at the height of the second line.
      */
     fun pillWordsEndDp(screenDp: Float, topDp: Float, round: Boolean = true): Float {
-        if (!round) return PILL_PADDING_DP
+        if (!round || era != 2) return PILL_PADDING_DP
         val radius = screenDp / 2f - EDGE_MARGIN_DP
         val below = topDp + pillHeightDp(screenDp) / 2f + PILL_WORDS_END_DP - screenDp / 2f
         val reach = sqrt(max(0f, radius * radius - below * below))

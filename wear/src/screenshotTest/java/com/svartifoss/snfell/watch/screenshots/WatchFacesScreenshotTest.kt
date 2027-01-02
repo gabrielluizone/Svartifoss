@@ -153,6 +153,26 @@ class WatchFacesScreenshotTest {
     @Config(qualifiers = "w233dp-h233dp-round-xhdpi")
     fun chatCirclesOnALargeWatch() = chatCircles("large")
 
+    @Test
+    fun pillErasSmall() = pillEras("192")
+
+    @Test
+    @Config(qualifiers = "w225dp-h225dp-round-xhdpi")
+    fun pillErasMiddle() = pillEras("225")
+
+    @Test
+    @Config(qualifiers = "w233dp-h233dp-round-xhdpi")
+    fun pillErasLarge() = pillEras("233")
+
+    private fun pillEras(size: String) {
+        val state = playingState().copy(ambient = true)
+        for (era in 0..2) for (face in listOf("expressive", "material", "vinyl", "poster", "studio", "eclipse")) {
+            com.svartifoss.snfell.common.AmbientGeometry.era = era
+            shoot("era${era}_${face}_$size") { Face(face, state) }
+        }
+        com.svartifoss.snfell.common.AmbientGeometry.era = 2
+    }
+
     private fun chatCircles(watch: String) {
         val context = ApplicationProvider.getApplicationContext<Application>()
         val buttons = listOf(commonR.drawable.action_shuffle, commonR.drawable.action_open_playlist,
