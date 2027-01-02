@@ -46,7 +46,6 @@ import com.svartifoss.snfell.common.LyricsParser
 import com.svartifoss.snfell.common.MusicGlyphs
 import com.svartifoss.snfell.common.RoundScreenText
 import com.svartifoss.snfell.common.TrackTimeFormat
-import com.svartifoss.snfell.common.WatchTypography
 import com.svartifoss.snfell.watch.view.rememberLineProgress
 import com.svartifoss.snfell.watch.view.compose.KaraokeLyricLine
 import com.svartifoss.snfell.watch.view.compose.rememberLyricText
@@ -444,7 +443,6 @@ private fun TitleCard(state: NowPlayingFaceState, accent: Color, pending: Boolea
     // no synced lyric - the common case - and every title and artist control (colour, weight,
     // size, case, shadow, outline, backdrop) did nothing here, while the running head they replace
     // honoured all of them. A font that was picked for the title or the artist is theirs here too.
-    val ownTitle = WatchTypography.isOwnFont(state.titleFontKey)
     Column(horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally)) {
         if (visibility.title) {
             TitleLineText(
@@ -453,7 +451,7 @@ private fun TitleCard(state: NowPlayingFaceState, accent: Color, pending: Boolea
                     color = titleTextColor(
                             state, Color.White.copy(alpha = if (pending) 0.55f else 0.90f)),
                     fontSize = 19.sp,
-                    fontFamily = if (ownTitle) state.titleFont else state.lyricFont,
+                    fontFamily = if (state.hasOwnTitleFont) state.titleFont else state.lyricFont,
                     lineHeight = 24.sp,
                     textAlign = TextAlign.Center,
                     maxLines = 3,
@@ -473,7 +471,7 @@ private fun TitleCard(state: NowPlayingFaceState, accent: Color, pending: Boolea
                             .copy(alpha = if (pending) 0.45f else 0.80f),
                     fontSize = 12.sp,
                     textAlign = TextAlign.Center,
-                    fontFamily = if (WatchTypography.isOwnFont(state.artistFontKey)) state.artistFont else state.lyricFont,
+                    fontFamily = if (state.hasOwnArtistFont) state.artistFont else state.lyricFont,
                     modifier = Modifier.fillMaxWidth())
         }
     }
