@@ -23,7 +23,7 @@
             android:background="?selectableItemBackgroundBorderless"
             android:contentDescription="@string/back"
             android:padding="12dp"
-            android:src="@drawable/ic_arrow_left"
+            android:src="@drawable/ic_arrow_back"
             android:tint="@color/svtfs_on_surface"
             tools:ignore="UseAppTint" />
 
