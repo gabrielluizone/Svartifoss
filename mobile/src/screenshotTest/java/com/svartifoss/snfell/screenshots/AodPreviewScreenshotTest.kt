@@ -122,6 +122,10 @@ class AodPreviewScreenshotTest {
             set("expressive", "wear_aod_style" to style, "wear_aod_show_date" to true, "wear_aod_show_battery" to true)
             for (watchDp in listOf(192, 233)) shootPreview("aod_preview_all_${style}_$watchDp", watchDp = watchDp)
         }
+        for (style in AodLayouts.KEYS + "verse" + "classic") {
+            set("expressive", "wear_aod_style" to style, "wear_aod_show_transport" to false)
+            shootPreview("aod_preview_plain_$style")
+        }
         for (style in listOf("lava", "hourglass", "classic")) {
             set("expressive", "wear_aod_style" to style, "wear_aod_show_date" to true, "wear_aod_show_battery" to true,
                     "wear_aod_show_transport" to false)
