@@ -1,0 +1,14 @@
+/sdcard/skip.mp4: 1 file pulled, 0 skipped. 33.7 MB/s (4221698 bytes in 0.120s)
+/sdcard/press.mp4: 1 file pulled, 0 skipped. 302.3 MB/s (6978213 bytes in 0.022s)
+/sdcard/turn.mp4: 1 file pulled, 0 skipped. 120.5 MB/s (2096999 bytes in 0.017s)
+/sdcard/leave_and_return.mp4: 1 file pulled, 0 skipped. 44.4 MB/s (5850359 bytes in 0.126s)
+restarting adbd as root
+/sdcard/p.mp4: 1 file pulled, 0 skipped. 95.4 MB/s (10570119 bytes in 0.106s)
+skip icon (332, 819)
+press icon (457, 718)
+turn icon (457, 718)
+leave_and_return icon (457, 718)
+-rw-rw---- 1 u0_a146 u0_a146 u:object_r:app_data_file:s0:c146,c256,c512,c768 254000 2027-01-02 07:42 shared_prefs/com.svartifoss.snfell_preferences.xml
+    <string name="app_theme">dark</string>
+<string name="custom_accent_color">#E8799A</string></map>
+
