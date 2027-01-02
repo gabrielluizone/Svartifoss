@@ -22,11 +22,18 @@ internal class MeterGround {
     var picture: GroundPicture? = null
         private set
 
+    /** Draws the meter in its own colours where it would be turned over, and only turns the clear
+     *  part of it: [MeterInk.MIRROR_REST]. */
+    var keepsColor = false
+
     private var ink: MeterInk? = null
     private var measuredFor: List<Any?>? = null
 
     private val turned by lazy {
         Paint().apply { colorFilter = ColorMatrixColorFilter(MeterInk.MIRROR) }
+    }
+    private val turnedRest by lazy {
+        Paint().apply { colorFilter = ColorMatrixColorFilter(MeterInk.MIRROR_REST) }
     }
     private val bedPaint by lazy { Paint(Paint.ANTI_ALIAS_FLAG) }
     private val bedPath by lazy { Path() }
@@ -77,8 +84,8 @@ internal class MeterGround {
             draw(inks)
             return
         }
-        val saved = canvas.saveLayer(null, turned)
-        draw(inks)
+        val saved = canvas.saveLayer(null, if (keepsColor) turnedRest else turned)
+        draw(inks.takeUnless { keepsColor })
         canvas.restoreToCount(saved)
     }
 

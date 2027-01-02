@@ -92,6 +92,15 @@ object CoverInk {
         }
     }
 
+    /**
+     * Letters in a colour that the user [picked]. It stays what they chose, and the soft shadow holds
+     * it where it does not read. What is no letter stays as it is: a progress line is seen by the
+     * part still to come, which turns over, and the title, the artist and the clock have a switch of
+     * their own beside their colour.
+     */
+    fun picked(picked: Int, band: BackdropBand?, size: Size = Size.LARGE): Letters =
+            Letters(picked, shadowed = band != null && picked ushr 24 != 0 && !reads(picked, band, size.ratio))
+
     /** The same on a [panel] of the layout's own, such as the bubbles of Chat, whatever the cover is. */
     fun onPanel(designed: Int, panel: Int, size: Size = Size.LARGE): Int = letters(
             designed, BackdropBand.uniform(Legibility.luminance(panel or OPAQUE).toFloat()), size).ink

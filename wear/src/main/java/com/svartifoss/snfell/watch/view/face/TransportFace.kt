@@ -131,7 +131,7 @@ internal fun TransportFace(face: String, state: NowPlayingFaceState, listener: N
                     .width(screen * layout.barWidth).height(8.dp).then(line.modifier)) {
                 val left = Offset(0f, center.y)
                 val head = Offset(size.width * progress.value.coerceIn(0f, 1f), center.y)
-                val tint = line.played(state.progressColor)
+                val tint = line.played(state)
                 drawLine(line.toCome(.38f), left, Offset(size.width, center.y), 1.dp.toPx())
                 drawLine(tint, left, head, 1.5.dp.toPx())
                 drawCircle(tint.copy(alpha = .32f), 4.dp.toPx(), head)
