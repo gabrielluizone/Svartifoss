@@ -15620,15 +15620,17 @@ class WatchPreviewView @JvmOverloads constructor(
             textPaint.typeface = trackTimeTypeface(trackTextFamily(title = false), false)
             textPaint.letterSpacing = trackTimeTypographySpec.trackingEm
             val room = frameTimeRoom - dp(FaceGeometry.Frame.TIME_GAP_DP)
-            val time = listOf(timeText(), TrackTimeFormat.withoutLength(timeText()))
-                    .firstOrNull { textPaint.measureText(it) <= room }.orEmpty()
+            val short = TrackTimeFormat.withoutLength(timeText())
+            val larger = maxOf(1f, trackTimeTypographySpec.scale)
+            val (time, smaller) = listOf(timeText() to 1f, short to 1f, short to larger)
+                    .firstOrNull { (text, part) -> textPaint.measureText(text) / part <= room } ?: ("" to 1f)
             textPaint.letterSpacing = 0f
             drawTrackTimeText(
                     canvas,
                     time,
                     card.right - contentInset,
-                    rowTop + rowHeight / 2f - (metrics.ascent + metrics.descent) / 2f,
-                    timeSize,
+                    rowTop + rowHeight / 2f - (metrics.ascent + metrics.descent) / smaller / 2f,
+                    timeSize / smaller,
                     0x9EFFFFFF.toInt(),
                     trackTextFamily(title = false)
             )
