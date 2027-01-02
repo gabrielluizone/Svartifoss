@@ -11,10 +11,12 @@ import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayoutMediator
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.PhoneAction
+import com.svartifoss.snfell.common.CenterLongPressAction
 import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.config.DefaultConfigGenerator
 import com.svartifoss.snfell.config.buttons.ButtonConfig
+import com.svartifoss.snfell.config.buttons.CenterHold
 import com.svartifoss.snfell.config.buttons.SharedControls
 import com.svartifoss.snfell.databinding.FragmentControlsBinding
 import com.svartifoss.snfell.proto.WatchInfo
@@ -138,8 +140,12 @@ class ControlsFragment : Fragment(), ActivityResultReceiver {
         val context = requireContext()
         val sets = listOf(true to config.getPlayingConfig(), false to config.getStoppedConfig())
         val before = sets.map { (_, set) -> set.getAllActions().map { it.key to it.value } }
+        val centerHold = CenterHold(context.applicationContext, config)
+        val holdBefore = centerHold.setting
         if (pages.shared) toggleShared()
 
+        // The one default that is not an assignment.
+        centerHold.setting = CenterLongPressAction.VALUE_FACES
         val defaults = DefaultConfigGenerator(context.applicationContext)
         sets.forEach { (playing, set) ->
             // A watch that is not there cannot say which buttons it has, so its own stay.
@@ -150,6 +156,7 @@ class ControlsFragment : Fragment(), ActivityResultReceiver {
         openPages().filter { it.view != null }.forEach { it.refreshAssignments() }
         Notice.done(context, getString(R.string.controls_restored),
             action = Notice.Action(R.string.quick_panel_editor_undo) {
+                centerHold.setting = holdBefore
                 sets.zip(before).forEach { (set, actions) -> set.second.assign(actions) }
                 if (_binding != null) {
                     openPages().filter { it.view != null }.forEach { it.refreshAssignments() }

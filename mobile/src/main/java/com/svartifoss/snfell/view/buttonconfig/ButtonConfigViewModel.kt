@@ -6,6 +6,7 @@ import androidx.lifecycle.ViewModel
 import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.config.WatchInfoProvider
 import com.svartifoss.snfell.config.buttons.ButtonConfig
+import com.svartifoss.snfell.config.buttons.CenterHold
 import com.svartifoss.snfell.config.buttons.SharedControls
 import com.svartifoss.snfell.di.LocalActivityConfig
 import javax.inject.Inject
@@ -31,6 +32,7 @@ class ButtonConfigViewModel @Inject constructor(@Named(ARG_DISPLAY_PLAYBACK_ACTI
         buttonConfig.value?.let {
             it.commit()
             SharedControls(context, buttonConfigProvider).follow(it)
+            CenterHold(context, buttonConfigProvider).tellOlderWatch()
         }
         refresh()
     }

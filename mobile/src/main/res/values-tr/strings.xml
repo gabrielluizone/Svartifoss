@@ -101,7 +101,6 @@ aktığını hatırlatır.
     <string name="tutorial_quick_panel_title">Hızlı eylemler paneli</string>
     <string name="tutorial_quick_panel_desc">Şu anda çalan ekranın ortasına çift dokunarak dört yuvalı bir panel açın — üç yuvarlak düğme ve altlarında bir geniş satır. Değiştirilmezse yuvalar, çalan uygulamanın kendi bildirimine koyduğu düğmeleri yansıtır; böylece gerçek beğenme, karıştırma ve tekrarlama kontrollerini kullanırsınız. Telefonda Eylemler bölümünden bir yuvaya istediğiniz eylemi atayın veya gizlemek için “Yok” seçeneğini belirleyin.</string>
     <string name="tutorial_gestures_title">Tek, çift ve uzun basma</string>
-    <string name="tutorial_gestures_desc">Dört kenar bölgesinin her biri ayrı tek, çift ve uzun basma eylemlerini destekler. Merkeze tek dokunma da yapılandırılabilir; çift dokunma her zaman Hızlı eylemleri açarken uzun basma, Ayarlar → Davranış seçimine göre yüz seçiciyi, kuyruğu veya hiçbir şeyi açar.</string>
 
     <string name="tutorial_buttons_title">Fiziksel düğmeler</string>
     <string name="tutorial_buttons_desc">Saatinizde yan düğmeler varsa bunlara da tek, çift ve uzun basma eylemleri atayabilirsiniz. Ekran kapalıyken bile çalışmaya devam ederler.</string>
@@ -461,20 +460,6 @@ Bunu yaşıyorsanız ortam modunda çift tıklamaları tamamen devre dışı bı
     <string name="quick_panel_default_repeat">Tekrarla</string>
     <string name="quick_panel_default_up_next">Sıradaki</string>
     <string name="setting_wear_center_long_press">Merkeze uzun basma</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Saat yüzünü değiştir</item>
-        <item>Kuyruğu aç</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Hiçbir şey</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Temel düzen</string>
     <string name="setting_wear_screen_face_description">Bu temanın kullandığı yapıyı seçin. Kaydedilmiş temalar bu düzeni kendi yazı tipi, renk, bulanıklık, gölgelendirme, AOD ve panelleriyle birleştirebilir.</string>
     <string name="setting_wear_show_track_title">Şarkı başlığını göster</string>

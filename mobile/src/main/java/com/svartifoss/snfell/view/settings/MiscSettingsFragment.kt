@@ -2,6 +2,7 @@ package com.svartifoss.snfell.view.settings
 
 import androidx.activity.result.IntentSenderRequest
 import android.Manifest
+import android.app.Activity
 import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -12,6 +13,7 @@ import android.net.Uri
 import android.text.format.Formatter
 import android.os.Build
 import android.os.Bundle
+import android.os.PersistableBundle
 import android.provider.Settings
 import android.view.LayoutInflater
 import android.view.View
@@ -32,6 +34,8 @@ import com.svartifoss.snfell.NotificationService
 import android.content.pm.ApplicationInfo
 import com.svartifoss.snfell.BuildConfig
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.actions.NullAction
+import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.music.CompanionLink
 import com.svartifoss.snfell.music.WatchAudioAccess
 import com.svartifoss.snfell.setup.MusicAppsCheckActivity
@@ -39,12 +43,14 @@ import com.svartifoss.snfell.setup.SetupCheckActivity
 import com.svartifoss.snfell.common.CommPaths
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.RotaryAction
+import com.svartifoss.snfell.common.buttonconfig.GESTURE_LONG_TAP
 import com.svartifoss.snfell.common.model.AutoStartMode
 import com.svartifoss.snfell.config.ConfigBackup
 import com.svartifoss.snfell.config.ConfigBackupSection
 import com.svartifoss.snfell.config.ConfigImport
 import com.svartifoss.snfell.config.DefaultConfigExport
 import com.svartifoss.snfell.config.ActionConfig
+import com.svartifoss.snfell.config.buttons.CenterHold
 import com.svartifoss.snfell.quickstart.WelcomeActivity
 import com.svartifoss.snfell.review.ReviewPrompt
 import com.svartifoss.snfell.update.UpdateGateway
@@ -64,6 +70,7 @@ import com.svartifoss.snfell.util.WearableAvailability
 import com.svartifoss.snfell.util.launchWithPlayServicesErrorHandling
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.TitledActivity
+import com.svartifoss.snfell.view.buttonconfig.ActionPickerActivity
 import com.svartifoss.snfell.view.credits.CreditsActivity
 import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.mainactivity.OpeningAnimation
@@ -167,6 +174,20 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
         val context = context ?: return@registerForActivityResult
         Notice.info(context, if (granted) R.string.setting_queue_local_artwork_granted
                 else R.string.setting_queue_local_artwork_denied)
+    }
+
+    private val centerHoldPicker = registerForActivityResult(
+            ActivityResultContracts.StartActivityForResult()
+    ) { result ->
+        val data = result.data
+        val context = context?.applicationContext
+        if (result.resultCode != Activity.RESULT_OK || data == null || context == null) {
+            return@registerForActivityResult
+        }
+        val picked = PhoneAction.deserialize<PhoneAction>(context,
+                data.getParcelableExtra<PersistableBundle>(ActionPickerActivity.EXTRA_ACTION_BUNDLE))
+        CenterHold(context, actionConfig).assign(picked ?: NullAction(context))
+        refreshCenterHold()
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -278,6 +299,28 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                 (activity as? com.svartifoss.snfell.view.mainactivity.MainActivity)?.openControls()
                 true
             }
+
+        findPreference<Preference>(MiscPreferences.WEAR_CENTER_LONG_PRESS.key)
+                ?.setOnPreferenceClickListener {
+            val now = CenterHold(requireContext(), actionConfig).of(actionConfig.getPlayingConfig())
+            centerHoldPicker.launch(Intent(requireContext(), ActionPickerActivity::class.java)
+                    .putExtra(ActionPickerActivity.EXTRA_HEADING, getString(R.string.gesture_long_press))
+                    .putExtra(ActionPickerActivity.EXTRA_INPUT_NAME, getString(R.string.touch_zone_center))
+                    .putExtra(ActionPickerActivity.EXTRA_GESTURE, GESTURE_LONG_TAP)
+                    .putExtra(ActionPickerActivity.EXTRA_CURRENT_ACTION, now.serialize()))
+            true
+        }
+    }
+
+    /** One action, or what each playback state has when Controls gave them different ones. */
+    private fun refreshCenterHold() {
+        val row = findPreference<Preference>(MiscPreferences.WEAR_CENTER_LONG_PRESS.key) ?: return
+        val hold = CenterHold(requireContext(), actionConfig)
+        val playing = hold.of(actionConfig.getPlayingConfig())
+        val stopped = hold.of(actionConfig.getStoppedConfig())
+        row.summary = if (playing == stopped) playing.title else listOf(
+                R.string.controls_state_playing to playing, R.string.controls_state_stopped to stopped
+        ).joinToString("\n") { (state, action) -> "${getString(state)}: ${action.title}" }
     }
 
     fun showSection(newSection: String) {
@@ -1279,6 +1322,7 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
                 refreshAppsSection()
                 refreshWatchLinks()
             }
+            SECTION_WATCH -> refreshCenterHold()
             SECTION_GENERAL -> refreshCommunityThemeAccountSummary()
         }
     }

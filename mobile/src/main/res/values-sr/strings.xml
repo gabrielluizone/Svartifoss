@@ -94,7 +94,6 @@
     <string name="tutorial_quick_panel_title">Панел брзих радњи</string>
     <string name="tutorial_quick_panel_desc">Двапут додирните средину екрана тренутне репродукције да бисте отворили панел са четири места — три округла дугмета и једним широким редом испод. Ако их не мењате, места пресликавају дугмад која апликација за репродукцију приказује у свом обавештењу, па добијате њене стварне контроле за свиђање, насумично и понављање. Доделите било коју радњу месту или поставите „Ништа“ да га сакријете, у одељку Радње на телефону.</string>
     <string name="tutorial_gestures_title">Један, двоструки и дуги притисак</string>
-    <string name="tutorial_gestures_desc">Свака од четири ивичне зоне подржава засебне радње за један, двоструки и дуги притисак. Један додир центра такође може да се подеси; двоструки додир увек отвара Брзе радње, док дуги притисак отвара избор изгледа, ред или не ради ништа, у складу са Подешавања → Понашање.</string>
 
     <string name="tutorial_buttons_title">Физичка дугмад</string>
     <string name="tutorial_buttons_desc">Ако ваш сат има бочна дугмад, можете им доделити и радње за један, двоструки и дуги притисак. Она раде чак и када је екран искључен.</string>
@@ -442,20 +441,6 @@
     <string name="quick_panel_default_repeat">Понављај</string>
     <string name="quick_panel_default_up_next">Следеће</string>
     <string name="setting_wear_center_long_press">Дуги притисак средине</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Промени лице сата</item>
-        <item>Отвори ред</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Ништа</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Основни распоред</string>
     <string name="setting_wear_screen_face_description">Изаберите структуру коју ова тема користи. Сачуване теме могу да комбинују овај распоред са сопственим фонтом, бојама, замућењем, сенчењем, AOD-ом и панелима.</string>
     <string name="setting_wear_show_track_title">Прикажи назив песме</string>

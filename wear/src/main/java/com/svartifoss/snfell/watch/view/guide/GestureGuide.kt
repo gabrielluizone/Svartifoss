@@ -93,19 +93,26 @@ internal class GestureGuide(
                     nameOf(ButtonInfo(false, CenterButton.TAP, GESTURE_SINGLE_TAP))
                             ?.let { centerLine(GESTURE_SINGLE_TAP, it) },
                     centerDoubleTap(),
-                    when (hold) {
-                        CenterLongPressAction.FACES -> R.string.quick_tool_faces
-                        CenterLongPressAction.QUEUE -> R.string.quick_tool_queue
-                        CenterLongPressAction.RESTART -> R.string.action_name_restart
-                        CenterLongPressAction.LIKE -> R.string.quick_action_like
-                        CenterLongPressAction.NONE -> null
-                    }?.let { centerLine(GESTURE_LONG_TAP, text(it)) }))
+                    centerHold(hold)))
 
     private fun centerDoubleTap(): GuideLine? {
         val control = ButtonInfo(false, CenterButton.TAP, GESTURE_DOUBLE_TAP)
         val name = if (assignment(control) == null) text(R.string.hint_quick_actions)
                 else nameOf(control) ?: return null
         return centerLine(GESTURE_DOUBLE_TAP, name)
+    }
+
+    /** [unassigned] is what the hold does while it has no action of its own. */
+    private fun centerHold(unassigned: CenterLongPressAction): GuideLine? {
+        val control = CenterButton.hold()
+        val name = if (assignment(control) != null) nameOf(control) else when (unassigned) {
+            CenterLongPressAction.FACES -> text(R.string.quick_tool_faces)
+            CenterLongPressAction.QUEUE -> text(R.string.quick_tool_queue)
+            CenterLongPressAction.RESTART -> text(R.string.action_name_restart)
+            CenterLongPressAction.LIKE -> text(R.string.quick_action_like)
+            CenterLongPressAction.NONE -> null
+        }
+        return name?.let { centerLine(GESTURE_LONG_TAP, it) }
     }
 
     /** The four edges. The sentence stands in while the phone has not sent the controls yet. */
