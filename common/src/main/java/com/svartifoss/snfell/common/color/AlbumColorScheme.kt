@@ -576,9 +576,14 @@ object SchemeProvenance {
                 size > CAPACITY
     }
 
-    /** Records [color] as [role] of [scheme] and returns it unchanged. */
+    /**
+     * Records [color] as [role] of [scheme] and returns it unchanged. White and black are the ends of
+     * every palette and say nothing about a cover: recorded, they gave any white line of the app the
+     * colour of the last cover that had been taken that far, as soon as it had to be darkened.
+     */
     fun register(color: Int, scheme: AlbumColorScheme, role: AlbumColorScheme.Role): Int {
         val key = color and 0xFFFFFF
+        if (key == 0xFFFFFF || key == 0) return color
         synchronized(sources) {
             val existing = sources[key]
             if (existing == null || existing.scheme !== scheme || existing.role != role) {
