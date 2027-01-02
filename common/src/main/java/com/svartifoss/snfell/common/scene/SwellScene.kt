@@ -184,7 +184,7 @@ internal object SwellScene : Scene() {
         }
         now.clock?.let { pen.clock(it, CENTER, CENTER - 2f, clock, now.ink(.88f)) }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, CENTER + 22f, title, now.ink(.62f), 150f, SceneMath.LEAST_TITLE)
+            pen.line(now.title, CENTER, CENTER + 22f, title, now.titleInk, 150f, SceneMath.LEAST_TITLE)
         }
     }
 }

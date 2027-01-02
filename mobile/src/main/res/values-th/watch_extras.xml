@@ -37,6 +37,7 @@
         <item>ทั้งวัน</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
+        <item>@string/aod_shift_system</item>
         <item>เบา</item>
         <item>ปกติ</item>
         <item>กว้าง</item>

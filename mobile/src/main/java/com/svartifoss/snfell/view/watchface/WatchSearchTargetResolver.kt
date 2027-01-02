@@ -3,6 +3,7 @@ package com.svartifoss.snfell.view.watchface
 import com.svartifoss.snfell.common.CoverCut
 import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.common.FaceElements
+import com.svartifoss.snfell.common.AodTransportRow
 import com.svartifoss.snfell.common.AlbumArtSource
 
 import com.svartifoss.snfell.common.MiniButtonPlacement
@@ -335,9 +336,20 @@ internal object WatchSearchTargetResolver {
                 !AodEditorModel.appliesToStyle(styleGatedAod.control, effectiveAod)) {
             return redirect(WatchFacePrefsFragment.SECTION_AOD, "wear_aod_style")
         }
+        if (key in setOf("wear_aod_show_date", "wear_aod_show_battery") &&
+                !readBoolean("wear_aod_show_clock", true)) {
+            return redirect(WatchFacePrefsFragment.SECTION_AOD, "wear_aod_show_clock")
+        }
         if (key == "wear_aod_show_progress" && AodEditorModel.progressNeedsTransport(effectiveAod) &&
                 !readBoolean("wear_aod_show_transport", true)) {
             return redirect(WatchFacePrefsFragment.SECTION_AOD, "wear_aod_show_transport")
+        }
+        // The mini buttons have the place of the playback buttons on a style that has none of its own.
+        if (key == "wear_aod_show_transport" && !AodTransportRow.countsWithMiniButtons(effectiveAod) &&
+                readBoolean(MiscPreferences.WEAR_AOD_SHOW_MINI_BUTTONS.key, false) &&
+                AodEditorModel.hasMiniButtons(readString(MiscPreferences.WEAR_MINI_BUTTONS_MODE.key,
+                        MiscPreferences.WEAR_MINI_BUTTONS_MODE.defaultValue))) {
+            return redirect(WatchFacePrefsFragment.SECTION_AOD, MiscPreferences.WEAR_AOD_SHOW_MINI_BUTTONS.key)
         }
         // They are the theme's own, so there has to be a row of them first.
         if (key == MiscPreferences.WEAR_AOD_SHOW_MINI_BUTTONS.key && !AodEditorModel.hasMiniButtons(

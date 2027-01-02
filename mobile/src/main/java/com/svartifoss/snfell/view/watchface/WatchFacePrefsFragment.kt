@@ -82,6 +82,7 @@ import com.svartifoss.snfell.common.BackgroundLayer
 import com.svartifoss.snfell.common.BackgroundLayerColor
 import com.svartifoss.snfell.common.BackgroundLayerKind
 import com.svartifoss.snfell.common.BackgroundLayerStack
+import com.svartifoss.snfell.common.AodTransportRow
 import com.svartifoss.snfell.common.AccentFloorStyle
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.PlayerShadingStyle
@@ -4127,6 +4128,9 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         val hasMiniButtons = AodEditorModel.hasMiniButtons(readStringPreference(
                 MiscPreferences.WEAR_MINI_BUTTONS_MODE.key,
                 MiscPreferences.WEAR_MINI_BUTTONS_MODE.defaultValue))
+        val clockShown = store.getBoolean(
+                MiscPreferences.WEAR_AOD_SHOW_CLOCK.key,
+                MiscPreferences.WEAR_AOD_SHOW_CLOCK.defaultValue)
         renderAodChips(
                 root.findViewById(R.id.aod_editor_element_chips),
                 AodEditorModel.visibleIn(AodSlot.ELEMENT, style).filter { spec ->
@@ -4134,6 +4138,13 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                         AodControl.SHOW_PROGRESS -> transportShown ||
                                 !AodEditorModel.progressNeedsTransport(style)
                         AodControl.SHOW_MINI_BUTTONS -> hasMiniButtons
+                        // The two rows have the same place, and the mini buttons have it first.
+                        AodControl.SHOW_TRANSPORT -> AodTransportRow.countsWithMiniButtons(style) ||
+                                !(hasMiniButtons && store.getBoolean(
+                                        MiscPreferences.WEAR_AOD_SHOW_MINI_BUTTONS.key,
+                                        MiscPreferences.WEAR_AOD_SHOW_MINI_BUTTONS.defaultValue))
+                        // They stand beside it.
+                        AodControl.SHOW_DATE, AodControl.SHOW_BATTERY -> clockShown
                         else -> true
                     }
                 })

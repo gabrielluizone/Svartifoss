@@ -142,15 +142,13 @@ internal object KeysScene : Scene() {
                     pen.stroke(now.ink(.18f), .6f))
         }
         if (now.showProgress && !now.isMessage) {
-            val at = FROM + (TO - FROM) * now.heard.coerceIn(.01f, 1f)
-            canvas.drawArc(CENTER - INNER + 4f, CENTER - INNER + 4f, CENTER + INNER - 4f, CENTER + INNER - 4f, at, FROM - at,
-                    false, pen.stroke(now.ink(.55f), 1.2f))
+            pen.heardArc(CENTER, CENTER, INNER - 4f, now.heard, now.ink(.55f), 1.2f, from = FROM, sweep = TO - FROM)
         }
         now.clock?.let {
             pen.clock(it, CENTER, 84f, Lettering(SceneFont(now.clockFamily), 32f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 130f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.5f), 140f, min = 12f)
+            pen.line(now.title, CENTER, 130f, Lettering(SceneFont(now.titleFamily), 13f), now.titleInk, 140f, min = 12f)
         }
     }
 }

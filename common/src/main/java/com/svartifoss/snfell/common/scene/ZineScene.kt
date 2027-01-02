@@ -200,7 +200,7 @@ internal object ZineScene : Scene() {
             pen.clock(it, CENTER, 98f, Lettering(SceneFont(now.clockFamily), 32f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line(now.title.uppercase(), CENTER, 150f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 150f, min = 12f)
+            pen.line(now.title.uppercase(), CENTER, 150f, Lettering(SceneFont(now.titleFamily), 12f), now.titleInk, 150f, min = 12f)
         }
         if (now.showProgress && !now.isMessage) {
             pen.heardLine(CENTER - LINE, CENTER + LINE, 170f, now.heard, now.ink(.5f), 1.4f)

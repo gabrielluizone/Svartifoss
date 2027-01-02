@@ -115,6 +115,34 @@ class AodPreviewScreenshotTest {
         }
     }
 
+    /** Every style with all it can have by the time and at its foot, on a small and on a large watch. */
+    @Test
+    fun everythingShown() {
+        for (style in STYLES + AodLayouts.KEYS) {
+            set("expressive", "wear_aod_style" to style, "wear_aod_show_date" to true, "wear_aod_show_battery" to true)
+            for (watchDp in listOf(192, 233)) shootPreview("aod_preview_all_${style}_$watchDp", watchDp = watchDp)
+        }
+        for (style in listOf("lava", "hourglass", "classic")) {
+            set("expressive", "wear_aod_style" to style, "wear_aod_show_date" to true, "wear_aod_show_battery" to true,
+                    "wear_aod_show_transport" to false)
+            shootPreview("aod_preview_bare_$style", watchDp = 192)
+        }
+        for (style in listOf("poster", "studio", "immersive")) {
+            set("expressive", "wear_aod_style" to style, "wear_aod_show_pills" to false)
+            shootPreview("aod_preview_no_up_next_$style")
+        }
+        for (style in listOf("chrono", "minute_ring", "artist")) for (place in listOf("top", "bottom")) {
+            set("expressive", "wear_aod_style" to style, "wear_text_block_position" to place,
+                    "wear_aod_show_date" to true)
+            shootPreview("aod_preview_text_${style}_$place")
+        }
+        for (style in listOf("classic", "verse", "basalt", "chrono")) for (cover in listOf(true, false)) {
+            set("expressive", "wear_aod_style" to style, "wear_aod_show_art" to cover, "wear_aod_color_mode" to "album",
+                    "wear_aod_show_date" to true)
+            shootPreview("aod_preview_tint_${style}_${if (cover) "cover" else "black"}")
+        }
+    }
+
     /** Chat awake, with the circles where its always-on screen has them too. */
     @Test
     fun chatCircles() {

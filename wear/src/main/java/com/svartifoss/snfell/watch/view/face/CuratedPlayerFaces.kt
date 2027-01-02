@@ -805,9 +805,11 @@ private fun ambientPlay(state: NowPlayingFaceState, layout: CuratedLayout): Ambi
         else AmbientGeometry.Play.NONE
 
 /** Where Up Next begins there, in dp from the top, or null without it. */
+@Composable
 private fun ambientPillTop(screen: Dp, state: NowPlayingFaceState, layout: CuratedLayout): Float? =
-        if (state.ambientShowPills) AmbientGeometry.pillTopDp(screen.value, ambientPlay(state, layout))
-        else null
+        if (!state.ambientShowPills) null
+        else AmbientGeometry.pill(screen.value, ambientPlay(state, layout),
+                LocalConfiguration.current.isScreenRound).top
 
 /** Raises a block in the middle of the screen until it ends above Up Next or the mini buttons. */
 private fun Modifier.aboveAmbientChrome(screen: Dp, state: NowPlayingFaceState, pillTop: Float?): Modifier =

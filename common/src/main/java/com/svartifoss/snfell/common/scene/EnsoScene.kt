@@ -150,7 +150,7 @@ internal object EnsoScene : Scene() {
             pen.clock(it, CENTER, CIRCLE_Y + 12f, Lettering(SceneFont(now.clockFamily), 38f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 190f, Lettering(SceneFont(now.titleFamily), 14f), now.ink(.55f), 150f, min = 12f)
+            pen.line(now.title, CENTER, 190f, Lettering(SceneFont(now.titleFamily), 14f), now.titleInk, 150f, min = 12f)
         }
     }
 }

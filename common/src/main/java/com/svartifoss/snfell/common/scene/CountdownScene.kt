@@ -241,6 +241,7 @@ internal object CountdownScene : Scene() {
         val top = foot - 57f
         val level = if (now.showProgress && !now.isMessage) lerp(top, foot, now.heard) else top
         now.clock?.let { clock ->
+            pen.notes(CENTER, top - 7f)
             val drawn = Lettering(SceneFont(WatchTypography.FLEX_FONT_KEY, 900, 50f, 144f), 80f, 3f)
             val digits = digitsIn(pen, drawn, drawn.font.copy(family = now.clockFamily))
             for (drained in listOf(true, false)) {
@@ -257,7 +258,7 @@ internal object CountdownScene : Scene() {
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, CENTER + 42f, Lettering(SceneFont(now.titleFamily, 500), 15f),
-                    now.ink(.6f), 160f, SceneMath.LEAST_TITLE)
+                    now.titleInk, 160f, SceneMath.LEAST_TITLE)
         }
     }
 }

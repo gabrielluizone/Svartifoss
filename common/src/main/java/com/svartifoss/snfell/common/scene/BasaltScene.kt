@@ -370,7 +370,7 @@ internal object BasaltScene : Scene() {
         }
         if (now.showTitle) {
             pen.line(now.title, SceneMath.CENTER, 183f, Lettering(SceneFont(now.titleFamily, 500), 15f),
-                    now.ink(.62f), 160f, min = 12f)
+                    now.titleInk, 160f, min = 12f)
         }
     }
 

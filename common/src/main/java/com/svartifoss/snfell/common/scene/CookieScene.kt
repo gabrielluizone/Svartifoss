@@ -230,7 +230,7 @@ internal object CookieScene : Scene() {
             pen.clock(it, CENTER, 122f, Lettering(SceneFont(now.clockFamily, 300), 48f), now.ink(.92f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 148f, Lettering(SceneFont(now.titleFamily), 14f), now.ink(.66f), 150f)
+            pen.line(now.title, CENTER, 148f, Lettering(SceneFont(now.titleFamily), 14f), now.titleInk, 150f)
         }
         if (now.showArtist && now.artist.isNotBlank()) {
             pen.line(now.artist, CENTER, 165f, Lettering(SceneFont(now.titleFamily), 11.5f), now.ink(.5f), 140f)

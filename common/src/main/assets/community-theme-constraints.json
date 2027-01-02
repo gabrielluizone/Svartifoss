@@ -144,6 +144,12 @@
     "wear_aod_custom_color": [
       { "setting": "wear_aod_color_mode", "equalsAny": ["custom"] }
     ],
+    "wear_aod_show_battery": [
+      { "setting": "wear_aod_show_clock", "equalsAny": [true] }
+    ],
+    "wear_aod_show_date": [
+      { "setting": "wear_aod_show_clock", "equalsAny": [true] }
+    ],
     "wear_aod_show_mini_buttons": [
       { "setting": "wear_mini_buttons_mode", "equalsAny": ["always", "playing", "paused"] }
     ],
@@ -396,7 +402,9 @@
     "wear_aod_custom_color": { "type": "string", "colorRule": "empty-or-uppercase-hex-rgb" },
     "wear_aod_intensity": { "type": "int", "min": 20, "max": 100 },
     "wear_aod_show_art": { "type": "boolean" },
+    "wear_aod_show_battery": { "type": "boolean" },
     "wear_aod_show_clock": { "type": "boolean" },
+    "wear_aod_show_date": { "type": "boolean" },
     "wear_aod_show_mini_buttons": { "type": "boolean" },
     "wear_aod_show_pills": { "type": "boolean" },
     "wear_aod_show_progress": { "type": "boolean" },
