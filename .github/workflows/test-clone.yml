@@ -83,7 +83,33 @@ jobs:
           sudo udevadm control --reload-rules
           sudo udevadm trigger --name-match=kvm
 
-      # Android 10, the version of the phone it is for: install it, open it, see that it stays up.
+      # Taps a view found by id or by text in the emulator's current screen (used below).
+      - name: A helper that taps a view
+        run: |
+          cat > /tmp/tap.sh <<'SH'
+          #!/bin/bash
+          kind=$1; val=$2
+          adb shell uiautomator dump /sdcard/ui.xml > /dev/null 2>&1
+          adb pull /sdcard/ui.xml /tmp/ui.xml > /dev/null 2>&1
+          if python3 - "$kind" "$val" > /tmp/xy <<'PY'
+          import re, sys, xml.etree.ElementTree as E
+          k, v = sys.argv[1:]
+          for n in E.parse('/tmp/ui.xml').iter('node'):
+              a = n.attrib
+              if (a.get('resource-id', '').endswith(':id/' + v) if k == 'id'
+                      else v.lower() in (a.get('text', '').lower(), a.get('content-desc', '').lower())):
+                  x1, y1, x2, y2 = map(int, re.findall(r'\d+', a['bounds']))
+                  print((x1 + x2) // 2, (y1 + y2) // 2)
+                  sys.exit(0)
+          sys.exit(1)
+          PY
+          then read x y < /tmp/xy; adb shell input tap "$x" "$y"; echo "tapped $kind '$val' at $x,$y"
+          else echo "not found: $kind '$val'"; fi
+          SH
+          chmod +x /tmp/tap.sh
+
+      # Android 10, the version of the phone it is for: install it, open it, walk from the welcome
+      # screen to the main screen and into Settings, and see that it stays up.
       - name: Install and open it on an Android 10 emulator
         uses: reactivecircus/android-emulator-runner@v2
         with:
@@ -99,10 +125,24 @@ jobs:
             sleep 20
             adb install -r "$(ls mobile/build/outputs/apk/github/cloneTest/*.apk | head -n 1)" > out/install.txt 2>&1 || true
             adb shell pm list packages com.svartifoss.snfell >> out/install.txt || true
+            adb shell cmd notification allow_listener com.svartifoss.snfell.test/com.svartifoss.snfell.NotificationService || true
             adb shell monkey -p com.svartifoss.snfell.test -c android.intent.category.LAUNCHER 1 >> out/install.txt 2>&1 || true
             sleep 10
+            adb exec-out screencap -p > out/1-opened.png || true
+            /tmp/tap.sh id welcome_start >> out/steps.txt 2>&1 || true
+            sleep 4
+            adb exec-out screencap -p > out/2-quick-start.png || true
+            /tmp/tap.sh text Skip >> out/steps.txt 2>&1 || true
+            sleep 8
+            adb exec-out screencap -p > out/3-main.png || true
+            /tmp/tap.sh text Settings >> out/steps.txt 2>&1 || true
+            sleep 5
+            adb exec-out screencap -p > out/4-settings.png || true
+            /tmp/tap.sh text "Data & support" >> out/steps.txt 2>&1 || true
+            sleep 4
+            adb exec-out screencap -p > out/5-settings-data.png || true
+            adb shell dumpsys activity activities | grep -E "mResumedActivity|topResumedActivity" > out/top.txt || true
             adb shell pidof com.svartifoss.snfell.test > out/pid.txt || echo "not running" > out/pid.txt
-            adb exec-out screencap -p > out/opened.png || true
             adb logcat -d -b crash > out/crash.txt || true
 
       - name: Encrypt it for the one key that may open it
