@@ -147,7 +147,7 @@ internal object CypherScene : Scene() {
     override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) {
         val canvas = pen.canvas
         now.clock?.let {
-            pen.text(it, CENTER, 100f, Lettering(SceneFont(now.clockFamily), 34f), now.ink(.85f))
+            pen.clock(it, CENTER, 100f, Lettering(SceneFont(now.clockFamily), 34f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 150f, Lettering(SceneFont(now.titleFamily), 15f), now.ink(.5f), 150f, min = 12f)

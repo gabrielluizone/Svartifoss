@@ -160,7 +160,7 @@ internal object PhotocardScene : Scene() {
                     pen.stroke(now.ink(.5f), 2f, round = true))
         }
         now.clock?.let {
-            pen.text(it, CENTER, CARD_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
+            pen.clock(it, CENTER, CARD_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 172f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 150f, min = 12f)

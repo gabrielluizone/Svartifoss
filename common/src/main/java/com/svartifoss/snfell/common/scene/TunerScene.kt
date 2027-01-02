@@ -226,7 +226,7 @@ internal object TunerScene : Scene() {
             canvas.drawRect(CENTER - .6f, 38f, CENTER + .6f, 72f, pen.fill(now.ink(.9f)))
         }
         now.clock?.let {
-            pen.text(it, CENTER, 120f, Lettering(SceneFont(now.clockFamily, 300), 42f), now.ink(.9f))
+            pen.clock(it, CENTER, 120f, Lettering(SceneFont(now.clockFamily, 300), 42f), now.ink(.9f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 146f, Lettering(SceneFont(now.titleFamily, 500), 17f), now.ink(.66f), 180f,

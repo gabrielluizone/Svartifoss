@@ -227,6 +227,22 @@ class ScenePen(val fonts: SceneFonts) {
     }
 
     /**
+     * The time on an always-on screen. Many of these drawings pass behind it, and a line through the
+     * digits is what makes a dim clock hard to read, so the lines stop a little before them.
+     */
+    fun clock(
+            text: String, x: Float, y: Float, lettering: Lettering, color: Int,
+            align: Paint.Align = Paint.Align.CENTER
+    ) {
+        letters.style = Paint.Style.FILL_AND_STROKE
+        letters.strokeWidth = CLOCK_CLEARANCE * 2f
+        letters.strokeJoin = Paint.Join.ROUND
+        text(text, x, y, lettering, BLACK, align)
+        letters.style = Paint.Style.FILL
+        text(text, x, y, lettering, color, align)
+    }
+
+    /**
      * One line that has to fit: smaller down to [min], then cut with an ellipsis. Returns the size
      * it was drawn at.
      */
@@ -419,6 +435,9 @@ class ScenePen(val fonts: SceneFonts) {
         const val WHITE = -1
         const val BLACK = 0xFF shl 24
         private val PAUSE_BARS = floatArrayOf(-.62f, .18f)
+
+        /** How far a line stays away from the digits of [clock]. */
+        private const val CLOCK_CLEARANCE = 3f
 
         /** The size letters are measured at. Their edges come in whole numbers. */
         private const val MEASURED = 200f

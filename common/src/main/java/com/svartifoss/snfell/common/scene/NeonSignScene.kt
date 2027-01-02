@@ -82,7 +82,7 @@ internal object NeonSignScene : Scene() {
                     pen.stroke(now.ink(.7f), 1.6f, round = true))
         }
         now.clock?.let {
-            pen.text(it, CENTER, 108f, Lettering(SceneFont(now.clockFamily), 34f), now.ink(.85f))
+            pen.clock(it, CENTER, 108f, Lettering(SceneFont(now.clockFamily), 34f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 148f, Lettering(SceneFont(now.titleFamily), 15f), now.ink(.5f), 160f, min = 12f)

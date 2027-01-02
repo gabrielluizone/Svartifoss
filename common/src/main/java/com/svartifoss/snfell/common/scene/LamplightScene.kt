@@ -172,7 +172,7 @@ internal object LamplightScene : Scene() {
                     pen.stroke(now.ink(.5f), 1.2f, round = true))
         }
         now.clock?.let {
-            pen.text(it, SLEEVE_X, SLEEVE_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
+            pen.clock(it, SLEEVE_X, SLEEVE_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 160f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 124f, min = 12f)

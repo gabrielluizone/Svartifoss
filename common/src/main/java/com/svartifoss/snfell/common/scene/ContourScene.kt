@@ -181,7 +181,7 @@ internal object ContourScene : Scene() {
 
     override fun drawAlwaysOn(pen: ScenePen, now: SceneMoment) {
         now.clock?.let {
-            pen.text(it, CENTER, 122f, Lettering(SceneFont(now.clockFamily, 700), 38f), now.ink(.9f))
+            pen.clock(it, CENTER, 122f, Lettering(SceneFont(now.clockFamily, 700), 38f), now.ink(.9f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 146f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.55f), 150f, min = 12f)

@@ -118,7 +118,7 @@ internal object KaleidoScene : Scene() {
             canvas.restore()
         }
         now.clock?.let {
-            pen.text(it, CENTER, CENTER + 6f, Lettering(SceneFont(now.clockFamily, 300), 38f), now.ink(.9f))
+            pen.clock(it, CENTER, CENTER + 6f, Lettering(SceneFont(now.clockFamily, 300), 38f), now.ink(.9f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, CENTER + 27f, Lettering(SceneFont(now.titleFamily), 13f),

@@ -213,7 +213,7 @@ internal object StarsScene : Scene() {
             }
         }
         now.clock?.let {
-            pen.text(it, CENTER, 182f, Lettering(SceneFont(now.clockFamily), 29f), now.ink(.9f))
+            pen.clock(it, CENTER, 182f, Lettering(SceneFont(now.clockFamily), 29f), now.ink(.9f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 200f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.6f), 118f)
