@@ -9,6 +9,7 @@ import androidx.appcompat.widget.SwitchCompat
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
 import androidx.preference.PreferenceManager
+import com.google.android.material.materialswitch.MaterialSwitch
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.color.Legibility
@@ -35,7 +36,8 @@ object SvtfsAccent {
             "custom_accent_color",
             "dynamic_accent_color",
             "desaturated_color",
-            PhoneTheme.SYSTEM_COLORS_KEY)
+            PhoneTheme.SYSTEM_COLORS_KEY,
+            PhoneTheme.DESIGN_KEY)
 
     fun affectsResolvedColor(key: String?): Boolean = key in AFFECTING_PREFERENCES
 
@@ -91,6 +93,8 @@ object SvtfsAccent {
         }
         // See-through ink and not a grey: a card has the colour of the dividers, and a line in it hid
         // that there was a field at all.
+        // The second design's field is a shape and has no line.
+        if (PhoneTheme.isExpressive(editText.context)) return
         val ink = ContextCompat.getColor(editText.context, R.color.svtfs_on_surface)
         editText.backgroundTintList = ColorStateList(
                 arrayOf(intArrayOf(android.R.attr.state_focused), intArrayOf()),
@@ -99,6 +103,8 @@ object SvtfsAccent {
 
     /** Only an enabled, checked switch gets a full-colour outline and matching thumb. */
     fun applyToSwitch(toggle: SwitchCompat, color: Int) {
+        // The second design's switch already has the accent, in more parts than these two.
+        if (toggle is MaterialSwitch) return
         val context = toggle.context
         val active = intArrayOf(android.R.attr.state_enabled, android.R.attr.state_checked)
         toggle.thumbTintList = ColorStateList(

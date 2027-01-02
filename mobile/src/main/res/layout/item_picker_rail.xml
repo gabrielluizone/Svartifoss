@@ -15,8 +15,7 @@
 
     <ImageView
         android:id="@+id/rail_icon"
-        android:layout_width="24dp"
-        android:layout_height="24dp"
+        style="@style/SvtfsRailIcon"
         android:importantForAccessibility="no"
         tools:src="@drawable/ic_apps" />
 

@@ -135,7 +135,9 @@ object SettingsSearchIndex {
                                 key == "watch_commands_link" && !CompanionLink.commandsNeedOne(context) ||
                                 key == "dev_open_update_screen" && !UpdateGateway.SUPPORTS_SELF_UPDATE ||
                                 key == "dev_show_rating_card" && !MiscSettingsFragment.SUPPORTS_RATING_CARD ||
-                                key == PhoneTheme.SYSTEM_COLORS_KEY && !PhoneTheme.offersSystemColors) {
+                                key == PhoneTheme.DESIGN_KEY && !PhoneTheme.offersSystemColors ||
+                                key == PhoneTheme.SYSTEM_COLORS_KEY &&
+                                (!PhoneTheme.offersSystemColors || PhoneTheme.isExpressive(context))) {
                             // The page hides it on this phone.
                         } else if (key.isNotEmpty() && title.isNotEmpty()) {
                             // A row outside any category, or in one no section shows, cannot be

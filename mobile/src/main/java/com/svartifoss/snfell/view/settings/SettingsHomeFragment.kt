@@ -125,6 +125,7 @@ class SettingsHomeFragment : Fragment() {
         return SettingsSearchTargetResolver.resolve(
             key,
             usesSystemColors = PhoneTheme.usesSystemColors(requireContext()),
+            expressive = PhoneTheme.isExpressive(requireContext()),
             readString = { preferenceKey, default ->
                 preferences.getString(preferenceKey, default) ?: default
             },

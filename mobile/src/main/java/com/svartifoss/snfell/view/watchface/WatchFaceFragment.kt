@@ -1241,6 +1241,7 @@ class WatchFaceFragment : Fragment() {
             binding.watchPreview.layoutParams = previewParams
         }
         placeCovers(size)
+        WatchStage.fit(binding.watchStage, size)
 
         if (landscape) {
             val panelWidth = size + sideSpace

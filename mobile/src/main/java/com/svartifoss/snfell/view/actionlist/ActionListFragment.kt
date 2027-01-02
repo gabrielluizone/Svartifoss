@@ -59,6 +59,7 @@ import com.svartifoss.snfell.music.PlaylistShortcut
 import com.svartifoss.snfell.music.PlaylistShortcutStorage
 import com.svartifoss.snfell.util.IdentifiedItem
 import com.svartifoss.snfell.view.Notice
+import com.svartifoss.snfell.view.RowBlocks
 import com.svartifoss.snfell.view.showRoundCover
 import com.svartifoss.snfell.view.watchface.QuickPanelEditorActivity
 import dagger.android.support.AndroidSupportInjection
@@ -142,12 +143,14 @@ class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEve
                         false
                 )
 
-        recycler.addItemDecoration(
-                DividerItemDecoration(
-                        context,
-                        DividerItemDecoration.VERTICAL
-                )
-        )
+        if (!RowBlocks.group(recycler)) {
+            recycler.addItemDecoration(
+                    DividerItemDecoration(
+                            context,
+                            DividerItemDecoration.VERTICAL
+                    )
+            )
+        }
         dragDropManager.attachRecyclerView(recycler)
 
         binding.quickPanelRow.setOnClickListener {

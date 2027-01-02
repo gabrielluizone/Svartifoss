@@ -8,6 +8,8 @@
     <item name="tag_handles_accent_locally" type="id" />
     <item name="tag_bars_handled" type="id" />
     <item name="tag_runs_behind_bar" type="id" />
+    <item name="tag_row_block" type="id" />
+    <item name="tag_rows_in_blocks" type="id" />
     <item name="accessibility_action_move_up" type="id" />
     <item name="accessibility_action_move_down" type="id" />
     <item name="bar_veil" type="id" />

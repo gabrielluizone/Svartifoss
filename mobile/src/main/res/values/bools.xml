@@ -2,4 +2,6 @@
 <resources>
     <!-- Modo claro: status bar com ícones escuros (visíveis sobre fundo branco) -->
     <bool name="is_light_mode">true</bool>
+    <!-- Which of the two designs of the phone app the resources come from, see PhoneTheme.dress. -->
+    <bool name="design_expressive">false</bool>
 </resources>

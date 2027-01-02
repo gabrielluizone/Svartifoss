@@ -12,4 +12,32 @@
     <dimen name="list_disc_inset">7dp</dimen>
     <dimen name="mini_player_height">80dp</dimen>
     <dimen name="bottom_nav_height">56dp</dimen>
+
+    <!-- What the second design of the phone app changes (values-mcc998-mnc998-v31, see
+         PhoneTheme.dress). Here they say how the Material design measures the same things. -->
+    <dimen name="tab_strip_height">48dp</dimen>
+    <dimen name="fab_elevation">6dp</dimen>
+    <dimen name="list_row_title">15sp</dimen>
+    <dimen name="list_row_summary">13sp</dimen>
+    <dimen name="row_icon_size">22dp</dimen>
+    <dimen name="row_icon_inset">0dp</dimen>
+    <dimen name="pref_row_side">20dp</dimen>
+    <dimen name="pref_row_vertical">10dp</dimen>
+    <dimen name="pref_row_min_height">56dp</dimen>
+    <dimen name="pref_text_start">36dp</dimen>
+    <dimen name="home_side">12dp</dimen>
+    <dimen name="home_row_side">12dp</dimen>
+    <dimen name="home_row_min_height">48dp</dimen>
+    <dimen name="section_text_start">20dp</dimen>
+    <dimen name="card_corner">12dp</dimen>
+    <dimen name="card_stroke">1dp</dimen>
+    <dimen name="window_title">18sp</dimen>
+    <dimen name="watch_stage_top">4dp</dimen>
+    <dimen name="watch_stage_gap">0dp</dimen>
+    <!-- Only the second design groups its rows in blocks (view/RowBlocks.kt). -->
+    <dimen name="row_block_side">0dp</dimen>
+    <dimen name="row_block_window_side">0dp</dimen>
+    <dimen name="row_block_gap">0dp</dimen>
+    <dimen name="row_block_corner">0dp</dimen>
+    <dimen name="row_block_inner_corner">0dp</dimen>
 </resources>

@@ -1,0 +1,230 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The Material Expressive design of the phone app. Each style here takes the place of the one with
+     the same name in values/styles.xml, whole, so it repeats what both designs have in common. The
+     layouts are the same: they name a part, and this says what the part looks like. -->
+<resources>
+
+    <style name="SvtfsScreenBase" parent="Theme.Material3Expressive.DynamicColors.DayNight.NoActionBar">
+        <item name="floatingActionButtonStyle">@style/Widget.Material3Expressive.FloatingActionButton.Medium</item>
+        <item name="materialSwitchStyle">@style/SvtfsSwitchWithMarks</item>
+        <item name="svtfsBarBackground">@color/svtfs_bar</item>
+    </style>
+
+    <!-- Material has screens with the system's colours and no window with them, so its roles are
+         named here. values-mcc998-mnc998-night-v31 has the dark ones. -->
+    <style name="SvtfsWindowBase" parent="Theme.Material3Expressive.DayNight.Dialog">
+        <item name="colorPrimary">@color/m3_sys_color_dynamic_light_primary</item>
+        <item name="colorOnPrimary">@color/m3_sys_color_dynamic_light_on_primary</item>
+        <item name="colorPrimaryContainer">@color/m3_sys_color_dynamic_light_primary_container</item>
+        <item name="colorOnPrimaryContainer">@color/m3_sys_color_dynamic_light_on_primary_container</item>
+        <item name="colorPrimaryInverse">@color/m3_sys_color_dynamic_light_inverse_primary</item>
+        <item name="colorSecondary">@color/m3_sys_color_dynamic_light_secondary</item>
+        <item name="colorOnSecondary">@color/m3_sys_color_dynamic_light_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/m3_sys_color_dynamic_light_secondary_container</item>
+        <item name="colorOnSecondaryContainer">@color/m3_sys_color_dynamic_light_on_secondary_container</item>
+        <item name="colorTertiary">@color/m3_sys_color_dynamic_light_tertiary</item>
+        <item name="colorOnTertiary">@color/m3_sys_color_dynamic_light_on_tertiary</item>
+        <item name="colorTertiaryContainer">@color/m3_sys_color_dynamic_light_tertiary_container</item>
+        <item name="colorOnTertiaryContainer">@color/m3_sys_color_dynamic_light_on_tertiary_container</item>
+        <item name="colorSurface">@color/m3_sys_color_dynamic_light_surface</item>
+        <item name="colorSurfaceVariant">@color/m3_sys_color_dynamic_light_surface_variant</item>
+        <item name="colorOnSurface">@color/m3_sys_color_dynamic_light_on_surface</item>
+        <item name="colorOnSurfaceVariant">@color/m3_sys_color_dynamic_light_on_surface_variant</item>
+        <item name="colorSurfaceInverse">@color/m3_sys_color_dynamic_light_inverse_surface</item>
+        <item name="colorOnSurfaceInverse">@color/m3_sys_color_dynamic_light_inverse_on_surface</item>
+        <item name="colorOutline">@color/m3_sys_color_dynamic_light_outline</item>
+        <item name="colorOutlineVariant">@color/m3_sys_color_dynamic_light_outline_variant</item>
+        <item name="colorSurfaceBright">@color/m3_sys_color_dynamic_light_surface_bright</item>
+        <item name="colorSurfaceDim">@color/m3_sys_color_dynamic_light_surface_dim</item>
+        <item name="colorSurfaceContainer">@color/m3_sys_color_dynamic_light_surface_container</item>
+        <item name="colorSurfaceContainerLow">@color/m3_sys_color_dynamic_light_surface_container_low</item>
+        <item name="colorSurfaceContainerHigh">@color/m3_sys_color_dynamic_light_surface_container_high</item>
+        <item name="colorSurfaceContainerLowest">@color/m3_sys_color_dynamic_light_surface_container_lowest</item>
+        <item name="colorSurfaceContainerHighest">@color/m3_sys_color_dynamic_light_surface_container_highest</item>
+        <item name="floatingActionButtonStyle">@style/Widget.Material3Expressive.FloatingActionButton.Medium</item>
+        <item name="materialSwitchStyle">@style/SvtfsSwitchWithMarks</item>
+        <item name="svtfsBarBackground">@color/svtfs_bar</item>
+    </style>
+
+    <!-- A mark on the thumb says on and off without the colour. -->
+    <style name="SvtfsSwitchWithMarks" parent="Widget.Material3.CompoundButton.MaterialSwitch">
+        <item name="thumbIcon">@drawable/switch_mark</item>
+    </style>
+
+    <style name="SvtfsAlertDialogTheme" parent="ThemeOverlay.Material3Expressive.Dialog.Alert">
+        <item name="viewInflaterClass">com.svartifoss.snfell.view.settings.PhoneFontInflater</item>
+        <item name="android:windowBackground">@drawable/dialog_bg_svtfs</item>
+        <item name="android:windowTitleStyle">@style/SvtfsAlertTitle</item>
+        <item name="buttonBarPositiveButtonStyle">@style/SvtfsDialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/SvtfsDialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/SvtfsDialogButton</item>
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="fontFamily">@font/google_sans</item>
+        <item name="android:checkedTextViewStyle">@style/SvtfsCheckedTextView</item>
+    </style>
+
+    <style name="SvtfsAlertTitle" parent="@style/RtlOverlay.DialogWindowTitle.AppCompat">
+        <item name="android:textAppearance">@style/SvtfsAlertTitleText</item>
+    </style>
+
+    <style name="SvtfsAlertTitleText" parent="TextAppearance.AppCompat.Title">
+        <item name="android:textSize">@dimen/window_title</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="android:textColor">@color/svtfs_on_surface</item>
+    </style>
+
+    <style name="SvtfsToolbarTitle" parent="TextAppearance.Widget.AppCompat.Toolbar.Title">
+        <item name="android:textStyle">bold</item>
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:gravity">center_vertical|start</item>
+    </style>
+
+    <!-- Each tab is a pill, and the strong one slides from one to the next. -->
+    <style name="SvtfsTabs" parent="">
+        <item name="tabBackground">@drawable/tab_pill</item>
+        <item name="tabContentStart">33dp</item>
+        <item name="tabIndicator">@drawable/tab_pill_chosen</item>
+        <item name="tabIndicatorAnimationMode">elastic</item>
+        <item name="tabIndicatorColor">@color/svtfs_strong</item>
+        <item name="tabIndicatorFullWidth">true</item>
+        <item name="tabIndicatorGravity">stretch</item>
+        <item name="tabMinWidth">56dp</item>
+        <item name="tabPaddingStart">20dp</item>
+        <item name="tabPaddingEnd">20dp</item>
+        <item name="tabRippleColor">@android:color/transparent</item>
+        <item name="tabSelectedTextAppearance">@style/SvtfsTabText</item>
+        <item name="tabSelectedTextColor">@color/svtfs_on_strong</item>
+        <item name="tabTextAppearance">@style/SvtfsTabText</item>
+        <item name="tabTextColor">@color/svtfs_text_secondary</item>
+    </style>
+
+    <style name="SvtfsTabs.Shared">
+        <item name="android:layout_marginStart">13dp</item>
+        <item name="android:layout_marginEnd">13dp</item>
+        <item name="tabPaddingStart">10dp</item>
+        <item name="tabPaddingEnd">10dp</item>
+    </style>
+
+    <style name="SvtfsTabText" parent="TextAppearance.Material3.LabelLarge">
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="fontFamily">@font/google_sans</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="lineHeight">18sp</item>
+    </style>
+
+    <style name="SvtfsBottomNavLabel" parent="TextAppearance.Material3.LabelMedium">
+        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="fontFamily">@font/google_sans</item>
+        <item name="android:letterSpacing">0</item>
+    </style>
+
+    <!-- The icon of a row, on a disc. -->
+    <style name="SvtfsRowIcon" parent="">
+        <item name="android:layout_width">@dimen/row_icon_size</item>
+        <item name="android:layout_height">@dimen/row_icon_size</item>
+        <item name="android:background">@drawable/circle_icon_bg</item>
+        <item name="android:padding">@dimen/row_icon_inset</item>
+        <item name="android:tint">@color/svtfs_pref_icon_selector</item>
+    </style>
+
+    <style name="SvtfsPrefHeader" parent="">
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="android:paddingStart">32dp</item>
+        <item name="android:paddingTop">24dp</item>
+        <item name="android:paddingEnd">32dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:textColor">@color/svtfs_accent</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="SvtfsPrefCategoryText" parent="TextAppearance.AppCompat.Small">
+        <item name="android:textColor">@color/svtfs_accent</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="SvtfsHomeHeading" parent="SvtfsRowText">
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="SvtfsHomeLink" parent="">
+        <item name="android:background">@drawable/link_pill</item>
+        <item name="android:layout_marginEnd">8dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+
+    <style name="SvtfsLeadingRow" parent="">
+        <item name="android:background">@drawable/leading_row</item>
+        <item name="android:layout_marginStart">@dimen/row_block_side</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:layout_marginEnd">@dimen/row_block_side</item>
+        <item name="android:layout_marginBottom">8dp</item>
+    </style>
+
+    <style name="SvtfsStageArrow" parent="">
+        <item name="android:background">@drawable/stage_arrow</item>
+    </style>
+
+    <style name="SvtfsSearchField" parent="">
+        <item name="android:background">@drawable/search_pill</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+
+    <!-- The mark behind the icon of the chosen category, as in Material's navigation rail. -->
+    <style name="SvtfsRailIcon" parent="">
+        <item name="android:layout_width">56dp</item>
+        <item name="android:layout_height">32dp</item>
+        <item name="android:background">@drawable/rail_mark</item>
+        <item name="android:padding">4dp</item>
+    </style>
+
+    <style name="SvtfsWatchHomeList">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">8dp</item>
+        <item name="android:divider">@drawable/row_block_gap</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:showDividers">middle</item>
+    </style>
+
+    <style name="SvtfsGestureButton" parent="Widget.Material3Expressive.Button.TonalButton">
+        <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="iconGravity">textStart</item>
+        <item name="iconPadding">12dp</item>
+        <item name="iconSize">@dimen/action_icon_size</item>
+        <item name="iconTint">@null</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="SvtfsFilledButton" parent="Widget.Material3Expressive.Button">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="iconGravity">textStart</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+
+    <style name="SvtfsDialogButton" parent="Widget.Material3Expressive.Button.TextButton.Dialog">
+        <item name="android:textAllCaps">false</item>
+        <item name="android:letterSpacing">0</item>
+        <item name="android:includeFontPadding">false</item>
+    </style>
+</resources>

@@ -50,7 +50,7 @@
                 android:layout_height="wrap_content"
                 android:accessibilityHeading="true"
                 android:text="@string/pick_action"
-                android:textSize="18sp"
+                android:textSize="@dimen/window_title"
                 android:textStyle="bold" />
 
             <TextView
@@ -80,6 +80,7 @@
 
     <EditText
         android:id="@+id/action_search_input"
+        style="@style/SvtfsSearchField"
         android:layout_width="0dp"
         android:layout_height="48dp"
         android:layout_marginStart="20dp"
@@ -107,7 +108,7 @@
         android:layout_width="0dp"
         android:layout_height="1dp"
         android:layout_marginTop="4dp"
-        android:background="@color/svtfs_divider"
+        android:background="@color/svtfs_rule"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/action_search_input" />

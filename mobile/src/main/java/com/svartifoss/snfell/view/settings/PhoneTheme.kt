@@ -13,16 +13,24 @@ import androidx.preference.PreferenceManager
 import com.google.android.material.color.MaterialColors
 import com.svartifoss.snfell.R
 
-/** The phone app's light or dark mode, whether its colours are its own or the system's, and True
- *  Black, which only darkens the page of the dark mode: raised surfaces keep their colour, or cards
+/** The phone app's light or dark mode, which of its two designs it has, whether its colours are its
+ *  own or the system's, and True Black, which only darkens the page of the dark mode: raised surfaces keep their colour, or cards
  *  and dialogs would lose their edges. */
 object PhoneTheme : Application.ActivityLifecycleCallbacks {
     const val KEY = "app_theme"
     const val TRUE_BLACK_KEY = "app_true_black"
     const val SYSTEM_COLORS_KEY = "app_system_colors"
 
+    /** "material", which the app has always had, or "expressive": Material Expressive, which has the
+     *  system's colours and needs them. */
+    const val DESIGN_KEY = "app_design"
+    const val EXPRESSIVE = "expressive"
+
     /** A country code no network has. The values-mcc998 folders hold the system's colours. */
     private const val SYSTEM_COLORS_MCC = 998
+
+    /** A network code no network has. The mcc998-mnc998 folders hold the second design. */
+    private const val EXPRESSIVE_MNC = 998
 
     /** Android makes a palette from the wallpaper since version 12. */
     val offersSystemColors = Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
@@ -49,20 +57,34 @@ object PhoneTheme : Application.ActivityLifecycleCallbacks {
         }
     }
 
-    fun usesSystemColors(context: Context): Boolean = offersSystemColors &&
-            PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SYSTEM_COLORS_KEY, false)
+    fun usesSystemColors(context: Context): Boolean = offersSystemColors && (choseExpressive(context) ||
+            PreferenceManager.getDefaultSharedPreferences(context).getBoolean(SYSTEM_COLORS_KEY, false))
+
+    private fun choseExpressive(context: Context): Boolean = offersSystemColors &&
+            PreferenceManager.getDefaultSharedPreferences(context).getString(DESIGN_KEY, null) == EXPRESSIVE
+
+    /** Whether what is drawn with [context] has the Material Expressive design. Asked of the
+     *  resources and not of the choice, which a screen on its way out no longer agrees with. */
+    fun isExpressive(context: Context): Boolean = context.resources.getBoolean(R.bool.design_expressive)
 
     /**
-     * [context] with the system's colours in the place of the app's, if that is the choice.
+     * [context] with the system's colours in the place of the app's, and with the second design in
+     * the place of the first, if that is the choice.
      *
      * The layouts name the app's colours directly, so a theme could not swap them. A resource
-     * qualifier can, and the country is the one that nothing else in the app looks at.
+     * qualifier can, and the country is the one that nothing else in the app looks at. The second
+     * design is the network in that country: its folders are found first, and whatever they do not
+     * have is read from the ones with the colours.
      */
     fun dress(context: Context): Context {
-        if (context.resources.configuration.mcc == SYSTEM_COLORS_MCC || !usesSystemColors(context)) {
-            return context
-        }
-        return context.createConfigurationContext(Configuration().apply { mcc = SYSTEM_COLORS_MCC })
+        if (!usesSystemColors(context)) return context
+        val expressive = choseExpressive(context)
+        val worn = context.resources.configuration
+        if (worn.mcc == SYSTEM_COLORS_MCC && (worn.mnc == EXPRESSIVE_MNC) == expressive) return context
+        return context.createConfigurationContext(Configuration().apply {
+            mcc = SYSTEM_COLORS_MCC
+            if (expressive) mnc = EXPRESSIVE_MNC
+        })
     }
 
     fun isDark(context: Context): Boolean = context.resources.configuration.uiMode and

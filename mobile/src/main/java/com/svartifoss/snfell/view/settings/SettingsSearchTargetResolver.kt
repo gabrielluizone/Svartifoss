@@ -24,10 +24,12 @@ internal object SettingsSearchTargetResolver {
     fun resolve(
             key: String,
             usesSystemColors: Boolean,
+            expressive: Boolean = false,
             readString: (key: String, default: String) -> String,
             readBoolean: (key: String, default: Boolean) -> Boolean
     ): Target {
         val prerequisite = when {
+            key in OWN_ACCENT_ROWS && expressive -> PhoneTheme.DESIGN_KEY
             key in OWN_ACCENT_ROWS && usesSystemColors -> PhoneTheme.SYSTEM_COLORS_KEY
             key == "update_include_prereleases" &&
                     !readBoolean("update_check_enabled", true) -> "update_check_enabled"

@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- A tab at rest. The chosen one is drawn over it, and slides (tab_pill_chosen). -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:insetLeft="3dp"
+    android:insetTop="8dp"
+    android:insetRight="3dp"
+    android:insetBottom="8dp">
+    <ripple android:color="@color/svtfs_ripple">
+        <item>
+            <shape android:shape="rectangle">
+                <solid android:color="@color/svtfs_tab_rest" />
+                <corners android:radius="20dp" />
+            </shape>
+        </item>
+    </ripple>
+</inset>

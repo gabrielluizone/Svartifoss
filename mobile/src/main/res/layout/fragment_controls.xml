@@ -7,23 +7,17 @@
 
     <com.google.android.material.tabs.TabLayout
         android:id="@+id/controls_tabs"
+        style="@style/SvtfsTabs.Shared"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
+        android:layout_height="@dimen/tab_strip_height"
         android:background="?attr/svtfsPageBackground"
         app:tabGravity="fill"
-        app:tabIndicatorColor="@color/svtfs_accent"
-        app:tabIndicatorFullWidth="false"
-        app:tabMode="fixed"
-        app:tabRippleColor="@color/svtfs_ripple"
-        app:tabSelectedTextColor="@color/svtfs_accent"
-        app:tabSelectedTextAppearance="@style/SvtfsTabText"
-        app:tabTextAppearance="@style/SvtfsTabText"
-        app:tabTextColor="@color/svtfs_text_secondary" />
+        app:tabMode="fixed" />
 
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/svtfs_divider" />
+        android:background="@color/svtfs_rule" />
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/controls_pager"

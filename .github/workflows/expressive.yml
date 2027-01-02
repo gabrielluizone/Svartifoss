@@ -1,0 +1,223 @@
+name: Expressive preview
+
+# The phone app's second design, drawn by the real app on an emulator, beside the version of the
+# project it was branched from. Only on that branch, and only when the newest commit asks for it:
+#   [expressive]  the pictures of this commit
+#   [base]        also those of the version before, to show that the first design did not change
+#   [size]        the release APK of both, to compare their sizes
+#   [all-screens] every list of the app in the second design, to see what is left to adapt
+on:
+  push:
+    branches: ["claude/expressive-*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: expressive-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  BASE: 297220924df91616439155ae3e60f41ae8bfb06f
+
+jobs:
+  plan:
+    if: contains(github.event.head_commit.message, '[expressive]')
+    runs-on: ubuntu-latest
+    outputs:
+      versions: ${{ steps.pick.outputs.versions }}
+      everything: ${{ steps.pick.outputs.everything }}
+    steps:
+      - id: pick
+        env:
+          MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          case "$MESSAGE" in *"[base]"*) echo 'versions=["new","base"]';; *) echo 'versions=["new"]';; esac >> "$GITHUB_OUTPUT"
+          case "$MESSAGE" in *"[all-screens]"*) echo 'everything=yes';; *) echo 'everything=no';; esac >> "$GITHUB_OUTPUT"
+
+  emulator:
+    name: Emulator (${{ matrix.version }})
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    strategy:
+      fail-fast: false
+      matrix:
+        version: ${{ fromJSON(needs.plan.outputs.versions) }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.version == 'base' && env.BASE || github.sha }}
+          submodules: recursive
+
+      - name: Give the version before the same test
+        if: matrix.version == 'base'
+        run: |
+          git fetch -q --depth 1 origin ${{ github.sha }}
+          git checkout -q ${{ github.sha }} -- .github/expressive mobile/src/screenshotAndroidTest
+
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+
+      - name: Install the Android platforms
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
+          cp .github/ci/google-services.placeholder.json mobile/google-services.json
+
+      - name: Build the app and its screenshot tests
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p build/pictures
+          ./gradlew :mobile:assembleGithubDebug :mobile:assembleGithubDebugAndroidTest -Pscreenshots --stacktrace 2>&1 | tee build/pictures/build.log
+
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Take the pictures
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 34
+          target: google_apis
+          arch: x86_64
+          profile: pixel_6
+          ram-size: 3072M
+          disk-size: 6000M
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          script: .github/expressive/shoot.sh build/pictures ${{ matrix.version == 'base' && 'material' || 'material,expressive' }} ${{ matrix.version == 'base' && ' ' || 'B3541E,2E6B4F,3A6EA5' }}
+
+      - name: Publish to the screenshots branch
+        if: always()
+        shell: bash
+        env:
+          FOLDER: ${{ github.ref_name }}/${{ matrix.version }}
+          SOURCE: build/pictures
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TOKEN: ${{ github.token }}
+        run: &publish |
+          set -eu
+          [ -d "$SOURCE" ] || { echo "Nothing to publish"; exit 0; }
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git"
+          for attempt in 1 2 3 4 5; do
+            rm -rf branch
+            git clone -q --depth 1 -b screenshots "$url" branch
+            old=$(git -C branch rev-parse HEAD)
+            rm -rf "branch/$FOLDER"; mkdir -p "branch/$FOLDER"
+            cp -r "$SOURCE"/. "branch/$FOLDER/"
+            printf '%s\n' "Taken from $GITHUB_SHA by $RUN_URL" > "branch/$FOLDER/SOURCE.txt"
+            cd branch
+            git checkout -q --orphan fresh
+            git add -A
+            git commit -q -m "Screenshots ($FOLDER) of $GITHUB_SHA"
+            if git push -q --force-with-lease=screenshots:$old "$url" fresh:screenshots; then exit 0; fi
+            cd ..
+            sleep $((attempt * 5))
+          done
+          exit 1
+
+  jvm:
+    name: JVM (${{ matrix.version }})
+    needs: plan
+    if: contains(github.event.head_commit.message, '[base]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [new, base]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.version == 'base' && env.BASE || github.sha }}
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+      - name: Draw the phone's screens
+        shell: bash
+        run: |
+          set -o pipefail
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
+          cp .github/ci/google-services.placeholder.json mobile/google-services.json
+          mkdir -p build/screenshots
+          for attempt in 1 2 3; do
+            if ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then exit 0; fi
+            sleep 30
+          done
+          exit 1
+      - name: Publish to the screenshots branch
+        if: always()
+        shell: bash
+        env:
+          FOLDER: ${{ github.ref_name }}/jvm-${{ matrix.version }}
+          SOURCE: build/screenshots
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TOKEN: ${{ github.token }}
+        run: *publish
+
+  size:
+    name: APK size (${{ matrix.version }})
+    needs: plan
+    if: contains(github.event.head_commit.message, '[size]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    strategy:
+      fail-fast: false
+      matrix:
+        version: [new, base]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.version == 'base' && env.BASE || github.sha }}
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+      - name: Build the release APK and weigh it
+        shell: bash
+        run: |
+          set -o pipefail
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
+          cp .github/ci/google-services.placeholder.json mobile/google-services.json
+          mkdir -p build/size
+          ./gradlew :mobile:assembleGithubRelease --stacktrace 2>&1 | tail -150 | tee build/size/build.log
+          for apk in $(find mobile/build/outputs/apk -name '*.apk'); do
+            stat -c '%s %n' "$apk"
+            unzip -lv "$apk" | awk '/\.dex$/ {d+=$3} /resources.arsc$/ {a+=$3} / res\// {r+=$3} END {print "dex", d, "arsc", a, "res", r}'
+          done | tee build/size/size.txt
+      - name: Publish to the screenshots branch
+        if: always()
+        shell: bash
+        env:
+          FOLDER: ${{ github.ref_name }}/size-${{ matrix.version }}
+          SOURCE: build/size
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+          TOKEN: ${{ github.token }}
+        run: *publish

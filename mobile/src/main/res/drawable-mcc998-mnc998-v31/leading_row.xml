@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The row over a list that leads to another screen. -->
+<ripple xmlns:android="http://schemas.android.com/apk/res/android"
+    android:color="@color/svtfs_ripple">
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/svtfs_tonal" />
+            <corners android:radius="28dp" />
+        </shape>
+    </item>
+</ripple>

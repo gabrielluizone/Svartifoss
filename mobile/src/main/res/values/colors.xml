@@ -61,4 +61,20 @@
     <color name="notice_surface">#FFFFFF</color>
     <!-- The edge of what lies flat on the page: a notice, a button that is not the main one. -->
     <color name="svtfs_outline">#DADADA</color>
+
+    <!-- What the second design colours apart (values-mcc998-mnc998-v31). In this one the line between
+         the parts of a screen is a divider, and the round button has the accent. -->
+    <color name="svtfs_rule">@color/svtfs_divider</color>
+    <color name="svtfs_fab">@color/svtfs_accent</color>
+    <color name="svtfs_on_fab">@color/svtfs_white</color>
+    <color name="svtfs_bar">@color/svtfs_background</color>
+    <color name="svtfs_window">@color/svtfs_surface</color>
+    <color name="svtfs_row_block">@color/svtfs_surface</color>
+    <color name="svtfs_window_row_block">@color/svtfs_surface</color>
+    <color name="svtfs_tonal">@color/svtfs_surface</color>
+    <color name="svtfs_on_tonal">@color/svtfs_on_surface</color>
+    <color name="svtfs_strong">@color/svtfs_accent</color>
+    <color name="svtfs_on_strong">@color/svtfs_white</color>
+    <color name="svtfs_tab_rest">@color/svtfs_surface</color>
+    <color name="svtfs_stage">@color/svtfs_surface</color>
 </resources>

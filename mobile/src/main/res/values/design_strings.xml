@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The choice between the two designs of the phone app (Settings > General > Appearance). -->
+<resources>
+    <string name="setting_app_design">App design</string>
+    <string name="app_design_expressive_description">Rounder shapes and the colors of your wallpaper</string>
+
+    <!-- The names that Google gives them, in every language. -->
+    <string-array name="app_design_entries" translatable="false">
+        <item>Material Design</item>
+        <item>Material Expressive</item>
+    </string-array>
+    <string-array name="app_design_values" translatable="false">
+        <item>material</item>
+        <item>expressive</item>
+    </string-array>
+    <string-array name="app_design_descriptions">
+        <item />
+        <item>@string/app_design_expressive_description</item>
+    </string-array>
+</resources>

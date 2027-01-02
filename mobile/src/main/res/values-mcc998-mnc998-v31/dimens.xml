@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The measures of the Material Expressive design. values/dimens.xml says what each one is. -->
+<resources>
+    <dimen name="bottom_nav_height">64dp</dimen>
+    <dimen name="tab_strip_height">56dp</dimen>
+    <dimen name="fab_elevation">3dp</dimen>
+
+    <dimen name="list_row_title">16sp</dimen>
+    <dimen name="list_row_summary">14sp</dimen>
+    <dimen name="row_icon_size">40dp</dimen>
+    <dimen name="row_icon_inset">9dp</dimen>
+    <dimen name="list_disc_size">40dp</dimen>
+    <dimen name="list_disc_inset">9dp</dimen>
+
+    <dimen name="pref_row_side">16dp</dimen>
+    <dimen name="pref_row_vertical">14dp</dimen>
+    <dimen name="pref_row_min_height">68dp</dimen>
+    <dimen name="pref_text_start">56dp</dimen>
+    <dimen name="section_text_start">32dp</dimen>
+
+    <dimen name="home_side">16dp</dimen>
+    <dimen name="home_row_side">16dp</dimen>
+    <dimen name="home_row_min_height">64dp</dimen>
+
+    <dimen name="card_corner">24dp</dimen>
+    <dimen name="card_stroke">0dp</dimen>
+    <dimen name="window_title">24sp</dimen>
+
+    <dimen name="watch_stage_top">20dp</dimen>
+    <dimen name="watch_stage_gap">22dp</dimen>
+
+    <dimen name="row_block_side">16dp</dimen>
+    <dimen name="row_block_window_side">12dp</dimen>
+    <dimen name="row_block_gap">2dp</dimen>
+    <dimen name="row_block_corner">24dp</dimen>
+    <dimen name="row_block_inner_corner">4dp</dimen>
+
+    <!-- The round button is 80dp here. -->
+    <dimen name="actions_list_bottom_inset">112dp</dimen>
+</resources>

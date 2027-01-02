@@ -21,25 +21,19 @@
 
         <com.svartifoss.snfell.view.CenteredLabel
             android:id="@+id/home_themes_title"
+            style="@style/SvtfsHomeHeading"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_weight="1"
             android:accessibilityHeading="true"
-            android:fontFamily="@font/google_sans"
-            android:includeFontPadding="false"
             android:text="@string/watch_themes_title"
-            android:textAllCaps="true"
-            android:textColor="@color/svtfs_accent"
-            android:textSize="12sp"
-            android:textStyle="bold" />
+            android:textColor="@color/svtfs_accent" />
 
         <FrameLayout
             android:id="@+id/home_themes_manage"
+            style="@style/SvtfsHomeLink"
             android:layout_width="wrap_content"
-            android:layout_height="48dp"
-            android:background="?attr/selectableItemBackgroundBorderless"
-            android:paddingStart="12dp"
-            android:paddingEnd="12dp">
+            android:layout_height="48dp">
 
             <com.svartifoss.snfell.view.CenteredLabel
                 android:id="@+id/home_themes_manage_label"

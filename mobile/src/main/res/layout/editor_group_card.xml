@@ -14,10 +14,10 @@
     android:layout_height="wrap_content"
     android:layout_marginTop="10dp"
     app:cardBackgroundColor="@color/svtfs_surface"
-    app:cardCornerRadius="12dp"
+    app:cardCornerRadius="@dimen/card_corner"
     app:cardElevation="0dp"
     app:strokeColor="@color/svtfs_divider"
-    app:strokeWidth="1dp">
+    app:strokeWidth="@dimen/card_stroke">
 
     <LinearLayout
         android:id="@+id/editor_group_body"

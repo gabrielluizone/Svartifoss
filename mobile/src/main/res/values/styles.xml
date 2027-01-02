@@ -1,8 +1,19 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources xmlns:tools="http://schemas.android.com/tools">
 
-    <!-- Svartifoss Control — Material Design 2, day/night adaptive -->
-    <style name="AppTheme" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+    <!-- Everything that makes a screen or a window Material Design and not Material Expressive:
+         values-mcc998-mnc998-v31/styles.xml gives the two their other parents, and the themes below
+         are the same in both designs. See PhoneTheme.dress. -->
+    <style name="SvtfsScreenBase" parent="Theme.MaterialComponents.DayNight.NoActionBar">
+        <item name="svtfsBarBackground">?attr/svtfsPageBackground</item>
+    </style>
+
+    <style name="SvtfsWindowBase" parent="Theme.MaterialComponents.DayNight.Dialog">
+        <item name="svtfsBarBackground">?attr/svtfsPageBackground</item>
+    </style>
+
+    <!-- Svartifoss Control, day/night adaptive -->
+    <style name="AppTheme" parent="SvtfsScreenBase">
         <item name="viewInflaterClass">com.svartifoss.snfell.view.settings.PhoneFontInflater</item>
         <item name="colorPrimary">@color/svtfs_accent</item>
         <item name="colorPrimaryDark">@color/svtfs_sage_dark</item>
@@ -81,6 +92,70 @@
         <item name="android:layout_marginTop">3dp</item>
     </style>
 
+    <!-- The parts below are named so that each design can draw them its own way: the layouts say
+         which part a view is, and values-mcc998-mnc998-v31/styles.xml has the other look of it. An
+         empty one only matters there. -->
+    <style name="SvtfsTabs" parent="">
+        <item name="tabIndicatorColor">@color/svtfs_accent</item>
+        <item name="tabIndicatorFullWidth">false</item>
+        <item name="tabRippleColor">@color/svtfs_ripple</item>
+        <item name="tabSelectedTextAppearance">@style/SvtfsTabText</item>
+        <item name="tabSelectedTextColor">@color/svtfs_accent</item>
+        <item name="tabTextAppearance">@style/SvtfsTabText</item>
+        <item name="tabTextColor">@color/svtfs_text_secondary</item>
+    </style>
+
+    <!-- A strip whose tabs share its whole width. -->
+    <style name="SvtfsTabs.Shared" />
+
+    <style name="SvtfsRowIcon" parent="">
+        <item name="android:layout_width">@dimen/row_icon_size</item>
+        <item name="android:layout_height">@dimen/row_icon_size</item>
+        <item name="android:padding">@dimen/row_icon_inset</item>
+        <item name="android:tint">@color/svtfs_pref_icon_selector</item>
+    </style>
+
+    <style name="SvtfsPrefHeader" parent="">
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:paddingStart">56dp</item>
+        <item name="android:paddingTop">12dp</item>
+        <item name="android:paddingEnd">20dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/svtfs_accent</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <style name="SvtfsHomeHeading" parent="SvtfsRowText">
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="SvtfsHomeLink" parent="">
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="android:paddingStart">12dp</item>
+        <item name="android:paddingEnd">12dp</item>
+    </style>
+
+    <!-- The row over a list that leads to another screen. -->
+    <style name="SvtfsLeadingRow" parent="">
+        <item name="android:background">?attr/selectableItemBackground</item>
+    </style>
+
+    <!-- The arrows beside the watch on the Watch tab. -->
+    <style name="SvtfsStageArrow" parent="">
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+    </style>
+
+    <style name="SvtfsSearchField" parent="" />
+
+    <style name="SvtfsRailIcon" parent="">
+        <item name="android:layout_width">24dp</item>
+        <item name="android:layout_height">24dp</item>
+    </style>
+
     <style name="SvtfsWatchHomeList">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">wrap_content</item>
@@ -143,7 +218,7 @@
          non-floating - desktop/PC modes do exactly that - fell through all three and took
          ActionEditorActivity down on launch. Claiming the no-title branch never reaches that
          question. The title strip it gives up is one neither dialog activity ever set. -->
-    <style name="SvtfsDialogBase" parent="Theme.MaterialComponents.DayNight.Dialog">
+    <style name="SvtfsDialogBase" parent="SvtfsWindowBase">
         <item name="viewInflaterClass">com.svartifoss.snfell.view.settings.PhoneFontInflater</item>
         <item name="svtfsPageBackground">@color/svtfs_background</item>
         <item name="windowNoTitle">true</item>
@@ -173,7 +248,7 @@
          rounded 12dp card every ordinary dialog sits in, and here the content *is* the whole
          screen, so the card's corners and inset would frame a face that should be floating on
          the app background. No title bar, no dim scrim over an opaque full-screen background. -->
-    <style name="SvtfsFullScreenPreviewDialog" parent="Theme.MaterialComponents.DayNight.Dialog">
+    <style name="SvtfsFullScreenPreviewDialog" parent="SvtfsWindowBase">
         <item name="viewInflaterClass">com.svartifoss.snfell.view.settings.PhoneFontInflater</item>
         <item name="android:windowNoTitle">true</item>
         <item name="android:windowBackground">@android:color/transparent</item>
@@ -214,6 +289,11 @@
              OutlineTextViews) puts every such dialog's text back on the dot's centerline. -->
         <item name="android:checkedTextViewStyle">@style/SvtfsCheckedTextView</item>
     </style>
+
+    <!-- Only the second design has its own. -->
+    <style name="SvtfsAlertTitle" parent="@style/RtlOverlay.DialogWindowTitle.AppCompat" />
+    <style name="SvtfsAlertTitleText" parent="TextAppearance.AppCompat.Title" />
+    <style name="SvtfsSwitchWithMarks" parent="SvtfsSwitch" />
 
     <style name="SvtfsCheckedTextView" parent="@android:style/Widget.Material.CheckedTextView">
         <item name="android:includeFontPadding">false</item>

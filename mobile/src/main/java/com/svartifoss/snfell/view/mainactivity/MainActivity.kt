@@ -47,6 +47,8 @@ import com.svartifoss.snfell.support.DrawerSupportSection
 import com.svartifoss.snfell.view.ActivityResultReceiver
 import com.svartifoss.snfell.view.CoverAccent
 import com.svartifoss.snfell.view.FabFragment
+import com.svartifoss.snfell.view.IconRowLayout
+import com.svartifoss.snfell.view.RowBlocks
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.accent.AccentResources
 import com.svartifoss.snfell.view.watchface.WatchThemeAccent
@@ -462,6 +464,7 @@ class MainActivity : WearCompanionPhoneActivity(),
                 applyAccentColorToViewTree(v, color)
                 if (f is androidx.preference.PreferenceFragmentCompat) {
                     f.listView?.let(::trackAccentOnPreferenceList)
+                    f.listView?.let { RowBlocks.group(it) { row -> row is IconRowLayout } }
                 }
             }
         }, true)
@@ -925,6 +928,13 @@ class MainActivity : WearCompanionPhoneActivity(),
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
         if (prefs.getInt(SvtfsAccent.CURRENT_ACCENT_PREF, 0) != color) {
             prefs.edit().putInt(SvtfsAccent.CURRENT_ACCENT_PREF, color).apply()
+        }
+
+        // The second design gives each part its own colour, and the accent never changes under it.
+        if (PhoneTheme.isExpressive(this)) {
+            if (lastAppliedAccentColor != color) invalidateOptionsMenu()
+            lastAppliedAccentColor = color
+            return
         }
 
         val csl = android.content.res.ColorStateList.valueOf(color)
@@ -1482,6 +1492,7 @@ class MainActivity : WearCompanionPhoneActivity(),
      * setting a text color only invalidates, so this cannot start another layout.
      */
     private fun trackAccentOnPreferenceList(list: RecyclerView) {
+        if (PhoneTheme.isExpressive(this)) return
         if (list.getTag(R.id.tag_accent_listener_attached) == true) return
         list.setTag(R.id.tag_accent_listener_attached, true)
         list.addOnChildAttachStateChangeListener(object : RecyclerView.OnChildAttachStateChangeListener {
@@ -1533,8 +1544,10 @@ class MainActivity : WearCompanionPhoneActivity(),
         }
     }
 
-    private fun applyAccentColorToViewTree(view: View, color: Int) =
-            applyAccentToSubtree(view, TreeAccent(color, AccentResources.staticAccentValues(this)))
+    private fun applyAccentColorToViewTree(view: View, color: Int) {
+        if (PhoneTheme.isExpressive(this)) return
+        applyAccentToSubtree(view, TreeAccent(color, AccentResources.staticAccentValues(this)))
+    }
 
     private fun applyAccentToSubtree(view: View, palette: TreeAccent) {
         val color = palette.color

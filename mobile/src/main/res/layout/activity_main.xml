@@ -56,9 +56,9 @@
         android:src="@drawable/ic_plus"
         android:contentDescription="@string/actions_add"
         android:visibility="gone"
-        app:backgroundTint="@color/svtfs_accent"
-        app:tint="@color/svtfs_white"
-        app:elevation="6dp"
+        app:backgroundTint="@color/svtfs_fab"
+        app:tint="@color/svtfs_on_fab"
+        app:elevation="@dimen/fab_elevation"
         app:fabSize="normal" />
 
     <!-- Play FAB: shown when nothing is playing -->
@@ -72,9 +72,9 @@
         android:src="@drawable/ic_nav_playing"
         android:contentDescription="@string/action_play"
         android:visibility="gone"
-        app:backgroundTint="@color/svtfs_accent"
-        app:tint="@color/svtfs_white"
-        app:elevation="6dp"
+        app:backgroundTint="@color/svtfs_fab"
+        app:tint="@color/svtfs_on_fab"
+        app:elevation="@dimen/fab_elevation"
         app:fabSize="normal" />
 
     <!-- Bottom container: mini player + navigation bar -->
@@ -83,14 +83,14 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom"
-        android:background="?attr/svtfsPageBackground"
+        android:background="?attr/svtfsBarBackground"
         android:orientation="vertical">
 
         <!-- Thin separator between content and bottom area -->
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/svtfs_divider" />
+            android:background="@color/svtfs_rule" />
 
         <!-- Mini player — shown when music is active -->
         <LinearLayout
@@ -98,7 +98,7 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/mini_player_height"
             android:orientation="vertical"
-            android:background="?attr/svtfsPageBackground"
+            android:background="?attr/svtfsBarBackground"
             android:visibility="gone">
 
             <!-- Playback progress bar: thin line but draggable -->
@@ -237,9 +237,9 @@
             android:id="@+id/bottom_nav"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:background="?attr/svtfsPageBackground"
+            android:background="?attr/svtfsBarBackground"
             app:menu="@menu/activity_main_drawer"
-            app:itemIconTint="@color/bottom_nav_item"
+            app:itemIconTint="@color/bottom_nav_icon"
             app:itemTextColor="@color/bottom_nav_item"
             app:itemRippleColor="@color/svtfs_ripple"
             app:itemTextAppearanceActive="@style/SvtfsBottomNavLabel"

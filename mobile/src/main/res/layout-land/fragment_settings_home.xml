@@ -13,24 +13,18 @@
 
         <com.google.android.material.tabs.TabLayout
             android:id="@+id/settings_tabs"
+            style="@style/SvtfsTabs"
             android:layout_width="0dp"
             android:layout_height="match_parent"
             android:layout_weight="1.3"
             android:background="?attr/svtfsPageBackground"
             app:tabGravity="start"
-            app:tabIndicatorColor="@color/svtfs_accent"
-            app:tabIndicatorFullWidth="false"
-            app:tabMode="scrollable"
-            app:tabRippleColor="@color/svtfs_ripple"
-            app:tabSelectedTextColor="@color/svtfs_accent"
-            app:tabSelectedTextAppearance="@style/SvtfsTabText"
-            app:tabTextAppearance="@style/SvtfsTabText"
-            app:tabTextColor="@color/svtfs_text_secondary" />
+            app:tabMode="scrollable" />
 
         <View
             android:layout_width="1dp"
             android:layout_height="match_parent"
-            android:background="@color/svtfs_divider" />
+            android:background="@color/svtfs_rule" />
 
         <TextView
             android:id="@+id/settings_section_description"
@@ -53,7 +47,7 @@
     <View
         android:layout_width="match_parent"
         android:layout_height="1dp"
-        android:background="@color/svtfs_divider" />
+        android:background="@color/svtfs_rule" />
 
     <androidx.viewpager2.widget.ViewPager2
         android:id="@+id/settings_pager"

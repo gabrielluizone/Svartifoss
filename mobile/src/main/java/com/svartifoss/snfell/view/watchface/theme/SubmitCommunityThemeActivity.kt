@@ -19,13 +19,13 @@ import android.widget.TextView
 import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.widget.SwitchCompat
 import androidx.core.graphics.ColorUtils
 import androidx.core.widget.doAfterTextChanged
 import androidx.lifecycle.lifecycleScope
 import androidx.preference.PreferenceManager
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.imageview.ShapeableImageView
-import com.google.android.material.switchmaterial.SwitchMaterial
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.svartifoss.snfell.R
@@ -61,7 +61,7 @@ class SubmitCommunityThemeActivity : SvtfsActivity() {
     private lateinit var publicNameInput: TextInputEditText
     private lateinit var authorLayout: TextInputLayout
     private lateinit var authorInput: TextInputEditText
-    private lateinit var anonymousAuthorSwitch: SwitchMaterial
+    private lateinit var anonymousAuthorSwitch: SwitchCompat
     private lateinit var originality: TextView
     private lateinit var error: TextView
     private lateinit var progress: MusicLoadingBarsView

@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <attr name="svtfsPageBackground" format="color" />
+    <!-- The bar with the four tabs, and the mini player over it. -->
+    <attr name="svtfsBarBackground" format="color" />
 
     <!-- A single-choice ListPreference whose modal dialog shows a per-option description under
          each name, instead of hiding the descriptions the way a stock ListPreference does. -->

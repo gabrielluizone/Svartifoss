@@ -7,7 +7,7 @@
     android:background="@drawable/action_list_item_background"
     android:clickable="true"
     android:focusable="true"
-    android:paddingStart="20dp"
+    android:paddingStart="@dimen/pref_row_side"
     android:paddingEnd="8dp"
     android:orientation="horizontal">
 

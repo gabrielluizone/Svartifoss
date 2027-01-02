@@ -26,6 +26,7 @@ import androidx.preference.PreferenceManager
 import androidx.preference.TwoStatePreference
 import androidx.recyclerview.widget.RecyclerView
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.RowBlocks
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.ColorHarmony
@@ -110,6 +111,8 @@ internal fun WatchFacePrefsFragment.bindHomeQuick(root: View) {
         }
     }
 
+    RowBlocks.group(rows)
+
     val elements = root.findViewById<LinearLayout>(R.id.home_quick_elements)
     elements.removeAllViews()
     WatchHomeModel.switchesFor(appearance.baseFace)
@@ -157,7 +160,8 @@ private fun LinearLayout.addHomeRow(
     row.tag = key
     row.findViewById<ImageView>(R.id.watch_area_icon).apply {
         setImageDrawable(icon?.constantState?.newDrawable(resources)?.mutate() ?: icon)
-        imageTintList = ColorStateList.valueOf(palette.accent)
+        // On a disc in the second design, which has a colour of its own for what is on it.
+        if (!PhoneTheme.isExpressive(context)) imageTintList = ColorStateList.valueOf(palette.accent)
     }
     row.findViewById<TextView>(R.id.watch_area_title).apply {
         text = title
@@ -317,6 +321,7 @@ internal fun WatchFacePrefsFragment.bindHomeAreas(root: View) {
                     host?.currentThemePalette()
                 } else null) { host?.openArea(area.key) }
     }
+    RowBlocks.group(rows)
 
     // The reset names itself, so its card has no heading - the arrangement the Mini buttons page
     // uses for its gestures row. It runs the preference's own listener, confirmation included.

@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- What only the Material Expressive design draws (drawable-mcc998-mnc998-v31). In this one a tab is
+     a name over a line, a row is part of the page and an arrow has no more than its ripple. -->
+<resources>
+    <drawable name="leading_row">@android:color/transparent</drawable>
+    <drawable name="link_pill">@android:color/transparent</drawable>
+    <drawable name="rail_mark">@android:color/transparent</drawable>
+    <drawable name="row_block_gap">@android:color/transparent</drawable>
+    <drawable name="search_pill">@android:color/transparent</drawable>
+    <drawable name="stage_arrow">@android:color/transparent</drawable>
+    <drawable name="switch_mark">@android:color/transparent</drawable>
+    <drawable name="tab_pill">@android:color/transparent</drawable>
+    <drawable name="tab_pill_chosen">@android:color/transparent</drawable>
+</resources>

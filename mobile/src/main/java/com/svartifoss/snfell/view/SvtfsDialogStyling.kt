@@ -10,6 +10,7 @@ import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.core.widget.TextViewCompat
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.settings.PhoneTheme
 
 /**
  * Applies the runtime part of the Svartifoss AlertDialog contract.
@@ -23,6 +24,12 @@ internal fun AlertDialog.applySvtfsDialogStyling(
         accent: Int = SvtfsAccent.resolve(context),
         positiveColor: Int = accent
 ) {
+    // The second design's windows have the accent from their theme, which no cover changes.
+    if (PhoneTheme.isExpressive(context)) {
+        // Unless what the button does needs a warning.
+        if (positiveColor != accent) getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(positiveColor)
+        return
+    }
     val secondary = ContextCompat.getColor(context, R.color.svtfs_text_secondary)
     getButton(AlertDialog.BUTTON_POSITIVE)?.setTextColor(positiveColor)
     getButton(AlertDialog.BUTTON_NEGATIVE)?.setTextColor(secondary)

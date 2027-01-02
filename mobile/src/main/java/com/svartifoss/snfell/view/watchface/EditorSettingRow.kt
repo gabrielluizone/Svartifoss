@@ -8,11 +8,11 @@ import android.widget.Button
 import android.widget.ImageView
 import android.widget.Switch
 import android.widget.TextView
+import androidx.appcompat.widget.SwitchCompat
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.core.widget.ImageViewCompat
-import com.google.android.material.switchmaterial.SwitchMaterial
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.SvtfsAccent
 
@@ -50,7 +50,7 @@ internal class EditorSettingRow private constructor(
     private val title: TextView = view.findViewById(R.id.editor_row_title)
     private val value: TextView = view.findViewById(R.id.editor_row_value)
     private val chevron: ImageView = view.findViewById(R.id.editor_row_chevron)
-    private val toggle: SwitchMaterial = view.findViewById(R.id.editor_row_switch)
+    private val toggle: SwitchCompat = view.findViewById(R.id.editor_row_switch)
     private val description: TextView = view.findViewById(R.id.editor_row_description)
 
     /**
@@ -186,7 +186,7 @@ internal class EditorSettingRow private constructor(
 
 /** Home and the editors expose one switch per row, with one click target and one state. */
 internal fun View.bindEditorSwitch(
-        toggle: SwitchMaterial,
+        toggle: SwitchCompat,
         accent: Int,
         checked: Boolean,
         onToggle: (Boolean) -> Unit

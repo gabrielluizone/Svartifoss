@@ -83,6 +83,17 @@
             android:summary="%s"
             android:layout="@layout/pref_item" />
 
+        <!-- Only from Android 12, like the colours from the wallpaper, which the second one has. -->
+        <com.svartifoss.snfell.view.settings.DescribedListPreference
+            android:key="app_design"
+            android:icon="@drawable/ic_design"
+            android:title="@string/setting_app_design"
+            android:defaultValue="material"
+            android:entries="@array/app_design_entries"
+            android:entryValues="@array/app_design_values"
+            app:descriptions="@array/app_design_descriptions"
+            android:layout="@layout/pref_item" />
+
         <com.svartifoss.snfell.view.settings.DescribedListPreference
             android:key="app_font"
             android:icon="@drawable/ic_text_fields"

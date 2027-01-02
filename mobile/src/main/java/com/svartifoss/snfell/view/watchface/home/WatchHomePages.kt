@@ -15,6 +15,7 @@ import androidx.viewpager2.widget.ViewPager2
 import com.google.android.material.tabs.TabLayout
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.attachPagerTabs
+import com.svartifoss.snfell.view.settings.PhoneTheme
 import kotlin.math.abs
 
 /** One horizontal pager inside the vertical preference list. The preview and theme strip
@@ -47,8 +48,10 @@ class WatchHomePages(context: Context, attrs: AttributeSet?) : LinearLayout(cont
         this.onSelect = onSelect
         bindAreas(pages[0])
         bindQuick(pages[1])
-        tabs.setTabTextColors(secondary, textAccent)
-        tabs.setSelectedTabIndicatorColor(accent)
+        if (!PhoneTheme.isExpressive(context)) {
+            tabs.setTabTextColors(secondary, textAccent)
+            tabs.setSelectedTabIndicatorColor(accent)
+        }
         // Updates to the live palette or a switch must not reset a swipe in progress.
         if (pager.adapter != null) return
 

@@ -371,8 +371,18 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
             }
         }
 
+        findPreference<ListPreference>(PhoneTheme.DESIGN_KEY)?.let { design ->
+            design.isVisible = PhoneTheme.offersSystemColors
+            design.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
+                // Stored first, as above.
+                design.value = newValue as String
+                requireActivity().recreate()
+                true
+            }
+        }
         findPreference<TwoStatePreference>(PhoneTheme.SYSTEM_COLORS_KEY)?.let { systemColors ->
-            systemColors.isVisible = PhoneTheme.offersSystemColors
+            // The second design has them anyway.
+            systemColors.isVisible = PhoneTheme.offersSystemColors && !PhoneTheme.isExpressive(requireContext())
             systemColors.onPreferenceChangeListener = Preference.OnPreferenceChangeListener { _, newValue ->
                 // Stored first, as above.
                 systemColors.isChecked = newValue as Boolean

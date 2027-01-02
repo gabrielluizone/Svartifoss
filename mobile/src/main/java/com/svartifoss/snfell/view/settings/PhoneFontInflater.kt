@@ -15,6 +15,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.checkbox.MaterialCheckBox
 import com.google.android.material.chip.Chip
+import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.radiobutton.MaterialRadioButton
 import com.google.android.material.switchmaterial.SwitchMaterial
 import com.google.android.material.tabs.TabLayout
@@ -62,6 +63,10 @@ class PhoneFontInflater : MaterialComponentsViewInflater() {
 
     // Fully qualified XML tags bypass the short-name factories above.
     override fun createView(context: Context, name: String, attrs: AttributeSet): View? {
+        if ((name == SwitchMaterial::class.java.name || name == SwitchCompat::class.java.name) &&
+                PhoneTheme.isExpressive(context)) {
+            return MaterialSwitch(context, attrs).styled()
+        }
         val face = font(context) ?: return super.createView(context, name, attrs)
         val view = when (name) {
             CenteredLabel::class.java.name -> CenteredLabel(context, attrs)

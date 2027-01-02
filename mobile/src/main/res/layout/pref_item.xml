@@ -7,12 +7,12 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:minHeight="56dp"
+    android:minHeight="@dimen/pref_row_min_height"
     android:background="?selectableItemBackground"
-    android:paddingStart="20dp"
-    android:paddingEnd="20dp"
-    android:paddingTop="10dp"
-    android:paddingBottom="10dp">
+    android:paddingStart="@dimen/pref_row_side"
+    android:paddingEnd="@dimen/pref_row_side"
+    android:paddingTop="@dimen/pref_row_vertical"
+    android:paddingBottom="@dimen/pref_row_vertical">
 
     <FrameLayout
         android:id="@android:id/widget_frame"
@@ -26,7 +26,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_centerVertical="true"
-        android:layout_marginStart="36dp"
+        android:layout_marginStart="@dimen/pref_text_start"
         android:layout_toStartOf="@android:id/widget_frame"
         android:orientation="vertical">
 
@@ -35,7 +35,7 @@
             android:id="@android:id/title"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="15sp"
+            android:textSize="@dimen/list_row_title"
             android:textColor="?android:attr/textColorPrimary" />
 
         <TextView
@@ -43,18 +43,16 @@
             android:id="@android:id/summary"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="13sp"
+            android:textSize="@dimen/list_row_summary"
             android:textColor="@color/svtfs_pref_summary_selector" />
 
     </com.svartifoss.snfell.view.CenteredTextBlock>
 
     <ImageView
         android:id="@android:id/icon"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
+        style="@style/SvtfsRowIcon"
         android:layout_alignTop="@+id/pref_text_block"
         android:layout_alignParentStart="true"
-        android:tint="@color/svtfs_pref_icon_selector"
         tools:ignore="ContentDescription,UseAppTint"
         tools:src="@drawable/ic_palette" />
 

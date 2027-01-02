@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- The Material Expressive design, chosen in Settings > General (PhoneTheme.dress). Its colours
+         are the roles that Material makes from the wallpaper; values-mcc998-mnc998-night-v31 has the
+         dark half, with the same names. What is not named here is read from values-mcc998-v31. -->
+    <color name="svtfs_accent">@color/m3_sys_color_dynamic_light_primary</color>
+    <color name="svtfs_background">@color/m3_sys_color_dynamic_light_surface_container</color>
+    <color name="svtfs_surface">@color/m3_sys_color_dynamic_light_surface_container_lowest</color>
+    <color name="svtfs_on_surface">@color/m3_sys_color_dynamic_light_on_surface</color>
+    <color name="svtfs_text_secondary">@color/m3_sys_color_dynamic_light_on_surface_variant</color>
+    <color name="svtfs_nav_inactive">@color/m3_sys_color_dynamic_light_on_surface_variant</color>
+    <color name="svtfs_pref_summary">@color/m3_sys_color_dynamic_light_on_surface_variant</color>
+    <color name="svtfs_divider">@color/m3_sys_color_dynamic_light_outline_variant</color>
+    <color name="svtfs_outline">@color/m3_sys_color_dynamic_light_outline_variant</color>
+
+    <!-- Parts are told apart by how light they are, so there is no line between them. -->
+    <color name="svtfs_rule">@android:color/transparent</color>
+    <color name="svtfs_bar">@color/m3_sys_color_dynamic_light_surface_container_lowest</color>
+    <color name="svtfs_row_block">@color/m3_sys_color_dynamic_light_surface_container_lowest</color>
+    <color name="svtfs_window">@color/m3_sys_color_dynamic_light_surface_container_high</color>
+    <color name="svtfs_window_row_block">@color/m3_sys_color_dynamic_light_surface_bright</color>
+
+    <!-- What is pressed: a quiet kind, a loud kind, and the round button. -->
+    <color name="svtfs_tonal">@color/m3_sys_color_dynamic_light_secondary_container</color>
+    <color name="svtfs_on_tonal">@color/m3_sys_color_dynamic_light_on_secondary_container</color>
+    <color name="svtfs_strong">@color/m3_sys_color_dynamic_light_primary</color>
+    <color name="svtfs_on_strong">@color/m3_sys_color_dynamic_light_on_primary</color>
+    <color name="svtfs_fab">@color/m3_sys_color_dynamic_light_primary_container</color>
+    <color name="svtfs_on_fab">@color/m3_sys_color_dynamic_light_on_primary_container</color>
+    <color name="svtfs_tab_rest">@color/m3_sys_color_dynamic_light_surface_container_highest</color>
+
+    <!-- What the watch stands on, on the Watch tab. -->
+    <color name="svtfs_stage">@color/m3_sys_color_dynamic_light_primary_container</color>
+</resources>

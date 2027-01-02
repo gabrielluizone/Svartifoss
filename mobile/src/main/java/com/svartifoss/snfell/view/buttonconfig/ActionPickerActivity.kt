@@ -31,6 +31,9 @@ import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.databinding.ItemPickerRailBinding
 import com.svartifoss.snfell.databinding.PopupActionPickerBinding
 import com.svartifoss.snfell.di.InjectableViewModelFactory
+import com.svartifoss.snfell.view.IconRow
+import com.svartifoss.snfell.view.RowBlocks
+import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.showRoundCover
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.SvtfsActivity
@@ -115,6 +118,9 @@ class ActionPickerActivity : SvtfsActivity() {
         adapter = PickerAdapter()
         binding.recycler.layoutManager = layoutManager
         binding.recycler.adapter = adapter
+        RowBlocks.group(binding.recycler, R.color.svtfs_window_row_block, R.dimen.row_block_window_side) {
+            it is IconRow
+        }
         binding.recycler.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
                 if (newState == RecyclerView.SCROLL_STATE_DRAGGING) scrollingToSection = false
@@ -244,7 +250,8 @@ class ActionPickerActivity : SvtfsActivity() {
             val lit = position == index
             val color = if (lit) accentText else getColor(R.color.svtfs_text_secondary)
             item.railLabel.setTextColor(color)
-            item.railIcon.setColorFilter(color)
+            item.railIcon.setColorFilter(
+                    if (lit && PhoneTheme.isExpressive(this)) getColor(R.color.svtfs_on_tonal) else color)
             item.root.isSelected = lit
         }
 

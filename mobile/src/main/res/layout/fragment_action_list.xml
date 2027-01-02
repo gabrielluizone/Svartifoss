@@ -19,9 +19,9 @@
 
             <com.svartifoss.snfell.view.IconRow
                 android:id="@+id/quick_panel_row"
+                style="@style/SvtfsLeadingRow"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:background="?selectableItemBackground"
                 android:clickable="true"
                 android:focusable="true"
                 android:gravity="center_vertical"
@@ -78,14 +78,14 @@
             <View
                 android:layout_width="match_parent"
                 android:layout_height="1dp"
-                android:background="@color/svtfs_divider" />
+                android:background="@color/svtfs_rule" />
 
             <TextView
                 android:id="@+id/menu_gesture"
                 style="@style/SvtfsRowText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingStart="20dp"
+                android:paddingStart="@dimen/section_text_start"
                 android:paddingTop="14dp"
                 android:paddingEnd="20dp"
                 android:textColor="@color/svtfs_accent"
@@ -98,7 +98,7 @@
                 style="@style/SvtfsRowText"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:paddingStart="20dp"
+                android:paddingStart="@dimen/section_text_start"
                 android:paddingTop="4dp"
                 android:paddingEnd="20dp"
                 android:paddingBottom="10dp"

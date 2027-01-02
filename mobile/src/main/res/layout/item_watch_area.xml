@@ -8,15 +8,14 @@
     android:clickable="true"
     android:focusable="true"
     android:gravity="center_vertical"
-    android:minHeight="48dp"
+    android:minHeight="@dimen/home_row_min_height"
     android:orientation="horizontal"
-    android:paddingStart="12dp"
-    android:paddingEnd="12dp">
+    android:paddingStart="@dimen/home_row_side"
+    android:paddingEnd="@dimen/home_row_side">
 
     <ImageView
         android:id="@+id/watch_area_icon"
-        android:layout_width="22dp"
-        android:layout_height="22dp"
+        style="@style/SvtfsRowIcon"
         android:importantForAccessibility="no"
         tools:src="@drawable/ic_palette" />
 
@@ -31,7 +30,7 @@
         android:paddingTop="10dp"
         android:paddingBottom="10dp"
         android:textColor="@color/svtfs_on_surface"
-        android:textSize="15sp"
+        android:textSize="@dimen/list_row_title"
         tools:text="Player" />
 
     <!-- Bound the value to part of the text area so long picker entries cannot squeeze

@@ -36,7 +36,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:textColor="?android:attr/textColorPrimary"
-            android:textSize="15sp"
+            android:textSize="@dimen/list_row_title"
             tools:text="@string/group_playback_controls" />
 
         <!-- Only visible for entries that open another chooser (opensMoreOptions) -->

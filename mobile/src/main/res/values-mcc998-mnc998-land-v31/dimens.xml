@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- values-land for the Material Expressive design. The design comes before the orientation when
+     Android picks a folder, so what both of them change has to be said again here. -->
+<resources>
+    <dimen name="actions_list_end_inset">104dp</dimen>
+    <dimen name="actions_list_bottom_inset">8dp</dimen>
+</resources>

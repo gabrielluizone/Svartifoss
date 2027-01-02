@@ -23,16 +23,18 @@
         app:layout_constraintTop_toTopOf="parent">
 
         <FrameLayout
+            android:id="@+id/watch_stage"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginBottom="@dimen/watch_stage_gap"
             android:clipChildren="false">
 
             <ImageButton
                 android:id="@+id/watch_preview_previous"
+                style="@style/SvtfsStageArrow"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:layout_gravity="start|center_vertical"
-                android:background="?selectableItemBackgroundBorderless"
                 android:padding="10dp"
                 android:scaleType="fitCenter"
                 android:scaleX="-1"
@@ -59,10 +61,10 @@
 
             <ImageButton
                 android:id="@+id/watch_preview_next"
+                style="@style/SvtfsStageArrow"
                 android:layout_width="48dp"
                 android:layout_height="48dp"
                 android:layout_gravity="end|center_vertical"
-                android:background="?selectableItemBackgroundBorderless"
                 android:padding="10dp"
                 android:scaleType="fitCenter"
                 android:src="@drawable/ic_chevron_right"
@@ -112,7 +114,7 @@
         android:id="@+id/watch_preview_divider"
         android:layout_width="1dp"
         android:layout_height="match_parent"
-        android:background="@color/svtfs_divider"
+        android:background="@color/svtfs_rule"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toEndOf="@id/watch_preview_panel"
         app:layout_constraintTop_toTopOf="parent" />
@@ -156,26 +158,20 @@
 
             <com.google.android.material.tabs.TabLayout
                 android:id="@+id/watch_tabs"
+                style="@style/SvtfsTabs"
                 android:layout_width="0dp"
-                android:layout_height="48dp"
+                android:layout_height="@dimen/tab_strip_height"
                 android:layout_weight="1"
                 android:background="?attr/svtfsPageBackground"
                 app:tabGravity="start"
-                app:tabIndicatorColor="@color/svtfs_accent"
-                app:tabIndicatorFullWidth="false"
-                app:tabMode="scrollable"
-                app:tabRippleColor="@color/svtfs_ripple"
-                app:tabSelectedTextColor="@color/svtfs_accent"
-                app:tabSelectedTextAppearance="@style/SvtfsTabText"
-                app:tabTextAppearance="@style/SvtfsTabText"
-                app:tabTextColor="@color/svtfs_text_secondary" />
+                app:tabMode="scrollable" />
 
         </LinearLayout>
 
         <View
             android:layout_width="match_parent"
             android:layout_height="1dp"
-            android:background="@color/svtfs_divider" />
+            android:background="@color/svtfs_rule" />
 
         <androidx.viewpager2.widget.ViewPager2
             android:id="@+id/watch_pager"

@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.watchface
 
+import androidx.appcompat.widget.SwitchCompat
 import com.svartifoss.snfell.common.CoverCut
 import android.annotation.SuppressLint
 import android.content.Intent
@@ -42,7 +43,6 @@ import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipDrawable
 import com.google.android.material.chip.ChipGroup
 import com.google.android.material.slider.Slider
-import com.google.android.material.switchmaterial.SwitchMaterial
 import com.google.android.material.textfield.TextInputEditText
 import com.google.android.material.textfield.TextInputLayout
 import com.svartifoss.snfell.R
@@ -777,7 +777,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
 
         val visibilityKey = visibilityKey(typographyTarget)
-        val visibilitySwitch = root.findViewById<SwitchMaterial>(R.id.typography_visibility_switch)
+        val visibilitySwitch = root.findViewById<SwitchCompat>(R.id.typography_visibility_switch)
         visibilitySwitch.isVisible = visibilityKey != null
         val elementVisible = visibilityKey?.let { key ->
             val defaultValue = if (key == MiscPreferences.WEAR_SHOW_SOURCE_ICON.key) {
@@ -1027,7 +1027,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
     }
 
     private fun bindTypographySwitch(
-            switch: SwitchMaterial,
+            switch: SwitchCompat,
             key: String,
             defaultValue: Boolean
     ) {
@@ -1139,8 +1139,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         ).forEach { id -> root.findViewById<MaterialButton>(id)?.iconTint = neutralForegrounds }
 
         listOf(
-                root.findViewById<SwitchMaterial>(R.id.typography_all_screens_switch),
-                root.findViewById<SwitchMaterial>(R.id.typography_visibility_switch)
+                root.findViewById<SwitchCompat>(R.id.typography_all_screens_switch),
+                root.findViewById<SwitchCompat>(R.id.typography_visibility_switch)
         ).forEach {
             SvtfsAccent.applyToSwitch(it, accent)
             it.jumpDrawablesToCurrentState()
@@ -1836,7 +1836,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         }
 
         val contrastKey = ColorEditorModel.keyFor(colorTarget, ColorControl.ADAPTIVE_CONTRAST)
-        val contrastSwitch = root.findViewById<SwitchMaterial>(R.id.color_editor_contrast_switch)
+        val contrastSwitch = root.findViewById<SwitchCompat>(R.id.color_editor_contrast_switch)
         // The correction measures the line against the artwork, which says nothing while the title
         // keeps the face's own designed colour - that colour is not derived from the art - and
         // moves the clock's album colour alone. Same rule as updateTitleAdaptiveContrastVisibility.
@@ -1906,7 +1906,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         button.iconTint = ColorStateList.valueOf(color ?: UNSET_SWATCH_COLOR)
     }
 
-    private fun bindColorSwitch(switch: SwitchMaterial, key: String, defaultValue: Boolean) {
+    private fun bindColorSwitch(switch: SwitchCompat, key: String, defaultValue: Boolean) {
         switch.setOnCheckedChangeListener(null)
         switch.text = findPreference<Preference>(key)?.title ?: switch.text
         switch.isChecked = store.getBoolean(key, defaultValue)
@@ -2079,8 +2079,8 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         ).forEach { id -> root.findViewById<MaterialButton>(id)?.iconTint = neutralForegrounds }
 
         listOf(
-                root.findViewById<SwitchMaterial>(R.id.color_editor_palette_switch),
-                root.findViewById<SwitchMaterial>(R.id.color_editor_contrast_switch)
+                root.findViewById<SwitchCompat>(R.id.color_editor_palette_switch),
+                root.findViewById<SwitchCompat>(R.id.color_editor_contrast_switch)
         ).forEach {
             SvtfsAccent.applyToSwitch(it, accent)
             it.jumpDrawablesToCurrentState()
@@ -2330,7 +2330,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 R.id.panel_editor_queue_dim_switch to PanelControl.QUEUE_DIM
         ).forEach { (id, control) ->
             val key = PanelEditorModel.keyFor(panelTarget, control)
-            val switch = root.findViewById<SwitchMaterial>(id)
+            val switch = root.findViewById<SwitchCompat>(id)
             switch.isVisible = key != null && panelControlApplies(control, key)
             if (switch.isVisible && key != null) {
                 bindPanelSwitch(
@@ -2441,7 +2441,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
         return text.append('\n').append(value)
     }
 
-    private fun bindPanelSwitch(switch: SwitchMaterial, key: String, defaultValue: Boolean) {
+    private fun bindPanelSwitch(switch: SwitchCompat, key: String, defaultValue: Boolean) {
         switch.setOnCheckedChangeListener(null)
         switch.text = findPreference<Preference>(key)?.title ?: switch.text
         switch.isChecked = store.getBoolean(key, defaultValue)
@@ -2528,7 +2528,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 R.id.panel_editor_remote_artwork_switch,
                 R.id.panel_editor_queue_dim_switch
         ).forEach { id ->
-            root.findViewById<SwitchMaterial>(id)?.apply {
+            root.findViewById<SwitchCompat>(id)?.apply {
                 SvtfsAccent.applyToSwitch(this, accent)
                 jumpDrawablesToCurrentState()
             }
@@ -5188,7 +5188,7 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
             }
         }
 
-        root.findViewById<SwitchMaterial>(R.id.background_editor_fade_switch)?.apply {
+        root.findViewById<SwitchCompat>(R.id.background_editor_fade_switch)?.apply {
             setTextColor(onSurface)
             SvtfsAccent.applyToSwitch(this, accent)
         }
