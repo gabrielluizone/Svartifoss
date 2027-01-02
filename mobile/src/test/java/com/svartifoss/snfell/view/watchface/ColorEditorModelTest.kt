@@ -26,7 +26,7 @@ class ColorEditorModelTest {
             assertFalse(ColorEditorModel.appliesInMode(
                     ColorTarget.TITLE, control, MiscPreferences.TITLE_COLOR_FACE_DEFAULT))
             assertTrue(ColorEditorModel.appliesInMode(ColorTarget.TITLE, control, "follow"))
-            // The clock's album colour is the only one both act on (resolveClockColor).
+            // The clock's album colour is the only one both act on (resolveClock).
             assertTrue(ColorEditorModel.appliesInMode(ColorTarget.CLOCK, control, "album"))
             listOf("white", "dynamic", "custom").forEach { mode ->
                 assertFalse("$control in $mode",

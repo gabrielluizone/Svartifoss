@@ -179,18 +179,20 @@ private fun BoxWithConstraintsScope.RibbonProgress(state: NowPlayingFaceState, s
     // Eased rather than snapped, matching the curated faces' own progress animation: a hairline
     // this short would otherwise step visibly once a second.
     val animated by rememberDrawnProgress(state.progress, label = "ribbonProgress")
+    val line = rememberCoverLine()
     Canvas(
             modifier = Modifier
                     .align(Alignment.TopCenter)
                     .padding(top = screen * FaceGeometry.Ribbon.PROGRESS_CENTER_FRACTION -
                             thickness / 2f)
                     .size(width = width, height = thickness)
+                    .then(line.modifier)
     ) {
         val radius = CornerRadius(size.height / 2f, size.height / 2f)
-        drawRoundRect(Color.White.copy(alpha = .22f), cornerRadius = radius)
+        drawRoundRect(line.toCome(.22f), cornerRadius = radius)
         if (animated > 0f) {
             drawRoundRect(
-                    color = Color(state.progressColor),
+                    color = line.played(state.progressColor),
                     size = Size(size.width * animated, size.height),
                     cornerRadius = radius)
         }

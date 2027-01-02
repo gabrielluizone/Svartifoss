@@ -127,25 +127,6 @@ object AdaptiveTextContrast {
     fun adapt(color: Int, band: BackdropBand, minRatio: Double = TEXT_RATIO): Int =
             Legibility.over(color, band, minRatio)
 
-    /**
-     * The ink of a line a face designed as plain white, over [band]: white, until it [isLost], and
-     * then black. Null, nothing measured yet, keeps the white.
-     */
-    fun designedWhite(band: BackdropBand?): Int =
-            if (band != null && isLost(Legibility.WHITE, band)) Legibility.BLACK else Legibility.WHITE
-
-    /**
-     * Whether a light [ink] has to give way to black over [band]: most of the band is too light for
-     * it, and black reads on all of it.
-     *
-     * The ink is the face's own look and it survives a busy cover, where its shadow carries it, so
-     * a bright patch is not reason enough, and neither is a cover that black would not read on
-     * either. A pale cover is, also where a fade at the bottom darkens the last of it.
-     */
-    fun isLost(ink: Int, band: BackdropBand): Boolean =
-            Legibility.ratioToLuminance(ink, band.mean.toDouble()) < Legibility.GLYPH &&
-                    Legibility.ratioToLuminance(Legibility.BLACK, band.darkest.toDouble()) >= Legibility.GLYPH
-
     /** Whether [color] already reads over [band] - i.e. whether [adapt] would leave it alone. */
     fun isLegibleOver(color: Int, band: BackdropBand, minRatio: Double = TEXT_RATIO): Boolean =
             Legibility.isLegibleOver(color, band, minRatio)
