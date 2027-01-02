@@ -24,6 +24,7 @@ import com.matejdro.wearutils.companionnotice.PhoneAppNoticeActivity
 import com.matejdro.wearutils.lifecycle.Resource
 import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.FaceScopedPreferences
+import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.pieces.LayoutKits
 import com.svartifoss.snfell.common.pieces.LayoutPieces
@@ -80,6 +81,54 @@ class CustomizedLayoutsDeviceTest {
                     }
                 }
             }.onFailure { android.util.Log.w("Screenshots", "customized $face", it) }
+        }
+    }
+
+    /** The published themes, in the player: with a short title, with a long one and dimmed. */
+    @Test fun published() = onDevice {
+        instrumentation.context.assets.list("")!!.filter { it.length == 41 && it.endsWith(".json") }.sorted().forEach { file ->
+            runCatching {
+                val theme = JSONObject(instrumentation.context.assets.open(file).bufferedReader().use { it.readText() })
+                val settings = theme.getJSONObject("settings")
+                seen.clear()
+                song = null
+                prefs.edit().apply {
+                    prefs.all.keys.filter { it.endsWith("@custom_active") }.forEach { remove(it) }
+                    for (key in settings.keys()) {
+                        val value = settings.get(key).let { if (it is JSONObject) it.get("value") else it }
+                        if (value is Boolean) putBoolean("$key@custom_active", value)
+                        else putString("$key@custom_active", value.toString())
+                    }
+                    putString("wear_screen_face", theme.getString("baseFace"))
+                    putString(MiscPreferences.WEAR_ACTIVE_CUSTOM_THEME_ID.key, theme.getString("id"))
+                    putBoolean(MiscPreferences.WEAR_CUSTOM_THEME_COMPLETE.key, true)
+                    putString(MiscPreferences.WEAR_CUSTOM_THEME_SCHEMA.key, ThemeAppearance.CURRENT_SCHEMA.toString())
+                }.commit()
+                ActivityScenario.launch<MainActivity>(DeviceScreenshots.intentFor(MainActivity::class.java)).use { scenario ->
+                    lateinit var player: MainActivity
+                    scenario.onActivity {
+                        player = it
+                        it.lifecycleScope.coroutineContext[Job]!!.children.first().cancel()
+                    }
+                    play(long = false)
+                    SystemClock.sleep(1_500)
+                    val strip = Bitmap.createBitmap(SIZE * 3, SIZE, Bitmap.Config.ARGB_8888)
+                    for (at in 0..2) {
+                        if (dimmed) ambient(player, false)
+                        play(long = at == 1)
+                        PreferencesBus.postValue(prefs)
+                        instrumentation.waitForIdleSync()
+                        SystemClock.sleep(400)
+                        if (at == 2) ambient(player, true)
+                        SystemClock.sleep(600)
+                        Canvas(strip).drawBitmap(settled(player), (at * SIZE).toFloat(), 0f, null)
+                    }
+                    if (dimmed) ambient(player, false)
+                    keep("theme_${file.take(8)}.png") { out ->
+                        out.outputStream().use { strip.compress(Bitmap.CompressFormat.PNG, 100, it) }
+                    }
+                }
+            }.onFailure { android.util.Log.w("Screenshots", "theme $file", it) }
         }
     }
 

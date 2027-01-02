@@ -50,6 +50,7 @@ android {
                 java.srcDir "${rootProject.projectDir}/common/src/testShared/java"
                 // What a new install has, which the phone's app keeps.
                 assets.srcDir "${rootProject.projectDir}/mobile/src/main/res/raw"
+                assets.srcDir "${rootProject.projectDir}/docs/themes"
             }
         }
     }

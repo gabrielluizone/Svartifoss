@@ -3,7 +3,7 @@
 part=$1
 test=part$part
 class=LayoutPiecesDeviceTest
-[ "$part" = customized ] && test=customized && class=CustomizedLayoutsDeviceTest
+case "$part" in customized|published) test=$part; class=CustomizedLayoutsDeviceTest;; esac
 mkdir -p out
 adb shell settings put global hide_error_dialogs 1
 adb shell settings put global anr_show_background 0
