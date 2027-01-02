@@ -69,6 +69,18 @@ class TextGroundTest {
     }
 
     @Test
+    fun `every zone and every line is measured on the glass`() {
+        val areas = (0 until ScreenQuadrant.COUNT).map(TextAreas::zone) +
+                listOf(TextAreas.line(-.1f, .1f), TextAreas.line(.3f, .7f), TextAreas.line(.95f, 1.2f))
+        for (area in areas) {
+            assertTrue("$area", area.left in 0f..area.right && area.right <= 1f)
+            assertTrue("$area", area.top in 0f..area.bottom && area.bottom <= 1f && area.top < area.bottom)
+        }
+        assertTrue(TextAreas.zone(ScreenQuadrant.TOP).bottom < TextAreas.zone(ScreenQuadrant.BOTTOM).top)
+        assertTrue(TextAreas.zone(ScreenQuadrant.LEFT).right < TextAreas.zone(ScreenQuadrant.RIGHT).left)
+    }
+
+    @Test
     fun `a scene keeps the clock it writes itself`() {
         for (scene in SceneFaces.KEYS) {
             assertEquals(scene, Legibility.WHITE, TextAreas.clockWhite(scene) { error("not its ground") })

@@ -94,22 +94,29 @@ object MiniButtonSurfaces {
          * with a colour of its own ([ink]) wears that in every style. [neutral] is the ink of the
          * skin that the caller paints where the style [followsFaceNeutral], and [neutralGround] is
          * that skin. [behind] is what lies under the button, which a thin fill lets through: over a
-         * cover that is pale all over, white turns black.
+         * pale cover white turns black, and a colour of the cover turns as dark as it has to be.
          */
         fun iconColor(tintable: Boolean, ink: IconInk?, neutral: Int? = null, neutralGround: Int? = null,
                 behind: BackdropBand? = null): Int? {
             val designed = if (followsFaceNeutral) neutral else iconTintArgb
             if (!tintable) return iconTintArgb.takeIf { forceIconTint }
-            if (ink == null) return Legibility.BLACK.takeIf { whiteIsLost(behind) } ?: designed
+            if (ink == null) return heldOver(behind) ?: designed
             val ground = if (followsFaceNeutral) neutralGround else fillArgb.takeIf { it ushr 24 == 0xFF }
             return ink.over(designed ?: WHITE, ground.takeIf { glass == null })
         }
 
-        /** A glyph that is left as it is, is white. */
-        private fun whiteIsLost(behind: BackdropBand?): Boolean =
-                behind != null && glass == null && !followsFaceNeutral &&
-                        (iconTintArgb == null || iconTintArgb == WHITE) &&
-                        AdaptiveTextContrast.designedWhite(GroundVeil.under(fillArgb, behind)) == Legibility.BLACK
+        /** What a glyph that would be lost over [behind] is drawn in instead, or null. */
+        private fun heldOver(behind: BackdropBand?): Int? {
+            if (behind == null || glass != null || followsFaceNeutral) return null
+            val under = GroundVeil.under(fillArgb, behind)
+            // A glyph that is left as it is, is white.
+            val ink = iconTintArgb ?: WHITE
+            return when {
+                !AdaptiveTextContrast.isLost(ink, under) -> null
+                ink == WHITE -> Legibility.BLACK
+                else -> Legibility.over(ink, under, Legibility.GLYPH)
+            }
+        }
     }
 
     fun paletteFor(albumAccent: Int, themeAccent: Int): Palette {
