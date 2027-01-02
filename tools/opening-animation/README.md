@@ -22,7 +22,9 @@ Android 12 and newer run the vector in the system splash. The dark starting wind
 
 ## The first open
 
-On a new install the opening goes on into the welcome screen (`quickstart/WelcomeIntro`) instead of fading. The outline closes and the logo fills as above, and after a short rest the same logo goes up to the top of the welcome screen, getting smaller and turning from the accent to white, while the background clears to show the photo. The name comes out from behind the logo, and the words and buttons follow. The strokes move for 860 ms and the rest takes 1,460 ms, all of it timed in `WelcomeIntroMotion`. A touch goes to the end.
+On a new install the opening goes on into the welcome screen (`quickstart/WelcomeIntro`) instead of fading. The outline closes and the logo fills as above, and as the last of it fills the same logo is already leaving for the top of the welcome screen, getting smaller and turning from the accent to white, while the background clears to show the photo. The name comes up with it at the end, and the words and buttons follow while it lands. The strokes move for 860 ms and the rest takes 1,640 ms, all of it timed in `WelcomeIntroMotion`.
+
+The way up is one gesture. Place, size and the shallow arc all follow one curve whose speed grows from nothing and is spent slowly (`glide`). The first version had a steep curve for the way up and a second one for the way aside, covered 40% of the way in a tenth of a second and then turned left, and the owner saw a machine in it. A touch goes to the end.
 
 Developer → Show welcome screen plays it again. Clearing the app's data brings back the real first open, which on Android 12 and newer starts in the system splash. Below that, `MainActivity` draws the opening's background before it asks for the welcome screen, or the screen would be black in between.
 

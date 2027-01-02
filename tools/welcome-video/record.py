@@ -167,6 +167,35 @@ def real(n, dark):
 for n in range(1, 6): CASES[f"fresh_real_{n}"] = fresh(n)
 for n in range(1, 6): CASES[f"dark_real_{n}"] = real(n, True); CASES[f"light_real_{n}"] = real(n, False)
 
+def install(which):
+    subprocess.run(["adb", "uninstall", PKG]); subprocess.run(["adb", "install", "-t", f"apk/{which}.apk"]); time.sleep(3)
+
+def sixty(which, dark, name):
+    """Fifty times slower than life, so that every frame of a 60 fps video is one the app drew."""
+    def run():
+        install(which); night(dark); sh("wm size 720x1600"); sh("wm density 320"); time.sleep(5)
+        scales(1); record("warm", 12, nothing, tap_icon=False)  # the code is compiled and cached by then
+        (OUT / "warm.mp4").unlink(missing_ok=True); (OUT / "warm.png").unlink(missing_ok=True)
+        scales(50); record(name, 176, nothing, tap_icon=False)
+        scales(1); night(False); sh("wm size 540x1200"); sh("wm density 240"); time.sleep(3)
+    return run
+for which in ("before", "after"):
+    CASES[f"{which}_light"] = sixty(which, False, f"{which}_light")
+    CASES[f"{which}_dark"] = sixty(which, True, f"{which}_dark")
+
+def frames(which):
+    """What each frame of the introduction costs, at life's own speed."""
+    def run():
+        install(which); scales(1)
+        for n in range(4):
+            sh(f"am force-stop {PKG}"); sh(f"pm clear {PKG}"); time.sleep(1); sh("input keyevent KEYCODE_HOME"); time.sleep(2)
+            sh(f"am start -a android.intent.action.MAIN -c android.intent.category.LAUNCHER -n {PKG}/.view.mainactivity.MainActivity")
+            text = ""
+            for _ in range(9): time.sleep(0.5); text += sh(f"dumpsys gfxinfo {PKG} framestats")
+            (OUT / f"frames_{which}_{n}.txt").write_text(text)
+    return run
+for which in ("before", "after"): CASES[f"frames_{which}"] = frames(which)
+
 sh("wm size 540x1200"); sh("wm density 240"); time.sleep(5)
 sh("settings put global hide_error_dialogs 1")
 for name in sys.argv[2:]:

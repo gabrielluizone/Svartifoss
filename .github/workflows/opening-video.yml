@@ -5,7 +5,7 @@ on:
 permissions:
   contents: write
 concurrency:
-  group: opening-video-fresh
+  group: opening-video-smooth
   cancel-in-progress: true
 jobs:
   build:
@@ -28,11 +28,18 @@ jobs:
           yes | "$sdkmanager" --licenses > /dev/null || true
           "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
       - run: cp .github/ci/google-services.placeholder.json mobile/google-services.json
-      - run: ./gradlew :mobile:assembleGithubDebug --stacktrace
+      - run: |
+          ./gradlew :mobile:assembleGithubDebug --stacktrace
+          mkdir apk && cp mobile/build/outputs/apk/github/debug/*.apk apk/after.apk
+          git fetch -q --depth 1 origin 9d0e804c5426ff24b97b1356f20e9c56d0c8f8d5
+          git checkout FETCH_HEAD -- mobile/src
+          ./gradlew :mobile:assembleGithubDebug --stacktrace
+          cp mobile/build/outputs/apk/github/debug/*.apk apk/before.apk
+          ls -l apk; cmp apk/before.apk apk/after.apk && exit 1 || true
       - uses: actions/upload-artifact@v4
         with:
           name: opening-apk
-          path: mobile/build/outputs/apk/github/debug/*.apk
+          path: apk/*.apk
           retention-days: 1
   record:
     needs: build
@@ -44,16 +51,20 @@ jobs:
         include:
           - api: 29
             target: google_apis
-            part: u
-            cases: fresh_real_1 light_slow fresh_real_2 fresh_real_3
+            part: w1
+            cases: before_light after_light
           - api: 29
             target: google_apis
-            part: v
-            cases: light_slow fresh_real_1 fresh_real_3
-          - api: 30
+            part: w2
+            cases: after_light before_light
+          - api: 29
             target: google_apis
-            part: u
-            cases: fresh_real_1 light_slow fresh_real_3
+            part: f
+            cases: frames_before frames_after
+          - api: 31
+            target: google_apis
+            part: w1
+            cases: after_dark before_dark
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
@@ -78,7 +89,7 @@ jobs:
           disable-animations: false
           script: |
             sleep 15
-            adb install -r -t "$(ls apk/*.apk | head -n 1)"
+            adb install -r -t apk/after.apk
             python3 tools/welcome-video/record.py out ${{ matrix.cases }} > record.log 2>&1 || true
             mkdir -p out && cp record.log out/record.log
       # A ref of its own for each device: no branch to clean up, and nobody else pushes to it.

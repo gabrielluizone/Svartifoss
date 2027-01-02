@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.watchface
 
+import com.svartifoss.snfell.common.ChatThread
 import com.svartifoss.snfell.common.CoverFrame
 import com.svartifoss.snfell.common.CoverCut
 import com.svartifoss.snfell.common.CoverPixels
@@ -208,6 +209,7 @@ import com.svartifoss.snfell.common.TrackMetadataFields
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.common.TransportMark
 import com.svartifoss.snfell.common.TransportGlyphs
+import com.svartifoss.snfell.common.isBehind
 import com.svartifoss.snfell.common.resolveAodArtwork
 import com.svartifoss.snfell.common.resolveAlbumArtFilter
 import com.svartifoss.snfell.common.R as commonR
@@ -439,12 +441,9 @@ class WatchPreviewView @JvmOverloads constructor(
         private val CHAT_OUTGOING_LIGHTNESS = FaceGeometry.Chat.OUTGOING_LIGHTNESS
         private val CHAT_WAVE_PATTERN = FaceGeometry.Chat.WAVE_PATTERN
         private val CHAT_SIDE_PADDING_FRACTION = FaceGeometry.Chat.SIDE_PADDING_FRACTION
-        private val CHAT_TOP_PADDING_FRACTION = FaceGeometry.Chat.TOP_PADDING_FRACTION
-        private val CHAT_BOTTOM_PADDING_FRACTION = FaceGeometry.Chat.BOTTOM_PADDING_FRACTION
         private val CHAT_DAY_TEXT_SP = FaceGeometry.Chat.DAY_CHIP_TEXT_SP
         private val CHAT_DAY_HORIZONTAL_PADDING_DP = FaceGeometry.Chat.DAY_CHIP_HORIZONTAL_PADDING_DP
         private val CHAT_DAY_VERTICAL_PADDING_DP = FaceGeometry.Chat.DAY_CHIP_VERTICAL_PADDING_DP
-        private val CHAT_DAY_TO_MESSAGE_GAP_DP = FaceGeometry.Chat.DAY_TO_MESSAGE_GAP_DP
         private val CHAT_TITLE_SP = FaceGeometry.Chat.CURRENT_BUBBLE_TITLE_SP
         private val CHAT_ARTIST_SP = FaceGeometry.Chat.CURRENT_BUBBLE_ARTIST_SP
         private val CHAT_CURRENT_BUBBLE_MAX_WIDTH_DP =
@@ -453,10 +452,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 FaceGeometry.Chat.CURRENT_BUBBLE_HORIZONTAL_PADDING_DP
         private val CHAT_BUBBLE_VERTICAL_PADDING_DP =
                 FaceGeometry.Chat.CURRENT_BUBBLE_VERTICAL_PADDING_DP
-        private val CHAT_CURRENT_TO_VOICE_GAP_DP = FaceGeometry.Chat.CURRENT_TO_VOICE_GAP_DP
         private val CHAT_BUBBLE_CORNER_DP = FaceGeometry.Chat.BUBBLE_CORNER_DP
         private val CHAT_BUBBLE_TAIL_CORNER_DP = FaceGeometry.Chat.BUBBLE_TAIL_CORNER_DP
-        private val CHAT_VOICE_HEIGHT_DP = FaceGeometry.Chat.VOICE_BUBBLE_HEIGHT_DP
         private val CHAT_VOICE_HORIZONTAL_PADDING_DP =
                 FaceGeometry.Chat.VOICE_BUBBLE_HORIZONTAL_PADDING_DP
         private val CHAT_AVATAR_SIZE_DP = FaceGeometry.Chat.AVATAR_SIZE_DP
@@ -469,18 +466,14 @@ class WatchPreviewView @JvmOverloads constructor(
                 FaceGeometry.Chat.WAVE_PLAYHEAD_PULSE_HALF_CYCLE_MS
         private val CHAT_GLYPH_SIZE_DP = FaceGeometry.Chat.PLAY_GLYPH_SIZE_DP
         private val CHAT_GLYPH_ICON_DP = FaceGeometry.Chat.PLAY_GLYPH_ICON_DP
-        private val CHAT_TIME_TOP_PADDING_DP = FaceGeometry.Chat.TIME_TOP_PADDING_DP
         private val CHAT_TIME_END_PADDING_DP = FaceGeometry.Chat.TIME_END_PADDING_DP
         private val CHAT_TIME_TO_TICKS_GAP_DP = FaceGeometry.Chat.TIME_TO_TICKS_GAP_DP
         private val CHAT_TIME_SP = FaceGeometry.Chat.TIME_TEXT_SP
         private val CHAT_TICK_WIDTH_DP = FaceGeometry.Chat.TICK_WIDTH_DP
         private val CHAT_TICK_HEIGHT_DP = FaceGeometry.Chat.TICK_HEIGHT_DP
-        private val CHAT_VOICE_TO_ACTION_GAP_DP = FaceGeometry.Chat.VOICE_TO_ACTION_GAP_DP
         private val CHAT_ACTION_DIAMETER_FRACTION = FaceGeometry.Chat.ACTION_DIAMETER_FRACTION
         private val CHAT_ACTION_GAP_FRACTION = FaceGeometry.Chat.ACTION_GAP_FRACTION
         private val CHAT_ACTION_MIN_DIAMETER_DP = FaceGeometry.Chat.ACTION_MIN_DIAMETER_DP
-        /** What the watch keeps for a finger around each of them. */
-        private const val CHAT_TOUCH_DP = 48f
         private val CHAT_ACTION_MIN_DESIGNED_DIAMETER_DP =
                 FaceGeometry.Chat.ACTION_MIN_DESIGNED_DIAMETER_DP
         private val CHAT_ACTION_MAX_DESIGNED_DIAMETER_DP =
@@ -502,15 +495,6 @@ class WatchPreviewView @JvmOverloads constructor(
         private val VERSE_BAND_CENTER = FaceGeometry.Verse.BAND_CENTER
         const val VERSE_PREVIEW_LINE_PROGRESS = 0.55f
 
-        /**
-         * The always-on styles whose watch composable paints its own black canvas.
-         *
-         * Carousel keeps the cover as a single card; Ribbon, Frame, Chat, Split and Note draw no
-         * artwork at all in ambient. Either way the host's full-screen AOD backdrop never reaches
-         * the screen on the wrist, so the miniature must not draw one.
-         */
-        private val AOD_STYLES_OVER_BLACK =
-                setOf("ribbon", "frame", "carousel", "chat", "split", "note", "artist")
 
 
         /** The layouts that have a [TextGround]. */
@@ -4379,7 +4363,7 @@ class WatchPreviewView @JvmOverloads constructor(
             val diameter = (2f * geometry.radius * CHAT_ACTION_DIAMETER_FRACTION).coerceIn(
                     dp(CHAT_ACTION_MIN_DESIGNED_DIAMETER_DP),
                     dp(CHAT_ACTION_MAX_DESIGNED_DIAMETER_DP))
-            drawChatMiniButtons(canvas, listOf(icon), { geometry.cx }, geometry.cy, diameter,
+            drawChatMiniButtons(canvas, listOf(icon), { geometry.cx }, { geometry.cy }, diameter,
                     albumAccent(), dp)
             return
         }
@@ -5880,7 +5864,8 @@ class WatchPreviewView @JvmOverloads constructor(
         // backdrop would erase the black negative space that defines both compositions - and the
         // four after them paint their own black canvas on the wrist (Carousel keeps its cover as a
         // card, the rest drop the artwork entirely), so drawing one here would only be covered up.
-        if (artwork.visible && style !in AOD_STYLES_OVER_BLACK) {
+        val overCover = artwork.isBehind(style)
+        if (overCover) {
             drawArtwork(
                     canvas,
                     if (artwork.blurred) {
@@ -5901,6 +5886,8 @@ class WatchPreviewView @JvmOverloads constructor(
         // always-on picker changed nothing the miniature could show.
         val rowTop = aodRowTop(geometry, dp)
         val place = AmbientRoom.of(style, rowTop, textBlockPosition)
+        // The lines and words of the layout end at the mini buttons, and the cover does not.
+        val layer = if (overCover && aodMiniIcons().isNotEmpty()) canvas.saveLayer(geometry.bounds, null) else null
         canvas.save()
         if (!AmbientRoom.outlineStays(style)) canvas.moveInto(place, geometry)
         when (style) {
@@ -5923,8 +5910,13 @@ class WatchPreviewView @JvmOverloads constructor(
             else -> drawClassicAod(canvas, geometry, dp, minimal = false)
         }
         canvas.restore()
+        if (layer != null) {
+            drawAodMiniButtons(canvas, geometry, dp, style, AodButtonPart.HOLE)
+            canvas.restoreToCount(layer)
+        }
 
-        drawAodMiniButtons(canvas, geometry, dp, style)
+        drawAodMiniButtons(canvas, geometry, dp, style,
+                if (overCover) AodButtonPart.OUTLINE else AodButtonPart.OUTLINE_ON_BLACK)
 
         // Some styles have a large clock of their own. The host's small one is above every other
         // face, whatever that face paints.
@@ -5953,6 +5945,9 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun aodBottomRow(): Boolean = aodMiniIcons().isNotEmpty() &&
             !MiniButtonPlacement.fromPreference(buttonsCurveStyle).isRail
 
+    /** Whether Up Next is there. The mini buttons take its place, as they do on the player. */
+    private fun aodPillShown(): Boolean = aodShowPills && aodMiniIcons().isEmpty()
+
     /** Where that row begins, as a part of the height, or 1 without one. */
     private fun aodRowTop(geometry: PreviewGeometry, dp: (Float) -> Float): Float {
         val diameter = geometry.radius * 2f
@@ -5960,22 +5955,28 @@ class WatchPreviewView @JvmOverloads constructor(
                 ?.let { (it - geometry.cy) / diameter + .5f } ?: 1f
     }
 
+    /** What [drawAodMiniButtons] draws of each: the button, or what it takes out from under it. */
+    private enum class AodButtonPart { HOLE, OUTLINE, OUTLINE_ON_BLACK }
+
     /** The mini buttons as the always-on screen has them, see [AodMiniButtons]. */
     private fun drawAodMiniButtons(
-            canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float, style: String
+            canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float, style: String,
+            part: AodButtonPart
     ) {
         val icons = aodMiniIcons()
         if (icons.isEmpty()) return
         val tint = resolvedAodTint()
         val outlined = AodMiniButtons.hasOutline(
                 MiniButtonSurfaces.resolve(buttonsBgStyle, miniButtonPalette()))
+        if (part == AodButtonPart.HOLE && !outlined) return
         val paint = MiniButtonPaint(
-                fill = if (outlined) Color.BLACK else Color.TRANSPARENT,
+                fill = if (outlined && part != AodButtonPart.OUTLINE) Color.BLACK else Color.TRANSPARENT,
                 stroke = ambientColor(tint, AodMiniButtons.OUTLINE_ALPHA),
                 strokeWidth = if (outlined) dp(AodMiniButtons.OUTLINE_DP) else 0f,
                 surface = MiniButtonSurfaces.Surface(),
                 behind = null,
-                ambientTint = tint)
+                ambientTint = tint,
+                isHole = part == AodButtonPart.HOLE)
         if (MiniButtonPlacement.isHostedByFace(style)) {
             drawChatAodButtons(canvas, geometry, dp, icons, paint)
         } else {
@@ -5988,16 +5989,12 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float,
             icons: List<PreviewActionIcon>, paint: MiniButtonPaint
     ) {
-        val screen = geometry.radius * 2f
-        val gap = screen * CHAT_ACTION_GAP_FRACTION
-        val diameter = chatActionDiameter(screen, icons.size, dp)
-        val designed = screen * (1f - CHAT_BOTTOM_PADDING_FRACTION) - maxOf(diameter, dp(CHAT_TOUCH_DP)) / 2f
-        val unit = dp(1f)
-        val centre = geometry.cy - geometry.radius + dp(AmbientGeometry.circleRowCentreDp(
-                screen / unit, diameter / unit, gap / unit, icons.size, designed / unit, geometry.round))
+        val circles = chatCircles(geometry, icons.size, dp)
+        val diameter = dp(circles.diameter)
         val iconSize = diameter * FaceGeometry.Chat.ACTION_GLYPH_FRACTION
         icons.forEachIndexed { index, icon ->
-            val x = geometry.cx + (index - (icons.size - 1) / 2f) * (diameter + gap)
+            val x = geometry.cx + dp(circles.offset(index))
+            val centre = geometry.cy - geometry.radius + dp(circles.centre(index))
             if (paint.strokeWidth > 0f) {
                 strokePaint.shader = null
                 strokePaint.pathEffect = null
@@ -6338,33 +6335,37 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.style = Paint.Style.FILL
     }
 
+    /** The two lines of Expressive's always-on screen, where and as large as the watch has them. */
     private fun drawAmbientTrackInfo(
             canvas: Canvas,
             geometry: PreviewGeometry,
             dp: (Float) -> Float
     ) {
         if (!aodShowTrackInfo) return
+        val width = geometry.radius * 2f - dp(52f)
+        var top = geometry.cy - geometry.radius +
+                geometry.radius * 2f * FaceGeometry.Expressive.TEXT_TOP_FRACTION
+        fun line(text: String, color: Int) {
+            val metrics = textPaint.fontMetrics
+            val bottom = top + metrics.descent - metrics.ascent
+            val place = blockLine(Paint.Align.CENTER, geometry.cx, width, top, bottom)
+            textPaint.textAlign = place.align
+            drawAmbientOutlinedText(
+                    canvas, ellipsize(text, place.width), place.x, top - metrics.ascent, color, dp)
+            top = bottom
+        }
+        if (showTrackTitle) {
+            textPaint.typeface = titleTypeface(bold = true)
+            textPaint.textSize = dp(16f)
+            line(displayTitle(), ambientColor(resolvedAodTint(), .85f))
+        }
+        if (showTrackArtist || !isPlayingShown()) {
+            textPaint.typeface = artistTypeface(bold = false)
+            textPaint.textSize = dp(13f)
+            line(if (isPlayingShown()) displayArtist() else context.getString(R.string.preview_playback_stopped),
+                    ambientColor(resolvedAodTint(), .55f))
+        }
         textPaint.textAlign = Paint.Align.CENTER
-        textPaint.typeface = titleTypeface(bold = true)
-        textPaint.textSize = dp(14f)
-        drawAmbientOutlinedText(
-                canvas,
-                ellipsize(displayTitle(), geometry.radius * 1.45f),
-                geometry.cx,
-                geometry.bounds.top + dp(43f),
-                ambientColor(resolvedAodTint()),
-                dp
-        )
-        textPaint.typeface = artistTypeface(bold = false)
-        textPaint.textSize = dp(10f)
-        drawAmbientOutlinedText(
-                canvas,
-                ellipsize(displayArtist(), geometry.radius * 1.45f),
-                geometry.cx,
-                geometry.bounds.top + dp(57f),
-                ambientColor(resolvedAodTint(), 0.55f),
-                dp
-        )
     }
 
     private fun drawAmbientOutlinedText(
@@ -6549,7 +6550,11 @@ class WatchPreviewView @JvmOverloads constructor(
     ) {
         drawAmbientTrackInfo(canvas, geometry, dp)
         if (aodShowTransport) {
-            configureAmbientStroke(dp)
+            configureAmbientStroke(dp, 1.5f)
+            // As bright as on the watch, where the lines are as quiet as those of the mini buttons.
+            val line = ambientColor(resolvedAodTint(), .50f)
+            val glyph = ambientColor(resolvedAodTint(), .75f)
+            strokePaint.color = line
             val largeScreen = min(deviceWidthDp, deviceHeightDp) >= 225f
             val sideWidth = dp(if (largeScreen) 48f else 42f)
             val sideHeight = dp(if (largeScreen) 58f else 50f)
@@ -6576,32 +6581,32 @@ class WatchPreviewView @JvmOverloads constructor(
             )
             drawActionIcon(canvas, quadrantIcons[ScreenQuadrant.LEFT],
                         commonR.drawable.action_skip_prev, geometry.cx - sideOffset, geometry.cy,
-                    sideHeight * .5f, ambientColor(resolvedAodTint()), forceTint = true
+                    sideHeight * .5f, glyph, forceTint = true
             )
             drawActionIcon(canvas, quadrantIcons[ScreenQuadrant.RIGHT],
                         commonR.drawable.action_skip_next, geometry.cx + sideOffset, geometry.cy,
-                    sideHeight * .5f, ambientColor(resolvedAodTint()), forceTint = true
+                    sideHeight * .5f, glyph, forceTint = true
             )
             drawIcon(canvas,
                     if (isPlayingShown()) commonR.drawable.action_pause_expressive
                     else commonR.drawable.action_play,
-                    geometry.cx, geometry.cy, cookieSize * .48f,
-                    ambientColor(resolvedAodTint()))
+                    geometry.cx, geometry.cy, cookieSize * .48f, glyph)
             if (aodShowProgress) {
                 val ringStroke = dp(2f)
                 val ringModulation = if (isPlayingShown()) RING_MODULATION else 0f
                 val ringRadius = (ringBox / 2f - ringStroke * 2f) / (1f + RING_MODULATION)
                 strokePaint.strokeWidth = ringStroke
                 strokePaint.strokeCap = Paint.Cap.ROUND
-                val tint = ambientColor(resolvedAodTint())
                 FaceGeometry.Expressive.ringArcs(progressFraction()) { from, to, played ->
-                    strokePaint.color = if (played) tint else ColorUtils.setAlphaComponent(tint, 72)
+                    strokePaint.color = if (played) line
+                            else ColorUtils.setAlphaComponent(line, (Color.alpha(line) * .4f).toInt())
                     canvas.drawPath(contourPath(geometry.cx, geometry.cy, ringRadius, ringModulation,
                             from, to), strokePaint)
                 }
             }
         }
-        drawAmbientUpNextPill(canvas, geometry, dp)
+        drawAmbientUpNextPill(canvas, geometry, dp,
+                if (aodShowTransport) AmbientGeometry.Play.COOKIE else AmbientGeometry.Play.NONE)
     }
 
     /** Burn-in-conscious AOD shared by the curated collection: static track info and a thin
@@ -6623,6 +6628,12 @@ class WatchPreviewView @JvmOverloads constructor(
         val centeredMetadata = style in setOf("poster", "studio", "eclipse", "immersive", "depth")
         val showsRing = style != "material" && aodShowTransport && aodShowProgress
         val screenDp = geometry.radius * 2f / geometry.dpScale
+        val play = when {
+            !aodShowTransport || centeredMetadata -> AmbientGeometry.Play.NONE
+            style == "material" -> AmbientGeometry.Play.RING
+            else -> AmbientGeometry.Play.CIRCLE
+        }
+        val pillTop = if (aodPillShown()) AmbientGeometry.pillTopDp(screenDp, play) else null
 
         if (aodShowTrackInfo) {
             textPaint.typeface = titleTypeface(bold = true)
@@ -6659,7 +6670,7 @@ class WatchPreviewView @JvmOverloads constructor(
             var top = if (centeredMetadata) {
                 val lift = if (textBlockPosition != TextBlockPosition.FOLLOW) 0f
                         else AmbientGeometry.centredLiftDp(screenDp, height / geometry.dpScale,
-                                aodShowPills && !aodBottomRow(), aodRowTop(geometry, dp))
+                                pillTop, aodRowTop(geometry, dp))
                 cy - height / 2f - dp(lift)
             } else {
                 cy - radius + dp(AmbientGeometry.topTextDp(
@@ -6745,7 +6756,6 @@ class WatchPreviewView @JvmOverloads constructor(
             }
         } else {
             if (showsRing) {
-                val pillShown = aodShowPills && !aodBottomRow()
                 val rowTop = aodRowTop(geometry, dp)
                 val inset = radius * 2f * AmbientGeometry.RING_INSET_FRACTION
                 val arc = RectF(cx - radius + inset, cy - radius + inset,
@@ -6753,8 +6763,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 drawAmbientStyledProgressArc(
                         canvas = canvas,
                         arc = arc,
-                        startAngle = AmbientGeometry.ringStartDegrees(screenDp, pillShown, rowTop),
-                        totalSweep = AmbientGeometry.ringSweepDegrees(screenDp, pillShown, rowTop),
+                        startAngle = AmbientGeometry.ringStartDegrees(screenDp, pillTop, rowTop),
+                        totalSweep = AmbientGeometry.ringSweepDegrees(screenDp, pillTop, rowTop),
                         progress = progressFraction(),
                         baseWidth = dp(1.5f),
                         trackColor = ColorUtils.setAlphaComponent(
@@ -6769,7 +6779,7 @@ class WatchPreviewView @JvmOverloads constructor(
             if (aodShowTransport && !centeredMetadata) {
                 strokePaint.color = ColorUtils.setAlphaComponent(tint, (107f * intensity).toInt())
                 strokePaint.strokeWidth = dp(1.5f)
-                canvas.drawCircle(cx, cy, dp(23f), strokePaint)
+                canvas.drawCircle(cx, cy, radius * 2f * AmbientGeometry.CENTRE_RADIUS_FRACTION, strokePaint)
                 drawIcon(canvas,
                         if (isPlayingShown()) commonR.drawable.action_pause else commonR.drawable.action_play,
                         cx, cy, dp(16f), tint, (168f * intensity).toInt().coerceIn(0, 255))
@@ -6777,7 +6787,7 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         // Every curated face offers the pill, matching CuratedPlayerFaces, and the ring above
         // opens wider while it is there.
-        drawAmbientUpNextPill(canvas, geometry, dp)
+        drawAmbientUpNextPill(canvas, geometry, dp, play)
     }
 
     /**
@@ -7206,16 +7216,15 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun drawAmbientUpNextPill(
             canvas: Canvas,
             geometry: PreviewGeometry,
-            dp: (Float) -> Float
+            dp: (Float) -> Float,
+            play: AmbientGeometry.Play
     ) {
-        // The mini buttons take its place, as on the player.
-        if (!aodShowPills || aodBottomRow()) return
-        val diameter = geometry.radius * 2f
-        val screenDp = diameter / geometry.dpScale
+        if (!aodPillShown()) return
+        val screenDp = geometry.radius * 2f / geometry.dpScale
         val width = dp(AmbientGeometry.pillWidthDp(screenDp))
         val height = dp(AmbientGeometry.pillHeightDp(screenDp))
-        val centerY = geometry.bounds.bottom -
-                diameter * AmbientGeometry.PILL_BOTTOM_FRACTION - height / 2f
+        val top = AmbientGeometry.pillTopDp(screenDp, play)
+        val centerY = geometry.cy - geometry.radius + dp(top) + height / 2f
         val bounds = RectF(
                 geometry.cx - width / 2f,
                 centerY - height / 2f,
@@ -7226,17 +7235,17 @@ class WatchPreviewView @JvmOverloads constructor(
         strokePaint.color = ambientColor(resolvedAodTint(), .42f)
         canvas.drawRoundRect(bounds, height / 2f, height / 2f, strokePaint)
 
-        val iconX = bounds.left + dp(22f)
+        val iconX = bounds.left + dp(AmbientGeometry.PILL_PADDING_DP + 12f)
         // The watch's AmbientUpNextPill uses the queue-music glyph, not playlist-play.
         drawIcon(
                 canvas,
                 R.drawable.ic_queue_music,
                 iconX,
                 centerY,
-                dp(20f),
+                dp(24f),
                 ambientColor(resolvedAodTint(), .68f)
         )
-        val textLeft = iconX + dp(18f)
+        val textLeft = iconX + dp(22f)
         textPaint.textAlign = Paint.Align.LEFT
         textPaint.typeface = fontBold
         textPaint.textSize = dp(11f)
@@ -7248,7 +7257,8 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.color = ambientColor(resolvedAodTint(), .82f)
         val nextDetail = nextSongTitle() + " · " + nextSongArtist()
         canvas.drawText(
-                ellipsize(nextDetail, bounds.right - dp(12f) - textLeft),
+                ellipsize(nextDetail, bounds.right - dp(AmbientGeometry.pillWordsEndDp(
+                        screenDp, top, geometry.round)) - textLeft),
                 textLeft,
                 centerY + dp(12f),
                 textPaint
@@ -13562,6 +13572,8 @@ class WatchPreviewView @JvmOverloads constructor(
         }
     }
 
+    private val holeMode = android.graphics.PorterDuffXfermode(android.graphics.PorterDuff.Mode.DST_OUT)
+
     /** How one mini button is painted: the chosen background style resolved for this face. */
     private class MiniButtonPaint(
             val fill: Int,
@@ -13571,7 +13583,9 @@ class WatchPreviewView @JvmOverloads constructor(
             /** What lies behind a button of glass. */
             val behind: GlassBehind?,
             /** The one colour everything has on the always-on screen, or null on the player. */
-            val ambientTint: Int? = null
+            val ambientTint: Int? = null,
+            /** Takes its shape out of what was drawn, and draws nothing. */
+            val isHole: Boolean = false
     ) {
         val glass: GlassStyle? get() = surface.glass
     }
@@ -13652,7 +13666,13 @@ class WatchPreviewView @JvmOverloads constructor(
         if (paint.glass == null && paint.fill != Color.TRANSPARENT) {
             fillPaint.style = Paint.Style.FILL
             fillPaint.color = paint.fill
+            fillPaint.xfermode = if (paint.isHole) holeMode else null
             drawMiniShape(canvas, fillPaint, rect, index, dp)
+            fillPaint.xfermode = null
+        }
+        if (paint.isHole) {
+            canvas.restore()
+            return
         }
         if (paint.strokeWidth > 0f) {
             strokePaint.style = Paint.Style.STROKE
@@ -13880,7 +13900,7 @@ class WatchPreviewView @JvmOverloads constructor(
             canvas: Canvas,
             buttons: List<PreviewActionIcon>,
             centerX: (Int) -> Float,
-            centerY: Float,
+            centerY: (Int) -> Float,
             diameter: Float,
             faceAccent: Int,
             dp: (Float) -> Float
@@ -13893,8 +13913,9 @@ class WatchPreviewView @JvmOverloads constructor(
         }
         val opacityLayer = if (buttonsOpacity < 100) {
             canvas.saveLayerAlpha(
-                    RectF(centerX(0) - diameter, centerY - diameter,
-                            centerX(buttons.lastIndex) + diameter, centerY + diameter),
+                    RectF(centerX(0) - diameter, centerY(0) - diameter,
+                            centerX(buttons.lastIndex) + diameter,
+                            centerY(buttons.size / 2) + diameter),
                     (buttonsOpacity * 255 / 100).coerceIn(0, 255))
         } else {
             null
@@ -13907,27 +13928,28 @@ class WatchPreviewView @JvmOverloads constructor(
         strokePaint.pathEffect = null
         buttons.forEachIndexed { index, button ->
             val bx = centerX(index)
+            val by = centerY(index)
             val fill = if (surface.followsFaceNeutral) faceAccent else surface.fillArgb
             if (glassStyle != null && behind != null) {
                 drawGlassButton(canvas, "button$index", glassStyle, behind,
                         GlassTint(fill, surface.iconTintArgb ?: Color.WHITE),
-                        RectF(bx - diameter / 2f, centerY - diameter / 2f,
-                                bx + diameter / 2f, centerY + diameter / 2f))
+                        RectF(bx - diameter / 2f, by - diameter / 2f,
+                                bx + diameter / 2f, by + diameter / 2f))
             } else if (Color.alpha(fill) > 0) {
                 fillPaint.color = fill
-                canvas.drawCircle(bx, centerY, diameter / 2f, fillPaint)
+                canvas.drawCircle(bx, by, diameter / 2f, fillPaint)
             }
             if (!surface.followsFaceNeutral && Color.alpha(surface.strokeArgb) > 0 &&
                     surface.strokeWidthDp > 0f) {
                 strokePaint.style = Paint.Style.STROKE
                 strokePaint.strokeWidth = dp(surface.strokeWidthDp)
                 strokePaint.color = surface.strokeArgb
-                canvas.drawCircle(bx, centerY, diameter / 2f - strokePaint.strokeWidth / 2f,
+                canvas.drawCircle(bx, by, diameter / 2f - strokePaint.strokeWidth / 2f,
                         strokePaint)
             }
             val tint = surface.iconColor(button.tintable, button.ink, onAccent, faceAccent)
-            iconDst.set(bx - iconSize / 2f, centerY - iconSize / 2f,
-                    bx + iconSize / 2f, centerY + iconSize / 2f)
+            iconDst.set(bx - iconSize / 2f, by - iconSize / 2f,
+                    bx + iconSize / 2f, by + iconSize / 2f)
             bitmapPaint.colorFilter = tint?.let {
                 android.graphics.PorterDuffColorFilter(it, android.graphics.PorterDuff.Mode.SRC_IN)
             }
@@ -13945,6 +13967,17 @@ class WatchPreviewView @JvmOverloads constructor(
             (screen * (1f - CHAT_SIDE_PADDING_FRACTION * 2f) -
                     screen * CHAT_ACTION_GAP_FRACTION * (count - 1)) / count
     ).coerceAtLeast(dp(CHAT_ACTION_MIN_DIAMETER_DP))
+
+    /** Chat's circles, where the watch has them on the player and the always-on screen alike. */
+    private fun chatCircles(
+            geometry: PreviewGeometry, count: Int, dp: (Float) -> Float
+    ): ChatThread.Circles {
+        val screen = geometry.radius * 2f
+        val unit = dp(1f)
+        return ChatThread.circles(
+                screen / unit, count, chatActionDiameter(screen, count, dp) / unit,
+                screen * CHAT_ACTION_GAP_FRACTION / unit, geometry.round)
+    }
 
     private data class MiniButtonSkin(
             val fill: Int,
@@ -15331,27 +15364,15 @@ class WatchPreviewView @JvmOverloads constructor(
         // against the space the row leaves.
         val chatButtons = activeMiniButtonIcons()
         val chatActionCount = if (chatButtons.isEmpty()) 2 else chatButtons.size
-        val actionGap = screen * CHAT_ACTION_GAP_FRACTION
-        val actionDiameter = chatActionDiameter(screen, chatActionCount, dp)
-        val actionCy = cy + radius - screen * CHAT_BOTTOM_PADDING_FRACTION - actionDiameter / 2f
+        val unit = dp(1f)
+        val circles = chatCircles(geometry, chatActionCount, dp)
+        val actionDiameter = dp(circles.diameter)
         val chatTimeVisible = trackTimeVisible()
         val chatTimeTypeface = trackTimeTypeface(trackTextFamily(title = false))
         textPaint.typeface = chatTimeTypeface
         textPaint.textSize = trackTimeTypographySpec.scaled(dp(CHAT_TIME_SP))
         val chatTimeLineHeight = textPaint.fontMetrics.descent - textPaint.fontMetrics.ascent
-        // VoiceBubble is a Column: the delivered time/ticks sit *after* its 58dp bubble and only
-        // then does the 5dp spacer lead into ChatActionRow. Reserving this row before anchoring the
-        // bubble prevents the preview's timestamp from landing underneath the buttons.
         val chatTimeRowHeight = maxOf(chatTimeLineHeight, dp(CHAT_TICK_HEIGHT_DP))
-        val chatTimestampHeight = if (chatTimeVisible) {
-            dp(CHAT_TIME_TOP_PADDING_DP) + chatTimeRowHeight
-        } else {
-            0f
-        }
-        val bubbleHeight = dp(CHAT_VOICE_HEIGHT_DP)
-        val bubbleBottom = actionCy - actionDiameter / 2f -
-                dp(CHAT_VOICE_TO_ACTION_GAP_DP) - chatTimestampHeight
-        val bubbleTop = bubbleBottom - bubbleHeight
         // Full width and right-aligned, as the reference has it.
         val bubbleLeft = left
 
@@ -15394,50 +15415,64 @@ class WatchPreviewView @JvmOverloads constructor(
         // sender, two messages. The preview kept drawing the removed composition.
         val namesTitle = showTrackTitle
         val namesArtist = showTrackArtist || !chatPlaying
-        // CurrentMessageBubble returns no layout when both metadata switches are off, but the
-        // following Spacer remains in ChatFace's Column. Start above that unconditional spacer so
-        // the day chip does not move four dp down only in the preview's metadata-hidden state.
-        var currentTop = bubbleTop - dp(CHAT_CURRENT_TO_VOICE_GAP_DP)
+        val bubblePadH = dp(CHAT_BUBBLE_HORIZONTAL_PADDING_DP)
+        val bubblePadV = dp(CHAT_BUBBLE_VERTICAL_PADDING_DP)
+        val titleSize = titleTypographySpec.scaled(dp(CHAT_TITLE_SP))
+        val artistSize = artistTypographySpec.scaled(dp(CHAT_ARTIST_SP))
+        val artistLabel = if (chatPlaying) {
+            displayArtist()
+        } else {
+            context.getString(R.string.preview_playback_stopped)
+        }
+        // ChatBubble is widthIn(max = 210.dp) inside the column's side padding. Its content
+        // width is therefore the smaller of the actual row and that cap, less its horizontal
+        // padding. The old .74f cap was narrower than the wrist on normal screens while the
+        // uncapped follow-up let the preview grow wider than the wrist on large ones.
+        val maxContent = (minOf(right - left, dp(CHAT_CURRENT_BUBBLE_MAX_WIDTH_DP)) -
+                bubblePadH * 2f).coerceAtLeast(1f)
+
+        textPaint.typeface = titleTypeface(bold = true)
+        textPaint.textSize = titleSize
+        // The case, as TitleLineText applies it in the watch's bubble.
+        val titleText = ellipsize(titleTypographySpec.case.apply(displayTitle()), maxContent)
+        val titleW = if (namesTitle) textPaint.measureText(titleText) else 0f
+        val titleLineH = textPaint.fontMetrics.let { it.descent - it.ascent }
+
+        textPaint.typeface = artistTypeface(bold = false)
+        textPaint.textSize = artistSize
+        val artistText = ellipsize(artistLabel, maxContent)
+        val artistW = if (namesArtist) textPaint.measureText(artistText) else 0f
+        val artistLineH = textPaint.fontMetrics.let { it.descent - it.ascent }
+        val artistAscent = textPaint.fontMetrics.ascent
+
+        // Wraps its content rather than spanning the row: a bubble sized to the text is what
+        // makes the thread read as messages instead of as stacked bars.
+        val contentW = maxOf(titleW, artistW)
+        val contentH = (if (namesTitle) titleLineH else 0f) +
+                (if (namesArtist) artistLineH else 0f)
+        val bubbleW = contentW + bubblePadH * 2f
+        // CurrentMessageBubble has no layout when both metadata switches are off.
+        val bubbleH = if (namesTitle || namesArtist) contentH + bubblePadV * 2f else 0f
+
+        textPaint.typeface = watchUiTypeface(bold = false)
+        textPaint.textSize = dp(CHAT_DAY_TEXT_SP)
+        val chipLabel = context.getString(R.string.preview_chat_today)
+        val chipW = textPaint.measureText(chipLabel) + dp(CHAT_DAY_HORIZONTAL_PADDING_DP * 2f)
+        val chipH = (textPaint.fontMetrics.descent - textPaint.fontMetrics.ascent) +
+                dp(CHAT_DAY_VERTICAL_PADDING_DP * 2f)
+
+        // The thread has its places from where the watch's ChatFace has them.
+        val thread = ChatThread.of(
+                screen = screen / unit, circles = circles, day = chipH / unit,
+                message = bubbleH / unit,
+                time = if (chatTimeVisible) chatTimeRowHeight / unit else 0f,
+                clock = alwaysShowTime || clockPreviewForced(), position = textBlockPosition)
+        val currentTop = screenTop + dp(thread.message)
+        val bubbleTop = screenTop + dp(thread.voice)
+        val bubbleBottom = bubbleTop + dp(thread.voiceHeight)
+
         if (namesTitle || namesArtist) {
-            val bubblePadH = dp(CHAT_BUBBLE_HORIZONTAL_PADDING_DP)
-            val bubblePadV = dp(CHAT_BUBBLE_VERTICAL_PADDING_DP)
-            val titleSize = titleTypographySpec.scaled(dp(CHAT_TITLE_SP))
-            val artistSize = artistTypographySpec.scaled(dp(CHAT_ARTIST_SP))
-            val artistLabel = if (chatPlaying) {
-                displayArtist()
-            } else {
-                context.getString(R.string.preview_playback_stopped)
-            }
-            // ChatBubble is widthIn(max = 210.dp) inside the column's side padding. Its content
-            // width is therefore the smaller of the actual row and that cap, less its horizontal
-            // padding. The old .74f cap was narrower than the wrist on normal screens while the
-            // uncapped follow-up let the preview grow wider than the wrist on large ones.
-            val maxContent = (minOf(right - left, dp(CHAT_CURRENT_BUBBLE_MAX_WIDTH_DP)) -
-                    bubblePadH * 2f).coerceAtLeast(1f)
-
-            textPaint.typeface = titleTypeface(bold = true)
-            textPaint.textSize = titleSize
-            // The case, as TitleLineText applies it in the watch's bubble.
-            val titleText = ellipsize(titleTypographySpec.case.apply(displayTitle()), maxContent)
-            val titleW = if (namesTitle) textPaint.measureText(titleText) else 0f
-            val titleLineH = textPaint.fontMetrics.let { it.descent - it.ascent }
-
-            textPaint.typeface = artistTypeface(bold = false)
-            textPaint.textSize = artistSize
-            val artistText = ellipsize(artistLabel, maxContent)
-            val artistW = if (namesArtist) textPaint.measureText(artistText) else 0f
-            val artistLineH = textPaint.fontMetrics.let { it.descent - it.ascent }
-
-            // Wraps its content rather than spanning the row: a bubble sized to the text is what
-            // makes the thread read as messages instead of as stacked bars.
-            val contentW = maxOf(titleW, artistW)
-            val contentH = (if (namesTitle) titleLineH else 0f) +
-                    (if (namesArtist) artistLineH else 0f)
-            val bubbleW = contentW + bubblePadH * 2f
-            val bubbleH = contentH + bubblePadV * 2f
-            val currentBottom = bubbleTop - dp(CHAT_CURRENT_TO_VOICE_GAP_DP)
-            currentTop = currentBottom - bubbleH
-            bubble(right - bubbleW, currentTop, right, currentBottom, outgoing, tail = false)
+            bubble(right - bubbleW, currentTop, right, currentTop + bubbleH, outgoing, tail = false)
 
             var lineY = currentTop + bubblePadV
             val textLeft = right - bubbleW + bubblePadH
@@ -15461,21 +15496,17 @@ class WatchPreviewView @JvmOverloads constructor(
                 // in on top, exactly as ArtistLineText multiplies its own.
                 drawArtistLine(
                         canvas, artistText, textLeft,
-                        lineY - artistLineH * .22f, maxContent,
+                        lineY - artistAscent, maxContent,
                         ColorUtils.setAlphaComponent(artistTextColor(), 0xB3),
                         dp(CHAT_ARTIST_SP), align = Paint.Align.LEFT)
             }
         }
 
         // --- day chip, above the thread ---
-        textPaint.typeface = watchUiTypeface(bold = false)
-        textPaint.textSize = dp(CHAT_DAY_TEXT_SP)
-        val chipLabel = context.getString(R.string.preview_chat_today)
-        val chipW = textPaint.measureText(chipLabel) + dp(CHAT_DAY_HORIZONTAL_PADDING_DP * 2f)
-        val chipH = (textPaint.fontMetrics.descent - textPaint.fontMetrics.ascent) +
-                dp(CHAT_DAY_VERTICAL_PADDING_DP * 2f)
-        val chipTop = currentTop - dp(CHAT_DAY_TO_MESSAGE_GAP_DP) - chipH
-        if (chipTop >= screenTop + screen * CHAT_TOP_PADDING_FRACTION) {
+        thread.day?.let { day ->
+            val chipTop = screenTop + dp(day)
+            textPaint.typeface = watchUiTypeface(bold = false)
+            textPaint.textSize = dp(CHAT_DAY_TEXT_SP)
             fillPaint.shader = null
             fillPaint.color = ColorUtils.setAlphaComponent(incoming, 0xD9)
             val chipRect = RectF(cx - chipW / 2f, chipTop, cx + chipW / 2f, chipTop + chipH)
@@ -15577,13 +15608,18 @@ class WatchPreviewView @JvmOverloads constructor(
         if (chatTimeVisible) {
             textPaint.typeface = chatTimeTypeface
             textPaint.textSize = trackTimeTypographySpec.scaled(dp(CHAT_TIME_SP))
-            val timeTop = bubbleBottom + dp(CHAT_TIME_TOP_PADDING_DP)
-            val tickEnd = right - dp(CHAT_TIME_END_PADDING_DP)
+            val timeTop = screenTop + dp(thread.time)
             val tickWidth = dp(CHAT_TICK_WIDTH_DP)
+            // With three circles it stands between the outer two, over the middle one.
+            val tickEnd = if (thread.timeInRow) {
+                cx + (textPaint.measureText(elapsedTimeText()) + dp(CHAT_TIME_TO_TICKS_GAP_DP) +
+                        tickWidth) / 2f
+            } else {
+                right - dp(CHAT_TIME_END_PADDING_DP)
+            }
             val timeRight = tickEnd - tickWidth - dp(CHAT_TIME_TO_TICKS_GAP_DP)
             val textTop = timeTop + (chatTimeRowHeight - chatTimeLineHeight) / 2f
-            // VoiceBubble's enclosing Column aligns this wrap-content Row to the end, so the
-            // timestamp's right edge sits immediately before the gap and receipt ticks. The day
+            // The timestamp's right edge sits immediately before the gap and receipt ticks. The day
             // chip above left Paint in centre alignment; set this explicitly rather than inherit
             // it or the preview shifts the time into the ticks.
             val previousTimeAlign = textPaint.textAlign
@@ -15607,13 +15643,11 @@ class WatchPreviewView @JvmOverloads constructor(
         }
 
         // --- the round actions ---
-        val chatRowWidth = actionDiameter * chatActionCount + actionGap * (chatActionCount - 1)
-        val chatRowLeft = cx - chatRowWidth / 2f
-        fun chatActionCx(index: Int) =
-                chatRowLeft + actionDiameter / 2f + index * (actionDiameter + actionGap)
+        fun chatActionCx(index: Int) = cx + dp(circles.offset(index))
+        fun chatActionCy(index: Int) = screenTop + dp(circles.centre(index) - thread.lift)
 
         if (chatButtons.isNotEmpty()) {
-            drawChatMiniButtons(canvas, chatButtons, ::chatActionCx, actionCy, actionDiameter,
+            drawChatMiniButtons(canvas, chatButtons, ::chatActionCx, ::chatActionCy, actionDiameter,
                     accent, dp)
             if (alwaysShowTime || clockPreviewForced()) {
                 drawFaceClock(canvas, cx, cy - radius, dp)
@@ -15621,6 +15655,7 @@ class WatchPreviewView @JvmOverloads constructor(
             return
         }
 
+        val actionCy = chatActionCy(0)
         val leftActionCx = chatActionCx(0)
         val rightActionCx = chatActionCx(1)
         fillPaint.color = accent
@@ -16276,7 +16311,7 @@ class WatchPreviewView @JvmOverloads constructor(
      * The Artist always-on: the two lines on black, no picture.
      *
      * Mirrors `ArtistAmbient`, which drops the photograph rather than dimming it - so this must
-     * draw no cover either. "artist" is in [AOD_STYLES_OVER_BLACK] for that reason.
+     * draw no cover either. "artist" is in `AOD_STYLES_OVER_BLACK` for that reason.
      */
     private fun drawArtistAod(
             canvas: Canvas,

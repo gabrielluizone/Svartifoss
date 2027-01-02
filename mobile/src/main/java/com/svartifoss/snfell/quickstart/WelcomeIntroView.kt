@@ -6,6 +6,7 @@ import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
+import android.graphics.Rect
 import android.graphics.drawable.AnimatedVectorDrawable
 import android.view.Gravity
 import android.widget.FrameLayout
@@ -33,8 +34,10 @@ internal class WelcomeIntroView(context: Context, curtain: Int, private val acce
     var curtain: Int = curtain
         set(value) {
             field = value
+            light = isLight(value)
             invalidate()
         }
+    private var light = isLight(curtain)
 
     val strokes: AnimatedVectorDrawable =
             (context.getDrawable(R.drawable.traco) as AnimatedVectorDrawable).apply { setTint(accent) }
@@ -53,6 +56,8 @@ internal class WelcomeIntroView(context: Context, curtain: Int, private val acce
         strokeJoin = Paint.Join.ROUND
     }
     private val ink = Paint()
+    private val source = Rect()
+    private val target = Rect()
     private var picture: Bitmap? = null
 
     private var frame = WelcomeIntroMotion.at(-1f)
@@ -83,9 +88,23 @@ internal class WelcomeIntroView(context: Context, curtain: Int, private val acce
         val left = floor(place.x).toInt() - reach
         val top = floor(place.y).toInt() - reach
         val picture = draw(place, left, top, 2 * reach + 1)
-        ink.color = ColorUtils.blendARGB(accent, Color.WHITE,
-                WelcomeIntroMotion.white(frame.curtain, light = ColorUtils.calculateLuminance(curtain) > 0.5))
-        canvas.drawBitmap(picture, left.toFloat(), top.toFloat(), ink)
+        val whiteAt = { down: Float -> WelcomeIntroMotion.white(frame.curtain, light, down) }
+        if (whiteAt(0f) == whiteAt(1f)) {
+            ink.color = ColorUtils.blendARGB(accent, Color.WHITE, whiteAt(0f))
+            canvas.drawBitmap(picture, left.toFloat(), top.toFloat(), ink)
+            return
+        }
+        // The white on its way down: bands, each of one colour. Older Android versions draw a
+        // picture like this in one colour only.
+        for (band in 0 until BANDS) {
+            val from = picture.height * band / BANDS
+            val to = picture.height * (band + 1) / BANDS
+            val down = ((from + to) / 2f - reach) / (2f * MarkPlace.MIDDLE_Y * place.unit) + 0.5f
+            ink.color = ColorUtils.blendARGB(accent, Color.WHITE, whiteAt(down.coerceIn(0f, 1f)))
+            source.set(0, from, picture.width, to)
+            target.set(left, top + from, left + picture.width, top + to)
+            canvas.drawBitmap(picture, source, target, ink)
+        }
     }
 
     /** The logo at [place], in a picture whose corner is at [left] and [top]. */
@@ -117,10 +136,15 @@ internal class WelcomeIntroView(context: Context, curtain: Int, private val acce
         return picture
     }
 
+    private fun isLight(color: Int) = ColorUtils.calculateLuminance(color) > 0.5
+
     private fun faded(color: Int, alpha: Float) = ColorUtils.setAlphaComponent(color, (alpha * 255).roundToInt().coerceIn(0, 255))
 
     private companion object {
         /** Canvas draws a line of no width one pixel wide. */
         const val THINNEST_LINE = 0.05f
+
+        /** Enough that two colours side by side cannot be told apart. */
+        const val BANDS = 40
     }
 }

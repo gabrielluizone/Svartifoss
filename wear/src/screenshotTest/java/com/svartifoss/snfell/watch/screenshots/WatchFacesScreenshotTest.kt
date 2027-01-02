@@ -28,7 +28,9 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.Density
+import androidx.core.content.ContextCompat
 import androidx.core.content.edit
+import androidx.core.graphics.drawable.toBitmap
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -39,6 +41,7 @@ import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.CoverShape
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
+import com.svartifoss.snfell.common.TextBlockPosition
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.TitleBand
 import com.svartifoss.snfell.common.scene.SceneFaces
@@ -50,6 +53,7 @@ import com.svartifoss.snfell.watch.view.face.ChronoAmbientFace
 import com.svartifoss.snfell.watch.view.face.DepthFace
 import com.svartifoss.snfell.watch.view.face.EclipseFace
 import com.svartifoss.snfell.watch.view.face.ExpressiveFace
+import com.svartifoss.snfell.watch.view.face.FaceMiniButton
 import com.svartifoss.snfell.watch.view.face.FaceSong
 import com.svartifoss.snfell.watch.view.face.FrameFace
 import com.svartifoss.snfell.watch.view.face.HaloFace
@@ -73,6 +77,7 @@ import com.svartifoss.snfell.watch.view.face.TransportFace
 import com.svartifoss.snfell.watch.view.face.VerseFace
 import com.svartifoss.snfell.watch.view.face.VinylFace
 import com.svartifoss.snfell.watch.view.face.withSystemFontScale
+import com.svartifoss.snfell.common.R as commonR
 import org.json.JSONObject
 import org.junit.Rule
 import org.junit.Test
@@ -136,6 +141,37 @@ class WatchFacesScreenshotTest {
         val ambient = playingState().copy(ambient = true)
         for (face in AMBIENT_FACES) {
             shoot("aod_$face") { Face(face, ambient) }
+        }
+    }
+
+    /** Chat lays its circles out with the messages, which a third one leaves the least room. */
+    @Test
+    fun chatCircles() = chatCircles("small")
+
+    /** As large as a TicWatch Pro 5. */
+    @Test
+    @Config(qualifiers = "w233dp-h233dp-round-xhdpi")
+    fun chatCirclesOnALargeWatch() = chatCircles("large")
+
+    private fun chatCircles(watch: String) {
+        val context = ApplicationProvider.getApplicationContext<Application>()
+        val buttons = listOf(commonR.drawable.action_shuffle, commonR.drawable.action_open_playlist,
+                commonR.drawable.action_open_menu).mapIndexed { index, icon ->
+            FaceMiniButton(index, ContextCompat.getDrawable(context, icon)!!.toBitmap(96, 96).asImageBitmap())
+        }
+        val state = playingState().copy(showClock = true)
+        for (count in 0..3) {
+            val shown = state.copy(miniButtons = buttons.take(count))
+            shoot("chat_${watch}_$count") { Face("chat", shown) }
+            shoot("aod_chat_${watch}_$count") { Face("chat", shown.copy(ambient = true)) }
+        }
+        val three = state.copy(miniButtons = buttons)
+        shoot("chat_${watch}_3_no_clock") { Face("chat", three.copy(showClock = false)) }
+        shoot("chat_${watch}_3_no_time") { Face("chat", three.copy(showTrackTime = false)) }
+        for (position in listOf(TextBlockPosition.TOP, TextBlockPosition.MIDDLE)) {
+            shoot("chat_${watch}_3_${position.preferenceValue}") {
+                Face("chat", three.copy(textBlockPosition = position))
+            }
         }
     }
 

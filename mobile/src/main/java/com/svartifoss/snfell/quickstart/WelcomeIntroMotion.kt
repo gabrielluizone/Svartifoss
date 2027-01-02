@@ -13,10 +13,8 @@ internal data class WelcomeIntroFrame(
         val outline: Float,
         /** The inside of the logo. */
         val fill: Float,
-        /** The logo's way up to its place and down to its size there. */
+        /** The logo's way to its place and down to its size there. */
         val rise: Float,
-        /** The logo's way aside, which makes room for the name. */
-        val aside: Float,
         /** What is left of the opening's background over the photo. */
         val curtain: Float,
         /** The photo settling down to its size. */
@@ -29,9 +27,13 @@ internal data class WelcomeIntroFrame(
 )
 
 /**
- * The timing of the first open: the opening's logo closes and fills in the middle of the screen,
- * then goes up to its place at the top of the welcome screen while the photo appears behind it, and
- * the name, the words and the buttons follow. One clock for all of it, so nothing can drift apart.
+ * The timing of the first open: the opening's logo closes and fills in the middle of the screen and
+ * goes up to its place at the top of the welcome screen while the photo appears behind it, and the
+ * name, the words and the buttons follow. One clock for all of it, so nothing can drift apart.
+ *
+ * The way up is one gesture, and that is what keeps it from looking like a machine's: the logo is
+ * already leaving when the last of it fills, its place, its size and its way aside all follow one
+ * [glide], and what comes after it starts while it is still landing.
  *
  * The strokes that move before this, while the app loads, are the opening's own (`traco.xml`, or the
  * system's splash). No Android here, so a JVM test pins it.
@@ -49,11 +51,14 @@ internal object WelcomeIntroMotion {
     const val CLOSE_MS = 100L
     const val FILL_MS = 300L
 
-    /** The filled logo rests for a moment, so it is seen whole before it leaves. */
-    private const val LEAVE_MS = 370L
+    /** The logo starts to leave while the last of it fills, too slowly at first to be seen leaving. */
+    const val LEAVE_MS = 200L
 
-    /** All of it, from the first moment of the fill. */
-    const val TOTAL_MS = 1_460L
+    /** The way to the top. The eye sees about two thirds of it: the rest is leaving and landing. */
+    private const val RISE_MS = 1_240L
+
+    /** All of it, from the first moment of the outline. */
+    const val TOTAL_MS = 1_640L
 
     /** How long what is left takes once the user touches the screen. */
     const val SKIP_MS = 220L
@@ -66,31 +71,57 @@ internal object WelcomeIntroMotion {
             loop = 1f - part(ms, CLOSE_MS, 80),
             outline = part(ms, 0, CLOSE_MS),
             fill = ease(part(ms, CLOSE_MS, FILL_MS - CLOSE_MS), 0.4f, 0f, 0.2f, 1f),
-            // Slow to leave and slow to land, so the eye can hold on to the logo the whole way.
-            rise = ease(part(ms, LEAVE_MS, 760), 0.45f, 0f, 0.12f, 1f),
-            aside = ease(part(ms, LEAVE_MS + 270, 460), 0.4f, 0f, 0.1f, 1f),
-            curtain = 1f - ease(part(ms, LEAVE_MS + 40, 500), 0.3f, 0f, 0.6f, 1f),
-            settle = ease(part(ms, LEAVE_MS + 40, 1_050), 0.2f, 0.2f, 0.2f, 1f),
-            // Once the logo has left the middle, or the two would cross.
-            name = ease(part(ms, LEAVE_MS + 470, 360), 0.2f, 0f, 0.2f, 1f),
-            headline = arrive(ms, LEAVE_MS + 500),
-            lede = arrive(ms, LEAVE_MS + 570),
-            actions = arrive(ms, LEAVE_MS + 640))
+            rise = glide(part(ms, LEAVE_MS, RISE_MS), 2, 4),
+            curtain = 1f - glide(part(ms, LEAVE_MS + 60, 660), 1, 1),
+            settle = glide(part(ms, LEAVE_MS, TOTAL_MS - LEAVE_MS), 1, 3),
+            // Once the logo is past the place of the name, or the two would cross.
+            name = glide(part(ms, LEAVE_MS + 640, 460), 1, 1),
+            headline = arrive(ms, 0),
+            lede = arrive(ms, 1),
+            actions = arrive(ms, 2))
 
     /**
      * How white the logo is, from the accent (0) to the white it has on the photo (1), for what is
-     * left of the background. Over a dark one it turns as the photo appears. Over a [light] one it
-     * has to go from darker than what is behind it to lighter, and would be lost halfway, so it goes
-     * quickly, while the background is still light enough for the accent and already dark enough for
-     * white.
+     * left of the background and at a height in the logo, from its top (0) [down] to its foot (1).
+     *
+     * Over a dark background it turns as the photo appears. Over a [light] one it has to go from
+     * darker than what is behind it to lighter, and all at once it would be lost halfway. So there
+     * the white comes down the logo, like light falling on it, and some of it always stands out.
      */
-    fun white(curtain: Float, light: Boolean): Float =
-            if (light) ((0.66f - curtain) / 0.16f).coerceIn(0f, 1f) else 1f - curtain
+    fun white(curtain: Float, light: Boolean, down: Float): Float {
+        if (!light) return 1f - curtain
+        val come = ((0.68f - curtain) / 0.36f).coerceIn(0f, 1f)
+        return ((come * (1f + WHITE_EDGE) - down) / WHITE_EDGE).coerceIn(0f, 1f)
+    }
 
-    private fun arrive(ms: Float, from: Long): Float = ease(part(ms, from, 440), 0.2f, 0.3f, 0.1f, 1f)
+    /** From where the logo is white to where it still has the accent, in heights of the logo. */
+    private const val WHITE_EDGE = 0.9f
+
+    /** The words and the buttons, one after the other, while the logo is landing. */
+    private fun arrive(ms: Float, at: Int): Float = glide(part(ms, LEAVE_MS + 560 + 90L * at, 700), 1, 4)
 
     private fun part(ms: Float, from: Long, length: Long): Float =
             ((ms - from) / length).coerceIn(0f, 1f)
+
+    /**
+     * The way something goes that is moved by hand: its speed is t^[leave] × (1 - t)^[land], so it
+     * grows from nothing and is spent little by little, without a corner anywhere. The larger number
+     * of the two is the longer, softer end.
+     */
+    fun glide(at: Float, leave: Int, land: Int): Float {
+        if (at <= 0f) return 0f
+        if (at >= 1f) return 1f
+        // The area under that speed, as the terms of (t + (1 - t))^n that lie past the first ones.
+        val n = leave + land + 1
+        var term = 1f
+        repeat(n) { term *= 1f - at }
+        var left = term
+        for (k in 1..leave) {
+            term *= (n - k + 1f) / k * at / (1f - at)
+            left += term
+        }
+        return (1f - left).coerceIn(0f, 1f)
+    }
 
     /** CSS's cubic-bezier, which is what Android's path interpolators draw too. */
     fun ease(at: Float, x1: Float, y1: Float, x2: Float, y2: Float): Float {
@@ -131,9 +162,10 @@ internal enum class MarkDrawing(val viewport: Float, val left: Float, val top: F
  */
 internal data class MarkPlace(val x: Float, val y: Float, val unit: Float) {
 
-    /** The place on the way to [home]. It goes aside later than it goes up, so the way is a curve. */
-    fun towards(home: MarkPlace, rise: Float, aside: Float) = MarkPlace(
-            x + (home.x - x) * aside,
+    /** The place on the way to [home], along a shallow arc: it goes aside a little sooner than it
+     *  goes up, and so comes to the top from straight below, clear of the name beside it. */
+    fun towards(home: MarkPlace, rise: Float) = MarkPlace(
+            x + (home.x - x) * (rise + BOW * rise * (1f - rise)),
             y + (home.y - y) * rise,
             unit + (home.unit - unit) * rise)
 
@@ -141,6 +173,9 @@ internal data class MarkPlace(val x: Float, val y: Float, val unit: Float) {
         /** The middle of the three outlines, in their own units. */
         const val MIDDLE_X = 76.58f
         const val MIDDLE_Y = 75.58f
+
+        /** How far the way to the top bends from a straight line. */
+        private const val BOW = 0.7f
 
         /** The width of the opening's line, in the same units. */
         const val LINE = 3.4f
