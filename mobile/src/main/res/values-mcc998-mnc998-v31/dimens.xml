@@ -22,6 +22,9 @@
     <dimen name="window_list_top">12dp</dimen>
 
     <dimen name="home_side">16dp</dimen>
+    <dimen name="home_element_corner">20dp</dimen>
+    <!-- Each block has 4dp around it, so this lines the outer ones up with the rows. -->
+    <dimen name="home_elements_side">-4dp</dimen>
     <dimen name="home_row_side">16dp</dimen>
     <dimen name="home_row_min_height">64dp</dimen>
 

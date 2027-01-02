@@ -259,13 +259,17 @@ private fun LinearLayout.addHomeElement(
     val density = resources.displayMetrics.density
     val block = LayoutInflater.from(context).inflate(R.layout.item_watch_element, this, false)
     block.tag = control.key
+    val expressive = PhoneTheme.isExpressive(context)
     val fill = GradientDrawable().apply {
-        cornerRadius = 12 * density
-        setColor(if (on) ColorUtils.setAlphaComponent(palette.accent, 0x22)
-        else ColorUtils.setAlphaComponent(palette.onSurface, 0x0D))
+        cornerRadius = resources.getDimension(R.dimen.home_element_corner)
+        setColor(when {
+            expressive -> ContextCompat.getColor(context, if (on) R.color.svtfs_tonal else R.color.svtfs_row_block)
+            on -> ColorUtils.setAlphaComponent(palette.accent, 0x22)
+            else -> ColorUtils.setAlphaComponent(palette.onSurface, 0x0D)
+        })
     }
     val mask = GradientDrawable().apply {
-        cornerRadius = 12 * density
+        cornerRadius = resources.getDimension(R.dimen.home_element_corner)
         setColor(Color.WHITE)
     }
     block.background = RippleDrawable(

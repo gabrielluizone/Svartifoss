@@ -11,6 +11,7 @@ import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.google.android.material.bottomnavigation.BottomNavigationView
+import com.google.android.material.tabs.TabLayout
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.screenshots.DeviceScreenshots.context
 import com.svartifoss.snfell.screenshots.DeviceScreenshots.intentFor
@@ -74,7 +75,7 @@ class TwoDesignsDeviceScreenshotTest {
             shell("cmd uimode night ${if (dark) "yes" else "no"}")
             SystemClock.sleep(1_500)
             val suffix = if (dark) "_dark" else ""
-            shootActivity("${name}_watch$suffix", intentFor(MainActivity::class.java), settleMs = 6_500)
+            shootWatch(name, suffix, all)
             shootSettings(name, suffix, all)
             if (!all) continue
             shootTab("${name}_actions$suffix", R.id.actions_menu)
@@ -102,6 +103,15 @@ class TwoDesignsDeviceScreenshotTest {
         shootTab("${name}_actions_land", R.id.actions_menu)
         shell("settings put system user_rotation 0")
         SystemClock.sleep(2_000)
+    }
+
+    private fun shootWatch(name: String, suffix: String, all: Boolean) = inMain("${name}_watch$suffix") { scenario ->
+        SystemClock.sleep(4_500)
+        DeviceScreenshots.capture("${name}_watch$suffix")
+        if (!all) return@inMain
+        scenario.onActivity { it.findViewById<TabLayout>(R.id.home_tabs)?.getTabAt(1)?.select() }
+        SystemClock.sleep(1_500)
+        DeviceScreenshots.capture("${name}_watch_quick$suffix")
     }
 
     private fun shootTab(name: String, tab: Int) = inMain(name) { scenario ->

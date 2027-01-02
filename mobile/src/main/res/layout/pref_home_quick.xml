@@ -19,9 +19,9 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:accessibilityHeading="true"
-        android:paddingStart="12dp"
+        android:paddingStart="@dimen/home_row_side"
         android:paddingTop="16dp"
-        android:paddingEnd="12dp"
+        android:paddingEnd="@dimen/home_row_side"
         android:paddingBottom="6dp"
         android:text="@string/player_section_on_screen"
         android:textColor="@color/svtfs_accent" />
@@ -30,8 +30,8 @@
         android:id="@+id/home_quick_elements"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginEnd="8dp"
+        android:layout_marginStart="@dimen/home_elements_side"
+        android:layout_marginEnd="@dimen/home_elements_side"
         android:orientation="vertical" />
 
     <TextView

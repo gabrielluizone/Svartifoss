@@ -28,6 +28,8 @@
     <dimen name="home_side">12dp</dimen>
     <dimen name="home_row_side">12dp</dimen>
     <dimen name="home_row_min_height">48dp</dimen>
+    <dimen name="home_element_corner">12dp</dimen>
+    <dimen name="home_elements_side">8dp</dimen>
     <dimen name="section_text_start">20dp</dimen>
     <dimen name="home_heading_start">24dp</dimen>
     <dimen name="window_list_top">0dp</dimen>
