@@ -1,0 +1,6 @@
+restarting adbd as root
+/sdcard/p.mp4: 1 file pulled, 0 skipped. 47.1 MB/s (8370164 bytes in 0.169s)
+-rw-rw---- 1 u0_a192 u0_a192 u:object_r:app_data_file:s0:c192,c256,c512,c768  254000 2027-01-02 06:27 shared_prefs/com.svartifoss.snfell_preferences.xml
+    <string name="app_theme">dark</string>
+<string name="custom_accent_color">#E8799A</string></map>
+
