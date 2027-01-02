@@ -52,6 +52,13 @@ class ReadingSurveyScreenshotTest {
         }
     }
 
+    @Test fun washes() = sheet("washes", listOf("poster", "studio", "bloom", "vignette", "velvet", "noir", "mesh", "expressive"), covers.take(4)) { style ->
+        PreferenceManager.getDefaultSharedPreferences(context).edit().putString("wear_screen_face", "poster").commit()
+        shipped()
+        PreferenceManager.getDefaultSharedPreferences(context).edit()
+                .putString("wear_background_layers@poster", "1|w.$style|f.bold.100.album").commit()
+    }
+
     @Test fun community() {
         val profiles = File("../docs/themes").listFiles { file -> file.name.endsWith(".json") && file.name != "index.json" }!!
                 .sortedBy { it.name }.map { JSONObject(it.readText()) }

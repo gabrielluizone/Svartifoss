@@ -28,6 +28,15 @@ class ReadingSurveyDeviceTest {
 
     @Test fun paused() = survey("paused", FACES, listOf("white", "sunset"), bare = true, playing = false)
 
+    @Test fun washes() {
+        for (wash in listOf("poster", "studio", "bloom", "vignette", "velvet", "noir", "mesh", "expressive")) {
+            this.wash = wash
+            survey("wash_$wash", listOf("poster"), listOf("white", "paper"), bare = false)
+        }
+    }
+
+    private var wash: String? = null
+
     @Test fun scenes() = survey("scene", listOf("swell", "side_a", "cassette", "satellite"), listOf("white", "citrus", "stairs"), bare = true)
 
     private fun survey(name: String, faces: List<String>, covers: List<String>, bare: Boolean, playing: Boolean = true) {
@@ -64,6 +73,7 @@ class ReadingSurveyDeviceTest {
             }
             putString("wear_screen_face", face)
             putBoolean("always_show_time@$face", true)
+            wash?.let { putString("wear_background_layers@$face", "1|w.$it|f.bold.100.album") }
             if (bare) {
                 putString("album_art_style@$face", "cover")
                 putBoolean("dim_album_art@$face", false)
