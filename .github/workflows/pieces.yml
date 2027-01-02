@@ -37,8 +37,8 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p build/screenshots
-          for attempt in 1 2; do
-            if ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --tests '${{ contains(github.event.head_commit.message, '[custom]') && '*CustomizedLayouts*' || '*LayoutPiecesScreenshotTest' }}' --stacktrace 2>&1 | tee build/screenshots/gradle.log; then exit 0; fi
+          for attempt in 1; do
+            if ./gradlew :mobile:testGithubDebugUnitTest -Ppieces --stacktrace 2>&1 | tee build/screenshots/gradle.log; then exit 0; fi
             sleep 20
           done
           exit 1
@@ -51,7 +51,7 @@ jobs:
         run: bash .github/ci/publish-pictures.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$FOLDER" "$SOURCE" "${{ github.sha }}"
 
   build:
-    if: contains(github.event.head_commit.message, '[pieces]') || contains(github.event.head_commit.message, '[pieces watch]')
+    if: contains(github.event.head_commit.message, '[pieces]') || contains(github.event.head_commit.message, '[pieces watch]') || contains(github.event.head_commit.message, '[custom watch]')
     runs-on: ubuntu-latest
     timeout-minutes: 30
     steps:
@@ -71,7 +71,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p build/log
-          ./gradlew :wear:assembleGithubDebug :wear:assembleGithubDebugAndroidTest -Pscreenshots --stacktrace 2>&1 | tee build/log/build.log
+          ./gradlew :wear:assembleGithubDebug :wear:assembleGithubDebugAndroidTest -Ppieces --stacktrace 2>&1 | tee build/log/build.log
       - name: Publish the log of a failed build
         if: failure()
         run: bash .github/ci/publish-pictures.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "claude/free-themes-results/build-${{ github.run_id }}" build/log "${{ github.sha }}"
@@ -92,7 +92,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+        part: ${{ fromJSON(contains(github.event.head_commit.message, '[published]') && '["published"]' || contains(github.event.head_commit.message, '[custom watch]') && '["customized", "published"]' || '[0, 1, 2, 3, 4, 5, 6, 7, 8, 9]') }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/download-artifact@v4
