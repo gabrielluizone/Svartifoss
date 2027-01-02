@@ -20,10 +20,10 @@ internal class MobvoiPinchInput private constructor(
     private val eventFilter: MobvoiPinchEventFilter,
     private val onDoublePinch: () -> Unit
 ) : PinchRegistration {
-    private var active = true
+    @Volatile private var active = true
     /** Set just before registering, so the activation replay can be told apart - see
      *  [MobvoiPinchEventFilter.acceptLive]. */
-    private var registeredNanos = SystemClock.elapsedRealtimeNanos()
+    @Volatile private var registeredNanos = SystemClock.elapsedRealtimeNanos()
 
     private val listener = object : SensorEventListener {
         override fun onSensorChanged(event: SensorEvent) {
@@ -48,11 +48,33 @@ internal class MobvoiPinchInput private constructor(
         if (!active) return
         // Already queued callbacks must lose permission to execute before the framework detaches.
         active = false
-        try {
-            manager.unregisterListener(listener, sensor)
-            Timber.d("Double pinch: Mobvoi listener unregistered")
+        SensorCalls.post {
+            try {
+                manager.unregisterListener(listener, sensor)
+                Timber.d("Double pinch: Mobvoi listener unregistered")
+            } catch (e: RuntimeException) {
+                Timber.w(e, "Double pinch: could not unregister Mobvoi listener")
+            }
+        }
+    }
+
+    /** On the thread of [SensorCalls]. */
+    private fun listen() {
+        if (!active) return
+        val listening = try {
+            registeredNanos = SystemClock.elapsedRealtimeNanos()
+            // Match the tested delivery rate; this does not change firmware sensitivity.
+            manager.registerListener(listener, sensor, SensorManager.SENSOR_DELAY_FASTEST,
+                    Handler(Looper.getMainLooper()))
         } catch (e: RuntimeException) {
-            Timber.w(e, "Double pinch: could not unregister Mobvoi listener")
+            Timber.w(e, "Double pinch: could not register Mobvoi listener")
+            return
+        }
+        if (listening) {
+            Timber.i("Double pinch: listening to Mobvoi sensor %s (type %d, wakeup %s)",
+                    sensor.name, sensor.type, sensor.isWakeUpSensor)
+        } else {
+            Timber.w("Double pinch: Mobvoi listener registration rejected for %s", sensor.name)
         }
     }
 
@@ -76,6 +98,7 @@ internal class MobvoiPinchInput private constructor(
             return sensors.firstOrNull { it.isWakeUpSensor == wakeUp } ?: sensors.firstOrNull()
         }
 
+        /** Null on a watch without the sensor. A sensor that refuses is only silent. */
         fun register(
             context: Context,
             eventFilter: MobvoiPinchEventFilter,
@@ -84,25 +107,8 @@ internal class MobvoiPinchInput private constructor(
         ): MobvoiPinchInput? {
             val manager = context.getSystemService(SensorManager::class.java) ?: return null
             val sensor = findSensor(manager, wakeUp) ?: return null
-            val input = MobvoiPinchInput(manager, sensor, eventFilter, onDoublePinch)
-            val registered = try {
-                input.registeredNanos = SystemClock.elapsedRealtimeNanos()
-                // Match the tested delivery rate; this does not change firmware sensitivity.
-                manager.registerListener(input.listener, sensor, SensorManager.SENSOR_DELAY_FASTEST,
-                        Handler(Looper.getMainLooper()))
-            } catch (e: RuntimeException) {
-                input.unregister()
-                Timber.w(e, "Double pinch: could not register Mobvoi listener")
-                return null
-            }
-            if (!registered) {
-                input.unregister()
-                Timber.w("Double pinch: Mobvoi listener registration rejected for %s", sensor.name)
-                return null
-            }
-            Timber.i("Double pinch: listening to Mobvoi sensor %s (type %d, wakeup %s)",
-                    sensor.name, sensor.type, sensor.isWakeUpSensor)
-            return input
+            return MobvoiPinchInput(manager, sensor, eventFilter, onDoublePinch)
+                    .also { SensorCalls.post(it::listen) }
         }
     }
 }

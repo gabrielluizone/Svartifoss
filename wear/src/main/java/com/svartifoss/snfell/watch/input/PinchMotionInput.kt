@@ -15,7 +15,7 @@ internal class PinchMotionInput private constructor(
         private val manager: SensorManager,
         private val onSample: (PinchMotionSample) -> Unit
 ) : SensorEventListener {
-    private var active = true
+    @Volatile private var active = true
     private var gyroTimestamp = 0L
     private var gx = 0.0
     private var gy = 0.0
@@ -43,6 +43,23 @@ internal class PinchMotionInput private constructor(
 
     fun unregister() {
         active = false
+        SensorCalls.post { manager.unregisterListener(this) }
+    }
+
+    /** On the thread of [SensorCalls]. */
+    private fun listen(gyro: Sensor, accel: Sensor) {
+        if (!active) return
+        val handler = Handler(Looper.getMainLooper())
+        try {
+            // Around 50 Hz on Pro 5; no high-rate permission and no background service.
+            if (manager.registerListener(this, gyro, 20_000, handler) &&
+                    manager.registerListener(this, accel, 20_000, handler)) return
+            Timber.w("Double pinch: the watch refused the motion sensors")
+        } catch (e: RuntimeException) {
+            Timber.w(e, "Double pinch: IMU registration failed")
+        }
+        // One without the other is no use to anybody.
+        active = false
         manager.unregisterListener(this)
     }
 
@@ -53,21 +70,13 @@ internal class PinchMotionInput private constructor(
                     manager.getDefaultSensor(Sensor.TYPE_GYROSCOPE) != null
         }
 
+        /** Null on a watch without the sensors. Sensors that refuse are only silent. */
         fun register(context: Context, onSample: (PinchMotionSample) -> Unit): PinchMotionInput? {
             val manager = context.getSystemService(SensorManager::class.java) ?: return null
             val accel = manager.getDefaultSensor(Sensor.TYPE_ACCELEROMETER) ?: return null
             val gyro = manager.getDefaultSensor(Sensor.TYPE_GYROSCOPE) ?: return null
-            val input = PinchMotionInput(manager, onSample)
-            val handler = Handler(Looper.getMainLooper())
-            try {
-                // Around 50 Hz on Pro 5; no high-rate permission and no background service.
-                if (manager.registerListener(input, gyro, 20_000, handler) &&
-                        manager.registerListener(input, accel, 20_000, handler)) return input
-            } catch (e: RuntimeException) {
-                Timber.w(e, "Double pinch: IMU registration failed")
-            }
-            input.unregister()
-            return null
+            return PinchMotionInput(manager, onSample)
+                    .also { SensorCalls.post { it.listen(gyro, accel) } }
         }
     }
 }

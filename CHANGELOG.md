@@ -163,6 +163,7 @@
 
 ### Fixed
 
+- **A rare freeze on the TicWatch is gone.** The watch app waited for the sensors when it started listening for the pinch, and once they kept it waiting until Wear OS offered to close it. It no longer waits.
 - **Vinyl, Halo and Eclipse show their titles whole.** With the mini buttons on, a second line of the title went behind the record, Halo's cover hid half of the artist, and the time ran across the progress ring. The text now keeps clear of the middle, the time sits on a dark pill where it has to lie over the cover, and the play mark stays visible on a pale one.
 - **Expressive and Material show the whole title on small watches.** With a title that scrolls, the feet of the letters were cut above the play button. The text now moves up a little under the clock, and Ribbon and Split make a short title smaller instead of writing “Harbo…”.
 - **No more cut times.** On small watches Frame cut the song's length in half beside a long artist name, Chat lost its second check mark at the edge, and Sonar dropped the last digit of the time with a large font.

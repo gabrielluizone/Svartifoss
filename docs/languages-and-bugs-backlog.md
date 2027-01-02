@@ -71,8 +71,6 @@ A watch exception forwarded to Crashlytics is filed under the version of the **p
 | --- | --- | --- | --- |
 | Medium | `ForegroundServiceDidNotStartInTimeException` for `MusicService` | 4.0 to 4.4 | Crash. The service read files and set up its listeners before showing its notification. From 5.0 the notification comes first. Watch whether the reports stop. |
 | Low | Watch: `Could not copy bitmap to parcel blob`, and `OutOfMemoryError` in `Bitmap.nativeCreate` | 4.4.2 | One event each. |
-| Low | ANR in `QueueArtworkResolver.remoteArtworkEnabled` | 4.4.3 | One event. It reads the default preferences on the main thread. |
-| Low | ANR in `MobvoiPinchInput.register` (TicWatch) | 4.3.1 | The sensor service blocked `registerListener` on the main thread. The call is still made there. |
 
 ### Fixed, waiting for users to update
 
@@ -82,6 +80,7 @@ A watch exception forwarded to Crashlytics is filed under the version of the **p
 | Restoring a backup failed with `IOException: Unsafe internal file path`, because the export carried Firebase's own files | The next release |
 | Watch self-update failed with `FileNotFoundException` on `cache/wear-update.apk`. Sending an update again abandons the one still waiting to be confirmed, and the answer to that deleted the file just received | The next release |
 | `ForegroundServiceStartNotAllowedException` in `NotificationService.onListenerConnected` | 4.4.3 |
+| ANR in `MobvoiPinchInput.register` (TicWatch, 4.3.1): the sensor service held `registerListener`, and the main thread with it | 5.0 (`SensorCalls`: the watch starts and stops its pinch, arm and wrist sensors on a thread of their own) |
 | `ApiException 17` and interrupted-transfer reports filling Crashlytics | 4.4.1 |
 
 ### No action planned
@@ -89,5 +88,6 @@ A watch exception forwarded to Crashlytics is filed under the version of the **p
 - `NoSuchFieldError` in `ControlsFragment` and `NoSuchMethodError: TextView.setLineHeight` (4.0 to 4.2): the signature of devices that report a newer Android version than they run.
 - `NullPointerException` in Play Billing's `ProxyBillingActivity`: inside the library. Check whether a newer Billing release fixes it.
 - Watch native crashes on Pixel Watch 4 with Android 17: two in `libminikin.so` (font preparation), one in the GPU driver (`libllvm-glnext.so`), and two `SIGSEGV` without a stack. Watch them; if the font crashes grow, look at the variable font path.
+- ANR in `QueueArtworkResolver.remoteArtworkEnabled` (4.4.3, one event). Nothing to move off the main thread: the app has the settings file in memory before any service starts (`SvartifossApp.onCreate` reads it, and did in 4.4.3), so the call is a lookup. The report names where the main thread was when it was sampled, not what held it.
 - ANRs with an unknown cause or a single occurrence (`nativePollOnce`, Firebase component discovery, class initialisation), and two binder ANRs in `MusicService` from 4.1.
 - Old reports from versions before 3.0, and handled non-fatals such as `BadParcelableException`.

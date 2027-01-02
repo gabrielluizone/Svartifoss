@@ -58,7 +58,8 @@ internal class WristState {
  * Whether the watch is on a wrist, for as long as `WatchMusicService` lives.
  *
  * The sensor reports changes only and needs no permission, and the system keeps it on for its own
- * lock screen, so listening too costs next to nothing. Everything runs on the main thread.
+ * lock screen, so listening too costs next to nothing. Everything but the two calls in
+ * [SensorCalls] runs on the main thread.
  */
 internal object Wrist {
     private var listening: Listening? = null
@@ -105,7 +106,7 @@ internal object Wrist {
             }
         }
 
-        fun start() {
+        fun start() = SensorCalls.post {
             try {
                 // The default one of this type is the variant that wakes the watch.
                 val sensor = sensors?.getDefaultSensor(Sensor.TYPE_LOW_LATENCY_OFFBODY_DETECT)
@@ -120,7 +121,7 @@ internal object Wrist {
         }
 
         fun stop() {
-            sensors?.unregisterListener(this)
+            SensorCalls.post { sensors?.unregisterListener(this) }
             handler.removeCallbacks(check)
         }
 
@@ -138,6 +139,8 @@ internal object Wrist {
         }
 
         override fun onSensorChanged(event: SensorEvent) {
+            // What was on its way when the listener was stopped.
+            if (listening !== this) return
             val onBody = event.values[0] >= 0.5f
             Timber.d("Wrist: the sensor says %s", if (onBody) "on" else "off")
             onReading(onBody)

@@ -35,7 +35,7 @@ class ActionIconStoreTest {
     @Test
     fun `every picture a state names is asked for, the like's among them`() {
         fun action(key: String) = MediaAction.newBuilder().setId(key).setIconKey(key)
-        val state = MusicState.newBuilder()
+        val state = MusicState.newBuilder().setPlaying(true)
                 .addMediaActions(action(key(1)))
                 .addMediaActions(action(key(2)).setIconPng(ByteString.copyFrom(byteArrayOf(1))))
                 .setLikeButton(action(key(3)))

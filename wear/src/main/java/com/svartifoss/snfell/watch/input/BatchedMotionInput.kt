@@ -21,7 +21,7 @@ internal class BatchedMotionInput private constructor(
         private val manager: SensorManager,
         private val onSample: (Long, Double, Double, Double) -> Unit
 ) : SensorEventListener, PinchRegistration {
-    private var active = true
+    @Volatile private var active = true
 
     override fun onSensorChanged(event: SensorEvent) {
         if (!active || event.values.size < 3) return
@@ -33,7 +33,19 @@ internal class BatchedMotionInput private constructor(
 
     override fun unregister() {
         active = false
-        manager.unregisterListener(this)
+        SensorCalls.post { manager.unregisterListener(this) }
+    }
+
+    /** On the thread of [SensorCalls]. */
+    private fun listen(sensor: Sensor, batchUs: Int) {
+        if (!active) return
+        val listening = try {
+            manager.registerListener(this, sensor, PERIOD_US, batchUs, Handler(Looper.getMainLooper()))
+        } catch (e: RuntimeException) {
+            Timber.w(e, "Double pinch: could not listen to %s", sensor.name)
+            return
+        }
+        if (!listening) Timber.w("Double pinch: the watch refused to listen to %s", sensor.name)
     }
 
     companion object {
@@ -55,11 +67,8 @@ internal class BatchedMotionInput private constructor(
             val waking = if (screenOff) manager.getDefaultSensor(type, true) else null
             val sensor = waking ?: manager.getDefaultSensor(type) ?: return null
             val batchUs = if (waking == null) 0 else (RestingPinchDetector.BATCH_MS * 1_000).toInt()
-            val input = BatchedMotionInput(manager, onSample)
-            if (manager.registerListener(input, sensor, PERIOD_US, batchUs,
-                            Handler(Looper.getMainLooper()))) return input
-            input.unregister()
-            return null
+            return BatchedMotionInput(manager, onSample)
+                    .also { SensorCalls.post { it.listen(sensor, batchUs) } }
         }
     }
 }
