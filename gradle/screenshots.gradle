@@ -32,6 +32,8 @@ android {
         }
         androidTest {
             java.srcDir 'src/screenshotAndroidTest/java'
+            assets.srcDir "${rootProject.projectDir}/mobile/src/main/res/raw"
+            assets.srcDir "src/screenshotAndroidTest/assets"
         }
     }
     defaultConfig {
