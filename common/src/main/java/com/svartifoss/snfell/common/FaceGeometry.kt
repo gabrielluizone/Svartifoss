@@ -381,6 +381,19 @@ object FaceGeometry {
         const val TRACK_TIME_TOP_PADDING_DP = 5f
         const val TRACK_TIME_SP = 11f
         const val TRACK_TIME_LINE_HEIGHT_SP = 12f
+
+        /**
+         * How many lines of a title have room between the clock and the lines under it, on a screen of
+         * [screenDp]. The scales are the sizes chosen for the three, and 0 for one that is not shown.
+         * Five of them have it at the designed sizes.
+         */
+        fun titleLines(screenDp: Float, clockShown: Boolean, title: Float, artist: Float, time: Float): Int {
+            fun line(scale: Float, above: Float, height: Float) = if (scale <= 0f) 0f else above + height * maxOf(1f, scale)
+            val room = screenDp * (1f - BOTTOM_PADDING_FRACTION - TitleBand.movedTop(clockShown)) -
+                    line(artist, ARTIST_TOP_PADDING_DP, ARTIST_LINE_HEIGHT_SP) -
+                    line(time, TRACK_TIME_TOP_PADDING_DP, TRACK_TIME_LINE_HEIGHT_SP)
+            return (room / (TITLE_LINE_HEIGHT_SP * title)).toInt().coerceAtLeast(1)
+        }
     }
 
     /**

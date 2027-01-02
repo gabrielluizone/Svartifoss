@@ -1,5 +1,8 @@
 package com.svartifoss.snfell.common
 
+import com.svartifoss.snfell.common.color.BackdropBand
+import com.svartifoss.snfell.common.color.Legibility
+
 /**
  * A filled box drawn behind the track title or artist line.
  *
@@ -72,7 +75,17 @@ data class TextBackdropSpec(
         get() = (style.baseAlpha * (opacityPercent.coerceIn(0, MAX_OPACITY_PERCENT) / 100f))
                 .coerceIn(0f, 1f)
 
+    /**
+     * What a line on this box is read on, or null where the cover still is that: behind none, and
+     * behind one that lets it through. A colour that is adapted to its ground is adapted to this.
+     */
+    fun ground(accent: Int?): BackdropBand? =
+            if (isNone || alpha < COVERING) null
+            else BackdropBand.uniform(Legibility.luminance(resolveColor(colorMode, customColor, accent)).toFloat())
+
     companion object {
+        private const val COVERING = .6f
+
         const val MIN_OPACITY_PERCENT = 0
         const val MAX_OPACITY_PERCENT = 100
         const val DEFAULT_OPACITY_PERCENT = 100

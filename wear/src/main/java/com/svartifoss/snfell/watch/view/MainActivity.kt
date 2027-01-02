@@ -2780,6 +2780,8 @@ class MainActivity : WearCompanionWatchActivity(),
                 picked = SurfaceColorTreatment.fromPreference(artistColorMode).isPicked,
                 adapts = artistAdaptiveContrast)
         if (!artistAdaptiveContrast) return base
+        artistBackdropSpec.ground(currentAccentColor.takeIf { it != 0 })
+                ?.let { return AdaptiveTextContrast.adapt(base, it, Legibility.TEXT) }
         // A face that paints its own ground under the line (Split's panel, the bubbles of Chat) is not
         // measured on the shared backdrop: the cover that band reads is hidden behind it there.
         if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES || screenFace == "chat") return base
@@ -2810,6 +2812,8 @@ class MainActivity : WearCompanionWatchActivity(),
                 picked = SurfaceColorTreatment.fromPreference(titleColorMode).isPicked,
                 adapts = titleAdaptiveContrast)
         if (!titleAdaptiveContrast) return lifted
+        titleBackdropSpec.ground(currentAccentColor.takeIf { it != 0 })
+                ?.let { return AdaptiveTextContrast.adapt(lifted, it, Legibility.GLYPH) }
         if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES || screenFace == "chat") return lifted
         return when (screenFace) {
             !in composeFaces -> CoverInk.letters(lifted, playerGround().band(classicArea(binding.textTitle))).ink

@@ -240,6 +240,10 @@ private fun BoxScope.ImmersiveComposition(
                             fontWeight = FontWeight.Bold,
                             fontFamily = state.titleFont,
                             textAlign = TextAlign.Center,
+                            maxLines = FaceGeometry.Immersive.titleLines(screen.value, state.showClock,
+                                    state.titleTypography.scale,
+                                    if (state.showArtist) state.artistTypography.scale else 0f,
+                                    if (state.showTrackTime) state.trackTimeTypography.scale else 0f),
                             modifier = Modifier
                                     .onSizeChanged { titleHeight = with(density) { it.height.toDp() } }
                                     .padding(horizontal = insets.extra(0))

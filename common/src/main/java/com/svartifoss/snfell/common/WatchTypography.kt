@@ -82,6 +82,10 @@ object WatchTypography {
     fun titleFontKey(titlePreference: String?, globalFontKey: String?): String? =
             fontOverrideKey(titlePreference, TITLE_FONT_FOLLOW, globalFontKey)
 
+    /** Whether [preference], the title's or the artist's, names a font of its own and does not follow. */
+    fun isOwnFont(preference: String?): Boolean =
+            fontOverrideKey(preference, TITLE_FONT_FOLLOW, null) != null
+
     /** [MiscPreferences.WEAR_ARTIST_FONT] value meaning "use the global track family". */
     const val ARTIST_FONT_FOLLOW: String = "follow"
 

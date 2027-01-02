@@ -21,6 +21,8 @@ import android.view.View
 import android.view.animation.AnimationUtils
 import androidx.appcompat.widget.AppCompatTextView
 import com.svartifoss.snfell.common.MarqueeMotion
+import com.svartifoss.snfell.common.WatchTextSize
+import com.svartifoss.snfell.common.scene.TextFit
 import com.svartifoss.snfell.watch.util.WatchMotion
 import kotlin.math.ceil
 
@@ -267,14 +269,15 @@ class OutlineTextView : AppCompatTextView {
 
     /** Fixed size, wraps up to [wrapMaxLines] and ellipsizes beyond that - never shrinks or
      *  scrolls. This is just the view's plain XML-declared behavior (maxLines + ellipsize), so
-     *  all this does is make sure a previous mode's marquee/shrink state doesn't linger.
+     *  all this does is make sure a previous mode's marquee/shrink state doesn't linger. Only a word
+     *  that is wider than its line makes it smaller, since it would be broken in two.
      *
      *  A fixed band is the exception: its largest size is the one a single short word may grow to,
      *  so there the text gives way until its lines are inside, and is only cut at the smallest. */
     private fun applyWrapMode(words: List<String>, availableWidth: Float) {
         disableMarquee()
         val measurePaint = Paint(paint)
-        measurePaint.textSize = smartMaxSizePx
+        measurePaint.textSize = if (wrapMaxLines == 1) smartMaxSizePx else sizeForWords(smartMaxSizePx, availableWidth)
         if (fitsWithinViewHeight) {
             val stepPx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 1f, resources.displayMetrics)
             while (measurePaint.textSize > smartMinSizePx &&
@@ -287,6 +290,18 @@ class OutlineTextView : AppCompatTextView {
         // that pushes the artist or the time out of the screen is worse than an ellipsis.
         val fitting = linesWithinBudget(measurePaint)
         maxLines = if (fitting == null) wrapMaxLines else minOf(wrapMaxLines, fitting)
+    }
+
+    /** [largestPx], or less where a word of the text would be wider than its line, down to the smallest
+     *  text there is. */
+    private fun sizeForWords(largestPx: Float, availableWidth: Float): Float {
+        val stepPx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 1f, resources.displayMetrics)
+        val measurePaint = Paint(paint)
+        return TextFit.sizeForWords(text.toString(), largestPx, minOf(largestPx, WatchTextSize.MIN_TITLE_SP * stepPx),
+                availableWidth, stepPx) { word, size ->
+            measurePaint.textSize = size
+            measurePaint.measureText(word)
+        }
     }
 
     /** The height a fixed band has for its lines, or null where the view is as high as its text. */
@@ -361,6 +376,7 @@ class OutlineTextView : AppCompatTextView {
 
         if (fits || !fallbackToMarquee) {
             disableMarquee()
+            if (!fits) sizePx = sizeForWords(smartMinSizePx, availableWidth)
             setTextSize(TypedValue.COMPLEX_UNIT_PX, sizePx)
             // Shrink stops at its floor even when that still does not fit, so the line count is
             // capped to the room as well - an ellipsis rather than a line pushed out of sight.
