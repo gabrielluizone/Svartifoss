@@ -4,6 +4,7 @@
 
 ### Added
 
+- Settings → Behavior has **Material 3 Expressive lists** for the watch, off by default. It brings the newest look of Wear OS to the queue, the menu and the other lists: a scroll bar in three pieces, the clock on a pill, a **Load more** button that grows from the bottom of the screen and an arrow back to the top. Each part can be turned off.
 - **The crown moves the volume in steps you can hear.** One step of the crown is one level of the phone, or of the headphones or speaker it plays on. It used to be 1%, which often changed nothing. The bar and the number follow the crown at once. To go back to percentages, turn off Use device volume steps under Settings → Behavior.
 - **The colors change together with the cover.** A new song faded its cover in but switched the colors at once. Now both fade. Album color transition, under Settings → General, turns it off.
 - **Leave the player only from the left edge.** A new option under Settings → Behavior, off by default. A swipe to the right then closes the app only when it starts at the edge of the screen.
