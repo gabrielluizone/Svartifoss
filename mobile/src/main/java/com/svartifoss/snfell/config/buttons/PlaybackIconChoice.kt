@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.config.buttons
 
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.actions.StandardActions
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 
@@ -7,7 +8,9 @@ import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 internal data class PlaybackIconChoice(
         val own: String?,
         val presses: List<PlayerControls.Press>,
-        val customUri: String?
+        val customUri: String?,
+        /** The colour of the icon, whichever one that is. */
+        val ink: IconInk? = null
 ) {
     /** A zone's icon describes its single press. Track gestures on a double tap or hold
      *  do not turn an unrelated single press into a playback button. */
@@ -29,13 +32,19 @@ internal data class PlaybackIconChoice(
     /** Picking the theme again clears this position's image. An empty position needs its
      *  implicit default made explicit only when there is an icon to store on the action. */
     fun manual(uri: String?): PlaybackIconChoice {
-        val manual = useAndroid(false)
-        val tap = manual.presses[GESTURE_SINGLE_TAP]
-        if (uri == null || tap.actionKey != null || own == null) return manual.copy(customUri = uri)
-        return manual.copy(customUri = uri, presses = manual.presses.mapIndexed { index, press ->
-            if (index == GESTURE_SINGLE_TAP) press.copy(actionKey = own) else press
-        })
+        val manual = useAndroid(false).copy(customUri = uri)
+        return if (uri == null) manual else manual.explicit()
     }
+
+    /** The colour belongs to the button and not to one of its icons, so it stays with every source. */
+    fun withInk(ink: IconInk?): PlaybackIconChoice =
+            copy(ink = ink).let { if (ink == null) it else it.explicit() }
+
+    private fun explicit(): PlaybackIconChoice =
+            if (tap.actionKey != null || own == null) this
+            else copy(presses = presses.mapIndexed { index, press ->
+                if (index == GESTURE_SINGLE_TAP) press.copy(actionKey = own) else press
+            })
 
     enum class Selection { UNAVAILABLE, NONE, SOME, ALL }
 

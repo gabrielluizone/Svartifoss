@@ -66,7 +66,7 @@ internal class IconPickerWindow(
     private var adapts = now.ink?.adapts ?: true
 
     /** Whether the icon is a template. A full-colour picture keeps its own colours. */
-    private val takesColor get() = now.colors && (picked?.tintable ?: now.tintable)
+    private val takesColor get() = picked?.tintable ?: now.tintable
     private val ink get() = color?.takeIf { takesColor }?.let { IconInk(it, adapts) }
 
     fun show(builtIn: List<Pair<Int, List<BuiltInIconPicker.IconEntry>>>) {
@@ -188,7 +188,6 @@ internal class IconPickerWindow(
             }
         }
         val swatches = root.findViewById<LinearLayout>(R.id.icon_colors)
-        root.findViewById<View>(R.id.icon_colors_scroll).isVisible = now.colors
         for (index in 0 until swatches.childCount) {
             val swatch = swatches.getChildAt(index)
             swatch.isEnabled = takesColor
@@ -204,11 +203,7 @@ internal class IconPickerWindow(
         }
         root.findViewById<View>(R.id.icon_adapt_row).apply {
             // Its room is kept, or the grid would jump with every other colour.
-            visibility = when {
-                !now.colors -> View.GONE
-                ink == null -> View.INVISIBLE
-                else -> View.VISIBLE
-            }
+            visibility = if (ink == null) View.INVISIBLE else View.VISIBLE
         }
     }
 
@@ -218,8 +213,12 @@ internal class IconPickerWindow(
             color = null
             drawChoice()
         })
-        PRESETS.forEach { preset ->
-            row.addView(swatch("#%06X".format(0xFFFFFF and preset), 0, preset) {
+        // The names of the clock's colours are those of the list it is picked from.
+        val clock = activity.resources.getStringArray(R.array.wear_clock_color_values)
+                .zip(activity.resources.getStringArray(R.array.wear_clock_color_entries)).toMap()
+        val names = OWN.values.map { activity.getString(it) } + FixedInk.NAMES.map { clock.getValue(it) }
+        PRESETS.forEachIndexed { index, preset ->
+            row.addView(swatch(names[index], 0, preset) {
                 color = preset
                 drawChoice()
             })
@@ -346,9 +345,15 @@ internal class IconPickerWindow(
         /** The narrowest a cell gets: 56dp across and high leaves a finger its 48. */
         const val CELL_DP = 72
 
-        val PRESETS: List<Int> = listOf(
-                0xFFFFFFFF.toInt(), 0xFFE5484D.toInt(), 0xFFF76B15.toInt(), 0xFF30A46C.toInt(),
-                0xFF0091FF.toInt(), 0xFF8E4EC6.toInt()) +
-                FixedInk.NAMES.mapNotNull(FixedInk::of)
+        /** What the clock's own colours lack, and their names. */
+        val OWN: Map<Int, Int> = linkedMapOf(
+                0xFFFFFFFF.toInt() to R.string.transport_white,
+                0xFFE5484D.toInt() to R.string.icon_color_red,
+                0xFFF76B15.toInt() to R.string.icon_color_orange,
+                0xFF30A46C.toInt() to R.string.icon_color_green,
+                0xFF0091FF.toInt() to R.string.icon_color_blue,
+                0xFF8E4EC6.toInt() to R.string.icon_color_purple)
+
+        val PRESETS: List<Int> = OWN.keys.toList() + FixedInk.NAMES.map { requireNotNull(FixedInk.of(it)) }
     }
 }

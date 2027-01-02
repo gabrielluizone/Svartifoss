@@ -16,6 +16,7 @@ import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.actions.playback.PlayPauseToggleAction
 import com.svartifoss.snfell.actions.playback.SkipToNextAction
 import com.svartifoss.snfell.actions.playback.SkipToPrevAction
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.CenterButton
 import com.svartifoss.snfell.common.ScreenQuadrant
@@ -57,7 +58,7 @@ class PlaybackIconsDialog : DialogFragment() {
         }
         val initial = PlaybackIconChoice(PlayerControls.ownAction(button), actions.map {
             PlayerControls.Press(it?.let(::actionKeyOf), it?.followsPlayer ?: true, it?.usePlayerIcon == true)
-        }, actions[GESTURE_SINGLE_TAP]?.customIconUri?.toString())
+        }, actions[GESTURE_SINGLE_TAP]?.customIconUri?.toString(), actions[GESTURE_SINGLE_TAP]?.iconInk)
         var choice = initial
         val row by lazy { ItemPlaybackIconBinding.inflate(layoutInflater, binding.positions, true) }
 
@@ -73,6 +74,7 @@ class PlaybackIconsDialog : DialogFragment() {
 
         fun render() {
             tap.customIconUri = choice.customUri?.let(Uri::parse)
+            tap.iconInk = choice.ink
             glyphs.show(row.icon, code.takeUnless { button.physicalButton }, tap,
                     page.configuresPlaybackActions(), page.playerIcons.value, page.customIconStorage,
                     ContextCompat.getColor(requireContext(), R.color.svtfs_on_surface), choice.android)
@@ -89,11 +91,14 @@ class PlaybackIconsDialog : DialogFragment() {
 
         fun save() {
             choice.presses.forEachIndexed { gesture, press ->
-                val customChanged = gesture == GESTURE_SINGLE_TAP && choice.customUri != initial.customUri
-                if (press == initial.presses[gesture] && !customChanged) return@forEachIndexed
+                val tap = gesture == GESTURE_SINGLE_TAP
+                val customChanged = tap && choice.customUri != initial.customUri
+                val inkChanged = tap && choice.ink != initial.ink
+                if (press == initial.presses[gesture] && !customChanged && !inkChanged) return@forEachIndexed
                 val updated = action(gesture)
                 updated.usePlayerIcon = press.usePlayerIcon
                 if (customChanged) updated.customIconUri = choice.customUri?.let(Uri::parse)
+                if (tap) updated.iconInk = choice.ink
                 config.saveButtonAction(button.copy(gesture = gesture), updated)
             }
         }
@@ -183,9 +188,19 @@ class PlaybackIconsDialog : DialogFragment() {
     }
 
     private fun pickCustom(position: Position) {
+        val shown = position.row.icon
+        val choice = position.choice
         BuiltInIconPicker.show(requireActivity(), accent,
-                BuiltInIconPicker.Now(null, tintable = true, colors = false),
-                onChosen = { icon, _ -> icon?.let { (uri, bitmap) -> picked(position, uri, bitmap) } },
+                BuiltInIconPicker.Now(shown.drawable, tintable = shown.imageTintList != null, ink = choice.ink,
+                        restore = if (choice.customUri == null && choice.ink == null) null else ({
+                            position.choice = position.choice.manual(null).withInk(null)
+                            render()
+                        })),
+                onChosen = { icon, ink ->
+                    icon?.let { (uri, bitmap) -> picked(position, uri, bitmap) }
+                    position.choice = position.choice.withInk(ink)
+                    render()
+                },
                 onGalleryRequested = {
                     galleryKey = position.key
                     gallery.open()
@@ -210,6 +225,10 @@ class PlaybackIconsDialog : DialogFragment() {
         positions.filter { it.initial != it.choice }.forEach {
             outState.putBoolean("android." + it.key, it.choice.android)
             outState.putString("custom." + it.key, it.choice.customUri)
+            it.choice.ink?.let { ink ->
+                outState.putInt("ink." + it.key, ink.color)
+                outState.putBoolean("adapts." + it.key, ink.adapts)
+            }
         }
     }
 
@@ -219,7 +238,9 @@ class PlaybackIconsDialog : DialogFragment() {
             glyphs.values.keys.forEach { key -> state.getString(key)?.let { glyphs.values[key] = it } }
         }
         positions.filter { state.containsKey("android." + it.key) }.forEach {
-            it.choice = it.initial.manual(state.getString("custom." + it.key))
+            val ink = if (!state.containsKey("ink." + it.key)) null else
+                IconInk(state.getInt("ink." + it.key), state.getBoolean("adapts." + it.key))
+            it.choice = it.initial.manual(state.getString("custom." + it.key)).withInk(ink)
                     .useAndroid(state.getBoolean("android." + it.key))
         }
     }

@@ -340,6 +340,12 @@
     <string name="icon_section_more">More icons</string>
     <string name="icon_section_app_icons">App icons</string>
     <string name="icon_color_theme">Theme color</string>
+    <!-- What a screen reader calls the colors an icon can have. -->
+    <string name="icon_color_red">Red</string>
+    <string name="icon_color_orange">Orange</string>
+    <string name="icon_color_green">Green</string>
+    <string name="icon_color_blue">Blue</string>
+    <string name="icon_color_purple">Purple</string>
     <string name="icon_color_adapt">Adapt to the background</string>
     <string name="icon_color_adapt_summary">Lighter on dark surfaces, darker on light ones.</string>
     <string name="icon_selection_no_icon_pack">This feature allows you to pick custom icon for your action from

@@ -331,9 +331,7 @@ object BuiltInIconPicker {
             val tintable: Boolean,
             val ink: IconInk? = null,
             /** Puts back the icon it came with. Null where that is the one it has. */
-            val restore: (() -> Unit)? = null,
-            /** Whether the caller can keep a colour. */
-            val colors: Boolean = true
+            val restore: (() -> Unit)? = null
     )
 
     /** [onChosen] gets a null icon when only the colour changed. */

@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.config.buttons
 
+import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.actions.StandardActions.ACTION_PLAY
 import com.svartifoss.snfell.common.actions.StandardActions.ACTION_PAUSE
 import com.svartifoss.snfell.common.actions.StandardActions.ACTION_PLAY_PAUSE
@@ -87,5 +88,18 @@ class PlaybackIconChoiceTest {
         assertEquals(center, center.useAndroid(false))
         assertEquals(Press(ACTION_PLAY_PAUSE), center.manual("play").presses.first())
         assertEquals(center.presses[1], center.manual("play").presses[1])
+    }
+
+    @Test
+    fun aColorStaysWithTheButtonWhateverItsIconComesFrom() {
+        val red = IconInk(0xFFE5484D.toInt())
+        val colored = left.withInk(red)
+        assertEquals(red, colored.useAndroid(true).ink)
+        assertEquals(red, colored.manual(null).ink)
+        assertEquals(red, colored.manual("other").ink)
+        assertEquals(left, colored.withInk(null))
+        assertEquals("an empty button has to say what it is to keep a color",
+                ACTION_PLAY_PAUSE, center.withInk(red).presses.first().actionKey)
+        assertEquals(center, center.withInk(null))
     }
 }
