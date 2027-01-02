@@ -168,6 +168,9 @@ jobs:
           openssl enc -aes-256-cbc -pbkdf2 -iter 200000 -salt -pass file:secret.txt -in "$apk" -out out/svartifoss-teste.apk.enc
           openssl pkeyutl -encrypt -pubin -inkey public.pem -pkeyopt rsa_padding_mode:oaep -in secret.txt -out out/key.enc
           sha256sum "$apk" | cut -d' ' -f1 > out/svartifoss-teste.apk.sha256
+          # GitHub refuses a file over 100 MB, so the encrypted file goes in parts (cat them back).
+          split -b 90m -d out/svartifoss-teste.apk.enc out/svartifoss-teste.apk.enc.part
+          rm out/svartifoss-teste.apk.enc
           rm -f secret.txt "$apk"
 
       - name: Add the encrypted file to the screenshots branch
