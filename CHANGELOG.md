@@ -103,6 +103,11 @@
 
 ### Changed
 
+- **Every layout can be changed down to its last piece.** Each of the 75 layouts was asked for every setting, one by one, and in 313 places a setting did nothing: a background that stayed, a font that was ignored, a progress line that could not be hidden. They work now, on the watch and in the preview, and no layout looks different until you change something. What a layout truly cannot do is no longer offered there.
+- **Any font, color and effect on the drawn layouts.** Weight, width, slant, size, spacing, letter case, opacity, shadow, outline, box and color reach every title, artist, clock and time, also where the letters are the picture, as in Cutout, Encore, Countdown, 8-bit and Side A.
+- **Your background shows on every layout.** Picking a cover style or a background layer on a layout with a ground of its own now takes that ground out of the way, and a color picked for a shading is drawn as you picked it, so a background can be white, cream or any plain color. Themes saved with such a color keep the dark tone they had.
+- **The song's progress can go, or take your color, on every layout.** That includes the drawn ones and the button of Expressive, the play button of Material and the voice message of Chat.
+- **Hourglass and Lava lamp can name the song on the always-on screen**, off by default, and the position line of Metadata takes the size, spacing and opacity of the track time.
 - **The photos of Instant change hands with the song.** The photo on top slides away with the name on it, and the next one, which was lying under it, is now on top. Going back brings the photo back, already developed. No two songs in a row lie at the same angle, on the watch and in the phone's preview. With the cover animation off, one photo simply takes the place of the other.
 - **What is written on something tilted is tilted with it.** In Instant the song's name stood level on a crooked photo. It now lies and sways as the photo does. So do the name on Lamplight's note, the clock on its sleeve on the always-on screen and the message on an empty Ticket.
 - **A button that is on turns dark.** In Expressive and the other light panel looks, Like, Shuffle and Repeat stayed light when they were on, beside light ones that were off.
@@ -181,6 +186,10 @@
 
 ### Fixed
 
+- **Large and wide letters stay in their room.** With a large size or a wide font, titles ran into the buttons or past the glass on Classic, Matejdro, Verse, Note and Immersive, the time left its plate on some drawn layouts, and a long word could be broken in two. The text now gets smaller first.
+- **The weight of a font is the same on the watch as in the preview.** A heavy or a light title was drawn in the font's usual weight on most layouts of the watch.
+- **A dark text color is drawn as picked** when it is not adapted to the cover. It was always made lighter.
+- **Countdown's digits can be told from the cover.** They are made of the cover, and over the same cover they were hard to see. They now stand on a soft dark edge.
 - **Controls is light in the light theme.** The watch where you tap a zone to set it up stayed dark, with white icons. Its glass, edge, lines and icons now follow the theme, and your wallpaper's colors when those are on, and so does the small watch in the window of each control.
 - **Chat keeps its buttons whole.** On a small watch the conversation had no room left for the circles under it and pressed them flat, and with three mini buttons the outer two ran past the edge of a round screen. The circles now keep their size and stay on the glass, the messages make the room, and with three of them the time goes between the outer two. The always-on screen and the phone's preview have them in the same place.
 - **The progress and volume screens are easier to hit.** A tap just beside the speed on the progress screen paused the music, and the five and thirty second skips and the volume buttons beside an upright bar answered to a small area. All of them now take a tap 48 dp wide, as Google asks of a watch, or as much as a small watch has room for. Nothing looks different.

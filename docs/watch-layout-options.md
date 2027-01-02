@@ -1,5 +1,11 @@
 # Player layout option audit
 
+> This is a picture of 28 December 2026. Since 2 January 2027 a test changes every setting of every
+> layout on each push and fails when one is stuck (`LayoutPiecesTest`, see
+> [screenshots.md](screenshots.md#every-setting-on-every-layout)), and most of the dashes and fixed
+> pieces below are gone. What a layout still cannot do, and why, is listed in
+> `common/src/testShared/java/com/svartifoss/snfell/common/pieces/LayoutLimits.kt`.
+
 On 28 December 2026 the Pixel 3 rendered 1,215 layout and option pairs, including controls
 that the editor suppresses on some layouts. The TicWatch Pro 5 captured a baseline for each
 of the same 45 layouts and 319 changes. A dagger marks an archived preset.
