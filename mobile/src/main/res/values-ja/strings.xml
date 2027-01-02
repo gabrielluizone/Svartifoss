@@ -94,7 +94,6 @@
     <string name="tutorial_quick_panel_title">クイックアクションパネル</string>
     <string name="tutorial_quick_panel_desc">再生中画面の中央をダブルタップすると、4つのスロット（丸ボタン3つと、その下の横長の行）を持つパネルが開きます。未設定のスロットは、再生アプリが通知に表示するボタンをそのまま反映するため、本来の「いいね」、シャッフル、リピート操作を利用できます。スマートフォンの「アクション」で任意のアクションを割り当てるか、「なし」にして非表示にできます。</string>
     <string name="tutorial_gestures_title">シングル、ダブル &amp; 長押し</string>
-    <string name="tutorial_gestures_desc">4つの端のゾーンでは、それぞれシングル、ダブル、長押しに別々のアクションを設定できます。中央のシングルタップも設定可能です。ダブルタップは常にクイックアクションを開き、長押しは「設定 → 動作」の内容に応じてフェイス選択、キュー、または何もしない動作になります。</string>
 
     <string name="tutorial_buttons_title">物理ボタン</string>
     <string name="tutorial_buttons_desc">ウォッチにサイドボタンがある場合、シングル、ダブル、長押しのアクションも割り当てられます。画面がオフでも機能します。</string>
@@ -440,20 +439,6 @@
     <string name="quick_panel_default_repeat">リピート</string>
     <string name="quick_panel_default_up_next">次の曲</string>
     <string name="setting_wear_center_long_press">中央を長押し</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>ウォッチフェイスを変更</item>
-        <item>キューを開く</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>なし</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">基本レイアウト</string>
     <string name="setting_wear_screen_face_description">このテーマで使う構造を選びます。保存したテーマでは、このレイアウトに独自のフォント、色、ぼかし、シェーディング、AOD、パネルを組み合わせられます。</string>
     <string name="setting_wear_show_track_title">曲名を表示</string>

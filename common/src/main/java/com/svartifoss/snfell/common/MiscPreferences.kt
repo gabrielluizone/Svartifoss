@@ -556,8 +556,8 @@ object MiscPreferences {
     val WEAR_CENTER_LONG_PRESS_QUEUE: PreferenceDefinition<Boolean> =
             SimplePreferenceDefinition("wear_center_long_press_queue", false)
 
-    /** What a long press on the centre of the now-playing screen does - see
-     *  [CenterLongPressAction]. Empty default so the legacy boolean above can still be honoured. */
+    /** What a long press on the centre of the now-playing screen does while [CenterButton.hold] has
+     *  no action - see [CenterLongPressAction]. */
     val WEAR_CENTER_LONG_PRESS: PreferenceDefinition<String> =
             SimplePreferenceDefinition("wear_center_long_press", "")
 

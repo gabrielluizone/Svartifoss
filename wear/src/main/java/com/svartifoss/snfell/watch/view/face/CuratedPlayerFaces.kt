@@ -323,7 +323,7 @@ private fun BoxScope.PosterComposition(
     }
     if (posterProgressShown) {
         LinearProgress(progress, Modifier.offset(y = screen * FaceGeometry.Poster.LINE_OFFSET)
-                .width(screen * FaceGeometry.Poster.LINE_WIDTH), Color(state.progressColor))
+                .width(screen * FaceGeometry.Poster.LINE_WIDTH), state)
     }
     // With no progress line above it the time sits on the floor of the screen instead of
     // floating in the empty band the line used to occupy.
@@ -354,7 +354,7 @@ private fun BoxScope.StudioComposition(
                 drawArc(line.toCome(.24f), -90f, 360f, false,
                         topLeft = Offset(stroke, stroke), size = Size(size.width - stroke * 2, size.height - stroke * 2),
                         style = Stroke(stroke, cap = StrokeCap.Round))
-                drawArc(line.played(state.progressColor), -90f, progress() * 360f, false,
+                drawArc(line.played(state), -90f, progress() * 360f, false,
                         topLeft = Offset(stroke, stroke), size = Size(size.width - stroke * 2, size.height - stroke * 2),
                         style = Stroke(stroke, cap = StrokeCap.Round))
             }
@@ -727,14 +727,14 @@ private fun BoxScope.TrackFooter(
 
 @Composable
 private fun BoxScope.LinearProgress(
-        progress: () -> Float, modifier: Modifier, activeColor: Color
+        progress: () -> Float, modifier: Modifier, state: NowPlayingFaceState
 ) {
     val line = rememberCoverLine()
     Canvas(Modifier.align(Alignment.Center).then(modifier).height(4.dp).then(line.modifier)) {
         drawRoundRect(line.toCome(.17f), cornerRadius = CornerRadius(size.height / 2f))
         val fraction = progress()
         if (fraction > 0f) {
-            drawRoundRect(color = line.ink(activeColor, CoverInk.Size.LARGE),
+            drawRoundRect(color = line.played(state),
                     size = Size(size.width * fraction, size.height), cornerRadius = CornerRadius(size.height / 2f))
         }
     }
@@ -1166,8 +1166,13 @@ private fun BoxScope.MaterialComposition(
                         size = arcSize,
                         style = Stroke(width = stroke)
                 )
+<<<<<<< HEAD
                 if (state.showInternalProgress) drawArc(
                         color = Color(if (sheet == null) ground.ring(state.progressColor) else colors.ring),
+=======
+                drawArc(
+                        color = if (sheet == null) state.ringColor() else Color(colors.ring),
+>>>>>>> origin/master
                         startAngle = -90f,
                         sweepAngle = progress() * 360f,
                         useCenter = false,

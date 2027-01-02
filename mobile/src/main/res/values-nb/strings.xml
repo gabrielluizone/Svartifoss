@@ -101,7 +101,6 @@ som vann over stein.
     <string name="tutorial_quick_panel_title">Hurtighandlingspanel</string>
     <string name="tutorial_quick_panel_desc">Dobbelttrykk midt på Spilles nå-skjermen for å åpne et panel med fire plasser — tre runde knapper og én bred rad under dem. Hvis du lar plassene være urørt, speiler de knappene som den avspillende appen viser i sitt eget varsel, slik at du får dens faktiske kontroller for lik, tilfeldig rekkefølge og gjenta. Tilordne en hvilken som helst handling til en plass, eller sett den til \"Ingen\" for å skjule den, under Handlinger på telefonen.</string>
     <string name="tutorial_gestures_title">Enkelt-, dobbelt- &amp; langt trykk</string>
-    <string name="tutorial_gestures_desc">De fire kantsonene støtter separate handlinger for enkelttrykk, dobbelttrykk og langt trykk. Enkelttrykk i midten kan også konfigureres; dobbelttrykk der åpner alltid Hurtighandlinger, mens langt trykk åpner urskivevelgeren, køen eller ingenting i henhold til Innstillinger → Atferd.</string>
 
     <string name="tutorial_buttons_title">Fysiske knapper</string>
     <string name="tutorial_buttons_desc">Hvis klokken har sideknapper, kan du tilordne handlinger for enkelttrykk, dobbelttrykk og langt trykk til dem også. De fortsetter å virke selv når skjermen er av.</string>
@@ -462,20 +461,6 @@ Hvis du opplever dette, kan du aktivere dette alternativet for å deaktivere dob
     <string name="quick_panel_default_repeat">Gjenta</string>
     <string name="quick_panel_default_up_next">Neste</string>
     <string name="setting_wear_center_long_press">Langt trykk i midten</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Bytt urskive</item>
-        <item>Åpne køen</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Ingenting</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Grunnoppsett</string>
     <string name="setting_wear_screen_face_description">Velg strukturen dette temaet bruker. Lagrede temaer kan kombinere dette oppsettet med egne skrifttyper, farger, uskarphet, skyggelegging, AOD og paneler.</string>
     <string name="setting_wear_show_track_title">Vis sangtittel</string>

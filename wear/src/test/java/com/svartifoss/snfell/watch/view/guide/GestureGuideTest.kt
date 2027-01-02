@@ -46,6 +46,22 @@ class GestureGuideTest {
     }
 
     @Test
+    fun `holding the center is named by its own action, and by the setting only without one`() {
+        fun GestureGuide.holds(unassigned: CenterLongPressAction) =
+                help(unassigned, GestureGuide.Hardware()).single { it.title == "${R.string.guide_center}" }
+                        .lines.filter { it.press == GESTURE_LONG_TAP }.map { it.action }
+        val hold = CenterButton.hold()
+        assertEquals(listOf("${R.string.quick_tool_queue}"), guide().holds(CenterLongPressAction.QUEUE))
+        assertEquals(listOf("${R.string.quick_tool_lyrics}"),
+                guide(hold to GestureGuide.Assignment(StandardActions.ACTION_OPEN_LYRICS, null))
+                        .holds(CenterLongPressAction.QUEUE))
+        assertEquals(listOf("Radio"), guide(hold to GestureGuide.Assignment("com.example.Radio", "Radio"))
+                .holds(CenterLongPressAction.NONE))
+        assertEquals(emptyList<String>(), guide(hold to GestureGuide.Assignment("app.NullAction", "None"))
+                .holds(CenterLongPressAction.FACES))
+    }
+
+    @Test
     fun `a control is named by what it runs`() {
         val page = guide(
                 edge(ScreenQuadrant.LEFT) to GestureGuide.Assignment("com.example.Radio", "Radio"),

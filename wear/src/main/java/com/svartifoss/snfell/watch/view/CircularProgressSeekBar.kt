@@ -761,6 +761,16 @@ class CircularProgressSeekBar : View {
             if (meterGround.lieOn(value)) invalidate()
         }
 
+    /** Whether [progressColor] is one the user picked, which stays as it is on the player's ground. */
+    var keepsColor: Boolean
+        get() = meterGround.keepsColor
+        set(value) {
+            if (meterGround.keepsColor != value) {
+                meterGround.keepsColor = value
+                invalidate()
+            }
+        }
+
     private fun tracks(): List<MeterTrack> = listOf(MeterTrack.Arc(
             circleBounds.centerX(), circleBounds.centerY(), circleBounds.width() / 2f,
             ringLayout.startAngle, ringLayout.sweepAngle))

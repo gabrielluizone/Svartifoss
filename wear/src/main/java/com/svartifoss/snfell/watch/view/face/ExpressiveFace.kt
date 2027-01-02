@@ -296,7 +296,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                     cookieSize = metrics.cookie,
                     ringStroke = metrics.ringStroke,
                     colors = colors,
-                    ringColor = Color(if (sheet == null) ground.ring(state.progressColor) else colors.ring),
+                    ringColor = if (sheet == null) state.ringColor() else Color(colors.ring),
                     ringRest = Color(if (sheet == null) ground.ringRest(.30f) else colors.ringRest),
                     iconAlpha = expressiveIconAlpha,
                     iconScale = themeTokens.iconScale,

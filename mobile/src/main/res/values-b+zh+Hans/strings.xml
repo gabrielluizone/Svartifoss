@@ -89,7 +89,6 @@
     <string name="tutorial_taps_desc">手表屏幕被分为四个区域——上、下、左、右。点按某个区域会执行你为其分配的操作。默认情况下，左侧区域用于播放或暂停，右侧跳到下一曲，上下则调节音量。</string>
 
     <string name="tutorial_gestures_title">单击、双击和长按</string>
-    <string name="tutorial_gestures_desc">四个边缘区域均支持单击、双击和长按操作。中心单击也可配置；双击始终打开快捷操作，长按则根据“设置 → 行为”中的选择打开表盘选择器、队列或不执行操作。</string>
 
     <string name="tutorial_buttons_title">物理按键</string>
     <string name="tutorial_buttons_desc">如果你的手表有侧边按键，你也可以为它们分配单击、双击和长按操作。即使屏幕熄灭，它们也能继续工作。</string>
@@ -1609,20 +1608,6 @@
     <string name="wear_rotary_action_volume">更改音量</string>
     <string name="wear_title_color_face_default">表盘默认（按设计）</string>
 
-    <string-array name="wear_center_long_press_entries">
-        <item>更换表盘</item>
-        <item>打开队列</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>无</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string-array name="wear_color_modifier_entries">
         <item>无</item>
         <item>鲜艳</item>

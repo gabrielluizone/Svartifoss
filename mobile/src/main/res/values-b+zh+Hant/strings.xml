@@ -94,7 +94,6 @@
     <string name="tutorial_quick_panel_title">快速動作面板</string>
     <string name="tutorial_quick_panel_desc">在「正在播放」畫面中央點兩下，可開啟包含四個欄位的面板——三個圓形按鈕與下方一個寬列。若保持預設，這些欄位會鏡像播放應用程式通知中的按鈕，因此可使用它真正的按讚、隨機播放與重複播放控制。你可在手機的「動作」中為任何欄位指派動作，或設為「無」以隱藏。</string>
     <string name="tutorial_gestures_title">單按、雙按與長按</string>
-    <string name="tutorial_gestures_desc">四個邊緣區域各自支援獨立的單按、雙按與長按動作。中央單按也可設定；雙按一律開啟「快速動作」，長按則依「設定 → 行為」開啟錶面選擇器、佇列或不執行任何操作。</string>
 
     <string name="tutorial_buttons_title">實體按鈕</string>
     <string name="tutorial_buttons_desc">如果手錶有側邊按鈕，也能為單按、雙按與長按指派動作。即使螢幕關閉，這些動作仍可使用。</string>
@@ -440,20 +439,6 @@
     <string name="quick_panel_default_repeat">重複播放</string>
     <string name="quick_panel_default_up_next">接下來播放</string>
     <string name="setting_wear_center_long_press">長按中央</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>變更錶面</item>
-        <item>開啟佇列</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>無</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">基礎版面配置</string>
     <string name="setting_wear_screen_face_description">選擇此主題使用的結構。已儲存的主題可將此版面配置與自己的字型、色彩、模糊、陰影、AOD 和面板組合。</string>
     <string name="setting_wear_show_track_title">顯示歌曲名稱</string>

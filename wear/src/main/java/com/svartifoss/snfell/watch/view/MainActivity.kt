@@ -699,8 +699,8 @@ class MainActivity : WearCompanionWatchActivity(),
 
     private var centerLongPressQueueEnabled = false
 
-    /** Resolved from the three-way preference, falling back to the legacy boolean above - see
-     *  [CenterLongPressAction]. Re-read alongside it in the preference pass. */
+    /** What the centre does when held while it has no action of its own - see
+     *  [CenterLongPressAction]. Re-read in the preference pass. */
     private var centerLongPressAction = CenterLongPressAction.FACES
 
     /**
@@ -710,6 +710,7 @@ class MainActivity : WearCompanionWatchActivity(),
      * behind when the behaviour grows a third case.
      */
     private fun performCenterLongPress() {
+        if (runControl(CenterButton.hold())) return
         val target = when (centerLongPressAction) {
             CenterLongPressAction.NONE -> return
             CenterLongPressAction.RESTART -> return restartTrack(viewModel::restartTrack)
@@ -963,6 +964,7 @@ class MainActivity : WearCompanionWatchActivity(),
      */
     private var clockAlbumAccentColor = 0
     private var progressAccentColor = 0
+    private var progressPicked = false
     private var progressSecondaryAccentColor = 0
     private var progressTertiaryAccentColor = 0
     private var volumeAccentColor = 0
@@ -2888,6 +2890,7 @@ class MainActivity : WearCompanionWatchActivity(),
         titleAccentColor = titlePalette?.primary ?: 0
         artistAccentColor = artistPalette.primary
         progressAccentColor = progressPalette.primary
+        progressPicked = progressPalette.treatment.isPicked
         progressSecondaryAccentColor = progressPalette.secondary
         progressTertiaryAccentColor = progressPalette.tertiary
         volumeAccentColor = volumePalette.primary
@@ -2967,7 +2970,12 @@ class MainActivity : WearCompanionWatchActivity(),
                     // rather than re-reading the preference.
                     backgroundLayers = resolvedBackgroundLayers(),
                     progressColor = binding.seekBar.progressColor,
+<<<<<<< HEAD
                     progressColorChosen = progressColorMode != MiscPreferences.WEAR_PROGRESS_COLOR_MODE.defaultValue,
+=======
+                    progressPicked = progressPicked,
+                    accentPicked = resolvedGlobalColorTreatment().isPicked,
+>>>>>>> origin/master
                     artistColor = binding.textArtist.currentTextColor,
                     artistColorChosen = artistColorMode != ARTIST_COLOR_FOLLOW,
                     song = it.song?.copy(artistColor = resolvedArtistTextColor()),
@@ -6322,7 +6330,7 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.playerBackground.background = playerBackgroundDrawable(
                 playerBackgroundLayers(), resources.displayMetrics.density)
         updateGlass()
-        if (!overlayActive) binding.seekBar.ground = playerRingGround()
+        if (!overlayActive) layRingOnPlayer()
         applyClassicInk()
         if (inAmbient) return
         val ground = playerGround()
@@ -6450,6 +6458,12 @@ class MainActivity : WearCompanionWatchActivity(),
             if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES) null
             else playerGround().takeIf { it.ringInk != null }
 
+    /** A picked colour stays as it is there: only the part that is not played yet turns dark. */
+    private fun layRingOnPlayer() {
+        binding.seekBar.keepsColor = progressPicked
+        binding.seekBar.ground = playerRingGround()
+    }
+
     private val glassBackdrop by lazy(LazyThreadSafetyMode.NONE) {
         GlassBackdrop(lifecycleScope, onReady = ::publishGlass)
     }
@@ -6534,7 +6548,9 @@ class MainActivity : WearCompanionWatchActivity(),
             materialSurface = currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor,
             materialSurfaceSoftened = colorTreatment == "desaturated",
             density = density,
-            round = resources.configuration.isScreenRound).also { it.heard = heard }
+            round = resources.configuration.isScreenRound,
+            // A Compose layout draws its own, and this one is what its text is measured on.
+            wholeGradients = screenFace in composeFaces).also { it.heard = heard }
 
     /** Keep the bezel scrubber inert whenever another full-screen surface owns input. Merely
      * fading the ring to alpha=0 is insufficient because an invisible View remains hit-testable. */
@@ -7427,7 +7443,9 @@ class MainActivity : WearCompanionWatchActivity(),
         val art = latestAlbumArt?.takeIf { !it.isRecycled }
         val layers = playerBackgroundLayers()
         val filter = resolveAlbumArtFilter(albumArtFilter, playerBackgroundStyle)
-        val blurred = blurAlbumArtBackground || playerBackgroundStyle.blurredArtwork
+        // Split draws its cover sharp down to the seam and blurred below it, whatever the style says.
+        val sharpTop = screenFace == "split"
+        val blurred = sharpTop || blurAlbumArtBackground || playerBackgroundStyle.blurredArtwork
         val shown = art != null && !albumArtHidden && !playerBackgroundStyle.hidesArtwork
         val split = if (screenFace != "split") null else CoverInk.splitWash(
                 faceTonal(currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor,
@@ -7453,13 +7471,16 @@ class MainActivity : WearCompanionWatchActivity(),
             if (blurred) {
                 // A blur keeps each region's average and loses its detail, which is what drawing
                 // the cover a few pixels wide and stretching it back does.
-                val small = Bitmap.createBitmap(BLUR_PROXY_PX, BLUR_PROXY_PX, Bitmap.Config.ARGB_8888)
-                Canvas(small).drawBitmap(art, source, Rect(0, 0, BLUR_PROXY_PX, BLUR_PROXY_PX), paint)
+                val small = averagedArt(art, source, BLUR_PROXY_PX, paint)
                 canvas.drawBitmap(small, null, Rect(0, 0, size, size),
                         android.graphics.Paint(android.graphics.Paint.FILTER_BITMAP_FLAG))
                 small.recycle()
-            } else {
+            }
+            if (!blurred || sharpTop) {
+                canvas.save()
+                if (sharpTop) canvas.clipRect(0f, 0f, size.toFloat(), size * FaceGeometry.Split.SEAM_FRACTION)
                 canvas.drawBitmap(art, source, Rect(0, 0, size, size), paint)
+                canvas.restore()
             }
         }
         split?.let {
@@ -8526,7 +8547,10 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.volumeBar.ground = panelGround
         binding.seekOverlayMeter.ground = panelGround
         // The edge ring is the player's own, which the seek panel borrows.
-        if (kind == OverlayKind.SEEK) binding.seekBar.ground = panelGround
+        if (kind == OverlayKind.SEEK) {
+            binding.seekBar.keepsColor = false
+            binding.seekBar.ground = panelGround
+        }
     }
 
     private fun rotaryAction(): RotaryAction = RotaryAction.resolve(
@@ -10555,7 +10579,7 @@ class MainActivity : WearCompanionWatchActivity(),
 
     /** Gives the ring back the look it has on the player, once the seek panel is gone. */
     private fun restoreEdgeRing() {
-        binding.seekBar.ground = playerRingGround()
+        layRingOnPlayer()
         binding.seekBar.edgeStrokeScale = 1f
         binding.seekBar.panelStyle = null
         binding.seekBar.panelSkin = null
