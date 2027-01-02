@@ -51,45 +51,19 @@ class MobileDeviceScreenshotTest {
         // With notification access the main screen shows what a set-up phone shows, not the
         // banner asking for it.
         shell("cmd notification allow_listener com.svartifoss.snfell/com.svartifoss.snfell.NotificationService")
+        for (song in SampleSong.entries) for (size in listOf(192, 720)) {
+            val start = SystemClock.elapsedRealtime()
+            com.svartifoss.snfell.view.watchface.sample.SampleCovers.draw(song, size)
+            android.util.Log.w("Screenshots", "draw $song $size: ${SystemClock.elapsedRealtime() - start} ms")
+        }
         for (dark in listOf(false, true)) {
             shell("cmd uimode night ${if (dark) "yes" else "no"}")
             SystemClock.sleep(1_000)
             val suffix = if (dark) "_dark" else ""
 
-            // The first open plays the opening animation; the later picture is the main screen.
-            val main = intentFor(MainActivity::class.java)
-            shootActivity("main_opening$suffix", main, settleMs = 600)
-            shootActivity("main$suffix", main, settleMs = 5_000)
-
+            shootActivity("main$suffix", intentFor(MainActivity::class.java), settleMs = 5_000)
             shootCovers(suffix, covers = if (dark) 2 else SampleSong.entries.size)
-            shootActivity("themes$suffix", intentFor(WatchThemesActivity::class.java), settleMs = 4_000)
-            for (view in CommunityGalleryView.values()) {
-                PreferenceManager.getDefaultSharedPreferences(context).edit()
-                        .putString(CommunityGalleryView.PREFERENCE_KEY, view.preferenceValue)
-                        .commit()
-                shootActivity("community_${view.preferenceValue}$suffix",
-                        intentFor(OnlineThemesActivity::class.java), settleMs = 9_000)
-            }
-            shootSettingsData(suffix)
-            shootIconWindows(suffix)
-            shootBell(suffix)
-            shootWelcome(suffix, photos = WELCOME_PHOTOS)
-            shootActivity("quick_start$suffix", intentFor(QuickStartActivity::class.java))
-            shootActivity("whats_new$suffix", intentFor(WhatsNewActivity::class.java))
-            shootActivity("settings_search$suffix", intentFor(SettingsSearchActivity::class.java))
-            shootActivity("credits$suffix", intentFor(CreditsActivity::class.java))
         }
-        // Large text on a narrow screen: a third more text, and a denser screen, which leaves
-        // fewer dp across. The words must still fit and stay clear of the buttons.
-        shell("cmd uimode night yes")
-        shell("settings put system font_scale 1.3")
-        shell("wm density 520")
-        SystemClock.sleep(2_000)
-        shootWelcome("_large", photos = 2)
-        shootActivity("credits_large", intentFor(CreditsActivity::class.java))
-        shell("wm density reset")
-        shell("settings put system font_scale 1.0")
-        shell("cmd uimode night no")
         // No check on DeviceScreenshots.failures: a first-run redirect is a picture worth having,
         // not a broken build. The `__failed` pictures show what was on screen instead.
         DeviceScreenshots.failures.forEach { android.util.Log.w("Screenshots", it) }
@@ -105,7 +79,9 @@ class MobileDeviceScreenshotTest {
                 repeat(covers) { turn ->
                     // The strip draws its pictures one after another.
                     SystemClock.sleep(3_500)
+                    val start = SystemClock.elapsedRealtime()
                     DeviceScreenshots.capture("cover_${turn + 1}$suffix")
+                    android.util.Log.w("Screenshots", "cover ${turn + 1}$suffix: ${SystemClock.elapsedRealtime() - start} ms")
                     scenario.onActivity { it.findViewById<View>(R.id.watch_preview_cover).performClick() }
                 }
                 scenario.onActivity { it.findViewById<View>(R.id.watch_preview).performClick() }
