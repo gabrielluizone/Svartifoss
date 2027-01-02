@@ -142,6 +142,7 @@ class QuickPanelDeviceTest {
         }
         InstrumentationRegistry.getInstrumentation().uiAutomation
                 .grantRuntimePermission(context.packageName, "android.permission.POST_NOTIFICATIONS")
+        NoNotice.start(context.applicationContext as android.app.Application)
         ActivityScenario.launch<MainActivity>(intentFor(MainActivity::class.java)).use {
             InstrumentationRegistry.getInstrumentation().runOnMainSync {
                 SimulatedSongReceiver().onReceive(context, Intent()
