@@ -52,7 +52,7 @@ data class BackdropBand(
         /**
          * The band described by luminance [samples] (any order), or null when there are none.
          * The samples are not modified. Where they come in columns of [perPart], as
-         * [forEachSamplePoint] gives them with [ROWS], the darkest and the lightest column are read
+         * [forEachSamplePoint] gives them, the darkest and the lightest column are read
          * as well.
          */
         fun of(samples: FloatArray, count: Int = samples.size, perPart: Int = 0): BackdropBand? {
@@ -76,7 +76,7 @@ data class BackdropBand(
 
         /**
          * Calls [action] with every sample point of the band spanning [left]..[right] and
-         * [top]..[bottom] (fractions of the canvas), as fractions of the canvas.
+         * [top]..[bottom] (fractions of the canvas), as fractions of the canvas, [rows] to a column.
          *
          * Shared so the watch and the phone's preview measure the same points of the same band:
          * two samplers that each chose their own grid would answer differently over a busy cover,
@@ -87,12 +87,13 @@ data class BackdropBand(
                 right: Float,
                 top: Float,
                 bottom: Float,
+                rows: Int = ROWS,
                 action: (x: Float, y: Float) -> Unit
         ) {
             for (column in 0 until COLUMNS) {
                 val x = left + (right - left) * column / (COLUMNS - 1)
-                for (row in 0 until ROWS) {
-                    action(x, top + (bottom - top) * row / (ROWS - 1))
+                for (row in 0 until rows) {
+                    action(x, top + (bottom - top) * row / (rows - 1))
                 }
             }
         }

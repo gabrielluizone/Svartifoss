@@ -9,6 +9,7 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shadow
 import androidx.compose.ui.graphics.toArgb
@@ -17,6 +18,7 @@ import androidx.compose.ui.layout.findRootCoordinates
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.unit.TextUnit
 import com.svartifoss.snfell.common.CoverInk
 import com.svartifoss.snfell.common.GroundPicture
 import com.svartifoss.snfell.common.TextArea
@@ -84,6 +86,12 @@ internal data class CoverLetters(val color: Color, val shadow: Shadow?)
 /** This style with the shadow of [letters], where there is one. */
 internal fun TextStyle.held(letters: CoverLetters): TextStyle =
         if (letters.shadow == null) this else copy(shadow = letters.shadow)
+
+/** Draws letters of [fontSize] as often as [CoverInk.shadowPasses] says where [shadow] is the one that holds
+ *  them, which a shadow of the user's is never as dark as. Goes on the line inside of all that moves it. */
+internal fun Modifier.shaded(shadow: Shadow?, fontSize: TextUnit): Modifier =
+        if (shadow?.color != Color(CoverInk.SHADOW)) this
+        else drawWithContent { repeat(CoverInk.shadowPasses(fontSize.toPx() / density)) { drawContent() } }
 
 /** What a progress line is drawn in: what has been played, and what is still to come. A colour that
  *  the user picked for the first stays as it is. */

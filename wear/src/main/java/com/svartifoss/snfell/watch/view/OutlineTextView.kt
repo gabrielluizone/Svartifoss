@@ -19,6 +19,7 @@ import android.view.Gravity
 import android.view.View
 import android.view.animation.AnimationUtils
 import androidx.appcompat.widget.AppCompatTextView
+import com.svartifoss.snfell.common.CoverInk
 import com.svartifoss.snfell.common.MarqueeMotion
 import com.svartifoss.snfell.common.WatchTextSize
 import com.svartifoss.snfell.common.scene.TextFit
@@ -760,6 +761,10 @@ class OutlineTextView : AppCompatTextView {
         }
         paint.style = Paint.Style.FILL
         paint.color = currentTextColor
-        if (!displayTextOutline) draw()
+        if (displayTextOutline) return
+        // The shadow that holds letters over a cover, which none of the user's is as dark as.
+        val passes = if (strokeWidth > 0f || shadowColor != CoverInk.SHADOW) 1
+                else CoverInk.shadowPasses(textSize / resources.displayMetrics.density)
+        repeat(passes) { draw() }
     }
 }

@@ -528,7 +528,7 @@ class WatchPreviewView @JvmOverloads constructor(
     private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val previewMeterPath = android.graphics.Path()
     // Keep advances fractional so zooming does not change which words fit on a line.
-    private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG)
+    private val textPaint = LetterPaint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG)
             .apply { textAlign = Paint.Align.CENTER }
 
     /** The alpha mask that dissolves a scrolling line's ends - see [drawMarqueeFade]. Its
@@ -1141,7 +1141,7 @@ class WatchPreviewView @JvmOverloads constructor(
 
     private inline fun withTrackTextOutline(spec: TextOutlineSpec, draw: () -> Unit) {
         if (spec.isNone) {
-            draw()
+            shaded(draw)
             return
         }
         val fillColor = textPaint.color
@@ -1162,6 +1162,33 @@ class WatchPreviewView @JvmOverloads constructor(
         // would sit inside its own outline and never be seen.
         textPaint.clearShadowLayer()
         draw()
+    }
+
+    /** A paint that knows whether its shadow is the one that holds letters over a cover. */
+    private class LetterPaint(flags: Int) : Paint(flags) {
+        var shaded = false
+            private set
+
+        override fun setShadowLayer(radius: Float, dx: Float, dy: Float, shadowColor: Int) {
+            super.setShadowLayer(radius, dx, dy, shadowColor)
+            shaded = shadowColor == CoverInk.SHADOW
+        }
+
+        override fun clearShadowLayer() {
+            super.clearShadowLayer()
+            shaded = false
+        }
+    }
+
+    /** The shadow of [CoverInk.letters]. What is written with it goes through [shaded]. */
+    private fun shadeLetters() =
+            textPaint.setShadowLayer(CoverInk.SHADOW_BLUR_DP * previewDpScale, 0f, 0f, CoverInk.SHADOW)
+
+    /** Runs [draw] as often as letters held by [shadeLetters] are drawn on the watch, see its
+     *  `Modifier.shaded` and `OutlineTextView`. */
+    private inline fun shaded(draw: () -> Unit) {
+        val passes = if (textPaint.shaded) CoverInk.shadowPasses(textPaint.textSize / previewDpScale) else 1
+        repeat(passes) { draw() }
     }
 
     /** Returns the shared paint to its neutral track-text state. Both halves have to be undone:
@@ -3121,7 +3148,7 @@ class WatchPreviewView @JvmOverloads constructor(
             // The shadow rides the stroke pass alone, as in withTrackTextOutline.
             textPaint.clearShadowLayer()
         }
-        pass(stroke = false)
+        shaded { pass(stroke = false) }
         textPaint.textAlign = Paint.Align.CENTER
         resetTrackTextPaint()
     }
@@ -4018,7 +4045,7 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun holdLetters(drawn: CoverInk.Letters, free: Boolean): Int {
         if (free) {
             if (drawn.shadowed) {
-                textPaint.setShadowLayer(CoverInk.SHADOW_BLUR_DP * previewDpScale, 0f, 0f, CoverInk.SHADOW)
+                shadeLetters()
             } else {
                 textPaint.clearShadowLayer()
             }
@@ -13542,7 +13569,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val ink = lineOnCover(designedColor, x, baseline, textPaint.measureText(text), CoverInk.Size.SMALL)
         textPaint.color = ColorUtils.setAlphaComponent(
                 ink, trackTimeTypographySpec.applyAlpha(Color.alpha(ink)))
-        canvas.drawText(text, x, baseline, textPaint)
+        shaded { canvas.drawText(text, x, baseline, textPaint) }
         if (align != null) textPaint.textAlign = restoreAlign
         if (tabularFigures) textPaint.fontFeatureSettings = restoreFeatures
         // This Paint is shared by all preview drawings. Tracking cannot leak into the next line.
@@ -13591,7 +13618,7 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.letterSpacing = clockTypographySpec.trackingEm
         val (clock, shadowed) = resolveClock()
         if (shadowed && ground == null) {
-            textPaint.setShadowLayer(CoverInk.SHADOW_BLUR_DP * previewDpScale, 0f, 0f, CoverInk.SHADOW)
+            shadeLetters()
         }
         val resolved = clock.let {
             if (ground == null) it
@@ -13607,7 +13634,7 @@ class WatchPreviewView @JvmOverloads constructor(
         val time = previewClockText()
         if (ground == null && scenePage != null && clockHeld) textPaint.color = lineOnCover(
                 textPaint.color, x, y, textPaint.measureText(time), CoverInk.Size.SMALL, align)
-        canvas.drawText(time, x, y, textPaint)
+        shaded { canvas.drawText(time, x, y, textPaint) }
         // textPaint is shared across the whole preview; leaving the clock's tracking on it would
         // silently space out whatever draws next.
         resetTrackTextPaint()
@@ -16261,7 +16288,7 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.color = lettersOnCover(accent, cx - available / 2f, y, cx + available / 2f,
                 y + sungLine * sung.size, CoverInk.Size.LARGE, picked = accentPicked)
         sung.forEach { line ->
-            canvas.drawText(line, cx, baselineUnder(y, sungLine), textPaint)
+            shaded { canvas.drawText(line, cx, baselineUnder(y, sungLine), textPaint) }
             y += sungLine
         }
         textPaint.clearShadowLayer()
@@ -16466,8 +16493,10 @@ class WatchPreviewView @JvmOverloads constructor(
                 textPaint.color = ink(valueColor)
                 textPaint.textAlign = Paint.Align.CENTER
                 breakAnywhere(row.value, width, row.lines).forEachIndexed { index, line ->
-                    canvas.drawText(line, cx,
-                            baselineUnder(y + rowPadding + index * wrappedLine, wrappedLine), textPaint)
+                    shaded {
+                        canvas.drawText(line, cx,
+                                baselineUnder(y + rowPadding + index * wrappedLine, wrappedLine), textPaint)
+                    }
                 }
             } else {
                 val line = rowHeight(row) - 2f * rowPadding
@@ -16475,8 +16504,10 @@ class WatchPreviewView @JvmOverloads constructor(
                 textPaint.letterSpacing = geo.LABEL_TRACKING_EM
                 textPaint.color = ink(labelColor)
                 textPaint.textAlign = Paint.Align.RIGHT
-                canvas.drawText(ellipsize(row.label, labelRight - left), labelRight,
-                        baselineUnder(y + rowPadding, line), textPaint)
+                shaded {
+                    canvas.drawText(ellipsize(row.label, labelRight - left), labelRight,
+                            baselineUnder(y + rowPadding, line), textPaint)
+                }
 
                 textPaint.textSize = dp(geo.VALUE_SP)
                 textPaint.letterSpacing = 0f
@@ -16488,8 +16519,10 @@ class WatchPreviewView @JvmOverloads constructor(
                     textPaint.alpha = trackTimeTypographySpec.applyAlpha(textPaint.alpha)
                 }
                 textPaint.textAlign = Paint.Align.LEFT
-                canvas.drawText(ellipsize(row.value, valueWidth), valueLeft,
-                        baselineUnder(y + rowPadding, line), textPaint)
+                shaded {
+                    canvas.drawText(ellipsize(row.value, valueWidth), valueLeft,
+                            baselineUnder(y + rowPadding, line), textPaint)
+                }
             }
             y += rowHeight(row)
         }
@@ -17013,7 +17046,7 @@ class WatchPreviewView @JvmOverloads constructor(
                     .filter { it.text.isNotEmpty() }
             // After the typefaces, which put the user's own shadow on the paint, or none.
             if (shadowed) {
-                textPaint.setShadowLayer(CoverInk.SHADOW_BLUR_DP * previewDpScale, 0f, 0f, CoverInk.SHADOW)
+                shadeLetters()
             }
             return runs
         }
@@ -17021,7 +17054,7 @@ class WatchPreviewView @JvmOverloads constructor(
         if (plan.marquee) {
             val sentence = runs(plan.lines.first(), 0)
             if (MarqueeMotion.overflows(sentence.map(::measureRun).sum(), availWidth)) {
-                drawMarqueeRuns(canvas, sentence, cx, baseline, availWidth)
+                shaded { drawMarqueeRuns(canvas, sentence, cx, baseline, availWidth) }
                 return
             }
         }

@@ -365,7 +365,8 @@ private fun CurrentLine(
                         fontFamily = fontFamily,
                         fontSize = FaceGeometry.Verse.CURRENT_SP.sp,
                         maxLines = FaceGeometry.Verse.CURRENT_MAX_LINES,
-                        modifier = Modifier.fillMaxWidth().then(place.modifier))
+                        modifier = Modifier.fillMaxWidth().then(place.modifier)
+                                .shaded(sung.shadow, FaceGeometry.Verse.CURRENT_SP.sp))
             } else {
                 Text(
                         text = rememberLyricText(
@@ -386,7 +387,8 @@ private fun CurrentLine(
                         maxLines = FaceGeometry.Verse.CURRENT_MAX_LINES,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Center,
-                        modifier = Modifier.fillMaxWidth().then(place.modifier))
+                        modifier = Modifier.fillMaxWidth().then(place.modifier)
+                                .shaded(sung.shadow, FaceGeometry.Verse.CURRENT_SP.sp))
             }
         }
 
