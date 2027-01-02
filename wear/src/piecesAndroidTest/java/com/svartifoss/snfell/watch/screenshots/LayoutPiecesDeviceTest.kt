@@ -71,8 +71,9 @@ class LayoutPiecesDeviceTest {
 
     private fun sweep(part: Int) = onDevice {
         // Only the layouts that are measured again.
-        listOf("classic", "verse", "chat", "poster", "expressive", "metadata", "artist", "note")
-                .filterIndexed { index, _ -> index % 4 == part }
+        listOf("classic", "matejdro", "verse", "poster", "immersive",
+                "departures", "neon_sign", "calcadao", "bento", "datamosh")
+                .filterIndexed { index, _ -> index % 5 == part }
                 .forEach { face ->
                     val report = StringBuilder()
                     runCatching { Patience.within(minutes = 12, face) { survey(face, report) } }.onFailure {
@@ -98,6 +99,13 @@ class LayoutPiecesDeviceTest {
         val notice = instrumentation.addMonitor(PhoneAppNoticeActivity::class.java.name,
                 Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null), true)
         ship()
+        // Once in a new emulator the player is told, about a minute in, that there is no phone to
+        // talk to, and it closes. That is behind it before anything is measured.
+        context.startActivity(DeviceScreenshots.intentFor(MainActivity::class.java)
+                .addFlags(android.content.Intent.FLAG_ACTIVITY_NEW_TASK))
+        SystemClock.sleep(80_000)
+        DeviceScreenshots.shell("input keyevent KEYCODE_HOME")
+        SystemClock.sleep(3_000)
         try {
             work()
         } finally {
