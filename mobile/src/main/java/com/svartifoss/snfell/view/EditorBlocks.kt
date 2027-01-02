@@ -56,11 +56,13 @@ internal object EditorBlocks {
         card.radius = 0f
         body.setPadding(0, 0, 0, 0)
         val heading = body.getChildAt(0).takeIf { it.isHeading() }
+        // One with a button beside it has the button's own room above and below.
+        val words = heading is TextView || (heading as? ViewGroup)?.children.orEmpty().all { it is TextView }
         heading?.updatePaddingRelative(
                 start = (16 * dp).toInt(),
-                top = (if (heading is TextView) 12 * dp else 0f).toInt(),
-                end = (if (heading is TextView) 16 * dp else 4 * dp).toInt(),
-                bottom = (if (heading is TextView) 10 * dp else 2 * dp).toInt())
+                top = (if (words) 12 * dp else 0f).toInt(),
+                end = (if (words) 16 * dp else 4 * dp).toInt(),
+                bottom = (if (words) 10 * dp else 2 * dp).toInt())
         val look = RowBlocks.look(card.context)
         val rows = body.children.filter { it !== heading }.flatMap { it.rows() }.toList()
         rows.forEach { dressRow(it, look.fill) }

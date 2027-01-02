@@ -54,6 +54,7 @@
     <dimen name="controls_text_side">32dp</dimen>
     <dimen name="controls_side">16dp</dimen>
     <dimen name="controls_row_space">1dp</dimen>
+    <dimen name="card_row_space">1dp</dimen>
     <dimen name="controls_group_padding">12dp</dimen>
     <dimen name="group_rule">2dp</dimen>
     <dimen name="group_rule_side">0dp</dimen>

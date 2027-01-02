@@ -97,6 +97,7 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import kotlin.math.abs
+import kotlin.math.max
 import kotlin.math.min
 import kotlin.math.roundToInt
 import timber.log.Timber
@@ -1224,8 +1225,9 @@ class WatchFaceFragment : Fragment() {
         // half the screen wide. Editors have no arrows and keep their original, wider preview.
         val home = place == WatchTabPlace.Home
         val sideSpace = if (home) dp(112) else dp(24)
+        val spread = WatchStage.spread(requireContext())
         val size = if (landscape) {
-            minOf(rootWidth * 0.30f, rootHeight - dp(if (home) 64 else 46).toFloat(),
+            minOf(rootWidth * 0.30f, (rootHeight - dp(if (home) 64 else 46)) / spread,
                     min(rootWidth * 0.5f - sideSpace, dp(240).toFloat()))
         } else {
             min(
@@ -1244,7 +1246,7 @@ class WatchFaceFragment : Fragment() {
         WatchStage.fit(binding.watchStage, size)
 
         if (landscape) {
-            val panelWidth = size + sideSpace
+            val panelWidth = max(size + sideSpace, (size * spread).roundToInt() + dp(8))
             val panelParams = binding.watchPreviewPanel.layoutParams
             if (panelParams.width != panelWidth) {
                 panelParams.width = panelWidth

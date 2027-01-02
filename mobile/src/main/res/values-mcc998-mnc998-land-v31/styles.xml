@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- On its side a phone has room to spare, and Material does not stretch the tabs there, so each is
+     as wide as its name. -->
+<resources>
+    <style name="SvtfsTabs.Shared">
+        <item name="android:layout_marginStart">13dp</item>
+        <item name="android:layout_marginEnd">13dp</item>
+        <item name="tabPaddingStart">32dp</item>
+        <item name="tabPaddingEnd">32dp</item>
+    </style>
+</resources>

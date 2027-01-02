@@ -15,6 +15,7 @@ import com.google.android.material.card.MaterialCardView
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.config.ConfigBackup
 import com.svartifoss.snfell.config.ConfigBackupSection
+import com.svartifoss.snfell.view.RowBlocks
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.Notice
@@ -82,6 +83,7 @@ class ConfigBackupSelectionActivity : SvtfsActivity() {
             checkboxes[section] = checkBox
             container.addView(item)
         }
+        RowBlocks.group(container)
     }
 
     private val exportLauncher = registerForActivityResult(

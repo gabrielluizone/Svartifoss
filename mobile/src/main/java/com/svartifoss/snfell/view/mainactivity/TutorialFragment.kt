@@ -13,10 +13,12 @@ import android.widget.TextView
 import androidx.core.os.bundleOf
 import androidx.fragment.app.Fragment
 import com.google.android.material.button.MaterialButton
+import com.google.android.material.card.MaterialCardView
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AdaptiveTextContrast
 import com.svartifoss.snfell.quickstart.QuickStartActivity
 import com.svartifoss.snfell.setup.SetupCheckActivity
+import com.svartifoss.snfell.view.RowBlocks
 import com.svartifoss.snfell.view.SvtfsAccent
 
 /**
@@ -81,6 +83,7 @@ class TutorialFragment : Fragment() {
                 container.addView(cardView)
             }
         }
+        RowBlocks.group(container) { it is MaterialCardView }
     }
 
     private fun bindCard(card: View, content: HelpCard, accent: Int) {

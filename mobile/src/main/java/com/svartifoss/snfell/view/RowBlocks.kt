@@ -57,11 +57,13 @@ object RowBlocks {
     }
 
     /** The same for [rows] that are all there at once. Their container keeps the gap. */
-    fun group(rows: LinearLayout) {
+    fun group(rows: LinearLayout, isRow: (View) -> Boolean = { true }) {
         if (!PhoneTheme.isExpressive(rows.context)) return
         val look = Look(rows.context, R.color.svtfs_row_block)
-        rows.children.forEachIndexed { at, row ->
-            look.give(row, goesOnAbove = at > 0, goesOnBelow = at < rows.childCount - 1)
+        val all = rows.children.toList()
+        all.forEachIndexed { at, row ->
+            if (isRow(row)) look.give(row, goesOnAbove = all.getOrNull(at - 1)?.let(isRow) == true,
+                    goesOnBelow = all.getOrNull(at + 1)?.let(isRow) == true)
         }
     }
 

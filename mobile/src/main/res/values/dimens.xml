@@ -67,6 +67,7 @@
     <dimen name="controls_text_side">20dp</dimen>
     <dimen name="controls_side">20dp</dimen>
     <dimen name="controls_row_space">4dp</dimen>
+    <dimen name="card_row_space">5dp</dimen>
     <dimen name="controls_group_padding">0dp</dimen>
     <dimen name="group_rule">1dp</dimen>
     <dimen name="group_rule_side">16dp</dimen>

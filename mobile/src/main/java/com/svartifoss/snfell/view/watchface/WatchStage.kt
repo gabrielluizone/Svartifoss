@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.view.watchface
 
+import android.content.Context
 import android.graphics.Canvas
 import android.graphics.ColorFilter
 import android.graphics.Paint
@@ -21,6 +22,9 @@ import com.svartifoss.snfell.view.settings.PhoneTheme
 internal object WatchStage {
     /** How much wider than the preview it is. The watch ends a little inside the preview. */
     private const val REACH = 1.24f
+
+    /** How much more room than the watch the two need together. */
+    fun spread(context: Context): Float = if (PhoneTheme.isExpressive(context)) REACH else 1f
 
     /** Draws it behind the middle of [stage], around a watch [size] pixels wide. It goes past the
      *  edges of [stage], whose layout leaves the room (watch_stage_top and watch_stage_gap). */
