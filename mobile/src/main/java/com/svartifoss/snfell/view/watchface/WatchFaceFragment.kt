@@ -980,38 +980,20 @@ class WatchFaceFragment : Fragment() {
         previews { it.showPreference(key, candidateValue) }
     }
 
-    /**
-     * Opens the enlarged preview on exactly the surface the docked one is showing.
-     *
-     * The full-screen view starts from the same live preferences, so it only has to be told the
-     * *context* the docked miniature is in — the section, and the specific preference being
-     * edited if there is one, since that is what routes to a non-player surface. The live content
-     * arrives immediately afterwards through the ordinary push paths, which now address both.
-     */
+    /** WatchInfo may have arrived only once, long before this dialog had a view. */
     private fun openFullScreenPreview() {
         val activity = activity ?: return
         val docked = preview ?: return
         fullScreenPreview = WatchPreviewFullScreen.show(
                 activity,
+                host = viewLifecycleOwner,
                 onDismiss = {
                     fullScreenPreview = null
                     docked.visibility = View.VISIBLE
                 }
-        ) { large ->
-            large.showSection(activeSection)
-            val focused = selectedPreviewPreference
-            if (focused != null) {
-                large.showPreference(focused)
-            } else {
-                large.showPreviewSurface(docked.currentSurface)
-            }
-        } ?: return
-        docked.visibility = View.INVISIBLE
-        // Re-run the live pushes so the enlarged copy starts with the current track and playback
-        // rather than waiting for the next media callback, which may be a whole track away.
-        pushNowPlaying(mediaController?.metadata)
-        pushPlayback()
-        loadMiniButtons()
+        ) { large -> large.mirrorPreview(docked) }
+        // The opaque dialog draws the same face. Keep feeding the dock, but stop its frame loop.
+        if (fullScreenPreview != null) docked.visibility = View.INVISIBLE
     }
 
     /** Loads the device-local backdrop for whatever source the current face has, so the miniature

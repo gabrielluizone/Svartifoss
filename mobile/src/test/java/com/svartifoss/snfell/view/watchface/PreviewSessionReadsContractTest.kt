@@ -32,4 +32,18 @@ class PreviewSessionReadsContractTest {
     fun theSameCoverIsHandedOnAsTheSameBitmap() {
         assertTrue(body("private fun pushNowPlaying(").contains("val art = keepIfSame("))
     }
+
+    @Test
+    fun zoomInheritsTheWatchWithoutWaitingForAnotherReport() {
+        val opening = body("private fun openFullScreenPreview()")
+        assertTrue(opening.contains("large.mirrorPreview(docked)"))
+        val relative = "src/main/java/com/svartifoss/snfell/view/watchface/WatchPreviewView.kt"
+        val view = listOf(File(relative), File("mobile/$relative")).first { it.isFile }.readText()
+        assertTrue(view.substringAfter("fun mirrorPreview(").substringBefore("\n    }")
+                .contains("copyLiveContentFrom(source)"))
+        val copy = view.substringAfter("fun copyLiveContentFrom(").substringBefore("\n    }")
+        for (dimension in listOf("deviceWidthDp", "deviceHeightDp", "deviceRound")) {
+            assertTrue(copy.contains("$dimension = source.$dimension"))
+        }
+    }
 }

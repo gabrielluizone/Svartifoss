@@ -515,7 +515,9 @@ class WatchPreviewView @JvmOverloads constructor(
     private val restingMoon = MoonShadow()
     private val strokePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { style = Paint.Style.STROKE }
     private val previewMeterPath = android.graphics.Path()
-    private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply { textAlign = Paint.Align.CENTER }
+    // Keep advances fractional so zooming does not change which words fit on a line.
+    private val textPaint = Paint(Paint.ANTI_ALIAS_FLAG or Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG)
+            .apply { textAlign = Paint.Align.CENTER }
 
     /** The alpha mask that dissolves a scrolling line's ends - see [drawMarqueeFade]. Its
      *  xfermode is permanent; only the shader changes per line. */
@@ -974,7 +976,7 @@ class WatchPreviewView @JvmOverloads constructor(
             textPaint.clearShadowLayer()
             return
         }
-        val density = resources.displayMetrics.density
+        val density = previewDpScale
         val base = TextShadowSpec.resolveColor(
                 spec.colorMode,
                 spec.customColor,
@@ -1056,7 +1058,7 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.style = Paint.Style.STROKE
         textPaint.strokeWidth = spec.strokeWidthPx(
                 textPaint.textSize,
-                resources.displayMetrics.density)
+                previewDpScale)
         textPaint.strokeJoin = Paint.Join.ROUND
         textPaint.color = TextOutlineSpec.resolveColor(
                 spec.colorMode,
@@ -1191,6 +1193,7 @@ class WatchPreviewView @JvmOverloads constructor(
 
     /** This frame's screen geometry, published by [onDraw] for [blockLine]. */
     private var frameGeometry: PreviewGeometry? = null
+    private val previewDpScale: Float get() = frameGeometry?.dpScale ?: 1f
 
     /**
      * [frameGeometry], or a stand-in built around a caller's own centre.
@@ -2205,6 +2208,17 @@ class WatchPreviewView @JvmOverloads constructor(
         invalidate()
     }
 
+    /** Keep the exact watch and edit that were visible on tap. Only the canvas gets bigger. */
+    internal fun mirrorPreview(source: WatchPreviewView) {
+        copyLiveContentFrom(source)
+        val key = source.focusedPreference
+        if (key == null) {
+            showPreviewSurface(source.currentSurface)
+        } else {
+            showPreference(key, source.candidateValue.takeIf { source.candidateActive }, source.companionCandidates)
+        }
+    }
+
     /**
      * Takes what [source] shows that no preference holds - the song, the playback position, the
      * button icons, the app's mark, the watch - so a picker's large preview starts as the docked
@@ -2942,7 +2956,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 if (stroke) {
                     textPaint.style = Paint.Style.STROKE
                     textPaint.strokeWidth = outline.strokeWidthPx(
-                            textPaint.textSize, resources.displayMetrics.density)
+                            textPaint.textSize, previewDpScale)
                     textPaint.strokeJoin = Paint.Join.ROUND
                     textPaint.color = TextOutlineSpec.resolveColor(
                             outline.colorMode, outline.customColor,
@@ -3059,15 +3073,10 @@ class WatchPreviewView @JvmOverloads constructor(
 
     /** Largest size in [maxSize]..[floorSize] at which [text] fits [availWidth], or null. */
     private fun findFittingTextSize(text: String, availWidth: Float, maxSize: Float, floorSize: Float): Float? {
-        var size = maxSize
-        while (size >= floorSize) {
+        return fittingPreviewSize(maxSize, floorSize, previewDpScale) { size ->
             textPaint.textSize = size
-            if (textPaint.measureText(text) <= availWidth) {
-                return size
-            }
-            size -= 0.5f
+            textPaint.measureText(text) <= availWidth
         }
-        return null
     }
 
     /** Greedy word-boundary split into up to [maxLines] lines at the current text size: each of
@@ -3106,16 +3115,11 @@ class WatchPreviewView @JvmOverloads constructor(
     private fun findFittingWrapSize(
             text: String, availWidth: Float, maxSize: Float, floorSize: Float, maxLines: Int
     ): Float? {
-        var size = maxSize
-        while (size >= floorSize) {
+        return fittingPreviewSize(maxSize, floorSize, previewDpScale) { size ->
             textPaint.textSize = size
             val lines = splitLines(text, availWidth, maxLines)
-            if (lines.size > 1 && lines.all { textPaint.measureText(it) <= availWidth }) {
-                return size
-            }
-            size -= 0.5f
+            lines.size > 1 && lines.all { textPaint.measureText(it) <= availWidth }
         }
-        return null
     }
 
     /** Fills every line to its last letter, for an address: it has no spaces to break at. */
@@ -3383,7 +3387,7 @@ class WatchPreviewView @JvmOverloads constructor(
 
     /** Where a line set at [designed] pixels stops shrinking, as the watch decides it. */
     private fun shrinkFloor(designed: Float, minimumSp: Float): Float =
-            WatchTextSize.shrinkFloor(designed, minimumSp * (frameGeometry?.dpScale ?: 1f))
+            WatchTextSize.shrinkFloor(designed, minimumSp * previewDpScale)
 
     private fun titleFloor(designed: Float): Float =
             shrinkFloor(designed, WatchTextSize.MIN_TITLE_SP)
@@ -4364,8 +4368,7 @@ class WatchPreviewView @JvmOverloads constructor(
             drawCoverFrame(canvas, geometry, demonstratedFace)
         }
         when (demonstratedFace) {
-            "expressive" -> drawExpressive(
-                    canvas, geometry.cx, geometry.cy, geometry.radius, geometry.bounds, dp)
+            "expressive" -> drawExpressive(canvas, geometry, dp)
             "now_playing", "kitkat" -> drawTransportPlayer(canvas, geometry, dp, demonstratedFace)
             "carousel" -> drawCarouselPlayer(canvas, geometry, dp)
             "chat" -> drawChatPlayer(canvas, geometry, dp)
@@ -12987,7 +12990,7 @@ class WatchPreviewView @JvmOverloads constructor(
         drawTrackTimeText(
                 canvas, timeText(), geometry.cx,
                 geometry.cy + dp(TitleBand.transportTimeOffsetDp(
-                        geometry.radius * 2f / dp(1f), chromeTop)),
+                        minOf(deviceWidthDp, deviceHeightDp), chromeTop)),
                 dp(FaceGeometry.CuratedText.TRANSPORT_TIME_SP), 0xB3FFFFFF.toInt(), fontRegular,
                 align = Paint.Align.CENTER, anchor = TimeAnchor.CENTER)
     }
@@ -14130,71 +14133,59 @@ class WatchPreviewView @JvmOverloads constructor(
                 geometry.cy - geometry.radius, geometry.radius * 2f)
     }
 
-    private fun drawExpressive(
-            canvas: Canvas,
-            cx: Float,
-            cy: Float,
-            radius: Float,
-            screenBounds: RectF,
-            dp: (Float) -> Float
-    ) {
-        val artistColor = artistTextColor()
+    private fun drawExpressive(canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float) {
+        val cx = geometry.cx
+        val cy = geometry.cy
+        val screenTop = cy - geometry.radius
+        val clockBottom = if (alwaysShowTime || clockPreviewForced()) {
+            drawFaceClock(canvas, cx, screenTop, dp)
+            CLASSIC_CLOCK_TOP_PADDING_DP + naturalLineHeight() / geometry.dpScale
+        } else 0f
 
-        if (alwaysShowTime || clockPreviewForced()) drawFaceClock(canvas, cx, cy - radius, dp)
-
-        // Title/artist near the top. ExpressiveFace calls AdaptiveTitleText with an explicit
-        // 12sp floor against its 16sp size, so the title honours the user's text mode here too -
-        // this used to marquee unconditionally on the claim that the watch did, which it does not.
-        val screenDp = min(deviceWidthDp, deviceHeightDp)
-        val artistLineDrawn = !isPlayingShown() || showTrackArtist
-        // Past the sizes the band above the ring holds, the title and the artist shrink together -
-        // the same TitleBand.fitScale ExpressiveFace applies, so the miniature stops where it does.
-        val textFit = TitleBand.fitScale(
-                bandDp = TitleBand.expressiveBand(screenDp, FaceGeometry.Expressive.ringBoxDp(screenDp)),
-                titleLineDp = if (showTrackTitle) FaceGeometry.Expressive.TITLE_LINE_DP else 0f,
-                titleScale = titleTypographySpec.scale,
-                artistRowDp = if (artistLineDrawn) FaceGeometry.Expressive.ARTIST_ROW_DP else 0f,
-                artistScale = artistTypographySpec.scale)
-        // A sheet of glass comes nearer to the text than the ring does.
-        val textTop = cy - radius - if (TransportRow.sheet(TransportRow.EXPRESSIVE, transportStyle) == null) 0f
-                else radius * 2f * GlassSheet.LIFT
-        withTextFit(textFit) {
-            if (showTrackTitle) {
-                // One line whenever an artist line sits under it: on the watch the band above the
-                // ring holds a title line and the artist row and no more, and the title is the part
-                // that gives way (ExpressiveFace weights it below the artist row).
-                drawAdaptiveTitle(
-                        canvas,
-                        cx,
-                        textTop + dp(43f),
-                        radius * 1.45f,
-                        dp(16f),
-                        titleAlpha(Color.WHITE),
-                        minSize = dp(12f),
-                        maxLines = if (artistLineDrawn) 1 else null)
+        val screen = min(deviceWidthDp, deviceHeightDp)
+        val layout = ExpressivePreviewText(screen, geometry.round,
+                TransportRow.sheet(TransportRow.EXPRESSIVE, transportStyle) != null, clockBottom)
+        val artistShown = !isPlayingShown() || showTrackArtist
+        val titleLine = if (showTrackTitle) FaceGeometry.Expressive.TITLE_LINE_DP else 0f
+        val artistLine = if (artistShown) FaceGeometry.Expressive.ARTIST_ROW_DP else 0f
+        val fit = TitleBand.fitScale(layout.band, titleLine, titleTypographySpec.scale,
+                artistLine, artistTypographySpec.scale)
+        val iconScale = if (showSourceIcon && sourceGlyph != null) sourceIconTypographySpec.scale else 0f
+        val roomFit = layout.fit(titleLine * titleTypographySpec.scale,
+                artistLine * maxOf(artistTypographySpec.scale, iconScale))
+        withTextFit(minOf(fit, roomFit)) {
+            // Compose reserves the artist row first. Measure the actual font before placing the
+            // block so the two baselines follow the watch size, including when a row is hidden.
+            val width = dp(layout.width)
+            val artistHeight = if (artistShown) maxOf(artistLineHeight(dp(11f)),
+                    if (iconScale > 0f) dp(artistLine) * sourceIconTypographySpec.scale else 0f) else 0f
+            val gap = if (showTrackTitle && artistShown) dp(2f) else 0f
+            val title = if (!showTrackTitle) null else planTitle(width, dp(16f), dp(12f),
+                    maxLines = if (artistShown) 1 else TitleBand.lineCeiling(layout.band,
+                            titleLine - 2f, titleTypographySpec.scale))
+            val titleHeight = if (title == null) 0f else {
+                textPaint.typeface = titleTypeface(bold = true)
+                textPaint.textSize = title.size
+                naturalLineHeight() * title.lines.size
             }
-            // Artist, or the "Playback Stopped" status in white while paused (the watch's expressive
-            // face mirrors the same textArtist line the classic face swaps).
-            if (isPlayingShown() && showTrackArtist) {
-                drawArtistLine(
-                        canvas, displayArtist(), cx, textTop + dp(57f), radius * 1.45f,
-                        artistColor, dp(12f), sourceGlyph = true, glyphSize = dp(13f))
-            } else if (!isPlayingShown()) {
-                // Status copy stays neutral white and keeps the mark beside it, as the face does.
-                drawArtistLine(
-                        canvas, context.getString(R.string.preview_playback_stopped),
-                        cx, textTop + dp(57f), radius * 1.45f,
-                        Color.WHITE, dp(12f), sourceGlyph = true, glyphSize = dp(13f))
+            val heightDp = (titleHeight + gap + artistHeight) / geometry.dpScale
+            val top = screenTop + dp(layout.top(heightDp))
+            if (title != null) {
+                drawTitlePlan(canvas, title, cx, baselineUnder(top), width, titleAlpha(Color.WHITE))
+            }
+            if (artistShown) {
+                artistLineHeight(dp(11f))
+                drawArtistLine(canvas,
+                        if (isPlayingShown()) displayArtist() else context.getString(R.string.preview_playback_stopped),
+                        cx, baselineUnder(top + titleHeight + gap, artistHeight), width,
+                        if (isPlayingShown()) artistTextColor() else Color.WHITE, dp(11f),
+                        sourceGlyph = true, glyphSize = dp(artistLine))
             }
         }
 
         drawExpressiveTransport(canvas, cx, cy, dp)
-
-        if (trackTimeVisible()) drawTransportTime(canvas, geometryFor(cx, cy), dp)
-
-        // The watch's expressive face has no default queue/volume/overflow trio - that row is
-        // left entirely to the user's configured mini buttons.
-        drawBottomChrome(canvas, cx, cy, radius, dp, "expressive")
+        if (trackTimeVisible()) drawTransportTime(canvas, geometry, dp)
+        drawBottomChrome(canvas, cx, cy, geometry.radius, dp, "expressive")
     }
 
     /** Expressive's previous, play in its ring and next, around the middle at [cx], [cy]. They are its

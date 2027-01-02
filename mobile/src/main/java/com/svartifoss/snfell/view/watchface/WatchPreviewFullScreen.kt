@@ -51,13 +51,14 @@ object WatchPreviewFullScreen {
     fun show(
             activity: Activity,
             onDismiss: () -> Unit = {},
+            host: LifecycleOwner? = activity as? LifecycleOwner,
             configure: (WatchPreviewView) -> Unit
     ): WatchPreviewView? {
         val content = inflate(activity) ?: return null
         val preview = content.findViewById<WatchPreviewView>(R.id.watch_preview_fullscreen)
         sizeToScreen(activity, preview)
         configure(preview)
-        return if (present(activity, content, onDismiss)) preview else null
+        return if (present(activity, content, onDismiss, host)) preview else null
     }
 
     /**
@@ -98,7 +99,12 @@ object WatchPreviewFullScreen {
         }
     }
 
-    private fun present(activity: Activity, content: FrameLayout, onDismiss: () -> Unit): Boolean {
+    private fun present(
+            activity: Activity,
+            content: FrameLayout,
+            onDismiss: () -> Unit,
+            host: LifecycleOwner? = activity as? LifecycleOwner
+    ): Boolean {
         val dialog = Dialog(activity, R.style.SvtfsFullScreenPreviewDialog).apply {
             setContentView(content, ViewGroup.LayoutParams(
                     ViewGroup.LayoutParams.MATCH_PARENT,
@@ -113,7 +119,6 @@ object WatchPreviewFullScreen {
                 if (dialog.isShowing) dialog.dismiss()
             }
         }
-        val host = activity as? LifecycleOwner
         host?.lifecycle?.addObserver(closeWithHost)
         dialog.setOnDismissListener {
             host?.lifecycle?.removeObserver(closeWithHost)
