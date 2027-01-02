@@ -994,14 +994,15 @@ class WatchFaceFragment : Fragment() {
     internal fun onWatchPreferenceInteraction(
         section: String,
         key: String,
-        candidateValue: Any?
+        candidateValue: Any?,
+        companions: Map<String, Any?> = emptyMap()
     ) {
         if (_binding == null || activeSection != section) return
         selectedPreviewPreference = key
         // The source and the file it points at are two separate edits, and the miniature has to
         // answer both - so this runs for any interaction rather than being keyed to one row.
         refreshCustomBackdrop()
-        previews { it.showPreference(key, candidateValue) }
+        previews { it.showPreference(key, candidateValue, companions) }
     }
 
     /** WatchInfo may have arrived only once, long before this dialog had a view. */
