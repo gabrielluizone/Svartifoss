@@ -1,0 +1,346 @@
+package com.svartifoss.snfell.watch.screenshots
+
+import android.app.Activity
+import android.app.Instrumentation
+import android.content.Context
+import android.graphics.Bitmap
+import android.graphics.Canvas
+import android.graphics.Color
+import android.graphics.LinearGradient
+import android.graphics.Paint
+import android.graphics.RectF
+import android.graphics.Shader
+import android.os.Handler
+import android.os.HandlerThread
+import android.os.SystemClock
+import android.view.PixelCopy
+import androidx.lifecycle.lifecycleScope
+import androidx.preference.PreferenceManager
+import androidx.test.core.app.ActivityScenario
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import androidx.test.platform.app.InstrumentationRegistry
+import androidx.wear.ambient.AmbientLifecycleObserver
+import com.matejdro.wearutils.companionnotice.PhoneAppNoticeActivity
+import com.matejdro.wearutils.lifecycle.Resource
+import com.svartifoss.snfell.common.CustomLists
+import com.svartifoss.snfell.common.FaceScopedPreferences
+import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.pieces.LayoutPiece
+import com.svartifoss.snfell.common.pieces.LayoutPieces
+import com.svartifoss.snfell.proto.CustomList
+import com.svartifoss.snfell.proto.MusicState
+import com.svartifoss.snfell.watch.communication.CustomListItemWithIcon
+import com.svartifoss.snfell.watch.communication.CustomListWithBitmaps
+import com.svartifoss.snfell.watch.config.PreferencesBus
+import com.svartifoss.snfell.watch.debug.SimulatedSongReceiver
+import com.svartifoss.snfell.watch.view.MainActivity
+import com.svartifoss.snfell.watch.view.guide.GestureTip
+import com.svartifoss.snfell.watch.view.guide.GestureTips
+import dagger.hilt.android.EntryPointAccessors
+import java.io.File
+import java.util.concurrent.CountDownLatch
+import java.util.concurrent.TimeUnit
+import kotlin.math.abs
+import kotlinx.coroutines.Job
+import org.json.JSONObject
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/**
+ * Every layout with every one of [LayoutPieces] changed, in the real player on the watch. It only
+ * measures: `.github/ci/layout_pieces.py` compares it with what the phone offers and draws, and says
+ * which setting does nothing on the wrist. `pieces_watch_<layout>.png` has the pictures.
+ */
+@RunWith(AndroidJUnit4::class)
+class LayoutPiecesDeviceTest {
+
+    private val instrumentation get() = InstrumentationRegistry.getInstrumentation()
+    private val context: Context get() = instrumentation.targetContext
+    private val prefs by lazy { PreferenceManager.getDefaultSharedPreferences(context) }
+
+    @Test fun part0() = sweep(0)
+    @Test fun part1() = sweep(1)
+    @Test fun part2() = sweep(2)
+    @Test fun part3() = sweep(3)
+    @Test fun part4() = sweep(4)
+    @Test fun part5() = sweep(5)
+    @Test fun part6() = sweep(6)
+    @Test fun part7() = sweep(7)
+    @Test fun part8() = sweep(8)
+    @Test fun part9() = sweep(9)
+
+    private fun sweep(part: Int) = onDevice {
+        LayoutPieces.facesOf(ThemeAppearance.ALLOWED_BASE_FACES)
+                .filterIndexed { index, _ -> index % PARTS == part }
+                .forEach { face ->
+                    val report = StringBuilder()
+                    runCatching { Patience.within(minutes = 6, face) { survey(face, report) } }.onFailure {
+                        android.util.Log.w("Screenshots", "pieces of $face", it)
+                        report.append("$face\t-\tfailed\t${it.javaClass.simpleName}\n")
+                    }
+                    keep("pieces_watch_$face.tsv") { it.writeText(report.toString()) }
+                }
+    }
+
+    private fun onDevice(work: () -> Unit) {
+        DeviceScreenshots.prepare()
+        for (scale in listOf("animator_duration_scale", "transition_animation_scale", "window_animation_scale"))
+            DeviceScreenshots.shell("settings put global $scale 0")
+        DeviceScreenshots.shell("svc power stayon true")
+        val local = context.getSharedPreferences("local_ui_state", Context.MODE_PRIVATE)
+        local.edit().putInt("gesture_guide_version", 99).commit()
+        GestureTip.entries.forEach { GestureTips.noteUsed(local, it) }
+        runCatching {
+            instrumentation.uiAutomation.grantRuntimePermission(
+                    context.packageName, "android.permission.POST_NOTIFICATIONS")
+        }
+        val notice = instrumentation.addMonitor(PhoneAppNoticeActivity::class.java.name,
+                Instrumentation.ActivityResult(Activity.RESULT_CANCELED, null), true)
+        ship()
+        try {
+            work()
+        } finally {
+            instrumentation.removeMonitor(notice)
+        }
+    }
+
+    private fun survey(face: String, report: StringBuilder) {
+        seen.clear()
+        song = null
+        wear(face, emptyMap())
+        ActivityScenario.launch<MainActivity>(DeviceScreenshots.intentFor(MainActivity::class.java)).use { scenario ->
+            lateinit var player: MainActivity
+            scenario.onActivity {
+                player = it
+                // Without a phone the player closes after some five seconds. The look for one is
+                // the first thing it starts.
+                it.lifecycleScope.coroutineContext[Job]!!.children.first().cancel()
+            }
+            play(long = false)
+            SystemClock.sleep(1_500)
+            val cells = ArrayList<Pair<String, List<Bitmap>>>()
+            for (piece in LayoutPieces.ALL.filterNot { it.onPhone }.sortedBy(::sitting)) {
+                check(!player.isFinishing) { "closed at $piece" }
+                val key = piece.key(face)
+                fun shoot() = piece.values.map { picture(player, face, piece.given + (key to it), piece.long, piece.dimmed, piece.paused) }
+                var minute = minute()
+                var pictures = shoot()
+                if (minute() != minute) {
+                    seen.clear()
+                    minute = minute()
+                    pictures = shoot()
+                }
+                val changed = pictures.drop(1).minOf { differs(pictures[0], it) }
+                report.append("$face\t$piece\t-\t$changed\n")
+                cells += piece.id to pictures.take(2)
+            }
+            sheet(face, cells)
+            val strip = Bitmap.createBitmap(SIZE * 3, SIZE, Bitmap.Config.ARGB_8888)
+            listOf(picture(player, face, emptyMap(), long = false, dim = false),
+                    picture(player, face, emptyMap(), long = true, dim = false),
+                    picture(player, face, emptyMap(), long = false, dim = true)).forEachIndexed { at, picture ->
+                Canvas(strip).drawBitmap(picture, (at * SIZE).toFloat(), 0f, null)
+            }
+            keep("base_watch_$face.png") { file ->
+                file.outputStream().use { strip.compress(Bitmap.CompressFormat.PNG, 100, it) }
+            }
+        }
+    }
+
+    /** The pieces that are asked of the same song one after the other. */
+    private fun sitting(piece: LayoutPiece): Int = if (piece.dimmed) 3 else if (piece.paused) 2 else if (piece.long) 1 else 0
+
+    private fun minute() = System.currentTimeMillis() / 60_000L
+
+    private val seen = HashMap<String, Bitmap>()
+    private var song: Pair<Boolean, Boolean>? = null
+    private var dimmed = false
+
+    private fun picture(
+            player: MainActivity, face: String, settings: Map<String, Any>, long: Boolean, dim: Boolean,
+            paused: Boolean = false
+    ): Bitmap = seen.getOrPut("$long $dim $paused ${settings.toSortedMap()} ${minute()}") {
+        if (dimmed) ambient(player, false)
+        play(long, paused)
+        wear(face, settings)
+        PreferencesBus.postValue(prefs)
+        Patience.idle(instrumentation)
+        if (dim) {
+            SystemClock.sleep(150)
+            ambient(player, true)
+        }
+        SystemClock.sleep(if (dim) 500 else 300)
+        settled(player)
+    }
+
+    /** The screen once it has stopped changing. */
+    private fun settled(player: MainActivity): Bitmap {
+        var last = screen(player)
+        var same = 0
+        repeat(14) {
+            SystemClock.sleep(70)
+            val now = screen(player)
+            if (now.sameAs(last)) same++ else same = 0
+            last = now
+            if (same == 2) return last
+        }
+        return last
+    }
+
+    private val copies by lazy { Handler(HandlerThread("copies").apply { start() }.looper) }
+
+    private fun screen(player: MainActivity): Bitmap {
+        val picture = Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888)
+        val done = CountDownLatch(1)
+        PixelCopy.request(player.window, picture, { done.countDown() }, copies)
+        done.await(3, TimeUnit.SECONDS)
+        return picture
+    }
+
+    private fun ambient(player: MainActivity, on: Boolean) {
+        dimmed = on
+        instrumentation.runOnMainSync {
+            val callback = MainActivity::class.java.getDeclaredField("ambientCallback")
+                    .apply { isAccessible = true }
+                    .get(player) as AmbientLifecycleObserver.AmbientLifecycleCallback
+            if (on) callback.onEnterAmbient(AmbientLifecycleObserver.AmbientDetails(false, false))
+            else callback.onExitAmbient()
+        }
+    }
+
+    private val connection by lazy {
+        EntryPointAccessors.fromApplication(
+                context.applicationContext, SimulatedSongReceiver.Access::class.java).phoneConnection()
+    }
+
+    /** A song that stands still, with an app's mark, three buttons and a queue. */
+    private fun play(long: Boolean, paused: Boolean = false) {
+        if (song == long to paused) return
+        val first = song == null
+        song = long to paused
+        val title = if (long) LayoutPieces.LONG_TITLE else "Harbour Lights"
+        val artist = if (long) LayoutPieces.LONG_ARTIST else "The Long Weekend"
+        instrumentation.runOnMainSync {
+            if (first) SimulatedSongReceiver().onReceive(context, android.content.Intent()
+                    .putExtra("title", title).putExtra("artist", artist).putExtra("cover", cover.path)
+                    .putExtra("position", 83_000L).putExtra("duration", 236_000L)
+                    .putExtra("playing", true).putExtra("buttons", true))
+            val state = MusicState.newBuilder().setTitle(title).setArtist(artist).setPlaying(!paused)
+                    .setPositionMs(83_400L).setDurationMs(236_000L).setPositionAgeMs(0L)
+                    .setPlaybackSpeed(.00001f).setSeekable(true).setVolume(.5f).build()
+            connection.playbackClock.onMusicState(state, SystemClock.elapsedRealtime())
+            connection.musicState.postValue(Resource.success(state))
+            connection.sourceIcon.postValue(mark)
+            fun entry(id: String, name: String, by: String) = CustomListItemWithIcon(
+                    CustomList.ListEntry.newBuilder().setEntryId(id).setEntryTitle(name).setEntrySubtitle(by).build(), null)
+            connection.customList.postValue(CustomListWithBitmaps(1L, CustomLists.PLAYLIST, listOf(
+                    entry("1", title, artist), entry("2", "Citrus", "Tropical Static"),
+                    entry("3", "Paper Garden", "Sol & Vera")), "1"))
+        }
+        SystemClock.sleep(700)
+    }
+
+    private val mark by lazy {
+        Bitmap.createBitmap(48, 48, Bitmap.Config.ARGB_8888).apply {
+            Canvas(this).drawCircle(24f, 24f, 20f, Paint(1).apply { color = 0xFFFFC800.toInt() })
+        }
+    }
+
+    private val cover by lazy {
+        File(context.cacheDir, "cover_pieces.png").also { file ->
+            val picture = Bitmap.createBitmap(400, 400, Bitmap.Config.ARGB_8888)
+            val ink = Paint(1)
+            Canvas(picture).apply {
+                ink.shader = LinearGradient(0f, 0f, 0f, 400f,
+                        intArrayOf(0xFF2B1B6A.toInt(), 0xFFE0566B.toInt(), 0xFFFFB45A.toInt()), null, Shader.TileMode.CLAMP)
+                drawRect(0f, 0f, 400f, 400f, ink)
+                ink.shader = null
+                ink.color = 0xFFFFE9A8.toInt()
+                drawCircle(265f, 205f, 62f, ink)
+                ink.color = 0xFF17305C.toInt()
+                drawRect(0f, 285f, 400f, 400f, ink)
+                ink.color = 0xFF2C8C8C.toInt()
+                drawRect(40f, 315f, 250f, 327f, ink)
+            }
+            file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+
+    private lateinit var shipped: Map<String, Any?>
+    private var worn: Set<String> = emptySet()
+
+    /** What a new install has. */
+    private fun ship() {
+        val settings = JSONObject(instrumentation.context.assets.open("default_config.json")
+                .bufferedReader().use { it.readText() }).getJSONObject("preferences")
+        prefs.edit().clear().apply {
+            for (key in settings.keys()) when (val value = settings.getJSONObject(key).get("value")) {
+                is Boolean -> putBoolean(key, value)
+                else -> putString(key, value.toString())
+            }
+            putBoolean("wear_album_art_fade", false)
+            putBoolean("wear_album_color_fade", false)
+        }.commit()
+        shipped = HashMap(prefs.all)
+    }
+
+    private fun wear(face: String, settings: Map<String, Any>) {
+        prefs.edit().apply {
+            fun put(key: String, value: Any?) {
+                when (value) {
+                    null -> remove(key)
+                    is Boolean -> putBoolean(key, value)
+                    else -> putString(key, value.toString())
+                }
+            }
+            worn.forEach { put(it, shipped[it]) }
+            putString("wear_screen_face", face)
+            val named = settings.mapKeys { (key, _) -> if (FaceScopedPreferences.isScoped(key)) "$key@$face" else key }
+            named.forEach { (key, value) -> put(key, value) }
+            worn = named.keys
+        }.commit()
+    }
+
+    /** How many of the points a person would see a difference in. */
+    private fun differs(one: Bitmap, other: Bitmap): Int {
+        val first = IntArray(SIZE * SIZE).also { one.getPixels(it, 0, SIZE, 0, 0, SIZE, SIZE) }
+        val second = IntArray(SIZE * SIZE).also { other.getPixels(it, 0, SIZE, 0, 0, SIZE, SIZE) }
+        return first.indices.count { at ->
+            val a = first[at]
+            val b = second[at]
+            abs(Color.red(a) - Color.red(b)) + abs(Color.green(a) - Color.green(b)) + abs(Color.blue(a) - Color.blue(b)) > 36
+        }
+    }
+
+    private fun sheet(face: String, cells: List<Pair<String, List<Bitmap>>>) {
+        val across = 10
+        val cell = 104
+        val sheet = Bitmap.createBitmap(across * (cell * 2 + 8), (cells.size + across - 1) / across * (cell + 16),
+                Bitmap.Config.ARGB_8888)
+        val canvas = Canvas(sheet).apply { drawColor(0xFF303036.toInt()) }
+        val ink = Paint(Paint.ANTI_ALIAS_FLAG or Paint.FILTER_BITMAP_FLAG).apply { color = Color.WHITE; textSize = 12f }
+        cells.forEachIndexed { index, (name, pictures) ->
+            val x = (index % across * (cell * 2 + 8)).toFloat()
+            val y = (index / across * (cell + 16)).toFloat()
+            canvas.drawText(name, x + 2f, y + 12f, ink)
+            pictures.forEachIndexed { at, picture ->
+                val left = x + at * cell
+                canvas.drawBitmap(picture, null, RectF(left, y + 15f, left + cell - 2, y + 13f + cell), ink)
+            }
+        }
+        keep("pieces_watch_$face.png") { file ->
+            file.outputStream().use { sheet.compress(Bitmap.CompressFormat.PNG, 100, it) }
+        }
+    }
+
+    private fun keep(name: String, write: (File) -> Unit) {
+        val file = File(context.getExternalFilesDir(null), name)
+        write(file)
+        DeviceScreenshots.shell("cp ${file.path} ${DeviceScreenshots.DIR}/$name")
+    }
+
+    private companion object {
+        const val SIZE = 227
+        const val PARTS = 10
+    }
+}
