@@ -71,11 +71,11 @@ internal object RoseWindowScene : Scene() {
                 if (on <= 0f) break
                 val tone = tones[petal % 3]
                 val a = angleOf(petal)
-                canvas.drawPath(petals[petal], pen.fill(mix(tone[20], tone[60], on)))
+                canvas.drawPath(petals[petal], pen.fill(mix(tone[20], now.lit(tone[60]), on)))
                 val shimmer = if (now.decorated && now.details) .12f * sin(now.seconds * 1.6f + petal * 1.3f) else 0f
                 canvas.save()
                 canvas.clipPath(petals[petal])
-                pen.glow(x(57f, a), y(57f, a), 22f, tone[90], (.45f + shimmer) * on)
+                pen.glow(x(57f, a), y(57f, a), 22f, now.lit(tone[90]), (.45f + shimmer) * on)
                 canvas.restore()
             }
             if (!now.isMessage) oculus.draw(pen, cover, CENTER, WINDOW_Y, heard = now.moonHeard)

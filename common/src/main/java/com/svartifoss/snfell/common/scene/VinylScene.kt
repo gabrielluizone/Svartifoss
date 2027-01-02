@@ -64,6 +64,9 @@ internal object VinylScene : Scene() {
 
     private fun degrees(angle: Float): Float = angle * 180f / PI.toFloat()
 
+    /** The needle stays in the middle of the record while it does not follow the song. */
+    override val rest: Float get() = .5f
+
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Vinyl(song, pen)
 
     private class Vinyl(song: SceneSong, pen: ScenePen) : Prepared() {
@@ -98,7 +101,8 @@ internal object VinylScene : Scene() {
                 canvas.translate(DISC_X, DISC_Y)
                 canvas.rotate(needleAt(arm))
                 val line = pen.stroke(faded(WHITE, .6f + .4f * now.flow), 1.2f)
-                line.shader = coming
+                val ink = now.heardInk
+                if (ink == null) line.shader = coming else line.color = ink
                 canvas.drawArc(-at, -at, at, at, -100f, 111f, false, line)
                 line.shader = null
                 canvas.restore()

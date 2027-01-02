@@ -51,19 +51,23 @@ internal object EightBitScene : Scene() {
     private class Level(song: SceneSong, pen: ScenePen) : Prepared() {
         private val ground = pen.paint(song.scale) { level(song) }
         private val picture = pen.paint(song.scale) { boxes(song) }
+        private val bar = pen.paint(song.scale) { lifeBar(song) }
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
             if (now.ground) pen.picture(ground)
             pen.picture(picture)
-            val left = lifeOf(now)
-            for (life in 0 until livesOf(left)) {
-                val x = LIFE + 1f + life * STEP
-                canvas.drawRect(x, LIFE_TOP + 1.2f, x + STEP - 1.4f, LIFE_TOP + 6.8f, pen.fill(when {
-                    left > .5f -> GOOD
-                    left > .2f -> FAIR
-                    else -> BAD
-                }))
+            if (now.showHeard) {
+                pen.picture(bar)
+                val left = lifeOf(now)
+                for (life in 0 until livesOf(left)) {
+                    val x = LIFE + 1f + life * STEP
+                    canvas.drawRect(x, LIFE_TOP + 1.2f, x + STEP - 1.4f, LIFE_TOP + 6.8f, pen.fill(now.heardInk ?: when {
+                        left > .5f -> GOOD
+                        left > .2f -> FAIR
+                        else -> BAD
+                    }))
+                }
             }
             // It waits for a button, as it always did.
             if (now.details && (!now.playing || !now.decorated || (now.seconds * 2f).toInt() % 2 == 0)) {
@@ -110,13 +114,16 @@ internal object EightBitScene : Scene() {
         canvas.drawRect(0f, 186f, SIZE, SIZE, fill(faded(BLACK, .55f)))
     }
 
-    /** The life bar, the dialogue box and the name on it. */
-    private fun ScenePen.boxes(song: SceneSong) {
+    /** The frame that the lives of the song are in. */
+    private fun ScenePen.lifeBar(song: SceneSong) {
         text("HP", 51.2f, 43.6f, LETTERS, BLACK)
         text("HP", 50f, 42.4f, LETTERS, song.colors.m[80])
         canvas.drawRect(LIFE - 1.5f, LIFE_TOP - 1.5f, LIFE + LIFE_WIDTH + 1.5f, LIFE_TOP + 9.5f, fill(WHITE))
         canvas.drawRect(LIFE, LIFE_TOP, LIFE + LIFE_WIDTH, LIFE_TOP + 8f, fill(BLACK))
+    }
 
+    /** The dialogue box and the name on it. */
+    private fun ScenePen.boxes(song: SceneSong) {
         box(canvas, LEFT, TOP, WIDTH, HEIGHT, INSIDE)
         if (!song.showArtist || song.artist.isBlank()) return
         val name = song.type.artist.said(song.artist, TextCase.UPPERCASE)

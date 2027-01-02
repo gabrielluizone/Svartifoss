@@ -35,6 +35,9 @@ internal object PorteiraScene : Scene() {
     /** The warm light of the sunset, in the cover's colour. */
     fun sunsetOf(colors: SceneColors): Int = mix(0xFFFF9A4A.toInt(), colors.m[60], .35f)
 
+    /** The sun stands well above the field while it does not set. */
+    override val rest: Float get() = .35f
+
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Porteira(song, pen)
 
     private class Porteira(song: SceneSong, pen: ScenePen) : Prepared() {
@@ -70,7 +73,7 @@ internal object PorteiraScene : Scene() {
 
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
-            val heard = if (now.isMessage) .35f else now.heard
+            val heard = if (now.isMessage) rest else now.heard
             val y = sunAt(heard, now.ground)
             if (now.ground) pen.picture(sky)
             if (now.details) pen.glow(CENTER, y, SUN * 2.6f, sunset, .45f * (1f - .5f * heard))

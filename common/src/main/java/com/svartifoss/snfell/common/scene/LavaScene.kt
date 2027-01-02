@@ -97,12 +97,15 @@ internal object LavaScene : Scene() {
             canvas.restore()
             pen.picture(metal)
             bandBox.set(CENTER - band / 2f, BAND_Y, CENTER + band / 2f, BAND_Y + 4f)
-            canvas.drawRoundRect(bandBox, 2f, 2f, pen.fill(faded(ScenePen.BLACK, .55f)))
+            if (now.showHeard) canvas.drawRoundRect(bandBox, 2f, 2f, pen.fill(faded(ScenePen.BLACK, .55f)))
             if (!now.isMessage) {
-                val heard = now.heard.coerceIn(0f, 1f)
-                bandBox.right = bandBox.left + maxOf(4f, band * heard)
-                canvas.drawRoundRect(bandBox, 2f, 2f, pen.fill(lit))
-                pen.glow(CENTER - band / 2f + band * heard, BAND_Y + 2f, 8f, lit, .6f)
+                if (now.showHeard) {
+                    val lit = now.lit(lit)
+                    val heard = now.heard.coerceIn(0f, 1f)
+                    bandBox.right = bandBox.left + maxOf(4f, band * heard)
+                    canvas.drawRoundRect(bandBox, 2f, 2f, pen.fill(lit))
+                    pen.glow(CENTER - band / 2f + band * heard, BAND_Y + 2f, 8f, lit, .6f)
+                }
                 pen.pausedMark(CENTER, 98f, 13f, shown = 1f - now.flow)
             }
         }

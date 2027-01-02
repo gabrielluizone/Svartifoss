@@ -42,6 +42,9 @@ internal object HourglassScene : Scene() {
     /** How high the pile below is. */
     fun pileAt(heard: Float): Float = heard.coerceIn(0f, 1f) * PILE
 
+    /** Half of the sand is in each glass while it does not run. */
+    override val rest: Float get() = .5f
+
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Hourglass(song, pen)
 
     private class Hourglass(song: SceneSong, pen: ScenePen) : Prepared() {
@@ -52,8 +55,15 @@ internal object HourglassScene : Scene() {
         private val stream = mix(song.colors.m[80], 0xFFF4E6C8.toInt(), .4f)
         private val light = song.colors.m[30]
 
+        private fun sand(pen: ScenePen, now: SceneMoment, top: Float) {
+            val ink = now.heardInk
+            if (ink == null) pen.picture(sand, CENTER - 40f, top, 80f, 130f)
+            else pen.canvas.drawRect(CENTER - 40f, top, CENTER + 40f, top + 130f, pen.fill(ink))
+        }
+
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
+            val stream = now.lit(stream)
             if (now.details) pen.glow(CENTER, 100f, 110f, light, .35f)
             val heard = if (now.isMessage) 0f else now.heard
             val surface = surfaceAt(heard)
@@ -66,7 +76,7 @@ internal object HourglassScene : Scene() {
             canvas.save()
             canvas.clipPath(glass)
             canvas.clipPath(upper)
-            pen.picture(sand, CENTER - 40f, TOP - 4f, 80f, 130f)
+            sand(pen, now, TOP - 4f)
             canvas.restore()
 
             val high = pileAt(heard)
@@ -81,7 +91,7 @@ internal object HourglassScene : Scene() {
             canvas.save()
             canvas.clipPath(glass)
             canvas.clipPath(lower)
-            pen.picture(sand, CENTER - 40f, FOOT - 130f, 80f, 130f)
+            sand(pen, now, FOOT - 130f)
             canvas.restore()
 
             if (!now.isMessage && heard < .999f && now.flow > .01f) {

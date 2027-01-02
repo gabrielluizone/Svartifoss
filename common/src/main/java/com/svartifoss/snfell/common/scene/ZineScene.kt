@@ -67,7 +67,7 @@ internal object ZineScene : Scene() {
             canvas.restore()
             if (!now.isMessage) pen.pausedMark(CENTER, COVER_Y, 15f, shown = 1f - now.flow)
             if (title != null && !now.isMessage) pen.picture(title, 0f, TITLE_Y - 18f, SIZE, 30f)
-            if (now.isMessage) return
+            if (now.isMessage || !now.showHeard) return
             val heard = now.heard.coerceIn(.01f, 1f)
             val end = (63 * heard).toInt().coerceAtLeast(1)
             line.rewind()
@@ -75,7 +75,7 @@ internal object ZineScene : Scene() {
                 val x = CENTER - LINE + index * 2f * LINE / 63f
                 if (index == 0) line.moveTo(x, LINE_Y + wobble[0]) else line.lineTo(x, LINE_Y + wobble[index])
             }
-            canvas.drawPath(line, pen.stroke(inkOn(now.ground), 2.4f, round = true))
+            canvas.drawPath(line, pen.stroke(now.lit(inkOn(now.ground)), 2.4f, round = true))
         }
 
         private fun strip(pen: ScenePen, x: Float, y: Float, degrees: Float) {

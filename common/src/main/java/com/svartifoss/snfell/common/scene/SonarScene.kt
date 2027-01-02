@@ -62,8 +62,8 @@ internal object SonarScene : Scene() {
             val canvas = pen.canvas
             if (now.ground) canvas.drawColor(glass)
             pen.picture(grid)
-            if (!now.isMessage) {
-                canvas.drawArc(box, -90f, 360f * now.heard.coerceIn(.004f, 1f), false, pen.stroke(lit, 2.2f))
+            if (!now.isMessage && now.showHeard) {
+                canvas.drawArc(box, -90f, 360f * now.heard.coerceIn(.004f, 1f), false, pen.stroke(now.lit(lit), 2.2f))
             }
             val angle = now.seconds * TURN + .6f - PI.toFloat() / 2f
             turn.setRotate((angle - 1.1f) * 180f / PI.toFloat())

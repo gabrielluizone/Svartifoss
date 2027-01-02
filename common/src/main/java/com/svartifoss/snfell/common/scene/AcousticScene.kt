@@ -53,13 +53,13 @@ internal object AcousticScene : Scene() {
         override fun draw(pen: ScenePen, now: SceneMoment) {
             pen.picture(guitar)
             window?.night(pen.canvas, now.moonHeard)
-            val steps = if (now.isMessage) 0 else Rosette.stepsAt(now.progress)
+            val steps = if (now.isMessage || !now.showHeard) 0 else Rosette.stepsAt(now.progress)
             if (steps > 0) {
                 if (steps != sliced) {
                     sliced = steps
                     Rosette.litPart(slice, steps, CENTER, CENTER, 1f)
                 }
-                pen.canvas.drawPath(slice, pen.shade(lit))
+                pen.canvas.drawPath(slice, now.heardInk?.let(pen::fill) ?: pen.shade(lit))
             }
             if (!now.acousticStrings) return
             val ringing = if (now.isMessage || !now.decorated) 0f else now.flow

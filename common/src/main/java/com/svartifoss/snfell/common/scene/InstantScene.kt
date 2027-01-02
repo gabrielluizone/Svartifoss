@@ -79,7 +79,7 @@ internal object InstantScene : Scene() {
             val top = CENTER_Y - TALL / 2f + EDGE
             // A stream has no start to count from, so its photo is there at once. So is one that was
             // on top before.
-            val done = empty || card?.returned == true || (card?.live ?: (now.progress == null))
+            val done = empty || !now.showHeard || card?.returned == true || (card?.live ?: (now.progress == null))
             val dark = if (done) 0f else (1f - developed(card?.positionMs ?: now.positionMs)) * (card?.shows ?: 1f)
             if (dark > 0f) {
                 canvas.drawRect(left, top, left + PHOTO, top + PHOTO, pen.fill(faded(0xFF26241E.toInt(), dark * .92f)))

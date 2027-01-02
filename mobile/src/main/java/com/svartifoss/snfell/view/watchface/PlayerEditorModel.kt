@@ -174,10 +174,11 @@ internal object PlayerEditorModel {
      * Frame's bar along the bottom of its cover are both drawn, both honour the switch on the
      * watch, and none of the three knew about either, so the control was hidden on the phone while
      * the watch went on obeying it. Every other face ignores the switch entirely, so offering it
-     * there reads as broken rather than as inapplicable.
+     * there reads as broken rather than as inapplicable. The drawn layouts are here since they can
+     * leave their line, ring or hand out, or stand still where the whole drawing is the progress.
      */
     val INTERNAL_PROGRESS_FACES: Set<String> = setOf(
-            "poster", "studio", "verse", "ribbon", "frame") + TransportRow.faces + SceneFaces.WITH_BUTTONS
+            "poster", "studio", "verse", "ribbon", "frame") + TransportRow.faces + SceneFaces.PROGRESSING
 
     /**
      * Faces where [MiscPreferences.WEAR_PLAYER_CONTROLS_VISIBLE] hides something.

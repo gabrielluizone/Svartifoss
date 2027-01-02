@@ -110,7 +110,8 @@ internal object PenzanceScene : Scene() {
                 }
             }
             val lit = if (now.isMessage) 0f else litAt(now.heard)
-            for (mark in 0 until MARKS) {
+            val amber = now.lit(amber)
+            if (now.showHeard) for (mark in 0 until MARKS) {
                 val angle = -PI.toFloat() / 2f + mark / MARKS.toFloat() * 2f * PI.toFloat()
                 val color = when {
                     mark < lit.toInt() -> amber

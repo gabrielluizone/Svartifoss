@@ -111,6 +111,7 @@ internal object ParedaoScene : Scene() {
         }
 
         private fun drawMeter(pen: ScenePen, now: SceneMoment) {
+            if (!now.showHeard) return
             val canvas = pen.canvas
             val lit = if (now.isMessage) 0 else litAt(now.heard)
             val gap = 1.2f
@@ -119,7 +120,7 @@ internal object ParedaoScene : Scene() {
                 val left = meterLeft + index * (width + gap)
                 segment.set(left, METER_Y - 3f, left + width, METER_Y + 3f)
                 val on = index < lit
-                canvas.drawRoundRect(segment, 1f, 1f, pen.fill(if (on) meter[index] else faded(meter[index], .16f)))
+                canvas.drawRoundRect(segment, 1f, 1f, pen.fill(now.lit(meter[index]).let { if (on) it else faded(it, .16f) }))
             }
         }
     }

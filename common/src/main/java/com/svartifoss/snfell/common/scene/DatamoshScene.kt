@@ -92,14 +92,14 @@ internal object DatamoshScene : Scene() {
                 }
             }
             if (!now.isMessage) pen.pausedMark(CENTER, COVER_Y, 15f, shown = 1f - now.flow)
-            if (now.isMessage) return
+            if (now.isMessage || !now.showHeard) return
             val wide = BARS_WIDE / BARS
             val left = CENTER - BARS_WIDE / 2f
             val current = (now.heard.coerceIn(0f, 1f) * BARS).toInt()
             for (bar in 0 until BARS) {
                 val color = when {
                     bar == current && now.playing && now.decorated && now.details -> if (step % 2 == 0) cyan else magenta
-                    (bar + .5f) / BARS <= now.heard -> WHITE
+                    (bar + .5f) / BARS <= now.heard -> now.lit(WHITE)
                     else -> faded(WHITE, .18f)
                 }
                 canvas.drawRect(left + bar * wide + .4f, BARS_Y - heights[bar] / 2f, left + (bar + 1) * wide - .5f,

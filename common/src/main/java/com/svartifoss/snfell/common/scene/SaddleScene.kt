@@ -58,12 +58,12 @@ internal object SaddleScene : Scene() {
                 if (stitch < sewn) {
                     val dx = -sin(angle) * 1.7f
                     val dy = cos(angle) * 1.7f
-                    canvas.drawLine(x - dx, y - dy, x + dx, y + dy, pen.stroke(thread, 1.3f, round = true))
+                    canvas.drawLine(x - dx, y - dy, x + dx, y + dy, pen.stroke(now.lit(thread), 1.3f, round = true))
                 } else canvas.drawCircle(x, y, .55f, pen.fill(faded(BLACK, .55f)))
             }
-            if (now.details && !now.isMessage && now.flow > .01f) {
+            if (now.details && !now.isMessage && now.showHeard && now.flow > .01f) {
                 val angle = -PI.toFloat() / 2f + sewn / STITCHES.toFloat() * 2f * PI.toFloat()
-                pen.glow(CENTER + SEAM * cos(angle), CENTER + SEAM * sin(angle), 6f, thread, .5f * now.flow)
+                pen.glow(CENTER + SEAM * cos(angle), CENTER + SEAM * sin(angle), 6f, now.lit(thread), .5f * now.flow)
             }
             if (now.details) {
                 canvas.drawPath(pressed, pen.fill(faded(BLACK, .35f)))

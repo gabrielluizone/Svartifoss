@@ -78,7 +78,7 @@ internal object HaloScene : Scene() {
             pen.picture(if (now.details) dim else ring, if (now.isMessage) .5f else .34f)
             if (!now.isMessage) {
                 shine(pen, now)
-                dog(pen, now, dogAt(now.heard), beat)
+                if (now.showHeard) dog(pen, now, dogAt(now.heard), beat)
             }
             if (now.details) crystals(pen, now)
             disc.draw(pen, cover, CENTER, SUN_Y, heard = now.moonHeard)
@@ -103,6 +103,8 @@ internal object HaloScene : Scene() {
 
         private fun dog(pen: ScenePen, now: SceneMoment, at: Float, beat: Float) {
             val canvas = pen.canvas
+            val light = now.lit(light)
+            val core = now.lit(core)
             val x = CENTER + RING * cos(at)
             val y = SUN_Y + RING * sin(at)
             // Its light runs out away from the sun.
@@ -112,7 +114,7 @@ internal object HaloScene : Scene() {
             canvas.translate(CENTER, SUN_Y)
             canvas.rotate(degrees(at))
             val line = pen.stroke(WHITE, 3.4f)
-            line.shader = drawnOut
+            if (now.heardInk == null) line.shader = drawnOut else line.color = faded(core, .45f)
             canvas.drawArc(-RING, -RING, RING, RING, -16f, 32f, false, line)
             line.shader = null
             canvas.restore()

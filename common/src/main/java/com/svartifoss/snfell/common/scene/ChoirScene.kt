@@ -81,7 +81,8 @@ internal object ChoirScene : Scene() {
             if (now.ground) pen.picture(ground)
             val gold = if (now.isMessage) 0 else goldAt(now.heard)
             for (pipe in 0 until PIPES) {
-                canvas.drawPath(shapes[pipe], pen.shade(if (pipe < gold) lit[pipe] else unlit[pipe]))
+                canvas.drawPath(shapes[pipe], now.heardInk?.takeIf { pipe < gold }?.let(pen::fill)
+                        ?: pen.shade(if (pipe < gold) lit[pipe] else unlit[pipe]))
                 if (now.details) {
                     val wave = now.flow * max(0f, sin(now.seconds * 3f - pipe * .55f)).let { it * it * it * it * it * it }
                     if (wave > .01f) canvas.drawPath(shapes[pipe], pen.fill(faded(WHITE, .45f * wave)))

@@ -148,7 +148,7 @@ internal object WatchSearchTargetResolver {
         }
         if (key in sourceIconRows && !FaceElements.drawsSourceIcon(face) ||
                 isTrackTimeRow(key) && !FaceElements.drawsTrackTime(face) ||
-                key.startsWith("wear_clock_") && !FaceElements.writesClock(face) ||
+                (key.startsWith("wear_clock_font") || key == "wear_clock_opacity") && !FaceElements.writesClock(face) ||
                 key == "wear_show_up_next_pill" && !FaceElements.drawsUpNextPill(face)) {
             return redirect(WatchFacePrefsFragment.SECTION_STYLE, "wear_screen_face")
         }

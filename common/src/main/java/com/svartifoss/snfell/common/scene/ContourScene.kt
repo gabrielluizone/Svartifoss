@@ -115,7 +115,8 @@ internal object ContourScene : Scene() {
             if (now.ground) canvas.drawColor(paper)
             pen.picture(map)
             canvas.drawPath(whole, dashes)
-            if (now.isMessage) return
+            if (now.isMessage || !now.showHeard) return
+            val trail = now.lit(trail)
             val goal = lengths[STOPS - 1] * now.heard.coerceIn(0f, 1f)
             walked.rewind()
             walked.moveTo(stops[0], stops[1])

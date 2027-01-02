@@ -111,16 +111,18 @@ internal object PhotocardScene : Scene() {
             }
             canvas.restore()
             if (!now.isMessage) {
-                val end = lerp(barLeft, barRight, now.heard.coerceIn(0f, 1f))
-                canvas.drawLine(barLeft, BAR_Y, barRight, BAR_Y, pen.stroke(faded(WHITE, .22f), 5f, round = true))
-                canvas.drawLine(barLeft, BAR_Y, end, BAR_Y, pen.stroke(pink, 5f, round = true))
-                val size = 4.6f * (1f + .2f * beat)
-                heart.rewind()
-                heart.moveTo(end, BAR_Y + size * .9f)
-                heart.cubicTo(end - size * 1.6f, BAR_Y - size * .1f, end - size * .7f, BAR_Y - size * 1.3f, end, BAR_Y - size * .4f)
-                heart.cubicTo(end + size * .7f, BAR_Y - size * 1.3f, end + size * 1.6f, BAR_Y - size * .1f, end, BAR_Y + size * .9f)
-                heart.close()
-                canvas.drawPath(heart, pen.fill(WHITE))
+                if (now.showHeard) {
+                    val end = lerp(barLeft, barRight, now.heard.coerceIn(0f, 1f))
+                    canvas.drawLine(barLeft, BAR_Y, barRight, BAR_Y, pen.stroke(faded(WHITE, .22f), 5f, round = true))
+                    canvas.drawLine(barLeft, BAR_Y, end, BAR_Y, pen.stroke(now.lit(pink), 5f, round = true))
+                    val size = 4.6f * (1f + .2f * beat)
+                    heart.rewind()
+                    heart.moveTo(end, BAR_Y + size * .9f)
+                    heart.cubicTo(end - size * 1.6f, BAR_Y - size * .1f, end - size * .7f, BAR_Y - size * 1.3f, end, BAR_Y - size * .4f)
+                    heart.cubicTo(end + size * .7f, BAR_Y - size * 1.3f, end + size * 1.6f, BAR_Y - size * .1f, end, BAR_Y + size * .9f)
+                    heart.close()
+                    canvas.drawPath(heart, pen.fill(WHITE))
+                }
                 pen.pausedMark(CENTER, CARD_Y, 14f, shown = 1f - now.flow)
             }
         }

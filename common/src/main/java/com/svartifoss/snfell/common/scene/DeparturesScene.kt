@@ -263,8 +263,8 @@ internal object DeparturesScene : Scene() {
                 lower.draw(pen, titleInk, since)
             }
             artist.draw(pen, artistInk, since)
-            progress.draw(pen, INK, since, if (now.isMessage) 0f else now.heard * progress.flaps,
-                    if (now.flow < .5f) PAUSED else light)
+            if (now.showHeard) progress.draw(pen, INK, since, if (now.isMessage) 0f else now.heard * progress.flaps,
+                    if (now.flow < .5f) PAUSED else now.lit(light))
             times.say(pen, if (now.showTime && !now.isMessage) timeOf(now) else "", CELL,
                     paused = !now.playing && now.showTime && !now.isMessage)
             times.draw(pen, type.time.ink(faded(INK, .72f)), since)

@@ -119,7 +119,7 @@ internal object HerbariumScene : Scene() {
             vine.rewind()
             val last = (STEPS * heard).toInt().coerceAtLeast(1)
             for (step in 0..last) if (step == 0) vine.moveTo(vineX[0], vineY[0]) else vine.lineTo(vineX[step], vineY[step])
-            canvas.drawPath(vine, pen.stroke(stem, 1.2f, round = true))
+            canvas.drawPath(vine, pen.stroke(now.lit(stem), 1.2f, round = true))
             if (now.details) {
                 var u = .03f
                 var index = 0

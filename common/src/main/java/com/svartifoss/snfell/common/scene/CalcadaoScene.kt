@@ -68,10 +68,13 @@ internal object CalcadaoScene : Scene() {
             canvas.drawPath(ring, pen.fill(0xFFF8F4EA.toInt()))
             disc.draw(pen, cover, CENTER, COVER_Y, heard = now.moonHeard)
             if (!now.isMessage) {
-                val end = lerp(lineLeft, lineRight, now.heard.coerceIn(0f, 1f))
-                canvas.drawLine(lineLeft, LINE_Y, lineRight, LINE_Y, pen.stroke(faded(sea, .25f), 2f, round = true))
-                canvas.drawLine(lineLeft, LINE_Y, end, LINE_Y, pen.stroke(sea, 2f, round = true))
-                canvas.drawCircle(end, LINE_Y, 2.6f, pen.fill(mix(sea, WHITE, .5f)))
+                if (now.showHeard) {
+                    val sea = now.lit(sea)
+                    val end = lerp(lineLeft, lineRight, now.heard.coerceIn(0f, 1f))
+                    canvas.drawLine(lineLeft, LINE_Y, lineRight, LINE_Y, pen.stroke(faded(sea, .25f), 2f, round = true))
+                    canvas.drawLine(lineLeft, LINE_Y, end, LINE_Y, pen.stroke(sea, 2f, round = true))
+                    canvas.drawCircle(end, LINE_Y, 2.6f, pen.fill(mix(sea, WHITE, .5f)))
+                }
                 pen.pausedMark(CENTER, COVER_Y, 14f, shown = 1f - now.flow)
             }
         }

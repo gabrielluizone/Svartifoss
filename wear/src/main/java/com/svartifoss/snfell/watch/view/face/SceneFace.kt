@@ -201,6 +201,9 @@ private fun SceneMoment.take(face: SceneFace, state: NowPlayingFaceState, colors
     ground = state.sceneGround
     details = state.sceneDetails
     countdownDrain = state.countdownDrain
+    showHeard = state.showInternalProgress
+    rest = face.scene.rest
+    heardInk = state.progressColor.takeIf { state.progressColorChosen }
     showButtons = state.showsButtons
     // The queue has an order while it is shuffled too, and the player does not follow it.
     nextTitle = if (state.shuffled) "" else state.upNextTitle

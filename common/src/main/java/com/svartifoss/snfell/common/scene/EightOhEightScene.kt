@@ -56,8 +56,9 @@ internal object EightOhEightScene : Scene() {
                 pen.glow(CENTER + sin(puff * 2.1f + now.seconds * .3f) * 50f, 230f - rise * 70f, 30f, smoke,
                         .12f * (1f - rise) * (.4f + .6f * now.flow))
             }
-            canvas.drawArc(ring, 0f, 360f, false, pen.stroke(faded(red, .15f), 3f))
-            if (!now.isMessage) {
+            val red = now.lit(red)
+            if (now.showHeard) canvas.drawArc(ring, 0f, 360f, false, pen.stroke(faded(red, .15f), 3f))
+            if (!now.isMessage && now.showHeard) {
                 val heard = now.heard.coerceIn(.005f, 1f)
                 canvas.drawArc(ring, -90f, 360f * heard, false, pen.stroke(red, 3f, round = true))
                 if (now.details) {

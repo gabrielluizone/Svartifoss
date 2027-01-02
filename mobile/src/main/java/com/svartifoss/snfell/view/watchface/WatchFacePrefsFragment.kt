@@ -1787,10 +1787,6 @@ class WatchFacePrefsFragment : PreferenceFragmentCompatEx() {
                 MiscPreferences.WEAR_NORMAL_COLOR_MULTI.key,
                 MiscPreferences.WEAR_NORMAL_COLOR_MULTI.defaultValue)
 
-        val writesClock = FaceElements.writesClock(readStringPreference("wear_screen_face", "classic"))
-        root.findViewById<View>(R.id.color_editor_target_clock).isVisible = writesClock
-        if (colorTarget == ColorTarget.CLOCK && !writesClock) colorTarget = ColorTarget.TITLE
-
         val targetGroup = root.findViewById<MaterialButtonToggleGroup>(R.id.color_editor_target_group)
         if (targetGroup.checkedButtonId != colorButtonIdFor(colorTarget)) {
             targetGroup.clearOnButtonCheckedListeners()
