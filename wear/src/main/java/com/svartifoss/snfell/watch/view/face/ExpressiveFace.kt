@@ -220,7 +220,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
                             mode = state.titleTextMode,
                             state = text,
                             typography = text.titleTypography,
-                            color = titleTextColor(state, Color.White),
+                            color = titleTextColor(state, state.titleInk),
                             fontSize = 16.sp,
                             fontWeight = FontWeight.Bold,
                             fontFamily = state.titleFont,
@@ -347,7 +347,7 @@ fun ExpressiveFace(state: NowPlayingFaceState, listener: NowPlayingFaceListener)
             TrackTimeText(
                     text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH, shownPositionMs),
                     state = state,
-                    color = if (scrubbing) Color.White else Color.White.copy(alpha = 0.7f),
+                    color = state.timeInk(if (scrubbing) 1f else .7f),
                     fontSize = FaceGeometry.CuratedText.TRANSPORT_TIME_SP.sp,
                     fontFamily = GoogleSansFamily,
                     modifier = Modifier

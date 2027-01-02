@@ -2062,6 +2062,14 @@ internal fun titleTextColor(state: NowPlayingFaceState, designed: Color): Color 
     return Color(chosen).copy(alpha = designed.alpha)
 }
 
+/** The white of a title, as far as it can be read over this cover: see [TextGround]. */
+internal val NowPlayingFaceState.titleInk: Color
+    get() = textGround?.let { Color(it.titleInk) } ?: Color.White
+
+/** The same of a time that the face draws in white at [designed]. */
+internal fun NowPlayingFaceState.timeInk(designed: Float): Color =
+        textGround?.let { Color(it.timeInk(designed)) } ?: Color.White.copy(alpha = designed)
+
 /**
  * Where this face's block of track text should line up, given what the face itself composed.
  *

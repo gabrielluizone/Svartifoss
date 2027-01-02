@@ -153,6 +153,9 @@ import com.svartifoss.snfell.common.SHADING_MAX_PERCENT
 import com.svartifoss.snfell.common.SampledBitmaps
 import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.TextBackdropSpec
+import com.svartifoss.snfell.common.TextArea
+import com.svartifoss.snfell.common.TextAreas
+import com.svartifoss.snfell.common.TextGround
 import com.svartifoss.snfell.common.TextOutlineSpec
 import com.svartifoss.snfell.common.TextOutlineStyle
 import com.svartifoss.snfell.common.TextShadowSpec
@@ -6122,6 +6125,7 @@ class MainActivity : WearCompanionWatchActivity(),
         updateGlass()
         if (!overlayActive) binding.seekBar.ground = playerRingGround()
         applyClassicInk()
+        if (!inAmbient) textGround().let { ground -> updateFaceState { it.copy(textGround = ground) } }
     }
 
     /** What the View faces write in where their design says white: see [applyClassicInk]. */
@@ -7178,18 +7182,24 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
     /**
-     * What is behind the artist line, for [MiscPreferences.WEAR_ARTIST_ADAPTIVE_CONTRAST].
-     *
-     * The band is wide (10%-90%) and sits low (68%-84%), which is where every face puts the artist
-     * relative to a full-bleed cover. It is an approximation - each face places the line slightly
-     * differently - but it is measured on the composed backdrop, so the shading under the line is
-     * part of the answer.
+     * What is behind the artist line, for [MiscPreferences.WEAR_ARTIST_ADAPTIVE_CONTRAST]: read off
+     * the composed backdrop, so the shading under the line is part of the answer.
      */
-    private fun artistBand(): BackdropBand? = sampleBackdropBand(0.10f, 0.90f, 0.68f, 0.84f)
+    private fun artistBand(): BackdropBand? = sampleBackdropBand(TextAreas.artist(screenFace))
 
-    /** The band the title sits on - directly above the artist's, since the title is the taller
-     *  line of the pair on every face. */
-    private fun titleBand(): BackdropBand? = sampleBackdropBand(0.10f, 0.90f, 0.54f, 0.70f)
+    /** What is behind the title. */
+    private fun titleBand(): BackdropBand? = sampleBackdropBand(TextAreas.title(screenFace))
+
+    private fun sampleBackdropBand(area: TextArea): BackdropBand? =
+            sampleBackdropBand(area.left, area.right, area.top, area.bottom)
+
+    /** See [TextGround]. A plate or an outline of the user's choice is what its text reads on. */
+    private fun textGround(): TextGround? =
+            if (screenFace != TransportRow.EXPRESSIVE && screenFace != TransportRow.MATERIAL) null
+            else TextGround(
+                    title = if (titleBackdropSpec.isNone && titleOutlineSpec.isNone) titleBand() else null,
+                    artist = if (artistAdaptiveContrast && artistBackdropSpec.isNone) artistBand() else null,
+                    time = sampleBackdropBand(TextAreas.TIME))
 
     /**
      * The resolved shadow for one element, or null when it draws nothing.

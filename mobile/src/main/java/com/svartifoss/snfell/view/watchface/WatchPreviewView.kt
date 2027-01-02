@@ -151,7 +151,10 @@ import com.svartifoss.snfell.common.QuickPanelTool
 import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.SeekGlyphs
 import com.svartifoss.snfell.common.SeekMarkerVisibility
+import com.svartifoss.snfell.common.TextArea
+import com.svartifoss.snfell.common.TextAreas
 import com.svartifoss.snfell.common.TextBackdropSpec
+import com.svartifoss.snfell.common.TextGround
 import com.svartifoss.snfell.common.VolumeFx
 import com.svartifoss.snfell.common.VolumePanelPlaces
 import com.svartifoss.snfell.common.SeekPanelPlaces
@@ -3840,14 +3843,20 @@ class WatchPreviewView @JvmOverloads constructor(
                     FaceGeometry.Classic.TEXT_BAND_LEFT, FaceGeometry.Classic.TEXT_BAND_RIGHT,
                     FaceGeometry.Classic.TEXT_BAND_TOP, FaceGeometry.Classic.TEXT_BAND_BOTTOM))
 
-    /** The band the title sits on, matching the watch's `titleBand`. */
-    private fun titleBand(): BackdropBand? = sampleBackdropBand(0.10f, 0.90f, 0.54f, 0.70f)
+    /** What is behind the title, where the watch measures it too. */
+    private fun titleBand(): BackdropBand? = sampleBackdropBand(TextAreas.title(face))
 
-    /**
-     * What is behind the artist line. Same band as the watch's `artistBand` (10%-90% wide,
-     * 68%-84% down) so the preview predicts the same correction the watch will apply.
-     */
-    private fun artistBand(): BackdropBand? = sampleBackdropBand(0.10f, 0.90f, 0.68f, 0.84f)
+    /** What is behind the artist line, so that the preview predicts the watch's own correction. */
+    private fun artistBand(): BackdropBand? = sampleBackdropBand(TextAreas.artist(face))
+
+    private fun sampleBackdropBand(area: TextArea): BackdropBand? =
+            sampleBackdropBand(area.left, area.right, area.top, area.bottom)
+
+    /** What is behind the text of Expressive and Material, as the watch's `textGround` has it. */
+    private fun textGround() = TextGround(
+            title = if (titleBackdropSpec.isNone && titleOutlineSpec.isNone) titleBand() else null,
+            artist = if (artistAdaptiveContrast && artistBackdropSpec.isNone) artistBand() else null,
+            time = sampleBackdropBand(TextAreas.TIME))
 
     /** The strip the top-centre clock sits on, matching the watch's `clockBand`. */
     private fun clockBand(): BackdropBand? = sampleBackdropBand(0.35f, 0.65f, 0.02f, 0.15f)
@@ -13277,7 +13286,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 canvas, timeText(), geometry.cx,
                 geometry.cy + dp(TitleBand.transportTimeOffsetDp(
                         minOf(deviceWidthDp, deviceHeightDp), chromeTop)),
-                dp(FaceGeometry.CuratedText.TRANSPORT_TIME_SP), 0xB3FFFFFF.toInt(), fontRegular,
+                dp(FaceGeometry.CuratedText.TRANSPORT_TIME_SP), textGround().timeInk(.70f), fontRegular,
                 align = Paint.Align.CENTER, anchor = TimeAnchor.CENTER)
     }
 
@@ -14466,6 +14475,7 @@ class WatchPreviewView @JvmOverloads constructor(
             glyphDp: Float,
             artistAlpha: Int
     ) {
+        val ground = textGround()
         val cx = geometry.cx
         val screenTop = geometry.cy - geometry.radius
         val artistShown = !isPlayingShown() || showTrackArtist
@@ -14494,15 +14504,16 @@ class WatchPreviewView @JvmOverloads constructor(
             val heightDp = (titleHeight + gap + artistHeight) / geometry.dpScale
             val top = screenTop + dp(layout.top(heightDp))
             if (title != null) {
-                drawTitlePlan(canvas, title, cx, baselineUnder(top), width, titleAlpha(Color.WHITE))
+                drawTitlePlan(canvas, title, cx, baselineUnder(top), width, titleAlpha(ground.titleInk))
             }
             if (artistShown) {
                 artistLineHeight(dp(artistSp))
+                val ink = if (isPlayingShown()) artistTextColor() else ground.titleInk
                 drawArtistLine(canvas,
                         if (isPlayingShown()) displayArtist() else context.getString(R.string.preview_playback_stopped),
                         cx, baselineUnder(top + titleHeight + gap, artistHeight), width,
-                        ColorUtils.setAlphaComponent(
-                                if (isPlayingShown()) artistTextColor() else Color.WHITE, artistAlpha),
+                        ColorUtils.setAlphaComponent(ink,
+                                (ground.artistAlpha(ink, artistAlpha / 255f) * 255f).roundToInt()),
                         dp(artistSp), sourceGlyph = true, glyphSize = dp(glyphDp))
             }
         }

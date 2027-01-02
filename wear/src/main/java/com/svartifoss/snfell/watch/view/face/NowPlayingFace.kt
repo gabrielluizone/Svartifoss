@@ -13,6 +13,7 @@ import androidx.compose.ui.unit.sp
 import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.MoonPhase
 import com.svartifoss.snfell.common.TrackTimeFormat
+import com.svartifoss.snfell.common.TextGround
 import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.glass.GlassBehind
@@ -298,6 +299,8 @@ data class NowPlayingFaceState(
          * back to. Faces read it through [titleTextColor], which preserves their own alpha.
          */
         val titleColor: Int? = null,
+        /** What lies behind the text of Expressive and Material, null on every other face. */
+        val textGround: TextGround? = null,
         /** Queue entry immediately after the current item. The host refreshes it when a visual AOD
          *  that exposes Up Next becomes active. Empty values mean that the playing app did not
          *  publish a usable queue; ambient faces render a quiet unavailable state instead of stale

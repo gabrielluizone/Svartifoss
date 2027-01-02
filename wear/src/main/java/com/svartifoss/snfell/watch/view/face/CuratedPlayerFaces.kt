@@ -44,6 +44,7 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ImageBitmap
@@ -1788,8 +1789,10 @@ internal fun artistOrStatus(state: NowPlayingFaceState): String =
         if (state.playing) state.artist else stringResource(R.string.playback_stopped)
 
 /** Album tint belongs to real metadata; operational stopped/status copy remains neutral white. */
-internal fun artistOrStatusColor(state: NowPlayingFaceState, alpha: Float): Color =
-        (if (state.playing) Color(state.artistColor) else Color.White).copy(alpha = alpha)
+internal fun artistOrStatusColor(state: NowPlayingFaceState, alpha: Float): Color {
+    val ink = if (state.playing) Color(state.artistColor) else state.titleInk
+    return ink.copy(alpha = state.textGround?.artistAlpha(ink.toArgb(), alpha) ?: alpha)
+}
 
 /** Keeps either remaining metadata line centred in the vertical slot previously shared by two
  * lines. With both lines hidden, the face-specific hero moves to the geometric centre instead. */
@@ -2117,7 +2120,7 @@ private fun BoxScope.MaterialComposition(
                     mode = state.titleTextMode,
                     state = text,
                     typography = text.titleTypography,
-                    color = titleTextColor(state, Color.White),
+                    color = titleTextColor(state, state.titleInk),
                     fontSize = 18.sp,
                     fontWeight = FontWeight.Bold,
                     fontFamily = state.titleFont,
@@ -2271,7 +2274,7 @@ private fun BoxScope.MaterialComposition(
         TrackTimeText(
                 text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED_WITH_LENGTH),
                 state = state,
-                color = Color.White.copy(alpha = .70f),
+                color = state.timeInk(.70f),
                 fontSize = FaceGeometry.CuratedText.TRANSPORT_TIME_SP.sp,
                 fontFamily = GoogleSansFamily,
                 textAlign = TextAlign.Center,
