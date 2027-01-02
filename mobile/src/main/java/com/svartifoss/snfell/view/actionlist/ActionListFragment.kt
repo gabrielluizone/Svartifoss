@@ -341,14 +341,12 @@ class ActionListFragment : Fragment(), RecyclerViewDragDropManager.OnItemDragEve
 
             // App launcher icons already carry their own shape - the circle backdrop makes
             // them read as an icon-in-a-dish, so it stays reserved for glyph-style icons.
-            val density = resources.displayMetrics.density
             if (phoneAction is AppPlayAction && phoneAction.customIconUri == null) {
                 holder.icon.background = null
-                val pad = (3 * density).toInt()
-                holder.icon.setPadding(pad, pad, pad, pad)
+                holder.icon.setPadding(0, 0, 0, 0)
             } else {
                 holder.icon.setBackgroundResource(R.drawable.circle_icon_bg)
-                val pad = (10 * density).toInt()
+                val pad = resources.getDimensionPixelSize(R.dimen.list_disc_inset)
                 holder.icon.setPadding(pad, pad, pad, pad)
             }
         }

@@ -29,7 +29,7 @@
             android:layout_marginStart="16dp"
             android:layout_marginEnd="16dp" />
 
-        <LinearLayout
+        <com.svartifoss.snfell.view.IconRow
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:gravity="center_vertical"
@@ -97,7 +97,7 @@
                 android:background="?selectableItemBackgroundBorderless"
                 android:contentDescription="@string/add_menu_paste"
                 android:src="@drawable/ic_content_paste" />
-        </LinearLayout>
+        </com.svartifoss.snfell.view.IconRow>
 
         <include
             android:id="@+id/sheet_lookup_offer"
@@ -110,7 +110,7 @@
             android:layout_marginBottom="4dp"
             android:visibility="gone" />
 
-        <LinearLayout
+        <com.svartifoss.snfell.view.IconRow
             android:id="@+id/sheet_menu_row"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -160,7 +160,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="48dp"
                 android:layout_marginStart="16dp" />
-        </LinearLayout>
+        </com.svartifoss.snfell.view.IconRow>
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/sheet_add"

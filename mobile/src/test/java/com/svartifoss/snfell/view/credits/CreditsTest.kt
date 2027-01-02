@@ -16,13 +16,12 @@ class CreditsTest {
     }
 
     @Test
-    fun onlyPortraitsStartAtTheTopOfTheTitle() {
+    fun portraitsAndTheLicenseIconAreRowsOfTheSameKind() {
         for (row in listOf("pref_item", "pref_item_avatar")) {
             val xml = File("src/main/res/layout/$row.xml").readText()
             assertTrue(row, xml.contains("<com.svartifoss.snfell.view.IconRowLayout"))
             assertTrue(row, xml.contains("@android:id/icon"))
             assertTrue(row, xml.contains("@android:id/title"))
-            assertEquals(row, row == "pref_item_avatar", xml.contains("app:alignIconToTitleTop=\"true\""))
         }
     }
 

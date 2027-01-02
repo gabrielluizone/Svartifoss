@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- One area of the Watch tab, with the settings that change in it. -->
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<com.svartifoss.snfell.view.IconRow xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
@@ -43,4 +43,4 @@
             android:textSize="13sp"
             tools:text="Clock color · Tone" />
     </com.svartifoss.snfell.view.CenteredTextBlock>
-</LinearLayout>
+</com.svartifoss.snfell.view.IconRow>

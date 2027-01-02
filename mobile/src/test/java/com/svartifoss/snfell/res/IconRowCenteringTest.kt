@@ -20,8 +20,9 @@ class IconRowCenteringTest {
         assertTrue("No layouts found", layouts.isNotEmpty())
         val crooked = layouts.flatMap { file ->
             val document = DocumentBuilderFactory.newInstance().newDocumentBuilder().parse(file)
-            val rows = document.getElementsByTagName("LinearLayout")
-            (0 until rows.length).map { rows.item(it) as Element }
+            listOf("LinearLayout", "com.svartifoss.snfell.view.IconRow")
+                    .map { document.getElementsByTagName(it) }
+                    .flatMap { rows -> (0 until rows.length).map { rows.item(it) as Element } }
                     .filter { it.getAttribute("android:orientation") != "vertical" }
                     .flatMap { row ->
                         val children = (0 until row.childNodes.length)
