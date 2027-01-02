@@ -196,6 +196,8 @@ internal fun BoxScope.PanelControl(
         size: Dp,
         /** The side of what a finger may hit, which is more than either draws. */
         target: Dp,
+        /** How far that stands off [place], see `VolumePanelPlaces.lean`. */
+        lean: PanelPlace = PanelPlace.MIDDLE,
         colors: PanelColors,
         skin: PanelSkin?,
         ink: Int = android.graphics.Color.WHITE,
@@ -206,7 +208,7 @@ internal fun BoxScope.PanelControl(
     Box(
             modifier = Modifier
                     .align(Alignment.Center)
-                    .offset(place.x.dp, place.y.dp)
+                    .offset((place.x + lean.x).dp, (place.y + lean.y).dp)
                     .size(target)
                     .clickable(interactionSource = presses, indication = null, onClick = onClick),
             contentAlignment = Alignment.Center
@@ -217,7 +219,9 @@ internal fun BoxScope.PanelControl(
             Modifier.size(size).skinButton(skin, colors)
         }
         Box(
-                modifier = drawn
+                modifier = Modifier
+                        .offset(-lean.x.dp, -lean.y.dp)
+                        .then(drawn)
                         .clip(CircleShape)
                         .indication(presses, LocalIndication.current),
                 contentAlignment = Alignment.Center

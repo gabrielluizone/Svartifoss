@@ -101,16 +101,66 @@ class PanelPlacesTest {
     }
 
     @Test
-    fun `no two skips share a place`() = everySeekPanel { name, _, _, controls ->
+    fun `no two skips share a place`() = everySeekPanel { name, layout, d, controls ->
         // What a finger hits, which reaches past what is drawn.
         val all = steps(controls).map { (place, radius) ->
-            place to maxOf(radius, SeekPanelPlaces.STEP_TARGET_DP / 2f)
+            place to maxOf(radius, SeekPanelPlaces.stepTarget(layout, d) / 2f)
         }
         all.forEachIndexed { index, (a, radiusA) ->
             all.drop(index + 1).forEach { (b, radiusB) ->
                 assertTrue("$name: $a and $b",
                         hypot(a.x - b.x, a.y - b.y) >= radiusA + radiusB - TOUCH)
             }
+        }
+    }
+
+    @Test
+    fun `every skip is a whole target where the watch has room for it`() {
+        everySeekPanel { name, layout, d, _ ->
+            listOf(false, true).forEach { plated ->
+                val target = SeekPanelPlaces.stepTarget(layout, d, plated)
+                assertTrue("$name: $target", target in SeekPanelPlaces.STEP_TARGET_DP..TOUCH_TARGET_DP)
+                if (d >= 225f && !plated) assertEquals(name, TOUCH_TARGET_DP, target, 0f)
+            }
+        }
+        assertEquals(TOUCH_TARGET_DP, SeekPanelPlaces.stepTarget("edge", 205f), 0f)
+    }
+
+    @Test
+    fun `the speed answers round its pill, and to nothing else's touch`() =
+            everySeekPanel { name, layout, d, _ ->
+        listOf(false, true).forEach { plated ->
+            val controls = SeekPanelPlaces.controls(layout, d, plated)
+            val target = SeekPanelPlaces.speedTarget(layout, d, plated)
+            val room = box(target.middle, target.width / 2f, target.height / 2f)
+            val pill = box(controls.speed, SeekPanelPlaces.SPEED_WIDTH_DP / 2f,
+                    SeekPanelPlaces.SPEED_HEIGHT_DP / 2f)
+            assertTrue("$name: the pill is outside", pill.left >= room.left - .01f &&
+                    pill.right <= room.right + .01f && pill.top >= room.top - .01f &&
+                    pill.bottom <= room.bottom + .01f)
+            val time = box(PanelPlace(0f, SeekPanelPlaces.readoutY(layout)), TIME_HALF_WIDTH, TIME_HALF_HEIGHT)
+            assertTrue("$name: over the time", !overlap(room, time))
+            val step = SeekPanelPlaces.stepTarget(layout, d, plated) / 2f
+            listOf(controls.back, controls.forward).forEach { steps ->
+                steps.all.forEach { place ->
+                    val half = if (place == steps.ten) SeekPanelPlaces.MAIN_STEP_DP / 2f else step
+                    // Except where the pill itself is drawn so close to a skip.
+                    assertTrue("$name: over $place", !overlap(room, box(place, half, half)) ||
+                            overlap(pill, box(place, half, half)))
+                }
+            }
+            // The ring under it is still dragged from the top.
+            assertTrue("$name: over the ring", hypot(maxOf(-room.left, room.right),
+                    maxOf(-room.top, room.bottom)) <= d / 2f - 15.9f)
+            // A skip or a bar stands right over the pill in these three.
+            val close = layout == "center_stack" || layout.startsWith("vertical")
+            if (!close && !plated) {
+                assertTrue("$name: $target", target.width >= 40f && target.height >= 38f)
+                if (d >= 225f) assertTrue("$name: $target",
+                        target.width >= TOUCH_TARGET_DP && target.height >= TOUCH_TARGET_DP - .01f)
+            }
+            assertTrue("$name: $target", target.width * target.height >
+                    1.4f * SeekPanelPlaces.SPEED_WIDTH_DP * SeekPanelPlaces.SPEED_HEIGHT_DP)
         }
     }
 
@@ -243,6 +293,29 @@ class PanelPlacesTest {
         val readout = VolumePanelPlaces.readout(layout, centered, d, d)
         assertTrue("$name: the percentage",
                 !overlap(box(readout, PERCENT_HALF_WIDTH, TIME_HALF_HEIGHT), bar))
+    }
+
+    @Test
+    fun `beside an upright meter a whole target covers no more of the bar than its glyph`() =
+            everyVolumePanel { name, layout, d, centered ->
+        val louder = VolumePanelPlaces.louder(layout, centered, d, d)
+        val quieter = VolumePanelPlaces.quieter(layout, centered, d, d)
+        listOf(louder, quieter).forEach { glyph ->
+            val lean = VolumePanelPlaces.lean(layout, glyph)
+            if (!layout.startsWith("vertical")) {
+                assertEquals(name, PanelPlace.MIDDLE, lean)
+                return@forEach
+            }
+            // The edges towards the bar: below and outside louder, above and outside quieter.
+            val half = TOUCH_TARGET_DP / 2f
+            assertEquals(name, 20f, half - kotlin.math.abs(lean.y), 0f)
+            assertEquals(name, 20f, half - kotlin.math.abs(lean.x), 0f)
+            val reach = PanelPlace(glyph.x + lean.x, glyph.y + lean.y)
+            assertTrue(name, kotlin.math.abs(reach.y) > kotlin.math.abs(glyph.y))
+            assertTrue(name, kotlin.math.abs(reach.x) < kotlin.math.abs(glyph.x))
+            // And the percentage's own tap keeps its circle.
+            assertTrue(name, hypot(kotlin.math.abs(reach.x) - half, kotlin.math.abs(reach.y) - half) >= 32f)
+        }
     }
 
     @Test

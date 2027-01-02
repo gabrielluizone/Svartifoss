@@ -165,6 +165,7 @@
 
 ### Fixed
 
+- **The progress and volume screens are easier to hit.** A tap just beside the speed on the progress screen paused the music, and the five and thirty second skips and the volume buttons beside an upright bar answered to a small area. All of them now take a tap 48 dp wide, as Google asks of a watch, or as much as a small watch has room for. Nothing looks different.
 - **A rare freeze on the TicWatch is gone.** The watch app waited for the sensors when it started listening for the pinch, and once they kept it waiting until Wear OS offered to close it. It no longer waits.
 - **Vinyl, Halo and Eclipse show their titles whole.** With the mini buttons on, a second line of the title went behind the record, Halo's cover hid half of the artist, and the time ran across the progress ring. The text now keeps clear of the middle, the time sits on a dark pill where it has to lie over the cover, and the play mark stays visible on a pale one.
 - **Expressive and Material show the whole title on small watches.** With a title that scrolls, the feet of the letters were cut above the play button. The text now moves up a little under the clock, and Ribbon and Split make a short title smaller instead of writing “Harbo…”.
