@@ -47,6 +47,22 @@ class WatchFontTest {
         assertNotEquals(inherited, flexTimeFont(own))
     }
 
+    /** Verse, Artist and others write the time in the artist's or the title's font, which comes
+     *  finished: a slant asked of the time alone has to be part of it. */
+    @Test
+    fun aTimeWrittenInAnotherTextsFontTakesItsOwnSlant() {
+        val upright = NowPlayingFaceState(fontKey = WatchTypography.FLEX_FONT_KEY)
+        assertEquals(upright.artistFont, upright.artistFontOfTime)
+        assertEquals(upright.titleFont, upright.titleFontOfTime)
+
+        val slanted = upright.copy(trackTimeTypography = WatchTypography.IDENTITY_TEXT.copy(italic = true))
+        assertEquals(flexFontFamily(slanted.artistTypography.copy(italic = true), slanted.flexAxes),
+                slanted.artistFontOfTime)
+        assertEquals(flexFontFamily(slanted.titleTypography.copy(italic = true), slanted.flexAxes),
+                slanted.titleFontOfTime)
+        assertEquals(upright.artistFont, slanted.artistFont)
+    }
+
     @Test
     fun sceneAndComposeReadoutsObserveTheSamePendingFont() {
         // Before delivery the preference already names the font. Only the file changes.

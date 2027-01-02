@@ -15875,6 +15875,7 @@ class WatchPreviewView @JvmOverloads constructor(
 
         textPaint.typeface = titleTypeface(bold = true)
         textPaint.textSize = titleSize
+        textPaint.letterSpacing = titleTypographySpec.trackingEm
         // The case, as TitleLineText applies it in the watch's bubble.
         val titleText = ellipsize(titleTypographySpec.case.apply(displayTitle()), maxContent)
         val titleW = if (namesTitle) textPaint.measureText(titleText) else 0f
@@ -15882,10 +15883,12 @@ class WatchPreviewView @JvmOverloads constructor(
 
         textPaint.typeface = artistTypeface(bold = false)
         textPaint.textSize = artistSize
-        val artistText = ellipsize(artistLabel, maxContent)
+        textPaint.letterSpacing = artistTypographySpec.trackingEm
+        val artistText = ellipsize(artistTypographySpec.case.apply(artistLabel), maxContent)
         val artistW = if (namesArtist) textPaint.measureText(artistText) else 0f
         val artistLineH = textPaint.fontMetrics.let { it.descent - it.ascent }
         val artistAscent = textPaint.fontMetrics.ascent
+        textPaint.letterSpacing = 0f
 
         // Wraps its content rather than spanning the row: a bubble sized to the text is what
         // makes the thread read as messages instead of as stacked bars.

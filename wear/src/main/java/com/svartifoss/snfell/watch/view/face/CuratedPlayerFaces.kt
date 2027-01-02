@@ -287,7 +287,7 @@ private fun BoxScope.ImmersiveComposition(
                             color = Color.White.copy(alpha = .70f),
                             fontSize = FaceGeometry.Immersive.TRACK_TIME_SP.sp,
                             lineHeight = FaceGeometry.Immersive.TRACK_TIME_LINE_HEIGHT_SP.sp,
-                            fontFamily = state.artistFont,
+                            fontFamily = state.artistFontOfTime,
                             textAlign = TextAlign.Center,
                             maxLines = 1,
                             modifier = Modifier
@@ -335,7 +335,7 @@ private fun BoxScope.PosterComposition(
             else FaceGeometry.Poster.TIME_OFFSET),
             screen = screen, width = screen * .72f,
             fontSize = FaceGeometry.CuratedText.CAPTION_SP.sp, color = Color.White.copy(alpha = .76f),
-            letterSpacing = FaceGeometry.CuratedText.POSTER_TIME_TRACKING_EM.em, fontFamily = state.artistFont)
+            letterSpacing = FaceGeometry.CuratedText.POSTER_TIME_TRACKING_EM.em, fontFamily = state.artistFontOfTime)
 }
 
 @Composable
@@ -378,7 +378,7 @@ private fun BoxScope.StudioComposition(
             else FaceGeometry.Studio.TIME_OFFSET),
             screen = screen, width = screen * .72f,
             fontSize = FaceGeometry.CuratedText.CAPTION_SP.sp, color = Color.White.copy(alpha = .62f),
-            letterSpacing = FaceGeometry.CuratedText.STUDIO_TIME_TRACKING_EM.em, fontFamily = state.artistFont)
+            letterSpacing = FaceGeometry.CuratedText.STUDIO_TIME_TRACKING_EM.em, fontFamily = state.artistFontOfTime)
 }
 
 /**

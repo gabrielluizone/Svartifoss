@@ -306,7 +306,7 @@ private fun BoxScope.ArtistTextBlock(state: NowPlayingFaceState, screen: Dp) {
                         // (its default). Passing nothing leaves that fallback null and the time
                         // renders in the system font, ignoring the chosen typeface entirely - a
                         // dedicated playback-time font still overrides this, as it should.
-                        fontFamily = state.titleFont,
+                        fontFamily = state.titleFontOfTime,
                         fontSize = geo.TRACK_TIME_SP.sp,
                         modifier = Modifier
                                 .fillMaxWidth()

@@ -448,7 +448,7 @@ private fun MessageTime(state: NowPlayingFaceState, accent: Color) {
                     text = faceTrackTime(state, TrackTimeFormat.Count.ELAPSED),
                     state = state,
                     color = Color.White.copy(alpha = .60f),
-                    fontFamily = state.artistFont,
+                    fontFamily = state.artistFontOfTime,
                     fontSize = FaceGeometry.Chat.TIME_TEXT_SP.sp,
                     maxLines = 1
             )
