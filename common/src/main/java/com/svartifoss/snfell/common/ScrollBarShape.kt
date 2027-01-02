@@ -43,9 +43,12 @@ class ScrollBarShape {
 
     private fun piece(index: Int, from: Float, length: Float, gap: Float) {
         if (length <= gap) {
-            start[index] = from + length / 2f
-            sweep[index] = 0f
+            // The dot shrinks against the thumb, so the gap between the two stays as it is.
+            val whole = Math.toDegrees((weight / radius).toDouble()).toFloat()
             share[index] = (length / gap).coerceIn(0f, 1f)
+            val fromThumb = (gap - whole) / 2f + share[index] * whole / 2f
+            start[index] = if (index < THUMB) from + length - fromThumb else from + fromThumb
+            sweep[index] = 0f
         } else {
             start[index] = from + gap / 2f
             sweep[index] = length - gap
