@@ -3363,10 +3363,9 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.letterSpacing = artistTypographySpec.trackingEm
 
         fun labelWidth(size: Float): Float {
-            if (!hasSourceGlyph) return totalWidth.coerceAtLeast(1f)
-            val icon = size * CLASSIC_SOURCE_ICON_SIZE_ARTIST_FACTOR * sourceScale
-            val gap = size * CLASSIC_SOURCE_ICON_END_MARGIN_ARTIST_FACTOR
-            return (totalWidth - icon - gap).coerceAtLeast(1f)
+            val beside = if (!hasSourceGlyph) 0f
+                    else size * (CLASSIC_SOURCE_ICON_SIZE_ARTIST_FACTOR * sourceScale + CLASSIC_SOURCE_ICON_END_MARGIN_ARTIST_FACTOR)
+            return WatchTextSize.room(totalWidth - beside, artistTypographySpec.italic).coerceAtLeast(1f)
         }
 
         val wrapLines = TitleTextMode.wrapLines(artistTextMode)
@@ -13041,10 +13040,11 @@ class WatchPreviewView @JvmOverloads constructor(
      * as it does on Classic - because the band is the composition and the mode is the setting.
      */
     private fun planMatejdroTitle(
-            availWidth: Float,
+            bandWidth: Float,
             bandHeight: Float,
             dp: (Float) -> Float
     ): TitlePlan {
+        val availWidth = WatchTextSize.room(bandWidth, titleTypographySpec.italic)
         val floor = MATEJDRO_TEXT_MIN_SP
         var ceiling = MATEJDRO_TEXT_MAX_SP
         TitleTextMode.wrapLines(titleTextMode)?.let { most ->
@@ -13262,12 +13262,13 @@ class WatchPreviewView @JvmOverloads constructor(
         // OutlineTextView.enableSmartWordSizing. That one floor serves both the single-line
         // shrink and the wrap-limit search there, so the preview must not use a second, lower
         // wrap floor of its own - it let the preview shrink past what the wrist will ever draw.
+        val titleWidth = WatchTextSize.room(textWidth, titleTypographySpec.italic)
         val plan = planTitle(
-                textWidth,
+                titleWidth,
                 dp(CLASSIC_TITLE_MAX_SP),
                 dp(CLASSIC_TITLE_MIN_SP),
                 smartFallsBackToMarquee = true,
-                maxLines = classicTitleLines(geometryFor(cx, cy), textWidth, artistH, dp)
+                maxLines = classicTitleLines(geometryFor(cx, cy), titleWidth, artistH, dp)
         )
 
         val classicTitleTypeface = titleTypeface(bold = true)
