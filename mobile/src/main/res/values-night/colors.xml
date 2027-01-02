@@ -21,4 +21,6 @@
     <!-- The card of view/Notice. Set apart from the page also in True Black. -->
     <color name="notice_surface">#222222</color>
     <color name="svtfs_outline">#383838</color>
+    <color name="controls_watch_glass">#16161A</color>
+    <color name="controls_watch_ink">#FFFFFF</color>
 </resources>

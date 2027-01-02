@@ -606,7 +606,6 @@
     <string name="tutorial_quick_panel_title">பிரைவு செயல்கள் பேனல்</string>
     <string name="tutorial_quick_panel_desc">இப்போது இயங்கும் திரையின் நடுப்பகுதியை இருமுறை தட்டினால் நான்கு இடங்களைக் கொண்ட பேனல் திறக்கும் — மூன்று வட்ட பொத்தான்களும் அவற்றின் கீழ் ஒரு அகல வரியும். மாற்றாமல் விட்டால், இயங்கும் ஆப் தனது அறிவிப்பில் காட்டும் பொத்தான்களை இவை பிரதிபலிக்கும்; அதனால் அதன் உண்மையான like, shuffle மற்றும் repeat கட்டுப்பாடுகள் கிடைக்கும். தொலைபேசியின் Actions பகுதியில் எந்தச் செயலையும் ஒரு இடத்திற்கு ஒதுக்கலாம் அல்லது அதை மறைக்க \"எதுவும் இல்லை\" என அமைக்கலாம்.</string>
     <string name="tutorial_gestures_title">ஒற்றை, இரட்டை &amp; நீண்ட அழுத்தம்</string>
-    <string name="tutorial_gestures_desc">நான்கு விளிம்பு பகுதிகளும் தனித்தனி ஒற்றை, இரட்டை மற்றும் நீண்ட அழுத்த செயல்களை ஆதரிக்கின்றன. நடுப்பகுதியின் ஒற்றை தட்டலும் அமைக்கலாம்; இரட்டைத் தட்டல் எப்போதும் Quick actions-ஐத் திறக்கும், நீண்ட அழுத்தம் Settings → Behavior அமைப்பின்படி முகப்புத் தேர்வு, queue அல்லது எதுவுமில்லாமையைத் திறக்கும்.</string>
     <string name="tutorial_buttons_title">பொதுப் பொத்தான்கள்</string>
     <string name="tutorial_buttons_desc">உங்கள் கடிகாரத்தில் பக்கப் பொத்தான்கள் இருந்தால், அவற்றுக்கும் ஒற்றை, இரட்டை மற்றும் நீண்ட அழுத்த செயல்களை ஒதுக்கலாம். திரை அணைந்திருந்தாலும் அவை தொடர்ந்து செயல்படும்.</string>
     <string name="tutorial_rotary_title">குறுமுனை சுழற்சி</string>
@@ -907,13 +906,6 @@
     <string name="quick_panel_default_repeat">மீண்டும் இயக்கு</string>
     <string name="quick_panel_default_up_next">அடுத்தது</string>
     <string name="setting_wear_center_long_press">நடுவில் நீண்ட அழுத்தம்</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>கடிகார முகப்பை மாற்று</item>
-        <item>Queue-ஐத் திற</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>எதுவும் இல்லை</item>
-    </string-array>
     <string name="setting_wear_screen_face">அடிப்படை தளவமைப்பு</string>
     <string name="setting_wear_screen_face_description">இந்த தீம் பயன்படுத்தும் கட்டமைப்பைத் தேர்வு செய்யுங்கள். சேமித்த themes இந்த layout-ஐ தங்களின் font, colors, blur, shading, AOD மற்றும் panels உடன் இணைக்கலாம்.</string>
     <string name="setting_wear_show_track_title">பாடல் தலைப்பைக் காட்டு</string>

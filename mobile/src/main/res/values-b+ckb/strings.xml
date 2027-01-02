@@ -606,7 +606,6 @@
     <string name="tutorial_quick_panel_title">پانێڵی کردارە خێراکان</string>
     <string name="tutorial_quick_panel_desc">دوو جار لە ناوەڕاستی شاشەی پخش بدە بۆ کردنەوەی پانێڵێکی چوار خانە — سێ دوگمەی بازنەیی و ڕیزێکی پانی لە خوارەوە. ئەگەر دەستیان لێ نەدەیت، خانەکان هەمان دوگمەکانی ئەپی پخشکار لە ئاگادارکردنەوەکەی پیشان دەدەن، بۆیە کۆنترۆڵی ڕاستەقینەی like، shuffle و repeat بەدەست دەهێنیت. لە Actions ـی مۆبایل هەر کردارێک بۆ خانەیەک دیاری بکە، یان بۆ شاردنەوەی بە \"هیچ\" دایبنێ.</string>
     <string name="tutorial_gestures_title">یەکجار، دووجار و درێژ دان</string>
-    <string name="tutorial_gestures_desc">هەر چوار ناوچەی لێوارەکان کردارە جیاوازەکانی یەکجار، دووجار و درێژ دان پشتگیری دەکەن. یەک دان لە ناوەڕاستیش دەتوانرێت ڕێکبخرێت؛ دووجار دان هەمیشە Quick actions دەکاتەوە، و درێژ دان بەگوێرەی Settings → Behavior هەڵبژێری face، queue یان هیچ دەکاتەوە.</string>
     <string name="tutorial_buttons_title">دوگمە فیزیکییەکان</string>
     <string name="tutorial_buttons_desc">ئەگەر کاتژمێرەکەت دوگمەی لاوەکی هەبێت، دەتوانیت کردارەکانی یەکجار، دووجار و درێژ دانیش بۆیان دیاری بکەیت. تەنانەت کاتێک شاشە کوژاوەتەوەش کار دەکەن.</string>
     <string name="tutorial_rotary_title">crown ـی سووڕاو</string>
@@ -907,13 +906,6 @@
     <string name="quick_panel_default_repeat">دووبارەکردنەوە</string>
     <string name="quick_panel_default_up_next">داهاتوو</string>
     <string name="setting_wear_center_long_press">درێژ دان لە ناوەڕاست</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Face ـی کاتژمێر بگۆڕە</item>
-        <item>Queue بکەرەوە</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>هیچ</item>
-    </string-array>
     <string name="setting_wear_screen_face">Layout ـی بنەڕەت</string>
     <string name="setting_wear_screen_face_description">پێکهاتەی بەکارهاتوو لەلایەن ئەم ڕووکارە هەڵبژێرە. ڕووکارە پاشەکەوتکراوەکان دەتوانن ئەم layout ـە لەگەڵ font، ڕەنگ، blur، shading، AOD و panel ـەکانی خۆیان تێکەڵ بکەن.</string>
     <string name="setting_wear_show_track_title">ناونیشانی گۆرانی پیشان بدە</string>

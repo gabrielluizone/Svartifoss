@@ -3,7 +3,6 @@ package com.svartifoss.snfell.view.buttonconfig
 import android.content.SharedPreferences
 import android.app.Activity
 import android.content.Intent
-import android.graphics.Color
 import android.os.Bundle
 import android.view.LayoutInflater
 import android.view.View
@@ -184,6 +183,8 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
         binding.fourWayTouch.listener = this
+        binding.fourWayTouch.setTapFeedbackColor(
+                ContextCompat.getColor(requireContext(), R.color.controls_watch_ink))
         setupTouchZone(binding.iconTop, ScreenQuadrant.TOP, R.string.touch_zone_top)
         setupTouchZone(binding.iconBottom, ScreenQuadrant.BOTTOM, R.string.touch_zone_bottom)
         setupTouchZone(binding.iconLeft, ScreenQuadrant.LEFT, R.string.touch_zone_left)
@@ -588,9 +589,10 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
     private fun updateWatchPreview(config: ButtonConfig) {
         val prefs = PreferenceManager.getDefaultSharedPreferences(requireContext())
         val glyphs = PlaybackGlyphs(ThemeAppearance.resolve(prefs).baseFace, FaceScopedPreferenceDataStore(prefs))
+        val ink = ContextCompat.getColor(requireContext(), R.color.controls_watch_ink)
         fun showZone(view: ImageView, code: Int, label: Int) {
             val action = config.getScreenAction(ButtonInfo(false, code, GESTURE_SINGLE_TAP))
-            glyphs.show(view, code, action, setsPlaybackActions, playerIcons.value, customIconStorage, Color.WHITE)
+            glyphs.show(view, code, action, setsPlaybackActions, playerIcons.value, customIconStorage, ink)
             val fallback = if (code == CenterButton.TAP) R.string.action_play_pause else R.string.no_action
             view.contentDescription = getString(R.string.touch_zone_action,
                     getString(label), action?.title ?: getString(fallback))
@@ -602,10 +604,8 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         showZone(binding.iconRight, ScreenQuadrant.RIGHT, R.string.touch_zone_right)
     }
 
-    /** Unlike the watch-face preview icons, a swipe/mini-button tile sits on the app's own
-     *  (light or dark) theme background, so its icon follows the theme's on-surface color
-     *  instead of being forced white. Falls back to the tile's placeholder icon when
-     *  unconfigured. */
+    /** A swipe or mini-button tile sits on the page itself, so its icon has the colour of the text
+     *  there. Falls back to the tile's placeholder icon when unconfigured. */
     private fun setTileIcon(
         tile: IconTile,
         phoneAction: PhoneAction?,

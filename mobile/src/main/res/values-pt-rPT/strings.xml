@@ -104,7 +104,6 @@
     <string name="tutorial_taps_desc">O ecrã do relógio está dividido em quatro zonas — superior, inferior, esquerda e direita. Tocar numa zona executa a ação que lhe atribuíste. Por predefinição, a zona esquerda reproduz ou pausa, a direita passa à faixa seguinte, e a superior e inferior mudam o volume.</string>
 
     <string name="tutorial_gestures_title">Toque simples, duplo e longo</string>
-    <string name="tutorial_gestures_desc">Cada uma das quatro zonas nas margens aceita ações distintas para toque simples, toque duplo e toque longo. O toque simples no centro também é configurável; o toque duplo abre sempre as Ações rápidas, enquanto o toque longo abre o seletor de mostrador, a fila ou nada, conforme Definições → Comportamento.</string>
 
     <string name="tutorial_buttons_title">Botões físicos</string>
     <string name="tutorial_buttons_desc">Se o teu relógio tiver botões laterais, também lhes podes atribuir ações de toque simples, duplo e longo. Continuam a funcionar mesmo com o ecrã desligado.</string>
@@ -1623,20 +1622,6 @@
     <string name="update_install_permission_needed">Permite instalar aplicações a partir do Svartifoss e depois toca novamente em Atualizar telemóvel.</string>
     <string name="update_phone_failed">Falha ao transferir a atualização do telemóvel. Tenta novamente.</string>
     <string name="setting_wear_center_long_press">Manter premido o centro</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Mudar o estilo do relógio</item>
-        <item>Abrir a fila</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Nada</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_album_accent_source">Origem da cor do álbum</string>
     <string-array name="wear_album_accent_source_entries">
         <item>Equilibrado</item>

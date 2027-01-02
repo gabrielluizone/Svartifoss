@@ -94,7 +94,6 @@
     <string name="tutorial_quick_panel_title">Panel med hurtige handlinger</string>
     <string name="tutorial_quick_panel_desc">Dobbelttryk midt på skærmen Nu afspilles for at åbne et panel med fire pladser — tre runde knapper og én bred række under dem. Hvis de ikke ændres, afspejler pladserne de knapper, afspillerappen viser i sin egen notifikation, så du får dens rigtige like-, blandings- og gentagelsesknapper. Tildel en vilkårlig handling til en plads, eller sæt den til \"Ingen\" for at skjule den, under Handlinger på telefonen.</string>
     <string name="tutorial_gestures_title">Enkelt-, dobbelt- &amp; langt tryk</string>
-    <string name="tutorial_gestures_desc">De fire kantzoner understøtter hver separate handlinger for enkelt-, dobbelt- og langt tryk. Et enkelt tryk i midten kan også konfigureres; dobbelttryk åbner altid Hurtige handlinger, mens langt tryk åbner urskivevælgeren, køen eller intet afhængigt af Indstillinger → Adfærd.</string>
 
     <string name="tutorial_buttons_title">Fysiske knapper</string>
     <string name="tutorial_buttons_desc">Hvis dit ur har sideknapper, kan du også tildele handlinger til enkelt-, dobbelt- og langt tryk. De virker også, når skærmen er slukket.</string>
@@ -441,20 +440,6 @@
     <string name="quick_panel_default_repeat">Gentag</string>
     <string name="quick_panel_default_up_next">Næste</string>
     <string name="setting_wear_center_long_press">Langt tryk i midten</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Skift urskive</item>
-        <item>Åbn køen</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Intet</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Grundlayout</string>
     <string name="setting_wear_screen_face_description">Vælg den struktur, som dette tema bruger. Gemte temaer kan kombinere dette layout med deres egen skrifttype, farver, sløring, skygge, AOD og paneler.</string>
     <string name="setting_wear_show_track_title">Vis sangtitel</string>

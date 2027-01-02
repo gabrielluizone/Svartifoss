@@ -94,7 +94,6 @@
     <string name="tutorial_quick_panel_title">Панел за бързи действия</string>
     <string name="tutorial_quick_panel_desc">Докоснете два пъти центъра на екрана „Сега се възпроизвежда“, за да отворите панел с четири позиции — три кръгли бутона и един широк ред под тях. Ако не ги променяте, позициите отразяват бутоните, които приложението за възпроизвеждане показва в собственото си известие, така че получавате истинските му контроли за харесване, разбъркване и повторение. Задайте произволно действие на позиция или я задайте на „Няма“, за да я скриете, в „Действия“ на телефона.</string>
     <string name="tutorial_gestures_title">Единично, двойно и продължително натискане</string>
-    <string name="tutorial_gestures_desc">Всяка от четирите крайни зони поддържа отделни действия за единично, двойно и продължително натискане. Единичното докосване в центъра също може да се конфигурира; двойното винаги отваря „Бързи действия“, а продължителното отваря избора на циферблат, опашката или не прави нищо според Настройки → Поведение.</string>
 
     <string name="tutorial_buttons_title">Физически бутони</string>
     <string name="tutorial_buttons_desc">Ако часовникът ви има странични бутони, можете да зададете и действия за единично, двойно и продължително натискане. Те работят дори когато екранът е изключен.</string>
@@ -441,20 +440,6 @@
     <string name="quick_panel_default_repeat">Повторение</string>
     <string name="quick_panel_default_up_next">Следва</string>
     <string name="setting_wear_center_long_press">Продължително натискане в центъра</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Смени циферблата</item>
-        <item>Отвори опашката</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Нищо</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Основно оформление</string>
     <string name="setting_wear_screen_face_description">Изберете структурата, използвана от тази тема. Запазените теми могат да комбинират това оформление със собствен шрифт, цветове, замъгляване, засенчване, AOD и панели.</string>
     <string name="setting_wear_show_track_title">Показване на заглавието на песента</string>
