@@ -1,0 +1,14 @@
+--------- beginning of main
+--------- beginning of system
+01-02 06:48:45.334 I/ActivityTaskManager( 1964): START u0 {act=android.intent.action.MAIN cat=[android.intent.category.LAUNCHER] flg=0x10200000 cmp=com.svartifoss.snfell/.LauncherIconOriginal bnds=[320,594][420,744]} from uid 10108
+01-02 06:48:45.762 I/ActivityTaskManager( 1964): Config changes=20000400 {1.0 310mcc260mnc [en_US] ldltr sw360dp w360dp h728dp 240dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 540, 1200) mAppBounds=Rect(0, 0 - 540, 1128) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.106}
+01-02 06:48:45.836 I/ActivityTaskManager( 1964): Override config changes=20000400 {1.0 310mcc260mnc [en_US] ldltr sw360dp w360dp h728dp 240dpi nrml long port finger qwerty/v/v -nav/h winConfig={ mBounds=Rect(0, 0 - 540, 1200) mAppBounds=Rect(0, 0 - 540, 1128) mWindowingMode=fullscreen mDisplayWindowingMode=fullscreen mActivityType=undefined mAlwaysOnTop=undefined mRotation=ROTATION_0} s.106} for displayId=0
+01-02 06:48:50.010 I/Choreographer( 5477): Skipped 118 frames!  The application may be doing too much work on its main thread.
+01-02 06:48:50.452 I/OpenGLRenderer( 5477): Davey! duration=2416ms; Flags=1, IntendedVsync=75897460058, Vsync=77864126646, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=77877030400, AnimationStart=77877073470, PerformTraversalsStart=77877416010, DrawStart=78125537580, SyncQueued=78126104590, SyncStart=78127394970, IssueDrawCommandsStart=78127475440, SwapBuffers=78129545430, FrameCompleted=78314949600, DequeueBufferDuration=338000, QueueBufferDuration=598000, 
+01-02 06:48:50.597 I/Choreographer( 5477): Skipped 32 frames!  The application may be doing too much work on its main thread.
+01-02 06:48:50.773 I/ActivityTaskManager( 1964): START u0 {flg=0x10000 cmp=com.svartifoss.snfell/.quickstart.WelcomeActivity} from uid 10146
+01-02 06:48:52.229 I/ActivityTaskManager( 1964): Displayed com.svartifoss.snfell/.LauncherIconOriginal: +5s358ms
+01-02 06:48:53.682 I/Choreographer( 5477): Skipped 55 frames!  The application may be doing too much work on its main thread.
+01-02 06:49:16.541 I/Choreographer( 5477): Skipped 35 frames!  The application may be doing too much work on its main thread.
+01-02 06:49:24.688 I/Choreographer( 2125): Skipped 37 frames!  The application may be doing too much work on its main thread.
+01-02 06:49:30.374 I/OpenGLRenderer( 5477): Davey! duration=762ms; Flags=0, IntendedVsync=117446732468, Vsync=117763399122, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=117769086530, AnimationStart=117769128290, PerformTraversalsStart=117770615890, DrawStart=117770700650, SyncQueued=117777106400, SyncStart=117809807670, IssueDrawCommandsStart=117812242680, SwapBuffers=118231214170, FrameCompleted=118241675410, DequeueBufferDuration=192000, QueueBufferDuration=537000, 
