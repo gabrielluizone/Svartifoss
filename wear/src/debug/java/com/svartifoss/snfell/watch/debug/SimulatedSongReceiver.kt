@@ -9,10 +9,8 @@ import android.os.SystemClock
 import com.google.android.gms.wearable.DataItem
 import com.google.android.gms.wearable.DataItemAsset
 import com.matejdro.wearutils.lifecycle.Resource
-import com.svartifoss.snfell.common.CenterButton
 import com.svartifoss.snfell.common.ScreenButtons
 import com.svartifoss.snfell.common.actions.StandardActions
-import com.svartifoss.snfell.common.buttonconfig.ButtonInfo
 import com.svartifoss.snfell.common.buttonconfig.GESTURE_SINGLE_TAP
 import com.svartifoss.snfell.proto.MusicState
 import com.svartifoss.snfell.proto.WatchActions
@@ -37,8 +35,7 @@ import timber.log.Timber
  * ```
  *
  * `--ez live true` makes it a stream without a length, and `--ez buttons true` adds the row of three
- * mini buttons. `--es hold <action key>` gives that action to holding the centre. `--ez shuffled true` has
- * shuffle on. Exists in debug builds only (`src/debug`), and its manifest entry requires `DUMP`.
+ * mini buttons. `--ez shuffled true` has shuffle on. Exists in debug builds only (`src/debug`), and its manifest entry requires `DUMP`.
  */
 class SimulatedSongReceiver : BroadcastReceiver() {
     @EntryPoint
@@ -67,26 +64,46 @@ class SimulatedSongReceiver : BroadcastReceiver() {
         connection.playbackClock.onMusicState(state, SystemClock.elapsedRealtime())
         connection.musicState.postValue(Resource.success(state))
         connection.albumArt.postValue(cover)
-        val controls = buildMap {
-            if (intent.getBooleanExtra("buttons", false)) putAll(threeButtons())
-            intent.getStringExtra("hold")?.let { put(CenterButton.hold(), it) }
+        if (intent.getBooleanExtra("buttons", false)) {
+            connection.rawPlaybackConfig.postValue(threeButtons())
+            connection.rawStoppedConfig.postValue(threeButtons())
         }
-        if (controls.isNotEmpty()) {
-            connection.rawPlaybackConfig.postValue(sent(controls))
-            connection.rawStoppedConfig.postValue(sent(controls))
+        connection.audioOutput.postValue(intent.getStringExtra("output")?.let { name ->
+            val icon = androidx.core.content.ContextCompat.getDrawable(context, when (intent.getStringExtra("outputKind")) {
+                "phone" -> com.svartifoss.snfell.common.R.drawable.trial_phone
+                "earbuds" -> com.svartifoss.snfell.common.R.drawable.trial_earbuds
+                else -> com.svartifoss.snfell.common.R.drawable.trial_headphones
+            })!!.mutate().apply { setTint(android.graphics.Color.WHITE); setBounds(0, 0, 96, 96) }
+            val picture = android.graphics.Bitmap.createBitmap(96, 96, android.graphics.Bitmap.Config.ARGB_8888)
+            icon.draw(android.graphics.Canvas(picture))
+            com.svartifoss.snfell.watch.communication.CustomListItemWithIcon(
+                    com.svartifoss.snfell.proto.CustomList.ListEntry.newBuilder()
+                            .setEntryId("x").setEntryTitle(name).build(), picture)
+        })
+        if (intent.getBooleanExtra("zones", false)) {
+            connection.rawPlaybackConfig.postValue(fourZones())
+            connection.rawStoppedConfig.postValue(fourZones())
         }
     }
 
-    private fun threeButtons(): Map<ButtonInfo, String> =
-            listOf(StandardActions.ACTION_LIKE, StandardActions.ACTION_OPEN_PLAYLIST_MENU,
-                    StandardActions.ACTION_OPEN_MENU).withIndex().associate { (index, action) ->
-                ButtonInfo(false, ScreenButtons.ALL_SLOTS[index], GESTURE_SINGLE_TAP) to action
-            }
-
-    private fun sent(controls: Map<ButtonInfo, String>): DataItem {
+    private fun fourZones(): DataItem {
         val config = WatchActions.newBuilder().setVolumeStep(.1f)
-        controls.forEach { (button, action) ->
-            config.addActions(button.buildProtoVersion().setActionKey(action).setIconTintable(true))
+        listOf(StandardActions.ACTION_SKIP_TO_PREV, StandardActions.ACTION_VOLUME_UP,
+                StandardActions.ACTION_SKIP_TO_NEXT, StandardActions.ACTION_VOLUME_DOWN).forEachIndexed { zone, action ->
+            config.addActions(WatchActions.ProtoButtonInfo.newBuilder().setPhysicalButton(false)
+                    .setButtonIndex(zone).setGesture(GESTURE_SINGLE_TAP)
+                    .setActionKey(action).setIconTintable(true))
+        }
+        return Sent(config.build().toByteArray())
+    }
+
+    private fun threeButtons(): DataItem {
+        val config = WatchActions.newBuilder().setVolumeStep(.1f)
+        listOf(StandardActions.ACTION_LIKE, StandardActions.ACTION_OPEN_PLAYLIST_MENU,
+                StandardActions.ACTION_OPEN_MENU).forEachIndexed { index, action ->
+            config.addActions(WatchActions.ProtoButtonInfo.newBuilder().setPhysicalButton(false)
+                    .setButtonIndex(ScreenButtons.ALL_SLOTS[index]).setGesture(GESTURE_SINGLE_TAP)
+                    .setActionKey(action).setIconTintable(true))
         }
         return Sent(config.build().toByteArray())
     }
