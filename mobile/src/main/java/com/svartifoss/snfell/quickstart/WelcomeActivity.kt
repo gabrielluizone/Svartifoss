@@ -171,9 +171,11 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
     }
 
     /** White marks on both bars, because the screen is dark in the light theme too, except while the
-     *  light theme's opening still covers it. */
+     *  light theme's opening draws its strokes. They turn white before the logo leaves, and show up
+     *  with the photo: the system lays the whole window out again for it, and in the middle of the
+     *  way up that held the logo for a moment. */
     private fun markBars() {
-        val dark = intro?.coversPhoto == true && !PhoneTheme.isDark(this)
+        val dark = intro?.traces == true && !PhoneTheme.isDark(this)
         if (dark == darkMarks) return
         darkMarks = dark
         WindowCompat.getInsetsController(window, root).apply {
@@ -331,9 +333,14 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         brand.alpha = 1f
         body.alpha = 1f
         mark.alpha = 0f
+        // As pictures while they move: text drawn in place jumps from one line of pixels to the next,
+        // which shows when it is slow, and fading it needs a picture on every frame anyway.
+        val texts = words.take(2) + wordmark
+        texts.forEach { it.setLayerType(View.LAYER_TYPE_HARDWARE, null) }
         intro = WelcomeIntro(this, view, mark, place = ::place, onEnd = {
             intro = null
             mark.alpha = 1f
+            texts.forEach { it.setLayerType(View.LAYER_TYPE_NONE, null) }
             host.removeView(view)
             window.setBackgroundDrawable(ColorDrawable(Color.BLACK))
             markBars()
@@ -350,14 +357,15 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
                 getColor(R.color.launch_background)
             } else PhoneTheme.background(this)
 
-    private fun place(frame: WelcomeIntroFrame) {
+    private fun place(frame: WelcomeIntroFrame, below: Float) {
         val density = resources.displayMetrics.density
-        // The name comes out from behind the logo.
+        // The name comes out from behind the logo, and goes the last of the way up with it.
         val side = if (root.layoutDirection == View.LAYOUT_DIRECTION_RTL) 1 else -1
-        wordmark.alpha = frame.name
+        wordmark.alpha = max(frame.name, UNSEEN)
         wordmark.translationX = (1f - frame.name) * NAME_SHIFT_DP * density * side
+        wordmark.translationY = below
         words.zip(listOf(frame.headline, frame.lede, frame.actions)) { view, arrived ->
-            view.alpha = arrived
+            view.alpha = max(arrived, UNSEEN)
             view.translationY = (1f - arrived) * RISE_DP * density
         }
         shown?.let {
@@ -506,8 +514,12 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         private const val REVEAL_MS = 350L
 
         /** How far below its place each part of the screen starts, and how far the name does beside it. */
-        private const val RISE_DP = 24
+        private const val RISE_DP = 28
         private const val NAME_SHIFT_DP = 8
+
+        /** The least a part can be there. Nobody sees it, but it is drawn, so the letters are ready
+         *  before they move: making them in the middle of the logo's way up would hold it up. */
+        private const val UNSEEN = 1f / 255f
 
         /** Only a developer preview is presented over an existing screen. */
         fun preview(activity: Activity) {

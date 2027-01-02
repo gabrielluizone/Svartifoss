@@ -23,7 +23,8 @@ import java.time.Instant
  *
  * The opening's strokes move in the middle of the screen until they have been drawn once and the
  * first photo is ready ([photoReady]). Then one clock ([WelcomeIntroMotion]) closes and fills the
- * logo, takes it up to [home] and hands every moment to [place], which moves the screen's own parts.
+ * logo, takes it up to [home] and hands every moment to [place], which moves the screen's own parts
+ * and is told how many pixels the logo is still below its place.
  *
  * Below Android 12 the strokes are [WelcomeIntroView]'s. From there on they are the system splash's,
  * which then leaves everything after them to the same view, at the same spot and in the same
@@ -35,7 +36,7 @@ internal class WelcomeIntro(
         private val activity: Activity,
         private val view: WelcomeIntroView,
         private val home: View,
-        private val place: (WelcomeIntroFrame) -> Unit,
+        private val place: (frame: WelcomeIntroFrame, below: Float) -> Unit,
         private val onEnd: () -> Unit
 ) {
     /** The system's splash, once it is ours to take away. */
@@ -56,6 +57,9 @@ internal class WelcomeIntro(
     /** Whether the buttons can be seen, so that a touch on one of them is meant for it. */
     val showsActions get() = frame.actions > 0f
 
+    /** Whether the strokes of the opening are still moving, and nothing else has begun. */
+    val traces get() = !moving && !over
+
     /** Whether the opening's background still covers most of the photo. */
     val coversPhoto get() = frame.curtain > 0.5f
 
@@ -64,7 +68,7 @@ internal class WelcomeIntro(
 
     /** [afterSplash] says that this is a real first open, where the system's splash comes before. */
     fun start(afterSplash: Boolean) {
-        place(frame)
+        place(frame, 0f)
         if (afterSplash && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
             activity.splashScreen.setOnExitAnimationListener(::takeOver)
             // The system may also show no splash at all, and then nobody calls.
@@ -128,6 +132,7 @@ internal class WelcomeIntro(
      *  system's animations are set to. */
     private fun waitForStrokes(ms: Long) {
         stopClock()
+        view.prepare(openingPlace())
         view.postDelayed(goWithoutPhoto, WelcomeIntroMotion.LONGEST_TRACE_MS)
         clock = ValueAnimator.ofFloat(0f, 1f).apply {
             duration = ms.coerceIn(0L, WelcomeIntroMotion.TRACE_MS)
@@ -161,7 +166,9 @@ internal class WelcomeIntro(
         now = ms
         frame = WelcomeIntroMotion.at(ms)
         val from = opening ?: openingPlace().also { opening = it }
-        view.show(frame, from.towards(homePlace(), frame.rise, frame.aside))
+        val home = homePlace()
+        val logo = from.towards(home, frame.rise)
+        view.show(frame, logo)
         splash?.let {
             it.icon.alpha = frame.loop
             if (frame.loop == 0f) {
@@ -169,7 +176,7 @@ internal class WelcomeIntro(
                 splash = null
             }
         }
-        place(frame)
+        place(frame, logo.y - home.y)
     }
 
     /** Where the opening draws the logo. The splash's icon is not always in the middle of the
