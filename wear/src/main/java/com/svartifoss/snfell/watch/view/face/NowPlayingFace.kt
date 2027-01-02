@@ -754,6 +754,12 @@ data class NowPlayingFaceState(
     /** [titleTypography]'s extra tracking as a Compose [TextUnit]. */
     val titleLetterSpacing: TextUnit get() = titleTypography.trackingEm.em
 
+    /** Whether a font was picked for the title, and not left to the layout or the whole watch. */
+    val hasOwnTitleFont: Boolean get() = WatchTypography.isOwnFont(titleFontKey)
+
+    /** [hasOwnTitleFont] of the artist. */
+    val hasOwnArtistFont: Boolean get() = WatchTypography.isOwnFont(artistFontKey)
+
     /** [artistTypography]'s extra tracking as a Compose [TextUnit]. */
     val artistLetterSpacing: TextUnit get() = artistTypography.trackingEm.em
 
