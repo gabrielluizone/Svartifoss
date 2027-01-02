@@ -29,6 +29,7 @@ import androidx.compose.ui.layout.boundsInRoot
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.text.font.FontFamily
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
@@ -495,14 +496,15 @@ private fun androidx.compose.foundation.layout.BoxWithConstraintsScope.ElapsedTi
 }
 
 /**
- * Ambient Verse: the current line alone, outlined on black.
+ * Ambient Verse: the song and who plays it, and none of its words.
  *
- * No floor glow, no hairline, no neighbours. The display refreshes about once a minute here, so a
- * three-line reel would be showing two lines that are wrong most of the time - one line, which is
- * merely late, is the honest amount of information to carry at that refresh rate.
+ * It used to have the line that was being sung when the display last refreshed. That is about once a
+ * minute, so the line was nearly always an old one, and the phone looked up the words of every song
+ * for it.
  */
 @Composable
 private fun VerseAmbient(state: NowPlayingFaceState) {
+    if (!state.ambientShowTrackInfo) return
     val geo = FaceGeometry.Verse.Ambient
     val tint = Color(state.ambientTint)
 
@@ -514,42 +516,35 @@ private fun VerseAmbient(state: NowPlayingFaceState) {
         // its artwork layer when "Show artwork" is off, leaving black, and shows the treated cover
         // when it is on. Painting black here made those AOD preferences do nothing on this face -
         // the same mistake as the awake side, in the one place it is easiest to justify.
-        val screen = maxWidth
         val inset = RoundScreenText.sideInsetFor(top = geo.BAND_TOP, bottom = geo.BAND_BOTTOM)
-        val line = state.lyricLines
-                .getOrNull(LyricsParser.indexAt(state.lyricLines, state.positionMs))
-
         Column(
-                modifier = Modifier.padding(horizontal = screen * inset),
+                modifier = Modifier.padding(horizontal = maxWidth * inset),
                 horizontalAlignment = state.blockAlignment(Alignment.CenterHorizontally)
         ) {
-            if (state.ambientShowTrackInfo && state.showTitle && state.title.isNotEmpty()) {
+            val hasTitle = state.showTitle && state.title.isNotEmpty()
+            if (hasTitle) {
                 Text(
-                        text = state.title.uppercase(),
+                        text = state.title,
                         color = tint.copy(alpha = geo.TITLE_ALPHA * state.ambientIntensity),
                         fontFamily = state.titleFont,
+                        fontWeight = FontWeight.SemiBold,
                         fontSize = geo.TITLE_SP.sp,
-                        letterSpacing = geo.TITLE_TRACKING_EM.em,
-                        maxLines = 1,
+                        lineHeight = geo.TITLE_LINE_HEIGHT_SP.sp,
+                        maxLines = geo.TITLE_MAX_LINES,
                         overflow = TextOverflow.Ellipsis,
                         textAlign = TextAlign.Center)
-                Box(Modifier.height(geo.TITLE_TO_LINE_GAP_DP.dp))
             }
-
-            val ambientColor = tint.copy(alpha = geo.LINE_ALPHA * state.ambientIntensity)
-            // What a song without words has in their place.
-            val artist = state.artist.takeIf { state.ambientShowTrackInfo && state.showArtist }.orEmpty()
-            Text(
-                    text = rememberLyricText(
-                            line?.text?.ifBlank { INSTRUMENTAL_MARKER } ?: artist),
-                    color = ambientColor,
-                    fontFamily = state.lyricFont,
-                    inlineContent = svartifossNoteContent(ambientColor),
-                    fontSize = geo.LINE_SP.sp,
-                    lineHeight = geo.LINE_HEIGHT_SP.sp,
-                    maxLines = geo.LINE_MAX_LINES,
-                    overflow = TextOverflow.Ellipsis,
-                    textAlign = TextAlign.Center)
+            if (state.showArtist && state.artist.isNotEmpty()) {
+                Text(
+                        text = state.artist,
+                        color = tint.copy(alpha = geo.ARTIST_ALPHA * state.ambientIntensity),
+                        fontFamily = state.artistFont,
+                        fontSize = geo.ARTIST_SP.sp,
+                        maxLines = 1,
+                        overflow = TextOverflow.Ellipsis,
+                        textAlign = TextAlign.Center,
+                        modifier = Modifier.padding(top = if (hasTitle) geo.TITLE_TO_ARTIST_GAP_DP.dp else 0.dp))
+            }
         }
     }
 }

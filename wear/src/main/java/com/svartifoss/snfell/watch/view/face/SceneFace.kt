@@ -477,6 +477,7 @@ private fun SceneAmbient(face: SceneFace, state: NowPlayingFaceState) {
             now.seconds = 0f
             now.decorated = false
             now.clock = state.clockText.takeIf { state.ambientShowClock && it.isNotBlank() }
+            now.clockNotes = state.ambientClockNotes
             now.showTitle = now.showTitle && state.ambientShowTrackInfo
             now.showArtist = now.showArtist && state.ambientShowTrackInfo
             now.showProgress = state.ambientShowProgress

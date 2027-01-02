@@ -1,7 +1,8 @@
 package com.svartifoss.snfell.common
 
 /**
- * Room for the mini buttons at the bottom of an always-on screen that was drawn to fill it.
+ * Room for the buttons at the bottom of an always-on screen that was drawn to fill it: the mini buttons,
+ * or those of [AodTransportRow].
  *
  * Most of these screens have their text in the lower half, which is where the buttons go, and nothing
  * of a layout is seen inside a button: it took the title away. What is drawn moves up as far as it can and
@@ -47,6 +48,9 @@ object AmbientRoom {
     /** The end of the small clock, which is above these screens and does not move. */
     private const val CLOCK_END = .13f
 
+    /** The line of the date and the battery over a large clock, see [AodClockNotes]. */
+    private const val NOTES = .07f
+
     /** Dark glass between the last line and the buttons. */
     private const val GAP = .015f
 
@@ -56,11 +60,19 @@ object AmbientRoom {
      * Where [style] goes when the buttons begin at [rowTop], which is 1 without any at the bottom,
      * and the theme puts its text at [text].
      */
-    fun of(style: String, rowTop: Float, text: TextBlockPosition = TextBlockPosition.FOLLOW): Place {
+    fun of(
+            style: String, rowTop: Float, text: TextBlockPosition = TextBlockPosition.FOLLOW,
+            notes: Boolean = false
+    ): Place {
         if (isElsewhere(style, text)) return WHOLE
         val (top, end) = EXTENT[style] ?: return WHOLE
-        return fit(top, end, CLOCK_END, rowTop)
+        // The line over a large clock makes a block in the middle longer at both its ends.
+        val grown = if (notes && AodStandaloneStyles.isStandalone(style)) NOTES / 2f else 0f
+        return fit(top - grown, end + grown, rowTop)
     }
+
+    /** The same for a screen that is drawn from [top] to [end], parts of the height, below the small clock. */
+    fun fit(top: Float, end: Float, rowTop: Float): Place = fit(top, end, CLOCK_END, rowTop)
 
     /**
      * How large a drawn layout is when the buttons begin at [rowTop] and its last line of text ends at

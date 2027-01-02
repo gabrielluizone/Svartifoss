@@ -1843,9 +1843,11 @@ private fun ambientPlay(state: NowPlayingFaceState, layout: CuratedLayout): Ambi
 }
 
 /** Where Up Next begins there, in dp from the top, or null without it. */
+@Composable
 private fun ambientPillTop(screen: Dp, state: NowPlayingFaceState, layout: CuratedLayout): Float? =
-        if (state.ambientShowPills) AmbientGeometry.pillTopDp(screen.value, ambientPlay(state, layout))
-        else null
+        if (!state.ambientShowPills) null
+        else AmbientGeometry.pill(screen.value, ambientPlay(state, layout),
+                LocalConfiguration.current.isScreenRound).top
 
 /** Raises a block in the middle of the screen until it ends above Up Next or the mini buttons. */
 private fun Modifier.aboveAmbientChrome(screen: Dp, state: NowPlayingFaceState, pillTop: Float?): Modifier =
@@ -2062,7 +2064,9 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                             // free of a centre play/pause: a mark that stands there for hours
                             // clutters the one thing they are for.
                             CuratedLayout.ECLIPSE,
-                            CuratedLayout.IMMERSIVE
+                            CuratedLayout.IMMERSIVE,
+                            // Its two lines are in the middle.
+                            CuratedLayout.DEPTH
                     )) {
                 // As large as the circle around the mark, which is what the finger aims at.
                 Box(Modifier.align(Alignment.Center)
@@ -2072,6 +2076,10 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                     Icon(painterResource(if (state.playing) commonR.drawable.action_pause else commonR.drawable.action_play),
                             null, tint = tint.copy(alpha = .66f * intensity), modifier = Modifier.size(screen * .09f))
                 }
+                AmbientSideIcon(AmbientControl.Previous, state.leftActionIcon,
+                        commonR.drawable.action_skip_prev, screen, -1, tint.copy(alpha = .5f * intensity))
+                AmbientSideIcon(AmbientControl.Next, state.rightActionIcon,
+                        commonR.drawable.action_skip_next, screen, 1, tint.copy(alpha = .5f * intensity))
             }
         }
         // Every curated layout offers the pill, not just Material. Nothing else is anchored to the
@@ -2082,6 +2090,18 @@ private fun CuratedAmbientFace(state: NowPlayingFaceState, layout: CuratedLayout
                     play = ambientPlay(state, layout))
         }
     }
+}
+
+/** Previous or next beside the mark in the middle, inside the ring. */
+@Composable
+private fun BoxScope.AmbientSideIcon(
+        control: AmbientControl, own: ImageBitmap?, fallback: Int, screen: Dp, side: Int, tint: Color
+) {
+    val place = Modifier.align(Alignment.Center)
+            .offset(x = screen * AmbientGeometry.CENTRE_SIDE_FRACTION * side)
+            .ambientControl(control)
+            .size(screen * AmbientGeometry.CENTRE_SIDE_ICON_FRACTION)
+    if (own != null) Icon(own, null, place, tint) else Icon(painterResource(fallback), null, place, tint)
 }
 
 @Composable

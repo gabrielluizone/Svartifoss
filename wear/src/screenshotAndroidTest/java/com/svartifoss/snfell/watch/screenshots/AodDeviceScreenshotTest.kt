@@ -18,6 +18,7 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import androidx.wear.ambient.AmbientLifecycleObserver
 import com.matejdro.wearutils.companionnotice.PhoneAppNoticeActivity
+import com.svartifoss.snfell.common.AodLayouts
 import com.svartifoss.snfell.watch.debug.SimulatedSongReceiver
 import com.svartifoss.snfell.watch.view.MainActivity
 import java.io.File
@@ -93,9 +94,43 @@ class AodDeviceScreenshotTest {
                     "wear_aod_color_mode" to "album"))
     }
 
-    private fun shootDimmed(name: String, look: Look) {
+    /** Every style with the playback buttons and with what stands by the time, and some while the song
+     *  is paused, on the small round watch of the emulator. */
+    @Test
+    fun everythingShown() = everythingShown("192")
+
+    /** The same as large as a TicWatch Pro 5, where Up Next is the larger one. */
+    @Test
+    fun everythingShownOnALargeWatch() {
+        DeviceScreenshots.shell("wm size 466x466")
+        try {
+            everythingShown("233")
+        } finally {
+            DeviceScreenshots.shell("wm size reset")
+        }
+    }
+
+    private fun everythingShown(watch: String) {
+        DeviceScreenshots.prepare()
+        fun of(style: String, vararg changes: Pair<String, Any>) = look("expressive", "wear_aod_style" to style,
+                "wear_aod_show_mini_buttons" to false, "wear_aod_show_date" to true, "wear_aod_show_battery" to true,
+                *changes)
+        val styles = listOf("classic", "expressive", "material", "chrono", "minute_ring", "hex_frame", "poster",
+                "studio", "immersive", "carousel", "chat", "split", "note", "verse", "artist", "ribbon", "frame",
+                "eclipse", "halo") + AodLayouts.KEYS
+        for (style in styles) shootDimmed("aod_all_${watch}_$style", of(style))
+        for (style in listOf("classic", "chrono", "verse", "metadata", "basalt", "lunar", "cassette"))
+            shootDimmed("aod_paused_${watch}_$style", of(style), playing = false)
+        for (style in listOf("poster", "studio", "immersive"))
+            shootDimmed("aod_no_up_next_${watch}_$style", of(style, "wear_aod_show_pills" to false))
+        for (style in listOf("classic", "chrono", "basalt"))
+            shootDimmed("aod_tint_${watch}_$style", of(style, "wear_aod_color_mode" to "album",
+                    "wear_aod_show_art" to false))
+    }
+
+    private fun shootDimmed(name: String, look: Look, playing: Boolean = true) {
         look.write()
-        player { activity ->
+        player(playing = playing) { activity ->
             dim(activity)
             SystemClock.sleep(900)
             DeviceScreenshots.capture(name)
@@ -172,11 +207,11 @@ class AodDeviceScreenshotTest {
     /** The player with a song and three mini buttons. Without a phone it closes after some five
      *  seconds to show a notice, which is kept from opening. So each picture has a player of its own,
      *  and when [shoot] answers that it came too late, as on a slow emulator, it is taken again. */
-    private fun player(settle: Long = 1_800, shoot: (MainActivity) -> Boolean) {
-        repeat(TRIES) { if (shot(settle, shoot)) return }
+    private fun player(settle: Long = 1_800, playing: Boolean = true, shoot: (MainActivity) -> Boolean) {
+        repeat(TRIES) { if (shot(settle, playing, shoot)) return }
     }
 
-    private fun shot(settle: Long, shoot: (MainActivity) -> Boolean): Boolean {
+    private fun shot(settle: Long, playing: Boolean, shoot: (MainActivity) -> Boolean): Boolean {
         var inTime = false
         context.getSharedPreferences("local_ui_state", Context.MODE_PRIVATE).edit()
                 .putInt("gesture_guide_version", 99).commit()
@@ -197,7 +232,7 @@ class AodDeviceScreenshotTest {
                             .putExtra("title", "Harbour Lights")
                             .putExtra("artist", "The Long Weekend")
                             .putExtra("cover", cover.path).putExtra("position", 83_000L)
-                            .putExtra("duration", 236_000L).putExtra("playing", true)
+                            .putExtra("duration", 236_000L).putExtra("playing", playing)
                             .putExtra("buttons", true))
                 }
                 SystemClock.sleep(settle)

@@ -162,7 +162,7 @@ internal object InstantScene : Scene() {
             pen.clock(it, CENTER, top + PHOTO / 2f + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.88f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, top + PHOTO + 22f, Lettering(SceneFont(now.titleFamily), 15f), now.ink(.6f),
+            pen.line(now.title, CENTER, top + PHOTO + 22f, Lettering(SceneFont(now.titleFamily), 15f), now.titleInk,
                     WIDE - 14f, min = 12f)
         }
     }

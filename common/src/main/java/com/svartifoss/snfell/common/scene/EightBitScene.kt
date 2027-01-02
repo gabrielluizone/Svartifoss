@@ -159,6 +159,7 @@ internal object EightBitScene : Scene() {
         val canvas = pen.canvas
         now.clock?.let {
             pen.line(it, CENTER, 98f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.9f), 180f, 18f)
+            pen.notes(CENTER, 62f)
         }
         if (now.showProgress && !now.isMessage) {
             canvas.drawRect(LIFE, LIFE_TOP, LIFE + LIFE_WIDTH, LIFE_TOP + 8f, pen.stroke(now.ink(.5f), 1f))

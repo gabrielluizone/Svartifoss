@@ -79,7 +79,8 @@ internal fun Modifier.ambientControl(control: AmbientControl): Modifier {
  * the screen after its own black, or for a part of it, and then [screen] says how large that is.
  */
 internal fun Modifier.ambientRoom(state: NowPlayingFaceState, style: String, screen: Dp? = null): Modifier {
-    val place = AmbientRoom.of(style, state.ambientRowTop, state.textBlockPosition)
+    val place = AmbientRoom.of(style, state.ambientRowTop, state.textBlockPosition,
+            notes = !state.ambientClockNotes.isEmpty)
     if (place == AmbientRoom.WHOLE) return this
     return graphicsLayer {
         transformOrigin = TransformOrigin(.5f, 0f)

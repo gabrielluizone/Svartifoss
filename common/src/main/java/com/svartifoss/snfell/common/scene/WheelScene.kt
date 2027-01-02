@@ -162,7 +162,7 @@ internal object WheelScene : Scene() {
             pen.clock(it, CENTER, CENTER + 6f, Lettering(SceneFont(now.clockFamily), 42f), now.ink(.9f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, CENTER + 30f, Lettering(SceneFont(now.titleFamily), 14.1f), now.ink(.65f),
+            pen.line(now.title, CENTER, CENTER + 30f, Lettering(SceneFont(now.titleFamily), 14.1f), now.titleInk,
                     118f, min = SceneMath.LEAST_TITLE)
         }
     }

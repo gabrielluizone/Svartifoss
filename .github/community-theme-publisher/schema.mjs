@@ -301,7 +301,9 @@ const BOOLEAN_SETTINGS = [
     "dim_album_art",
     "wear_album_art_fade",
     "wear_aod_show_art",
+    "wear_aod_show_battery",
     "wear_aod_show_clock",
+    "wear_aod_show_date",
     "wear_aod_show_mini_buttons",
     "wear_aod_show_pills",
     "wear_aod_show_progress",
@@ -419,7 +421,7 @@ const KEYS_444 = SETTING_KEYS.filter((key) =>
     !["wear_countdown_drain", "wear_acoustic_strings",
         "wear_countdown_title_position", "wear_countdown_artist_position",
         "wear_cover_shape", "wear_scene_ground", "wear_scene_details",
-        "wear_aod_show_mini_buttons"].includes(key));
+        "wear_aod_show_mini_buttons", "wear_aod_show_date", "wear_aod_show_battery"].includes(key));
 
 export function has444Settings(face, sortedKeys) {
     return ALLOWED_BASE_FACES.includes(face) &&
@@ -881,7 +883,9 @@ const DEFAULT_VALUES = Object.freeze({
     wear_aod_custom_color: "",
     wear_aod_intensity: 100,
     wear_aod_show_art: true,
+    wear_aod_show_battery: false,
     wear_aod_show_clock: true,
+    wear_aod_show_date: false,
     wear_aod_show_mini_buttons: false,
     wear_aod_show_pills: true,
     wear_aod_show_progress: true,

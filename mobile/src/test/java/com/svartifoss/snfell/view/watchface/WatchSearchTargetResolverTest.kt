@@ -367,7 +367,7 @@ class WatchSearchTargetResolverTest {
 
     @Test
     fun `AOD details lead to AOD style when renderer cannot show them`() {
-        listOf("wear_aod_show_transport", "wear_aod_show_progress", "wear_aod_show_pills")
+        listOf("wear_aod_show_progress", "wear_aod_show_pills")
                 .forEach { key ->
                     assertRedirect(
                             resolve(key = key, strings = mapOf("wear_screen_face" to "classic")),
@@ -392,12 +392,10 @@ class WatchSearchTargetResolverTest {
 
     @Test
     fun `ribbon and frame send their absent AOD controls to the AOD style`() {
-        // RibbonAmbient and FrameAmbient read the tint, the intensity and the track info and
-        // nothing else - no transport, ring or pill - so the three switches are not on their page
-        // and a search for one goes to the style that would bring them back.
+        // RibbonAmbient and FrameAmbient have no ring and no pill, so those two switches are not on
+        // their page and a search for one goes to the style that would bring them back.
         listOf("ribbon", "frame").forEach { face ->
             listOf(
-                    "wear_aod_show_transport",
                     "wear_aod_show_progress",
                     "wear_aod_show_pills").forEach { key ->
                 assertRedirect(
@@ -406,7 +404,9 @@ class WatchSearchTargetResolverTest {
                         "wear_aod_style")
             }
         }
-        // A curated face's own ambient keeps them.
+        // The playback buttons are at the foot of every screen.
+        assertFalse(resolve(key = "wear_aod_show_transport",
+                strings = mapOf("wear_screen_face" to "ribbon")).redirected)
         assertFalse(resolve(key = "wear_aod_show_transport",
                 strings = mapOf("wear_screen_face" to "poster")).redirected)
     }
@@ -444,10 +444,34 @@ class WatchSearchTargetResolverTest {
     }
 
     @Test
+    fun `the date and the battery on the AOD lead to the clock they stand by`() {
+        listOf("wear_aod_show_date", "wear_aod_show_battery").forEach { key ->
+            assertRedirect(resolve(key = key, booleans = mapOf("wear_aod_show_clock" to false)),
+                    WatchFacePrefsFragment.SECTION_AOD, "wear_aod_show_clock")
+            assertFalse(resolve(key = key, booleans = mapOf("wear_aod_show_clock" to true)).redirected)
+        }
+    }
+
+    @Test
+    fun `the playback buttons on the AOD lead to the mini buttons that have their place`() {
+        val shown = mapOf("wear_aod_show_mini_buttons" to true)
+        assertRedirect(
+                resolve(key = "wear_aod_show_transport",
+                        strings = mapOf("wear_aod_style" to "classic", "wear_mini_buttons_mode" to "always"),
+                        booleans = shown),
+                WatchFacePrefsFragment.SECTION_AOD, "wear_aod_show_mini_buttons")
+        assertFalse(resolve(key = "wear_aod_show_transport",
+                strings = mapOf("wear_aod_style" to "expressive", "wear_mini_buttons_mode" to "always"),
+                booleans = shown).redirected)
+        assertFalse(resolve(key = "wear_aod_show_transport",
+                strings = mapOf("wear_aod_style" to "classic")).redirected)
+    }
+
+    @Test
     fun `legacy minimal AOD uses Classic capability routing`() {
         assertRedirect(
                 resolve(
-                        key = "wear_aod_show_transport",
+                        key = "wear_aod_show_pills",
                         strings = mapOf("wear_aod_style" to "minimal")),
                 WatchFacePrefsFragment.SECTION_AOD,
                 "wear_aod_style")

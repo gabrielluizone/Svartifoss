@@ -71,8 +71,8 @@ class AodEditorModelTest {
     }
 
     @Test
-    fun `only a visual style offers transport progress and up next`() {
-        listOf(AodControl.SHOW_TRANSPORT, AodControl.SHOW_PROGRESS, AodControl.SHOW_PILLS)
+    fun `only a visual style offers progress and up next`() {
+        listOf(AodControl.SHOW_PROGRESS, AodControl.SHOW_PILLS)
                 .forEach { control ->
                     assertTrue("$control", AodEditorModel.appliesToStyle(control, "expressive"))
                     assertFalse("$control", AodEditorModel.appliesToStyle(control, "classic"))
@@ -81,12 +81,19 @@ class AodEditorModelTest {
     }
 
     @Test
-    fun `the compose ambient faces without a transport row are not offered its switches`() {
-        // Their ambient variants read none of the three switches, so offering the chips there
+    fun `the playback buttons are offered on every style`() {
+        (AodEditorModel.VISUAL_STYLES + AodEditorModel.ARTLESS_STYLES + "classic" + "verse" + "basalt").forEach {
+            assertTrue(it, AodEditorModel.appliesToStyle(AodControl.SHOW_TRANSPORT, it))
+        }
+    }
+
+    @Test
+    fun `the compose ambient faces without a ring or a pill are not offered their switches`() {
+        // Their ambient variants read neither of the two switches, so offering the chips there
         // was offering controls that changed nothing on the watch or in the miniature.
         listOf("carousel", "chat", "split", "note", "verse", "metadata", "ribbon", "frame")
                 .forEach { style ->
-                    listOf(AodControl.SHOW_TRANSPORT, AodControl.SHOW_PROGRESS, AodControl.SHOW_PILLS)
+                    listOf(AodControl.SHOW_PROGRESS, AodControl.SHOW_PILLS)
                             .forEach { control ->
                                 assertFalse("$control on $style",
                                         AodEditorModel.appliesToStyle(control, style))
@@ -112,8 +119,8 @@ class AodEditorModelTest {
         // The allow-list exists so a value arriving from a backup, a community theme or a newer
         // build - legacy "minimal" is the known one - is treated as Classic rather than as a face
         // whose controls it does not draw.
-        assertFalse(AodEditorModel.appliesToStyle(AodControl.SHOW_TRANSPORT, "minimal"))
-        assertFalse(AodEditorModel.appliesToStyle(AodControl.SHOW_TRANSPORT, "not_a_style"))
+        assertFalse(AodEditorModel.appliesToStyle(AodControl.SHOW_PILLS, "minimal"))
+        assertFalse(AodEditorModel.appliesToStyle(AodControl.SHOW_PILLS, "not_a_style"))
     }
 
     @Test
@@ -135,6 +142,8 @@ class AodEditorModelTest {
         // gate on either would switch off a control that still has something to hide.
         listOf("classic", "chrono", "eclipse", "expressive").forEach { style ->
             assertTrue(style, AodEditorModel.appliesToStyle(AodControl.SHOW_CLOCK, style))
+            assertTrue(style, AodEditorModel.appliesToStyle(AodControl.SHOW_DATE, style))
+            assertTrue(style, AodEditorModel.appliesToStyle(AodControl.SHOW_BATTERY, style))
             assertTrue(style, AodEditorModel.appliesToStyle(AodControl.SHOW_TRACK_INFO, style))
         }
     }

@@ -2,7 +2,7 @@ package com.svartifoss.snfell.view.watchface
 
 import com.matejdro.wearutils.preferences.definition.PreferenceDefinition
 import com.svartifoss.snfell.R
-import com.svartifoss.snfell.common.TransportRow
+import com.svartifoss.snfell.common.AodTransportRow
 import com.svartifoss.snfell.common.ActivityVisibility
 import com.svartifoss.snfell.common.AppearanceNumericRanges
 import com.svartifoss.snfell.common.MiscPreferences
@@ -41,6 +41,8 @@ internal enum class AodControl {
     SHIFT,
     SHOW_ART,
     SHOW_CLOCK,
+    SHOW_DATE,
+    SHOW_BATTERY,
     SHOW_TRACK_INFO,
     SHOW_TRANSPORT,
     SHOW_PROGRESS,
@@ -98,20 +100,19 @@ internal data class AodSettingSpec(
 internal object AodEditorModel {
 
     /**
-     * Ambient styles that draw a transport row, a progress ring and an Up Next pill - the ones
-     * with something for those three switches to hide: Expressive and the curated collection.
+     * Ambient styles that draw a progress ring and an Up Next pill - the ones with something for
+     * those two switches to hide: Expressive and the curated collection. The playback buttons are on
+     * every style, at its foot where it has none of its own (`AodTransportRow`).
      *
      * An explicit allow-list rather than a negation, for [PausedHoldPolicy]'s reason: a removed or
      * unknown persisted style (legacy "minimal") then falls on the safe Classic path instead of
      * being treated as a visual face.
      */
-    val VISUAL_STYLES: Set<String> = setOf(
-            "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse",
-            "spectrum", "material", "immersive", "depth") + TransportRow.faces
+    val VISUAL_STYLES: Set<String> = AodTransportRow.HAVE_UP_NEXT
 
     // Carousel, Chat, Split, Note, Verse, Metadata, Ribbon and Frame are Compose faces too, and
-    // used to be listed above - but their ambient variants draw no transport, no ring and no pill
-    // (only ExpressiveFace and CuratedAmbientFace read those three switches), so the chips were
+    // used to be listed above - but their ambient variants draw no ring and no pill
+    // (only ExpressiveFace and CuratedAmbientFace read those two switches), so the chips were
     // offered on eight styles where they changed nothing on the wrist or in the miniature. Found by
     // rendering the preview for every value of every setting on every face.
 
@@ -129,8 +130,8 @@ internal object AodEditorModel {
     // Artist is deliberately absent from VISUAL_STYLES above and present here, which together say
     // the same thing chrono's entries do: its ambient variant is two lines of type on black. It
     // drops the performer's photograph rather than dimming it - a full-screen image is the worst
-    // thing to leave lit for hours on an AMOLED panel - and draws no transport, ring or pills, so
-    // offering those three switches beside it would be offering controls that move nothing.
+    // thing to leave lit for hours on an AMOLED panel - and draws no ring or pill, so
+    // offering those two switches beside it would be offering controls that move nothing.
 
     /**
      * The controls whose visibility the ambient style decides.
@@ -141,7 +142,6 @@ internal object AodEditorModel {
      * blanket sweep would claim that row back on every face change.
      */
     val STYLE_GATED_CONTROLS: Set<AodControl> = setOf(
-            AodControl.SHOW_TRANSPORT,
             AodControl.SHOW_PROGRESS,
             AodControl.SHOW_PILLS,
             AodControl.SHOW_ART,
@@ -200,6 +200,14 @@ internal object AodEditorModel {
                     MiscPreferences.WEAR_AOD_SHOW_CLOCK,
                     AodControl.SHOW_CLOCK,
                     R.string.aod_element_clock),
+            element(
+                    MiscPreferences.WEAR_AOD_SHOW_DATE,
+                    AodControl.SHOW_DATE,
+                    R.string.aod_element_date),
+            element(
+                    MiscPreferences.WEAR_AOD_SHOW_BATTERY,
+                    AodControl.SHOW_BATTERY,
+                    R.string.aod_element_battery),
             element(
                     MiscPreferences.WEAR_AOD_SHOW_TRACK_INFO,
                     AodControl.SHOW_TRACK_INFO,
@@ -270,7 +278,6 @@ internal object AodEditorModel {
      * read one, exactly as the Player page does for the seek marker.
      */
     fun appliesToStyle(control: AodControl, effectiveStyle: String): Boolean = when (control) {
-        AodControl.SHOW_TRANSPORT,
         AodControl.SHOW_PILLS -> effectiveStyle in VISUAL_STYLES
         AodControl.SHOW_PROGRESS -> effectiveStyle in VISUAL_STYLES || effectiveStyle in SceneFaces.KEYS
         AodControl.SHOW_ART,

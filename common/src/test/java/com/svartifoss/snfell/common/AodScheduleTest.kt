@@ -45,11 +45,19 @@ class AodScheduleTest {
     }
 
     @Test
-    fun `the burn-in shift grows from gentle to wide and unknown is standard`() {
+    fun `the burn-in shift is the watch's own until somebody asks for more`() {
+        assertEquals(AodShift.SYSTEM, AodShift.fromPref(MiscPreferences.WEAR_AOD_SHIFT.defaultValue))
+        assertEquals(AodShift.SYSTEM, AodShift.fromPref(null))
+        assertEquals(0, AodShift.SYSTEM.maxPixels)
+        // Whoever chose one before that was the default still has it.
+        assertEquals(AodShift.STANDARD, AodShift.fromPref("standard"))
+    }
+
+    @Test
+    fun `the burn-in shift grows from gentle to wide`() {
         assertTrue(AodShift.GENTLE.maxPixels < AodShift.STANDARD.maxPixels)
         assertTrue(AodShift.STANDARD.maxPixels < AodShift.WIDE.maxPixels)
         assertEquals(5, AodShift.STANDARD.maxPixels)   // what the display has always used
-        assertEquals(AodShift.STANDARD, AodShift.fromPref(null))
         assertEquals(AodShift.WIDE, AodShift.fromPref("wide"))
     }
 

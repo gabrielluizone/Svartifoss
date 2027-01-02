@@ -2,6 +2,7 @@ package com.svartifoss.snfell.common.scene
 
 import android.graphics.Canvas
 import com.svartifoss.snfell.common.AmbientRoom
+import com.svartifoss.snfell.common.AodClockNotes
 
 /** The always-on screen of a drawn layout, for the watch and for the phone's miniature. */
 object SceneAlwaysOn {
@@ -14,6 +15,7 @@ object SceneAlwaysOn {
      */
     fun draw(scene: Scene, pen: ScenePen, canvas: Canvas, width: Float, now: SceneMoment, rowTop: Float) {
         var scale = 1f
+        pen.stand(now.clockNotes, SceneFont(now.titleFamily), now.ink(NOTES))
         if (rowTop < 1f) {
             pen.on(nowhere, SceneMath.SIZE) { scene.drawAlwaysOn(pen, now) }
             scale = AmbientRoom.sceneScale(pen.textEnd / SceneMath.SIZE, rowTop)
@@ -24,5 +26,8 @@ object SceneAlwaysOn {
         pen.on(canvas, width * scale) { scene.drawAlwaysOn(pen, now) }
         canvas.restore()
         pen.lineScale = 1f
+        pen.stand(AodClockNotes.NONE, SceneFont(now.titleFamily), 0)
     }
+
+    private const val NOTES = .62f
 }
