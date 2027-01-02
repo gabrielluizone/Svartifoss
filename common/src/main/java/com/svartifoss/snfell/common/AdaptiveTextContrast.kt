@@ -146,6 +146,26 @@ object AdaptiveTextContrast {
             Legibility.ratioToLuminance(ink, band.mean.toDouble()) < Legibility.GLYPH &&
                     Legibility.ratioToLuminance(Legibility.BLACK, band.darkest.toDouble()) >= Legibility.GLYPH
 
+    /**
+     * The same for an icon at the edge of the cover. It is too small for a few dark spots of the
+     * cover to hold it, so most of what is behind it decides.
+     */
+    fun designedIcon(band: BackdropBand?): Int = designedWhite(band?.let { BackdropBand.uniform(it.mean) })
+
+    /**
+     * [adapt] for the artist of Classic and Matejdro, a larger line that lies straight on the cover.
+     * On a middle tone no light colour reaches [TEXT_RATIO], and [adapt] turns the name almost
+     * black beside a white title. It stays light there, as the title does.
+     */
+    fun overCover(color: Int, band: BackdropBand): Int {
+        val white = Legibility.ratioToLuminance(Legibility.WHITE, band.mean.toDouble())
+        return if (white >= Legibility.GLYPH && white < TEXT_RATIO) {
+            adapt(color, BackdropBand.uniform(band.mean), Legibility.GLYPH)
+        } else {
+            adapt(color, band, TEXT_RATIO)
+        }
+    }
+
     /** Whether [color] already reads over [band] - i.e. whether [adapt] would leave it alone. */
     fun isLegibleOver(color: Int, band: BackdropBand, minRatio: Double = TEXT_RATIO): Boolean =
             Legibility.isLegibleOver(color, band, minRatio)

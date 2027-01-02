@@ -33,6 +33,17 @@ object TextAreas {
         else -> TextArea(.86f, .98f, .43f, .57f)
     }
 
+    /** The layouts that write in the middle of the cover, with nothing of their own between them. */
+    private val IN_THE_MIDDLE = setOf("poster", "studio")
+
+    /** The layouts whose row of buttons and time have a [TextGround] too. */
+    val WITH_ROW = setOf(TransportRow.EXPRESSIVE, TransportRow.MATERIAL)
+
+    /** The layouts whose title and artist have a [TextGround]. */
+    val WITH_GROUND = WITH_ROW + IN_THE_MIDDLE
+
+    private val MIDDLE_TITLE = TextArea(.14f, .86f, .38f, .53f)
+    private val MIDDLE_ARTIST = TextArea(.20f, .80f, .53f, .65f)
     private val LOW_TITLE = TextArea(.10f, .90f, .54f, .70f)
     private val LOW_ARTIST = TextArea(.10f, .90f, .68f, .84f)
     private val HIGH_TITLE = TextArea(.20f, .80f, .16f, .28f)
@@ -45,12 +56,23 @@ object TextAreas {
 
     /**
      * The title of [face]. Away from [OVER_CONTROLS] most layouts write low, over the cover, and the
-     * area is as wide as they differ.
+     * area is as wide as they differ. The ones [IN_THE_MIDDLE] follow the [position] that the user
+     * gave the text.
      */
-    fun title(face: String): TextArea = if (face in OVER_CONTROLS) HIGH_TITLE else LOW_TITLE
+    fun title(face: String, position: TextBlockPosition = TextBlockPosition.FOLLOW): TextArea =
+            pick(face, position, HIGH_TITLE, MIDDLE_TITLE, LOW_TITLE)
 
     /** The artist of [face], under the title. */
-    fun artist(face: String): TextArea = if (face in OVER_CONTROLS) HIGH_ARTIST else LOW_ARTIST
+    fun artist(face: String, position: TextBlockPosition = TextBlockPosition.FOLLOW): TextArea =
+            pick(face, position, HIGH_ARTIST, MIDDLE_ARTIST, LOW_ARTIST)
+
+    private fun pick(face: String, position: TextBlockPosition, high: TextArea, middle: TextArea,
+            low: TextArea): TextArea = when {
+        face in OVER_CONTROLS -> high
+        face !in IN_THE_MIDDLE || position == TextBlockPosition.BOTTOM -> low
+        position == TextBlockPosition.TOP -> high
+        else -> middle
+    }
 
     /**
      * The white the clock of [face] starts with, black where the [cover] behind it is pale all over
@@ -67,8 +89,9 @@ object TextAreas {
 }
 
 /**
- * What lies behind the title, the artist, the time and the buttons of Expressive and Material, which
- * were drawn for a dark ground: in white, and two lines in seven tenths of their colour. Over a cover
+ * What lies behind the title, the artist, the time and the buttons of Expressive and Material, and
+ * behind the title and the artist of Poster and Studio, which were drawn for a dark ground: in white,
+ * and the quiet lines in some seven tenths of their colour. Over a cover
  * that nothing darkens the white can be gone and the quiet lines are the first to be lost, so each
  * keeps its design only as far as it can be read. A part that is null is left as it was drawn.
  */

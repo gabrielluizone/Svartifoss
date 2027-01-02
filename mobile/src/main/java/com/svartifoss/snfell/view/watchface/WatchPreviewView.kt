@@ -515,9 +515,6 @@ class WatchPreviewView @JvmOverloads constructor(
                 setOf("ribbon", "frame", "carousel", "chat", "split", "note", "artist")
 
 
-        /** The layouts that have a [TextGround]. */
-        private val TEXT_GROUND_FACES = setOf(TransportRow.EXPRESSIVE, TransportRow.MATERIAL)
-
         /** The layouts that the watch draws with Views. */
         private val VIEW_FACES = setOf("classic", "matejdro")
 
@@ -1588,7 +1585,7 @@ class WatchPreviewView @JvmOverloads constructor(
      * substitution has to happen - and it keeps the *incoming* alpha, exactly as the watch's
      * FaceChrome.titleTextColor does, so a face that draws its title at .88 stays at .88.
      */
-    private fun titleAlpha(color: Int, area: TextArea = TextAreas.title(face)): Int {
+    private fun titleAlpha(color: Int, area: TextArea = TextAreas.title(face, textBlockPosition)): Int {
         val chosen = resolvedTitleColor(area)
         val base = if (chosen == null) {
             color
@@ -3830,14 +3827,15 @@ class WatchPreviewView @JvmOverloads constructor(
      * A dedicated funnel rather than folding the correction into [accentForText], which the AOD
      * tint and the queue accent also use - only the artist line has a measured background band.
      */
-    private fun artistTextColor(area: TextArea = TextAreas.artist(face)): Int {
+    private fun artistTextColor(area: TextArea = TextAreas.artist(face, textBlockPosition)): Int {
         val base = accentForText(
                 resolveTint(artistMode, artistCustom, artistDesaturated, artistColorModifier))
         if (!artistAdaptiveContrast) return base
         // Mirrors the watch: Split's panel, not the shared backdrop, is under its artist line.
         if (face in BackgroundLayerStack.SELF_BACKDROP_FACES) return base
         val band = sampleBackdropBand(area) ?: return base
-        return AdaptiveTextContrast.adapt(base, band, Legibility.TEXT)
+        return if (face in VIEW_FACES) AdaptiveTextContrast.overCover(base, band)
+        else AdaptiveTextContrast.adapt(base, band, Legibility.TEXT)
     }
 
     /**
@@ -3847,7 +3845,7 @@ class WatchPreviewView @JvmOverloads constructor(
      * "face" resolves no tint at all, which is what keeps an untouched install pixel-identical:
      * each miniature keeps drawing the literal its face was designed with.
      */
-    private fun resolvedTitleColor(area: TextArea = TextAreas.title(face)): Int? {
+    private fun resolvedTitleColor(area: TextArea = TextAreas.title(face, textBlockPosition)): Int? {
         if (titleColorMode == MiscPreferences.TITLE_COLOR_FACE_DEFAULT) return null
         val base = accentForText(
                 resolveTint(titleColorMode, titleCustomColor, false, titleColorModifier))
@@ -3870,15 +3868,15 @@ class WatchPreviewView @JvmOverloads constructor(
                     (bottom - geometry.bounds.top) / geometry.bounds.height())
 
     /** What is behind the title, where the watch measures it too. */
-    private fun titleBand(): BackdropBand? = sampleBackdropBand(TextAreas.title(face))
+    private fun titleBand(): BackdropBand? = sampleBackdropBand(TextAreas.title(face, textBlockPosition))
 
     /** What is behind the artist line, so that the preview predicts the watch's own correction. */
-    private fun artistBand(): BackdropBand? = sampleBackdropBand(TextAreas.artist(face))
+    private fun artistBand(): BackdropBand? = sampleBackdropBand(TextAreas.artist(face, textBlockPosition))
 
     private fun sampleBackdropBand(area: TextArea): BackdropBand? =
             sampleBackdropBand(area.left, area.right, area.top, area.bottom)
 
-    /** What is behind the text of Expressive and Material, as the watch's `textGround` has it. */
+    /** What is behind the text of the layouts with one, as the watch's `textGround` has it. */
     private fun textGround() = TextGround(
             title = if (titleBackdropSpec.isNone && titleOutlineSpec.isNone) titleBand() else null,
             artist = if (artistAdaptiveContrast && artistBackdropSpec.isNone) artistBand() else null,
@@ -12756,7 +12754,7 @@ class WatchPreviewView @JvmOverloads constructor(
             drawActionIcon(
                     canvas, quadrantIcons[quadrant], iconRes,
                     x, y, iconSize,
-                    AdaptiveTextContrast.designedWhite(sampleBackdropBand(TextAreas.zone(quadrant))),
+                    AdaptiveTextContrast.designedIcon(sampleBackdropBand(TextAreas.zone(quadrant))),
                     iconAlpha
             )
         }
@@ -13687,7 +13685,7 @@ class WatchPreviewView @JvmOverloads constructor(
         bitmapPaint.colorFilter = if (ambient != null && !icon.tintable) {
             android.graphics.ColorMatrixColorFilter(AodMiniButtons.iconMatrix(ambient))
         } else {
-            val cover = if (ambient == null && (face in TEXT_GROUND_FACES || face in VIEW_FACES)) {
+            val cover = if (ambient == null && (face in TextAreas.WITH_ROW || face in VIEW_FACES)) {
                 sampleBackdropBand(TextAreas.MINI_BUTTONS)
             } else null
             (ambient ?: paint.surface.iconColor(icon.tintable, icon.ink, behind = cover))?.let {
@@ -14111,7 +14109,7 @@ class WatchPreviewView @JvmOverloads constructor(
                 resolveTint(progressMode, progressCustom, progressDesaturated))
         // As the watch's `rowColors`. Glass has an ink of its own.
         val glazed = TransportRow.sheet(layout, transportStyle) ?: TransportRow.glass(layout, transportStyle)
-        return if (glazed == null && layout in TEXT_GROUND_FACES) textGround().row(colors) else colors
+        return if (glazed == null && layout in TextAreas.WITH_ROW) textGround().row(colors) else colors
     }
 
     /** A button rounded by half its shorter side. A colour of 0 paints nothing. */
@@ -16774,6 +16772,7 @@ class WatchPreviewView @JvmOverloads constructor(
             titleVisible: Boolean,
             artistVisible: Boolean
     ) {
+        val ground = textGround()
         val cx = geometry.cx
         val cy = geometry.cy
         val screenTop = cy - geometry.radius
@@ -16855,19 +16854,21 @@ class WatchPreviewView @JvmOverloads constructor(
                 val titleFm = textPaint.fontMetrics
                 // The glyphs sit in the middle of each line box, as Compose places them.
                 val firstBaseline = y + (lineHOf(title) - (titleFm.descent - titleFm.ascent)) / 2f - titleFm.ascent
-                drawTitlePlan(canvas, title, cx, firstBaseline, titleWidth, titleAlpha(Color.WHITE),
+                drawTitlePlan(canvas, title, cx, firstBaseline, titleWidth, titleAlpha(ground.titleInk),
                         bold = true, lineHeight = titleLineH)
                 y += lineHOf(title) * title.lines.size
             }
             if (artistVisible) {
                 if (plan != null) y += artistGap
+                val ink = if (isPlayingShown()) artistColor else ground.titleInk
                 val label = if (isPlayingShown()) displayArtist()
                 else context.getString(R.string.preview_playback_stopped)
                 drawArtistLine(
                         canvas,
                         if (artistStyle.uppercase) label.uppercase() else label,
                         cx, y - artistFm.ascent, geometry.radius * 1.35f,
-                        ColorUtils.setAlphaComponent(artistColor, artistStyle.alpha),
+                        ColorUtils.setAlphaComponent(ink,
+                                (ground.artistAlpha(ink, artistStyle.alpha / 255f) * 255f).roundToInt()),
                         artistSize,
                         designedTracking = artistStyle.trackingEm,
                         sourceGlyph = true, glyphSize = dp(10f))
