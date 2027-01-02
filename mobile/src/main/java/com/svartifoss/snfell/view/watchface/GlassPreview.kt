@@ -23,6 +23,12 @@ internal class GlassPreview {
     private val pictures = EnumMap<GlassStyle, GlassBehind>(GlassStyle::class.java)
     private var madeFrom: Any? = null
 
+    fun clearArtwork() {
+        pictures.clear()
+        panes.clear()
+        madeFrom = null
+    }
+
     /** What lies behind the controls, softened for [style]. [picture] is asked for it again only
      *  when [from], everything that decides how it looks, is another one than the last time. */
     fun behind(style: GlassStyle, from: Any, picture: () -> GlassBehind): GlassBehind {

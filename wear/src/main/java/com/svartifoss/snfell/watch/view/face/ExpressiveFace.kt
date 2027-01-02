@@ -2,10 +2,8 @@ package com.svartifoss.snfell.watch.view.face
 
 import com.svartifoss.snfell.watch.util.WatchMotion
 import com.svartifoss.snfell.watch.view.rememberDrawnProgress
-import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.Animatable
+import android.animation.ValueAnimator
 import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.infiniteRepeatable
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.basicMarquee
@@ -28,9 +26,12 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameMillis
+import kotlinx.coroutines.delay
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.alpha
@@ -546,26 +547,14 @@ private fun AmbientCookie(
                 val ringStrokes = ambientRingStrokes(state.progressRingStyle, strokePx)
                 val ringModulation = if (state.playing) RING_MODULATION else 0f
                 val baseRadius = (size.minDimension / 2f - strokePx * 2f) / (1f + RING_MODULATION)
-                val sweep = state.progress.coerceIn(0f, 1f) * 360f
-                val halfGap = RING_GAP_DEGREES / 2f
-
-                // Same single-gap-at-the-playhead geometry as the awake ring (no gap at the start).
-                val trackFrom = sweep + halfGap
-                if (trackFrom < 360f) {
-                    drawContourStroke(center, baseRadius, ringModulation, trackFrom, 360f,
-                            stroke.copy(alpha = stroke.alpha * 0.4f), strokePx,
-                            ringStrokes.track)
-                }
-                if (sweep > halfGap) {
-                    drawContourStroke(center, baseRadius, ringModulation, 0f, sweep - halfGap,
-                            stroke, strokePx, ringStrokes.played)
-                }
-                if (ringStrokes.cometHead && sweep > 0f) {
-                    drawCircle(
-                            color = stroke,
-                            radius = strokePx * 0.9f,
-                            center = contourPoint(center, baseRadius, ringModulation, sweep)
-                    )
+                FaceGeometry.Expressive.ringArcs(state.progress) { from, to, played ->
+                    drawContourStroke(center, baseRadius, ringModulation, from, to,
+                            if (played) stroke else stroke.copy(alpha = stroke.alpha * 0.4f), strokePx,
+                            if (played) ringStrokes.played else ringStrokes.track)
+                    if (played && ringStrokes.cometHead) {
+                        drawCircle(color = stroke, radius = strokePx * 0.9f,
+                                center = contourPoint(center, baseRadius, ringModulation, to))
+                    }
                 }
             }
         }
@@ -728,6 +717,7 @@ private const val COOKIE_LOBES = FaceGeometry.Expressive.COOKIE_LOBES
 /** tanh() gently flattens the cosine's crests and valleys, turning a pointy star into the
  *  reference's soft scallops. Lower = closer to a pure sinusoid (rounder, softer lobes). */
 private const val COOKIE_SOFTNESS = FaceGeometry.Expressive.COOKIE_SOFTNESS
+private val COOKIE_WAVE_PEAK = tanh(COOKIE_SOFTNESS)
 
 /** Cookie lobe amplitude as a fraction of its base radius. */
 private const val COOKIE_MODULATION = FaceGeometry.Expressive.COOKIE_MODULATION
@@ -739,16 +729,16 @@ private const val RING_MODULATION = FaceGeometry.Expressive.RING_MODULATION
  *  lobe takes a second and a half to reach where its neighbour was, which is what makes it read
  *  as turning rather than as animating. */
 private const val COOKIE_SPIN_PERIOD_MS = 18_000
-
-/** Gap (degrees) the ring leaves around the progress thumb and the 12 o'clock start. */
-private const val RING_GAP_DEGREES = FaceGeometry.Expressive.RING_GAP_DEGREES
+// At 20 degrees/second one degree is already less than a pixel of radial motion.
+// Sleep between draws and let the next display frame supply the actual elapsed time.
+private const val COOKIE_FRAME_WAIT_MS = 40L
 
 /** Radius multiplier for the given polar [angleRad]: 1f ± [modulation]. The phase term anchors a
  *  lobe crest at 12 o'clock for any lobe count ([angleRad] is measured from 3 o'clock, so the
  *  +π/2 shift re-references the cosine to the top of the dial). */
 private fun cookieProfile(angleRad: Float, modulation: Float, phaseRad: Float = 0f): Float {
     val angleFromTop = angleRad + (Math.PI / 2.0).toFloat() + phaseRad
-    val wave = tanh(COOKIE_SOFTNESS * cos(COOKIE_LOBES * angleFromTop)) / tanh(COOKIE_SOFTNESS)
+    val wave = tanh(COOKIE_SOFTNESS * cos(COOKIE_LOBES * angleFromTop)) / COOKIE_WAVE_PEAK
     return 1f + modulation * wave
 }
 
@@ -792,7 +782,8 @@ private fun contourPath(
         } else {
             path.lineTo(point.x, point.y)
         }
-        degrees += 1.5f
+        if (degrees == toDeg) break
+        degrees = minOf(degrees + 2f, toDeg)
     }
     return path
 }
@@ -867,16 +858,19 @@ private fun CookiePlayButton(
     // clockwise progress sweep - the gear this control reads as, actually turning. It stops while
     // paused (where the morph has flattened both into plain circles and there would be nothing to
     // see anyway) and resumes from wherever it stopped rather than snapping back to 12 o'clock.
-    // The repeat runs one full turn at a time, which is invisible: the contour is 360-periodic,
-    // so the restart lands exactly where the previous turn ended.
-    val spin = remember { Animatable(0f) }
+    val spin = remember { mutableFloatStateOf(0f) }
     val spins = state.playing && WatchMotion.faceDecoration
     LaunchedEffect(spins) {
-        if (spins) {
-            spin.animateTo(
-                    targetValue = spin.value + 360f,
-                    animationSpec = infiniteRepeatable(
-                            animation = tween(COOKIE_SPIN_PERIOD_MS, easing = LinearEasing)))
+        if (!spins) return@LaunchedEffect
+        var previous = withFrameMillis { it }
+        while (true) {
+            delay(COOKIE_FRAME_WAIT_MS)
+            val now = withFrameMillis { it }
+            val scale = ValueAnimator.getDurationScale()
+            if (scale <= 0f) break
+            spin.floatValue = (spin.floatValue + (now - previous) * 360f /
+                    (COOKIE_SPIN_PERIOD_MS * scale)) % 360f
+            previous = now
         }
     }
     val actionDescription = stringResource(R.string.action_name_play_pause)
@@ -915,7 +909,7 @@ private fun CookiePlayButton(
         val glassTint = glassTints?.at(morph)?.get(1)
         if (glass != null && glassTint != null) {
             // Under the ring, which its shadow would darken from above.
-            GlassCookie(state.glassBehind, glass.style, glassTint, cookieSize, morph) { spin.value }
+            GlassCookie(state.glassBehind, glass.style, glassTint, cookieSize, morph) { spin.floatValue }
         }
         // Animated values are read inside the draw lambda, so ring motion only re-draws. While the
         // user is scrubbing, the sweep follows the finger directly instead of the animated value.
@@ -923,28 +917,11 @@ private fun CookiePlayButton(
                 val stroke = ringStroke.toPx()
                 val ringModulation = RING_MODULATION * morph
                 val baseRadius = (size.minDimension / 2f - stroke) / (1f + RING_MODULATION)
-                val sweep = (scrubFraction ?: progress.value) * 360f
-                val halfGap = RING_GAP_DEGREES / 2f
-
-                // Track (unplayed): from just past the playhead all the way back to 12 o'clock
-                // (360°), so it meets the played bar at the start with NO gap there. The only break
-                // in the ring is the single M3-style gap straddling the playhead - the start of the
-                // ring is the played bar itself, not empty space.
-                val trackFrom = sweep + halfGap
-                // The spin is a phase on the contour, never a rotation of the sweep: the lobes
-                // travel anti-clockwise while both arcs stay anchored where the position says.
-                val phase = spin.value % 360f
-                if (trackFrom < 360f) {
-                    drawContourStroke(center, baseRadius, ringModulation, trackFrom, 360f,
-                            ringRest, stroke, phaseDeg = phase)
-                }
-
-                // Played portion: 12 o'clock to just before the playhead, in the progress colour.
-                // No thumb dot (removed by user request - the playhead gap marks the position, and
-                // scrub still works via the sweep + time readout).
-                if (sweep > halfGap) {
-                    drawContourStroke(center, baseRadius, ringModulation, 0f, sweep - halfGap,
-                            ringColor, stroke, phaseDeg = phase)
+                // Only the lobes turn. The two gaps stay at noon and the seek angle.
+                val phase = spin.floatValue
+                FaceGeometry.Expressive.ringArcs(scrubFraction ?: progress.value) { from, to, played ->
+                    drawContourStroke(center, baseRadius, ringModulation, from, to,
+                            if (played) ringColor else ringRest, stroke, phaseDeg = phase)
                 }
             }
 
@@ -970,7 +947,7 @@ private fun CookiePlayButton(
                     modifier = Modifier
                             .size(cookieSize)
                             .alpha(if (state.showControls) 1f else 0f)
-                            .graphicsLayer { rotationZ = -(spin.value % 360f) }
+                            .graphicsLayer { rotationZ = -spin.floatValue }
                             .clip(CookieShape(morph))
                             .painted(colors.fill, colors.line, CookieShape(morph))
             )

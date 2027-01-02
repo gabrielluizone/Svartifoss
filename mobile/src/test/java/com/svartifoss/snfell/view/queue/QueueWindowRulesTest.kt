@@ -7,6 +7,24 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class QueueWindowRulesTest {
+    @Test
+    fun progressWaitsForAPixelOrTheNextTimeLabel() {
+        assertEquals(400L, QueueWindowRules.nextProgressMs(42000, 360000, 900, 1f))
+        assertEquals(200L, QueueWindowRules.nextProgressMs(42000, 360000, 900, 2f))
+        assertEquals(30L, QueueWindowRules.nextProgressMs(42970, 360000, 900, 1f))
+        assertEquals(31L, QueueWindowRules.nextProgressMs(42030, 360000, 900, -1f))
+        assertEquals(1000L, QueueWindowRules.nextProgressMs(42000, 0, 900, 1f))
+        assertEquals(16L, QueueWindowRules.nextProgressMs(42999, 360000, 900, 1f))
+    }
+
+    @Test
+    fun progressSleepsWhenItCannotMove() {
+        assertEquals(null, QueueWindowRules.nextProgressMs(0, 10000, 200, -1f))
+        assertEquals(null, QueueWindowRules.nextProgressMs(10000, 10000, 200, 1f))
+        assertEquals(null, QueueWindowRules.nextProgressMs(42, 10000, 200, 0f))
+        assertEquals(null, QueueWindowRules.nextProgressMs(42, 10000, 200, Float.NaN))
+    }
+
 
     @Test
     fun `search matches every word in title or artist, ignoring case and accents`() {

@@ -59,6 +59,16 @@ internal class ScenePreview(private val context: Context, redraw: () -> Unit) {
     private var nextSource: Bitmap? = null
     private var nextTreatment: CoverTreatment? = null
 
+    /** Drop prepared layers too. A worker can still hold its copy until it finishes. */
+    fun clearArtwork() {
+        stage.clear()
+        cover = null
+        filteredFrom = null
+        next = null
+        nextSource = null
+        now.next = null
+    }
+
     /** Satellite's next song uses another sample with the same treatment. */
     fun nextOf(bitmap: Bitmap?, treatment: CoverTreatment): SceneCover? {
         if (bitmap == null || bitmap.isRecycled) return null

@@ -890,7 +890,18 @@ object FaceGeometry {
         const val COOKIE_SOFTNESS = 0.55f
         const val COOKIE_MODULATION = 0.05f
         const val RING_MODULATION = 0.03f
-        const val RING_GAP_DEGREES = 7f
+        // Round stroke caps occupy about 7 degrees together. Leave another 5 degrees
+        // of clear space at both joins, including when the scallops turn past them.
+        const val RING_GAP_DEGREES = 12f
+
+        /** Clockwise from noon. The playhead stays at the actual seek angle. When the two
+         * gaps overlap, omit the arc between them instead of drawing it backwards. */
+        inline fun ringArcs(progress: Float, draw: (from: Float, to: Float, played: Boolean) -> Unit) {
+            val sweep = progress.coerceIn(0f, 1f) * 360f
+            val halfGap = RING_GAP_DEGREES / 2f
+            if (sweep + halfGap < 360f - halfGap) draw(sweep + halfGap, 360f - halfGap, false)
+            if (sweep - halfGap > halfGap) draw(halfGap, sweep - halfGap, true)
+        }
 
         /** The row in dp: previous, play in the box of its ring, and next. A watch of 225 dp or more
          *  has larger ones. The two at the sides are higher than wide. */

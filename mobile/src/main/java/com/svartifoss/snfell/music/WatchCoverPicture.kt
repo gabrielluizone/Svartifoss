@@ -17,9 +17,6 @@ import com.svartifoss.snfell.common.SampledBitmaps
  */
 object WatchCoverPicture {
 
-    /** What [of] was built from, so a caller can keep the result while nothing has changed. */
-    data class Key(val source: Bitmap, val side: Int, val square: Boolean)
-
     /**
      * [source] at the size it is sent to a watch whose screen is [width] x [height]: the whole
      * cover for a square album-art style (the watch letterboxes it), a centre crop otherwise.

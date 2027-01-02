@@ -57,6 +57,11 @@ android {
         buildConfig true
         compose true
     }
+    // Allow ART to map code from the APK. With compressed DEX, a sideloaded build can
+    // keep a private, inflated copy for as long as the media service lives.
+    packaging {
+        dex.useLegacyPackaging = false
+    }
     // Fonts are stored uncompressed, so Android maps them straight out of the APK instead of
     // inflating a whole copy into the Java heap for every Typeface built from one - copies that are
     // never freed. Measured on a TicWatch Pro 5 (2026-11-04): Google Sans regular and bold were each

@@ -7,12 +7,13 @@ import android.graphics.drawable.ColorDrawable
 import android.graphics.Bitmap
 import android.view.View
 import android.view.ViewGroup
-import android.view.WindowManager
 import android.widget.FrameLayout
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import com.google.android.material.imageview.ShapeableImageView
 import com.svartifoss.snfell.R
+import com.svartifoss.snfell.view.SystemBars
+import com.svartifoss.snfell.view.settings.PhoneTheme
 
 /**
  * Opens the watch miniature at full-screen size.
@@ -120,9 +121,7 @@ object WatchPreviewFullScreen {
         }
         dialog.window?.apply {
             setBackgroundDrawable(ColorDrawable(Color.TRANSPARENT))
-            setLayout(
-                    WindowManager.LayoutParams.MATCH_PARENT,
-                    WindowManager.LayoutParams.MATCH_PARENT)
+            SystemBars.fillDialog(this, content, darkMarks = !PhoneTheme.isDark(activity))
         }
         dialog.show()
         return true

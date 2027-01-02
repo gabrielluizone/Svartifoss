@@ -486,7 +486,9 @@ class WatchPreviewParityTest {
             assertFalse("$name reads colours from the drawn crop", body.contains("liveArt"))
         }
         assertTrue(withoutComments(functionBody(preview, "extractLiveAccent"))
-                .contains("readColors"))
+                .contains("coverReading("))
+        assertTrue(withoutComments(functionBody(preview, "coverReading"))
+                .contains("readColors("))
     }
 
     /**

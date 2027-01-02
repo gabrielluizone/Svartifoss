@@ -101,7 +101,7 @@ import com.svartifoss.snfell.util.WearableAvailability
 private const val PLAYBACK_TICK_INTERVAL_MS = 500L
 
 /** Long enough for a look at another app and back. */
-private const val THUMBNAIL_TRIM_DELAY_MS = 30_000L
+private const val THUMBNAIL_TRIM_DELAY_MS = 4_000L
 
 /** Every face-scoped appearance value can affect the preview. Deriving this listener inventory
  *  from the same registry used by themes/backups prevents a newly added editor from rendering only
@@ -320,6 +320,7 @@ class WatchFaceFragment : Fragment() {
     /** When each theme was last worn, as it stood when the strip came into view. */
     private var themesLastUsed: Map<String, Long> = emptyMap()
     private var thumbnailArtwork: Bitmap? = null
+    private var artworkReleased = false
     private val activeThumbnailRefresh = Runnable { redrawActiveThumbnail() }
 
     /** The wait before [updateNoWatchNote] shows its line. */
@@ -385,7 +386,14 @@ class WatchFaceFragment : Fragment() {
     }
 
     /** The process lives on with the music, so the theme strip must not keep all its pictures. */
-    private val trimThumbnails = Runnable { thumbnailer?.trim() }
+    private val trimThumbnails = Runnable {
+        thumbnailer?.trim()
+        artworkReleased = thumbnailArtwork != null
+        thumbnailArtwork = null
+        customBackdrop = null
+        customBackdropKey = null
+        contentPreviews { it.releaseArtwork() }
+    }
 
     private val prefListener = SharedPreferences.OnSharedPreferenceChangeListener { _, key ->
         if (key == QuickThemeSwitch.SHOW_ARCHIVED_PREF || key == MiscPreferences.WEAR_FAVORITE_THEMES.key ||
@@ -985,7 +993,10 @@ class WatchFaceFragment : Fragment() {
         val docked = preview ?: return
         fullScreenPreview = WatchPreviewFullScreen.show(
                 activity,
-                onDismiss = { fullScreenPreview = null }
+                onDismiss = {
+                    fullScreenPreview = null
+                    docked.visibility = View.VISIBLE
+                }
         ) { large ->
             large.showSection(activeSection)
             val focused = selectedPreviewPreference
@@ -995,6 +1006,7 @@ class WatchFaceFragment : Fragment() {
                 large.showPreviewSurface(docked.currentSurface)
             }
         } ?: return
+        docked.visibility = View.INVISIBLE
         // Re-run the live pushes so the enlarged copy starts with the current track and playback
         // rather than waiting for the next media callback, which may be a whole track away.
         pushNowPlaying(mediaController?.metadata)
@@ -1229,9 +1241,11 @@ class WatchFaceFragment : Fragment() {
 
     /** Gives the theme strip the cover now playing, redrawing its pictures when it is another one. */
     private fun pushThumbnailArtwork(art: Bitmap?) {
-        if (art === thumbnailArtwork) return
+        // A session may have ended while stopped. Even a null cover must then redraw the strip.
+        if (art === thumbnailArtwork && !artworkReleased) return
         thumbnailArtwork = art
-        if (thumbnailer?.setArtwork(art) == true) looksAdapter?.redrawAll()
+        if (thumbnailer?.setArtwork(art) == true || artworkReleased) looksAdapter?.redrawAll()
+        artworkReleased = false
         val home = childFragmentManager.findFragmentByTag(HOME_FRAGMENT_TAG) as? WatchFacePrefsFragment
         home?.refreshHomeValues()
     }
@@ -1448,6 +1462,7 @@ class WatchFaceFragment : Fragment() {
         thumbnailer?.release()
         thumbnailer = null
         thumbnailArtwork = null
+        artworkReleased = false
         miniButtonsLoadJob?.cancel()
         miniButtonsLoadJob = null
         unregisterMediaCallback()

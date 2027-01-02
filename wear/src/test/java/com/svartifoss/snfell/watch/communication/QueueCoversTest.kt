@@ -44,6 +44,26 @@ class QueueCoversTest {
     }
 
     @Test
+    fun replacingThePlaylistDropsDistantCoversAsWell() = runTest {
+        val covers = covers(each = 1, near = 1, late = 4)
+        covers.readList(rows(0..4), playing = 0)
+        assertEquals("cover of a3", covers.load("a3"))
+        covers.readList(listOf("next"), playing = 0)
+        assertNull(covers.held("a3"))
+        assertNull(covers.load("a3"))
+    }
+
+    @Test
+    fun farRowsKeepSixLargeCoversWithoutEvictingThePlayingOne() = runTest {
+        val covers = covers(each = 320 * 320 * 4, near = 1)
+        covers.readList(rows(0..7), playing = 0)
+        rows(1..7).forEach { covers.load(it) }
+        assertNull(covers.held("a1"))
+        assertEquals("cover of a0", covers.held("a0"))
+        rows(2..7).forEach { assertEquals("cover of $it", covers.held(it)) }
+    }
+
+    @Test
     fun aQueueThatMovedByOneReadsOnlyTheCoverThatCameIn() = runTest {
         val covers = covers(each = 1, near = 4)
         covers.readList(rows(0..9), playing = 5)

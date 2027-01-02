@@ -126,6 +126,9 @@ private class TrackMarqueeNode : Modifier.Node(), LayoutModifierNode, DrawModifi
                 val at = MarqueeMotion.offsetAt(elapsed, loop, pxPerSecond)
                 offset = at
                 fade = MarqueeMotion.fadeStrength(at, loop, fadePx)
+                // At 60 Hz the next frame after this wait is normally two refreshes away.
+                // Position still follows the clock, including across a missed frame.
+                delay(20L)
             }
         }
     }

@@ -75,8 +75,9 @@ internal class QueueCovers<S : Any, C : Any>(
         near = nextNear
         sources = nextSources
         lateReads.keys.retainAll(nextSources.keys)
-        // A promoted cover is already accounted for in the near budget.
-        nextNear.keys.forEach { late.remove(it) }
+        // Promoted rows are already counted in near. Rows from a replaced playlist have
+        // no remaining consumer and otherwise stay resident until another long scroll.
+        late.keys.retainAll(nextSources.keys)
         before.forEach { (id, cover) -> if (id in nextSources) keep(id, cover) }
         return result
     }
@@ -120,7 +121,8 @@ internal class QueueCovers<S : Any, C : Any>(
     companion object {
         /** Thirteen covers of 320 px. */
         const val NEAR_BYTES = 5 * 1024 * 1024
-        const val LATE_BYTES = 5 * 1024 * 1024
+        /** Six large covers for scrolling back. The player keeps its own neighbourhood. */
+        const val LATE_BYTES = 6 * 320 * 320 * 4
 
         /** The rows in the order their covers are wanted: the playing one, then outwards, two ahead
          *  for each one behind, because the music and most skips go that way. */

@@ -79,8 +79,11 @@ android {
             minSdkVersion 24
         }
     }
-    packagingOptions {
-        exclude 'META-INF/gradle/*'
+    // Allow ART to map code from the APK. With compressed DEX, a sideloaded build can
+    // keep a private, inflated copy for as long as the media service lives.
+    packaging {
+        dex.useLegacyPackaging = false
+        resources.excludes += 'META-INF/gradle/*'
     }
     // Fonts are stored uncompressed, so Android maps them straight out of the APK. A compressed
     // font is inflated whole into the Java heap every time a Typeface is built from it, and the

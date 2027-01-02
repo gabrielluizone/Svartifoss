@@ -111,34 +111,59 @@ class PlaybackQueueActivity : SvtfsActivity() {
     private var sourceSignature: Any? = null
 
     private val callback = object : MediaController.Callback() {
-        override fun onQueueChanged(queue: MutableList<MediaSession.QueueItem>?) = refresh()
-        override fun onPlaybackStateChanged(state: PlaybackState?) = refresh()
-        override fun onMetadataChanged(metadata: MediaMetadata?) = refresh()
+        override fun onQueueChanged(queue: MutableList<MediaSession.QueueItem>?) =
+                refreshQueue(playing, queue)
         override fun onSessionDestroyed() = refresh()
+        // ActiveMediaSessionProvider reports metadata changes for both playing and paused
+        // sessions. Its observer below already refreshes the track and queue in that case.
+
+        override fun onPlaybackStateChanged(state: PlaybackState?) {
+            // The callback already contains the position, speed, controls and active id.
+            // Reading the queue again also unparcels every embedded cover.
+            val previous = sampledState
+            sampledState = state
+            if (previous?.activeQueueItemId != state?.activeQueueItemId) showQueue()
+            if (previous?.state != state?.state || previous?.customActions != state?.customActions) {
+                refreshControls(playing)
+            }
+            restartProgress()
+        }
     }
 
-    /** The player's notification changed (a like toggled, play became pause). */
-    private val playerRowChanged: () -> Unit = { mainHandler.post { refresh() } }
+    // A sibling owns only the list. Its paused state must never drive the playing session's bar.
+    private val siblingCallback = object : MediaController.Callback() {
+        override fun onQueueChanged(queue: MutableList<MediaSession.QueueItem>?) = refreshQueue(playing)
+        override fun onSessionDestroyed() = refreshQueue(playing)
+    }
 
-    private var started = false
-
-    /**
-     * Moves the seek bar every frame while the track plays, so it glides instead of stepping, and
-     * stops asking for frames while it is paused (the next state change draws it once).
-     */
-    private val frame = object : Runnable {
-        override fun run() {
-            if (!started) return
-            refreshProgress()
-            if (sampledState?.state == PlaybackState.STATE_PLAYING) {
-                views.seek.postOnAnimation(this)
+    private val playerRowChanged: () -> Unit = {
+        mainHandler.post {
+            if (started) {
+                refreshSource(playing)
+                refreshControls(playing)
             }
         }
     }
 
-    private fun startFrames() {
-        views.seek.removeCallbacks(frame)
-        if (started) views.seek.postOnAnimation(frame)
+    private var started = false
+    private var playingTitle: String? = null
+    private var queue = emptyList<MediaSession.QueueItem>()
+
+    private val progressTick = Runnable { updateProgress() }
+
+    private fun restartProgress() {
+        mainHandler.removeCallbacks(progressTick)
+        updateProgress()
+    }
+
+    private fun updateProgress() {
+        if (!started || seeking) return
+        val position = refreshProgress()
+        val state = sampledState ?: return
+        if (state.state != PlaybackState.STATE_PLAYING || state.lastPositionUpdateTime <= 0) return
+        val delay = QueueWindowRules.nextProgressMs(position, sampledDurationMs,
+                views.seek.width, state.playbackSpeed) ?: return
+        mainHandler.postDelayed(progressTick, delay)
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -174,27 +199,32 @@ class PlaybackQueueActivity : SvtfsActivity() {
             setColor(Color.BLACK)
             cornerRadius = DIALOG_CORNER_DP * resources.displayMetrics.density
         })
-
-        MediaNotificationActions.addPlayerRowListener(playerRowChanged)
-        sessions.observe(this) { resource -> bind(resource?.data) }
     }
 
     override fun onStart() {
         super.onStart()
         started = true
-        startFrames()
+        MediaNotificationActions.addPlayerRowListener(playerRowChanged)
+        sessions.observe(this) { resource -> bind(resource?.data) }
     }
 
     override fun onStop() {
         started = false
-        views.seek.removeCallbacks(frame)
+        MediaNotificationActions.removePlayerRowListener(playerRowChanged)
+        sessions.removeObservers(this)
+        mainHandler.removeCallbacksAndMessages(null)
+        unregister()
+        playing = null
+        sampledState = null
+        paletteJob?.cancel()
+        shownCover = null
+        views.cover.setImageResource(R.drawable.ic_music_note)
+        queue = emptyList()
+        adapter.releaseImages()
         super.onStop()
     }
 
     override fun onDestroy() {
-        MediaNotificationActions.removePlayerRowListener(playerRowChanged)
-        mainHandler.removeCallbacksAndMessages(null)
-        unregister()
         views.list.adapter = null
         // A dialog still on screen when the activity goes (a rotation recreates it) would leak its
         // window; the recreated activity shows a fresh one.
@@ -208,7 +238,7 @@ class PlaybackQueueActivity : SvtfsActivity() {
         views.playedToggle.setOnClickListener {
             showPlayed = !showPlayed
             scrolledFor = null
-            refresh()
+            showQueue()
         }
         views.seek.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
             override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
@@ -225,6 +255,7 @@ class PlaybackQueueActivity : SvtfsActivity() {
                 if (durationMs(controller) > 0 && seekBar != null) {
                     controller.transportControls.seekTo(positionFor(seekBar.progress))
                 }
+                restartProgress()
             }
         })
         views.search.addTextChangedListener(object : TextWatcher {
@@ -233,7 +264,7 @@ class PlaybackQueueActivity : SvtfsActivity() {
             override fun afterTextChanged(s: Editable?) {
                 query = s?.toString().orEmpty()
                 scrolledFor = null
-                refresh()
+                showQueue()
             }
         })
     }
@@ -247,35 +278,34 @@ class PlaybackQueueActivity : SvtfsActivity() {
         }
         unregister()
         playing = controller
+        controlsSignature = null
         controller?.registerCallback(callback, mainHandler)
         refresh()
     }
 
     private fun unregister() {
         playing?.unregisterCallback(callback)
-        queueOwner?.takeIf { it !== playing }?.unregisterCallback(callback)
+        queueOwner?.takeIf { it !== playing }?.unregisterCallback(siblingCallback)
         queueOwner = null
     }
 
     private fun refresh() {
         val controller = playing
-        // Read once per change, not once per frame: each read is a binder call, and a metadata
-        // read unparcels the cover as well. The frame loop works from these copies.
+        val metadata = controller?.metadata
         sampledState = controller?.playbackState
-        sampledDurationMs = controller?.metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION) ?: 0L
-        refreshNowPlaying(controller)
+        sampledDurationMs = metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION) ?: 0L
+        playingTitle = metadata?.getString(MediaMetadata.METADATA_KEY_TITLE)
+        refreshNowPlaying(controller, metadata)
         refreshSource(controller)
         refreshControls(controller)
-        refreshProgress()
-        startFrames()
+        restartProgress()
         refreshQueue(controller)
     }
 
-    private fun refreshNowPlaying(controller: MediaController?) {
-        val metadata = controller?.metadata
+    private fun refreshNowPlaying(controller: MediaController?, metadata: MediaMetadata?) {
         // Written only when they change: setting a TextView's text, even to the same words,
         // restarts its marquee, and every pause, like or position update came through here.
-        setIfChanged(views.title, metadata?.getString(MediaMetadata.METADATA_KEY_TITLE)
+        setIfChanged(views.title, playingTitle
                 ?: getString(R.string.queue_unavailable))
         val artist = metadata?.getString(MediaMetadata.METADATA_KEY_ARTIST)
                 ?: metadata?.getString(MediaMetadata.METADATA_KEY_ALBUM_ARTIST)
@@ -442,8 +472,8 @@ class PlaybackQueueActivity : SvtfsActivity() {
             MediaNotificationActions.playerButtonsForSession(
                     it.packageName, it.sessionToken, sessions.isOnlySessionOfPackage(it.packageName))
         }.orEmpty()
-        val custom = controller?.playbackState?.customActions.orEmpty()
-        val isPlaying = controller?.playbackState?.state == PlaybackState.STATE_PLAYING
+        val custom = sampledState?.customActions.orEmpty()
+        val isPlaying = sampledState?.state == PlaybackState.STATE_PLAYING
         val signature = listOf(
                 buttons.map { Triple(it.label, it.semantic, it.iconPng?.contentHashCode()) },
                 custom.map { Triple(it.action, it.name?.toString(), it.icon) },
@@ -684,8 +714,7 @@ class PlaybackQueueActivity : SvtfsActivity() {
         return duration * progress / SEEK_MAX
     }
 
-    private fun refreshProgress() {
-        if (seeking) return
+    private fun refreshProgress(): Long {
         val controller = playing
         val duration = controller?.let(::durationMs) ?: 0L
         val position = controller?.let(::livePositionMs) ?: 0L
@@ -695,12 +724,16 @@ class PlaybackQueueActivity : SvtfsActivity() {
         // The texts only change once a second; writing them every frame would relayout the row.
         setIfChanged(views.elapsed, TrackTimeFormat.format(position))
         setIfChanged(views.duration, if (known) TrackTimeFormat.format(duration) else "")
+        return position
     }
 
     // --- The queue ---------------------------------------------------------------------------
 
-    private fun refreshQueue(controller: MediaController?) {
-        val ownQueue = controller?.queue?.takeIf { it.isNotEmpty() }
+    private fun refreshQueue(
+            controller: MediaController?,
+            reportedQueue: List<MediaSession.QueueItem>? = controller?.queue
+    ) {
+        val ownQueue = reportedQueue?.takeIf { it.isNotEmpty() }
         val source = when {
             controller == null -> null
             ownQueue != null -> controller to ownQueue
@@ -709,18 +742,21 @@ class PlaybackQueueActivity : SvtfsActivity() {
         }
         val owner = source?.first
         if (owner?.sessionToken != queueOwner?.sessionToken) {
-            queueOwner?.takeIf { it !== playing }?.unregisterCallback(callback)
+            queueOwner?.takeIf { it !== playing }?.unregisterCallback(siblingCallback)
             queueOwner = owner
             owner?.takeIf { it.sessionToken != controller?.sessionToken }
-                    ?.registerCallback(callback, mainHandler)
+                    ?.registerCallback(siblingCallback, mainHandler)
         }
+        queue = source?.second.orEmpty()
+        showQueue()
+    }
 
-        val queue = source?.second.orEmpty()
+    private fun showQueue() {
         val activeIndex = ActiveQueueRow.index(
                 queueIds = queue.map { it.queueId },
                 titles = queue.map { it.description.title?.toString() },
-                activeQueueId = controller?.playbackState?.activeQueueItemId,
-                playingTitle = controller?.metadata?.getString(MediaMetadata.METADATA_KEY_TITLE))
+                activeQueueId = sampledState?.activeQueueItemId,
+                playingTitle = playingTitle)
         val allRows = queue.mapIndexed { index, item ->
             QueueAdapter.Row(
                     item = item,

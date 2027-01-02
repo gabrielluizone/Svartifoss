@@ -116,6 +116,7 @@ class MainActivity : WearCompanionPhoneActivity(),
 
         /** How often the mini player's progress bar is advanced while a track plays. */
         const val PROGRESS_TICK_MS = 500L
+        const val ARTWORK_GRACE_MS = 4_000L
 
         /**
          * When the artwork is read again after a metadata change, in case the player publishes the
@@ -220,6 +221,20 @@ class MainActivity : WearCompanionPhoneActivity(),
      *  does not read the whole queue again. */
     private var queueSheetActiveId: Long? = null
 
+    // The notification listener can keep a stopped activity in memory for hours. The next
+    // onStart reads the controller again. Never recycle an image another window may still use.
+    private val releasePlayerImages = Runnable {
+        if (::binding.isInitialized && !miniPlayerStarted) {
+            displayedMiniArt = null
+            lastPaletteArt = null
+            lastPaletteDescription = null
+            paletteGeneration++
+            binding.miniAlbumArt.setImageDrawable(null)
+            detailAlbumArt?.setImageDrawable(null)
+            queueAdapter?.releaseImages()
+        }
+    }
+
     private val lateArtworkCheck = Runnable {
         val metadata = miniPlayerController?.metadata ?: return@Runnable
         val art = artOf(metadata) ?: return@Runnable
@@ -243,7 +258,9 @@ class MainActivity : WearCompanionPhoneActivity(),
         }
 
         override fun onPlaybackStateChanged(state: PlaybackState?) {
-            updateMiniPlayerPlayState(state)
+            // Position reports change the anchor without changing the icons or accessibility labels.
+            if (miniPlayerState?.isPlaying() == state?.isPlaying()) miniPlayerState = state
+            else updateMiniPlayerPlayState(state)
             if (state?.isPlaying() == true) startProgressUpdates() else stopProgressUpdates()
             // The queue sheet marks the playing entry, and a jump within the queue can move it
             // without any metadata change. This used to be refreshed only as a side effect of the
@@ -630,6 +647,7 @@ class MainActivity : WearCompanionPhoneActivity(),
 
     override fun onStart() {
         super.onStart()
+        progressHandler.removeCallbacks(releasePlayerImages)
         miniPlayerStarted = true
         // Caught up here rather than kept current in the background: nothing below is visible
         // while the screen is stopped, and a playing session can be left like that for hours.
@@ -667,10 +685,12 @@ class MainActivity : WearCompanionPhoneActivity(),
         miniPlayerController?.unregisterCallback(miniPlayerCallback)
         stopProgressUpdates()
         progressHandler.removeCallbacks(lateArtworkCheck)
+        progressHandler.postDelayed(releasePlayerImages, ARTWORK_GRACE_MS)
         super.onStop()
     }
 
     override fun onDestroy() {
+        progressHandler.removeCallbacksAndMessages(null)
         // Neither window outlives the activity: left open over a rotation they leaked.
         mediaDetailsDialog?.dismiss()
         mediaDetailsDialog = null
@@ -775,7 +795,9 @@ class MainActivity : WearCompanionPhoneActivity(),
 
         binding.miniTitle.text = title
         binding.miniArtist.text = artist
+        val hadDuration = miniPlayerDurationMs > 0L
         miniPlayerDurationMs = metadata?.getLong(MediaMetadata.METADATA_KEY_DURATION) ?: -1L
+        if (!hadDuration && miniPlayerDurationMs > 0L) startProgressUpdates()
 
         if (mediaDetailsDialog?.isShowing == true) {
             detailTitle?.text = title
@@ -938,7 +960,7 @@ class MainActivity : WearCompanionPhoneActivity(),
                 detailTimeTotal?.text = formatTime(duration)
             }
         }
-        if (miniPlayerStarted && state.isPlaying()) {
+        if (miniPlayerStarted && duration > 0 && state.isPlaying()) {
             progressHandler.postDelayed(progressRunnable, PROGRESS_TICK_MS)
         }
     }
@@ -1217,7 +1239,7 @@ class MainActivity : WearCompanionPhoneActivity(),
         detailArtist?.text = artist
         detailArtist?.isSelected = true
 
-        val art = artOf(metadata)
+        val art = displayedMiniArt ?: artOf(metadata)
         if (art != null) {
             detailAlbumArt?.scaleType = android.widget.ImageView.ScaleType.CENTER_CROP
             detailAlbumArt?.setImageBitmap(art)

@@ -3,12 +3,31 @@ package com.svartifoss.snfell.view.queue
 import com.svartifoss.snfell.notifications.MediaActionSemantics
 import java.text.Normalizer
 import java.util.Locale
+import kotlin.math.abs
 
 /**
  * The decisions of the notification's queue window ([PlaybackQueueActivity]) that do not need a
  * screen. Pure, so `QueueWindowRulesTest` pins them.
  */
 object QueueWindowRules {
+
+    /**
+     * Wake when the thumb moves roughly one pixel or the time label changes, whichever comes
+     * first. An unknown length has only the label. A new state or a seek restarts the clock.
+     */
+    fun nextProgressMs(positionMs: Long, durationMs: Long, widthPx: Int, speed: Float): Long? {
+        if (!speed.isFinite() || speed == 0f) return null
+        if (speed > 0 && durationMs > 0 && positionMs >= durationMs) return null
+        if (speed < 0 && positionMs <= 0) return null
+        val withinSecond = positionMs.coerceAtLeast(0L) % 1000L
+        val label = if (speed > 0) 1000L - withinSecond else withinSecond + 1L
+        val pixel = when {
+            durationMs <= 0 -> label
+            widthPx <= 0 -> 32L // Check again after layout.
+            else -> durationMs / widthPx
+        }
+        return (minOf(label, pixel) / abs(speed.toDouble())).toLong().coerceIn(16L, 1000L)
+    }
 
     /**
      * Whether a queue row matches what was typed in the window's search field: every word of

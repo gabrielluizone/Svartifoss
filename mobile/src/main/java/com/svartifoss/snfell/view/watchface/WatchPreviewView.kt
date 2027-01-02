@@ -212,7 +212,7 @@ import com.svartifoss.snfell.view.NEUTRAL_WATCH_ACCENT
  * volume/seek overlays, quick panel, queue and mini-button demonstration so every visual Watch
  * preference has an immediate phone-side representation.
  *
- * Without connected-device data the watch is modeled as a 192dp round screen; [setDeviceProfile]
+ * Without connected-device data the watch is modeled as a 233dp round screen. [setDeviceProfile]
  * switches to the real round/square shape, aspect ratio and dp extent. Geometry mirrors the real
  * classic View face and Compose faces in `wear/`. Purely decorative - not interactive.
  */
@@ -261,6 +261,8 @@ class WatchPreviewView @JvmOverloads constructor(
          *  process (the gallery's cards are all one size) - see [SharedArtworkCache]. */
         val sampleArtwork = SharedArtworkCache<SampleArtKey, Bitmap> { !it.isRecycled }
 
+        val liveColors = PreviewColorCache<Bitmap>()
+
         /** The demo mini-button glyphs, identical for every preview - see [buildDemoMiniButtonIcons]. */
         @Volatile
         var sharedDemoMiniButtonIcons: List<PreviewActionIcon> = emptyList()
@@ -274,7 +276,7 @@ class WatchPreviewView @JvmOverloads constructor(
         const val SAMPLE_ALBUM_SECONDARY = 0xFF6E3B33.toInt()
         const val SAMPLE_ALBUM_TERTIARY = 0xFF241B2F.toInt()
 
-        const val WATCH_DP = 192f
+        const val SPECTRUM_REFERENCE_DP = 192f
 
         /** LyricsScreen.LINE_SPACING_DP - the gap between lyric lines on the watch. */
         const val LYRIC_LINE_SPACING_DP = 11f
@@ -499,7 +501,6 @@ class WatchPreviewView @JvmOverloads constructor(
         private val COOKIE_SOFTNESS = FaceGeometry.Expressive.COOKIE_SOFTNESS
         private val COOKIE_MODULATION = FaceGeometry.Expressive.COOKIE_MODULATION
         private val RING_MODULATION = FaceGeometry.Expressive.RING_MODULATION
-        private val RING_GAP_DEGREES = FaceGeometry.Expressive.RING_GAP_DEGREES
     }
 
     private val prefs: SharedPreferences = PreferenceManager.getDefaultSharedPreferences(context)
@@ -622,11 +623,10 @@ class WatchPreviewView @JvmOverloads constructor(
      */
     private var companionCandidates: Map<String, Any?> = emptyMap()
 
-    /** The connected watch profile. A null shape deliberately falls back to the historical
-     *  192dp round preview, while a reported square device keeps its real dp aspect ratio. */
+    /** A reported device keeps its real aspect ratio, even on a rectangular watch. */
     private var deviceRound: Boolean? = null
-    private var deviceWidthDp = WATCH_DP
-    private var deviceHeightDp = WATCH_DP
+    private var deviceWidthDp = PreviewWatchSize.sample.widthDp
+    private var deviceHeightDp = PreviewWatchSize.sample.heightDp
 
     // --- Preference snapshot (see refresh()) ---
     private var face = "classic"
@@ -702,14 +702,12 @@ class WatchPreviewView @JvmOverloads constructor(
     private var liveAccentSource: String? = null
 
     /**
-     * The live cover's Material seed, and the track artwork it belongs to ([nowPlayingSource], the
-     * bitmap the phone handed in, whatever crop of it was read). Extracted only while a Material
+     * The Material seed of [nowPlayingSource]. Extracted only while a Material
      * You treatment is selected somewhere ([materialSeedWanted]) or the treatment picker asks
      * ([currentMaterialSeed]) - it is a quantization pass of its own, run here on the main thread
      * like the Palette pass beside it.
      */
     private var liveMaterialSeed: Int? = null
-    private var liveMaterialSeedFor: Bitmap? = null
 
     /** The side, in pixels, of the cover the connected watch is sent; 0 while no watch has said. */
     private var watchCoverSidePx = 0
@@ -850,7 +848,7 @@ class WatchPreviewView @JvmOverloads constructor(
     private var previewVolumeArcStart = 130f
     private var previewVolumeArcSweep = 100f
     /** Set while the current frame drew a scrolling title - schedules the next frame. */
-    private var marqueeActive = false
+    private var marqueeDelayMs = Long.MAX_VALUE
 
     /**
      * When each scrolling line first appeared, so it starts from rest the way the watch's does
@@ -1610,7 +1608,7 @@ class WatchPreviewView @JvmOverloads constructor(
             ?.takeIf { changedKeys.map(::surfaceForPreference).distinct().size == 1 })
 
     /** Applies the real connected-watch geometry reported by WatchInfo. Invalid/incomplete
-     *  dimensions retain the 192dp fallback instead of producing a zero-sized device. */
+     *  dimensions use the same sample as a new preview. */
     @JvmOverloads
     fun setDeviceProfile(
             round: Boolean?,
@@ -1619,13 +1617,9 @@ class WatchPreviewView @JvmOverloads constructor(
             density: Float = 1f
     ) {
         deviceRound = round
-        if (displayWidthPx > 0 && displayHeightPx > 0 && density > 0f) {
-            deviceWidthDp = (displayWidthPx / density).coerceAtLeast(80f)
-            deviceHeightDp = (displayHeightPx / density).coerceAtLeast(80f)
-        } else {
-            deviceWidthDp = WATCH_DP
-            deviceHeightDp = WATCH_DP
-        }
+        val size = PreviewWatchSize.from(displayWidthPx, displayHeightPx, density)
+        deviceWidthDp = size.widthDp
+        deviceHeightDp = size.heightDp
         useWatchCoverSide(min(displayWidthPx, displayHeightPx).coerceAtLeast(0))
         invalidate()
     }
@@ -1768,7 +1762,6 @@ class WatchPreviewView @JvmOverloads constructor(
         // read from other pixels there too.
         if (nowPlayingSource != null && squareBefore !=
                 (PlayerBackgroundStyle.fromPreference(artStyle).squareCornerRadiusFraction != null)) {
-            liveMaterialSeedFor = null
             extractLiveAccent()
         }
         artFilter = readString("album_art_filter", "none")
@@ -2066,22 +2059,24 @@ class WatchPreviewView @JvmOverloads constructor(
             AlbumAccentSource.fromPreference(albumAccentSource) == AlbumAccentSource.BALANCED
 
     private fun updateLiveMaterialSeed() {
-        if (nowPlayingSource == null) {
-            liveMaterialSeed = null
-            liveMaterialSeedFor = null
-            return
-        }
         if (materialSeedWanted()) readLiveMaterialSeed()
     }
 
-    /** Reads the current track's seed, unless it has been read already. */
     private fun readLiveMaterialSeed(): Int? {
-        val track = nowPlayingSource ?: return null
-        if (track !== liveMaterialSeedFor || liveMaterialSeed == null) {
-            liveMaterialSeedFor = track
-            liveMaterialSeed = readColors(AlbumSeedExtraction::seedOf)
-        }
+        if (liveMaterialSeed == null) liveMaterialSeed = coverReading(needSeed = true)?.seed
         return liveMaterialSeed
+    }
+
+    private fun coverReading(needSeed: Boolean): PreviewColorCache.Reading? {
+        val source = nowPlayingSource ?: return null
+        val square = PlayerBackgroundStyle.fromPreference(artStyle).squareCornerRadiusFraction != null
+        val accent = AlbumAccentSource.fromPreference(albumAccentSource)
+        return liveColors.read(source, watchCoverSidePx, square, accent, needSeed) {
+            readColors(source, square) { picture ->
+                PreviewColorCache.Reading(WatchAlbumColors.read(picture, accent),
+                        if (needSeed) AlbumSeedExtraction.seedOf(picture) else null, needSeed)
+            }
+        }
     }
 
     /**
@@ -2091,33 +2086,20 @@ class WatchPreviewView @JvmOverloads constructor(
      * and one cover came out olive in one and lavender in the next. Reading the phone's own
      * full-quality crop was not enough either: on a cover with almost no colour, the compression
      * the cover goes through on its way to the watch moves enough pixels to change which swatch
-     * wins, and a dark grey-green cover was olive here and mint on the wrist. Null without a cover.
+     * wins, and a dark grey-green cover was olive here and mint on the wrist.
      */
-    private fun <T> readColors(read: (Bitmap) -> T): T? {
-        val source = nowPlayingSource ?: return null
-        val square = PlayerBackgroundStyle.fromPreference(artStyle).squareCornerRadiusFraction != null
-        val key = WatchCoverPicture.Key(source, watchCoverSidePx, square)
-        val picture = colorPicture?.takeIf { colorPictureKey == key && !it.isRecycled }
-                ?: WatchCoverPicture.of(source, watchCoverSidePx, square).also { made ->
-                    // Only a picture this view made: when nothing needed resizing or encoding it
-                    // is the caller's own cover, which is not this view's to recycle.
-                    colorPicture?.let { old ->
-                        if (old !== colorPictureKey?.source && old !== source && old !== made) old.recycle()
-                    }
-                    colorPicture = made
-                    colorPictureKey = key
-                }
-        return read(picture)
+    private fun <T> readColors(source: Bitmap, square: Boolean, read: (Bitmap) -> T): T {
+        val picture = WatchCoverPicture.of(source, watchCoverSidePx, square)
+        return try {
+            read(picture)
+        } finally {
+            if (picture !== source) picture.recycle()
+        }
     }
-
-    /** The last picture [readColors] built, and what it was built from. */
-    private var colorPicture: Bitmap? = null
-    private var colorPictureKey: WatchCoverPicture.Key? = null
 
     private fun useWatchCoverSide(side: Int) {
         if (side == watchCoverSidePx) return
         watchCoverSidePx = side
-        liveMaterialSeedFor = null
         if (nowPlayingSource != null) extractLiveAccent()
     }
 
@@ -2125,7 +2107,7 @@ class WatchPreviewView @JvmOverloads constructor(
      *  [rawAlbumAccent] the way the watch does when no seed was extracted. */
     private fun rawMaterialSeed(): Int? =
             if (usesSyntheticGalleryMedia() || liveAccent == null || !seedSourceIsBalanced()) null
-            else liveMaterialSeed?.takeIf { liveMaterialSeedFor === nowPlayingSource }
+            else liveMaterialSeed
 
     /**
      * The live cover's Material seed for the treatment picker, read now if nothing needed it
@@ -2273,6 +2255,17 @@ class WatchPreviewView @JvmOverloads constructor(
         else -> true
     }
 
+    /** Called when the owner has stopped and will feed the current song again on start. */
+    internal fun releaseArtwork() {
+        nowPlayingSource = null
+        rebuildLiveArt()
+        extractLiveAccent()
+        composedBackdropCache = null
+        if (scenePreview.isInitialized()) scenes.clearArtwork()
+        if (glassPreview.isInitialized()) glass.clearArtwork()
+        invalidate()
+    }
+
     private fun rebuildLiveArt() {
         faceArt = null
         faceArtSource = null
@@ -2359,10 +2352,9 @@ class WatchPreviewView @JvmOverloads constructor(
         liveBackdrop = null
         liveHighlight = null
         liveAccentSource = albumAccentSource
-        updateLiveMaterialSeed()
-        val colors = readColors { bitmap ->
-            WatchAlbumColors.read(bitmap, AlbumAccentSource.fromPreference(albumAccentSource))
-        } ?: return
+        val reading = coverReading(materialSeedWanted())
+        liveMaterialSeed = reading?.seed
+        val colors = reading?.colors ?: return
         liveAccent = colors.primary
         liveSecondaryAccent = colors.secondary
         liveTertiaryAccent = colors.tertiary
@@ -2855,7 +2847,7 @@ class WatchPreviewView @JvmOverloads constructor(
 
     /**
      * Scrolling title, like the watch's marquee: the text loops leftward inside a clip window,
-     * drawn twice for a seamless wrap, resting at its start between passes. Sets [marqueeActive]
+     * drawn twice for a seamless wrap, resting at its start between passes. Sets [marqueeDelayMs]
      * so onDraw schedules the next animation frame - this is the only continuously animating
      * piece of the preview (the mini player's marquee titles already set that precedent).
      */
@@ -3001,7 +2993,7 @@ class WatchPreviewView @JvmOverloads constructor(
         if (strength > 0f) drawMarqueeFade(canvas, left, top, availWidth, bottom - top, fadeWidth, strength)
         canvas.restoreToCount(layer)
 
-        marqueeActive = true
+        marqueeDelayMs = minOf(marqueeDelayMs, MarqueeMotion.millisUntilMoving(elapsed, loop, pxPerSecond))
     }
 
     /**
@@ -3960,7 +3952,7 @@ class WatchPreviewView @JvmOverloads constructor(
     override fun onDraw(canvas: Canvas) {
         super.onDraw(canvas)
         if (width <= 0 || height <= 0) return
-        marqueeActive = false
+        marqueeDelayMs = Long.MAX_VALUE
         transientAnimationActive = false
         wavePreviewActive = false
         // A shadow set for track text and not reset cannot survive into the next frame's unrelated
@@ -4001,8 +3993,12 @@ class WatchPreviewView @JvmOverloads constructor(
         marqueeEpochs.keys.retainAll(marqueeSeen)
         marqueeSeen.clear()
 
-        if ((marqueeActive || transientAnimationActive || wavePreviewActive) && isShown) {
-            postInvalidateOnAnimation()
+        if (isShown && windowVisibility == VISIBLE && !moderationPreviewMode) {
+            when {
+                transientAnimationActive || wavePreviewActive || marqueeDelayMs == 0L ->
+                    postInvalidateOnAnimation()
+                marqueeDelayMs != Long.MAX_VALUE -> postInvalidateDelayed(marqueeDelayMs)
+            }
         }
     }
 
@@ -6304,29 +6300,13 @@ class WatchPreviewView @JvmOverloads constructor(
                 val ringStroke = dp(2f)
                 val ringModulation = if (isPlayingShown()) RING_MODULATION else 0f
                 val ringRadius = (ringBox / 2f - ringStroke * 2f) / (1f + RING_MODULATION)
-                val sweep = progressFraction() * 360f
-                val halfGap = RING_GAP_DEGREES / 2f
                 strokePaint.strokeWidth = ringStroke
-                if (sweep + halfGap < 360f) {
-                    strokePaint.color = ColorUtils.setAlphaComponent(
-                            ambientColor(resolvedAodTint()), 72)
-                    canvas.drawPath(
-                            contourPath(
-                                    geometry.cx, geometry.cy, ringRadius, ringModulation,
-                                    sweep + halfGap, 360f
-                            ),
-                            strokePaint
-                    )
-                }
-                if (sweep > halfGap) {
-                    strokePaint.color = ambientColor(resolvedAodTint())
-                    canvas.drawPath(
-                            contourPath(
-                                    geometry.cx, geometry.cy, ringRadius, ringModulation,
-                                    0f, sweep - halfGap
-                            ),
-                            strokePaint
-                    )
+                strokePaint.strokeCap = Paint.Cap.ROUND
+                val tint = ambientColor(resolvedAodTint())
+                FaceGeometry.Expressive.ringArcs(progressFraction()) { from, to, played ->
+                    strokePaint.color = if (played) tint else ColorUtils.setAlphaComponent(tint, 72)
+                    canvas.drawPath(contourPath(geometry.cx, geometry.cy, ringRadius, ringModulation,
+                            from, to), strokePaint)
                 }
             }
         }
@@ -13485,7 +13465,8 @@ class WatchPreviewView @JvmOverloads constructor(
             } else {
                 path.lineTo(x, y)
             }
-            degrees += 2f
+            if (degrees == toDeg) break
+            degrees = minOf(degrees + 2f, toDeg)
         }
         return path
     }
@@ -13673,7 +13654,8 @@ class WatchPreviewView @JvmOverloads constructor(
 
     // --- Glass: controls both apps draw with the same code ---------------------------------------
 
-    private val glass by lazy(LazyThreadSafetyMode.NONE) { GlassPreview() }
+    private val glassPreview = lazy(LazyThreadSafetyMode.NONE) { GlassPreview() }
+    private val glass by glassPreview
 
     /** What controls of [style] show through them: the backdrop, or one colour on a layout that
      *  covers it with a ground of its own. */
@@ -13805,7 +13787,8 @@ class WatchPreviewView @JvmOverloads constructor(
 
     // --- Scenes: the layouts both apps draw with the same code -----------------------------------
 
-    private val scenes by lazy { ScenePreview(context, ::postInvalidate) }
+    private val scenePreview = lazy { ScenePreview(context, ::postInvalidate) }
+    private val scenes by scenePreview
 
     /** The line of a scene being written, or null. */
     private var sceneLine: SceneLine? = null
@@ -14228,22 +14211,17 @@ class WatchPreviewView @JvmOverloads constructor(
         val ringModulation = if (playing) RING_MODULATION else 0f
         val stroke = dp(FaceGeometry.Expressive.ringStrokeDp(screenDp))
         val ringRadius = (dp(FaceGeometry.Expressive.ringBoxDp(screenDp)) / 2f - stroke) / (1f + RING_MODULATION)
-        val sweep = progressFraction() * 360f
-        val halfGap = RING_GAP_DEGREES / 2f
         strokePaint.shader = null
         strokePaint.style = Paint.Style.STROKE
         strokePaint.strokeWidth = stroke
         strokePaint.strokeCap = Paint.Cap.ROUND
-        // Track wraps back to 12 o'clock (no gap at the start); one gap straddles the playhead and
-        // marks the position, so there is no thumb dot.
-        strokePaint.color = if (sheet == null) 0x4DFFFFFF else colors.ringRest
-        if (sweep + halfGap < 360f) {
-            canvas.drawPath(contourPath(cx, cy, ringRadius, ringModulation, sweep + halfGap, 360f), strokePaint)
-        }
-        if (sweep > halfGap) {
-            strokePaint.color = if (sheet != null) colors.ring
-                    else resolveTint(progressMode, progressCustom, progressDesaturated)
-            canvas.drawPath(contourPath(cx, cy, ringRadius, ringModulation, 0f, sweep - halfGap), strokePaint)
+        FaceGeometry.Expressive.ringArcs(progressFraction()) { from, to, played ->
+            strokePaint.color = when {
+                !played -> if (sheet == null) 0x4DFFFFFF else colors.ringRest
+                sheet != null -> colors.ring
+                else -> resolveTint(progressMode, progressCustom, progressDesaturated)
+            }
+            canvas.drawPath(contourPath(cx, cy, ringRadius, ringModulation, from, to), strokePaint)
         }
     }
 
@@ -17039,7 +17017,7 @@ class WatchPreviewView @JvmOverloads constructor(
                                 sourceGlyph = true, glyphSize = dp(11f))
                     }
                 }
-                val groupW = dp(WATCH_DP * .80f)
+                val groupW = dp(SPECTRUM_REFERENCE_DP * .80f)
                 val playD = dp(54f)
                 val groupGap = dp(8f)
                 val fieldW = maxOf(dp(72f), groupW - playD - groupGap)

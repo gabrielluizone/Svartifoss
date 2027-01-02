@@ -16,6 +16,7 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.notifications.NotificationArtwork
 import com.matejdro.wearutils.lifecycle.Resource
 import timber.log.Timber
+import java.lang.ref.WeakReference
 import java.util.concurrent.ConcurrentHashMap
 import javax.inject.Inject
 
@@ -309,12 +310,22 @@ class ActiveMediaSessionProvider @Inject constructor(private val context: Contex
                     ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_ART)
                     ?: metadata?.getBitmap(MediaMetadata.METADATA_KEY_DISPLAY_ICON)
 
+    // One provider feeds the mini player, its sheet and the watch preview. Binder returns a
+    // separate bitmap on every metadata read. Share it only as long as a screen still holds it.
+    private var lastUiCover = WeakReference<Bitmap>(null)
+
     fun artworkFor(controller: MediaController?, metadata: MediaMetadata?): Bitmap? {
         val art = embeddedArt(metadata) ?: if (controller != null && metadata != null) {
             NotificationArtwork.coverFor(controller, metadata, isOnlySessionOfPackage(controller.packageName))
         } else null
         val video = VideoThumbnail.isVideo(controller?.packageName, metadata?.getLong(ContentKind.TYPE_KEY) ?: 0L)
-        return art?.let { VideoThumbnail.unbox(it, video) }
+        val cover = art?.let { VideoThumbnail.unbox(it, video) } ?: return null
+        val previous = lastUiCover.get()
+        if (previous != null && !previous.isRecycled && previous.width == cover.width &&
+                previous.height == cover.height && (previous === cover ||
+                        runCatching { previous.sameAs(cover) }.getOrDefault(false))) return previous
+        lastUiCover = WeakReference(cover)
+        return cover
     }
 
     private val artworkChanged: (String?) -> Unit = { pkg ->

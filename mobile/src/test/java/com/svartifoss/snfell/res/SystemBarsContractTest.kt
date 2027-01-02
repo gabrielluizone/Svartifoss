@@ -21,6 +21,13 @@ class SystemBarsContractTest {
                 File("src/main/java/com/svartifoss/snfell/SvartifossApp.kt").readText())
     }
 
+    @Test
+    fun `the enlarged watch face uses the page background behind both system bars`() {
+        val preview = sources.single { it.name == "WatchPreviewFullScreen.kt" }.readText()
+        assertTrue("SystemBars.fillDialog(" in preview)
+        assertTrue("darkMarks = !PhoneTheme.isDark(activity)" in preview)
+    }
+
     /**
      * The two screens that lay themselves out around the bars: the main screen, whose tabs reach
      * the edge, and the welcome screen, whose photo goes on behind both bars.

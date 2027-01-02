@@ -138,8 +138,12 @@ object ShortcutArtworkFetcher {
         return reencodeThumbnail(raw)
     }
 
-    /** The last few large covers, so opening the same shortcut again asks for nothing. */
-    private val largeCovers = android.util.LruCache<String, Bitmap>(3)
+    // Keep one full-resolution cover or up to three smaller ones for repeat opens.
+    private const val COVER_CACHE_BYTES = 5 * 1024 * 1024
+    private val largeCovers = object : android.util.LruCache<String, Bitmap>(COVER_CACHE_BYTES) {
+        override fun sizeOf(key: String, value: Bitmap) =
+                value.allocationByteCount.coerceAtLeast(COVER_CACHE_BYTES / 3)
+    }
 
     /**
      * [link]'s cover in the largest size its service publishes, for a screen that shows it across

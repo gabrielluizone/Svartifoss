@@ -63,7 +63,14 @@ internal class QueueAdapter(
      * this every scroll back over a row would decode it again. Bounded, because the whole point of
      * moving to a RecyclerView was to stop holding an unbounded number of bitmaps.
      */
-    private val covers = object : LruCache<String, Bitmap>(COVER_CACHE_ENTRIES) {}
+    private val covers = object : LruCache<String, Bitmap>(COVER_CACHE_BYTES) {
+        override fun sizeOf(key: String, value: Bitmap) = value.allocationByteCount
+    }
+
+    fun releaseImages() {
+        covers.evictAll()
+        submitList(null)
+    }
 
     /** Entries whose resolution already finished and found nothing, so it is not retried on
      *  every rebind - a queue of local tracks with no art would otherwise re-run the whole chain,
@@ -93,7 +100,7 @@ internal class QueueAdapter(
 
     override fun onViewRecycled(holder: ViewHolder) {
         super.onViewRecycled(holder)
-        holder.cancelPendingCover()
+        holder.unbind()
     }
 
     inner class ViewHolder(view: View) : RecyclerView.ViewHolder(view) {
@@ -110,7 +117,13 @@ internal class QueueAdapter(
             cover.clipToOutline = true
         }
 
-        fun cancelPendingCover() {
+        fun unbind() {
+            cancelPendingCover()
+            cover.setImageDrawable(null)
+            itemView.setOnClickListener(null)
+        }
+
+        private fun cancelPendingCover() {
             coverJob?.cancel()
             coverJob = null
         }
@@ -227,7 +240,7 @@ internal class QueueAdapter(
     private companion object {
         /** 132px covers a 44dp thumbnail on a 3x screen without decoding a full-size cover. */
         const val COVER_TARGET_PX = 132
-        const val COVER_CACHE_ENTRIES = 64
+        const val COVER_CACHE_BYTES = 2 * 1024 * 1024
         const val PAST_ROW_ALPHA = 0.45f
 
         val DIFF = object : DiffUtil.ItemCallback<Row>() {

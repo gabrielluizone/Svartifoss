@@ -284,7 +284,9 @@ internal class WatchLookThumbnailer(context: Context, sizeDp: Float = THUMBNAIL_
      */
     fun trim() {
         cache.trimToSize(BACKGROUND_BYTES)
-        stale.clear()
+        artwork = null
+        renderer.releaseArtwork()
+        invalidateAll()
     }
 
     /** Stops drawing and forgets every picture; the owner is going away. */
