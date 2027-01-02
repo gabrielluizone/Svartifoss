@@ -13271,8 +13271,10 @@ class WatchPreviewView @JvmOverloads constructor(
         fillPaint.shader = null
         strokePaint.shader = null
         strokePaint.pathEffect = null
-        if (paint.glass != null && paint.behind != null) {
-            drawGlassButton(canvas, "button$index", paint.glass, paint.behind,
+        val glass = paint.glass
+        val behind = paint.behind
+        if (glass != null && behind != null) {
+            drawGlassButton(canvas, "button$index", glass, behind,
                     GlassTint(paint.fill, paint.surface.iconTintArgb ?: Color.WHITE), rect,
                     MiniButtonCorners.of(buttonsShape, rect.height() / dp(1f)), rotation,
                     MiniButtonForms.of(buttonsShape, index, rect.height() / dp(1f)))
