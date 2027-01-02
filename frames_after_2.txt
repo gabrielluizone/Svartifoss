@@ -1,0 +1,764 @@
+Applications Graphics Acceleration Info:
+Uptime: 188513 Realtime: 188513
+
+** Graphics info for pid 9043 [com.svartifoss.snfell] **
+
+Layout Cache Info:
+  Usage: 1/5000 entries
+  Hit ratio: 0/1 (0.000000)
+Profile data in ms:
+
+View hierarchy:
+
+
+Total ViewRootImpl: 0
+Total Views:        0
+Total DisplayList:  0.00 kB
+
+Applications Graphics Acceleration Info:
+Uptime: 189048 Realtime: 189048
+
+** Graphics info for pid 9043 [com.svartifoss.snfell] **
+
+Layout Cache Info:
+  Usage: 1/5000 entries
+  Hit ratio: 0/1 (0.000000)
+Profile data in ms:
+
+View hierarchy:
+
+
+Total ViewRootImpl: 0
+Total Views:        0
+Total DisplayList:  0.00 kB
+
+Applications Graphics Acceleration Info:
+Uptime: 189638 Realtime: 189638
+
+** Graphics info for pid 9043 [com.svartifoss.snfell] **
+
+Stats since: 189214086070ns
+Total frames rendered: 0
+Janky frames: 0 (0.00%)
+50th percentile: 4950ms
+90th percentile: 4950ms
+95th percentile: 4950ms
+99th percentile: 4950ms
+Number Missed Vsync: 0
+Number High input latency: 0
+Number Slow UI thread: 0
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 0
+Number Frame deadline missed: 0
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+No valid cache instance.
+
+
+Pipeline=Skia (OpenGL)
+
+Layout Cache Info:
+  Usage: 1/5000 entries
+  Hit ratio: 0/1 (0.000000)
+Profile data in ms:
+
+View hierarchy:
+
+
+Total ViewRootImpl: 0
+Total Views:        0
+Total DisplayList:  0.00 kB
+
+Applications Graphics Acceleration Info:
+Uptime: 190212 Realtime: 190212
+
+** Graphics info for pid 9043 [com.svartifoss.snfell] **
+
+Stats since: 189214086070ns
+Total frames rendered: 1
+Janky frames: 1 (100.00%)
+50th percentile: 1450ms
+90th percentile: 1450ms
+95th percentile: 1450ms
+99th percentile: 1450ms
+Number Missed Vsync: 1
+Number High input latency: 0
+Number Slow UI thread: 1
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 1
+Number Frame deadline missed: 1
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=1 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+Font Cache (CPU):
+  Size: 0.32 kB 
+  Glyph Count: 1 
+CPU Caches:
+GPU Caches:
+  Other:
+    Other: 0.00 bytes (1 entry)
+Other Caches:
+                         Current / Maximum
+  VectorDrawableAtlas    0.00 kB /   0.00 KB (entries = 0)
+  Layers Total           0.00 KB (numLayers = 0)
+Total GPU memory usage:
+  0 bytes, 0.00 bytes (0.00 bytes is purgeable)
+
+
+Pipeline=Skia (OpenGL)
+
+Layout Cache Info:
+  Usage: 1/5000 entries
+  Hit ratio: 0/1 (0.000000)
+Profile data in ms:
+
+	com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity/android.view.ViewRootImpl@fce27a1 (visibility=0)
+Window: com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity
+Stats since: 189991254510ns
+Total frames rendered: 1
+Janky frames: 1 (100.00%)
+50th percentile: 1450ms
+90th percentile: 1450ms
+95th percentile: 1450ms
+99th percentile: 1450ms
+Number Missed Vsync: 1
+Number High input latency: 0
+Number Slow UI thread: 1
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 1
+Number Frame deadline missed: 1
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=1 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+
+
+---PROFILEDATA---
+Flags,IntendedVsync,Vsync,OldestInputEvent,NewestInputEvent,HandleInputStart,AnimationStart,PerformTraversalsStart,DrawStart,SyncQueued,SyncStart,IssueDrawCommandsStart,SwapBuffers,FrameCompleted,DequeueBufferDuration,QueueBufferDuration,
+1,188759450842,189992784126,9223372036854775807,0,190009004650,190009043900,190009314010,190180154250,190180704140,190181553460,190181619360,190183793530,190243949980,313000,1644000,
+---PROFILEDATA---
+
+
+View hierarchy:
+
+  com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity/android.view.ViewRootImpl@fce27a1
+  7 views, 9.63 kB of display lists
+
+
+Total ViewRootImpl: 1
+Total Views:        7
+Total DisplayList:  9.63 kB
+
+Applications Graphics Acceleration Info:
+Uptime: 190814 Realtime: 190814
+
+** Graphics info for pid 9043 [com.svartifoss.snfell] **
+
+Stats since: 189214086070ns
+Total frames rendered: 2
+Janky frames: 2 (100.00%)
+50th percentile: 1450ms
+90th percentile: 1450ms
+95th percentile: 1450ms
+99th percentile: 1450ms
+Number Missed Vsync: 2
+Number High input latency: 0
+Number Slow UI thread: 2
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 2
+Number Frame deadline missed: 2
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=1 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=1 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+Font Cache (CPU):
+  Size: 0.32 kB 
+  Glyph Count: 1 
+CPU Caches:
+GPU Caches:
+  Other:
+    Other: 0.00 bytes (1 entry)
+Other Caches:
+                         Current / Maximum
+  VectorDrawableAtlas    0.00 kB /   0.00 KB (entries = 0)
+  Layers Total           0.00 KB (numLayers = 0)
+Total GPU memory usage:
+  0 bytes, 0.00 bytes (0.00 bytes is purgeable)
+
+
+Pipeline=Skia (OpenGL)
+
+Layout Cache Info:
+  Usage: 1/5000 entries
+  Hit ratio: 0/1 (0.000000)
+Profile data in ms:
+
+	com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity/android.view.ViewRootImpl@fce27a1 (visibility=0)
+Window: com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity
+Stats since: 189991254510ns
+Total frames rendered: 2
+Janky frames: 2 (100.00%)
+50th percentile: 1450ms
+90th percentile: 1450ms
+95th percentile: 1450ms
+99th percentile: 1450ms
+Number Missed Vsync: 2
+Number High input latency: 0
+Number Slow UI thread: 2
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 2
+Number Frame deadline missed: 2
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=1 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=1 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+
+
+---PROFILEDATA---
+Flags,IntendedVsync,Vsync,OldestInputEvent,NewestInputEvent,HandleInputStart,AnimationStart,PerformTraversalsStart,DrawStart,SyncQueued,SyncStart,IssueDrawCommandsStart,SwapBuffers,FrameCompleted,DequeueBufferDuration,QueueBufferDuration,
+1,188759450842,189992784126,9223372036854775807,0,190009004650,190009043900,190009314010,190180154250,190180704140,190181553460,190181619360,190183793530,190243949980,313000,1644000,
+0,190475772890,190525772888,9223372036854775807,0,190537095810,190537149450,190537197030,190537367310,190537412790,190539775820,190542806720,190544929910,190560760790,193000,12113000,
+---PROFILEDATA---
+
+
+View hierarchy:
+
+  com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity/android.view.ViewRootImpl@fce27a1
+  7 views, 9.63 kB of display lists
+
+
+Total ViewRootImpl: 1
+Total Views:        7
+Total DisplayList:  9.63 kB
+
+Applications Graphics Acceleration Info:
+Uptime: 191346 Realtime: 191346
+
+** Graphics info for pid 9043 [com.svartifoss.snfell] **
+
+Stats since: 189214086070ns
+Total frames rendered: 3
+Janky frames: 3 (100.00%)
+50th percentile: 450ms
+90th percentile: 1450ms
+95th percentile: 1450ms
+99th percentile: 1450ms
+Number Missed Vsync: 3
+Number High input latency: 0
+Number Slow UI thread: 3
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 3
+Number Frame deadline missed: 3
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=1 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=1 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=1 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+Font Cache (CPU):
+  Size: 235.17 kB 
+  Glyph Count: 11 
+CPU Caches:
+GPU Caches:
+  Other:
+    Other: 28.62 KB (1 entry)
+    Buffer Object: 2.05 KB (2 entries)
+  Image:
+    Texture: 8.24 MB (1 entry)
+  Scratch:
+    Buffer Object: 80.00 KB (2 entries)
+    Texture: 4.00 MB (1 entry)
+    RenderTarget: 1.39 MB (6 entries)
+Other Caches:
+                         Current / Maximum
+  VectorDrawableAtlas    0.00 kB /   0.00 KB (entries = 0)
+  Layers Total           0.00 KB (numLayers = 0)
+Total GPU memory usage:
+  14406736 bytes, 13.74 MB (8.27 MB is purgeable)
+
+
+Pipeline=Skia (OpenGL)
+
+Layout Cache Info:
+  Usage: 25/5000 entries
+  Hit ratio: 228/253 (0.901186)
+Profile data in ms:
+
+	com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity/android.view.ViewRootImpl@fce27a1 (visibility=0)
+Window: com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity
+Stats since: 189991254510ns
+Total frames rendered: 2
+Janky frames: 2 (100.00%)
+50th percentile: 1450ms
+90th percentile: 1450ms
+95th percentile: 1450ms
+99th percentile: 1450ms
+Number Missed Vsync: 2
+Number High input latency: 0
+Number Slow UI thread: 2
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 2
+Number Frame deadline missed: 2
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=1 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=1 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+
+
+---PROFILEDATA---
+Flags,IntendedVsync,Vsync,OldestInputEvent,NewestInputEvent,HandleInputStart,AnimationStart,PerformTraversalsStart,DrawStart,SyncQueued,SyncStart,IssueDrawCommandsStart,SwapBuffers,FrameCompleted,DequeueBufferDuration,QueueBufferDuration,
+1,188759450842,189992784126,9223372036854775807,0,190009004650,190009043900,190009314010,190180154250,190180704140,190181553460,190181619360,190183793530,190243949980,313000,1644000,
+0,190475772890,190525772888,9223372036854775807,0,190537095810,190537149450,190537197030,190537367310,190537412790,190539775820,190542806720,190544929910,190560760790,193000,12113000,
+---PROFILEDATA---
+
+
+	com.svartifoss.snfell/com.svartifoss.snfell.quickstart.WelcomeActivity/android.view.ViewRootImpl@e214a73 (visibility=0)
+Window: com.svartifoss.snfell/com.svartifoss.snfell.quickstart.WelcomeActivity
+Stats since: 190985888300ns
+Total frames rendered: 1
+Janky frames: 1 (100.00%)
+50th percentile: 450ms
+90th percentile: 450ms
+95th percentile: 450ms
+99th percentile: 450ms
+Number Missed Vsync: 1
+Number High input latency: 0
+Number Slow UI thread: 1
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 1
+Number Frame deadline missed: 1
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=1 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+
+
+---PROFILEDATA---
+Flags,IntendedVsync,Vsync,OldestInputEvent,NewestInputEvent,HandleInputStart,AnimationStart,PerformTraversalsStart,DrawStart,SyncQueued,SyncStart,IssueDrawCommandsStart,SwapBuffers,FrameCompleted,DequeueBufferDuration,QueueBufferDuration,
+1,190992502681,191009169347,9223372036854775807,0,191018208260,191018254540,191018297480,191070871180,191108564020,191109502580,191111488550,191487217550,191488562070,37000,369000,
+---PROFILEDATA---
+
+
+View hierarchy:
+
+  com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity/android.view.ViewRootImpl@fce27a1
+  7 views, 9.63 kB of display lists
+
+  com.svartifoss.snfell/com.svartifoss.snfell.quickstart.WelcomeActivity/android.view.ViewRootImpl@e214a73
+  29 views, 39.72 kB of display lists
+
+
+Total ViewRootImpl: 2
+Total Views:        36
+Total DisplayList:  49.34 kB
+
+Applications Graphics Acceleration Info:
+Uptime: 192053 Realtime: 192053
+
+** Graphics info for pid 9043 [com.svartifoss.snfell] **
+
+Stats since: 189214086070ns
+Total frames rendered: 13
+Janky frames: 13 (100.00%)
+50th percentile: 42ms
+90th percentile: 600ms
+95th percentile: 1450ms
+99th percentile: 1450ms
+Number Missed Vsync: 4
+Number High input latency: 4
+Number Slow UI thread: 6
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 9
+Number Frame deadline missed: 9
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=1 21ms=0 22ms=0 23ms=1 24ms=0 25ms=1 26ms=1 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=2 34ms=0 36ms=0 38ms=0 40ms=0 42ms=1 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=1 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=1 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=1 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=1 500ms=0 550ms=0 600ms=1 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=1 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+Font Cache (CPU):
+  Size: 235.17 kB 
+  Glyph Count: 11 
+CPU Caches:
+GPU Caches:
+  Other:
+    Other: 28.62 KB (1 entry)
+    Buffer Object: 2.05 KB (2 entries)
+  Image:
+    Texture: 8.39 MB (2 entries)
+  Scratch:
+    Buffer Object: 80.00 KB (2 entries)
+    Texture: 4.00 MB (1 entry)
+    RenderTarget: 1.39 MB (6 entries)
+Other Caches:
+                         Current / Maximum
+  VectorDrawableAtlas    0.00 kB /   0.00 KB (entries = 0)
+  Layers Total           0.00 KB (numLayers = 0)
+Total GPU memory usage:
+  14560336 bytes, 13.89 MB (8.42 MB is purgeable)
+
+
+Pipeline=Skia (OpenGL)
+
+Layout Cache Info:
+  Usage: 25/5000 entries
+  Hit ratio: 240/265 (0.905660)
+Profile data in ms:
+
+	com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity/android.view.ViewRootImpl@fce27a1 (visibility=8)
+Window: com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity
+Stats since: 189991254510ns
+Total frames rendered: 2
+Janky frames: 2 (100.00%)
+50th percentile: 1450ms
+90th percentile: 1450ms
+95th percentile: 1450ms
+99th percentile: 1450ms
+Number Missed Vsync: 2
+Number High input latency: 0
+Number Slow UI thread: 2
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 2
+Number Frame deadline missed: 2
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=1 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=1 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+
+
+---PROFILEDATA---
+Flags,IntendedVsync,Vsync,OldestInputEvent,NewestInputEvent,HandleInputStart,AnimationStart,PerformTraversalsStart,DrawStart,SyncQueued,SyncStart,IssueDrawCommandsStart,SwapBuffers,FrameCompleted,DequeueBufferDuration,QueueBufferDuration,
+1,188759450842,189992784126,9223372036854775807,0,190009004650,190009043900,190009314010,190180154250,190180704140,190181553460,190181619360,190183793530,190243949980,313000,1644000,
+0,190475772890,190525772888,9223372036854775807,0,190537095810,190537149450,190537197030,190537367310,190537412790,190539775820,190542806720,190544929910,190560760790,193000,12113000,
+---PROFILEDATA---
+
+
+	com.svartifoss.snfell/com.svartifoss.snfell.quickstart.WelcomeActivity/android.view.ViewRootImpl@e214a73 (visibility=0)
+Window: com.svartifoss.snfell/com.svartifoss.snfell.quickstart.WelcomeActivity
+Stats since: 190985888300ns
+Total frames rendered: 12
+Janky frames: 12 (100.00%)
+50th percentile: 38ms
+90th percentile: 450ms
+95th percentile: 600ms
+99th percentile: 600ms
+Number Missed Vsync: 2
+Number High input latency: 4
+Number Slow UI thread: 5
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 8
+Number Frame deadline missed: 8
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=1 21ms=0 22ms=0 23ms=1 24ms=0 25ms=1 26ms=1 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=2 34ms=0 36ms=0 38ms=1 40ms=0 42ms=1 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=1 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=1 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=1 500ms=0 550ms=0 600ms=1 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+
+
+---PROFILEDATA---
+Flags,IntendedVsync,Vsync,OldestInputEvent,NewestInputEvent,HandleInputStart,AnimationStart,PerformTraversalsStart,DrawStart,SyncQueued,SyncStart,IssueDrawCommandsStart,SwapBuffers,FrameCompleted,DequeueBufferDuration,QueueBufferDuration,
+1,190992502681,191009169347,9223372036854775807,0,191018208260,191018254540,191018297480,191070871180,191108564020,191109502580,191111488550,191487217550,191488562070,37000,369000,
+0,191042466041,191492466023,9223372036854775807,0,191494559100,191494645960,191507300750,191507432710,191507563110,191508219140,191508340820,191605444920,191656965280,178000,2637000,
+0,191542455342,191542455342,9223372036854775807,0,191543051920,191543135130,191543284590,191543755320,191544831670,191657492140,191657580070,191791345010,191800322790,352000,2985000,
+2,191792466901,191792466901,0,0,191792466901,191792466901,191792466901,191792466901,191800792070,191800805130,191800847520,191892127910,191908180930,8236000,1798000,
+2,191909115605,191909115605,0,0,191909115605,191909115605,191909115605,191909115605,191911942100,191913224060,191913293800,191924431680,191930718490,217000,2315000,
+2,191925796493,191925796493,0,0,191925796493,191925796493,191925796493,191925796493,191931120840,191931134230,191931173050,191935527760,191951187870,12370000,2657000,
+2,191942460575,191942460575,0,0,191942460575,191942460575,191942460575,191942460575,191951353460,191951367150,191951410740,191959962290,191984553990,17915000,717000,
+2,191975794065,191975794065,0,0,191975794065,191975794065,191975794065,191975794065,191984813420,191984830830,191984891170,191988548430,192002594530,9284000,176000,
+2,191992479110,191992479110,0,0,191992479110,191992479110,191992479110,191992479110,192002731050,192002746500,192002812940,192014792340,192026097700,9200000,1680000,
+2,192025807129,192025807129,0,0,192025807129,192025807129,192025807129,192025807129,192026234840,192026253980,192026286160,192038492270,192052474540,8663000,180000,
+2,192042482939,192042482939,0,0,192042482939,192042482939,192042482939,192042482939,192052654940,192052677040,192052726190,192062331310,192075142990,7222000,1360000,
+2,192059167552,192059167552,0,0,192059167552,192059167552,192059167552,192059167552,192078062240,192078078780,192078118930,192093153860,192098343030,763000,3887000,
+---PROFILEDATA---
+
+
+View hierarchy:
+
+  com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity/android.view.ViewRootImpl@fce27a1
+  7 views, 7.44 kB of display lists
+
+  com.svartifoss.snfell/com.svartifoss.snfell.quickstart.WelcomeActivity/android.view.ViewRootImpl@e214a73
+  29 views, 39.91 kB of display lists
+
+
+Total ViewRootImpl: 2
+Total Views:        36
+Total DisplayList:  47.35 kB
+
+Applications Graphics Acceleration Info:
+Uptime: 192658 Realtime: 192658
+
+** Graphics info for pid 9043 [com.svartifoss.snfell] **
+
+Stats since: 189214086070ns
+Total frames rendered: 35
+Janky frames: 35 (100.00%)
+50th percentile: 34ms
+90th percentile: 150ms
+95th percentile: 600ms
+99th percentile: 1450ms
+Number Missed Vsync: 5
+Number High input latency: 15
+Number Slow UI thread: 17
+Number Slow bitmap uploads: 1
+Number Slow issue draw commands: 19
+Number Frame deadline missed: 20
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=1 21ms=1 22ms=0 23ms=2 24ms=1 25ms=1 26ms=2 27ms=0 28ms=1 29ms=2 30ms=1 31ms=0 32ms=5 34ms=1 36ms=1 38ms=1 40ms=0 42ms=1 44ms=2 46ms=0 48ms=1 53ms=0 57ms=2 61ms=0 65ms=0 69ms=1 73ms=1 77ms=0 81ms=1 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=1 117ms=0 121ms=0 125ms=0 129ms=1 133ms=0 150ms=1 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=1 500ms=0 550ms=0 600ms=1 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=1 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+Font Cache (CPU):
+  Size: 235.17 kB 
+  Glyph Count: 11 
+CPU Caches:
+GPU Caches:
+  Other:
+    Other: 28.62 KB (1 entry)
+    Buffer Object: 2.05 KB (2 entries)
+  Image:
+    Texture: 8.41 MB (3 entries)
+  Scratch:
+    Buffer Object: 80.00 KB (2 entries)
+    Texture: 4.03 MB (2 entries)
+    RenderTarget: 1.39 MB (6 entries)
+Other Caches:
+                         Current / Maximum
+  VectorDrawableAtlas    0.00 kB /   0.00 KB (entries = 0)
+  Layers Total           0.00 KB (numLayers = 0)
+Total GPU memory usage:
+  14620194 bytes, 13.94 MB (8.45 MB is purgeable)
+
+
+Pipeline=Skia (OpenGL)
+
+Layout Cache Info:
+  Usage: 25/5000 entries
+  Hit ratio: 240/265 (0.905660)
+Profile data in ms:
+
+	com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity/android.view.ViewRootImpl@fce27a1 (visibility=8)
+Window: com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity
+Stats since: 189991254510ns
+Total frames rendered: 2
+Janky frames: 2 (100.00%)
+50th percentile: 1450ms
+90th percentile: 1450ms
+95th percentile: 1450ms
+99th percentile: 1450ms
+Number Missed Vsync: 2
+Number High input latency: 0
+Number Slow UI thread: 2
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 2
+Number Frame deadline missed: 2
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=1 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=1 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+
+
+---PROFILEDATA---
+Flags,IntendedVsync,Vsync,OldestInputEvent,NewestInputEvent,HandleInputStart,AnimationStart,PerformTraversalsStart,DrawStart,SyncQueued,SyncStart,IssueDrawCommandsStart,SwapBuffers,FrameCompleted,DequeueBufferDuration,QueueBufferDuration,
+1,188759450842,189992784126,9223372036854775807,0,190009004650,190009043900,190009314010,190180154250,190180704140,190181553460,190181619360,190183793530,190243949980,313000,1644000,
+0,190475772890,190525772888,9223372036854775807,0,190537095810,190537149450,190537197030,190537367310,190537412790,190539775820,190542806720,190544929910,190560760790,193000,12113000,
+---PROFILEDATA---
+
+
+	com.svartifoss.snfell/com.svartifoss.snfell.quickstart.WelcomeActivity/android.view.ViewRootImpl@e214a73 (visibility=0)
+Window: com.svartifoss.snfell/com.svartifoss.snfell.quickstart.WelcomeActivity
+Stats since: 190985888300ns
+Total frames rendered: 36
+Janky frames: 36 (100.00%)
+50th percentile: 36ms
+90th percentile: 150ms
+95th percentile: 450ms
+99th percentile: 600ms
+Number Missed Vsync: 5
+Number High input latency: 15
+Number Slow UI thread: 18
+Number Slow bitmap uploads: 2
+Number Slow issue draw commands: 20
+Number Frame deadline missed: 21
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=1 21ms=1 22ms=0 23ms=2 24ms=1 25ms=1 26ms=2 27ms=0 28ms=1 29ms=2 30ms=1 31ms=0 32ms=5 34ms=1 36ms=1 38ms=1 40ms=0 42ms=1 44ms=2 46ms=0 48ms=1 53ms=0 57ms=3 61ms=0 65ms=0 69ms=1 73ms=1 77ms=0 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=1 117ms=0 121ms=0 125ms=0 129ms=1 133ms=1 150ms=2 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=1 500ms=0 550ms=0 600ms=1 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+
+
+---PROFILEDATA---
+Flags,IntendedVsync,Vsync,OldestInputEvent,NewestInputEvent,HandleInputStart,AnimationStart,PerformTraversalsStart,DrawStart,SyncQueued,SyncStart,IssueDrawCommandsStart,SwapBuffers,FrameCompleted,DequeueBufferDuration,QueueBufferDuration,
+1,190992502681,191009169347,9223372036854775807,0,191018208260,191018254540,191018297480,191070871180,191108564020,191109502580,191111488550,191487217550,191488562070,37000,369000,
+0,191042466041,191492466023,9223372036854775807,0,191494559100,191494645960,191507300750,191507432710,191507563110,191508219140,191508340820,191605444920,191656965280,178000,2637000,
+0,191542455342,191542455342,9223372036854775807,0,191543051920,191543135130,191543284590,191543755320,191544831670,191657492140,191657580070,191791345010,191800322790,352000,2985000,
+2,191792466901,191792466901,0,0,191792466901,191792466901,191792466901,191792466901,191800792070,191800805130,191800847520,191892127910,191908180930,8236000,1798000,
+2,191909115605,191909115605,0,0,191909115605,191909115605,191909115605,191909115605,191911942100,191913224060,191913293800,191924431680,191930718490,217000,2315000,
+2,191925796493,191925796493,0,0,191925796493,191925796493,191925796493,191925796493,191931120840,191931134230,191931173050,191935527760,191951187870,12370000,2657000,
+2,191942460575,191942460575,0,0,191942460575,191942460575,191942460575,191942460575,191951353460,191951367150,191951410740,191959962290,191984553990,17915000,717000,
+2,191975794065,191975794065,0,0,191975794065,191975794065,191975794065,191975794065,191984813420,191984830830,191984891170,191988548430,192002594530,9284000,176000,
+2,191992479110,191992479110,0,0,191992479110,191992479110,191992479110,191992479110,192002731050,192002746500,192002812940,192014792340,192026097700,9200000,1680000,
+2,192025807129,192025807129,0,0,192025807129,192025807129,192025807129,192025807129,192026234840,192026253980,192026286160,192038492270,192052474540,8663000,180000,
+2,192042482939,192042482939,0,0,192042482939,192042482939,192042482939,192042482939,192052654940,192052677040,192052726190,192062331310,192075142990,7222000,1360000,
+2,192059167552,192059167552,0,0,192059167552,192059167552,192059167552,192059167552,192078062240,192078078780,192078118930,192093153860,192098343030,763000,3887000,
+2,192092515096,192092515096,0,0,192092515096,192092515096,192092515096,192092515096,192107667950,192107687570,192107729960,192114528270,192120547650,2149000,736000,
+2,192109174891,192109174891,0,0,192109174891,192109174891,192109174891,192109174891,192123029580,192123046100,192123090390,192130945170,192144176560,5146000,1950000,
+2,192142439867,192142439867,0,0,192142439867,192142439867,192142439867,192142439867,192160700050,192160716410,192160774400,192169466900,192172412270,689000,679000,
+2,192159104815,192159104815,0,0,192159104815,192159104815,192159104815,192159104815,192173211050,192173227130,192173263570,192184188630,192191431340,1846000,1152000,
+2,192175750062,192175750062,0,0,192175750062,192175750062,192175750062,192175750062,192192222820,192192238430,192192279610,192207017390,192226299940,13552000,534000,
+2,192225750060,192225750060,0,0,192225750060,192225750060,192225750060,192225750060,192239554630,192239570340,192239620780,192252956710,192255193770,362000,328000,
+2,192259092366,192259092366,0,0,192259092366,192259092366,192259092366,192259092366,192268833130,192268848610,192268898560,192276588790,192281071380,211000,1730000,
+2,192275767923,192275767923,0,0,192275767923,192275767923,192275767923,192275767923,192282546920,192282559880,192282592760,192285753530,192298902690,10977000,656000,
+2,192292434589,192292434589,0,0,192292434589,192292434589,192292434589,192292434589,192301828790,192301844150,192301883460,192309016420,192323088310,5980000,4660000,
+2,192309101255,192309101255,0,0,192309101255,192309101255,192309101255,192309101255,192326465440,192326479090,192326522610,192331624090,192342751920,4716000,2488000,
+2,192342443559,192342443559,0,0,192342443559,192342443559,192342443559,192342443559,192347823030,192347838830,192347884510,192353671110,192366911360,1879000,10555000,
+2,192359101468,192359101468,0,0,192359101468,192359101468,192359101468,192359101468,192370633450,192370646920,192370683550,192374165270,192391912940,12568000,902000,
+2,192375774748,192375774748,0,0,192375774748,192375774748,192375774748,192375774748,192394296630,192394313210,192394352370,192405675630,192412174140,569000,5446000,
+2,192409108080,192409108080,0,0,192409108080,192409108080,192409108080,192409108080,192416088220,192416106510,192416167530,192429143170,192435327980,367000,461000,
+1,192409108080,192409108080,9223372036854775807,0,192410084880,192410130040,192414237880,192440942690,192441279360,192442771340,192442831900,192454925620,192467248900,622000,7664000,
+0,192425774746,192442441412,9223372036854775807,0,192443230090,192444783690,192445904800,192447803790,192448160650,192467794490,192467916280,192482538090,192490498240,178000,974000,
+0,192459107010,192459107010,9223372036854775807,0,192472293460,192472331220,192473060410,192473219600,192480957510,192491159420,192491489470,192527550380,192540955240,741000,10266000,
+0,192475773676,192475773676,9223372036854775807,0,192492229970,192492278040,192492845300,192497243460,192498024840,192547039080,192550698460,192555150920,192568821810,147000,2785000,
+0,192509075932,192542409264,9223372036854775807,0,192550589790,192550637080,192551391060,192552378290,192553189920,192570846140,192571024110,192580880070,192601993320,5674000,12509000,
+0,192559070897,192559070897,9223372036854775807,0,192571256630,192571311270,192571899490,192572032300,192573040960,192606179730,192606919380,192714557570,192722000770,205000,340000,
+0,192575737563,192609070895,9223372036854775807,0,192610299320,192610349360,192613026300,192613144870,192614110730,192722147900,192722573880,192729888970,192740560840,5831000,3299000,
+0,192609067424,192709067420,9223372036854775807,0,192723886840,192726820880,192727422630,192727562200,192729088580,192741034490,192741266040,192747338090,192762995160,7888000,5052000,
+0,192725728992,192725728992,9223372036854775807,0,192742028230,192742083380,192742912190,192743026340,192743955270,192763124040,192763276030,192866316900,192877286880,6518000,238000,
+0,192742395658,192759062324,9223372036854775807,0,192764095020,192764149220,192776034390,192776178130,192777031710,192891369740,192895047790,192902611150,192916015680,203000,426000,
+---PROFILEDATA---
+
+
+View hierarchy:
+
+  com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity/android.view.ViewRootImpl@fce27a1
+  7 views, 7.44 kB of display lists
+
+  com.svartifoss.snfell/com.svartifoss.snfell.quickstart.WelcomeActivity/android.view.ViewRootImpl@e214a73
+  29 views, 41.64 kB of display lists
+
+
+Total ViewRootImpl: 2
+Total Views:        36
+Total DisplayList:  49.08 kB
+
+Applications Graphics Acceleration Info:
+Uptime: 193507 Realtime: 193507
+
+** Graphics info for pid 9043 [com.svartifoss.snfell] **
+
+Stats since: 189214086070ns
+Total frames rendered: 58
+Janky frames: 58 (100.00%)
+50th percentile: 48ms
+90th percentile: 150ms
+95th percentile: 450ms
+99th percentile: 1450ms
+Number Missed Vsync: 19
+Number High input latency: 19
+Number Slow UI thread: 32
+Number Slow bitmap uploads: 2
+Number Slow issue draw commands: 38
+Number Frame deadline missed: 39
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=1 21ms=1 22ms=0 23ms=2 24ms=1 25ms=1 26ms=2 27ms=0 28ms=1 29ms=3 30ms=2 31ms=0 32ms=5 34ms=1 36ms=1 38ms=2 40ms=1 42ms=1 44ms=2 46ms=2 48ms=1 53ms=2 57ms=4 61ms=7 65ms=2 69ms=1 73ms=2 77ms=0 81ms=1 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=1 117ms=0 121ms=0 125ms=0 129ms=1 133ms=1 150ms=3 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=1 500ms=0 550ms=0 600ms=1 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=1 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+Font Cache (CPU):
+  Size: 235.17 kB 
+  Glyph Count: 11 
+CPU Caches:
+GPU Caches:
+  Other:
+    Other: 28.62 KB (1 entry)
+    Buffer Object: 2.05 KB (2 entries)
+  Image:
+    Texture: 8.41 MB (3 entries)
+  Scratch:
+    Buffer Object: 80.00 KB (2 entries)
+    Texture: 4.06 MB (3 entries)
+    RenderTarget: 1.39 MB (6 entries)
+Other Caches:
+                         Current / Maximum
+  VectorDrawableAtlas    0.00 kB /   0.00 KB (entries = 0)
+  Layers Total           0.00 KB (numLayers = 0)
+Total GPU memory usage:
+  14650123 bytes, 13.97 MB (8.48 MB is purgeable)
+
+
+Pipeline=Skia (OpenGL)
+
+Layout Cache Info:
+  Usage: 25/5000 entries
+  Hit ratio: 240/265 (0.905660)
+Profile data in ms:
+
+	com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity/android.view.ViewRootImpl@fce27a1 (visibility=8)
+Window: com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity
+Stats since: 189991254510ns
+Total frames rendered: 2
+Janky frames: 2 (100.00%)
+50th percentile: 1450ms
+90th percentile: 1450ms
+95th percentile: 1450ms
+99th percentile: 1450ms
+Number Missed Vsync: 2
+Number High input latency: 0
+Number Slow UI thread: 2
+Number Slow bitmap uploads: 0
+Number Slow issue draw commands: 2
+Number Frame deadline missed: 2
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=0 21ms=0 22ms=0 23ms=0 24ms=0 25ms=0 26ms=0 27ms=0 28ms=0 29ms=0 30ms=0 31ms=0 32ms=0 34ms=0 36ms=0 38ms=0 40ms=0 42ms=0 44ms=0 46ms=0 48ms=0 53ms=0 57ms=0 61ms=0 65ms=0 69ms=0 73ms=0 77ms=0 81ms=1 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=0 117ms=0 121ms=0 125ms=0 129ms=0 133ms=0 150ms=0 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=0 500ms=0 550ms=0 600ms=0 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=1 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+
+
+---PROFILEDATA---
+Flags,IntendedVsync,Vsync,OldestInputEvent,NewestInputEvent,HandleInputStart,AnimationStart,PerformTraversalsStart,DrawStart,SyncQueued,SyncStart,IssueDrawCommandsStart,SwapBuffers,FrameCompleted,DequeueBufferDuration,QueueBufferDuration,
+1,188759450842,189992784126,9223372036854775807,0,190009004650,190009043900,190009314010,190180154250,190180704140,190181553460,190181619360,190183793530,190243949980,313000,1644000,
+0,190475772890,190525772888,9223372036854775807,0,190537095810,190537149450,190537197030,190537367310,190537412790,190539775820,190542806720,190544929910,190560760790,193000,12113000,
+---PROFILEDATA---
+
+
+	com.svartifoss.snfell/com.svartifoss.snfell.quickstart.WelcomeActivity/android.view.ViewRootImpl@e214a73 (visibility=0)
+Window: com.svartifoss.snfell/com.svartifoss.snfell.quickstart.WelcomeActivity
+Stats since: 190985888300ns
+Total frames rendered: 58
+Janky frames: 58 (100.00%)
+50th percentile: 48ms
+90th percentile: 133ms
+95th percentile: 150ms
+99th percentile: 600ms
+Number Missed Vsync: 18
+Number High input latency: 20
+Number Slow UI thread: 31
+Number Slow bitmap uploads: 2
+Number Slow issue draw commands: 37
+Number Frame deadline missed: 38
+HISTOGRAM: 5ms=0 6ms=0 7ms=0 8ms=0 9ms=0 10ms=0 11ms=0 12ms=0 13ms=0 14ms=0 15ms=0 16ms=0 17ms=0 18ms=0 19ms=0 20ms=1 21ms=1 22ms=0 23ms=2 24ms=1 25ms=1 26ms=2 27ms=0 28ms=1 29ms=3 30ms=2 31ms=0 32ms=5 34ms=1 36ms=1 38ms=2 40ms=1 42ms=1 44ms=2 46ms=2 48ms=1 53ms=3 57ms=4 61ms=8 65ms=2 69ms=1 73ms=2 77ms=0 81ms=0 85ms=0 89ms=0 93ms=0 97ms=0 101ms=0 105ms=0 109ms=0 113ms=1 117ms=0 121ms=0 125ms=0 129ms=1 133ms=1 150ms=3 200ms=0 250ms=0 300ms=0 350ms=0 400ms=0 450ms=1 500ms=0 550ms=0 600ms=1 650ms=0 700ms=0 750ms=0 800ms=0 850ms=0 900ms=0 950ms=0 1000ms=0 1050ms=0 1100ms=0 1150ms=0 1200ms=0 1250ms=0 1300ms=0 1350ms=0 1400ms=0 1450ms=0 1500ms=0 1550ms=0 1600ms=0 1650ms=0 1700ms=0 1750ms=0 1800ms=0 1850ms=0 1900ms=0 1950ms=0 2000ms=0 2050ms=0 2100ms=0 2150ms=0 2200ms=0 2250ms=0 2300ms=0 2350ms=0 2400ms=0 2450ms=0 2500ms=0 2550ms=0 2600ms=0 2650ms=0 2700ms=0 2750ms=0 2800ms=0 2850ms=0 2900ms=0 2950ms=0 3000ms=0 3050ms=0 3100ms=0 3150ms=0 3200ms=0 3250ms=0 3300ms=0 3350ms=0 3400ms=0 3450ms=0 3500ms=0 3550ms=0 3600ms=0 3650ms=0 3700ms=0 3750ms=0 3800ms=0 3850ms=0 3900ms=0 3950ms=0 4000ms=0 4050ms=0 4100ms=0 4150ms=0 4200ms=0 4250ms=0 4300ms=0 4350ms=0 4400ms=0 4450ms=0 4500ms=0 4550ms=0 4600ms=0 4650ms=0 4700ms=0 4750ms=0 4800ms=0 4850ms=0 4900ms=0 4950ms=0
+
+
+---PROFILEDATA---
+Flags,IntendedVsync,Vsync,OldestInputEvent,NewestInputEvent,HandleInputStart,AnimationStart,PerformTraversalsStart,DrawStart,SyncQueued,SyncStart,IssueDrawCommandsStart,SwapBuffers,FrameCompleted,DequeueBufferDuration,QueueBufferDuration,
+1,190992502681,191009169347,9223372036854775807,0,191018208260,191018254540,191018297480,191070871180,191108564020,191109502580,191111488550,191487217550,191488562070,37000,369000,
+0,191042466041,191492466023,9223372036854775807,0,191494559100,191494645960,191507300750,191507432710,191507563110,191508219140,191508340820,191605444920,191656965280,178000,2637000,
+0,191542455342,191542455342,9223372036854775807,0,191543051920,191543135130,191543284590,191543755320,191544831670,191657492140,191657580070,191791345010,191800322790,352000,2985000,
+2,191792466901,191792466901,0,0,191792466901,191792466901,191792466901,191792466901,191800792070,191800805130,191800847520,191892127910,191908180930,8236000,1798000,
+2,191909115605,191909115605,0,0,191909115605,191909115605,191909115605,191909115605,191911942100,191913224060,191913293800,191924431680,191930718490,217000,2315000,
+2,191925796493,191925796493,0,0,191925796493,191925796493,191925796493,191925796493,191931120840,191931134230,191931173050,191935527760,191951187870,12370000,2657000,
+2,191942460575,191942460575,0,0,191942460575,191942460575,191942460575,191942460575,191951353460,191951367150,191951410740,191959962290,191984553990,17915000,717000,
+2,191975794065,191975794065,0,0,191975794065,191975794065,191975794065,191975794065,191984813420,191984830830,191984891170,191988548430,192002594530,9284000,176000,
+2,191992479110,191992479110,0,0,191992479110,191992479110,191992479110,191992479110,192002731050,192002746500,192002812940,192014792340,192026097700,9200000,1680000,
+2,192025807129,192025807129,0,0,192025807129,192025807129,192025807129,192025807129,192026234840,192026253980,192026286160,192038492270,192052474540,8663000,180000,
+2,192042482939,192042482939,0,0,192042482939,192042482939,192042482939,192042482939,192052654940,192052677040,192052726190,192062331310,192075142990,7222000,1360000,
+2,192059167552,192059167552,0,0,192059167552,192059167552,192059167552,192059167552,192078062240,192078078780,192078118930,192093153860,192098343030,763000,3887000,
+2,192092515096,192092515096,0,0,192092515096,192092515096,192092515096,192092515096,192107667950,192107687570,192107729960,192114528270,192120547650,2149000,736000,
+2,192109174891,192109174891,0,0,192109174891,192109174891,192109174891,192109174891,192123029580,192123046100,192123090390,192130945170,192144176560,5146000,1950000,
+2,192142439867,192142439867,0,0,192142439867,192142439867,192142439867,192142439867,192160700050,192160716410,192160774400,192169466900,192172412270,689000,679000,
+2,192159104815,192159104815,0,0,192159104815,192159104815,192159104815,192159104815,192173211050,192173227130,192173263570,192184188630,192191431340,1846000,1152000,
+2,192175750062,192175750062,0,0,192175750062,192175750062,192175750062,192175750062,192192222820,192192238430,192192279610,192207017390,192226299940,13552000,534000,
+2,192225750060,192225750060,0,0,192225750060,192225750060,192225750060,192225750060,192239554630,192239570340,192239620780,192252956710,192255193770,362000,328000,
+2,192259092366,192259092366,0,0,192259092366,192259092366,192259092366,192259092366,192268833130,192268848610,192268898560,192276588790,192281071380,211000,1730000,
+2,192275767923,192275767923,0,0,192275767923,192275767923,192275767923,192275767923,192282546920,192282559880,192282592760,192285753530,192298902690,10977000,656000,
+2,192292434589,192292434589,0,0,192292434589,192292434589,192292434589,192292434589,192301828790,192301844150,192301883460,192309016420,192323088310,5980000,4660000,
+2,192309101255,192309101255,0,0,192309101255,192309101255,192309101255,192309101255,192326465440,192326479090,192326522610,192331624090,192342751920,4716000,2488000,
+2,192342443559,192342443559,0,0,192342443559,192342443559,192342443559,192342443559,192347823030,192347838830,192347884510,192353671110,192366911360,1879000,10555000,
+2,192359101468,192359101468,0,0,192359101468,192359101468,192359101468,192359101468,192370633450,192370646920,192370683550,192374165270,192391912940,12568000,902000,
+2,192375774748,192375774748,0,0,192375774748,192375774748,192375774748,192375774748,192394296630,192394313210,192394352370,192405675630,192412174140,569000,5446000,
+2,192409108080,192409108080,0,0,192409108080,192409108080,192409108080,192409108080,192416088220,192416106510,192416167530,192429143170,192435327980,367000,461000,
+1,192409108080,192409108080,9223372036854775807,0,192410084880,192410130040,192414237880,192440942690,192441279360,192442771340,192442831900,192454925620,192467248900,622000,7664000,
+0,192425774746,192442441412,9223372036854775807,0,192443230090,192444783690,192445904800,192447803790,192448160650,192467794490,192467916280,192482538090,192490498240,178000,974000,
+0,192459107010,192459107010,9223372036854775807,0,192472293460,192472331220,192473060410,192473219600,192480957510,192491159420,192491489470,192527550380,192540955240,741000,10266000,
+0,192475773676,192475773676,9223372036854775807,0,192492229970,192492278040,192492845300,192497243460,192498024840,192547039080,192550698460,192555150920,192568821810,147000,2785000,
+0,192509075932,192542409264,9223372036854775807,0,192550589790,192550637080,192551391060,192552378290,192553189920,192570846140,192571024110,192580880070,192601993320,5674000,12509000,
+0,192559070897,192559070897,9223372036854775807,0,192571256630,192571311270,192571899490,192572032300,192573040960,192606179730,192606919380,192714557570,192722000770,205000,340000,
+0,192575737563,192609070895,9223372036854775807,0,192610299320,192610349360,192613026300,192613144870,192614110730,192722147900,192722573880,192729888970,192740560840,5831000,3299000,
+0,192609067424,192709067420,9223372036854775807,0,192723886840,192726820880,192727422630,192727562200,192729088580,192741034490,192741266040,192747338090,192762995160,7888000,5052000,
+0,192725728992,192725728992,9223372036854775807,0,192742028230,192742083380,192742912190,192743026340,192743955270,192763124040,192763276030,192866316900,192877286880,6518000,238000,
+0,192742395658,192759062324,9223372036854775807,0,192764095020,192764149220,192776034390,192776178130,192777031710,192891369740,192895047790,192902611150,192916015680,203000,426000,
+0,192775693820,192875693816,9223372036854775807,0,192891745410,192894942260,192897829760,192897946880,192898782930,192931830470,192931999720,192950472120,192955306610,41000,368000,
+0,192909041777,192925708443,9223372036854775807,0,192942265090,192942385180,192943058990,192943179980,192949778240,192955587880,192955784430,192958334250,192976197050,747000,240000,
+0,192975639299,192975639299,9223372036854775807,0,192978609760,192978659510,192979436030,192979549350,192981221580,192983594280,192983955940,192994868760,193008094110,3384000,2782000,
+0,192992327794,192992327794,9223372036854775807,0,192996176940,192996230190,192997292870,192997408810,193000872210,193014857190,193015077260,193035851050,193046929020,993000,1339000,
+0,193008931504,193008931504,9223372036854775807,0,193017016320,193017065750,193017871470,193017982850,193018966350,193047322650,193047541010,193050271540,193077225520,13515000,645000,
+0,193025611048,193042277714,9223372036854775807,0,193047726930,193047793650,193048543670,193048777970,193049689020,193080966200,193082782570,193093205260,193111192490,186000,2524000,
+0,193058964643,193075631309,9223372036854775807,0,193083111040,193083296260,193084023550,193086874620,193090775120,193111587860,193111828070,193119773070,193138891370,8711000,1073000,
+0,193092309053,193108975719,9223372036854775807,0,193112002030,193112042890,193112629800,193112722240,193113406680,193141137910,193141344020,193148995050,193174062490,926000,11901000,
+0,193125683217,193142349883,9223372036854775807,0,193144225020,193144273780,193145022890,193145130160,193145707340,193175033120,193175464730,193216238800,193217991250,266000,589000,
+0,193159011540,193159011540,9223372036854775807,0,193175730090,193175798360,193176958890,193177084290,193177701400,193218635840,193218863560,193224800520,193247197910,7177000,344000,
+0,193192367814,193209034480,9223372036854775807,0,193219488780,193219537120,193220288350,193220428730,193221147810,193247342990,193247516590,193254134890,193282541860,12696000,873000,
+0,193242377978,193242377978,9223372036854775807,0,193248637110,193248700870,193250463100,193250584710,193251184560,193282893600,193283194280,193291999670,193303760680,2814000,1359000,
+0,193258989494,193275656160,9223372036854775807,0,193285165570,193285301810,193289032080,193289145620,193289718510,193304078140,193304242050,193316018020,193336926240,7044000,553000,
+0,193292276258,193292276258,9223372036854775807,0,193305989600,193306040350,193306550670,193306655980,193307219950,193337248310,193337450120,193342024680,193368971920,7914000,1446000,
+0,193308884629,193325551295,9223372036854775807,0,193340142370,193340192160,193340744510,193340869500,193356882700,193371155590,193371356430,193378826730,193397653860,902000,3627000,
+0,193342209502,193358876168,9223372036854775807,0,193372040350,193372096370,193375071920,193375190270,193375780420,193398284990,193399274990,193407240810,193424747850,217000,3530000,
+0,193375545595,193392212261,9223372036854775807,0,193400170190,193400226030,193403701410,193403861480,193404381720,193425332310,193425569830,193437982650,193462152790,1028000,4708000,
+0,193408900287,193425566953,9223372036854775807,0,193425901230,193425955060,193428446940,193428567180,193433403860,193462551800,193462809880,193477957510,193499926890,280000,8136000,
+0,193442061344,193458728010,9223372036854775807,0,193463101260,193464183800,193476186350,193476326720,193476900170,193501852940,193502176330,193513213710,193532088780,4311000,5371000,
+0,193475402716,193492069382,9223372036854775807,0,193502367320,193502413730,193506054260,193506163790,193507108410,193539142830,193539354830,193549857350,193568051460,434000,641000,
+0,193508685575,193525352241,9223372036854775807,0,193540421850,193540478040,193541140530,193541268820,193541937410,193570943080,193571144970,193573654510,193599461870,5511000,7061000,
+0,193542002202,193558668868,9223372036854775807,0,193571421420,193571561100,193572188450,193572310010,193572863410,193601170830,193601365730,193606870220,193624242390,7058000,897000,
+---PROFILEDATA---
+
+
+View hierarchy:
+
+  com.svartifoss.snfell/com.svartifoss.snfell.view.mainactivity.MainActivity/android.view.ViewRootImpl@fce27a1
+  7 views, 7.44 kB of display lists
+
+  com.svartifoss.snfell/com.svartifoss.snfell.quickstart.WelcomeActivity/android.view.ViewRootImpl@e214a73
+  29 views, 41.47 kB of display lists
+
+
+Total ViewRootImpl: 2
+Total Views:        36
+Total DisplayList:  48.91 kB
+
