@@ -809,7 +809,21 @@ class WatchPreviewParityTest {
                 preview.contains("val scale = min(diameter / glyph.width, diameter / glyph.height)"))
         assertTrue(
                 "Artist text opacity must not be folded into the sibling source-icon tint",
-                functionBody(preview, "drawArtistLine").contains("diameter, color)"))
+                functionBody(preview, "drawArtistLine").contains("diameter, ink)"))
+    }
+
+    /** What a layout writes on the cover is measured where it lies on both sides, for every line. */
+    @Test
+    fun everyLineOnTheCoverIsMeasuredWhereItLies() {
+        val chrome = repoFile(
+                "wear/src/main/java/com/svartifoss/snfell/watch/view/face/FaceChrome.kt").readText()
+        for (line in listOf("TitleLineText", "ArtistLineText", "SourceIconGlyph",
+                "TrackTimeText", "PlayPauseGlyph")) {
+            assertTrue(line, functionBody(chrome, line).contains("rememberCoverLine("))
+        }
+        for (line in listOf("drawTitlePlan", "drawArtistLine", "drawTrackTimeText")) {
+            assertTrue(line, functionBody(previewSource, line).contains("OnCover("))
+        }
     }
 
     // ----------------------------------------------------------------- source

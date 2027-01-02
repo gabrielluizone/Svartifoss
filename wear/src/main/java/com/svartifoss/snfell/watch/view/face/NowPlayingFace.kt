@@ -1,5 +1,6 @@
 package com.svartifoss.snfell.watch.view.face
 
+import com.svartifoss.snfell.common.CoverInk
 import com.svartifoss.snfell.common.CoverShape
 import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontStyle
@@ -13,7 +14,8 @@ import androidx.compose.ui.unit.sp
 import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.common.MoonPhase
 import com.svartifoss.snfell.common.TrackTimeFormat
-import com.svartifoss.snfell.common.TextGround
+import com.svartifoss.snfell.common.GroundPicture
+import com.svartifoss.snfell.common.RowGround
 import com.svartifoss.snfell.common.TransportColors
 import com.svartifoss.snfell.common.TransportRow
 import com.svartifoss.snfell.common.glass.GlassBehind
@@ -299,8 +301,15 @@ data class NowPlayingFaceState(
          * back to. Faces read it through [titleTextColor], which preserves their own alpha.
          */
         val titleColor: Int? = null,
-        /** What lies behind the text of Expressive and Material, null on every other face. */
-        val textGround: TextGround? = null,
+        /** The cover that this layout writes on, null on one with a ground of its own. */
+        val coverGround: GroundPicture? = null,
+        /** The black over the cover behind a scene, 0 where that is dark enough. */
+        val sceneVeil: Int = 0,
+        /** What lies behind the row of buttons of the layouts with one. */
+        val rowGround: RowGround = RowGround(),
+        /** Whether the title, and the artist, are kept readable over [coverGround]. */
+        val titleHeld: Boolean = true,
+        val artistHeld: Boolean = true,
         /** Queue entry immediately after the current item. The host refreshes it when a visual AOD
          *  that exposes Up Next becomes active. Empty values mean that the playing app did not
          *  publish a usable queue; ambient faces render a quiet unavailable state instead of stale
@@ -438,8 +447,10 @@ data class NowPlayingFaceState(
         /** Fully-resolved ARGB colour (opacity already baked in) for the awake clock, so both the
          *  Compose [FaceClock] and the Classic View clock consume the identical value. The host
          *  resolves it from the clock colour-mode/opacity prefs, sampling the artwork region under
-         *  the clock for the "dynamic" mode - see MainActivity.resolveClockColor. */
+         *  the clock for the "dynamic" mode - see MainActivity.resolveClock. */
         val clockColor: Int = WatchTheme.COLOR_WHITE_60,
+        /** Whether the clock needs a soft shadow over this cover, see [CoverInk.letters]. */
+        val clockShadowed: Boolean = false,
         /** Current wall-clock time text (e.g. "7:21"), kept fresh by the host's updateClock(). Used
          *  by the always-on styles that render a large clock of their own in Compose. Every other
          *  one gets the host's ambient-clock View, which is drawn above the face. */

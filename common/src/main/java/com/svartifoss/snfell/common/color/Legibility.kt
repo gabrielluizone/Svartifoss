@@ -16,8 +16,15 @@ import kotlin.math.max
  *
  * The ends are trimmed percentiles rather than the extremes, so one highlight or one shadow - a
  * glint on a lens, a logo's dot - does not decide the ink for the whole line ([TRIM_FRACTION]).
+ *
+ * [typical] is the middle sample: half of the band is lighter and half darker. It answers which ink
+ * most of a line can be read in, where a white door in a dark wall would pull the average. A quarter
+ * of the band is darker than [low], and a quarter lighter than [high].
  */
-data class BackdropBand(val mean: Float, val darkest: Float, val lightest: Float) {
+data class BackdropBand(
+        val mean: Float, val darkest: Float, val lightest: Float, val typical: Float = mean,
+        val low: Float = typical, val high: Float = typical
+) {
 
     /** Whether the band is one flat colour, so its middle and its ends are the same answer. */
     val isUniform: Boolean get() = lightest - darkest < UNIFORM_SPREAD
@@ -53,7 +60,8 @@ data class BackdropBand(val mean: Float, val darkest: Float, val lightest: Float
             for (i in 0 until n) sum += sorted[i]
             val low = floor(TRIM_FRACTION * (n - 1)).toInt().coerceIn(0, n - 1)
             val high = ceil((1f - TRIM_FRACTION) * (n - 1)).toInt().coerceIn(low, n - 1)
-            return BackdropBand((sum / n).toFloat(), sorted[low], sorted[high])
+            return BackdropBand((sum / n).toFloat(), sorted[low], sorted[high],
+                    (sorted[(n - 1) / 2] + sorted[n / 2]) / 2f, sorted[(n - 1) / 4], sorted[(3 * n - 1) / 4])
         }
 
         /**
@@ -260,6 +268,23 @@ object Legibility {
         }
         val settled = settle(opaque, target, goLighter, if (goLighter) lightY else darkY, minRatio)
         return (settled and 0x00FFFFFF) or (foreground and OPAQUE)
+    }
+
+    /**
+     * [foreground] on the [light] or the dark side of a flat ground, whichever of the two is nearer:
+     * at the nearest tone there that reaches [minRatio], or the extreme where none does. Returned
+     * unchanged when it already reads on that side.
+     */
+    fun onSide(foreground: Int, backgroundLuminance: Float, light: Boolean, minRatio: Double = TEXT): Int {
+        val opaque = foreground or OPAQUE
+        val groundY = backgroundLuminance.coerceIn(0f, 1f) * 100.0
+        val fgY = y(opaque)
+        if ((if (light) fgY >= groundY else fgY <= groundY) &&
+                Contrast.ratioOfYs(fgY, groundY) >= minRatio - RATIO_SLACK) return foreground
+        val groundTone = ColorMath.lstarFromY(groundY)
+        val target = if (light) Contrast.lighterUnsafe(groundTone, minRatio)
+                else Contrast.darkerUnsafe(groundTone, minRatio)
+        return (settle(opaque, target, light, groundY, minRatio) and 0x00FFFFFF) or (foreground and OPAQUE)
     }
 
     /**

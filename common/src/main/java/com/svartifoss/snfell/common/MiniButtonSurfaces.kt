@@ -87,6 +87,10 @@ object MiniButtonSurfaces {
             /** Set when the button is a piece of glass, in the colour of [fillArgb]. */
             val glass: GlassStyle? = null
     ) {
+        /** This surface on the cover itself, its outline turned over where [behind] leaves none of it. */
+        fun on(behind: BackdropBand?): Surface = if (behind == null) this
+                else copy(strokeArgb = CoverInk.of(strokeArgb, behind, CoverInk.Size.FAINT))
+
         /**
          * What the icon of a button with this surface is drawn in, or null to leave it as it is.
          *
@@ -108,14 +112,9 @@ object MiniButtonSurfaces {
         /** What a glyph that would be lost over [behind] is drawn in instead, or null. */
         private fun heldOver(behind: BackdropBand?): Int? {
             if (behind == null || glass != null || followsFaceNeutral) return null
-            val under = GroundVeil.under(fillArgb, behind)
             // A glyph that is left as it is, is white.
             val ink = iconTintArgb ?: WHITE
-            return when {
-                !AdaptiveTextContrast.isLost(ink, under) -> null
-                ink == WHITE -> Legibility.BLACK
-                else -> Legibility.over(ink, under, Legibility.GLYPH)
-            }
+            return CoverInk.of(ink, GroundVeil.under(fillArgb, behind)).takeIf { it != ink }
         }
     }
 
