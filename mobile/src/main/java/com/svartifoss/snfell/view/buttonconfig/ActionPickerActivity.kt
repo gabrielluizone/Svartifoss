@@ -118,9 +118,7 @@ class ActionPickerActivity : SvtfsActivity() {
         adapter = PickerAdapter()
         binding.recycler.layoutManager = layoutManager
         binding.recycler.adapter = adapter
-        RowBlocks.group(binding.recycler, R.color.svtfs_window_row_block, R.dimen.row_block_window_side) {
-            it is IconRow
-        }
+        RowBlocks.group(binding.recycler, RowBlocks.Place.WINDOW) { it is IconRow }
         binding.recycler.addOnScrollListener(object : RecyclerView.OnScrollListener() {
             override fun onScrollStateChanged(recyclerView: RecyclerView, newState: Int) {
                 if (newState == RecyclerView.SCROLL_STATE_DRAGGING) scrollingToSection = false

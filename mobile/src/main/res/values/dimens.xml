@@ -29,6 +29,8 @@
     <dimen name="home_row_side">12dp</dimen>
     <dimen name="home_row_min_height">48dp</dimen>
     <dimen name="section_text_start">20dp</dimen>
+    <dimen name="home_heading_start">24dp</dimen>
+    <dimen name="window_list_top">0dp</dimen>
     <dimen name="card_corner">12dp</dimen>
     <dimen name="card_stroke">1dp</dimen>
     <dimen name="window_title">18sp</dimen>
@@ -36,7 +38,8 @@
     <dimen name="watch_stage_gap">0dp</dimen>
     <!-- Only the second design groups its rows in blocks (view/RowBlocks.kt). -->
     <dimen name="row_block_side">0dp</dimen>
-    <dimen name="row_block_window_side">0dp</dimen>
+    <dimen name="row_block_window_start">0dp</dimen>
+    <dimen name="row_block_window_end">0dp</dimen>
     <dimen name="row_block_gap">0dp</dimen>
     <dimen name="row_block_corner">0dp</dimen>
     <dimen name="row_block_inner_corner">0dp</dimen>

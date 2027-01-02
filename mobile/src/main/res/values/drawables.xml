@@ -2,6 +2,7 @@
 <!-- What only the Material Expressive design draws (drawable-mcc998-mnc998-v31). In this one a tab is
      a name over a line, a row is part of the page and an arrow has no more than its ripple. -->
 <resources>
+    <drawable name="choice_window">@drawable/dialog_bg_svtfs</drawable>
     <drawable name="leading_row">@android:color/transparent</drawable>
     <drawable name="link_pill">@android:color/transparent</drawable>
     <drawable name="rail_mark">@android:color/transparent</drawable>

@@ -21,7 +21,7 @@
         android:fontFamily="@font/google_sans"
         android:gravity="center_vertical"
         android:minHeight="48dp"
-        android:paddingStart="20dp"
+        android:paddingStart="@dimen/section_text_start"
         android:paddingTop="8dp"
         android:paddingEnd="20dp"
         android:paddingBottom="6dp"

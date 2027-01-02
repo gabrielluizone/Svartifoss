@@ -88,6 +88,8 @@
         <item name="android:includeFontPadding">false</item>
     </style>
 
+    <style name="SvtfsWindowTitle" parent="SvtfsRowText" />
+
     <style name="SvtfsRowSummary" parent="SvtfsRowText">
         <item name="android:layout_marginTop">3dp</item>
     </style>

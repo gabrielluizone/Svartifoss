@@ -45,7 +45,7 @@
 
             <TextView
                 android:id="@+id/picker_title"
-                style="@style/SvtfsRowText"
+                style="@style/SvtfsWindowTitle"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:accessibilityHeading="true"
@@ -139,6 +139,7 @@
         android:layout_width="0dp"
         android:layout_height="wrap_content"
         android:clipToPadding="false"
+        android:paddingTop="@dimen/window_list_top"
         android:paddingBottom="12dp"
         android:scrollbars="vertical"
         app:layout_constrainedHeight="true"

@@ -52,6 +52,7 @@ class TwoDesignsDeviceScreenshotTest {
             } else palettes.forEachIndexed { at, color ->
                 paint(color)
                 shoot("${design}_${at + 1}", all = at == 0)
+                if (at == 0) shootTight("${design}_${at + 1}")
             }
         }
         shell("cmd uimode night no")
@@ -80,6 +81,27 @@ class TwoDesignsDeviceScreenshotTest {
             shootTab("${name}_controls$suffix", R.id.controls)
             shootActivity("${name}_picker$suffix", intentFor(ActionPickerActivity::class.java), settleMs = 3_500)
         }
+    }
+
+    /** Larger text on a narrower screen, and then a phone on its side. */
+    private fun shootTight(name: String) {
+        shell("cmd uimode night no")
+        shell("settings put system font_scale 1.3")
+        shell("wm density 480")
+        SystemClock.sleep(3_000)
+        shootActivity("${name}_watch_large", intentFor(MainActivity::class.java), settleMs = 6_500)
+        shootSettings(name, "_large", all = false)
+        shootTab("${name}_actions_large", R.id.actions_menu)
+        shootActivity("${name}_picker_large", intentFor(ActionPickerActivity::class.java), settleMs = 3_500)
+        shell("wm density reset")
+        shell("settings put system font_scale 1.0")
+        shell("settings put system accelerometer_rotation 0")
+        shell("settings put system user_rotation 1")
+        SystemClock.sleep(3_000)
+        shootActivity("${name}_watch_land", intentFor(MainActivity::class.java), settleMs = 6_500)
+        shootTab("${name}_actions_land", R.id.actions_menu)
+        shell("settings put system user_rotation 0")
+        SystemClock.sleep(2_000)
     }
 
     private fun shootTab(name: String, tab: Int) = inMain(name) { scenario ->

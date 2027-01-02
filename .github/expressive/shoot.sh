@@ -1,9 +1,19 @@
 #!/bin/bash
 # Runs TwoDesignsDeviceScreenshotTest on the emulator of expressive.yml. The clock and the marks of
 # the status bar are held still, so that two versions of the app can be compared dot by dot.
-# Usage: shoot.sh <folder for the pictures> <designs> [palettes] [test class]
+# Usage: shoot.sh <folder for the pictures> <designs> [palettes]
+# With "all" for the designs, the other screenshot tests draw the whole app in the second one.
 set -u
-out=$1; designs=$2; palettes=${3:-}; class=${4:-TwoDesignsDeviceScreenshotTest}
+out=$1; designs=$2; palettes=${3:-}
+tests=com.svartifoss.snfell.screenshots
+if [ "$designs" = all ]; then
+    arguments=(-Pandroid.testInstrumentationRunnerArguments.class="$tests.ListRowsDeviceScreenshotTest,$tests.MobileDeviceScreenshotTest"
+        -Pandroid.testInstrumentationRunnerArguments.design=expressive)
+else
+    arguments=(-Pandroid.testInstrumentationRunnerArguments.class="$tests.TwoDesignsDeviceScreenshotTest"
+        -Pandroid.testInstrumentationRunnerArguments.designs="$designs")
+    [ -n "${palettes// /}" ] && arguments+=(-Pandroid.testInstrumentationRunnerArguments.palettes="$palettes")
+fi
 mkdir -p "$out"
 adb shell settings put global hide_error_dialogs 1
 adb shell settings put global anr_show_background 0
@@ -25,10 +35,7 @@ demo -e command network -e wifi show -e level 4 -e mobile hide
 demo -e command notifications -e visible false
 adb shell input keyevent KEYCODE_HOME
 adb shell rm -rf /data/local/tmp/svtfs-screenshots
-./gradlew :mobile:connectedGithubDebugAndroidTest -Pscreenshots --stacktrace \
-    -Pandroid.testInstrumentationRunnerArguments.class=com.svartifoss.snfell.screenshots.$class \
-    -Pandroid.testInstrumentationRunnerArguments.designs="$designs" \
-    ${palettes:+-Pandroid.testInstrumentationRunnerArguments.palettes="$palettes"} \
+./gradlew :mobile:connectedGithubDebugAndroidTest -Pscreenshots --stacktrace "${arguments[@]}" \
     > "$out/connected.log" 2>&1 || echo "::warning::The screenshot test reported a failure"
 adb pull /data/local/tmp/svtfs-screenshots/. "$out/" || true
 adb logcat -d -s Screenshots:W AndroidRuntime:E > "$out/logcat.txt" || true

@@ -30,10 +30,12 @@ class HelpActivity : SvtfsActivity() {
         // Outside MainActivity's live accent traversal, so the tabs take the accent once here.
         val accent = SvtfsAccent.resolve(this)
         val tabs = findViewById<TabLayout>(R.id.help_tabs)
-        tabs.setSelectedTabIndicatorColor(accent)
-        tabs.setTabTextColors(
-                ContextCompat.getColor(this, R.color.svtfs_text_secondary),
-                SvtfsAccent.contrastSafe(accent, PhoneTheme.background(this), minimumContrast = 4.5))
+        if (!PhoneTheme.isExpressive(this)) {
+            tabs.setSelectedTabIndicatorColor(accent)
+            tabs.setTabTextColors(
+                    ContextCompat.getColor(this, R.color.svtfs_text_secondary),
+                    SvtfsAccent.contrastSafe(accent, PhoneTheme.background(this), minimumContrast = 4.5))
+        }
 
         val pager = findViewById<ViewPager2>(R.id.help_pager)
         pager.adapter = object : FragmentStateAdapter(this) {

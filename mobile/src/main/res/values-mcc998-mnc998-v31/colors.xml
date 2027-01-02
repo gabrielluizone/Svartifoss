@@ -25,8 +25,8 @@
     <color name="svtfs_on_tonal">@color/m3_sys_color_dynamic_light_on_secondary_container</color>
     <color name="svtfs_strong">@color/m3_sys_color_dynamic_light_primary</color>
     <color name="svtfs_on_strong">@color/m3_sys_color_dynamic_light_on_primary</color>
-    <color name="svtfs_fab">@color/m3_sys_color_dynamic_light_primary_container</color>
-    <color name="svtfs_on_fab">@color/m3_sys_color_dynamic_light_on_primary_container</color>
+    <color name="svtfs_fab">@color/m3_sys_color_dynamic_light_primary</color>
+    <color name="svtfs_on_fab">@color/m3_sys_color_dynamic_light_on_primary</color>
     <color name="svtfs_tab_rest">@color/m3_sys_color_dynamic_light_surface_container_highest</color>
 
     <!-- What the watch stands on, on the Watch tab. -->

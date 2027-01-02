@@ -26,14 +26,15 @@ jobs:
     runs-on: ubuntu-latest
     outputs:
       versions: ${{ steps.pick.outputs.versions }}
-      everything: ${{ steps.pick.outputs.everything }}
     steps:
       - id: pick
         env:
           MESSAGE: ${{ github.event.head_commit.message }}
         run: |
-          case "$MESSAGE" in *"[base]"*) echo 'versions=["new","base"]';; *) echo 'versions=["new"]';; esac >> "$GITHUB_OUTPUT"
-          case "$MESSAGE" in *"[all-screens]"*) echo 'everything=yes';; *) echo 'everything=no';; esac >> "$GITHUB_OUTPUT"
+          versions='"new"'
+          case "$MESSAGE" in *"[base]"*) versions="$versions,\"base\"";; esac
+          case "$MESSAGE" in *"[all-screens]"*) versions="$versions,\"all\"";; esac
+          echo "versions=[$versions]" >> "$GITHUB_OUTPUT"
 
   emulator:
     name: Emulator (${{ matrix.version }})
@@ -97,7 +98,7 @@ jobs:
           force-avd-creation: false
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
           disable-animations: false
-          script: .github/expressive/shoot.sh build/pictures ${{ matrix.version == 'base' && 'material' || 'material,expressive' }} ${{ matrix.version == 'base' && ' ' || 'B3541E,2E6B4F,3A6EA5' }}
+          script: .github/expressive/shoot.sh build/pictures ${{ matrix.version == 'base' && 'material' || matrix.version == 'all' && 'all' || 'material,expressive' }} ${{ matrix.version == 'new' && '2E6B4F,3A6EA5,B3541E' || '' }}
 
       - name: Publish to the screenshots branch
         if: always()

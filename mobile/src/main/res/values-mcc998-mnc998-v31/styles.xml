@@ -53,7 +53,7 @@
 
     <style name="SvtfsAlertDialogTheme" parent="ThemeOverlay.Material3Expressive.Dialog.Alert">
         <item name="viewInflaterClass">com.svartifoss.snfell.view.settings.PhoneFontInflater</item>
-        <item name="android:windowBackground">@drawable/dialog_bg_svtfs</item>
+        <item name="android:windowBackground">@drawable/choice_window</item>
         <item name="android:windowTitleStyle">@style/SvtfsAlertTitle</item>
         <item name="buttonBarPositiveButtonStyle">@style/SvtfsDialogButton</item>
         <item name="buttonBarNegativeButtonStyle">@style/SvtfsDialogButton</item>
@@ -126,6 +126,10 @@
         <item name="android:letterSpacing">0</item>
     </style>
 
+    <style name="SvtfsWindowTitle" parent="SvtfsRowText">
+        <item name="android:textColor">@color/svtfs_on_surface</item>
+    </style>
+
     <!-- The icon of a row, on a disc. -->
     <style name="SvtfsRowIcon" parent="">
         <item name="android:layout_width">@dimen/row_icon_size</item>
@@ -137,9 +141,10 @@
 
     <style name="SvtfsPrefHeader" parent="">
         <item name="android:fontFamily">@font/google_sans</item>
-        <item name="android:paddingStart">32dp</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:paddingStart">@dimen/section_text_start</item>
         <item name="android:paddingTop">24dp</item>
-        <item name="android:paddingEnd">32dp</item>
+        <item name="android:paddingEnd">@dimen/section_text_start</item>
         <item name="android:paddingBottom">10dp</item>
         <item name="android:textColor">@color/svtfs_accent</item>
         <item name="android:textSize">14sp</item>

@@ -3,7 +3,10 @@ package com.svartifoss.snfell.view
 import android.content.Context
 import android.content.res.ColorStateList
 import android.graphics.Canvas
+import android.graphics.LinearGradient
+import android.graphics.Paint
 import android.graphics.Rect
+import android.graphics.Shader
 import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
@@ -30,16 +33,22 @@ object RowBlocks {
     /** Groups the rows of [list], the children for which [isRow] is true. Returns whether it did. */
     fun group(
             list: RecyclerView,
-            @ColorRes color: Int = R.color.svtfs_row_block,
-            @DimenRes side: Int = R.dimen.row_block_side,
+            place: Place = Place.PAGE,
             isRow: (View) -> Boolean = { true }
     ): Boolean {
         if (!PhoneTheme.isExpressive(list.context)) return false
         if (list.getTag(R.id.tag_rows_in_blocks) == null) {
             list.setTag(R.id.tag_rows_in_blocks, true)
-            list.addItemDecoration(Blocks(list.context, color, side, isRow))
+            list.addItemDecoration(Blocks(list.context, place, isRow))
         }
         return true
+    }
+
+    /** What the rows lie on, which says their colour and the room beside them. */
+    enum class Place(@ColorRes val rows: Int, @ColorRes val ground: Int?, @DimenRes val start: Int, @DimenRes val end: Int) {
+        PAGE(R.color.svtfs_row_block, null, R.dimen.row_block_side, R.dimen.row_block_side),
+        WINDOW(R.color.svtfs_window_row_block, R.color.svtfs_window,
+                R.dimen.row_block_window_start, R.dimen.row_block_window_end)
     }
 
     /** The same for [rows] that are all there at once. Their container keeps the gap. */
@@ -53,20 +62,36 @@ object RowBlocks {
 
     private class Blocks(
             context: Context,
-            @ColorRes color: Int,
-            @DimenRes side: Int,
+            place: Place,
             private val isRow: (View) -> Boolean
     ) : RecyclerView.ItemDecoration() {
-        private val look = Look(context, color)
-        private val side = context.resources.getDimensionPixelSize(side)
+        private val look = Look(context, place.rows)
+        private val start = context.resources.getDimensionPixelSize(place.start)
+        private val end = context.resources.getDimensionPixelSize(place.end)
         private val gap = context.resources.getDimensionPixelSize(R.dimen.row_block_gap)
+        private val fade = context.resources.getDimension(R.dimen.row_block_corner)
+        private val ground = place.ground?.let { ContextCompat.getColor(context, it) } ?: PhoneTheme.background(context)
+        private val veil = Paint().apply {
+            shader = LinearGradient(0f, 0f, 0f, fade, ground, ground and 0xFFFFFF, Shader.TileMode.CLAMP)
+        }
 
         /** Whether a kind of item is a row, as learned from the ones seen, so that a row knows its
          *  neighbour before it is on screen. */
         private val kinds = SparseBooleanArray()
 
         override fun getItemOffsets(out: Rect, view: View, parent: RecyclerView, state: RecyclerView.State) {
-            if (isRow(view)) out.set(side, 0, side, gap) else out.setEmpty()
+            when {
+                !isRow(view) -> out.setEmpty()
+                parent.layoutDirection == View.LAYOUT_DIRECTION_RTL -> out.set(end, 0, start, gap)
+                else -> out.set(start, 0, end, gap)
+            }
+        }
+
+        /** Nothing but this tells the rows that go out at the top from what is above the list. */
+        override fun onDrawOver(canvas: Canvas, parent: RecyclerView, state: RecyclerView.State) {
+            if (!parent.canScrollVertically(-1)) return
+            veil.alpha = (parent.computeVerticalScrollOffset() / fade * 255).toInt().coerceIn(0, 255)
+            canvas.drawRect(0f, 0f, parent.width.toFloat(), fade, veil)
         }
 
         /** Done each time the list is drawn, because a row that is bound again gets back the

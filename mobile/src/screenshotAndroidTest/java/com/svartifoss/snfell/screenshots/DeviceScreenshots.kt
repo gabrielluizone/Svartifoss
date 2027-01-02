@@ -5,6 +5,7 @@ import android.content.Context
 import android.content.Intent
 import android.os.ParcelFileDescriptor
 import android.os.SystemClock
+import androidx.preference.PreferenceManager
 import androidx.test.core.app.ActivityScenario
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.platform.app.InstrumentationRegistry
@@ -30,6 +31,10 @@ object DeviceScreenshots {
 
     fun prepare() {
         shell("mkdir -p $DIR")
+        // To draw every screen in the phone app's second design.
+        InstrumentationRegistry.getArguments().getString("design")?.let { design ->
+            PreferenceManager.getDefaultSharedPreferences(context).edit().putString("app_design", design).commit()
+        }
     }
 
     fun capture(name: String) {
