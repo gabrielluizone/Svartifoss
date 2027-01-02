@@ -88,7 +88,7 @@ class PhoneScreensScreenshotTest {
 
     /** The whole list of built-in themes and layouts, on a phone tall enough to hold it. */
     @Test
-    @Config(qualifiers = "w393dp-h4000dp-xhdpi")
+    @Config(qualifiers = "w393dp-h6600dp-xhdpi")
     fun watchThemesWholeList() = shootActivity("themes_whole_list", WatchThemesActivity::class.java)
 
     @Test

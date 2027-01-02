@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The large preview of a watch theme, opened from Watch themes. Its other words are ones every
+     language already has: Apply, the screens of the watch, and "3 of 42 · in use". -->
+<resources>
+    <!-- On the button that applies a theme, once that theme is the one on the watch. -->
+    <string name="watch_theme_compare_applied">Applied</string>
+</resources>

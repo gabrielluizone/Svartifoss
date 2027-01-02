@@ -10,7 +10,7 @@ Para compilar no notebook: uma compilação por vez, com as outras sessões e co
 
 Nada aqui começa sem a resposta dele.
 
-- **Cabeçalho de Watch themes, Notifications e da busca dos Ajustes**, encontrado na revisão de 01/01.
+- **Cabeçalho de Notifications e da busca dos Ajustes**, encontrado na revisão de 01/01. O de Watch themes já ficou alinhado com o de Community themes.
 - **Deslocar a imagem do always-on contra marcas na tela.** O sistema já faz isso nos relógios que precisam, e o Google pede que os apps não façam. O app ainda desloca a sua.
 - **Material dos blocos do Bento** (cinza liso, translúcido, vidro ou fundo desfocado), etapa 3 de [shared-pieces-handoff.md](shared-pieces-handoff.md). Primeiro uma imagem com as opções numeradas.
 - **Quatro propostas do guia do Google** para Expressive, Material e a tela de volume, em [guia-google-wear.md](guia-google-wear.md). As imagens foram para a conversa.

@@ -1643,6 +1643,17 @@ class WatchPreviewView @JvmOverloads constructor(
         invalidate()
     }
 
+    /**
+     * Whether what moves on the watch moves here too. Off, the picture stands as it is and costs
+     * nothing: for a page beside the one in front, or a preview behind another window.
+     */
+    var animated = true
+        set(value) {
+            if (field == value) return
+            field = value
+            if (value) invalidate()
+        }
+
     /** Clears a profile supplied through [setThemeProfile] and returns to the active preferences. */
     fun clearThemeProfile() {
         themeProfile = null
@@ -4163,7 +4174,7 @@ class WatchPreviewView @JvmOverloads constructor(
         // A playback tick can redraw us before the previous request fires. Keep just one
         // pending frame. The marquee travels by elapsed time, independent of refresh rate.
         removeCallbacks(advanceMarquee)
-        if (isShown && windowVisibility == VISIBLE && !moderationPreviewMode) {
+        if (animated && isShown && windowVisibility == VISIBLE && !moderationPreviewMode) {
             when {
                 transientAnimationActive || wavePreviewActive -> postInvalidateOnAnimation()
                 marqueeDelayMs != Long.MAX_VALUE ->
