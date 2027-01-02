@@ -835,14 +835,13 @@ class MainActivity : WearCompanionWatchActivity(),
     }
 
 
-    /** Which Compose face the shared ComposeView renders ("expressive"/"vinyl"/"poster"/...).
+    /** Which Compose face the shared ComposeView renders ("expressive"/"poster"/"studio"/...).
      *  Tracks [screenFace] while interactive and the effective AOD style while ambient. */
     private val composeFaceKind = mutableStateOf("expressive")
 
     /** Face keys rendered by the Compose view (everything except the View-based classic). */
     private val composeFaces = setOf(
-            "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum",
-            "material", "immersive", "depth", "carousel", "chat", "split", "note", "verse",
+            "expressive", "poster", "studio", "material", "immersive", "carousel", "chat", "split", "note", "verse",
             "metadata", "ribbon", "frame", "artist", "now_playing", "kitkat"
     ) + SceneFaces.KEYS
 
@@ -1289,16 +1288,10 @@ class MainActivity : WearCompanionWatchActivity(),
                 // (the interactive screenFace normally, or the AOD style's face while ambient - see
                 // applyScreenFaceNow/applyAmbientPresentation).
                 when (composeFaceKind.value) {
-                    "vinyl" -> VinylFace(state = sized, listener = expressiveFaceListener)
                     "poster" -> PosterFace(state = sized, listener = expressiveFaceListener)
                     "studio" -> StudioFace(state = sized, listener = expressiveFaceListener)
-                    "halo" -> HaloFace(state = sized, listener = expressiveFaceListener)
-                    "aurora" -> AuroraFace(state = sized, listener = expressiveFaceListener)
-                    "eclipse" -> EclipseFace(state = sized, listener = expressiveFaceListener)
-                    "spectrum" -> SpectrumFace(state = sized, listener = expressiveFaceListener)
                     "material" -> MaterialFace(state = sized, listener = expressiveFaceListener)
                     "immersive" -> ImmersiveFace(state = sized, listener = expressiveFaceListener)
-                    "depth" -> DepthFace(state = sized, listener = expressiveFaceListener)
                     "now_playing", "kitkat" -> TransportFace(
                             composeFaceKind.value, sized, expressiveFaceListener)
                     "chat" -> ChatFace(
@@ -5326,7 +5319,6 @@ class MainActivity : WearCompanionWatchActivity(),
             !compactRow && visibleCount >= 3 -> 5f
             !compactRow && visibleCount == 2 -> 7f
             compactRow && screenTheme == ScreenTheme.COMPACT -> 8f
-            compactRow && screenFace == "spectrum" -> 8f
             compactRow -> 7f
             screenTheme == ScreenTheme.COMPACT -> 11f
             else -> 9f
@@ -10770,8 +10762,7 @@ class MainActivity : WearCompanionWatchActivity(),
         return quadrantTapFlashEnabled && !ambientObserver.isAmbient && CenterTapFeedback.showsIcon(
                 screenFace,
                 centerTapAction()?.key,
-                markShown = face.showControls && face.screenTheme.tokens.iconAlpha > 0f,
-                textShown = face.showTitle || face.showArtist)
+                markShown = face.showControls && face.screenTheme.tokens.iconAlpha > 0f)
     }
 
     private fun centerTapIcon(): Drawable? {

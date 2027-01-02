@@ -599,16 +599,10 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string-array name="wear_screen_face_entries">
         <item>क्लासिक</item>
         <item>एक्सप्रेसिव</item>
-        <item>विनाइल</item>
         <item>पोस्टर</item>
         <item>स्टूडियो</item>
-        <item>हेलो</item>
-        <item>ऑरोरा</item>
-        <item>Eclipse AMOLED</item>
-        <item>स्पेक्ट्रम</item>
         <item>मटेरियल</item>
         <item>इमर्सिव</item>
-        <item>डेप्थ</item>
         <item>कैरोसेल</item>
         <item>चैट</item>
         <item>स्प्लिट</item>
@@ -625,16 +619,10 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -670,7 +658,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>क्लासिक</item>
         <item>Expressive (आउटलाइन)</item>
         <item>Material (आउटलाइन)</item>
-        <item>AMOLED कंट्रोल</item>
         <item>Chrono (बड़ी घड़ी)</item>
         <item>मिनट रिंग</item>
         <item>बेसाल्ट फ्रेम</item>
@@ -691,7 +678,6 @@ Svartifoss कभी भी आपके नोटिफ़िकेशन क�
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

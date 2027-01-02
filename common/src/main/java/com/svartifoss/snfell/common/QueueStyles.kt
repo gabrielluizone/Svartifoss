@@ -173,6 +173,12 @@ object QueueStyles {
             layout("laser", 2f, .1f),
             layout("photocard", 8f, .14f),
             layout("lamplight", 1f, 0f),
+            layout("vinyl", QueueRowOutline.STADIUM, .5f),
+            layout("halo", QueueRowOutline.STADIUM, .5f),
+            layout("northern_lights", 14f, .2f),
+            layout("eclipse", QueueRowOutline.STADIUM, .5f),
+            layout("analyzer", 6f, .1f),
+            layout("depth", 12f, .3f),
             // The looks that belong to no layout, offered with the layouts' own.
             layout("neon_tube", QueueRowOutline.STADIUM, .5f),
             layout("brushed", 10f, .2f),

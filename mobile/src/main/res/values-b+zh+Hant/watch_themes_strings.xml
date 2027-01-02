@@ -61,16 +61,10 @@
 
     <string name="watch_theme_face_classic">經典</string>
     <string name="watch_theme_face_expressive">表現式</string>
-    <string name="watch_theme_face_vinyl">黑膠</string>
     <string name="watch_theme_face_poster">海報</string>
     <string name="watch_theme_face_studio">錄音室</string>
-    <string name="watch_theme_face_halo">光環</string>
-    <string name="watch_theme_face_aurora">極光</string>
-    <string name="watch_theme_face_eclipse">Eclipse AMOLED</string>
-    <string name="watch_theme_face_spectrum">光譜</string>
     <string name="watch_theme_face_material">Material</string>
     <string name="watch_theme_face_immersive">沉浸式</string>
-    <string name="watch_theme_face_depth">景深</string>
     <string name="watch_theme_face_carousel">輪播</string>
     <string name="watch_theme_face_chat">聊天</string>
     <string name="watch_theme_face_split">分割</string>

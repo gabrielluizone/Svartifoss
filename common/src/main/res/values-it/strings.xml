@@ -12,4 +12,10 @@
     <string name="panel_skin_blueprint">Progetto</string>
     <string name="panel_skin_stitched">Cucito</string>
     <string name="panel_skin_pager">Cercapersone</string>
+    <string name="scene_vinyl">Vinile</string>
+    <string name="scene_halo">Halo</string>
+    <string name="scene_aurora">Aurora</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">Spettro</string>
+    <string name="scene_depth">Profondità</string>
 </resources>

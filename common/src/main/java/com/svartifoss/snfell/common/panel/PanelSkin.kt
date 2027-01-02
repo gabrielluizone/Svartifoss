@@ -31,7 +31,7 @@ data class PanelColors(val accent: Int, val secondary: Int, val tertiary: Int) {
 abstract class PanelSkin(val key: String) {
     /**
      * The name of a look that belongs to no layout, in every language. A layout's own look is
-     * named after the layout and leaves this 0.
+     * named after the layout and leaves this 0, unless an older style has that name already.
      */
     @get:StringRes
     open val label: Int get() = 0
@@ -122,7 +122,7 @@ abstract class PanelSkin(val key: String) {
 /** Wider than this, against its height, a control is drawn wide. */
 private const val WIDE_ENOUGH = 1.15f
 
-/** Every layout's panel skin, under the layout's own key. */
+/** Every layout's panel skin, under [com.svartifoss.snfell.common.scene.SceneFace.panels]. */
 object PanelSkins {
     val ALL: List<PanelSkin> by lazy {
         listOf(BasaltSkin, SatelliteSkin, MovementSkin, SwellSkin, CassetteSkin, AcousticSkin,
@@ -133,7 +133,8 @@ object PanelSkins {
                 ConsoleSkin, ContourSkin, EnsoSkin,
                 HerbariumSkin, SaddleSkin, StackSkin, ZineSkin, ChoirSkin, LumenSkin, DatamoshSkin, CypherSkin,
                 EightOhEightSkin, OvertureSkin, KeysSkin, HoarfrostSkin, PenzanceSkin, AnvilSkin, PorteiraSkin,
-                ParedaoSkin, CalcadaoSkin, LaserSkin, PhotocardSkin, LamplightSkin)
+                ParedaoSkin, CalcadaoSkin, LaserSkin, PhotocardSkin, LamplightSkin,
+                VinylSkin, HaloSkin, NorthernLightsSkin, EclipseSkin, AnalyzerSkin, DepthSkin)
     }
 
     /**

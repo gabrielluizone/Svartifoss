@@ -578,16 +578,10 @@
     <string-array name="wear_screen_face_entries">
         <item>Klassinen</item>
         <item>Ilmeikäs</item>
-        <item>Vinyyli</item>
         <item>Juliste</item>
         <item>Studio</item>
-        <item>Halo</item>
-        <item>Revontulet</item>
-        <item>Eclipse AMOLED</item>
-        <item>Spektri</item>
         <item>Material</item>
         <item>Immersiivinen</item>
-        <item>Syvyys</item>
         <item>Karuselli</item>
         <item>Keskustelu</item>
         <item>Jaettu</item>
@@ -604,16 +598,10 @@
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -649,7 +637,6 @@
         <item>Klassinen</item>
         <item>Ilmeikäs (ääriviiva)</item>
         <item>Material (ääriviiva)</item>
-        <item>AMOLED-ohjaimet</item>
         <item>Chrono (iso kello)</item>
         <item>Minuuttirengas</item>
         <item>Basalttikehys</item>
@@ -670,7 +657,6 @@
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

@@ -1021,16 +1021,10 @@
     <string-array name="wear_screen_face_entries">
         <item>Classic</item>
         <item>Expressive</item>
-        <item>Vinyl</item>
         <item>Poster</item>
         <item>Studio</item>
-        <item>Halo</item>
-        <item>Aurora</item>
-        <item>Eclipse AMOLED</item>
-        <item>Spectrum</item>
         <item>Material</item>
         <item>Immersive</item>
-        <item>Depth</item>
         <item>Carousel</item>
         <item>Chat</item>
         <item>Split</item>
@@ -1059,7 +1053,6 @@
         <item>Classic</item>
         <item>Expressive (outline)</item>
         <item>Material (outline)</item>
-        <item>کۆنترۆڵەکانی AMOLED</item>
         <item>Chrono (کاتژمێری گەورە)</item>
         <item>ئەلقەی خولەک</item>
         <item>چوارچێوەی بازاڵت</item>

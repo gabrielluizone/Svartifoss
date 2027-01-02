@@ -1,0 +1,53 @@
+name: Remade themes
+
+on:
+  push:
+    branches: ["claude/archived-themes"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: remade-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  pictures:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          submodules: recursive
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: true
+      - run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
+      - run: cp .github/ci/google-services.placeholder.json mobile/google-services.json
+      - name: Draw
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p build/screenshots
+          for attempt in 1 2 3; do
+            if ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --tests '*RemadeThemes*' --stacktrace 2>&1 | tee build/screenshots/gradle.log; then exit 0; fi
+            grep -q "^e: \|FAILED" build/screenshots/gradle.log && exit 1
+            sleep 20
+          done
+          exit 1
+      - name: Publish
+        if: always()
+        shell: bash
+        run: |
+          set -eu
+          git config --global user.name "github-actions[bot]"
+          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
+          cd build/screenshots && git init -q -b shots && git add -A && git commit -q -m "${{ github.sha }}" && git push -q --force "$url" shots:claude/archived-themes-shots

@@ -37,7 +37,6 @@ sealed class AppearanceContext {
  */
 object ArchivedFaces {
     val KEYS: Set<String> = setOf(
-            "vinyl", "halo", "aurora", "eclipse", "spectrum", "depth",
             // The tribute to the original WearMusicCenter. Archived not because anything is wrong
             // with it but because it is a period piece: it reproduces a 2017 screen, so it belongs
             // behind the same switch as the other faces kept for the people already on them
@@ -45,19 +44,18 @@ object ArchivedFaces {
             "matejdro")
 
     /**
-     * Archived faces additionally excluded from the community gallery - unsubmittable, and never
-     * installable from someone else's submission.
+     * Faces kept out of the community gallery: unsubmittable, and never installable from someone
+     * else's submission.
      *
-     * Archival on its own is only ever a *picker* decision (see [KEYS]'s own doc): a face here
-     * still resolves normally for anyone using it, so nothing stops the rest of [KEYS] from being
-     * shared like any current face. "depth" is the deliberate exception - its own rendering is
-     * known to be problematic, so it stays out of the public catalogue on top of being archived,
-     * until that is fixed.
+     * Archival on its own is only ever a *picker* decision (see [KEYS]'s own doc): a face there
+     * still resolves normally for anyone using it, so nothing stops it from being shared like any
+     * current face.
      *
-     * The layouts of version 5 stay out too until all of them are done. Then their keys go into the
-     * gallery's own lists together (stage 7 of `docs/new-layouts-plan.md`).
+     * The layouts of version 5 stay out until all of them are done. Then their keys go into the
+     * gallery's own lists together (stage 7 of `docs/new-layouts-plan.md`). Vinyl, Halo, Aurora,
+     * Eclipse and Spectrum could be shared before they were drawn again; nobody had.
      */
-    val COMMUNITY_GALLERY_EXCLUDED: Set<String> = setOf("depth") + SceneFaces.KEYS
+    val COMMUNITY_GALLERY_EXCLUDED: Set<String> = SceneFaces.KEYS
 }
 
 object ThemeAppearance {
@@ -72,16 +70,10 @@ object ThemeAppearance {
     val ALLOWED_BASE_FACES: Set<String> = SceneFaces.KEYS + linkedSetOf(
             "classic",
             "expressive",
-            "vinyl",
             "poster",
             "studio",
-            "halo",
-            "aurora",
-            "eclipse",
-            "spectrum",
             "material",
             "immersive",
-            "depth",
             "carousel",
             "chat",
             "split",

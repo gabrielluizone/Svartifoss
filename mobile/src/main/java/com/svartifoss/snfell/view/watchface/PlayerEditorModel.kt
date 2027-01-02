@@ -178,8 +178,7 @@ internal object PlayerEditorModel {
      * there reads as broken rather than as inapplicable.
      */
     val INTERNAL_PROGRESS_FACES: Set<String> = setOf(
-            "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "depth", "verse",
-            "ribbon", "frame") + TransportRow.faces + SceneFaces.WITH_BUTTONS
+            "poster", "studio", "verse", "ribbon", "frame") + TransportRow.faces + SceneFaces.WITH_BUTTONS
 
     /**
      * Faces where [MiscPreferences.WEAR_PLAYER_CONTROLS_VISIBLE] hides something.
@@ -187,19 +186,18 @@ internal object PlayerEditorModel {
      * The single copy: `WatchFacePrefsFragment.updatePlayerCapabilityVisibility` and
      * `WatchSearchTargetResolver` both read this rather than repeating it. The switch means a
      * different thing per face kind: on the View faces (Classic, Matejdro) it hides the quadrant
-     * hints; on Vinyl/Poster/Studio/Halo/Aurora/Eclipse/Spectrum the face's own play/pause glyph;
-     * on Chat the glyph in its voice bubble. The icon that answers a tap is not a control on the
+     * hints; on Poster and Studio the face's own play/pause glyph; on Chat the glyph in its voice
+     * bubble. The icon that answers a tap is not a control on the
      * screen and has a switch of its own.
      *
      * Absent on purpose: Expressive and Material keep their central transport whatever the switch
-     * says (`keepsEssentialTransport` on the watch), and Immersive, Depth, Carousel, Split, Note,
+     * says (`keepsEssentialTransport` on the watch), and Immersive, Carousel, Split, Note,
      * Verse, Metadata, Artist, Frame, Ribbon and most scenes draw no control the switch could hide -
      * offering it there reads as broken rather than as inapplicable, the same rule Carousel's card
      * shape and Split's panel follow.
      */
     val PLAYER_CONTROLS_FACES: Set<String> = setOf(
-            "classic", "matejdro", "vinyl", "poster", "studio", "halo", "aurora", "eclipse",
-            "spectrum", "chat") + TransportRow.faces + SceneFaces.WITH_BUTTONS
+            "classic", "matejdro", "poster", "studio", "chat") + TransportRow.faces + SceneFaces.WITH_BUTTONS
 
     /**
      * Faces that centre a stacked metadata block, and so have something for
@@ -220,20 +218,19 @@ internal object PlayerEditorModel {
      * restyles - it only ever changes `ScreenThemeTokens.iconAlpha`/`iconScale` (see
      * `common/.../ScreenTheme.kt`), so it does nothing wherever a face has no icon of its own.
      *
-     * Classic and the icon-transport curated faces (Vinyl/Poster/Studio/Halo/Aurora/Eclipse/
-     * Spectrum/Material) draw a persistent play/pause or transport row through it, Chat draws the
+     * Classic and the icon-transport curated faces (Poster/Studio/Material) draw a persistent play/pause or transport row through it, Chat draws the
      * mark in its voice message through it, and Expressive always shows its cookie glyph at full
      * opacity (see its own `screenTheme` read - the one exception is that "Hidden" alone still
-     * zeroes it there). Every other face (Immersive, Depth, Carousel, Split, Note, Verse, Metadata,
+     * zeroes it there). Every other face (Immersive, Carousel, Split, Note, Verse, Metadata,
      * Artist, Frame, Ribbon) has no icon of its own that reads it, so the picker changed nothing for
      * them - a picker that changes nothing reads as broken rather than as inapplicable, the same
      * rule Carousel's card shape and Split's panel already follow.
      */
     val CONTROL_STYLE_FACES: Set<String> = setOf(
-            "classic", "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse",
+            "classic", "expressive", "poster", "studio",
             // Matejdro is the second View face and draws Classic's four quadrant hints through the
             // very same `applyScreenThemeNow` branch, so the picker restyles it identically.
-            "spectrum", "material", "matejdro", "chat") + TransportRow.faces + SceneFaces.WITH_BUTTONS
+            "material", "matejdro", "chat") + TransportRow.faces + SceneFaces.WITH_BUTTONS
 
     /**
      * Which faces offer *Text alignment*, and which offer *Text position* - two questions, not one.
@@ -562,7 +559,6 @@ internal object PlayerEditorModel {
      * added, and a control hidden on every face looks identical to one that was never written.
      */
     fun appliesToFace(control: PlayerControl, face: String): Boolean = when (control) {
-        PlayerControl.CENTER_TOUCH_SIZE -> face != "depth"
         PlayerControl.TRANSPORT_STYLE -> face in TransportRow.allFaces
         PlayerControl.SCREEN_THEME -> face in CONTROL_STYLE_FACES
         // QUADRANT_FLASH applies everywhere because the host draws tap feedback above every face.

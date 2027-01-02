@@ -162,11 +162,6 @@ object TextBlockPlacementSupport {
      *  - **carousel** - the artist is pinned above the cover rail and the title below it. Moving
      *    them together would stack two bands the composition deliberately keeps apart, onto the
      *    rail between them.
-     *  - **vinyl** - the disc is centred and its label is the lower half; grounding the text puts
-     *    it on the label.
-     *  - **halo** - the progress rings own the middle and lower bands.
-     *  - **spectrum** - the bar field occupies the lower two-thirds and is drawn behind the text,
-     *    so the failure is unreadable rather than clipped.
      *  - **material** - the centred disc and its transport row are the face.
      *  - **split** - the seam is the face. Text above the seam is not Split, it is artwork with a
      *    caption on it, and the panel colour the text contrast was resolved against is no longer
@@ -175,17 +170,13 @@ object TextBlockPlacementSupport {
      *    text already sits. Below it are the track time and the mini-button row, so "bottom" put
      *    the title over the time, and "top" only moved the block down from the band it was drawn
      *    for and onto the transport row.
-     *  - **eclipse** - the disc holds the centre and the time sits under it: grounded, the text
-     *    ran over the time.
-     *  - **aurora** - the text lives inside its card. Moved, it left the card and landed on the
-     *    track time below.
      *
      * Poster and Studio stay: their controls are at the bottom of the screen, and "bottom" there
      * means as low as the room above those controls goes (see `blockRoomAbove` on the watch and
      * [TitleBand]), never on top of them.
      */
     val POSITION_FACES: Set<String> = setOf(
-            "classic", "poster", "studio", "immersive", "depth", "artist", "chat", "note")
+            "classic", "poster", "studio", "immersive", "artist", "chat", "note")
 
     fun allowsAlign(face: String?): Boolean = face in ALIGN_FACES
 

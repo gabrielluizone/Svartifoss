@@ -60,16 +60,10 @@
 
     <string name="watch_theme_face_classic">Κλασικό</string>
     <string name="watch_theme_face_expressive">Εκφραστικό</string>
-    <string name="watch_theme_face_vinyl">Βινύλιο</string>
     <string name="watch_theme_face_poster">Αφίσα</string>
     <string name="watch_theme_face_studio">Στούντιο</string>
-    <string name="watch_theme_face_halo">Φωτοστέφανο</string>
-    <string name="watch_theme_face_aurora">Aurora</string>
-    <string name="watch_theme_face_eclipse">Έκλειψη AMOLED</string>
-    <string name="watch_theme_face_spectrum">Φάσμα</string>
     <string name="watch_theme_face_material">Material</string>
     <string name="watch_theme_face_immersive">Καθηλωτικό</string>
-    <string name="watch_theme_face_depth">Βάθος</string>
     <string name="watch_theme_face_carousel">Καρουζέλ</string>
     <string name="watch_theme_face_chat">Συνομιλία</string>
     <string name="watch_theme_face_split">Διαχωρισμένο</string>

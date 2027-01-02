@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">Teknik çizim</string>
     <string name="panel_skin_stitched">Dikişli</string>
     <string name="panel_skin_pager">Çağrı cihazı</string>
+    <string name="scene_vinyl">Vinil</string>
+    <string name="scene_halo">Hale</string>
+    <string name="scene_aurora">Aurora</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">Spektrum</string>
+    <string name="scene_depth">Derinlik</string>
 </resources>

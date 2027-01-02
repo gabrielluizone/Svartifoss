@@ -61,16 +61,10 @@
 
     <string name="watch_theme_face_classic">クラシック</string>
     <string name="watch_theme_face_expressive">エクスプレッシブ</string>
-    <string name="watch_theme_face_vinyl">ビニール</string>
     <string name="watch_theme_face_poster">ポスター</string>
     <string name="watch_theme_face_studio">スタジオ</string>
-    <string name="watch_theme_face_halo">ハロー</string>
-    <string name="watch_theme_face_aurora">オーロラ</string>
-    <string name="watch_theme_face_eclipse">エクリプス AMOLED</string>
-    <string name="watch_theme_face_spectrum">スペクトラム</string>
     <string name="watch_theme_face_material">Material</string>
     <string name="watch_theme_face_immersive">没入型</string>
-    <string name="watch_theme_face_depth">奥行き</string>
     <string name="watch_theme_face_carousel">カルーセル</string>
     <string name="watch_theme_face_chat">チャット</string>
     <string name="watch_theme_face_split">分割</string>

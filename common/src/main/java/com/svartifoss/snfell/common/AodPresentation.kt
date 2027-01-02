@@ -33,7 +33,7 @@ data class AodArtworkSpec(
 
 /**
  * Resolves the independent AOD artwork controls against the effective ambient presentation.
- * Chrono, Eclipse and the scenes are guaranteed art-free here, rather than rendering/blur-processing
+ * Chrono and the scenes are guaranteed art-free here, rather than rendering/blur-processing
  * an image that their black canvases immediately cover.
  */
 fun resolveAodArtwork(
@@ -44,7 +44,7 @@ fun resolveAodArtwork(
         playerArtworkFilter: String? = null
 ): AodArtworkSpec {
     if (!showArtwork || AodStandaloneStyles.isStandalone(effectiveAodStyle) ||
-            effectiveAodStyle == "eclipse" || effectiveAodStyle in SceneFaces.KEYS) {
+            effectiveAodStyle in SceneFaces.KEYS) {
         return AodArtworkSpec(visible = false)
     }
 

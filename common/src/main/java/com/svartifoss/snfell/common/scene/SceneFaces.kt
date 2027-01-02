@@ -58,6 +58,11 @@ class SceneFace internal constructor(
         val filled: Set<SceneLine.Part> = emptySet(),
         /** The text the drawing is made of, which cannot be switched off. */
         val fixed: Set<SceneLine.Part> = emptySet(),
+        /**
+         * The key of its panels and its queue in [com.svartifoss.snfell.common.panel.PanelSkins]. It
+         * is the layout's own, unless an older style already has that name.
+         */
+        val panels: String = key,
         own: Map<String, String> = emptyMap(),
         make: () -> Scene
 ) {
@@ -75,11 +80,11 @@ class SceneFace internal constructor(
                 MiscPreferences.WEAR_TRACK_TIME_FONT_WEIGHT.key to timeWeight.toString(),
                 // Its own panels and queue, drawn under its key by [PanelSkins]; Basalt's queue
                 // is the older style of the same name.
-                MiscPreferences.WEAR_VOLUME_STYLE.key to key,
-                MiscPreferences.WEAR_QUICK_PANEL_STYLE.key to key,
-                MiscPreferences.WEAR_QUEUE_STYLE.key to key,
+                MiscPreferences.WEAR_VOLUME_STYLE.key to panels,
+                MiscPreferences.WEAR_QUICK_PANEL_STYLE.key to panels,
+                MiscPreferences.WEAR_QUEUE_STYLE.key to panels,
                 // Which also draws the time, the meter and the buttons of the progress screen.
-                MiscPreferences.WEAR_SEEK_STYLE.key to key) + own
+                MiscPreferences.WEAR_SEEK_STYLE.key to panels) + own
     }
 
     internal val settings: Set<String> get() = look.keys
@@ -324,7 +329,18 @@ object SceneFaces {
                             MiscPreferences.WEAR_ARTIST_FONT_TRACKING.key to "1")) { LaserScene },
             genre("photocard", R.string.scene_photocard, "fredoka", titleWeight = 600, clockWeight = 500) { PhotocardScene },
             genre("lamplight", R.string.scene_lamplight, "indie_flower", clockFont = "nunito", timeFont = "nunito",
-                    clockWeight = 600) { LamplightScene })
+                    clockWeight = 600) { LamplightScene },
+            // The six that were archived and drawn again on 2027-01-02, under the keys they always had,
+            // so that whoever uses one keeps what they chose for it.
+            remade("vinyl", R.string.scene_vinyl, "righteous", hasCoverWindow = true) { VinylScene },
+            remade("halo", R.string.scene_halo, "poppins", titleWeight = 600, hasCoverWindow = true) { HaloScene },
+            remade("aurora", R.string.scene_aurora, "plus_jakarta_sans", titleWeight = 700, artistWeight = 500,
+                    clockWeight = 500, panels = "northern_lights") { AuroraScene },
+            remade("eclipse", R.string.scene_eclipse, "jost", titleWeight = 500) { EclipseScene },
+            remade("spectrum", R.string.scene_spectrum, "dm_sans", clockFont = "dm_mono", timeFont = "dm_mono",
+                    titleWeight = 700, panels = "analyzer") { SpectrumScene },
+            remade("depth", R.string.scene_depth, "nunito", titleWeight = 800, artistWeight = 600, clockWeight = 700,
+                    timeWeight = 600, hasCoverWindow = true) { DepthScene })
 
     /**
      * One of the twenty layouts of 2026-12-31. All of them are pieces like the rest: their ground
@@ -338,6 +354,15 @@ object SceneFaces {
     ) = SceneFace(key, label, font = font, clockFont = clockFont, timeFont = timeFont, titleWeight = titleWeight,
             artistWeight = artistWeight, clockWeight = clockWeight, timeWeight = timeWeight, hasCoverWindow = true,
             dressed = true, grounded = true, pictured = pictured, filled = filled, own = own, make = make)
+
+    /** One of the six layouts that came back from the archive: a ground and extras that switch off. */
+    private fun remade(
+            key: String, @StringRes label: Int, font: String, clockFont: String = font, timeFont: String = font,
+            titleWeight: Int = 400, artistWeight: Int = 400, clockWeight: Int = 400, timeWeight: Int = 400,
+            hasCoverWindow: Boolean = false, panels: String = key, make: () -> Scene
+    ) = SceneFace(key, label, font = font, clockFont = clockFont, timeFont = timeFont, titleWeight = titleWeight,
+            artistWeight = artistWeight, clockWeight = clockWeight, timeWeight = timeWeight,
+            hasCoverWindow = hasCoverWindow, dressed = true, grounded = true, panels = panels, make = make)
 
     private val byKey = ALL.associateBy { it.key }
 

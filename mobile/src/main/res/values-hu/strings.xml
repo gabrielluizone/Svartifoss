@@ -599,16 +599,10 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string-array name="wear_screen_face_entries">
         <item>Klasszikus</item>
         <item>Kifejező</item>
-        <item>Vinyl</item>
         <item>Poszter</item>
         <item>Stúdió</item>
-        <item>Halo</item>
-        <item>Aurora</item>
-        <item>Eclipse AMOLED</item>
-        <item>Spektrum</item>
         <item>Material</item>
         <item>Magával ragadó</item>
-        <item>Mélység</item>
         <item>Körhinta</item>
         <item>Csevegés</item>
         <item>Osztott</item>
@@ -625,16 +619,10 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -670,7 +658,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
         <item>Klasszikus</item>
         <item>Expressive (körvonalas)</item>
         <item>Material (körvonalas)</item>
-        <item>AMOLED-vezérlők</item>
         <item>Chrono (nagy óra)</item>
         <item>Percgyűrű</item>
         <item>Bazaltkeret</item>
@@ -691,7 +678,6 @@ Ha ezt tapasztalja, bekapcsolhatja ezt az opciót, hogy ambient módban teljesen
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

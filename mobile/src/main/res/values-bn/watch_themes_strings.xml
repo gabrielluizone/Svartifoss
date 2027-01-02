@@ -61,16 +61,10 @@
 
     <string name="watch_theme_face_classic">ক্লাসিক</string>
     <string name="watch_theme_face_expressive">এক্সপ্রেসিভ</string>
-    <string name="watch_theme_face_vinyl">ভিনাইল</string>
     <string name="watch_theme_face_poster">পোস্টার</string>
     <string name="watch_theme_face_studio">স্টুডিও</string>
-    <string name="watch_theme_face_halo">হ্যালো</string>
-    <string name="watch_theme_face_aurora">অরোরা</string>
-    <string name="watch_theme_face_eclipse">Eclipse AMOLED</string>
-    <string name="watch_theme_face_spectrum">স্পেকট্রাম</string>
     <string name="watch_theme_face_material">Material</string>
     <string name="watch_theme_face_immersive">ইমার্সিভ</string>
-    <string name="watch_theme_face_depth">গভীরতা</string>
     <string name="watch_theme_face_carousel">ক্যারোসেল</string>
     <string name="watch_theme_face_chat">চ্যাট</string>
     <string name="watch_theme_face_split">বিভক্ত</string>

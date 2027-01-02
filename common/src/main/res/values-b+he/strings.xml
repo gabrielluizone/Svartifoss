@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">שרטוט</string>
     <string name="panel_skin_stitched">תפור</string>
     <string name="panel_skin_pager">זימונית</string>
+    <string name="scene_vinyl">ויניל</string>
+    <string name="scene_halo">הילה</string>
+    <string name="scene_aurora">זוהר קוטבי</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">ספקטרום</string>
+    <string name="scene_depth">עומק</string>
 </resources>

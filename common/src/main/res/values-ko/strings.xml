@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">청사진</string>
     <string name="panel_skin_stitched">스티치</string>
     <string name="panel_skin_pager">삐삐</string>
+    <string name="scene_vinyl">바이닐</string>
+    <string name="scene_halo">헤일로</string>
+    <string name="scene_aurora">오로라</string>
+    <string name="scene_eclipse">이클립스</string>
+    <string name="scene_spectrum">스펙트럼</string>
+    <string name="scene_depth">깊이</string>
 </resources>

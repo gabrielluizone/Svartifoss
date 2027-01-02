@@ -577,16 +577,10 @@
     <string-array name="wear_screen_face_entries">
         <item>Klasik</item>
         <item>Ekspresif</item>
-        <item>Vinil</item>
         <item>Poster</item>
         <item>Studio</item>
-        <item>Halo</item>
-        <item>Aurora</item>
-        <item>Eclipse AMOLED</item>
-        <item>Spektrum</item>
         <item>Material</item>
         <item>Imersif</item>
-        <item>Kedalaman</item>
         <item>Karusel</item>
         <item>Sembang</item>
         <item>Berpecah</item>
@@ -603,16 +597,10 @@
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -648,7 +636,6 @@
         <item>Klasik</item>
         <item>Ekspresif (garis luar)</item>
         <item>Material (garis luar)</item>
-        <item>Kawalan AMOLED</item>
         <item>Chrono (jam besar)</item>
         <item>Cincin minit</item>
         <item>Bingkai basalt</item>
@@ -669,7 +656,6 @@
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>

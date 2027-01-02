@@ -61,16 +61,10 @@
 
     <string name="watch_theme_face_classic">Классикалық</string>
     <string name="watch_theme_face_expressive">Экспрессивті</string>
-    <string name="watch_theme_face_vinyl">Винил</string>
     <string name="watch_theme_face_poster">Постер</string>
     <string name="watch_theme_face_studio">Студия</string>
-    <string name="watch_theme_face_halo">Гало</string>
-    <string name="watch_theme_face_aurora">Аврора</string>
-    <string name="watch_theme_face_eclipse">AMOLED тұтылуы</string>
-    <string name="watch_theme_face_spectrum">Спектр</string>
     <string name="watch_theme_face_material">Материал</string>
     <string name="watch_theme_face_immersive">Иммерсивті</string>
-    <string name="watch_theme_face_depth">Тереңдік</string>
     <string name="watch_theme_face_carousel">Карусель</string>
     <string name="watch_theme_face_chat">Чат</string>
     <string name="watch_theme_face_split">Бөлінген</string>

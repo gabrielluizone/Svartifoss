@@ -10,4 +10,10 @@
     <string name="panel_skin_blueprint">Креслення</string>
     <string name="panel_skin_stitched">Строчка</string>
     <string name="panel_skin_pager">Пейджер</string>
+    <string name="scene_vinyl">Вініл</string>
+    <string name="scene_halo">Ореол</string>
+    <string name="scene_aurora">Аврора</string>
+    <string name="scene_eclipse">Eclipse</string>
+    <string name="scene_spectrum">Спектр</string>
+    <string name="scene_depth">Глибина</string>
 </resources>

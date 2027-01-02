@@ -61,16 +61,10 @@
 
     <string name="watch_theme_face_classic">Klassinen</string>
     <string name="watch_theme_face_expressive">Ilmeikäs</string>
-    <string name="watch_theme_face_vinyl">Vinyyli</string>
     <string name="watch_theme_face_poster">Juliste</string>
     <string name="watch_theme_face_studio">Studio</string>
-    <string name="watch_theme_face_halo">Halo</string>
-    <string name="watch_theme_face_aurora">Revontulet</string>
-    <string name="watch_theme_face_eclipse">Eclipse AMOLED</string>
-    <string name="watch_theme_face_spectrum">Spektri</string>
     <string name="watch_theme_face_material">Material</string>
     <string name="watch_theme_face_immersive">Immersiivinen</string>
-    <string name="watch_theme_face_depth">Syvyys</string>
     <string name="watch_theme_face_carousel">Karuselli</string>
     <string name="watch_theme_face_chat">Keskustelu</string>
     <string name="watch_theme_face_split">Jaettu</string>

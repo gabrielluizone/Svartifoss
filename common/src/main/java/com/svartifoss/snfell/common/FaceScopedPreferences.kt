@@ -371,7 +371,7 @@ object FaceScopedPreferences {
      *  surfaces default to the matching album-accent styles so the quick panel / volume / seek /
      *  queue read as part of the same composition instead of a neutral grey. */
     private val ALBUM_ACCENT_FACES = setOf(
-            "expressive", "vinyl", "poster", "studio", "halo", "aurora", "eclipse", "spectrum", "material")
+            "expressive", "poster", "studio", "material")
 
     /** Per-face default overrides (base key -> value). Only the surface styles differ, and only on
      *  album-accent faces; every other key falls through to its global default. */

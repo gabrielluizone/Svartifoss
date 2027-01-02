@@ -599,16 +599,10 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string-array name="wear_screen_face_entries">
         <item>Classique</item>
         <item>Expressif</item>
-        <item>Vinyle</item>
         <item>Affiche</item>
         <item>Studio</item>
-        <item>Halo</item>
-        <item>Aurore</item>
-        <item>Éclipse AMOLED</item>
-        <item>Spectre</item>
         <item>Material</item>
         <item>Immersif</item>
-        <item>Profondeur</item>
         <item>Carrousel</item>
         <item>Discussion</item>
         <item>Partagé</item>
@@ -625,16 +619,10 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
     <string-array name="wear_screen_face_values">
         <item>classic</item>
         <item>expressive</item>
-        <item>vinyl</item>
         <item>poster</item>
         <item>studio</item>
-        <item>halo</item>
-        <item>aurora</item>
-        <item>eclipse</item>
-        <item>spectrum</item>
         <item>material</item>
         <item>immersive</item>
-        <item>depth</item>
         <item>carousel</item>
         <item>chat</item>
         <item>split</item>
@@ -670,7 +658,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
         <item>Classique</item>
         <item>Expressif (contour)</item>
         <item>Material (contour)</item>
-        <item>Commandes AMOLED</item>
         <item>Chrono (grande horloge)</item>
         <item>Anneau des minutes</item>
         <item>Cadre de basalte</item>
@@ -691,7 +678,6 @@ Si cela vous arrive, vous pouvez activer cette option pour désactiver complète
         <item>classic</item>
         <item>expressive</item>
         <item>material</item>
-        <item>eclipse</item>
         <item>chrono</item>
         <item>minute_ring</item>
         <item>hex_frame</item>
