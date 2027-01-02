@@ -1,10 +1,12 @@
 package com.svartifoss.snfell.screenshots
 
 import android.os.SystemClock
+import android.view.View
 import androidx.appcompat.content.res.AppCompatResources
 import androidx.preference.PreferenceManager
 import androidx.test.core.app.ActivityScenario
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.playback.ShuffleAction
 import com.svartifoss.snfell.common.IconInk
 import com.svartifoss.snfell.notifications.Announcement
@@ -26,6 +28,8 @@ import com.svartifoss.snfell.view.settings.SettingsSearchActivity
 import com.svartifoss.snfell.view.watchface.theme.CommunityGalleryView
 import com.svartifoss.snfell.view.watchface.theme.OnlineThemesActivity
 import com.svartifoss.snfell.view.watchface.theme.WatchThemesActivity
+import com.svartifoss.snfell.view.watchface.sample.SampleSong
+import com.svartifoss.snfell.view.watchface.sample.SampleSongChoice
 import com.svartifoss.snfell.whatsnew.WhatsNewActivity
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -57,6 +61,7 @@ class MobileDeviceScreenshotTest {
             shootActivity("main_opening$suffix", main, settleMs = 600)
             shootActivity("main$suffix", main, settleMs = 5_000)
 
+            shootCovers(suffix, covers = if (dark) 2 else SampleSong.entries.size)
             shootActivity("themes$suffix", intentFor(WatchThemesActivity::class.java), settleMs = 4_000)
             for (view in CommunityGalleryView.values()) {
                 PreferenceManager.getDefaultSharedPreferences(context).edit()
@@ -88,6 +93,30 @@ class MobileDeviceScreenshotTest {
         // No check on DeviceScreenshots.failures: a first-run redirect is a picture worth having,
         // not a broken build. The `__failed` pictures show what was on screen instead.
         DeviceScreenshots.failures.forEach { android.util.Log.w("Screenshots", it) }
+    }
+
+    /** The Watch tab on the first [covers] sample covers, turned with the button beside the watch,
+     *  and the enlarged preview with that button under it. */
+    private fun shootCovers(suffix: String, covers: Int) {
+        try {
+            SampleSongChoice.choose(context, SampleSong.FIRST)
+            ActivityScenario.launch<MainActivity>(intentFor(MainActivity::class.java)).use { scenario ->
+                SystemClock.sleep(4_000)
+                repeat(covers) { turn ->
+                    // The strip draws its pictures one after another.
+                    SystemClock.sleep(3_500)
+                    DeviceScreenshots.capture("cover_${turn + 1}$suffix")
+                    scenario.onActivity { it.findViewById<View>(R.id.watch_preview_cover).performClick() }
+                }
+                scenario.onActivity { it.findViewById<View>(R.id.watch_preview).performClick() }
+                SystemClock.sleep(2_000)
+                DeviceScreenshots.capture("cover_large$suffix")
+            }
+        } catch (e: Throwable) {
+            DeviceScreenshots.capture("cover${suffix}__failed")
+            DeviceScreenshots.failures += "cover$suffix: ${e.javaClass.simpleName}: ${e.message}"
+        }
+        SampleSongChoice.choose(context, SampleSong.FIRST)
     }
 
     /** Settings, Data & support, opened as a search result for its About rows, so the rows with
