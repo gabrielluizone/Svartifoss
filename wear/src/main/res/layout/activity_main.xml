@@ -279,7 +279,7 @@
              of their always-on variants paint their own black canvas, and below them the clock was
              painted over: the watch showed no time at all with its switch on. It is not clickable,
              so a touch passes through it. -->
-        <TextView
+        <com.svartifoss.snfell.watch.view.OutlineTextView
             android:id="@+id/ambient_clock"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"

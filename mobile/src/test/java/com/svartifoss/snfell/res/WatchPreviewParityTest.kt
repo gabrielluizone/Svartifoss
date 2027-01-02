@@ -825,6 +825,30 @@ class WatchPreviewParityTest {
         }
     }
 
+    /** Small letters drawn once over their shadow are as lost as without it, see `CoverInk.shadowPasses`. */
+    @Test
+    fun lettersWithTheSoftShadowAreDrawnAsOftenOnBothSides() {
+        for (file in wearFaceSources()) {
+            val source = file.readText()
+            assertTrue("${file.name} has letters with one pass of their shadow",
+                    source.split(".held(").size <= source.split(".shaded(").size)
+        }
+        val watch = "wear/src/main/java/com/svartifoss/snfell/watch/view"
+        val chrome = repoFile("$watch/face/FaceChrome.kt").readText()
+        for (line in listOf("HeldTitleText", "ShrinkToFitTitleText", "SmartTitleText", "TitleLineTextPass",
+                "ArtistLineTextPass", "TrackTimeText")) {
+            assertTrue(line, functionBody(chrome, line).contains(".shaded("))
+        }
+        assertTrue(functionBody(repoFile("$watch/compose/WatchScreenChrome.kt").readText(), "FaceClock").contains(".shaded("))
+        assertTrue(repoFile("$watch/OutlineTextView.kt").readText().contains("CoverInk.shadowPasses("))
+        assertTrue("Classic's clock has to be drawn by OutlineTextView",
+                repoFile("wear/src/main/res/layout/activity_main.xml").readText()
+                        .contains(Regex("""OutlineTextView\s+android:id="@\+id/ambient_clock"""")))
+        for (line in listOf("withTrackTextOutline", "drawTrackTimeText", "drawSmallClock")) {
+            assertTrue(line, functionBody(previewSource, line).contains("shaded"))
+        }
+    }
+
     // ----------------------------------------------------------------- source
 
     private val previewSource: String by lazy {

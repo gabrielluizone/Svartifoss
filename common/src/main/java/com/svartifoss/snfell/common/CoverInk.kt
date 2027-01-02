@@ -209,6 +209,13 @@ object CoverInk {
     const val SHADOW: Int = 0xF2000000.toInt()
     const val SHADOW_BLUR_DP = 2.5f
 
+    /**
+     * How often letters of [sizeDp] with that shadow are drawn, one time over the other. Once, the blur
+     * of a thin stroke leaves next to nothing under small ones, and they are as hard to read as they
+     * were without it. The larger they are, the better they stand on the first.
+     */
+    fun shadowPasses(sizeDp: Float): Int = if (sizeDp < 20f) 3 else if (sizeDp < 30f) 2 else 1
+
     /** What letters with that shadow lie on, as far as their colour is concerned, and the least they
      *  are made visible: what shines through them is the cover that they are held against. */
     private val SHADED = BackdropBand.uniform(.13f)
