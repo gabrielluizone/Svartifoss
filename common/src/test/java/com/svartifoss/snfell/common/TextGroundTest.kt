@@ -3,6 +3,7 @@ package com.svartifoss.snfell.common
 import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Contrast
 import com.svartifoss.snfell.common.color.Legibility
+import com.svartifoss.snfell.common.scene.SceneFaces
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
@@ -47,6 +48,31 @@ class TextGroundTest {
         assertEquals(Legibility.BLACK, ground.titleInk)
         assertEquals(0, ground.timeInk(.70f) and 0x00FFFFFF)
         assertTrue(ratio(ground.timeInk(.70f), .9f) >= Legibility.TEXT)
+    }
+
+    @Test
+    fun `the white clock of every layout turns black with the title`() {
+        val busy = BackdropBand(.5f, .05f, .95f)
+        for (face in listOf("classic", "expressive", "material", "poster", "split")) {
+            assertEquals(face, Legibility.BLACK, TextAreas.clockWhite(face) { white })
+            for (cover in listOf(black, busy, null)) {
+                assertEquals(face, Legibility.WHITE, TextAreas.clockWhite(face) { cover })
+            }
+        }
+        // Depth darkens the top of its cover itself, so there white holds out longer.
+        val light = BackdropBand.uniform(.34f)
+        assertEquals(Legibility.BLACK, TextAreas.clockWhite("expressive") { light })
+        assertEquals(Legibility.WHITE, TextAreas.clockWhite("depth") { light })
+        assertEquals(Legibility.BLACK, TextAreas.clockWhite("depth") { white })
+        // At the opacity the clock starts with.
+        assertTrue(ratio(withAlpha(Legibility.BLACK, .60f), .9f) >= Legibility.TEXT)
+    }
+
+    @Test
+    fun `a scene keeps the clock it writes itself`() {
+        for (scene in SceneFaces.KEYS) {
+            assertEquals(scene, Legibility.WHITE, TextAreas.clockWhite(scene) { error("not its ground") })
+        }
     }
 
     @Test
