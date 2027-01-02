@@ -141,12 +141,12 @@ jobs:
       matrix:
         include:
           # Google's Wear OS review uses a small round watch (192dp); see CLAUDE.md.
-          - name: lost
+          - name: again
             module: wear
             api: 33
             target: android-wear
             profile: wearos_large_round
-            tests: com.svartifoss.snfell.watch.screenshots.ReadingSurveyDeviceTest#lost
+            tests: com.svartifoss.snfell.watch.screenshots.ReadingSurveyDeviceTest#again
     steps:
       - name: Check out, with wearutils
         uses: actions/checkout@v4

@@ -51,6 +51,11 @@ class ReadingSurveyDeviceTest {
         survey("own", listOf("classic", "split", "poster", "matejdro"), listOf("white", "citrus"), bare = false)
     }
 
+    @Test fun again() {
+        survey("bare", listOf("classic"), listOf("sunset", "stairs", "citrus"), bare = true)
+        survey("bare", listOf("classic"), listOf("sunset", "stairs"), bare = true)
+    }
+
     @Test fun remade() {
         val six = listOf("vinyl", "halo", "aurora", "eclipse", "spectrum", "depth")
         overCover = true
