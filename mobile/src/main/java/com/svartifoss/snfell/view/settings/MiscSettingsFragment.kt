@@ -201,7 +201,10 @@ class MiscSettingsFragment : PreferenceFragmentCompatEx() {
     // won't visibly apply on a watch until one connects. This banner only sets that expectation,
     // it never disables anything (see the discussion in MainActivity about not gating navigation
     // on watch presence).
-    private val noWatchBannerObserver = Observer<WatchInfoWithIcons?> { updateNoWatchBanner() }
+    private val noWatchBannerObserver = Observer<WatchInfoWithIcons?> { info ->
+        updateNoWatchBanner()
+        findPreference<WatchListsPreviewPreference>("watch_lists_preview")?.watch = info?.watchInfo
+    }
 
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         addPreferencesFromResource(R.xml.settings)

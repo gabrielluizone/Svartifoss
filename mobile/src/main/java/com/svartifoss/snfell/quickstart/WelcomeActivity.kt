@@ -2,7 +2,6 @@ package com.svartifoss.snfell.quickstart
 
 import android.animation.ObjectAnimator
 import android.animation.PropertyValuesHolder
-import android.animation.ValueAnimator
 import android.app.Activity
 import android.content.Intent
 import android.graphics.Bitmap
@@ -17,7 +16,6 @@ import android.graphics.drawable.shapes.RectShape
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
-import android.provider.Settings
 import android.view.View
 import android.view.animation.LinearInterpolator
 import android.widget.ImageView
@@ -39,6 +37,7 @@ import com.google.android.material.button.MaterialButton
 import com.svartifoss.snfell.NotificationService
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.config.ConfigImport
+import com.svartifoss.snfell.view.animationsEnabled
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.SvtfsActivity
@@ -111,7 +110,7 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         body = findViewById(R.id.welcome_body)
         back = findViewById(R.id.welcome_photo_back)
         front = findViewById(R.id.welcome_photo_front)
-        animate = animationsEnabled()
+        animate = animationsEnabled(this)
         index = savedInstanceState?.getInt(STATE_INDEX, 0)?.coerceIn(0, max(photos.lastIndex, 0)) ?: 0
 
         layOutAroundBars()
@@ -372,13 +371,6 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
                     .applySvtfsDialogStyling(accent = accent)
         }
     }
-
-    private fun animationsEnabled(): Boolean =
-            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                ValueAnimator.areAnimatorsEnabled()
-            } else {
-                Settings.Global.getFloat(contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
-            }
 
     companion object {
         private const val STATE_INDEX = "welcome_photo"

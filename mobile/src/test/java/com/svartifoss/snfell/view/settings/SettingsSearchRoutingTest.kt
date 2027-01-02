@@ -40,7 +40,9 @@ class SettingsSearchRoutingTest {
                 "mini_button_editor_surface",
                 // The Watch tab's Home rows: views over other rows, holding no setting.
                 "home_themes_surface",
-                "home_pages_surface")
+                "home_pages_surface",
+                // The film over the switches of the watch's lists.
+                "watch_lists_preview")
     }
 
     @Test

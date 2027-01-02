@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The watch over the switches of its lists - see WatchListsPreviewPreference. The shadow under it
+     is not clipped. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:clipChildren="false"
+    android:clipToPadding="false"
+    android:paddingTop="4dp"
+    android:paddingBottom="16dp">
+
+    <com.svartifoss.snfell.view.watchface.WatchPreviewView
+        android:id="@+id/watch_lists_preview"
+        android:layout_width="184dp"
+        android:layout_height="184dp"
+        android:layout_gravity="center_horizontal"
+        android:importantForAccessibility="no" />
+
+</FrameLayout>

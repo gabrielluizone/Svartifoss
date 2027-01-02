@@ -296,6 +296,9 @@
         android:title="@string/category_watch_windows"
         android:layout="@layout/pref_category_header">
 
+        <com.svartifoss.snfell.view.settings.WatchListsPreviewPreference
+            android:key="watch_lists_preview" />
+
         <com.matejdro.wearutils.preferences.compat.SwitchPreferenceEx
             android:defaultValue="false"
             android:key="wear_windows_expressive"

@@ -1,14 +1,11 @@
 package com.svartifoss.snfell.view.mainactivity
 
-import android.animation.ValueAnimator
 import android.app.Activity
-import android.content.Context
 import android.graphics.drawable.Animatable2
 import android.graphics.drawable.AnimatedVectorDrawable
 import android.graphics.drawable.ColorDrawable
 import android.graphics.drawable.Drawable
 import android.os.Build
-import android.provider.Settings
 import android.view.Gravity
 import android.view.View
 import android.view.ViewGroup
@@ -23,19 +20,13 @@ import androidx.lifecycle.withResumed
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.Notice
 import com.svartifoss.snfell.view.SvtfsAccent
+import com.svartifoss.snfell.view.animationsEnabled
 import com.svartifoss.snfell.view.settings.PhoneTheme
 import kotlinx.coroutines.launch
 
 /** Trace while loading, then close and fill the same three contours once. */
 internal class OpeningAnimation {
     private var remove: (() -> Unit)? = null
-
-    private fun animationsEnabled(context: Context): Boolean =
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-            ValueAnimator.areAnimatorsEnabled()
-        } else {
-            Settings.Global.getFloat(context.contentResolver, Settings.Global.ANIMATOR_DURATION_SCALE, 1f) > 0f
-        }
 
     /** A legacy splash gives the caller its parent so the app can be added underneath it.
      *  Restored activities and the system splash keep the normal synchronous setContentView. */

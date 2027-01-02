@@ -46,6 +46,7 @@ import androidx.palette.graphics.Palette
 import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.music.WatchCoverPicture
+import com.svartifoss.snfell.view.animationsEnabled
 import com.svartifoss.snfell.view.settings.WatchFontCatalog
 import com.svartifoss.snfell.view.settings.UserFontStore
 import com.svartifoss.snfell.view.watchface.theme.WatchThemeProfile
@@ -65,6 +66,7 @@ import com.svartifoss.snfell.common.AodArtTreatment
 import com.svartifoss.snfell.common.AodStandaloneStyles
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.BitmapBlur
+import com.svartifoss.snfell.common.ExpressiveWindows
 import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.FaceGeometry
 import com.svartifoss.snfell.common.FaceScopedPreferences
@@ -127,6 +129,9 @@ import com.svartifoss.snfell.common.QueueShape
 import com.svartifoss.snfell.common.CoverCorners
 import com.svartifoss.snfell.common.QueueRouteColors
 import com.svartifoss.snfell.common.QueueRowSkins
+import com.svartifoss.snfell.common.QueueStyles
+import com.svartifoss.snfell.common.ScrollBarShape
+import com.svartifoss.snfell.common.WindowFx
 import com.svartifoss.snfell.common.QuickPanelInk
 import com.svartifoss.snfell.common.QueueRowSkin
 import com.svartifoss.snfell.common.QueueRowOutline
@@ -320,6 +325,9 @@ class WatchPreviewView @JvmOverloads constructor(
          * QueueRowLayout and every corner is scaled alike, so shapes keep their proportions.
          */
         const val QUEUE_PREVIEW_ROW_SCALE = .72f
+
+        /** Between the rows of a list and the side of the watch. */
+        const val LIST_SIDE_DP = 10f
 
         /** The share of the view left empty round the watch. */
         const val PREVIEW_MARGIN = .035f
@@ -862,6 +870,11 @@ class WatchPreviewView @JvmOverloads constructor(
     private val coverFrame = CoverFrame()
     private var queueDimPlayed = false
     private var listRowSize = "normal"
+    /** How the windows of the watch behave, which no theme carries - see [ExpressiveWindows]. */
+    private var windowPieces = ExpressiveWindows.OFF
+    private var listsDemo = false
+    private val listsDemoStart = SystemClock.uptimeMillis()
+    private val scrollBarShape = ScrollBarShape()
 
     private var quickPanelSource = "manual"
     private var quickPanelShortcutCover = false
@@ -1566,6 +1579,12 @@ class WatchPreviewView @JvmOverloads constructor(
         readPreferenceSnapshot()
     }
 
+    /** The end of a queue that scrolls, to show what the parts of [ExpressiveWindows] do. */
+    fun showListsDemo() {
+        listsDemo = true
+        showPreviewSurface(PreviewSurface.QUEUE)
+    }
+
     /** Enables the non-personal, fixed clock and animation phase used in a moderation thumbnail. */
     fun setModerationPreviewMode(enabled: Boolean) {
         moderationPreviewMode = enabled
@@ -2060,6 +2079,7 @@ class WatchPreviewView @JvmOverloads constructor(
         quickPanelCoverCorners = QueueAppearance.resolve(quickPanelStyle, null, queueCoverShape).coverCorners
         queueDimPlayed = readGlobalBoolean("wear_queue_dim_played", false)
         listRowSize = readString("wear_list_row_size", "normal")
+        windowPieces = ExpressiveWindows.read { readGlobalBoolean(it.key, it.defaultValue) }
 
         buttonsCurveStyle = readString("screen_buttons_curve_style", MiniButtonPlacement.ARC.value)
         buttonsBgStyle = readString("screen_buttons_bg_style", "glass")
@@ -10697,8 +10717,16 @@ class WatchPreviewView @JvmOverloads constructor(
         drawPanelGround(canvas, geometry, PreviewSurface.QUEUE)
         val ground = panelReading(PreviewSurface.QUEUE)
         val ink = Legibility.inkOver(ground)
-        drawSmallClock(canvas, geometry.cx, geometry.bounds.top + dp(20f), dp, sizeSp = 16f,
-                ground = ground)
+        if (listsDemo) {
+            drawListsDemo(canvas, geometry, dp, ground)
+            return
+        }
+        if (windowPieces.clock && !moderationPreviewMode) {
+            drawPillClock(canvas, geometry, dp, ink, alpha = 1f)
+        } else {
+            drawSmallClock(canvas, geometry.cx, geometry.bounds.top + dp(20f), dp, sizeSp = 16f,
+                    ground = ground)
+        }
 
         textPaint.style = Paint.Style.FILL
         textPaint.textAlign = Paint.Align.CENTER
@@ -10765,6 +10793,124 @@ class WatchPreviewView @JvmOverloads constructor(
         textPaint.textAlign = Paint.Align.CENTER
     }
 
+    private fun drawPillClock(
+            canvas: Canvas, geometry: PreviewGeometry, dp: (Float) -> Float, ink: Int, alpha: Float
+    ) {
+        textPaint.style = Paint.Style.FILL
+        textPaint.typeface = watchUiTypeface(bold = false)
+        ListsPainter.clock(canvas, geometry.cx, geometry.cy, geometry.radius, dp(1f),
+                previewClockText(), ink, alpha, textPaint, strokePaint)
+        textPaint.textAlign = Paint.Align.CENTER
+    }
+
+    /** See [ListsDemo]. The rows are the queue's own, at the size they have on the watch. */
+    private fun drawListsDemo(
+            canvas: Canvas,
+            geometry: PreviewGeometry,
+            dp: (Float) -> Float,
+            ground: BackdropBand
+    ) {
+        val moment = if (animationsEnabled(context)) {
+            ListsDemo.at(SystemClock.uptimeMillis() - listsDemoStart)
+        } else {
+            ListsDemo.STILL
+        }
+        if (moment.restMs == 0L) transientAnimationActive = true
+        else marqueeDelayMs = min(marqueeDelayMs, moment.restMs)
+
+        val unit = dp(1f)
+        val ink = Legibility.inkOver(ground)
+        val accent = queueAccent()
+        val secondary = queueSecondaryAccent()
+        val tertiary = queueTertiaryAccent()
+        val (appearance, layout) = queueRowPlan()
+        val screen = geometry.bounds.height() / unit
+        val places = ListsDemo.place(
+                layout.heightDp, appearance.spacingDp, screen, windowPieces, moment.scroll)
+        val left = geometry.bounds.left + dp(LIST_SIDE_DP)
+        val right = geometry.bounds.right - dp(LIST_SIDE_DP)
+        fun rect(top: Float) = (geometry.bounds.top + top * unit).let {
+            RectF(left, it, right, it + layout.heightDp * unit)
+        }
+
+        /** Draws a row of the list, smaller and dimmer towards the ends of the screen. */
+        fun curved(top: Float, alpha: Float = 1f, draw: (RectF) -> Unit) {
+            if (top > screen || top + layout.heightDp < 0f) return
+            val at = ListsDemo.curve(top, layout.heightDp, screen)
+            val row = rect(top)
+            val scale = 1f - .3f * at
+            val seen = alpha * (1f - .5f * at)
+            val layer = if (seen < 1f) canvas.saveLayerAlpha(
+                    RectF(row).apply { inset(-dp(6f), -dp(6f)) }, (seen * 255).toInt())
+            else canvas.save()
+            canvas.scale(scale, scale, geometry.cx,
+                    if (row.centerY() < geometry.cy) row.bottom else row.top)
+            draw(row)
+            canvas.restoreToCount(layer)
+        }
+
+        val route = if (appearance.style.route) QueueRowSkins.routeColors(accent, ground) else null
+        places.rows.forEachIndexed { index, top ->
+            val offset = index - ListsDemo.PLAYING
+            curved(top, QueueShape.rowAlpha(offset, queueDimPlayed)) { row ->
+                drawQueueRow(canvas, row, appearance, layout,
+                        QueueRowSkins.resolve(
+                                queueStyle, offset == 0, accent, secondary, tertiary, ground),
+                        unit, offset == 0, QueueShape.node(offset),
+                        if (index % 2 == 0) context.getString(R.string.preview_sample_title)
+                        else displayTitle(),
+                        displayArtist(), route, dp)
+            }
+        }
+        places.arrow?.let { top ->
+            val y = geometry.bounds.top + (top + ExpressiveWindows.BACK_TO_TOP_TARGET_DP / 2f) * unit
+            ListsPainter.arrowOutline(canvas, geometry.cx, y, unit, ink, 1f, strokePaint)
+            drawIcon(canvas, R.drawable.ic_arrow_upward, geometry.cx, y,
+                    dp(ExpressiveWindows.BACK_TO_TOP_ICON_DP), WindowColors.onGround(accent, ground))
+        }
+        val more = context.getString(R.string.preview_load_more)
+        textPaint.style = Paint.Style.FILL
+        places.loadMore?.let { top ->
+            val skin = QueueRowSkins.resolve(
+                    if (appearance.style.fillsWithCover) QueueStyles.DEFAULT_TOKEN else queueStyle,
+                    false, accent, accent, accent, ground)
+            curved(top) { row ->
+                drawQueueRowSurface(canvas, row, appearance.outline, skin, unit)
+                drawQueueRowBorder(canvas, row, appearance.outline, skin, unit)
+                drawCentred(canvas, more, row, 14f * unit, skin.onColor)
+            }
+        }
+        if (places.button > 0f) {
+            val fill = WindowColors.control(accent, accentForSurface(accent), ground)
+            val box = ListsPainter.button(canvas, geometry.cx, geometry.bounds.bottom,
+                    geometry.radius, unit, places.button, fill, fillPaint)
+            val written = ((places.button / ListsPainter.BUTTON_DP - .5f) * 2f).coerceIn(0f, 1f)
+            drawCentred(canvas, more, box, 15f * unit, ColorUtils.setAlphaComponent(
+                    WindowColors.onControl(fill), (written * 255f).roundToInt()))
+        }
+
+        val place = .78f + .22f * moment.scroll
+        val mirrored = layoutDirection == View.LAYOUT_DIRECTION_RTL
+        if (windowPieces.scrollBar) {
+            scrollBarShape.lay(place, ScrollBarShape.MIN_SIZE, min(deviceWidthDp, deviceHeightDp))
+            WindowFx.scrollBar(canvas, scrollBarShape, geometry.cx, geometry.cy, unit, ink,
+                    moment.bar, mirrored, strokePaint)
+        } else {
+            ListsPainter.plainBar(canvas, geometry.cx, geometry.cy, geometry.radius, unit, place,
+                    ink, moment.bar, mirrored, strokePaint)
+        }
+        if (windowPieces.clock) drawPillClock(canvas, geometry, dp, ink, moment.clock)
+    }
+
+    private fun drawCentred(canvas: Canvas, text: String, box: RectF, size: Float, color: Int) {
+        textPaint.textAlign = Paint.Align.CENTER
+        textPaint.typeface = watchUiTypeface(bold = true)
+        textPaint.textSize = size
+        textPaint.color = color
+        canvas.drawText(ellipsize(text, box.width() * .86f), box.centerX(),
+                baselineUnder(box.centerY() - naturalLineHeight() / 2f), textPaint)
+    }
+
     /**
      * One queue row as [QueueRow] draws it on the watch: the outline, its fill, the cover fill of
      * the Cover styles, the stroke, the marks, the cover or the Route's station, the title and,
@@ -10786,34 +10932,12 @@ class WatchPreviewView @JvmOverloads constructor(
             dp: (Float) -> Float
     ) {
         val outline = appearance.outline
-        val path = queueOutlinePath(outline, rect, unit)
-        // A layout's queue is its skin's drawing, as on the watch.
         val panel = skin.panel
-        val pen = panel?.let { SkinPen(unit).on(canvas) }
-        if (panel != null && pen != null) {
-            panel.row(pen, RectF(rect))
-        } else {
-            fillPaint.style = Paint.Style.FILL
-            fillPaint.shader = queueFillShader(skin.fill, rect)
-            fillPaint.color = (skin.fill as? QueueRowFill.Solid)?.color ?: Color.WHITE
-            if (fillPaint.shader != null || Color.alpha(fillPaint.color) > 0) {
-                canvas.drawPath(path, fillPaint)
-            }
-            fillPaint.shader = null
+        val pen = drawQueueRowSurface(canvas, rect, outline, skin, unit)
+        if (appearance.style.fillsWithCover) {
+            drawQueueCover(canvas, queueOutlinePath(outline, rect, unit), rect)
         }
-        if (appearance.style.fillsWithCover) drawQueueCover(canvas, path, rect)
-        skin.border?.let { border ->
-            strokePaint.style = Paint.Style.STROKE
-            strokePaint.shader = null
-            strokePaint.pathEffect = null
-            strokePaint.strokeCap = Paint.Cap.ROUND
-            strokePaint.strokeWidth = border.widthDp * unit
-            strokePaint.color = border.color
-            val half = strokePaint.strokeWidth / 2f
-            canvas.drawPath(
-                    queueOutlinePath(outline, RectF(rect).apply { inset(half, half) }, unit),
-                    strokePaint)
-        }
+        drawQueueRowBorder(canvas, rect, outline, skin, unit)
         if (route != null && active) {
             // The playing row's capsule is opaque, so it carries its own stretch of the line.
             val x = rect.left + layout.stationCenterDp * unit
@@ -10871,6 +10995,39 @@ class WatchPreviewView @JvmOverloads constructor(
                         WindowColors.groundUnder(skin.fill, panelReading(PreviewSurface.QUEUE))) * 255f)
                         .roundToInt())
         canvas.drawText(ellipsize(subtitle, room), left, baselineUnder(textTop + titleLine), textPaint)
+    }
+
+    /** The row's fill. A layout's queue is its skin's drawing, as on the watch, and the pen that
+     *  drew it comes back for the cover. */
+    private fun drawQueueRowSurface(
+            canvas: Canvas, rect: RectF, outline: QueueRowOutline, skin: QueueRowSkin, unit: Float
+    ): SkinPen? {
+        skin.panel?.let { panel ->
+            return SkinPen(unit).on(canvas).also { panel.row(it, RectF(rect)) }
+        }
+        fillPaint.style = Paint.Style.FILL
+        fillPaint.shader = queueFillShader(skin.fill, rect)
+        fillPaint.color = (skin.fill as? QueueRowFill.Solid)?.color ?: Color.WHITE
+        if (fillPaint.shader != null || Color.alpha(fillPaint.color) > 0) {
+            canvas.drawPath(queueOutlinePath(outline, rect, unit), fillPaint)
+        }
+        fillPaint.shader = null
+        return null
+    }
+
+    private fun drawQueueRowBorder(
+            canvas: Canvas, rect: RectF, outline: QueueRowOutline, skin: QueueRowSkin, unit: Float
+    ) {
+        val border = skin.border ?: return
+        strokePaint.style = Paint.Style.STROKE
+        strokePaint.shader = null
+        strokePaint.pathEffect = null
+        strokePaint.strokeCap = Paint.Cap.ROUND
+        strokePaint.strokeWidth = border.widthDp * unit
+        strokePaint.color = border.color
+        val half = strokePaint.strokeWidth / 2f
+        canvas.drawPath(
+                queueOutlinePath(outline, RectF(rect).apply { inset(half, half) }, unit), strokePaint)
     }
 
     private fun queueOutlinePath(outline: QueueRowOutline, rect: RectF, unit: Float): Path =

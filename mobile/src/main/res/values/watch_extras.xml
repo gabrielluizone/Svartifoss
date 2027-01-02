@@ -75,6 +75,8 @@
     </string-array>
 
     <string name="category_watch_windows">Lists on the watch</string>
+    <!-- The last row of the queue in the preview of the watch, as the watch writes it. -->
+    <string name="preview_load_more">Load more</string>
     <string name="setting_wear_windows_expressive">Material 3 Expressive lists</string>
     <string name="setting_wear_windows_expressive_description">The newest look of Wear OS for the queue, the menu and the other lists. Turn the parts on and off below.</string>
     <string name="setting_wear_windows_scroll_bar">Scroll bar in three pieces</string>
