@@ -87,6 +87,7 @@ import androidx.core.graphics.ColorUtils
 import androidx.core.splashscreen.SplashScreen.Companion.installSplashScreen
 import androidx.core.view.ViewCompat
 import androidx.core.view.doOnLayout
+import androidx.core.view.doOnPreDraw
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.Observer
 import androidx.lifecycle.coroutineScope
@@ -499,6 +500,9 @@ class MainActivity : WearCompanionWatchActivity(),
 
         /** The glass is this wide where the message rests, with its corners inside it. */
         private const val MESSAGE_WIDTH_FRACTION = .68f
+        /** What is left between the song's text and the message, and how high the text may go. */
+        private const val MESSAGE_GAP_DP = 4f
+        private const val MESSAGE_LIFT_CEILING = .06f
 
         private const val SECOND_BUZZ_MS = 140L
         private const val CANNOT_BUZZ_MS = 220L
@@ -1943,11 +1947,11 @@ class MainActivity : WearCompanionWatchActivity(),
             if ((it.data as MusicState).playing) {
                 // Restores the dynamic (palette-extracted) color after a stopped/error message
                 // may have forced it to plain white below.
+                artistLineIsStatus = false
                 binding.textArtist.setTextColor(resolvedArtistTextColor())
                 setClassicArtist(it.data?.displayArtist())
             } else {
                 setStatusMessageOnArtistLine(getString(R.string.playback_stopped))
-                artistLineIsStatus = false
             }
             // After the artist colour is set: a template source icon is tinted to whatever colour
             // the artist line now shows, so it follows the per-track palette instead of a stale
@@ -6117,10 +6121,6 @@ class MainActivity : WearCompanionWatchActivity(),
                 playerBackgroundLayers(), resources.displayMetrics.density)
         updateGlass()
         if (!overlayActive) binding.seekBar.ground = playerRingGround()
-    }
-
-    /**
-     * What the player's own ring lies on where all of that is light: a pale cover that nothing
         applyClassicInk()
     }
 
@@ -6148,6 +6148,10 @@ class MainActivity : WearCompanionWatchActivity(),
             binding.textArtist.setTextColor(classicInk)
             applyClassicSourceIcon()
         }
+    }
+
+    /**
+     * What the player's own ring lies on where all of that is light: a pale cover that nothing
      * darkens, on which a ring in the cover's colours is pale too. Null anywhere else, and the ring
      * is drawn as its style has it.
      */
@@ -6883,7 +6887,43 @@ class MainActivity : WearCompanionWatchActivity(),
         if (message.visibility != View.VISIBLE) message.alpha = 0f
         message.visibility = View.VISIBLE
         message.animate().alpha(1f).setDuration(MESSAGE_FADE_MS).withEndAction(null).start()
+        // Its height is the text's, so how far the song has to move is known after the layout.
+        message.doOnPreDraw { liftSongAbove(message) }
         handler.postDelayed(hideMessage, durationMs)
+    }
+
+    /**
+     * Moves the text of Classic and Matejdro up by as much as [message] would lie on it, and no
+     * further than the clock. A long title reaches down to where the message rests, and its last
+     * line was under it for as long as it was read.
+     */
+    private fun liftSongAbove(message: View) {
+        if (message.visibility != View.VISIBLE || binding.classicTextBlock.visibility != View.VISIBLE) return
+        val lines = listOf(binding.classicArtistRow, binding.textTitle, binding.textPlaybackTime)
+                .filter { it.visibility == View.VISIBLE && it.height > 0 }
+        if (lines.isEmpty()) return
+        val moved = binding.classicTextBlock.translationY
+        val spot = Rect()
+        fun topOf(view: View): Float {
+            spot.set(0, 0, view.width, view.height)
+            binding.root.offsetDescendantRectToMyCoords(view, spot)
+            return spot.top.toFloat()
+        }
+        val anchor = binding.classicMetadataBlock.translationY
+        val covered = lines.maxOf { topOf(it) + it.height } + anchor -
+                topOf(message) + MESSAGE_GAP_DP * resources.displayMetrics.density
+        val ceiling = if (binding.ambientClock.visibility == View.VISIBLE) {
+            topOf(binding.ambientClock) + binding.ambientClock.height
+        } else {
+            binding.root.height * MESSAGE_LIFT_CEILING
+        }
+        val room = (lines.minOf(::topOf) + anchor - ceiling).coerceAtLeast(0f)
+        val lift = -covered.coerceIn(0f, room)
+        if (lift != moved) moveSong(lift)
+    }
+
+    private fun moveSong(to: Float) {
+        binding.classicTextBlock.animate().translationY(to).setDuration(MESSAGE_FADE_MS).start()
     }
 
     /** What is said over the player - a tip, a notification - in the theme's own dark tone. Both
@@ -6904,8 +6944,11 @@ class MainActivity : WearCompanionWatchActivity(),
         val message = binding.playerMessage
         message.animate().cancel()
         if (atOnce) {
+            binding.classicTextBlock.animate().cancel()
+            binding.classicTextBlock.translationY = 0f
             message.visibility = View.GONE
         } else if (message.visibility == View.VISIBLE) {
+            moveSong(0f)
             message.animate().alpha(0f).setDuration(MESSAGE_FADE_MS)
                     .withEndAction { message.visibility = View.GONE }.start()
         }
@@ -7509,6 +7552,8 @@ class MainActivity : WearCompanionWatchActivity(),
      * block, so it receives the intensity directly. */
     private fun applyAmbientViewColors() {
         binding.textTitle.setTextColor(resolvedAodTint())
+        // The awake ink can be dark, and there is only black behind it here.
+        binding.textPlaybackTime.setTextColor(Color.WHITE)
         binding.textArtist.setTextColor(aodTintWithAlpha(.55f))
         binding.ambientClock.setTextColor(aodTintWithAlpha(.60f))
     }

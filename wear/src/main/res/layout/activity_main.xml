@@ -752,7 +752,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|center_horizontal"
-        android:layout_marginBottom="20dp"
+        android:layout_marginBottom="16dp"
         android:accessibilityLiveRegion="polite"
         android:background="@drawable/player_message_background"
         android:fontFamily="@font/google_sans"

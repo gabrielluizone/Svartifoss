@@ -191,7 +191,7 @@
     <string name="restart_again">Press again to start over</string>
     <string name="tip_quick_actions">Double tap the center for quick actions</string>
     <string name="tip_hold_edge">Hold an edge to move through the song</string>
-    <string name="tip_help">All the gestures are in the actions menu, under How to use</string>
+    <string name="tip_help">More gestures: Menu › How to use</string>
     <string name="hint_dismiss">Done</string>
 
     <!-- Accessibility names for the standard actions (the button config protobuf only carries
