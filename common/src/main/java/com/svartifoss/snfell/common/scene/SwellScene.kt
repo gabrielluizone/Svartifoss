@@ -39,8 +39,8 @@ internal object SwellScene : Scene() {
     /** The room the shadow of the words needs around them. */
     private const val SHADOW = 8f
 
-    /** How much is left of a colour chosen for the water, seen through the cover and its depth. */
-    private const val WATER = .65f
+    /** The cover is read so many points wide to tell how light the water is. */
+    private const val SAMPLES = 8
 
     private val TITLE = Lettering(SceneFont("urbanist", 800), 35f)
     private val ARTIST = Lettering(SceneFont("urbanist", 600), 15f)
@@ -67,7 +67,7 @@ internal object SwellScene : Scene() {
                 song.type.artist.ink(song.artistInk ?: faded(song.open(song.colors.m[80]), .72f)), wet = false)
         private val wet = words?.let {
             // Where a colour is chosen for the water, what is written in it has to read on that.
-            val water = song.heardInk?.let { mix(BLACK, it, WATER) }
+            val water = song.heardInk?.let { ink -> mix(BLACK, ink, leftOf(song.cover?.colors(SAMPLES))) }
             val title = if (water == null) song.titleInk ?: WHITE else song.titleOn(water) ?: Legibility.on(WHITE, water)
             val artist = if (water == null) song.artistInk ?: faded(WHITE, .86f)
                     else song.artistOn(water) ?: Legibility.on(WHITE, water)
@@ -158,6 +158,16 @@ internal object SwellScene : Scene() {
             }
             artist?.let { pen.line(it, CENTER, last, this.under, under, 150f, SceneMath.LEAST_TEXT) }
         }
+    }
+
+    /**
+     * How much is left of a colour chosen for the water where the words are: the lights and darks
+     * of [cover] as [ScenePen.through] draws them, under the depth of the water.
+     */
+    internal fun leftOf(cover: IntArray?): Float {
+        val middle = cover?.let { it.slice(it.size * 3 / 8 until it.size * 6 / 8) } ?: return .5f
+        val light = middle.map { (it shr 16 and 0xFF) * .31f + (it shr 8 and 0xFF) * .62f + (it and 0xFF) * .12f }
+        return ((light.average().toFloat() + 82f) / 255f * .74f).coerceIn(0f, 1f)
     }
 
     internal fun levelAt(heard: Float): Float = lerp(EMPTY, FULL, heard)
