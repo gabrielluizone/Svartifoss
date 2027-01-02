@@ -211,11 +211,9 @@ object CoverInk {
     /**
      * How often letters of [sizeDp] with that shadow are drawn, one time over the other. Once, the blur
      * of a thin stroke leaves next to nothing under small ones, and they are as hard to read as they
-     * were without it. Large ones stand on the first.
+     * were without it. The larger they are, the better they stand on the first.
      */
-    fun shadowPasses(sizeDp: Float): Int = if (sizeDp < LARGE_LETTERS_DP) 3 else 1
-
-    private const val LARGE_LETTERS_DP = 30f
+    fun shadowPasses(sizeDp: Float): Int = if (sizeDp < 20f) 3 else if (sizeDp < 30f) 2 else 1
 
     /** What letters with that shadow lie on, as far as their colour is concerned, and the least they
      *  are made visible: what shines through them is the cover that they are held against. */

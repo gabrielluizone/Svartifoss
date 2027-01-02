@@ -116,9 +116,8 @@ class CoverInkTest {
         val clock = CoverInk.letters(Legibility.WHITE, middle, small)
         assertEquals(.6f, (clock.at(.6f) ushr 24) / 255f, .01f)
         assertEquals(.2f, (clock.at(.2f) ushr 24) / 255f, .01f)
-        // Small letters are drawn three times over their shadow, and large ones stand on the first.
-        assertEquals(3, CoverInk.shadowPasses(15f))
-        assertEquals(1, CoverInk.shadowPasses(39f))
+        // The smaller the letters, the more often they are drawn over their shadow.
+        assertEquals(listOf(3, 2, 1), listOf(15f, 22f, 39f).map(CoverInk::shadowPasses))
         assertEquals(.6f, (CoverInk.Letters(Legibility.WHITE).at(.6f) ushr 24) / 255f, .01f)
     }
 

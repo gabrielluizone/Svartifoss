@@ -99,16 +99,20 @@ class GroundPicture(val width: Int, val height: Int, private val pixels: IntArra
                         pixels[it] or OPAQUE)
             })
 
-    /** The part that text in [area] lies on. Two lines of it take more rows than one, or the steps of
-     *  a stair that they run over would fall between them. */
-    fun band(area: TextArea): BackdropBand = band(area.left, area.right, area.top, area.bottom,
-            max(BackdropBand.ROWS, ceil((area.bottom - area.top) * height).toInt() + 1))
+    /** The part that text in [area] lies on. What is taller than a line is read in every row, or the
+     *  steps of a stair that two lines run over would fall between a few of them. */
+    fun band(area: TextArea): BackdropBand {
+        val tall = area.bottom - area.top
+        return band(area.left, area.right, area.top, area.bottom,
+                if (tall <= ONE_LINE) BackdropBand.ROWS else max(BackdropBand.ROWS, ceil(tall * height).toInt() + 1))
+    }
 
     companion object {
         /** The side of the small drawing a ground is read off. */
         const val SIDE_PX = 48
 
         private const val EDGE = .14f
+        private const val ONE_LINE = .13f
         private const val TRACK_SAMPLES = 25
         private const val OPAQUE = 0xFF000000.toInt()
     }

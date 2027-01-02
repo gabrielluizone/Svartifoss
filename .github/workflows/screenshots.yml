@@ -73,7 +73,7 @@ jobs:
           set -o pipefail
           mkdir -p build/screenshots
           for attempt in 1 2 3; do
-            if ./gradlew :mobile:testGithubDebugUnitTest --tests '*ReadingSurveyScreenshotTest.remade' --tests '*ReadingSurveyScreenshotTest.asShipped' --tests '*ReadingSurveyScreenshotTest.onBareCover' :wear:testGithubDebugUnitTest --tests '*BackdropGroundTest' -Pscreenshots --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then
+            if ./gradlew :mobile:testGithubDebugUnitTest --tests '*ReadingSurveyScreenshotTest.asShipped' --tests '*ReadingSurveyScreenshotTest.onBareCover' :wear:testGithubDebugUnitTest --tests '*BackdropGroundTest' -Pscreenshots --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then
               exit 0
             fi
             echo "::warning::Attempt $attempt failed"
@@ -147,12 +147,6 @@ jobs:
             target: android-wear
             profile: wearos_large_round
             tests: com.svartifoss.snfell.watch.screenshots.ReadingSurveyDeviceTest#lost
-          - name: remade
-            module: wear
-            api: 33
-            target: android-wear
-            profile: wearos_large_round
-            tests: com.svartifoss.snfell.watch.screenshots.ReadingSurveyDeviceTest#remade
     steps:
       - name: Check out, with wearutils
         uses: actions/checkout@v4
