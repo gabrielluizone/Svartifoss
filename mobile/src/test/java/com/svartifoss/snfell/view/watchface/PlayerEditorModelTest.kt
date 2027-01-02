@@ -285,15 +285,16 @@ class PlayerEditorModelTest {
         // Persistent icon-based transport: Classic and the curated faces sharing its glyph
         // vocabulary, plus Expressive's always-shown cookie glyph and the one in Chat's message.
         listOf(
-                "classic", "expressive", "poster", "studio", "material", "chat", "cookie"
+                "classic", "expressive", "poster", "studio", "material", "chat", "cookie",
+                // No transport, but they come with the mini buttons, whose icons follow it too.
+                "note", "metadata"
         ).forEach {
             assertTrue(it, PlayerEditorModel.appliesToFace(PlayerControl.SCREEN_THEME, it))
         }
         // No icon-based transport at all: the picker would change nothing. The icon that answers a
         // tap is the host's and has a switch of its own.
         listOf(
-                "immersive", "carousel", "split", "note", "verse", "metadata",
-                "artist", "frame", "ribbon"
+                "immersive", "carousel", "split", "verse", "artist", "frame", "ribbon"
         ).forEach {
             assertFalse(it, PlayerEditorModel.appliesToFace(PlayerControl.SCREEN_THEME, it))
         }
