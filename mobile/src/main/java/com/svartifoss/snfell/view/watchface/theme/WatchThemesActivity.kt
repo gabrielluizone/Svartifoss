@@ -109,6 +109,9 @@ class WatchThemesActivity : SvtfsActivity() {
     /** The user's own mini buttons, which are on every theme that shows any. */
     private var buttonIcons: PreviewButtonIcons? = null
 
+    /** The live preview at the top of the list. */
+    private var activePreview: WatchPreviewView? = null
+
     /** The large preview, while it is open. */
     private var compare: ThemeCompareDialog? = null
     /** What it showed before a rotation, until the list is back and it can open again. */
@@ -375,8 +378,9 @@ class WatchThemesActivity : SvtfsActivity() {
     /** Opens [key]'s theme large, with the others a swipe away. Applies nothing. */
     private fun openCompare(key: String, surface: PreviewSurface = PreviewSurface.PLAYER) {
         if (compare != null || adapter.themeOf(key) == null) return
-        // The pages draw live, so the list behind them waits with its pictures.
+        // The pages draw live, so the list behind them waits with its pictures and stands still.
         pictures?.pause(true)
+        activePreview?.animated = false
         compare = ThemeCompareDialog(
                 this, adapter.compared(), key, surface, buttonIcons,
                 object : ThemeCompareDialog.Host {
@@ -397,6 +401,7 @@ class WatchThemesActivity : SvtfsActivity() {
                     override fun onClosed(key: String) {
                         compare = null
                         if (isDestroyed) return
+                        activePreview?.animated = true
                         pictures?.pause(false)
                         showInList(key)
                     }
@@ -1133,6 +1138,7 @@ class WatchThemesActivity : SvtfsActivity() {
                         }
                     }
                 }
+                activePreview = preview
                 card.setOnClickListener { openCompare(appliedKey()) }
                 covers.setOnClickListener { changeCover() }
             }
@@ -1157,6 +1163,7 @@ class WatchThemesActivity : SvtfsActivity() {
                         AccessibilityNodeInfoCompat.AccessibilityActionCompat.ACTION_CLICK,
                         getString(R.string.watch_preview_expand), null)
                 buttonIcons?.let(preview::setButtonIcons)
+                preview.animated = compare == null
                 preview.refresh()
                 covers.showSample()
             }

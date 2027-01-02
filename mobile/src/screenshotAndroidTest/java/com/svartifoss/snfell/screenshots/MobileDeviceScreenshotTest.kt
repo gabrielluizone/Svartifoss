@@ -165,7 +165,7 @@ class MobileDeviceScreenshotTest {
                 val y = screen.height() * 2 / 5
                 val right = screen.width() * 4 / 5
                 val left = screen.width() / 5
-                shell("input swipe $right $y $left $y 250")
+                shell("input swipe $right $y $left $y 900")
                 SystemClock.sleep(2_000)
                 DeviceScreenshots.capture("theme_open_next$suffix")
                 scenario.onActivity { compareWindow(it)?.findViewById<View>(R.id.compare_cover)?.performClick() }

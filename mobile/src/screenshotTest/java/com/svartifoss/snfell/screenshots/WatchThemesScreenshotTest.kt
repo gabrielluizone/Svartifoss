@@ -7,6 +7,8 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.Bitmap
 import android.graphics.Canvas
+import android.os.SystemClock
+import android.view.MotionEvent
 import android.view.View
 import android.widget.TextView
 import androidx.preference.PreferenceManager
@@ -144,6 +146,18 @@ class WatchThemesScreenshotTest {
         assertEquals("poster", (onTheWatch as AppearanceContext.BuiltIn).baseFace)
     }
 
+    /** The swipe itself, which a click on a page or the scroll of the row below must not take. */
+    @Test
+    fun aSwipeGoesToTheNextTheme() = withActivity { activity ->
+        val dialog = open(activity, "Night drive")
+        dialog.swipe(from = .75f, to = .2f)
+        assertEquals("Verse", dialog.text(R.id.compare_name))
+        dialog.swipe(from = .25f, to = .8f)
+        dialog.swipe(from = .25f, to = .8f)
+        assertEquals("Poster", dialog.text(R.id.compare_name))
+        assertEquals("poster", (onTheWatch as AppearanceContext.BuiltIn).baseFace)
+    }
+
     /** Apply is what puts the theme on. The window stays, and its button says that it is done. */
     @Test
     fun onlyApplyApplies() = withActivity { activity ->
@@ -274,6 +288,27 @@ class WatchThemesScreenshotTest {
 
     private fun Dialog.turnTo(index: Int) {
         findViewById<ViewPager2>(R.id.compare_pager).setCurrentItem(index, false)
+        settle()
+    }
+
+    /** Across the watch, from one share of the width to another. */
+    private fun Dialog.swipe(from: Float, to: Float) {
+        val window = window!!.decorView
+        val pager = findViewById<View>(R.id.compare_pager)
+        val at = IntArray(2).also(pager::getLocationInWindow)
+        val y = at[1] + pager.height / 2f
+        val down = SystemClock.uptimeMillis()
+        fun send(action: Int, share: Float) {
+            val event = MotionEvent.obtain(down, SystemClock.uptimeMillis(), action, window.width * share, y, 0)
+            window.dispatchTouchEvent(event)
+            event.recycle()
+        }
+        send(MotionEvent.ACTION_DOWN, from)
+        for (step in 1..10) {
+            ShadowLooper.idleMainLooper(20, MILLISECONDS)
+            send(MotionEvent.ACTION_MOVE, from + (to - from) * step / 10f)
+        }
+        send(MotionEvent.ACTION_UP, to)
         settle()
     }
 

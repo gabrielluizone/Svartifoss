@@ -110,6 +110,7 @@ internal class ThemeCompareDialog(
     private var current = themes.indexOfFirst { it.key == startKey }.coerceAtLeast(0)
     private var shown = Surface.values().firstOrNull { it.surface == surface } ?: Surface.PLAYER
     private var buttonIcons = icons
+    private val mirrored = activity.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
     private var pages: PageAdapter? = null
 
     /** The theme in front, and the screen it is on, for reopening the window after a rotation. */
@@ -199,7 +200,8 @@ internal class ThemeCompareDialog(
         stage.doOnPreDraw {
             // The words under the watch keep their room, with a line to spare for a theme whose
             // description is longer than this one's, and the watch takes the largest circle left.
-            val spare = if (description.parent === stage && description.lineCount < 2) description.lineHeight else 0
+            val upright = description.parent === stage
+            val spare = if (upright && description.lineCount < 2) description.lineHeight else 0
             val words = spare + stage.children.filter { it !== watch }
                     .sumOf { it.height + it.marginTop + it.marginBottom }
             val size = min(dp(WATCH_MAX_DP), min(stage.width - dp(WATCH_SIDE_DP),
@@ -218,11 +220,20 @@ internal class ThemeCompareDialog(
                 clipChildren = false
             }
             pager.offscreenPageLimit = 1
+            // Shrunk, and with the room its shadow needs, the next watch would only just miss the
+            // screen. This brings it as close as a gap to the one in front.
+            val nearer = (size * NEIGHBOUR_ROOM - dp(PEEK_GAP_DP / 2)) * if (mirrored) -1 else 1
+            // On its side the window ends the pager half way across, which would cut a neighbour
+            // that shows in the middle of nothing. There it only comes up on a swipe.
+            val resting = if (upright) NEIGHBOUR_ALPHA else 0f
             pager.setPageTransformer { page, offset ->
                 val away = min(1f, abs(offset))
-                page.alpha = 1f - away * (1f - NEIGHBOUR_ALPHA)
+                page.translationX = -nearer * offset.coerceIn(-1f, 1f)
+                page.alpha = 1f - away * (1f - resting)
                 page.scaleX = 1f - away * (1f - NEIGHBOUR_SCALE)
                 page.scaleY = page.scaleX
+                // Only what is in front moves, and both while one takes the place of the other.
+                page.findViewById<WatchPreviewView>(R.id.visual_choice_preview).animated = away < 1f
             }
             pages = PageAdapter(size).also { pager.adapter = it }
             pager.setCurrentItem(current, false)
@@ -232,7 +243,6 @@ internal class ThemeCompareDialog(
     /** By the lower corner of the round watch, where its square is empty, as on the Watch tab. */
     private fun placeCovers(size: Int) {
         val away = max(size / 2f - dp(22), size * .33f + dp(6))
-        val mirrored = activity.resources.configuration.layoutDirection == View.LAYOUT_DIRECTION_RTL
         covers.translationX = if (mirrored) -away else away
         covers.translationY = away
     }
@@ -351,6 +361,9 @@ internal class ThemeCompareDialog(
         const val PEEK_GAP_DP = 12
         const val NEIGHBOUR_ALPHA = 0.45f
         const val NEIGHBOUR_SCALE = 0.9f
+
+        /** What a preview, and one at [NEIGHBOUR_SCALE], leave free beside the watch they draw. */
+        const val NEIGHBOUR_ROOM = 0.107f
     }
 }
 
