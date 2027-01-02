@@ -16,8 +16,11 @@ import android.graphics.drawable.shapes.RectShape
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.view.KeyEvent
+import android.view.MotionEvent
 import android.view.View
 import android.view.animation.LinearInterpolator
+import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
 import androidx.activity.addCallback
@@ -43,6 +46,8 @@ import com.svartifoss.snfell.view.SvtfsAccent
 import com.svartifoss.snfell.view.SvtfsActivity
 import com.svartifoss.snfell.view.SystemBars
 import com.svartifoss.snfell.view.applySvtfsDialogStyling
+import com.svartifoss.snfell.view.settings.PhoneTheme
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
@@ -63,7 +68,7 @@ import kotlin.math.roundToInt
  *
  * The buttons carry no colour of the app: they sit side by side ([WelcomeButtonRow]), each on the
  * same pane of frosted glass over the photo ([WelcomeGlass]), with no edge. The logo is in the
- * middle at the top.
+ * middle at the top, and comes from the opening animation the first time ([WelcomeIntro]).
  */
 class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
 
@@ -81,6 +86,9 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
     private lateinit var column: LinearLayout
     private lateinit var brand: View
     private lateinit var body: View
+    private lateinit var mark: View
+    private lateinit var wordmark: View
+    private lateinit var words: List<View>
     private lateinit var back: ImageView
     private lateinit var front: ImageView
     private var accent = 0
@@ -90,6 +98,12 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
     private var shown: ImageView? = null
     private var drift: ObjectAnimator? = null
     private var insets: WindowInsetsCompat? = null
+
+    /** The introduction while it runs, and then null. */
+    private var intro: WelcomeIntro? = null
+    private val introOver = CompletableDeferred<Unit>()
+    private var ignoringTouch = false
+    private var darkMarks: Boolean? = null
 
     /** What the glass shows of each photo view, while that view holds a photo. */
     private val glassLayers = HashMap<ImageView, GlassLayer>()
@@ -101,16 +115,20 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.setBackgroundDrawable(ColorDrawable(Color.BLACK))
+        animate = animationsEnabled(this)
+        val introduces = animate && savedInstanceState == null
+        window.setBackgroundDrawable(ColorDrawable(if (introduces) openingBackground() else Color.BLACK))
         setContentView(R.layout.activity_welcome)
 
         root = findViewById(R.id.welcome_root)
         column = findViewById(R.id.welcome_column)
         brand = findViewById(R.id.welcome_brand)
         body = findViewById(R.id.welcome_body)
+        mark = findViewById(R.id.welcome_mark)
+        wordmark = findViewById(R.id.welcome_wordmark)
+        words = listOf(R.id.welcome_title, R.id.welcome_subtitle, R.id.welcome_buttons).map(::findViewById)
         back = findViewById(R.id.welcome_photo_back)
         front = findViewById(R.id.welcome_photo_front)
-        animate = animationsEnabled(this)
         index = savedInstanceState?.getInt(STATE_INDEX, 0)?.coerceIn(0, max(photos.lastIndex, 0)) ?: 0
 
         layOutAroundBars()
@@ -135,7 +153,10 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
             onBackPressedDispatcher.addCallback(this) { moveTaskToBack(true) }
         }
         findViewById<View>(R.id.welcome_scrim).background = scrim()
-        reveal()
+        if (introduces) introduce() else {
+            introOver.complete(Unit)
+            reveal()
+        }
 
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.STARTED) { runSlideshow() }
@@ -144,14 +165,26 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
 
     override fun onStart() {
         super.onStart()
-        // White marks on both bars: the screen is dark in the light theme too.
+        // Asked again on every start, because the theme puts its own marks on the window too.
+        darkMarks = null
+        markBars()
+    }
+
+    /** White marks on both bars, because the screen is dark in the light theme too, except while the
+     *  light theme's opening still covers it. */
+    private fun markBars() {
+        val dark = intro?.coversPhoto == true && !PhoneTheme.isDark(this)
+        if (dark == darkMarks) return
+        darkMarks = dark
         WindowCompat.getInsetsController(window, root).apply {
-            isAppearanceLightStatusBars = false
-            isAppearanceLightNavigationBars = false
+            isAppearanceLightStatusBars = dark
+            isAppearanceLightNavigationBars = dark
         }
     }
 
     override fun onStop() {
+        // Whoever comes back finds the screen ready, not the middle of a movement.
+        intro?.finish()
         drift?.cancel()
         super.onStop()
     }
@@ -165,6 +198,23 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         super.finish()
         @Suppress("DEPRECATION")
         overridePendingTransition(android.R.anim.fade_in, android.R.anim.fade_out)
+    }
+
+    /** A touch during the introduction goes to its end. Once the buttons show, a touch on one also
+     *  presses it; before that, the whole touch is spent on the introduction, or it could press a
+     *  button nobody has seen yet. */
+    override fun dispatchTouchEvent(event: MotionEvent): Boolean {
+        if (event.actionMasked == MotionEvent.ACTION_DOWN) {
+            val running = intro
+            ignoringTouch = running != null && !running.showsActions
+            if (ignoringTouch) running?.skip() else running?.finish()
+        }
+        return ignoringTouch || super.dispatchTouchEvent(event)
+    }
+
+    override fun dispatchKeyEvent(event: KeyEvent): Boolean {
+        if (event.action == KeyEvent.ACTION_DOWN && !event.isSystem) intro?.finish()
+        return super.dispatchKeyEvent(event)
     }
 
     /** The photo goes on behind both bars; the logo and the buttons stay clear of them, and on a
@@ -202,6 +252,7 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         if (photos.isEmpty()) return
         if (shown == null) show(index, first = true)
         else startDrift(shown!!)
+        introOver.await()
         if (!WelcomeSlideshow.rotates(photos.size, animate)) return
         while (true) {
             delay(WelcomeSlideshow.HOLD_MS)
@@ -217,7 +268,12 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
      */
     private suspend fun show(at: Int, first: Boolean) {
         val photo = photos[at]
-        val decoded = decode(photo) ?: return
+        val decoded = decode(photo)
+        val covered = intro?.takeIf { it.coversPhoto }
+        if (decoded == null) {
+            covered?.photoReady()
+            return
+        }
         val incoming = if (shown === front) back else front
         val outgoing = shown
         incoming.setImageBitmap(decoded.photo)
@@ -228,7 +284,7 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         val fade = if (first) FIRST_FADE_MS else WelcomeSlideshow.FADE_MS
         if (incoming === front) {
             front.animate().cancel()
-            if (animate) front.animate().alpha(1f).setDuration(fade)
+            if (animate && covered == null) front.animate().alpha(1f).setDuration(fade)
                     .setInterpolator(FastOutSlowInInterpolator()).setUpdateListener { refreshGlass() }.start()
             else front.alpha = 1f
         } else {
@@ -241,6 +297,7 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         shown = incoming
         refreshGlass()
         startDrift(incoming)
+        covered?.photoReady()
         if (outgoing != null && outgoing !== incoming) outgoing.postDelayed({
             // The photo that left keeps no bitmap it no longer shows.
             if (shown !== outgoing) {
@@ -252,7 +309,8 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
 
     private fun startDrift(view: ImageView) {
         drift?.cancel()
-        if (!animate) return
+        // The introduction moves the first photo itself.
+        if (!animate || intro != null) return
         drift = ObjectAnimator.ofPropertyValuesHolder(view,
                 PropertyValuesHolder.ofFloat(View.SCALE_X, view.scaleX, WelcomeSlideshow.DRIFT_SCALE),
                 PropertyValuesHolder.ofFloat(View.SCALE_Y, view.scaleY, WelcomeSlideshow.DRIFT_SCALE)).apply {
@@ -263,6 +321,53 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         }
     }
 
+    /** The first open: the opening's logo draws itself, goes up to its place here and brings the rest
+     *  of the screen with it. Nothing waits for it: a touch goes to its end. */
+    private fun introduce() {
+        val host = root as FrameLayout
+        val view = WelcomeIntroView(this, openingBackground(), SvtfsAccent.resolve(this))
+        // Over the photo and its shade, and under the words and the logo's own place.
+        host.addView(view, host.indexOfChild(findViewById(R.id.welcome_scroll)))
+        brand.alpha = 1f
+        body.alpha = 1f
+        mark.alpha = 0f
+        intro = WelcomeIntro(this, view, mark, place = ::place, onEnd = {
+            intro = null
+            mark.alpha = 1f
+            host.removeView(view)
+            window.setBackgroundDrawable(ColorDrawable(Color.BLACK))
+            markBars()
+            shown?.let(::startDrift)
+            introOver.complete(Unit)
+        })
+        intro?.start(afterSplash = !intent.getBooleanExtra(EXTRA_PREVIEW, false))
+    }
+
+    /** From Android 12 on the system draws the first strokes, in front of a colour of its own. The same
+     *  one behind it keeps the screen still while the system hands them over. */
+    private fun openingBackground(): Int =
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S && !intent.getBooleanExtra(EXTRA_PREVIEW, false)) {
+                getColor(R.color.launch_background)
+            } else PhoneTheme.background(this)
+
+    private fun place(frame: WelcomeIntroFrame) {
+        val density = resources.displayMetrics.density
+        // The name comes out from behind the logo.
+        val side = if (root.layoutDirection == View.LAYOUT_DIRECTION_RTL) 1 else -1
+        wordmark.alpha = frame.name
+        wordmark.translationX = (1f - frame.name) * NAME_SHIFT_DP * density * side
+        words.zip(listOf(frame.headline, frame.lede, frame.actions)) { view, arrived ->
+            view.alpha = arrived
+            view.translationY = (1f - arrived) * RISE_DP * density
+        }
+        shown?.let {
+            it.scaleX = 1f + (WelcomeIntroMotion.PHOTO_SCALE - 1f) * (1f - frame.settle)
+            it.scaleY = it.scaleX
+        }
+        markBars()
+        refreshGlass()
+    }
+
     /** The logo and actions appear immediately while the first photo decodes. */
     private fun reveal() {
         if (brand.alpha == 1f && body.alpha == 1f) return
@@ -271,7 +376,7 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
             body.alpha = 1f
             return
         }
-        val rise = 24 * resources.displayMetrics.density
+        val rise = RISE_DP * resources.displayMetrics.density
         brand.translationY = -rise / 2
         body.translationY = rise
         brand.animate().alpha(1f).translationY(0f)
@@ -300,6 +405,8 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
                     inSampleSize = WelcomeSlideshow.sampleSize(bounds.outWidth, bounds.outHeight, width, height)
                 }
                 val bitmap = BitmapFactory.decodeResource(res, id, options) ?: return@withContext null
+                // On the GPU before it is drawn, or its first frame would hold up the movement over it.
+                bitmap.prepareToDraw()
                 Decoded(bitmap, blurOf(bitmap))
             } catch (e: OutOfMemoryError) {
                 Timber.w(e, "Could not decode the welcome photo %s", photo.key)
@@ -397,6 +504,10 @@ class WelcomeActivity : SvtfsActivity(), SystemBars.Handled {
         private const val SCRIM_RGB = 0x05070A
         private val SCRIM_ALPHAS = floatArrayOf(0f, 0f, 0.55f, 0.52f, 0.24f)
         private const val REVEAL_MS = 350L
+
+        /** How far below its place each part of the screen starts, and how far the name does beside it. */
+        private const val RISE_DP = 24
+        private const val NAME_SHIFT_DP = 8
 
         /** Only a developer preview is presented over an existing screen. */
         fun preview(activity: Activity) {
