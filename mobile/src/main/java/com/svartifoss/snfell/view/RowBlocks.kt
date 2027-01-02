@@ -89,7 +89,8 @@ object RowBlocks {
 
         /** Nothing but this tells the rows that go out at the top from what is above the list. */
         override fun onDrawOver(canvas: Canvas, parent: RecyclerView, state: RecyclerView.State) {
-            if (!parent.canScrollVertically(-1)) return
+            // A page of its own making, like the Watch tab's Home, says its own end.
+            if (!parent.canScrollVertically(-1) || parent.children.none(isRow)) return
             veil.alpha = (parent.computeVerticalScrollOffset() / fade * 255).toInt().coerceIn(0, 255)
             canvas.drawRect(0f, 0f, parent.width.toFloat(), fade, veil)
         }

@@ -100,12 +100,11 @@ class TwoDesignsDeviceScreenshotTest {
         shootActivity("${name}_picker_large", intentFor(ActionPickerActivity::class.java), settleMs = 3_500)
         shell("wm density reset")
         shell("settings put system font_scale 1.0")
-        shell("settings put system accelerometer_rotation 0")
-        shell("settings put system user_rotation 1")
+        shell("wm user-rotation lock 1")
         SystemClock.sleep(3_000)
         shootActivity("${name}_watch_land", intentFor(MainActivity::class.java), settleMs = 6_500)
         shootTab("${name}_actions_land", R.id.actions_menu)
-        shell("settings put system user_rotation 0")
+        shell("wm user-rotation lock 0")
         SystemClock.sleep(2_000)
     }
 

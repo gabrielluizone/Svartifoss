@@ -19,6 +19,7 @@ import androidx.core.graphics.ColorUtils
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.doOnNextLayout
+import androidx.core.view.updateLayoutParams
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.preference.ListPreference
 import androidx.preference.Preference
@@ -166,6 +167,8 @@ private fun LinearLayout.addHomeRow(
     row.findViewById<TextView>(R.id.watch_area_title).apply {
         text = title
         setTextColor(palette.onSurface)
+        // The disc takes room that a name in large letters needs more than the value does.
+        if (PhoneTheme.isExpressive(context)) updateLayoutParams<LinearLayout.LayoutParams> { weight = 1.3f }
     }
     addView(row)
     return row
