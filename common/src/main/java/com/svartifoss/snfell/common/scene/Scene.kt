@@ -216,7 +216,7 @@ class SceneMoment {
     var clockNotes = AodClockNotes.NONE
 
     /** Whether the playback buttons are wanted there, see [Scene.alwaysOnButtons]. */
-    var showButtons = false
+    var showTransport = false
 
     /**
      * The time as written: how much was heard where [drawnUp] or the user says so, how much is left

@@ -14861,7 +14861,7 @@ class WatchPreviewView @JvmOverloads constructor(
         now.decorated = false
         now.clock = if (aodShowClock) previewClockText() else null
         now.clockNotes = aodClockNotes(key)
-        now.showButtons = aodShowTransport
+        now.showTransport = aodShowTransport
         now.showTitle = aodShowTrackInfo && now.showTitle
         now.showArtist = aodShowTrackInfo && showTrackArtist
         now.showProgress = aodShowProgress

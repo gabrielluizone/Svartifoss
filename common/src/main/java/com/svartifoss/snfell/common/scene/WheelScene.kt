@@ -175,7 +175,7 @@ internal object WheelScene : Scene() {
             pen.line(now.title, CENTER, CENTER + 30f, Lettering(SceneFont(now.titleFamily), 14.1f), now.titleInk,
                     118f, min = SceneMath.LEAST_TITLE)
         }
-        if (now.showButtons && !now.isMessage) {
+        if (now.showTransport && !now.isMessage) {
             pen.playMark(CENTER, PLAY_Y, 9f, now.playing, now.ink(.6f))
             pen.reaches(PLAY_Y + 9f)
         }
