@@ -84,11 +84,14 @@ class WindowColorsTest {
     }
 
     @Test
-    fun `among rows nearly as dark as it is, what is chosen takes the theme's colour`() {
-        val rest = QueueRowSkin(
-                QueueRowFill.Solid(RowSurface.chosen(SAGE, WindowColors.BLACK_GROUND)), WHITE)
-        assertEquals(WindowColors.marked(playing(MINT), rest, SAGE, MINT),
-                WindowColors.chosen(playing(MINT), rest, SAGE, MINT))
+    fun `among dark rows what is chosen is a step lighter, and past that the theme's colour`() {
+        fun rest(tone: Double) = QueueRowSkin(
+                QueueRowFill.Solid(RowSurface.tinted(SAGE, tone, light = false)), WHITE)
+        val lighter = WindowColors.chosen(playing(MINT), rest(30.0), SAGE, MINT)
+        assertEquals(44.0, ColorMath.lstarFromArgb(fillOf(lighter)), .6)
+        assertEquals(WHITE, lighter.onColor)
+        assertEquals(WindowColors.marked(playing(MINT), rest(42.0), SAGE, MINT),
+                WindowColors.chosen(playing(MINT), rest(42.0), SAGE, MINT))
     }
 
     @Test

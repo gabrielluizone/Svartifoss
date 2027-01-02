@@ -29,7 +29,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -77,6 +76,7 @@ import com.svartifoss.snfell.watch.view.compose.CurvedScrollIndicator
 import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
 import com.svartifoss.snfell.watch.view.compose.LoadingBars
 import com.svartifoss.snfell.watch.view.compose.rememberBackToTop
+import com.svartifoss.snfell.watch.view.compose.rememberHeadingBelowClock
 import com.svartifoss.snfell.watch.view.panel.WindowSurface
 import com.svartifoss.snfell.watch.view.panel.WindowTheme
 import com.svartifoss.snfell.watch.view.panel.windowRow
@@ -255,10 +255,11 @@ private fun MenuListLayer(
             is MenuContent.Custom -> MenuHeader.forList(content.list.listId)
         }
 
+        val onlyMessage = content is MenuContent.Custom &&
+                MenuListLayout.isOnlyMessage(content.list.items.map { it.listItem.entryId })
         when {
             content == null -> LoadingBars(theme.accent, Modifier.align(Alignment.Center))
-            content is MenuContent.Custom && MenuListLayout.isOnlyMessage(
-                    content.list.items.map { it.listItem.entryId }) -> MenuEmptyState(
+            content is MenuContent.Custom && onlyMessage -> MenuEmptyState(
                     header = header,
                     // The phone's own wording, which already says what to do about it ("add them
                     // in the phone app settings") - a hint of the watch's own repeated it.
@@ -338,13 +339,10 @@ private fun MenuListLayer(
             }
         }
 
-        // derivedStateOf: only recompose when the boolean flips, not on every
-        // center-item change while scrolling. The heading or the first row centred is the list at
-        // rest at its top, which is where the clock belongs.
-        val clockVisible by remember {
-            derivedStateOf { listState.centerItemIndex <= MenuListLayout.LEADING_ROWS }
-        }
-        CurvedClock(visible = clockVisible || content == null, list = listState)
+        // With no rows there is nothing under the clock but the middle of the screen.
+        val listed = content != null && !onlyMessage
+        val headingBelowClock by rememberHeadingBelowClock(listState)
+        CurvedClock(visible = !listed || headingBelowClock, list = listState)
         CurvedScrollIndicator(listState)
     }
 }

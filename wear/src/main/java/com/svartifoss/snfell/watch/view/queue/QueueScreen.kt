@@ -27,7 +27,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.Immutable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.State
-import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.produceState
@@ -130,6 +129,7 @@ import com.svartifoss.snfell.watch.view.compose.SuperellipseShape
 import com.svartifoss.snfell.watch.view.compose.CurvedListScaling
 import com.svartifoss.snfell.watch.view.compose.moonShadow
 import com.svartifoss.snfell.watch.view.compose.rememberBackToTop
+import com.svartifoss.snfell.watch.view.compose.rememberHeadingBelowClock
 import com.svartifoss.snfell.watch.view.compose.trackMarquee
 import com.svartifoss.snfell.watch.view.panel.LocalGround
 import com.svartifoss.snfell.watch.view.panel.MeasuredBackdrop
@@ -819,8 +819,6 @@ fun QueueScreen(
  *  Route style's line needs to find the covers. */
 internal val QUEUE_LIST_SIDE_PADDING = 10.dp
 
-/** Where the curved clock ends, from the top of the screen. It grows with the font. */
-private val QUEUE_CLOCK_FOOT = 18.sp
 
 @Composable
 private fun QueueList(
@@ -1019,17 +1017,8 @@ private fun QueueList(
 
         // Shown while the heading is below the place where it stands, and with nothing listed yet.
         // The row at the centre can't say: with the list at its top that is the first track, never
-        // the heading. derivedStateOf: this scope recomposes when the boolean flips and not as the
-        // list moves.
-        val clockFoot = with(LocalDensity.current) { QUEUE_CLOCK_FOOT.toPx() }
-        val headingBelowClock by remember(clockFoot) {
-            derivedStateOf {
-                val info = listState.layoutInfo
-                val heading = info.visibleItemsInfo.firstOrNull()?.takeIf { it.index == 0 }
-                heading != null &&
-                        info.viewportSize.height / 2f + heading.offset - heading.size / 2f >= clockFoot
-            }
-        }
+        // the heading.
+        val headingBelowClock by rememberHeadingBelowClock(listState)
         CurvedClock(visible = items.isNullOrEmpty() || headingBelowClock, list = listState)
 
         CurvedScrollIndicator(listState)

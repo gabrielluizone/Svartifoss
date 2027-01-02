@@ -5,6 +5,7 @@ import com.svartifoss.snfell.common.color.ColorMath
 import com.svartifoss.snfell.common.color.Hct
 import com.svartifoss.snfell.common.color.HctSolver
 import com.svartifoss.snfell.common.color.Legibility
+import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
@@ -55,6 +56,7 @@ object RowSurface {
     private const val CHOSEN_TONE = 30.0
     private const val CHOSEN_STEP = 14.0
     private const val LIGHTEST_CHOSEN = 44.0
+    private const val LIGHTEST_BESIDE = 48.0
     private const val MOST_CHROMA_CHOSEN = 48.0
 
     /**
@@ -108,14 +110,18 @@ object RowSurface {
 
     /**
      * The surface of what is chosen: a dark container in the theme's colour, for white text and
-     * glyphs. It keeps its distance from [ground], which can be nearly as dark as it is.
+     * glyphs. It keeps its distance from [ground], which can be nearly as dark as it is, and from
+     * the tone of what is not chosen beside it ([beside]), as far as white can still be read.
      */
-    fun chosen(accent: Int, ground: BackdropBand): Int {
+    fun chosen(accent: Int, ground: BackdropBand, beside: Double? = null): Int {
         val color = Hct.fromInt(accent or OPAQUE)
         val chroma = if (color.chroma < LEAST_CHROMA) 0.0 else min(color.chroma, MOST_CHROMA_CHOSEN)
         val groundTone = ColorMath.lstarFromY(ground.mean.coerceIn(0f, 1f) * 100.0)
         val over = max(CHOSEN_TONE, groundTone + CHOSEN_STEP)
-        val tone = if (over <= LIGHTEST_CHOSEN) over else min(CHOSEN_TONE, groundTone - CHOSEN_STEP)
+        var tone = if (over <= LIGHTEST_CHOSEN) over else min(CHOSEN_TONE, groundTone - CHOSEN_STEP)
+        if (beside != null && abs(tone - beside) < CHOSEN_STEP) {
+            tone = max(tone, min(beside + CHOSEN_STEP, LIGHTEST_BESIDE))
+        }
         return HctSolver.solveToInt(color.hue, chroma, tone)
     }
 

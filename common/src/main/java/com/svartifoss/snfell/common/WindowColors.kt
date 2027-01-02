@@ -51,8 +51,8 @@ object WindowColors {
      * and [idle] rows of the queue's style.
      *
      * Nothing plays there, so a style that only fills its playing row gets the quieter surface of a
-     * chosen thing instead ([RowSurface.chosen]): a dark pill in the theme's colour. Where the rows
-     * at rest are nearly as dark as it is, it would be one more of them, and [marked] says it.
+     * chosen thing instead ([RowSurface.chosen]): a dark pill in the theme's colour. Where it
+     * cannot get far enough from the rows at rest, it would be one more of them, and [marked] says it.
      */
     fun chosen(
             playing: QueueRowSkin,
@@ -62,8 +62,8 @@ object WindowColors {
             ground: BackdropBand = BLACK_GROUND
     ): QueueRowSkin {
         if (playing.panel != null || playing.fill != QueueRowFill.Solid(lit)) return playing
-        val fill = RowSurface.chosen(accent, ground)
         val rest = ColorMath.lstarFromY(groundUnder(idle.fill, ground).mean * 100.0)
+        val fill = RowSurface.chosen(accent, ground, rest)
         val own = ColorMath.lstarFromY(Legibility.luminance(fill) * 100.0)
         if (abs(own - rest) < LEAST_STEP) return marked(playing, idle, accent, lit, ground)
         return playing.copy(fill = QueueRowFill.Solid(fill), onColor = Legibility.ink(fill))

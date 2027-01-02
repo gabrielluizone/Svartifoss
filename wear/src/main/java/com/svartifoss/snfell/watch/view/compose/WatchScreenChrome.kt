@@ -11,6 +11,8 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.State
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableLongStateOf
 import androidx.compose.runtime.mutableStateOf
@@ -23,6 +25,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
@@ -85,6 +88,28 @@ internal fun rememberWallClockTime(): String {
 
 private fun currentTime(pattern: String): String =
         SimpleDateFormat(pattern, Locale.getDefault()).format(Date())
+
+/** Where the curved clock ends, from the top of the screen. It grows with the font. */
+private val CLOCK_FOOT = 18.sp
+
+/**
+ * Whether the first row of [listState], its heading, is clear of the curved clock. A heading of two
+ * lines, or one in a large font, reaches the clock while the list is still at its top.
+ *
+ * derivedStateOf: what reads it recomposes when the answer flips and not as the list moves.
+ */
+@Composable
+internal fun rememberHeadingBelowClock(listState: ScalingLazyListState): State<Boolean> {
+    val foot = with(LocalDensity.current) { CLOCK_FOOT.toPx() }
+    return remember(listState, foot) {
+        derivedStateOf {
+            val info = listState.layoutInfo
+            val heading = info.visibleItemsInfo.firstOrNull()?.takeIf { it.index == 0 }
+            heading != null &&
+                    info.viewportSize.height / 2f + heading.offset - heading.size / 2f >= foot
+        }
+    }
+}
 
 /**
  * Clock curved along the top bezel. Callers fade it out (via [visible]) once the user scrolls
