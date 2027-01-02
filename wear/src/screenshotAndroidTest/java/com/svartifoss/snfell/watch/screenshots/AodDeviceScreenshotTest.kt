@@ -73,6 +73,36 @@ class AodDeviceScreenshotTest {
         }
     }
 
+    /** The buttons and Up Next over the cover and over black, in white and in the cover's colour. */
+    @Test
+    fun outlines() {
+        DeviceScreenshots.prepare()
+        for (face in listOf("expressive", "classic", "material")) for (cover in listOf(true, false))
+            for (tint in listOf("white", "album")) {
+                val ground = if (cover) "cover" else "black"
+                val seen = arrayOf("wear_aod_show_art" to cover, "wear_aod_color_mode" to tint)
+                shootDimmed("aod_outline_${face}_${ground}_$tint", look(face, *seen))
+                if (face != "classic") shootDimmed("aod_up_next_${face}_${ground}_$tint",
+                        look(face, *seen, "wear_aod_show_mini_buttons" to false))
+            }
+        // On the sides the buttons are over the words and the lines of the layout.
+        for (face in listOf("expressive", "classic", "material")) for (place in listOf("side_right", "side_split"))
+            shootDimmed("aod_outline_${face}_$place", look(face, "screen_buttons_curve_style" to place))
+        for (shape in listOf("cookie", "squircle", "circle"))
+            shootDimmed("aod_outline_expressive_$shape", look("expressive", "screen_buttons_shape" to shape,
+                    "wear_aod_color_mode" to "album"))
+    }
+
+    private fun shootDimmed(name: String, look: Look) {
+        look.write()
+        player { activity ->
+            dim(activity)
+            SystemClock.sleep(900)
+            DeviceScreenshots.capture(name)
+            !activity.isFinishing
+        }
+    }
+
     @Test
     fun touch() {
         DeviceScreenshots.prepare()

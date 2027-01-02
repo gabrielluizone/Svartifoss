@@ -3,8 +3,8 @@ package com.svartifoss.snfell.common
 /**
  * Room for the mini buttons at the bottom of an always-on screen that was drawn to fill it.
  *
- * Most of these screens have their text in the lower half, which is where the buttons go, and a
- * button there is black inside: it took the title away. What is drawn moves up as far as it can and
+ * Most of these screens have their text in the lower half, which is where the buttons go, and nothing
+ * of a layout is seen inside a button: it took the title away. What is drawn moves up as far as it can and
  * gets smaller only when that is not enough, because text on a dim screen cannot spare much.
  *
  * All of it in parts of the height, for the watch and the phone's miniature alike.

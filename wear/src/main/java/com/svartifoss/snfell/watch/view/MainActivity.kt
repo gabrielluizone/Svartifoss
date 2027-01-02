@@ -211,6 +211,7 @@ import com.svartifoss.snfell.common.TextBlockPosition
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.PlaybackPositionEstimate
 import com.svartifoss.snfell.common.TitleTextMode
+import com.svartifoss.snfell.common.isBehind
 import com.svartifoss.snfell.common.resolveAodArtwork
 import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.common.scene.SceneIcon
@@ -297,6 +298,7 @@ import com.svartifoss.snfell.watch.view.face.MaterialFace
 import com.svartifoss.snfell.watch.view.face.ChronoAmbientFace
 import com.svartifoss.snfell.watch.view.face.HexFrameAmbientFace
 import com.svartifoss.snfell.watch.view.face.MinuteRingAmbientFace
+import com.svartifoss.snfell.common.AodArtworkSpec
 import com.svartifoss.snfell.common.AodMiniButtons
 import com.svartifoss.snfell.common.AodNightDim
 import com.svartifoss.snfell.common.AodShift
@@ -1459,6 +1461,7 @@ class MainActivity : WearCompanionWatchActivity(),
             screenButtonViews().forEach { (_, button) ->
                 (button.background as? GlassButtonDrawable)?.follow()
             }
+            ambientButtonHoles.follow(faceUnderAmbientButtons())
             true
         }
 
@@ -3555,17 +3558,21 @@ class MainActivity : WearCompanionWatchActivity(),
         }
     }
 
+    private fun ambientArtwork(): AodArtworkSpec = resolveAodArtwork(
+            showArtwork = aodShowArt,
+            effectiveAodStyle = effectiveAodStyle(),
+            treatment = aodArtTreatment,
+            playerArtworkStyle = albumArtStyle,
+            playerArtworkFilter = albumArtFilter)
+
+    /** Whether the always-on screen shows the cover behind what it draws. */
+    private fun coverIsBehindAmbient(): Boolean = ambientArtwork().isBehind(effectiveAodStyle())
+
     /** Applies the resolved AOD artwork policy. Minimal and Eclipse resolve to hidden before this
      * renderer is reached, so entering either style never allocates a legacy blurred bitmap or a
      * GPU blur effect. */
     private fun applyAmbientAlbumArt() {
-        val spec = resolveAodArtwork(
-                showArtwork = aodShowArt,
-                effectiveAodStyle = effectiveAodStyle(),
-                treatment = aodArtTreatment,
-                playerArtworkStyle = albumArtStyle,
-                playerArtworkFilter = albumArtFilter
-        )
+        val spec = ambientArtwork()
         val filter = if (spec.monochrome) AlbumArtFilter.MONOCHROME else spec.photoFilter
         binding.albumArt.alpha = if (spec.visible) ambientAlbumArtAlpha else 0f
         applyAlbumArtDisplay(
@@ -4707,7 +4714,8 @@ class MainActivity : WearCompanionWatchActivity(),
                     },
                     showUpNextPill = pillVisible,
                     ambientRow = ambientBottomRow(),
-                    ambientShowPills = aodShowPills && !ambientBottomRow())
+                    // The buttons take its place wherever they are, as on the player.
+                    ambientShowPills = aodShowPills && !onAmbient)
         }
         if (visible && !(keepPlace && wasVisible)) {
             binding.screenButtonsRow.post { repositionScreenButtonsRow() }
@@ -5398,25 +5406,29 @@ class MainActivity : WearCompanionWatchActivity(),
         (button.background as? GradientDrawable)?.let { applyButtonShape(it, heightPx, density) }
     }
 
-    /** A mini button on the always-on screen: its own shape as a line on black, and its icon in the
-     *  one colour everything has there. See [AodMiniButtons]. */
+    /** A mini button on the always-on screen: its own shape as a line, and its icon in the one colour
+     *  everything has there. See [AodMiniButtons]. */
     private fun styleAmbientMiniButton(
             button: ImageView, slotCode: Int?, heightPx: Float, density: Float
     ) {
         val tint = resolvedAodTint()
         val line = aodTintWithAlpha(AodMiniButtons.OUTLINE_ALPHA)
         val form = miniButtonForm(button, heightPx / density)
-        button.background = when {
-            !AodMiniButtons.hasOutline(
-                    MiniButtonSurfaces.resolve(screenButtonsBgStyle, miniButtonPalette())) -> null
-            form != null -> MiniButtonFormDrawable(form, density, Color.BLACK, line,
-                    AodMiniButtons.OUTLINE_DP)
-            else -> GradientDrawable().apply {
-                setColor(Color.BLACK)
-                setStroke((AodMiniButtons.OUTLINE_DP * density).roundToInt(), line)
+        fun shape(fill: Int, line: Int): Drawable = if (form != null) {
+            MiniButtonFormDrawable(form, density, fill, line, AodMiniButtons.OUTLINE_DP)
+        } else {
+            GradientDrawable().apply {
+                setColor(fill)
+                if (line != 0) setStroke((AodMiniButtons.OUTLINE_DP * density).roundToInt(), line)
                 applyButtonShape(this, heightPx, density)
             }
         }
+        val outlined = AodMiniButtons.hasOutline(
+                MiniButtonSurfaces.resolve(screenButtonsBgStyle, miniButtonPalette()))
+        val overCover = coverIsBehindAmbient()
+        button.background = if (outlined) shape(if (overCover) 0 else Color.BLACK, line) else null
+        if (outlined && overCover) ambientButtonShapes[button] = shape(Color.BLACK, 0)
+        else ambientButtonShapes.remove(button)
         button.colorFilter = if (screenButtonIconTintable[slotCode] ?: true) {
             PorterDuffColorFilter(tint, PorterDuff.Mode.SRC_IN)
         } else {
@@ -5424,6 +5436,19 @@ class MainActivity : WearCompanionWatchActivity(),
         }
         val faint = if (slotCode in faintScreenButtons) LikeLook.FAINT_ALPHA / 255f else 1f
         button.imageAlpha = (AodMiniButtons.ICON_ALPHA * faint * 255).roundToInt()
+    }
+
+    private val ambientButtonShapes = HashMap<View, Drawable>()
+    private val ambientButtonHoles = AmbientButtonHoles {
+        ambientButtonShapes.toList().filter { (button, _) -> button.isShown }
+    }
+
+    /** What the always-on screen draws under the mini buttons and over the cover, which is to end at
+     *  them, or null while there is nothing to take away. */
+    private fun faceUnderAmbientButtons(): View? {
+        if (!inAmbient || ambientButtonShapes.isEmpty() || !binding.screenButtonsRow.isShown ||
+                binding.screenButtonsRow.alpha == 0f || !coverIsBehindAmbient()) return null
+        return binding.expressiveFace.takeIf { it.isShown } ?: binding.classicTextBlock.takeIf { it.isShown }
     }
 
     /** The form of a mini button [size] dp large that is no rectangle, by its place among the ones
