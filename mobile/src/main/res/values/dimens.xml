@@ -65,6 +65,8 @@
     <dimen name="swap_button_corner">16dp</dimen>
     <dimen name="keep_button_corner">14dp</dimen>
     <!-- Controls: the room beside its texts and beside its rows, and between two rows. -->
+    <!-- Below the last thing of Controls. -->
+    <dimen name="controls_end">24dp</dimen>
     <dimen name="controls_text_side">20dp</dimen>
     <dimen name="controls_side">20dp</dimen>
     <dimen name="controls_row_space">4dp</dimen>

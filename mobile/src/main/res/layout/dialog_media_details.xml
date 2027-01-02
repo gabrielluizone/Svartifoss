@@ -162,11 +162,9 @@
         <!-- Queue header -->
         <TextView
             android:id="@+id/queue_header"
+            style="@style/SvtfsQueueHeading"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:textSize="11sp"
-            android:textAllCaps="true"
-            android:letterSpacing="0.1"
             android:textColor="@color/svtfs_text_secondary"
             android:fontFamily="@font/google_sans"
             android:text="@string/queue_header"

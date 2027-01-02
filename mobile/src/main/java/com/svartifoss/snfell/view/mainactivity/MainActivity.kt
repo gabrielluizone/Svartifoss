@@ -1353,6 +1353,12 @@ class MainActivity : WearCompanionPhoneActivity(),
         detailSeekBar?.progressTintList = accentCsl
         detailSeekBar?.thumbTintList = accentCsl
         detailPlayPause?.imageTintList = accentCsl
+        if (PhoneTheme.isExpressive(this)) detailPlayPause?.apply {
+            foreground = background
+            setBackgroundResource(R.drawable.center_button_bg)
+            backgroundTintList = ContextCompat.getColorStateList(context, R.color.svtfs_strong)
+            imageTintList = ContextCompat.getColorStateList(context, R.color.svtfs_on_strong)
+        }
 
         updateMiniPlayerPlayState(miniPlayerController?.playbackState)
         // Through startProgressUpdates rather than a direct tick, which would have begun a second

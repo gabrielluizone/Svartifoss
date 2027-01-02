@@ -215,16 +215,14 @@
 
             <TextView
                 android:id="@+id/queue_window_section"
+                style="@style/SvtfsQueueHeading"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:ellipsize="end"
                 android:fontFamily="@font/google_sans"
                 android:includeFontPadding="false"
-                android:letterSpacing="0.1"
                 android:maxLines="1"
-                android:textAllCaps="true"
-                android:textSize="11sp"
                 android:textStyle="bold"
                 tools:text="Up next · 10" />
 

@@ -2,5 +2,5 @@
 <!-- What the icon of a swipe or of a small button stands on. -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="oval">
-    <solid android:color="@color/svtfs_tab_rest" />
+    <solid android:color="@color/svtfs_tonal" />
 </shape>

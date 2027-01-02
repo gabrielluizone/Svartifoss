@@ -8,7 +8,7 @@
     <androidx.constraintlayout.widget.ConstraintLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:paddingBottom="24dp"
+        android:paddingBottom="@dimen/controls_end"
         tools:minHeight="500dp">
 
         <!-- Section header: On-screen buttons -->

@@ -52,6 +52,8 @@
     <dimen name="queue_window_corner">28dp</dimen>
     <dimen name="swap_button_corner">28dp</dimen>
     <dimen name="keep_button_corner">28dp</dimen>
+    <!-- The round button is larger, and covers what is at the end. -->
+    <dimen name="controls_end">104dp</dimen>
     <dimen name="controls_text_side">32dp</dimen>
     <dimen name="controls_side">16dp</dimen>
     <dimen name="controls_row_space">1dp</dimen>

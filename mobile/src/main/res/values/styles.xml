@@ -147,6 +147,20 @@
         <item name="android:textSize">11sp</item>
     </style>
 
+    <!-- The heading of the queue. -->
+    <style name="SvtfsQueueHeading" parent="">
+        <item name="android:letterSpacing">0.1</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
+    <!-- Where a theme that was sent stands. -->
+    <style name="SvtfsStatusText" parent="">
+        <item name="android:letterSpacing">0.04</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
     <!-- The heading of a card of an editor. -->
     <style name="SvtfsGroupHeading" parent="SvtfsRowText">
         <item name="android:textAllCaps">true</item>

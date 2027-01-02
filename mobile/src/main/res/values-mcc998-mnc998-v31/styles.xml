@@ -168,6 +168,15 @@
 
     <style name="SvtfsCaption.Side" />
 
+    <style name="SvtfsQueueHeading" parent="">
+        <item name="android:textSize">14sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="SvtfsStatusText" parent="">
+        <item name="android:textSize">13sp</item>
+    </style>
+
     <style name="SvtfsGroupHeading" parent="SvtfsRowText">
         <item name="android:textColor">@color/svtfs_accent</item>
         <item name="android:textSize">14sp</item>
@@ -276,6 +285,9 @@
 
     <!-- There is no outline in this design: what had one is a tone apart from what it lies on. -->
     <style name="SvtfsOutlinedButton" parent="Widget.Material3Expressive.Button.TonalButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">2dp</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="android:letterSpacing">0</item>
@@ -284,6 +296,9 @@
     </style>
 
     <style name="SvtfsTextButton" parent="Widget.Material3Expressive.Button.TextButton">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">2dp</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="android:letterSpacing">0</item>
@@ -369,6 +384,9 @@
     </style>
 
     <style name="SvtfsFilledButton" parent="Widget.Material3Expressive.Button">
+        <item name="android:minHeight">48dp</item>
+        <item name="android:paddingTop">2dp</item>
+        <item name="android:paddingBottom">2dp</item>
         <item name="android:textAllCaps">false</item>
         <item name="android:fontFamily">@font/google_sans</item>
         <item name="android:letterSpacing">0</item>

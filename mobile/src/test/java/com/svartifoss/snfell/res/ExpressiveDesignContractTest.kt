@@ -3,6 +3,7 @@ package com.svartifoss.snfell.res
 import com.svartifoss.snfell.common.color.Contrast
 import java.io.File
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -47,6 +48,11 @@ class ExpressiveDesignContractTest {
             for (found in switch.findAll(layout.readText())) {
                 assertTrue("${layout.name}: ${found.value}",
                         "tools:viewBindingType=\"androidx.appcompat.widget.SwitchCompat\"" in found.value)
+            }
+            for (part in Regex("<include[^>]*android:id=[^>]*>").findAll(layout.readText())) {
+                val name = Regex("@layout/(\\w+)").find(part.value)?.groupValues?.get(1) ?: continue
+                assertFalse("${layout.name} binds $name",
+                        "SwitchMaterial" in File(layout.parentFile, "$name.xml").readText())
             }
         }
     }

@@ -20,8 +20,10 @@ import com.svartifoss.snfell.screenshots.DeviceScreenshots.shell
 import com.svartifoss.snfell.screenshots.DeviceScreenshots.shootActivity
 import com.svartifoss.snfell.view.buttonconfig.ActionPickerActivity
 import com.svartifoss.snfell.view.mainactivity.MainActivity
+import com.svartifoss.snfell.view.settings.ConfigBackupSelectionActivity
 import com.svartifoss.snfell.view.settings.MiscSettingsFragment
 import com.svartifoss.snfell.view.settings.SettingsSearchActivity
+import com.svartifoss.snfell.whatsnew.WhatsNewActivity
 import org.junit.Test
 import org.junit.runner.RunWith
 
@@ -86,6 +88,9 @@ class TwoDesignsDeviceScreenshotTest {
             shootTab("${name}_actions$suffix", R.id.actions_menu)
             shootTab("${name}_controls$suffix", R.id.controls)
             shootActivity("${name}_picker$suffix", intentFor(ActionPickerActivity::class.java), settleMs = 3_500)
+            // A box that is ticked, and the waterfall: neither can be drawn without a phone.
+            shootActivity("${name}_backup$suffix", intentFor(ConfigBackupSelectionActivity::class.java), settleMs = 2_500)
+            shootActivity("${name}_whats_new$suffix", intentFor(WhatsNewActivity::class.java), settleMs = 3_500)
             if (!dark) shootOnSide(name)
         }
     }

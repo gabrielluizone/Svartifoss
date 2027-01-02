@@ -332,7 +332,7 @@ class GesturePickerFragment : DialogFragment() {
             next -> R.string.player_controls_next
             else -> R.string.player_controls_play
         })
-        binding.playerControls.bindEditorSwitch(binding.playerControlsSwitch.root, markAccent,
+        binding.playerControls.bindEditorSwitch(binding.playerControlsSwitch, markAccent,
                 on, ::leaveToMusicApp)
     }
 

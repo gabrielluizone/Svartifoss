@@ -6,8 +6,10 @@ import android.graphics.drawable.Drawable
 import android.graphics.drawable.GradientDrawable
 import android.graphics.drawable.RippleDrawable
 import android.util.TypedValue
+import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.View
+import android.view.ViewGroup
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.LinearLayout
@@ -19,7 +21,7 @@ import androidx.core.graphics.ColorUtils
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.doOnNextLayout
-import androidx.core.view.updateLayoutParams
+import androidx.core.view.updatePadding
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
 import androidx.preference.ListPreference
 import androidx.preference.Preference
@@ -167,8 +169,6 @@ private fun LinearLayout.addHomeRow(
     row.findViewById<TextView>(R.id.watch_area_title).apply {
         text = title
         setTextColor(palette.onSurface)
-        // The disc takes room that a name in large letters needs more than the value does.
-        if (PhoneTheme.isExpressive(context)) updateLayoutParams<LinearLayout.LayoutParams> { weight = 1.6f }
     }
     addView(row)
     return row
@@ -187,6 +187,10 @@ private fun LinearLayout.addHomeChoice(
 ) {
     val row = addHomeRow(key, title, icon, palette)
     val value = row.findViewById<TextView>(R.id.watch_area_value)
+    // The disc leaves too little room for two things in large letters beside each other.
+    if (PhoneTheme.isExpressive(context) && resources.configuration.fontScale >= 1.3f) {
+        putBelow(row.findViewById(R.id.watch_area_title), value)
+    }
     value.setTextColor(palette.secondary)
     value.text = entry
     if (fontKey != null) value.typeface = WatchFontCatalog.previewTypefaceFor(context, fontKey)
@@ -205,6 +209,25 @@ private fun LinearLayout.addHomeChoice(
             .filter { it.isNotBlank() }.joinToString(". ")
     ViewCompat.setAccessibilityDelegate(row, buttonForScreenReaders)
     row.setOnClickListener { onClick() }
+}
+
+/** [value] under [title], where the row has the one beside the other. */
+private fun putBelow(title: TextView, value: TextView) {
+    val beside = value.parent as ViewGroup
+    val row = beside.parent as LinearLayout
+    val column = LinearLayout(row.context).apply { orientation = LinearLayout.VERTICAL }
+    val place = title.layoutParams
+    row.addView(column, row.indexOfChild(title), place)
+    row.removeView(title)
+    row.removeView(beside)
+    beside.removeView(value)
+    column.addView(title, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.MATCH_PARENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+    column.addView(value, LinearLayout.LayoutParams(
+            LinearLayout.LayoutParams.WRAP_CONTENT, LinearLayout.LayoutParams.WRAP_CONTENT))
+    value.gravity = Gravity.START or Gravity.CENTER_VERTICAL
+    value.updatePadding(bottom = title.paddingBottom)
+    title.updatePadding(bottom = 0)
 }
 
 private val buttonForScreenReaders = object : AccessibilityDelegateCompat() {

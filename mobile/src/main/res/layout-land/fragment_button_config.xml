@@ -214,6 +214,14 @@
             app:layout_constraintStart_toEndOf="@+id/watch_display_border"
             app:layout_constraintTop_toBottomOf="@+id/physical_buttons_hint" />
 
+        <!-- Where the watch and its buttons end. In Material Expressive the blocks below start there. -->
+        <androidx.constraintlayout.widget.Barrier
+            android:id="@+id/controls_top_end"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:barrierDirection="bottom"
+            app:constraint_referenced_ids="watch_display_border,playback_icons,watch_button_container" />
+
         <TextView
             android:id="@+id/swipe_gestures_caption"
             style="@style/SvtfsCaption.Side"

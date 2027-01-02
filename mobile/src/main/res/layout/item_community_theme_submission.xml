@@ -18,13 +18,11 @@
 
         <TextView
             android:id="@+id/submission_status"
+            style="@style/SvtfsStatusText"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:fontFamily="@font/google_sans"
             android:includeFontPadding="false"
-            android:letterSpacing="0.04"
-            android:textAllCaps="true"
-            android:textSize="11sp"
             android:textStyle="bold" />
 
         <TextView

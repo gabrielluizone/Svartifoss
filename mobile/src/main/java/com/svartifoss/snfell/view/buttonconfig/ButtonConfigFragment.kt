@@ -11,10 +11,12 @@ import android.widget.ImageView
 import android.widget.Switch
 import androidx.annotation.StringRes
 import androidx.appcompat.widget.TooltipCompat
+import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.content.ContextCompat
 import androidx.core.view.AccessibilityDelegateCompat
 import androidx.core.view.ViewCompat
 import androidx.core.view.accessibility.AccessibilityNodeInfoCompat
+import androidx.core.view.updateLayoutParams
 import androidx.fragment.app.Fragment
 import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
@@ -49,6 +51,7 @@ import com.svartifoss.snfell.config.buttons.ButtonConfig
 import com.svartifoss.snfell.view.settings.FaceScopedPreferenceDataStore
 import com.svartifoss.snfell.config.buttons.SharedControls
 import com.svartifoss.snfell.view.mainactivity.MainActivity
+import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.watchface.QuickPanelEditorActivity
 import com.svartifoss.snfell.databinding.FragmentButtonConfigBinding
 import com.svartifoss.snfell.databinding.ItemSwipeGestureBinding
@@ -192,6 +195,10 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
         setupTouchZone(binding.iconRight, ScreenQuadrant.RIGHT, R.string.touch_zone_right)
         setupCenterButton()
         binding.playbackIcons.root.setOnClickListener { openPlaybackIcons() }
+        // On its side, and with no watch, the blocks would cover the watch.
+        binding.controlsTopEnd?.takeIf { PhoneTheme.isExpressive(requireContext()) }?.let { end ->
+            binding.swipeGesturesCaption.updateLayoutParams<ConstraintLayout.LayoutParams> { topToBottom = end.id }
+        }
         setupSwipeGestureRows()
         setupScreenButtonRows()
         // Last, matching the screen: the hand gesture is the one input here that not every watch
