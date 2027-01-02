@@ -74,11 +74,21 @@ object FaceElements {
             SceneFaces.of(face)?.placed?.contains(part) != true
 
     /**
+     * The layouts that settle by themselves what a text that does not fit does. A bubble of Chat is as
+     * wide as its words, and the header of Metadata leaves two lines to the title so that its table
+     * has room, whatever was stored for it when nothing asked.
+     */
+    private val OWN_LINES: Map<String, Set<SceneLine.Part>> = mapOf(
+            "chat" to setOf(SceneLine.Part.TITLE, SceneLine.Part.ARTIST),
+            "metadata" to setOf(SceneLine.Part.TITLE))
+
+    /**
      * Whether it can be chosen what a [part] that does not fit does on [face]. A text that is drawn
      * along an arc or a band has one line there, which becomes smaller and is then cut.
      */
     fun linesCanBeChosen(face: String?, part: SceneLine.Part): Boolean =
-            !isPictured(face, part) || SceneFaces.of(face)?.lined?.contains(part) == true
+            if (isPictured(face, part)) SceneFaces.of(face)?.lined?.contains(part) == true
+            else OWN_LINES[face]?.contains(part) != true
 
     /** Faces whose awake composition draws the playing app's mark. */
     val SOURCE_ICON_FACES: Set<String> = ThemeAppearance.ALLOWED_BASE_FACES - WITHOUT_SOURCE_ICON
