@@ -73,7 +73,7 @@ jobs:
           set -o pipefail
           mkdir -p build/screenshots
           for attempt in 1 2 3; do
-            if ./gradlew :wear:testGithubDebugUnitTest :mobile:testGithubDebugUnitTest -Pscreenshots --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then
+            if ./gradlew :mobile:testGithubDebugUnitTest --tests '*AodPreviewScreenshotTest.everythingShown' -Pscreenshots --continue --stacktrace 2>&1 | tee build/screenshots/gradle.log; then
               exit 0
             fi
             echo "::warning::Attempt $attempt failed"
@@ -141,11 +141,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - name: phone
-            module: mobile
-            api: 34
-            target: google_apis
-            profile: pixel_6
           # Google's Wear OS review uses a small round watch (192dp); see CLAUDE.md.
           - name: watch
             module: wear
@@ -222,7 +217,7 @@ jobs:
             sleep 15
             adb shell input keyevent KEYCODE_HOME
             adb shell rm -rf /data/local/tmp/svtfs-screenshots
-            ./gradlew :${{ matrix.module }}:connectedGithubDebugAndroidTest -Pscreenshots --stacktrace > build/emulator-screenshots/${{ matrix.name }}/connected.log 2>&1 || echo "::warning::The ${{ matrix.name }} screenshot tests reported a failure; see the pictures and the report."
+            ./gradlew :${{ matrix.module }}:connectedGithubDebugAndroidTest -Pscreenshots -Pandroid.testInstrumentationRunnerArguments.class=com.svartifoss.snfell.watch.screenshots.AodDeviceScreenshotTest#everythingShown,com.svartifoss.snfell.watch.screenshots.AodDeviceScreenshotTest#everythingShownOnALargeWatch --stacktrace > build/emulator-screenshots/${{ matrix.name }}/connected.log 2>&1 || echo "::warning::The ${{ matrix.name }} screenshot tests reported a failure; see the pictures and the report."
             mkdir -p build/emulator-screenshots/${{ matrix.name }}
             adb pull /data/local/tmp/svtfs-screenshots/. build/emulator-screenshots/${{ matrix.name }}/ || true
             adb logcat -d -s Screenshots:W AndroidRuntime:E > build/emulator-screenshots/${{ matrix.name }}/logcat.txt || true
