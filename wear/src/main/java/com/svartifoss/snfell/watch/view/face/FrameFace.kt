@@ -178,7 +178,7 @@ private fun BoxScope.FrameHeaderRow(state: NowPlayingFaceState, screen: Dp, cont
                         // The card is a dark tonal surface, so this is the one label here that
                         // reads against the card itself rather than against a filled chip.
                         color = Color.White.copy(alpha = .62f),
-                        fontFamily = state.artistFont,
+                        fontFamily = state.artistFontOfTime,
                         fontSize = (FaceGeometry.Frame.TRACK_TIME_TEXT_SIZE_SP / smaller).sp,
                         textAlign = TextAlign.End)
             }

@@ -2304,6 +2304,11 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.textArtist.letterSpacing = artistTypography.trackingEm
         binding.textTitle.alpha = titleTypography.alpha
         binding.textArtist.alpha = artistTypography.alpha
+        // Another letter case is written at once, unless a new song is on its way in with it.
+        if (binding.textTitle !in classicSlideArrivals && binding.textTitle.text?.toString() != classicTitleShown)
+            binding.textTitle.text = classicTitleShown
+        if (binding.textArtist !in classicSlideArrivals && binding.textArtist.text?.toString() != classicArtistShown)
+            binding.textArtist.text = classicArtistShown
         applyClassicFont()
         applyClassicTrackTimeTypography()
         applyClassicSourceIcon()
@@ -3089,6 +3094,13 @@ class MainActivity : WearCompanionWatchActivity(),
     private var classicTitleText: String = ""
     private var classicArtistText: String = ""
 
+    /** The two in the letter case that is picked for them. A message in the artist's place is the
+     *  app's own sentence and stays as it is written. */
+    private val classicTitleShown: String
+        get() = if (titleLineIsStatus) classicTitleText else titleTypography.case.apply(classicTitleText)
+    private val classicArtistShown: String
+        get() = if (artistLineIsStatus) classicArtistText else artistTypography.case.apply(classicArtistText)
+
     /** The deferred half of an in-flight slide, per line, so a second track change replaces the
      *  first instead of both landing. */
     private val classicSlideArrivals = mutableMapOf<TextView, Runnable>()
@@ -3096,13 +3108,13 @@ class MainActivity : WearCompanionWatchActivity(),
     /** Sets the classic face's title, sliding the old one out and the new one in. */
     private fun setClassicTitle(text: CharSequence?) {
         classicTitleText = text?.toString().orEmpty()
-        slideClassicTrackText(binding.textTitle, titleTypography.alpha) { classicTitleText }
+        slideClassicTrackText(binding.textTitle, titleTypography.alpha) { classicTitleShown }
     }
 
     /** Sets the classic face's artist line - see [setClassicTitle]. */
     private fun setClassicArtist(text: CharSequence?) {
         classicArtistText = text?.toString().orEmpty()
-        slideClassicTrackText(binding.textArtist, artistTypography.alpha) { classicArtistText }
+        slideClassicTrackText(binding.textArtist, artistTypography.alpha) { classicArtistShown }
     }
 
     /**
@@ -3182,8 +3194,8 @@ class MainActivity : WearCompanionWatchActivity(),
             view.animate().cancel()
             view.translationX = 0f
         }
-        binding.textTitle.text = classicTitleText
-        binding.textArtist.text = classicArtistText
+        binding.textTitle.text = classicTitleShown
+        binding.textArtist.text = classicArtistShown
     }
 
     /**
