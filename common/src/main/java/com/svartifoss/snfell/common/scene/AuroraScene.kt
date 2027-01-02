@@ -246,7 +246,7 @@ internal object AuroraScene : Scene() {
                     close()
                 }
                 canvas.drawPath(side, shade(LinearGradient(0f, y, 0f, SHORE,
-                        mix(rock, snow, if (lit) .9f else .3f), mix(rock, snow, if (lit) .22f else 0f), Shader.TileMode.CLAMP)))
+                        mix(rock, snow, if (lit) .5f else .14f), mix(rock, snow, if (lit) .12f else 0f), Shader.TileMode.CLAMP)))
             }
         }
         canvas.drawRect(0f, SHORE, SIZE, SIZE, shade(LinearGradient(0f, SHORE, 0f, SIZE,
@@ -262,7 +262,7 @@ internal object AuroraScene : Scene() {
 
     override fun lines(now: SceneMoment): List<SceneLine> = listOf(
             SceneLine(SceneLine.Part.CLOCK, y = 27f, size = 13f, color = faded(WHITE, .85f),
-                    width = SceneMath.lineWidth(27f, 13f, 12f), top = 13f),
+                    width = SceneMath.lineWidth(27f, 13f, 12f), top = 13f, marksPause = true),
             SceneLine(SceneLine.Part.TITLE, y = 176f, size = 18f, color = WHITE,
                     width = SceneMath.lineWidth(176f, 18f, 16f), top = 160f, min = 12f),
             SceneLine(SceneLine.Part.ARTIST, y = 191f, size = 12f, color = mix(now.colors.m[80], WHITE, .25f),
@@ -286,9 +286,10 @@ internal object AuroraScene : Scene() {
             canvas.drawLine(x, low, x + 1.6f, low - 12f - 15f * scatter(ray + 7), pen.stroke(now.ink(.1f + .16f * scatter(ray + 31)), 1f, round = true))
         }
         val ridge = ridgeOf(now.title, now.artist)
-        // The ends of the ridge stay off the edge of the glass.
+        // The ends of the ridge stay off the edge of the glass, and its summits under the clock.
         val edge = SceneMath.halfWidth(SHORE, 6f)
         canvas.save()
+        canvas.translate(0f, 7f)
         canvas.clipRect(CENTER - edge, 0f, CENTER + edge, SIZE)
         canvas.drawPath(ridge.outline(pen.shape { }), pen.stroke(now.ink(.24f), 1f))
         if (now.showProgress && !now.isMessage) {
@@ -298,10 +299,10 @@ internal object AuroraScene : Scene() {
         }
         canvas.restore()
         now.clock?.let {
-            pen.text(it, CENTER, 104f, Lettering(SceneFont(now.clockFamily, 300), 40f), now.ink(.88f))
+            pen.text(it, CENTER, 101f, Lettering(SceneFont(now.clockFamily, 300), 40f), now.ink(.88f))
         }
         if (now.showTitle) {
-            pen.line(now.title, CENTER, 174f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.6f), 140f, min = 12f)
+            pen.line(now.title, CENTER, 178f, Lettering(SceneFont(now.titleFamily), 13f), now.ink(.6f), 140f, min = 12f)
         }
     }
 }

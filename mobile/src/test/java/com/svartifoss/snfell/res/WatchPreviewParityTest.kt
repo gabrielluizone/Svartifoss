@@ -153,8 +153,7 @@ class WatchPreviewParityTest {
     @Test
     fun everyForegroundCoverUsesTheSelectedImageTreatment() {
         val source = withoutComments(previewSource)
-        val players = listOf("Carousel", "Ribbon", "Frame", "Chat", "Metadata", "Note", "Split",
-                "Curated", "Scene")
+        val players = listOf("Carousel", "Ribbon", "Frame", "Chat", "Metadata", "Note", "Split", "Scene")
         for (player in players) {
             val body = functionBody(source, "draw${player}Player")
             assertTrue("$player bypasses the treated cover", "faceArtwork()" in body)

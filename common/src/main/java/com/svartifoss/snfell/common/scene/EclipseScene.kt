@@ -171,7 +171,8 @@ internal object EclipseScene : Scene() {
     }
 
     override fun lines(now: SceneMoment): List<SceneLine> = listOf(
-            SceneLine(SceneLine.Part.CLOCK, y = 72f, size = 12.5f, color = faded(WHITE, .74f), width = 66f, top = 58f),
+            SceneLine(SceneLine.Part.CLOCK, y = 72f, size = 12.5f, color = faded(WHITE, .74f), width = 66f, top = 58f,
+                    marksPause = true),
             SceneLine(SceneLine.Part.TIME, now.time(drawnUp = false), y = 161f, size = 11f,
                     color = faded(WHITE, .62f), width = 70f, top = 149f))
 

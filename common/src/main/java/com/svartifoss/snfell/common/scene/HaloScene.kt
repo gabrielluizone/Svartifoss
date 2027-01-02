@@ -47,7 +47,8 @@ internal object HaloScene : Scene() {
 
     private class Halo(song: SceneSong, pen: ScenePen) : Prepared() {
         private val ground = ground(song, pen)
-        private val ring = ring(song, pen)
+        private val ring = ring(song, pen, crowned = false)
+        private val dim = ring(song, pen, crowned = true)
         private val cover = stillCover(song, pen)
         private val disc = CoverDisc(SUN, song.coverShape)
         private val edge = coverEdge(song, CENTER, SUN_Y, SUN, .6f)
@@ -67,7 +68,7 @@ internal object HaloScene : Scene() {
             val beat = if (now.details) beatOf(now, tempo, decay = 2.4f) else 0f
             if (now.ground) pen.picture(ground)
             pen.glow(CENTER, SUN_Y, SUN + 24f + 5f * beat, light, .42f + .14f * beat)
-            pen.picture(ring, if (now.isMessage) .5f else .34f)
+            pen.picture(if (now.details) dim else ring, if (now.isMessage) .5f else .34f)
             if (!now.isMessage) {
                 val at = dogAt(now.heard)
                 canvas.save()
@@ -133,9 +134,10 @@ internal object HaloScene : Scene() {
 
     /**
      * The ring alone. Its inner edge is sharp and its light runs out beyond it, as in the sky, where
-     * the colours lie in that order too. A second arc opens away from it at its top, where they touch.
+     * the colours lie in that order too. [crowned], a second arc opens away from it at its top, where
+     * they touch.
      */
-    private fun ring(song: SceneSong, pen: ScenePen): Bitmap {
+    private fun ring(song: SceneSong, pen: ScenePen, crowned: Boolean): Bitmap {
         val inner = mix(song.colors.m[70], WHITE, .1f)
         val middle = mix(song.colors.s[80], WHITE, .45f)
         val outer = song.colors.t[70]
@@ -144,7 +146,7 @@ internal object HaloScene : Scene() {
             val rise = smooth(-4.5f, 0f, from)
             val aside = abs(x - CENTER)
             val above = SUN_Y - RING - aside * aside / 190f - y
-            val arc = .5f * exp(-aside / 20f) * smooth(-3f, 0f, above) * exp(-maxOf(0f, above) / 5f)
+            val arc = if (!crowned) 0f else .7f * exp(-aside / 20f) * smooth(-3f, 0f, above) * exp(-maxOf(0f, above) / 5f)
             val strength = maxOf(rise * exp(-maxOf(0f, from) / 7.5f), arc) * smooth(HORIZON + 1f, HORIZON - 9f, y)
             if (strength < .004f) 0 else {
                 val color = if (from < 2f) mix(inner, middle, smooth(-3f, 2f, from)) else mix(middle, outer, smooth(2f, 11f, from))

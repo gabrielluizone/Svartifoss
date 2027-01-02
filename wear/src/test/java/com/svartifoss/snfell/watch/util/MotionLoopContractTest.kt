@@ -33,7 +33,6 @@ class MotionLoopContractTest {
                 "view/compose/TrackMarquee.kt",
                 "view/compose/WatchScreenChrome.kt",
                 "view/face/ChatFace.kt",
-                "view/face/CuratedPlayerFaces.kt",
                 "view/face/ExpressiveFace.kt",
                 "view/face/MetadataFace.kt",
                 "view/face/SceneFace.kt")

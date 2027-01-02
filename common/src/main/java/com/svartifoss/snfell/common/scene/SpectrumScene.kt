@@ -184,7 +184,7 @@ internal object SpectrumScene : Scene() {
 
     override fun lines(now: SceneMoment): List<SceneLine> = listOf(
             SceneLine(SceneLine.Part.CLOCK, y = 31f, size = 13f, color = faded(WHITE, .8f),
-                    width = SceneMath.lineWidth(31f, 13f, 12f), top = 17f),
+                    width = SceneMath.lineWidth(31f, 13f, 12f), top = 17f, marksPause = true),
             SceneLine(SceneLine.Part.TITLE, y = 174f, size = 17f, color = WHITE,
                     width = SceneMath.lineWidth(174f, 17f, 16f), top = 159f, min = 12f),
             SceneLine(SceneLine.Part.ARTIST, y = 189f, size = 12f, color = now.colors.m[80],
