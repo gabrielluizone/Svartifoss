@@ -13,6 +13,17 @@ import kotlin.math.min
 import kotlin.math.roundToInt
 import kotlin.math.sqrt
 
+/**
+ * Where a stretch of [shown] pixels starts on a cover of [side] so that [middle] is in its middle
+ * and no part of it is past the edge.
+ *
+ * A cover shown whole comes out of the division a hair wider than itself at some sizes (72
+ * dp on a 384 or 432 pixel watch), and a range that ends before zero throws. On the thread that draws, that
+ * closed the app; on the one that makes the pictures, the layout stayed empty.
+ */
+internal fun startOnCover(middle: Float, shown: Float, side: Int): Float =
+        (middle - shown / 2f).coerceIn(0f, max(0f, side - shown))
+
 /** A cover as the scenes cut it: always from the square in its middle. */
 class SceneCover(val bitmap: Bitmap) {
     private val side = min(bitmap.width, bitmap.height)
@@ -31,8 +42,8 @@ class SceneCover(val bitmap: Bitmap) {
         val scale = max(width, height) / side * zoom
         val shownWidth = width / scale
         val shownHeight = height / scale
-        val fromLeft = (side * focusX - shownWidth / 2f).coerceIn(0f, side - shownWidth)
-        val fromTop = (side * focusY - shownHeight / 2f).coerceIn(0f, side - shownHeight)
+        val fromLeft = startOnCover(side * focusX, shownWidth, side)
+        val fromTop = startOnCover(side * focusY, shownHeight, side)
         setLocalMatrix(Matrix().apply {
             setTranslate(-left - fromLeft, -top - fromTop)
             postScale(scale, scale)
