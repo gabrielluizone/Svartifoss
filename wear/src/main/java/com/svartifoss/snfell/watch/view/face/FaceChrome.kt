@@ -1967,7 +1967,7 @@ private fun HeldTitleText(
             textAlign = textAlign,
             maxLines = maxLines,
             overflow = TextOverflow.Ellipsis,
-            modifier = if (scrolls) drawn.trackMarquee() else drawn,
+            modifier = (if (scrolls) drawn.trackMarquee() else drawn).shaded(LocalTextStyle.current.shadow, fontSize),
             onTextLayout = { result ->
                 val held = TitleBand.heldSize(
                         fontSize.value, minFontSize.value, result.getLineBottom(0),
@@ -2023,7 +2023,8 @@ private fun ShrinkToFitTitleText(
             softWrap = false,
             // Each shrink step is invisible until the size settles, so the user never sees the
             // intermediate too-large frame the layout pass measured to trigger the next step.
-            modifier = modifier.graphicsLayer { alpha = if (ready) 1f else 0f },
+            modifier = modifier.graphicsLayer { alpha = if (ready) 1f else 0f }
+                    .shaded(LocalTextStyle.current.shadow, fontSize),
             onTextLayout = { result ->
                 if (result.hasVisualOverflow && fontSize > minFontSize) {
                     fontSize = (fontSize.value - 1f).coerceAtLeast(minFontSize.value).sp
@@ -2072,7 +2073,8 @@ private fun SmartTitleText(
             textAlign = textAlign,
             maxLines = maxLines,
             overflow = TextOverflow.Ellipsis,
-            modifier = modifier.graphicsLayer { alpha = if (ready) 1f else 0f },
+            modifier = modifier.graphicsLayer { alpha = if (ready) 1f else 0f }
+                    .shaded(LocalTextStyle.current.shadow, fontSize),
             onTextLayout = { result ->
                 when {
                     !result.hasVisualOverflow -> {
@@ -2752,6 +2754,7 @@ private fun ArtistLineTextPass(
         fontFamily: FontFamily
 ) {
     val spec = state.artistTypography
+    val drawnSize = if (spec.scale == 1f) fontSize else spec.scaled(fontSize.value).sp
     Text(
             // Unlike AdaptiveTitleText there is no size cascade and no sibling composables here,
             // so the style can be handed straight to the one Text.
@@ -2769,7 +2772,7 @@ private fun ArtistLineTextPass(
             },
             text = spec.case.apply(text),
             color = if (spec.alpha == 1f) color else color.copy(alpha = color.alpha * spec.alpha),
-            fontSize = if (spec.scale == 1f) fontSize else spec.scaled(fontSize.value).sp,
+            fontSize = drawnSize,
             fontWeight = if (spec.weight == 400) fontWeight else FontWeight(spec.weight),
             fontStyle = state.artistFontStyle,
             fontFamily = fontFamily,
@@ -2778,7 +2781,7 @@ private fun ArtistLineTextPass(
             textAlign = state.blockTextAlign(textAlign),
             maxLines = 1,
             overflow = TextOverflow.Ellipsis,
-            modifier = modifier
+            modifier = modifier.shaded(shadow, drawnSize)
     )
 }
 
@@ -2863,6 +2866,7 @@ private fun TitleLineTextPass(
         shadow: Shadow?
 ) {
     val spec = state.titleTypography
+    val drawnSize = if (spec.scale == 1f) fontSize else spec.scaled(fontSize.value).sp
     Text(
             style = LocalTextStyle.current.let { base ->
                 var style = base
@@ -2877,7 +2881,7 @@ private fun TitleLineTextPass(
             },
             text = spec.case.apply(text),
             color = if (spec.alpha == 1f) color else color.copy(alpha = color.alpha * spec.alpha),
-            fontSize = if (spec.scale == 1f) fontSize else spec.scaled(fontSize.value).sp,
+            fontSize = drawnSize,
             fontWeight = if (spec.weight == 400) fontWeight else FontWeight(spec.weight),
             fontStyle = state.titleFontStyle,
             fontFamily = fontFamily,
@@ -2886,7 +2890,7 @@ private fun TitleLineTextPass(
             textAlign = state.blockTextAlignOrNull(textAlign),
             maxLines = maxLines,
             overflow = TextOverflow.Ellipsis,
-            modifier = modifier
+            modifier = modifier.shaded(shadow, drawnSize)
     )
 }
 
@@ -2939,7 +2943,7 @@ internal fun TrackTimeText(
             maxLines = maxLines,
             overflow = overflow,
             onTextLayout = { if (it.hasVisualOverflow && part > .5f) part -= .05f },
-            modifier = modifier.then(line.modifier),
+            modifier = modifier.then(line.modifier).shaded(held.shadow, state.trackTimeTextSize(fontSize)),
             style = LocalTextStyle.current.held(held).let {
                 if (fontFeatures == null) it else it.copy(fontFeatureSettings = fontFeatures)
             }

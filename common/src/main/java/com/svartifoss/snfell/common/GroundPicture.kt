@@ -2,6 +2,8 @@ package com.svartifoss.snfell.common
 
 import com.svartifoss.snfell.common.color.BackdropBand
 import com.svartifoss.snfell.common.color.Legibility
+import kotlin.math.ceil
+import kotlin.math.max
 import kotlin.math.min
 
 /**
@@ -25,14 +27,14 @@ class GroundPicture(val width: Int, val height: Int, private val pixels: IntArra
         return pixels[row * width + column] or OPAQUE
     }
 
-    /** The part between these edges, as fractions of the screen. */
-    fun band(left: Float, right: Float, top: Float, bottom: Float): BackdropBand {
-        val samples = FloatArray(BackdropBand.COLUMNS * BackdropBand.ROWS)
+    /** The part between these edges, as fractions of the screen, read in [rows] from top to bottom. */
+    fun band(left: Float, right: Float, top: Float, bottom: Float, rows: Int = BackdropBand.ROWS): BackdropBand {
+        val samples = FloatArray(BackdropBand.COLUMNS * rows)
         var count = 0
-        BackdropBand.forEachSamplePoint(left, right, top, bottom) { x, y ->
+        BackdropBand.forEachSamplePoint(left, right, top, bottom, rows) { x, y ->
             samples[count++] = Legibility.luminance(colorAt(x, y)).toFloat()
         }
-        return BackdropBand.of(samples, count, BackdropBand.ROWS) ?: WindowColors.BLACK_GROUND
+        return BackdropBand.of(samples, count, rows) ?: WindowColors.BLACK_GROUND
     }
 
     /** Where a window writes: everything but the rim, which a round watch keeps text away from. */
@@ -97,13 +99,20 @@ class GroundPicture(val width: Int, val height: Int, private val pixels: IntArra
                         pixels[it] or OPAQUE)
             })
 
-    fun band(area: TextArea): BackdropBand = band(area.left, area.right, area.top, area.bottom)
+    /** The part that text in [area] lies on. What is taller than a line is read in every row, or the
+     *  steps of a stair that two lines run over would fall between a few of them. */
+    fun band(area: TextArea): BackdropBand {
+        val tall = area.bottom - area.top
+        return band(area.left, area.right, area.top, area.bottom,
+                if (tall <= ONE_LINE) BackdropBand.ROWS else max(BackdropBand.ROWS, ceil(tall * height).toInt() + 1))
+    }
 
     companion object {
         /** The side of the small drawing a ground is read off. */
         const val SIDE_PX = 48
 
         private const val EDGE = .14f
+        private const val ONE_LINE = .13f
         private const val TRACK_SAMPLES = 25
         private const val OPAQUE = 0xFF000000.toInt()
     }
