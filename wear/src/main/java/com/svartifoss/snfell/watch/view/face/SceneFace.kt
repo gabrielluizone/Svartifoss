@@ -201,7 +201,7 @@ private fun SceneMoment.take(face: SceneFace, state: NowPlayingFaceState, colors
     ground = state.sceneGround
     details = state.sceneDetails
     countdownDrain = state.countdownDrain
-    showHeard = state.showInternalProgress
+    showHeard = state.showInternalProgress || !face.drawsHeard
     rest = face.scene.rest
     heardInk = state.progressColor.takeIf { state.progressColorChosen }
     showButtons = state.showsButtons

@@ -752,6 +752,21 @@ object FaceGeometry {
         const val HEADER_ARTIST_TRACKING_EM = .18f
         const val HEADER_TITLE_SP = 13f
 
+        /**
+         * How many lines the title may take before it runs into the one being sung, which is in the
+         * middle of the screen: [screenDp] is the width of the screen, and the two scales are the
+         * sizes chosen for the title and for the artist above it, 0 where there is none.
+         */
+        fun headTitleLines(screenDp: Float, titleScale: Float, artistScale: Float): Int {
+            val room = screenDp * (.5f - HEADER_TOP) - CURRENT_LINE_HEIGHT_SP / 2f -
+                    HEADER_ARTIST_SP * HEADER_LEADING * artistScale
+            // A tenth of a line too many is only the space under its letters.
+            return (room / (HEADER_TITLE_SP * HEADER_LEADING * titleScale) + .1f).toInt().coerceAtLeast(1)
+        }
+
+        /** How high a line of the running head is, in parts of its letters. */
+        private const val HEADER_LEADING = 1.2f
+
         /** The lines before and after the one being sung, one row each. */
         const val NEIGHBOUR_SP = 12f
         const val NEIGHBOUR_LINE_HEIGHT_SP = 15f

@@ -219,7 +219,9 @@ private fun androidx.compose.foundation.layout.BoxWithConstraintsScope.Header(
                     fontWeight = state.titleFontWeight,
                     fontStyle = state.titleFontStyle,
                     fontFamily = state.titleFont,
-                    typography = state.titleTypography)
+                    typography = state.titleTypography,
+                    maxLines = FaceGeometry.Verse.headTitleLines(screen.value, state.titleTypography.scale,
+                            if (visibility.artist) state.artistTypography.scale else 0f))
         }
     }
 }
