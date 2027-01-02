@@ -22,14 +22,19 @@ import kotlin.math.sin
  * A lamp box of cut paper, seen a little from above. Sheets in the cover's colours lie one behind the
  * other, each with a smaller and lower opening than the one in front of it and its shadow on the
  * next, and the cover glows at the bottom. The time of day is written on the second sheet, which is
- * dark whatever the cover is. The sheets drift against each other, the nearest the most, which is what makes them deep.
- * Light runs along the cut edge of the front sheet as the song goes on.
+ * dark whatever the cover is. The sheets drift against each other, the nearest the most, which is
+ * what makes them deep. Light runs along the cut edge of the front sheet as the song goes on.
  */
 internal object DepthScene : Scene() {
     private const val SHEETS = 5
     private const val AROUND = 2f * PI.toFloat()
     private const val STEPS = 120
     private const val SPARE = 1.13f
+
+    /** How far the front sheet drifts to each side, and how far it reaches past the glass for that. */
+    private const val ASIDE = 2.7f
+    private const val ALONG = 2f
+    private const val PAST = 4f
 
     /** The size of each opening, from the front sheet to the one that lies on the cover. */
     private val OPENING = floatArrayOf(74f, 60.5f, 55f, 49.5f, 44.5f)
@@ -44,7 +49,7 @@ internal object DepthScene : Scene() {
     private class Room(val left: Float, val top: Float, val width: Float, val height: Float)
 
     private val ROOM = Array(SHEETS) { sheet ->
-        if (sheet == 0) Room(0f, 0f, SIZE, SIZE) else {
+        if (sheet == 0) Room(-PAST, -PAST, SIZE + 2f * PAST, SIZE + 2f * PAST) else {
             val tall = ceil(OPENING[sheet - 1] * 1.08f * SPARE)
             val wide = ceil(tall * 1.1f)
             Room(CENTER - wide, MIDDLE[sheet - 1] - tall, wide * 2f, tall * 2f)
@@ -110,8 +115,8 @@ internal object DepthScene : Scene() {
             canvas.drawCircle(CENTER, middle, reach, pen.shade(cover))
             window?.night(canvas, now.moonHeard)
             val drifts = now.details && now.decorated
-            val x = if (drifts) 2.7f * sin(now.seconds * .62f * pace) else 1.4f
-            val y = if (drifts) 2f * sin(now.seconds * .43f * pace + 1.1f) else .9f
+            val x = if (drifts) ASIDE * sin(now.seconds * .62f * pace) else 1.4f
+            val y = if (drifts) ALONG * sin(now.seconds * .43f * pace + 1.1f) else .9f
             for (sheet in SHEETS - 1 downTo 0) {
                 // The front sheet is the ground: without it the others float on the chosen background.
                 if (sheet == 0 && !now.ground) continue
@@ -171,7 +176,7 @@ internal object DepthScene : Scene() {
         canvas.restore()
         val paper = Path().apply {
             fillType = Path.FillType.EVEN_ODD
-            addRect(-2f, -2f, SIZE + 2f, SIZE + 2f, Path.Direction.CW)
+            addRect(-PAST - 1f, -PAST - 1f, SIZE + PAST + 1f, SIZE + PAST + 1f, Path.Direction.CW)
             addPath(edges[sheet])
         }
         val near = mix(song.colors.m[14], 0xFF101218.toInt(), .15f)
