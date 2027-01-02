@@ -20,6 +20,7 @@ import androidx.core.graphics.ColorUtils
 import com.svartifoss.snfell.common.AccentFloorStyle
 import com.svartifoss.snfell.common.AlbumFillSlot
 import com.svartifoss.snfell.common.GlassEdge
+import com.svartifoss.snfell.common.GradientPaint
 import com.svartifoss.snfell.common.OverlayBackdropPatterns
 import com.svartifoss.snfell.common.PaletteTransforms
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
@@ -48,9 +49,11 @@ class PlayerBackgroundDrawable(
         /** The cover shape chosen for a layout without a window of its own, see [CoverFrame]. */
         private val frame: CoverShape? = null,
         /** Whether the glass is round, for a wash that draws a line along its edge. */
-        private val round: Boolean = true
+        private val round: Boolean = true,
+        /** Whether this stands for what a Compose layout draws, see [GradientPaint]. */
+        wholeGradients: Boolean = false
 ) : Drawable() {
-    private val paint = Paint(Paint.ANTI_ALIAS_FLAG)
+    private val paint = GradientPaint(Paint.ANTI_ALIAS_FLAG).apply { whole = wholeGradients }
     private val stroke = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         style = Paint.Style.STROKE
         strokeCap = Paint.Cap.ROUND

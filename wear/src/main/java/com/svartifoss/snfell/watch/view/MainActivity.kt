@@ -6456,7 +6456,9 @@ class MainActivity : WearCompanionWatchActivity(),
             materialSurface = currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor,
             materialSurfaceSoftened = colorTreatment == "desaturated",
             density = density,
-            round = resources.configuration.isScreenRound).also { it.heard = heard }
+            round = resources.configuration.isScreenRound,
+            // A Compose layout draws its own, and this one is what its text is measured on.
+            wholeGradients = screenFace in composeFaces).also { it.heard = heard }
 
     /** Keep the bezel scrubber inert whenever another full-screen surface owns input. Merely
      * fading the ring to alpha=0 is insufficient because an invisible View remains hit-testable. */
