@@ -171,7 +171,9 @@ internal object CountdownScene : Scene() {
                 write(pen, cover, .27f * time.alpha)
                 pen.canvas.save()
                 pen.canvas.clipRect(0f, lerp(rows.top, rows.bottom, now.heard), SIZE, SIZE)
+                pen.through(now.heardInk)
                 write(pen, cover, time.alpha)
+                pen.through(null)
                 pen.canvas.restore()
             } else {
                 write(pen, if (now.countdownDrain && now.flow < .5f) still else filled, time.alpha)

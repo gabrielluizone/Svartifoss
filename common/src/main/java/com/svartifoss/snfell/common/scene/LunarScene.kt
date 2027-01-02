@@ -50,9 +50,11 @@ internal object LunarScene : Scene() {
                 canvas.drawCircle(stars[index], stars[index + 1], stars[index + 2],
                         pen.fill(faded(WHITE, stars[index + 3])))
             }
-            pen.glow(CENTER - MOON * .45f, MOON_Y, MOON * 1.75f, light,
+            pen.glow(CENTER - MOON * .45f, MOON_Y, MOON * 1.75f, now.lit(light),
                     .1f + .22f * if (now.isMessage) 0f else now.heard)
+            pen.through(now.heardInk)
             pen.picture(moon, CENTER - MOON, MOON_Y - MOON, 2f * MOON, 2f * MOON)
+            pen.through(null)
 
             // The shadow is made again only when it has moved by a point of the screen.
             val edge = shadowAt(now)

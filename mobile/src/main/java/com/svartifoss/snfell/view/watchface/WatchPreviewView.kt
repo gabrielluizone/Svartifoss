@@ -14707,7 +14707,7 @@ class WatchPreviewView @JvmOverloads constructor(
         countdownDrain = this@WatchPreviewView.countdownDrain
         showHeard = internalProgressVisible || !scene.drawsHeard
         rest = scene.scene.rest
-        heardInk = if (progressMode == MiscPreferences.WEAR_PROGRESS_COLOR_MODE.defaultValue) null
+        heardInk = if (!showHeard || progressMode == MiscPreferences.WEAR_PROGRESS_COLOR_MODE.defaultValue) null
                 else resolveTint(progressMode, progressCustom, progressDesaturated)
         showButtons = playerControlsVisible && screenThemeSpec().iconAlpha > 0f
         next = if (scene.key in SceneFaces.SHOWS_NEXT) scenes.nextOf(sampleNextArt, coverTreatment) else null
