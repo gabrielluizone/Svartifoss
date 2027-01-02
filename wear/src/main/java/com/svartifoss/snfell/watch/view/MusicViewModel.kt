@@ -424,8 +424,17 @@ class MusicViewModel @Inject constructor(
             return true
         }
 
-        val multiplier = if (buttonInfo.buttonCode == SpecialButtonCodes.TURN_ROTARY_CW ||
-                buttonInfo.buttonCode == SpecialButtonCodes.TURN_ROTARY_CCW) {
+        val rotary = buttonInfo.buttonCode == SpecialButtonCodes.TURN_ROTARY_CW ||
+                buttonInfo.buttonCode == SpecialButtonCodes.TURN_ROTARY_CCW
+        if (rotary && (action.key == StandardActions.ACTION_VOLUME_UP ||
+                        action.key == StandardActions.ACTION_VOLUME_DOWN) &&
+                Preferences.getBoolean(preferences.value!!, MiscPreferences.WEAR_NATIVE_VOLUME_STEPS)) {
+            stepVolume(action.key == StandardActions.ACTION_VOLUME_UP)
+            popupVolumeBar.call()
+            return true
+        }
+
+        val multiplier = if (rotary) {
             Preferences.getInt(preferences.value!!, MiscPreferences.ROTATING_CROWN_SENSITIVITY) / 100f
         } else {
             1f
@@ -517,6 +526,8 @@ class MusicViewModel @Inject constructor(
             phoneConnection.sendPlayFromSearch(query)
         }
     }
+
+    fun stepVolume(up: Boolean) = phoneConnection.stepVolume(up)
 
     fun updateVolume(newVolume: Float) {
         volume.value = newVolume

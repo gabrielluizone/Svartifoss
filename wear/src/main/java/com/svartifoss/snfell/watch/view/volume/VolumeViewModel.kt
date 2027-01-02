@@ -47,6 +47,8 @@ class VolumeViewModel @Inject constructor(
         }
     }
 
+    fun stepVolume(up: Boolean) = phoneConnection.stepVolume(up)
+
     /** Sets an absolute volume (0f..1f), optimistically reflected before the phone confirms it -
      *  the same shape `MusicViewModel.updateVolume` uses for the primary player. */
     fun setVolume(newVolume: Float) {

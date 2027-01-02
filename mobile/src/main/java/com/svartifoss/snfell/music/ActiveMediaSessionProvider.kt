@@ -466,6 +466,14 @@ class ActiveMediaSessionProvider @Inject constructor(private val context: Contex
     init {
         this.idlePlayers = ArrayList()
         this.mediaCallback = object : MediaController.Callback() {
+            override fun onAudioInfoChanged(info: MediaController.PlaybackInfo) {
+                // Cast volume is owned by the remote session. It need not change any local
+                // stream setting, so the phone's volume ContentObserver may never see it.
+                if (info.playbackType == MediaController.PlaybackInfo.PLAYBACK_TYPE_REMOTE) {
+                    reportResolvedSession("remote volume changed")
+                }
+            }
+
             override fun onPlaybackStateChanged(state: PlaybackState?) {
                 val controller = currentController
                 rememberPublished(controller, state)

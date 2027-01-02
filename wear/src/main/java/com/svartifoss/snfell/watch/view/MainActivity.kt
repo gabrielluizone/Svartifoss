@@ -6292,6 +6292,10 @@ class MainActivity : WearCompanionWatchActivity(),
 
     private val phoneVolumeListener = Observer<Float> {
         binding.volumeBar.volume = it
+        if (overlayActive && activeOverlayKind == OverlayKind.VOLUME) {
+            applyVolumeOverlayStyle()
+            volumeCrownFeedback.confirmed(it)
+        }
         panelBlockViews?.onVolume(it)
     }
 
@@ -7840,6 +7844,13 @@ class MainActivity : WearCompanionWatchActivity(),
             }
 
             val volumeBefore = binding.volumeBar.volume
+            if (Preferences.getBoolean(preferences, MiscPreferences.WEAR_NATIVE_VOLUME_STEPS)) {
+                if (volumeCrownFeedback.requestStep(volumeBefore, delta, multipler, ev.eventTime)) {
+                    viewModel.stepVolume(delta > 0f)
+                    showVolumeBar()
+                }
+                return true
+            }
             val volumeChange = delta * 0.0011f * multipler
             binding.volumeBar.incrementVolume(volumeChange)
             viewModel.updateVolume(binding.volumeBar.volume)

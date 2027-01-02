@@ -604,6 +604,14 @@ class PhoneConnection @Inject constructor(@ApplicationContext private val contex
         }
     }
 
+    /** Each turn is relative to the phone's live session, even while a reply is in flight. */
+    fun stepVolume(up: Boolean) {
+        val direction = if (up) android.media.AudioManager.ADJUST_RAISE else android.media.AudioManager.ADJUST_LOWER
+        scope?.launchWithErrorHandling(context, musicState) {
+            sendToPhone(CommPaths.MESSAGE_ADJUST_VOLUME, ByteBuffer.allocate(Int.SIZE_BYTES).putInt(direction).array())
+        }
+    }
+
     fun sendVolume(newVolume: Float) {
         scope?.launchWithErrorHandling(context, musicState) {
             nextVolume = -1f

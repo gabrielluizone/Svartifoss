@@ -53,6 +53,10 @@ object MiscPreferences {
     val WEAR_ROTARY_ACTION: PreferenceDefinition<String> =
             SimplePreferenceDefinition("wear_rotary_action", "")
 
+    /** Let the active media session choose the size of each crown volume step. */
+    val WEAR_NATIVE_VOLUME_STEPS: PreferenceDefinition<Boolean> =
+            SimplePreferenceDefinition("wear_native_volume_steps", true)
+
     val HAPTIC_FEEDBACK: PreferenceDefinition<Boolean> = SimplePreferenceDefinition("haptic_feedback", true)
 
     // Global input settings, owned by the phone. Calibration is explicit; choosing the
@@ -1793,7 +1797,7 @@ object MiscPreferences {
      *  the config export/import feature - add new preferences here too when adding them above. */
     val EXPORTABLE: List<PreferenceDefinition<*>> = listOf(
             ALWAYS_SHOW_TIME, PAUSE_ON_SWIPE_EXIT, WEAR_PAUSE_OFF_WRIST, WEAR_PAUSE_ASLEEP, ROTATING_CROWN_OFF_PERIOD, ROTATING_CROWN_SENSITIVITY,
-            ROTARY_SEEK, WEAR_ROTARY_ACTION, HAPTIC_FEEDBACK, APP_LANGUAGE, APP_ICON_STYLE,
+            ROTARY_SEEK, WEAR_ROTARY_ACTION, WEAR_NATIVE_VOLUME_STEPS, HAPTIC_FEEDBACK, APP_LANGUAGE, APP_ICON_STYLE,
             WEAR_HAND_GESTURE_MODE, WEAR_PINCH_SCOPE, WEAR_PINCH_ARM_DOWN, WEAR_ARM_GESTURE, WEAR_ARM_SENSITIVITY, WEAR_PINCH_SENSITIVITY, WEAR_PINCH_MAX_GAP,
             WEAR_PINCH_COOLDOWN, WEAR_PINCH_CALIBRATION,
             DISABLE_PHYSICAL_DOUBLE_CLICK_IN_AMBIENT, AUTO_START_MODE,

@@ -12,6 +12,7 @@ import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.livedata.observeAsState
 import androidx.preference.PreferenceManager
+import com.matejdro.wearutils.preferences.definition.Preferences
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.watch.input.CrownSensitivity
@@ -37,9 +38,8 @@ import dagger.hilt.android.AndroidEntryPoint
  * Full-screen volume control: a draggable ring plus step buttons, reachable only by assigning
  * "Open volume screen" to a button, gesture or quick-panel slot - additional to, never a
  * replacement for, the existing rotary/gesture-triggered transient overlay in `MainActivity`,
- * which this screen does not touch. The crown still adjusts volume here, over the identical
- * [PhoneConnection.sendVolume] path, because it would be a stranger control otherwise on the one
- * screen whose entire purpose is volume.
+ * which this screen does not touch. Both screens use the same crown preference. The draggable
+ * ring and buttons continue to send absolute levels.
  */
 @AndroidEntryPoint
 class VolumeActivity : ComponentActivity() {
@@ -91,9 +91,16 @@ class VolumeActivity : ComponentActivity() {
             val delta = -RotaryEncoderHelper.getRotaryAxisValue(ev) *
                     RotaryEncoderHelper.getScaledScrollFactor(this)
             // The player's own mapping: the user's sensitivity and deadzone included.
-            val change = CrownSensitivity.scaled(delta, PreferenceManager.getDefaultSharedPreferences(this))
+            val prefs = PreferenceManager.getDefaultSharedPreferences(this)
+            val change = CrownSensitivity.scaled(delta, prefs)
             if (change != 0f) {
                 val before = viewModel.volume.value ?: 0f
+                if (Preferences.getBoolean(prefs, MiscPreferences.WEAR_NATIVE_VOLUME_STEPS)) {
+                    if (crownFeedback.requestStep(before, delta, CrownSensitivity.multiplier(prefs), ev.eventTime)) {
+                        viewModel.stepVolume(delta > 0f)
+                    }
+                    return true
+                }
                 viewModel.step(change)
                 crownFeedback.turned(before, viewModel.volume.value ?: before, change)
             }
@@ -110,6 +117,7 @@ class VolumeActivity : ComponentActivity() {
         // unmistakable from its arc and percentage, so the label reads better as chrome nobody has
         // to look past.
         setTitle(R.string.volume_screen_title)
+        viewModel.volume.observe(this) { crownFeedback.confirmed(it) }
 
         val prefs = PreferenceManager.getDefaultSharedPreferences(this)
         // The panel settings are face-scoped, so they are read through the *same* appearance
