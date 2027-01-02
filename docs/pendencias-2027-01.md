@@ -4,24 +4,7 @@ Passagem de trabalho para a próxima IA. Tudo o que está descrito aqui está na
 
 ## Comece por aqui
 
-**O código do telefone dos últimos commits nunca foi compilado.** O notebook ficou sem memória durante a compilação. Os commits são estes, do mais antigo ao mais novo:
-
-- `fix: read a song as liked when either of the player's buttons says so`
-- `feat: darken a selected button among light ones`
-- `feat: give icons a color with a variant for dark and for light grounds`
-- `feat: redesign the icon window and the window of a menu action`
-- `fix: correct three things found by reading the code that was never compiled`
-
-O que se sabe de cada módulo:
-
-| Módulo | Estado |
-| --- | --- |
-| `common` | Compila. Um teste de `RowSurfaceTest` falhou, e a correção (`LIGHTEST_CHOSEN` de 46 para 44) foi conferida só por conta, sem rodar o teste. |
-| `wear` | A última compilação parou em dois imports que faltavam em `MainActivity`. Eles foram acrescentados, mas não compilou de novo depois disso. |
-| `mobile` | Nunca compilado com as cores dos ícones, a janela nova de ícones e a janela nova das ações do menu. |
-
-1. Veja o resultado do fluxo **Tests** no GitHub para o último commit da `master`. Ele compila os três módulos e roda os testes sem usar o notebook.
-2. Corrija o que ele acusar. Os arquivos mais prováveis são `view/IconPickerWindow.kt`, `view/BuiltInIconPicker.kt`, `view/buttonconfig/GesturePickerFragment.kt`, `view/actionlist/ActionEditorActivity.kt` e `view/watchface/WatchPreviewView.kt`.
+**Tudo compila e as suítes passam.** O fluxo **Tests** do GitHub compila os três módulos e roda os testes de `common`, `wear` e `mobile`. Na primeira compilação apareceram um erro em `WatchPreviewView.kt` e um teste de `ScrollBarShapeTest` que falhava; os dois estão corrigidos. O que falta é ver nos aparelhos o que a seção 2 lista. As telas que dá para abrir sem aparelho saem como imagens no fluxo **Screenshots** (branch `screenshots`).
 
 Para compilar no notebook: uma compilação por vez, com as outras sessões e compilações fechadas. São 15 GB de memória, e duas compilações juntas derrubam a máquina.
 
@@ -87,10 +70,8 @@ Nada desta lista foi visto em uma tela ainda:
 
 ### 3. Acabamentos
 
-- Em Playback icons (`PlaybackIconsDialog`), a janela de ícones abre sem as cores. A cor do mesmo botão é escolhida na janela dele, em Controls.
-- Acrescentar ao `CLAUDE.md`: `IconInk`, `IconPickerWindow`, os endereços `app-glyph://`, `RowSurface.active`/`chosen` e os níveis de volume (`VolumeLevels`, `VolumeHold`).
-- Rodar as três suítes de testes (`common`, `wear`, `mobile`) no código final.
-- Os textos novos estão em inglês e em português do Brasil. As outras línguas ficam para a passada única antes da 5.0.
+- Feito: as cores em Playback icons, as notas no `CLAUDE.md` e as três suítes no código final.
+- Os textos novos estão em inglês e em português do Brasil, menos os nomes das cores dos ícones (`icon_color_red` e as outras quatro), só em inglês. As outras línguas ficam para a passada única antes da 5.0.
 
 ### 4. Limpeza nos aparelhos de teste
 
