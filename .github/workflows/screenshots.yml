@@ -103,39 +103,15 @@ jobs:
           retention-days: 3
           if-no-files-found: warn
 
-      # Each job puts its own folder on the screenshots branch as soon as it is done, so a slow
-      # job never holds back the others' pictures. The branch keeps one commit, no history.
-      - name: Publish to the screenshots branch
+      - name: Put them on this branch
         if: always()
         shell: bash
-        env:
-          FOLDER: ${{ github.ref_name }}/jvm
-          SOURCE: build/screenshots
-          SHA: ${{ github.sha }}
-          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           set -eu
-          [ -d "$SOURCE" ] || { echo "Nothing to publish"; exit 0; }
-          git config --global user.name "github-actions[bot]"
-          git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          url="https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git"
-          for attempt in 1 2 3 4 5; do
-            rm -rf branch
-            if git clone -q --depth 1 -b screenshots "$url" branch; then old=$(git -C branch rev-parse HEAD); else
-              mkdir branch; git -C branch init -q -b screenshots; old=""; fi
-            rm -rf "branch/$FOLDER" branch/screenshots-* branch/README.md branch/emulator-phone branch/emulator-watch branch/jvm; mkdir -p "branch/$FOLDER"
-            cp -r "$SOURCE"/. "branch/$FOLDER/"
-            printf '%s\n' "Taken from $SHA by $RUN_URL" > "branch/$FOLDER/SOURCE.txt"
-            cd branch
-            git checkout -q --orphan fresh
-            git add -A
-            git commit -q -m "Screenshots ($FOLDER) of $SHA"
-            if [ -n "$old" ]; then lease="--force-with-lease=screenshots:$old"; else lease="--force"; fi
-            if git push -q $lease "$url" fresh:screenshots; then exit 0; fi
-            cd ..
-            sleep $((attempt * 5))
-          done
-          exit 1
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf out; cp -r build/screenshots out
+          git add -f out; git commit -q -m "out [skip ci]"; git push -q origin HEAD:refs/heads/${{ github.ref_name }}
 
       - name: Keep the reports of a failed run
         if: failure()
