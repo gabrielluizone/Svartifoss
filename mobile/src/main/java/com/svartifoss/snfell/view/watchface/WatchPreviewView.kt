@@ -1046,8 +1046,10 @@ class WatchPreviewView @JvmOverloads constructor(
             }
             return flexPreviewTypeface(if (title) titleTypographySpec else artistTypographySpec, axes)
         }
+        // The View faces make the regular Google Sans bold themselves, which is narrower and lighter
+        // than its own bold: a name that fits its line there was cut here.
         val base = trackTextFontBase(title) ?: return styledPreviewTypeface(
-                if (bold) fontBold else fontRegular, bold, spec)
+                if (bold && face != "classic" && face != "matejdro") fontBold else fontRegular, bold, spec)
         return styledPreviewTypeface(base, bold, spec)
     }
 
