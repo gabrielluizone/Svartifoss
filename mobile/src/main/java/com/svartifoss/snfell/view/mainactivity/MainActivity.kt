@@ -119,6 +119,11 @@ class MainActivity : WearCompanionPhoneActivity(),
     private companion object {
         const val STATE_WAITING_FOR_WELCOME = "waitingForWelcome"
 
+        /** How long the first frame gets to reach the screen where Android does not say that it has
+         *  (before Android 10), and how long it is waited for where it does. */
+        const val FIRST_FRAME_MS = 100L
+        const val FIRST_FRAME_AT_MOST_MS = 500L
+
         /** Fallback refresh for a player that moves the active entry without publishing a new
          *  PlaybackState. The controller callback normally beats this. */
         const val QUEUE_SELECTION_SETTLE_MS = 300L
@@ -377,22 +382,26 @@ class MainActivity : WearCompanionPhoneActivity(),
         startMain(freshLaunch = savedInstanceState == null, afterWelcome = false)
     }
 
+    /** Below Android 12 no system splash covers the start. The launcher leaves as soon as the welcome
+     *  screen is asked for, and everything would be black until that is drawn. So there the opening's
+     *  background is on the screen first, and the welcome screen goes on from the same one. */
     private fun openWelcome() {
-        // Below Android 12 no system splash covers the start. The launcher would leave as soon as
-        // the welcome screen is asked for, and the screen would be black until it is drawn. So the
-        // opening's background is on the screen first, and the welcome screen starts from the same.
-        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S && animationsEnabled(this)) {
-            welcomeIsNext = true
-            window.setBackgroundDrawable(ColorDrawable(PhoneTheme.background(this)))
-            val decor = window.decorView
-            decor.doOnPreDraw {
-                // Once that first frame is up. Somebody who left during it gets the rest on return.
-                decor.postOnAnimation { lifecycleScope.launch { lifecycle.withResumed { launchWelcome() } } }
-            }
-        } else launchWelcome()
+        welcomeIsNext = true
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S || !animationsEnabled(this)) return launchWelcome()
+        window.setBackgroundDrawable(ColorDrawable(PhoneTheme.background(this)))
+        val decor = window.decorView
+        // Somebody who leaves before that gets the welcome screen on return.
+        val open = Runnable { lifecycleScope.launch { lifecycle.withResumed { launchWelcome() } } }
+        decor.doOnPreDraw {
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
+                decor.viewTreeObserver.registerFrameCommitCallback { decor.postOnAnimation(open) }
+                decor.postDelayed(open, FIRST_FRAME_AT_MOST_MS)
+            } else decor.postDelayed(open, FIRST_FRAME_MS)
+        }
     }
 
     private fun launchWelcome() {
+        if (!welcomeIsNext) return
         welcomeIsNext = false
         welcomeLauncher.launch(Intent(this, WelcomeActivity::class.java)
                 .addFlags(Intent.FLAG_ACTIVITY_NO_ANIMATION))
