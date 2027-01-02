@@ -3241,7 +3241,7 @@ internal const val TRACK_TEXT_SLIDE_IN_MS = 230
  * every non-static mode - so without this the same change would be animated two or three times
  * over, each nested copy starting its own slide from the text the one above had already swapped.
  */
-private val LocalTrackTextSlideActive = compositionLocalOf { false }
+internal val LocalTrackTextSlideActive = compositionLocalOf { false }
 
 /** The text to draw right now, and the modifier that carries it through the change. */
 @Stable

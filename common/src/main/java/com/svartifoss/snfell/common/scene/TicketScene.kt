@@ -164,8 +164,12 @@ internal object TicketScene : Scene() {
             SceneLine(SceneLine.Part.TIME, now.time(drawnUp = true, withLength = false), y = 207f, size = 16f,
                     color = faded(WHITE, .7f), width = 2f * halfWidth(207f, 7f), top = 190f, marksPause = true))
 
-    /** What there is to say stands on the ticket, but straight. */
     override fun block(now: SceneMoment): SceneBlock? = message(now, top = 80f, bottom = 152f, width = 156f)
+
+    /** What there is to say is printed on the ticket, as the song is. */
+    override fun lies(part: SceneLine.Part, now: SceneMoment, into: ScenePose): Boolean =
+            now.isMessage && (part == SceneLine.Part.TITLE || part == SceneLine.Part.ARTIST) &&
+                    into.lie(TILT, CENTER, MIDDLE_Y)
 
     override fun speed(now: SceneMoment): Float = now.pace(ROOM)
 

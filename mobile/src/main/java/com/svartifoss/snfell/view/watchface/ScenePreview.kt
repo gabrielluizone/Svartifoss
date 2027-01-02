@@ -18,12 +18,14 @@ import com.svartifoss.snfell.common.scene.Scene
 import com.svartifoss.snfell.common.scene.SceneClock
 import com.svartifoss.snfell.common.scene.SceneColors
 import com.svartifoss.snfell.common.scene.SceneCover
+import com.svartifoss.snfell.common.scene.SceneDeal
 import com.svartifoss.snfell.common.scene.SceneFonts
 import com.svartifoss.snfell.common.scene.SceneIcon
 import com.svartifoss.snfell.common.scene.SceneLine
 import com.svartifoss.snfell.common.scene.SceneMath
 import com.svartifoss.snfell.common.scene.SceneMoment
 import com.svartifoss.snfell.common.scene.ScenePen
+import com.svartifoss.snfell.common.scene.ScenePose
 import com.svartifoss.snfell.common.scene.SceneSong
 import com.svartifoss.snfell.common.scene.SceneStage
 import com.svartifoss.snfell.view.settings.WatchFontCatalog
@@ -38,6 +40,10 @@ internal class ScenePreview(private val context: Context, redraw: () -> Unit) {
     /** The frame being drawn. The preview fills it in. */
     val now = SceneMoment()
     val clock = SceneClock()
+
+    /** The songs of a layout that deals them, see [SceneDeal]. */
+    val deal = SceneDeal()
+    private val pose = ScenePose()
 
     private val pen = ScenePen(fonts)
     private val stage = SceneStage(fonts, redraw)
@@ -63,6 +69,7 @@ internal class ScenePreview(private val context: Context, redraw: () -> Unit) {
     /** Drop prepared layers too. A worker can still hold its copy until it finishes. */
     fun clearArtwork() {
         stage.clear()
+        deal.clear()
         cover = null
         filteredFrom = null
         next = null
@@ -114,16 +121,50 @@ internal class ScenePreview(private val context: Context, redraw: () -> Unit) {
 
     /**
      * Draws [scene] on the round screen of [size] pixels whose corner is at [left], [top]. A preview
-     * that only makes one picture of itself has to [wait] for the scene's own.
+     * that only makes one picture of itself has to [wait] for the scene's own. In a scene that deals
+     * its songs the next one is dealt at [nowMs] where [dealt], and its cards are drawn by [drawCard].
      */
-    fun draw(canvas: Canvas, scene: Scene, song: SceneSong, left: Float, top: Float, size: Float, wait: Boolean) {
+    fun draw(
+            canvas: Canvas, scene: Scene, song: SceneSong, left: Float, top: Float, size: Float, wait: Boolean,
+            dealt: Boolean = false, nowMs: Long = 0L
+    ) {
         stage.show(scene, song, wait)
         // The last song's are shown until then, and nothing in place of another layout's.
-        val shown = stage.shown?.takeIf { it.scene === scene && it.song.scale == song.scale } ?: return
+        val shown = stage.shown?.takeIf { it.scene === scene && it.song.scale == song.scale }
+        deal.show(shown?.takeIf { scene.deals }, dealt)
+        if (shown == null) return
+        if (scene.deals) deal.advance(nowMs, dealt, hasNext = now.next != null && now.details && !now.isMessage)
         canvas.save()
         canvas.translate(left, top)
         pen.on(canvas, size) { shown.pictures.draw(pen, now) }
         canvas.restore()
+    }
+
+    /** One card of the pile, [SceneMoment.card]. Its text goes over it, and the next card over both. */
+    fun drawCard(canvas: Canvas, left: Float, top: Float, size: Float) {
+        val card = now.card ?: return
+        canvas.save()
+        canvas.translate(left, top)
+        pen.on(canvas, size) { card.shown.pictures.drawCard(pen, now) }
+        canvas.restore()
+    }
+
+    /** What [write] writes lies as the thing it is written on does, where that is not straight. */
+    inline fun lying(
+            canvas: Canvas, scene: Scene, part: SceneLine.Part, left: Float, top: Float, size: Float, write: () -> Unit
+    ) {
+        val turned = lay(canvas, scene, part, left, top, size)
+        write()
+        if (turned) canvas.restore()
+    }
+
+    fun lay(
+            canvas: Canvas, scene: Scene, part: SceneLine.Part, left: Float, top: Float, size: Float
+    ): Boolean {
+        if (!scene.lies(part, now, pose)) return false
+        canvas.save()
+        pose.onto(canvas, scaleOf(size), left, top)
+        return true
     }
 
     /** The ordinary text of [scene]. Call it after [draw]. */

@@ -26,6 +26,11 @@ internal object LamplightScene : Scene() {
     private const val SLEEVE = 74f
     private const val TILT = -6f
     private const val RECORD = 33f
+
+    /** The sticky note, and how it lies. */
+    private const val NOTE_TOP = 139f
+    private const val NOTE_BOTTOM = 181f
+    private const val NOTE_TILT = 1.5f
     private const val LINE_Y = 190f
     private const val TURN = 33.3f / 60f * 360f
 
@@ -49,7 +54,8 @@ internal object LamplightScene : Scene() {
                 floatArrayOf(.4f, .8f, 1f), Shader.TileMode.CLAMP)
         private val label = mix(song.colors.s[55], 0xFFD8C8A8.toInt(), .2f)
         private val note = noteOf(song.colors)
-        private val noteBox = RectF(CENTER - 66f, 139f, CENTER + 66f, 181f)
+        private val noteBox = RectF(CENTER - 66f, NOTE_TOP, CENTER + 66f, NOTE_BOTTOM)
+        private val pose = ScenePose()
         private val mug = mix(0xFFE9DFD0.toInt(), song.colors.t[80], .3f)
         private val steam = Path()
         private val graphite = 0xFF4A4740.toInt()
@@ -93,7 +99,8 @@ internal object LamplightScene : Scene() {
                     }
                 }
                 canvas.save()
-                canvas.rotate(1.5f, CENTER, (noteBox.top + noteBox.bottom) / 2f)
+                lies(SceneLine.Part.TITLE, now, pose)
+                pose.onto(canvas)
                 canvas.drawRect(noteBox.left + 1.5f, noteBox.top + 2f, noteBox.right + 1.5f, noteBox.bottom + 2f, pen.fill(faded(BLACK, .3f)))
                 canvas.drawRect(noteBox, pen.fill(note))
                 canvas.drawRect(noteBox.left, noteBox.top, noteBox.right, noteBox.top + 5f, pen.fill(faded(mix(note, BLACK, .2f), .4f)))
@@ -154,6 +161,11 @@ internal object LamplightScene : Scene() {
             SceneLine(SceneLine.Part.TIME, now.time(drawnUp = false), y = 205f, size = 10f,
                     color = faded(0xFFF3E9D8.toInt(), .55f), width = SceneMath.lineWidth(205f, 10f, 14f), top = 195f))
 
+    /** The names are written on the note. Without it they stand on the desk, or on the background. */
+    override fun lies(part: SceneLine.Part, now: SceneMoment, into: ScenePose): Boolean =
+            now.details && (part == SceneLine.Part.TITLE || part == SceneLine.Part.ARTIST) &&
+                    into.lie(NOTE_TILT, CENTER, (NOTE_TOP + NOTE_BOTTOM) / 2f)
+
     override fun speed(now: SceneMoment): Float = when {
         !now.playing || now.isMessage -> 0f
         now.decorated && now.details -> 20f
@@ -166,13 +178,14 @@ internal object LamplightScene : Scene() {
         canvas.rotate(TILT, SLEEVE_X, SLEEVE_Y)
         canvas.drawRect(SLEEVE_X - SLEEVE / 2f, SLEEVE_Y - SLEEVE / 2f, SLEEVE_X + SLEEVE / 2f, SLEEVE_Y + SLEEVE / 2f,
                 pen.stroke(now.ink(.16f), 1f))
+        // The clock is written on the sleeve, and the title under it on nothing.
+        now.clock?.let {
+            pen.text(it, SLEEVE_X, SLEEVE_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
+        }
         canvas.restore()
         if (now.showProgress && !now.isMessage) {
             canvas.drawLine(lineLeft, LINE_Y, lerp(lineLeft, lineRight, now.heard.coerceIn(0f, 1f)), LINE_Y,
                     pen.stroke(now.ink(.5f), 1.2f, round = true))
-        }
-        now.clock?.let {
-            pen.text(it, SLEEVE_X, SLEEVE_Y + 11f, Lettering(SceneFont(now.clockFamily), 30f), now.ink(.85f))
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, 160f, Lettering(SceneFont(now.titleFamily), 12f), now.ink(.5f), 124f, min = 12f)
