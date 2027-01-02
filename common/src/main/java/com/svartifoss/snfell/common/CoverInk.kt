@@ -103,20 +103,30 @@ object CoverInk {
      * both, black has to be readable in the darkest part as well, or a letter or two would be gone.
      */
     private fun goesDark(solid: Int, band: BackdropBand, size: Size): Boolean {
+        if (!blackReads(band)) return false
         val darkest = minOf(band.low, band.darkPart).toDouble()
-        if (Legibility.ratioToLuminance(Legibility.BLACK, darkest) < Legibility.TEXT) return false
+        // A title of two lines runs down into the shade that a theme lays over the lower half.
+        if (size == Size.LARGE && band.typical > VERY_PALE && blackReadsOn(band.darkest)) return true
         return (band.typical > Size.LARGE.white && band.low > PALE) ||
                 (Legibility.luminance(solid) < darkest && Legibility.ratioToLuminance(solid, darkest) >= size.ratio)
     }
 
     /**
-     * What a line in a colour of the cover starts from: [base], or the lighter tone of it that the
-     * [cover] as a whole asks for. The darker one is for [letters] to find, where the line lies.
+     * What a line in a colour of the cover starts from, so that one which read before it was measured
+     * where it lies keeps its look: [base] at the tone that the [cover] as a whole asks for. A darker
+     * one only counts where the whole of that is pale. On anything else it is for [letters] to find.
      */
-    fun lifted(base: Int, cover: BackdropBand?, size: Size): Int {
+    fun startOf(base: Int, cover: BackdropBand?, size: Size): Int {
         val adapted = Legibility.over(base, cover ?: return base, size.ratio)
-        return if (Legibility.luminance(adapted) > Legibility.luminance(base)) adapted else base
+        val lighter = Legibility.luminance(adapted) > Legibility.luminance(base)
+        return if (lighter || (blackReads(cover) && cover.typical > Size.SMALL.white)) adapted else base
     }
+
+    /** Whether black can be read on [band] from end to end. */
+    private fun blackReads(band: BackdropBand): Boolean = blackReadsOn(minOf(band.low, band.darkPart))
+
+    private fun blackReadsOn(ground: Float): Boolean =
+            Legibility.ratioToLuminance(Legibility.BLACK, ground.toDouble()) >= Legibility.TEXT
 
     private fun settled(designed: Int, band: BackdropBand, size: Size, light: Boolean): Int {
         val solid = designed or OPAQUE
@@ -198,6 +208,9 @@ object CoverInk {
 
     /** What three quarters of a line have to be lighter than, for black to be its ink. */
     private const val PALE = .35f
+
+    /** And what most of a title has to be lighter than, for the rest of it not to matter. */
+    private const val VERY_PALE = .55f
 
     /** The luminance on which the quieter lettering of a scene still reads, and the steps of a
      *  twentieth in which its cover is taken there. */

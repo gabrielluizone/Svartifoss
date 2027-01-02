@@ -138,12 +138,32 @@ class CoverInkTest {
     }
 
     @Test
-    fun `a colour starts from its lighter tone and never from a darker one`() {
+    fun `a title of two lines stays black down into the shade of a pale cover`() {
+        // White from the top, and the floor a theme lays over the lower half.
+        val shaded = BackdropBand(.63f, .27f, 1f, .65f, .27f, .8f, .62f, .64f)
+        assertEquals(CoverInk.Letters(Legibility.BLACK), CoverInk.letters(Legibility.WHITE, shaded))
+        // A small line has too little of itself on the paler part.
+        assertTrue(CoverInk.letters(Legibility.WHITE, shaded, small).shadowed)
+        // And where black is gone at the foot of it, white keeps its shadow.
+        val night = shaded.copy(low = .12f)
+        assertEquals(CoverInk.Letters(Legibility.WHITE, shadowed = true), CoverInk.letters(Legibility.WHITE, night))
+    }
+
+    @Test
+    fun `a colour starts from the tone that read before, and from a darker one only on a pale cover`() {
         val blue = 0xFF4A5BD0.toInt()
-        assertTrue(Legibility.luminance(CoverInk.lifted(blue, BackdropBand.uniform(.05f), small)) >
+        assertTrue(Legibility.luminance(CoverInk.startOf(blue, BackdropBand.uniform(.05f), small)) >
                 Legibility.luminance(blue))
-        assertEquals(blue, CoverInk.lifted(blue, white, small))
-        assertEquals(blue, CoverInk.lifted(blue, null, small))
+        assertEquals(blue, CoverInk.startOf(blue, null, small))
+        val pale = BackdropBand(.6f, .38f, .9f, .6f, .45f, .8f)
+        for (artist in artists) {
+            val start = CoverInk.startOf(artist, pale, small)
+            assertEquals("$artist", Legibility.over(artist, pale, small.ratio), start)
+            // And it stays as it is where the line lies on the paler part of that.
+            assertEquals("$artist", CoverInk.Letters(start), CoverInk.letters(start, BackdropBand.uniform(.9f), small))
+        }
+        // Hills under a sun ask for black, which is nothing for the sky above them.
+        assertEquals(artists[1], CoverInk.startOf(artists[1], BackdropBand(.4f, .05f, .8f, .5f, .2f, .7f, .06f, .8f), small))
     }
 
     @Test
