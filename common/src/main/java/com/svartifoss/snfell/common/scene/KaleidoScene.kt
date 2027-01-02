@@ -49,19 +49,35 @@ internal object KaleidoScene : Scene() {
             // Without its ground the glass is a ring, with the chosen background inside and around it.
             val glass = if (now.ground) around else band
             val lies = if (now.ground) pen.shade(cover) else pen.stroke(BLACK, BAND).apply { shader = cover }
-            for (wedge in 0 until WEDGES) {
-                canvas.save()
-                canvas.rotate(wedge * WEDGE - 90f)
-                if (wedge % 2 == 1) {
-                    canvas.rotate(WEDGE)
-                    canvas.scale(1f, -1f)
+            fun wedges() {
+                for (wedge in 0 until WEDGES) {
+                    canvas.save()
+                    canvas.rotate(wedge * WEDGE - 90f)
+                    if (wedge % 2 == 1) {
+                        canvas.rotate(WEDGE)
+                        canvas.scale(1f, -1f)
+                    }
+                    // The cover turns under a wedge that stays where it is.
+                    canvas.rotate(turned)
+                    canvas.drawArc(glass, -turned - OVERLAP, WEDGE + 2f * OVERLAP, now.ground, lies)
+                    canvas.restore()
                 }
-                // The cover turns under a wedge that stays where it is.
-                canvas.rotate(turned)
-                canvas.drawArc(glass, -turned - OVERLAP, WEDGE + 2f * OVERLAP, now.ground, lies)
-                canvas.restore()
             }
             val heard = if (now.isMessage) 0f else now.heard
+            // What was heard is in the colour chosen for that, and the rest in the cover's own.
+            if (now.heardInk == null || heard < 1f) wedges()
+            now.heardInk?.takeIf { heard > 0f }?.let { ink ->
+                canvas.save()
+                if (heard < 1f) canvas.clipPath(pen.shape {
+                    moveTo(0f, 0f)
+                    arcTo(around, -90f, heard * 360f)
+                    close()
+                })
+                pen.through(ink)
+                wedges()
+                pen.through(null)
+                canvas.restore()
+            }
             if (heard < 1f) {
                 val dark = faded(BLACK, .72f)
                 canvas.drawArc(glass, heard * 360f - 90f, 360f - heard * 360f, now.ground,

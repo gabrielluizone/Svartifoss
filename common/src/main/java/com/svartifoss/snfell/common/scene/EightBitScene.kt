@@ -133,7 +133,7 @@ internal object EightBitScene : Scene() {
         val ground = mix(INSIDE, song.colors.m[40], .75f)
         box(canvas, LEFT + 9f, TOP - 11f, width, TAG, ground)
         text(said, LEFT + 9f + width / 2f, TOP + 4.2f, letters,
-                song.type.artist.ink(Legibility.on(song.artistInk ?: WHITE, ground)))
+                song.type.artist.ink(song.artistOn(ground) ?: Legibility.on(WHITE, ground)))
     }
 
     /** A white box with cut corners, [color] inside. */

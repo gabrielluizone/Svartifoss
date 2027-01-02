@@ -76,12 +76,14 @@ internal object PorteiraScene : Scene() {
             val heard = if (now.isMessage) rest else now.heard
             val y = sunAt(heard, now.ground)
             if (now.ground) pen.picture(sky)
-            if (now.details) pen.glow(CENTER, y, SUN * 2.6f, sunset, .45f * (1f - .5f * heard))
+            if (now.details) pen.glow(CENTER, y, SUN * 2.6f, now.lit(sunset), .45f * (1f - .5f * heard))
             if (now.ground) {
                 canvas.save()
                 canvas.clipRect(0f, 0f, SIZE, HORIZON)
             }
+            pen.through(now.heardInk)
             disc.draw(pen, cover, CENTER, y, heard = now.moonHeard)
+            pen.through(null)
             if (now.ground) canvas.restore()
             if (now.details) {
                 for (one in 0 until BIRDS) {

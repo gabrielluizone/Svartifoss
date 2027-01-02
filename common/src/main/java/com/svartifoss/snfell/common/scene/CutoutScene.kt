@@ -11,7 +11,6 @@ import android.graphics.Shader
 import com.svartifoss.snfell.common.TextCase
 import com.svartifoss.snfell.common.TitleTextMode
 import com.svartifoss.snfell.common.WatchTypography
-import com.svartifoss.snfell.common.color.Legibility
 import com.svartifoss.snfell.common.scene.SceneColors.Companion.faded
 import com.svartifoss.snfell.common.scene.SceneMath.CENTER
 import com.svartifoss.snfell.common.scene.SceneMath.SIZE
@@ -242,7 +241,9 @@ internal object CutoutScene : Scene() {
             pen.picture(colored, 0f, top, SIZE, height, UNREAD * now.flow)
             lockup.lit(pen, now.heard) {
                 if (now.flow < 1f) pen.picture(grey, 0f, top, SIZE, height)
+                pen.through(now.heardInk)
                 if (now.flow > 0f) pen.picture(colored, 0f, top, SIZE, height, now.flow)
+                pen.through(null)
             }
         }
 
@@ -253,7 +254,7 @@ internal object CutoutScene : Scene() {
                     canvas.translate(0f, -top)
                     song.type.title.effects?.let { around(it, song.type.title.alpha) }
                     val paint = when {
-                        song.titleInk != null -> fill(Legibility.on(song.titleInk, BLACK))
+                        song.titleInk != null -> fill(song.titleOn(BLACK) ?: song.titleInk)
                         song.cover != null -> shade(song.cover.shader(0f, 0f, SIZE, SIZE))
                         else -> shade(LinearGradient(0f, TOP, 0f, BOTTOM, song.colors.m[80], song.colors.m[50],
                                 Shader.TileMode.CLAMP))

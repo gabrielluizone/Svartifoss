@@ -43,6 +43,8 @@ internal object SideAScene : Scene() {
     private class Record(song: SceneSong, pen: ScenePen) : Prepared() {
         private val window = song.coverShape?.let { CoverWindow(it, LABEL, LABEL, LABEL) }
         private val label = label(song, pen, window)
+        private val titleType = song.type.title
+        private val artistType = song.type.artist
         private val letters = song.title.length
         private val others = song.artist.length
         private val title = ArcText(pen, song.type.title.said(song.title, TextCase.UPPERCASE),
@@ -71,8 +73,10 @@ internal object SideAScene : Scene() {
             if (now.isMessage) return
             val first = if (now.showTitle) letters else 0
             val second = if (now.showArtist) others else 0
-            if (first > 0) title.draw(pen, shareOf(now.heard, first + second, 0, first))
-            if (second > 0) artist.draw(pen, shareOf(now.heard, first + second, first, second))
+            if (first > 0) title.draw(pen, shareOf(now.heard, first + second, 0, first),
+                    now.heardInk?.let(titleType::ink))
+            if (second > 0) artist.draw(pen, shareOf(now.heard, first + second, first, second),
+                    now.heardInk?.let(artistType::ink))
             pen.pausedMark(CENTER, CENTER, 21f, 1f - now.flow)
         }
 

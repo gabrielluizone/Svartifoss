@@ -75,22 +75,30 @@ internal class ArcText(
      * What lights it in the order it is read in, one letter after the other. Ask [Light.at] for each
      * frame how it looks at that point.
      */
-    inner class Light(lit: Int, unlit: Int) {
+    inner class Light(private val lit: Int, private val unlit: Int) {
         private val forward = clockwise != readsFromRight(written)
-        private val shader = if (forward) {
+        private var shown = lit
+        private var shader = lightOf(lit)
+        private val turn = Matrix()
+
+        private fun lightOf(lit: Int): Shader = if (forward) {
             SweepGradient(CENTER, CENTER, intArrayOf(lit, lit, unlit, unlit), floatArrayOf(0f, .5f - SOFT / 360f, .5f, 1f))
         } else {
             SweepGradient(CENTER, CENTER, intArrayOf(unlit, unlit, lit, lit), floatArrayOf(0f, .5f, .5f + SOFT / 360f, 1f))
         }
-        private val turn = Matrix()
 
-        fun draw(pen: ScenePen, share: Float) {
+        /** With [share] of it lit, in [ink] where a colour was chosen for that. */
+        fun draw(pen: ScenePen, share: Float, ink: Int? = null) {
             if (written.isEmpty()) return
             plate(pen)
-            pen.textAlong(written, path, from, fitting, at(share))
+            pen.textAlong(written, path, from, fitting, at(share, ink ?: lit))
         }
 
-        private fun at(share: Float): Shader {
+        private fun at(share: Float, ink: Int): Shader {
+            if (ink != shown) {
+                shown = ink
+                shader = lightOf(ink)
+            }
             // The edge is in the middle of the gradient, as far as it can be from where it starts over.
             turn.setRotate(edgeOf(middle, sweep, share, forward) - 180f, CENTER, CENTER)
             shader.setLocalMatrix(turn)

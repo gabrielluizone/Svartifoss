@@ -21,6 +21,8 @@ import android.view.View
 import android.view.animation.AnimationUtils
 import androidx.appcompat.widget.AppCompatTextView
 import com.svartifoss.snfell.common.MarqueeMotion
+import com.svartifoss.snfell.common.WatchTextSize
+import com.svartifoss.snfell.common.scene.TextFit
 import com.svartifoss.snfell.watch.util.WatchMotion
 import kotlin.math.ceil
 
@@ -258,7 +260,7 @@ class OutlineTextView : AppCompatTextView {
         }
 
         when (sizingMode) {
-            TextSizingMode.WRAP -> applyWrapMode()
+            TextSizingMode.WRAP -> applyWrapMode(words, availableWidth)
             TextSizingMode.MARQUEE -> applyMarqueeMode(words, availableWidth)
             TextSizingMode.SHRINK -> applyShrinkOrWrapMode(words, availableWidth, fallbackToMarquee = false)
             TextSizingMode.SMART -> applyShrinkOrWrapMode(words, availableWidth, fallbackToMarquee = true)
@@ -267,21 +269,47 @@ class OutlineTextView : AppCompatTextView {
 
     /** Fixed size, wraps up to [wrapMaxLines] and ellipsizes beyond that - never shrinks or
      *  scrolls. This is just the view's plain XML-declared behavior (maxLines + ellipsize), so
-     *  all this does is make sure a previous mode's marquee/shrink state doesn't linger. */
-    private fun applyWrapMode() {
+     *  all this does is make sure a previous mode's marquee/shrink state doesn't linger. Only a word
+     *  that is wider than its line makes it smaller, since it would be broken in two.
+     *
+     *  A fixed band is the exception: its largest size is the one a single short word may grow to,
+     *  so there the text gives way until its lines are inside, and is only cut at the smallest. */
+    private fun applyWrapMode(words: List<String>, availableWidth: Float) {
         disableMarquee()
-        setTextSize(TypedValue.COMPLEX_UNIT_PX, smartMaxSizePx)
+        val measurePaint = Paint(paint)
+        measurePaint.textSize = if (wrapMaxLines == 1) smartMaxSizePx else sizeForWords(smartMaxSizePx, availableWidth)
+        if (fitsWithinViewHeight) {
+            val stepPx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 1f, resources.displayMetrics)
+            while (measurePaint.textSize > smartMinSizePx &&
+                    !fitsWithinLineLimit(words, measurePaint, availableWidth)) {
+                measurePaint.textSize = maxOf(measurePaint.textSize - stepPx, smartMinSizePx)
+            }
+        }
+        setTextSize(TypedValue.COMPLEX_UNIT_PX, measurePaint.textSize)
         // The mode's line count, but no more lines than the block has room for: a fifth line
         // that pushes the artist or the time out of the screen is worse than an ellipsis.
-        val measurePaint = Paint(paint)
-        measurePaint.textSize = smartMaxSizePx
         val fitting = linesWithinBudget(measurePaint)
         maxLines = if (fitting == null) wrapMaxLines else minOf(wrapMaxLines, fitting)
     }
 
-    /** How many lines at [paint]'s size fit [heightBudget], or null when there is no budget. */
+    /** [largestPx], or less where a word of the text would be wider than its line, down to the smallest
+     *  text there is. */
+    private fun sizeForWords(largestPx: Float, availableWidth: Float): Float {
+        val stepPx = TypedValue.applyDimension(TypedValue.COMPLEX_UNIT_SP, 1f, resources.displayMetrics)
+        val measurePaint = Paint(paint)
+        return TextFit.sizeForWords(text.toString(), largestPx, minOf(largestPx, WatchTextSize.MIN_TITLE_SP * stepPx),
+                availableWidth, stepPx) { word, size ->
+            measurePaint.textSize = size
+            measurePaint.measureText(word)
+        }
+    }
+
+    /** The height a fixed band has for its lines, or null where the view is as high as its text. */
+    private fun bandHeight(): Int? = if (fitsWithinViewHeight) height - paddingTop - paddingBottom else null
+
+    /** How many lines at [paint]'s size fit [heightBudget] or the band, or null when there is neither. */
     private fun linesWithinBudget(paint: Paint): Int? {
-        val budget = heightBudget?.invoke() ?: return null
+        val budget = heightBudget?.invoke() ?: bandHeight() ?: return null
         if (budget <= 0) return null
         return (budget / lineHeightFor(paint)).toInt().coerceAtLeast(1)
     }
@@ -297,14 +325,21 @@ class OutlineTextView : AppCompatTextView {
     private fun applyMarqueeMode(words: List<String>, availableWidth: Float) {
         val measurePaint = Paint(paint)
         measurePaint.textSize = smartMaxSizePx
+        // One line may be no higher than the band it is in.
+        val band = bandHeight()
+        if (band != null && band > 0) {
+            measurePaint.textSize = (smartMaxSizePx * band / lineHeightFor(measurePaint))
+                    .coerceIn(smartMinSizePx, smartMaxSizePx)
+        }
+        val sizePx = measurePaint.textSize
         val singleLineWidth = measurePaint.measureText(words.joinToString(" "))
 
         if (singleLineWidth <= availableWidth) {
             disableMarquee()
             maxLines = wrapMaxLines
-            setTextSize(TypedValue.COMPLEX_UNIT_PX, smartMaxSizePx)
+            setTextSize(TypedValue.COMPLEX_UNIT_PX, sizePx)
         } else {
-            enableMarquee(smartMaxSizePx)
+            enableMarquee(sizePx)
         }
     }
 
@@ -341,6 +376,7 @@ class OutlineTextView : AppCompatTextView {
 
         if (fits || !fallbackToMarquee) {
             disableMarquee()
+            if (!fits) sizePx = sizeForWords(smartMinSizePx, availableWidth)
             setTextSize(TypedValue.COMPLEX_UNIT_PX, sizePx)
             // Shrink stops at its floor even when that still does not fit, so the line count is
             // capped to the room as well - an ellipsis rather than a line pushed out of sight.

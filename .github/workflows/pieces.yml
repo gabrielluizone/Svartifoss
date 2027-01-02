@@ -37,8 +37,8 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p build/screenshots
-          for attempt in 1 2; do
-            if ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --tests '${{ contains(github.event.head_commit.message, '[custom]') && '*CustomizedLayouts*' || '*LayoutPiecesScreenshotTest' }}' --stacktrace 2>&1 | tee build/screenshots/gradle.log; then exit 0; fi
+          for attempt in 1; do
+            if ./gradlew :mobile:testGithubDebugUnitTest -Ppieces --stacktrace 2>&1 | tee build/screenshots/gradle.log; then exit 0; fi
             sleep 20
           done
           exit 1
@@ -71,7 +71,7 @@ jobs:
         run: |
           set -o pipefail
           mkdir -p build/log
-          ./gradlew :wear:assembleGithubDebug :wear:assembleGithubDebugAndroidTest -Pscreenshots --stacktrace 2>&1 | tee build/log/build.log
+          ./gradlew :wear:assembleGithubDebug :wear:assembleGithubDebugAndroidTest -Ppieces --stacktrace 2>&1 | tee build/log/build.log
       - name: Publish the log of a failed build
         if: failure()
         run: bash .github/ci/publish-pictures.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "claude/free-themes-results/build-${{ github.run_id }}" build/log "${{ github.sha }}"

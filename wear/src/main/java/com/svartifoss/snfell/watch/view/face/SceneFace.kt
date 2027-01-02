@@ -201,9 +201,9 @@ private fun SceneMoment.take(face: SceneFace, state: NowPlayingFaceState, colors
     ground = state.sceneGround
     details = state.sceneDetails
     countdownDrain = state.countdownDrain
-    showHeard = state.showInternalProgress
+    showHeard = state.showInternalProgress || !face.drawsHeard
     rest = face.scene.rest
-    heardInk = state.progressColor.takeIf { state.progressColorChosen }
+    heardInk = state.progressColor.takeIf { state.progressColorChosen && showHeard }
     showButtons = state.showsButtons
     // The queue has an order while it is shuffled too, and the player does not follow it.
     nextTitle = if (state.shuffled) "" else state.upNextTitle
@@ -338,7 +338,8 @@ private fun ScenePictures(
     val song = face.song(title, artist, picture, colors, scale, titleInk = state.titleColor,
             artistInk = state.song?.artistColor?.takeIf { state.artistColorChosen },
             showTitle = state.showTitle, showArtist = state.song?.showArtist != false,
-            type = typesOf(state, LocalDensity.current.density), fontRevision = FetchedFonts.revision * 31 + UserFont.changes, coverShape = state.windowShape)
+            type = typesOf(state, LocalDensity.current.density), fontRevision = FetchedFonts.revision * 31 + UserFont.changes, coverShape = state.windowShape,
+            titleHeld = state.titleHeld, artistHeld = state.artistHeld)
     val shown = SceneStudio.shown
     LaunchedEffect(face, song, shown == null) {
         // A new song brings its name, its cover and its colours one after the other.
@@ -643,14 +644,15 @@ private fun artistColor(state: NowPlayingFaceState, line: SceneLine): Color =
 
 /** What a title is measured with, before its size is known. */
 @Composable
-private fun rememberLetters(family: FontFamily, spec: WatchTypography.TextSpec): Paint {
+private fun rememberLetters(family: FontFamily, spec: WatchTypography.TextSpec, features: String? = null): Paint {
     val typeface by LocalFontFamilyResolver.current.resolve(family, FontWeight(spec.weight),
             if (spec.italic) FontStyle.Italic else FontStyle.Normal)
-    return remember(typeface, spec.trackingEm) {
+    return remember(typeface, spec.trackingEm, features) {
         Paint(Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG).also {
             it.typeface = typeface as? Typeface
             it.textSize = 100f
             it.letterSpacing = spec.trackingEm
+            it.fontFeatureSettings = features
         }
     }
 }
@@ -719,7 +721,8 @@ private fun SceneText(
 private fun fitOf(
         text: String, family: FontFamily, line: SceneLine, spec: WatchTypography.TextSpec, size: Float, scale: Float
 ): Float {
-    val letters = rememberLetters(family, spec)
+    // All the figures of a time are as wide as the widest, which in some families is a lot more.
+    val letters = rememberLetters(family, spec, if (line.part == SceneLine.Part.TIME) "tnum" else null)
     return line.fit(letters.measureText(text) * spec.scaled(size) / letters.textSize, scale)
 }
 

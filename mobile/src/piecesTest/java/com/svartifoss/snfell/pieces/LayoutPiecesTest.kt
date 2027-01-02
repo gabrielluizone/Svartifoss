@@ -1,4 +1,4 @@
-package com.svartifoss.snfell.screenshots
+package com.svartifoss.snfell.pieces
 
 import android.app.Application
 import android.content.Context
@@ -15,8 +15,10 @@ import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AppearanceContext
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
+import com.svartifoss.snfell.common.pieces.LayoutLimits
 import com.svartifoss.snfell.common.pieces.LayoutPiece
 import com.svartifoss.snfell.common.pieces.LayoutPieces
+import com.svartifoss.snfell.view.watchface.BackgroundPick
 import com.svartifoss.snfell.view.watchface.MiniButtonEditorModel
 import com.svartifoss.snfell.view.watchface.PlayerEditorModel
 import com.svartifoss.snfell.view.watchface.PreviewActionIcon
@@ -30,16 +32,24 @@ import com.svartifoss.snfell.view.watchface.sample.SampleSong
 import java.io.File
 import kotlin.math.abs
 import org.json.JSONObject
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Every layout with every one of [LayoutPieces] changed, in the phone's preview. */
+/**
+ * Every layout with every one of [LayoutPieces] changed, in the phone's preview: nothing may be fixed.
+ *
+ * A setting the Watch tab offers for a layout has to change what is drawn, one it does not offer may
+ * not, and what a layout leaves out has a reason in [LayoutLimits]. A new layout is asked the same
+ * the day it is added. Each one's pieces can be looked at in `pieces_phone_<layout>.png`.
+ */
 @RunWith(AndroidJUnit4::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [35], application = Application::class, qualifiers = "w393dp-h852dp-xhdpi")
-class LayoutPiecesScreenshotTest {
+class LayoutPiecesTest {
 
     private val context: Context get() = ApplicationProvider.getApplicationContext()
     private val prefs get() = PreferenceManager.getDefaultSharedPreferences(context)
@@ -68,32 +78,57 @@ class LayoutPiecesScreenshotTest {
             setButtonIcons(PreviewButtonIcons(listOf(dot, dot, dot), (0..3).associateWith { dot }, emptyMap()))
         }
         val report = StringBuilder()
+        val stuck = ArrayList<String>()
         val faces = LayoutPieces.facesOf(ThemeAppearance.ALLOWED_BASE_FACES)
         faces.filterIndexed { index, _ -> index % PARTS == part }.forEach { face ->
             val cells = ArrayList<Pair<String, List<Bitmap>>>()
-            for (piece in LayoutPieces.ASKED) {
+            for (piece in LayoutPieces.ALL) {
                 val key = piece.key(face)
                 try {
                     val pictures = piece.values.map { value ->
-                        wear(face, piece.given + (key to value))
+                        wear(face, piece.given)
+                        wear(face, piece.given + (key to value) + pick(face).companions(key, value.toString()))
+                        preview.setPlayback(!piece.paused, 83_000L, 236_000L)
                         preview.setNowPlaying(cover,
                                 if (piece.long) LayoutPieces.LONG_TITLE else SampleSong.SUNSET.title,
                                 if (piece.long) LayoutPieces.LONG_ARTIST else SampleSong.SUNSET.artist)
                         preview.showPreviewSurface(if (piece.dimmed) PreviewSurface.AOD else PreviewSurface.PLAYER)
                         Bitmap.createBitmap(SIZE, SIZE, Bitmap.Config.ARGB_8888).also { preview.draw(Canvas(it)) }
                     }
-                    wear(face, piece.given + (key to piece.values[1]))
                     val changed = pictures.drop(1).minOf { differs(pictures[0], it) }
-                    report.append("$face\t$piece\t${offered(face, piece, key)}\t$changed\n")
+                    val offered = offered(face, piece.shownBy?.invoke(face) ?: key)
+                    val reason = LayoutLimits.reason(face, piece.id)
+                    report.append("$face\t$piece\t$offered\t$changed\t${reason.orEmpty()}\n")
+                    problem(offered, changed, reason, piece)?.let { stuck += "$face: $piece ($key) $it" }
                     cells += piece.id to pictures.take(2)
-                } catch (e: Throwable) {
-                    report.append("$face\t$piece\terror\t${e.javaClass.simpleName} ${e.message?.take(120)?.replace('\n', ' ')}\n")
+                } catch (e: Exception) {
+                    stuck += "$face: $piece ($key) could not be drawn: $e"
                 }
             }
             sheet(face, cells)
             asItComes(face, preview)
         }
         File(OUTPUT, "pieces_phone_$part.tsv").writeText(report.toString())
+        assertTrue("Pieces that are fixed, or offered for nothing:\n" + stuck.joinToString("\n"), stuck.isEmpty())
+    }
+
+    /** What is wrong with a piece that changed [changed] points of the picture, or null. */
+    private fun problem(offered: Boolean, changed: Int, reason: String?, piece: LayoutPiece): String? = when {
+        reason != null && changed >= SEEN && offered -> "works, and has a reason not to: $reason"
+        reason != null -> null
+        offered && changed < (if (piece.fine) FINE else SEEN) -> "is offered and changes nothing"
+        // A few points are a shadow or an edge, and not a piece.
+        !offered && changed >= PLAIN -> "works and is not offered"
+        !offered && !piece.some -> "is missing"
+        else -> null
+    }
+
+    @Test
+    fun everyLimitIsOfAPieceOfALayout() {
+        val faces = LayoutPieces.facesOf(ThemeAppearance.ALLOWED_BASE_FACES)
+        val pieces = LayoutPieces.ALL.map { it.id }
+        assertEquals(emptyList<Pair<String, String>>(),
+                LayoutLimits.CELLS.filterNot { (face, piece) -> face in faces && piece in pieces })
     }
 
     /** The layout as it is before anybody changes it, large enough to compare point by point. */
@@ -157,17 +192,22 @@ class LayoutPiecesScreenshotTest {
         }.commit()
     }
 
-    /** Whether the Watch tab has the row for it, with [piece] as it is now. */
-    private fun offered(face: String, piece: LayoutPiece, key: String): Boolean {
-        val scope = AppearanceContext.BuiltIn(face)
-        fun read(name: String): Any? = when {
-            name == "wear_screen_face" -> face
-            else -> FaceScopedPreferences.SCOPED_DEFINITIONS_BY_KEY[name]
-                    ?.let { FaceScopedPreferences.resolveValue(prefs, it, scope) } ?: prefs.all[name]
-        }
+    private fun read(face: String, name: String): Any? =
+            if (name == "wear_screen_face") face
+            else FaceScopedPreferences.SCOPED_DEFINITIONS_BY_KEY[name]
+                    ?.let { FaceScopedPreferences.resolveValue(prefs, it, AppearanceContext.BuiltIn(face)) } ?: prefs.all[name]
+
+    /** What the Background page writes along with a pick, from the settings as they are now. */
+    private fun pick(face: String) = BackgroundPick(face,
+            string = { read(face, it.key)?.toString() ?: it.defaultValue },
+            boolean = { read(face, it.key) as? Boolean ?: it.defaultValue },
+            int = { read(face, it.key)?.toString()?.toIntOrNull() ?: it.defaultValue })
+
+    /** Whether the Watch tab has the row of [key] for the layout, as its settings are now. */
+    private fun offered(face: String, key: String): Boolean {
         val target = WatchSearchTargetResolver.resolve("", key,
-                { name, default -> read(name)?.toString() ?: default },
-                { name, default -> read(name) as? Boolean ?: default })
+                { name, default -> read(face, name)?.toString() ?: default },
+                { name, default -> read(face, name) as? Boolean ?: default })
         return !target.redirected &&
                 PlayerEditorModel.specFor(key)?.let { PlayerEditorModel.appliesToFace(it.control, face) } != false &&
                 TypographyEditorModel.specFor(key)
@@ -210,5 +250,10 @@ class LayoutPiecesScreenshotTest {
         const val SIZE = 225
         const val PARTS = 4
         const val LARGE = 320
+
+        /** As many points as somebody would notice, and as many as are more than an edge. */
+        const val SEEN = 15
+        const val FINE = 2
+        const val PLAIN = 120
     }
 }

@@ -25,9 +25,8 @@ import com.matejdro.wearutils.lifecycle.Resource
 import com.svartifoss.snfell.common.CustomLists
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.ThemeAppearance
-import com.svartifoss.snfell.common.pieces.LayoutKits
+import com.svartifoss.snfell.common.pieces.LayoutPiece
 import com.svartifoss.snfell.common.pieces.LayoutPieces
-import com.svartifoss.snfell.common.scene.SceneFaces
 import com.svartifoss.snfell.proto.CustomList
 import com.svartifoss.snfell.proto.MusicState
 import com.svartifoss.snfell.watch.communication.CustomListItemWithIcon
@@ -47,7 +46,11 @@ import org.json.JSONObject
 import org.junit.Test
 import org.junit.runner.RunWith
 
-/** Every layout with every one of [LayoutPieces] changed, in the real player on the watch. */
+/**
+ * Every layout with every one of [LayoutPieces] changed, in the real player on the watch. It only
+ * measures: `.github/ci/layout_pieces.py` compares it with what the phone offers and draws, and says
+ * which setting does nothing on the wrist. `pieces_watch_<layout>.png` has the pictures.
+ */
 @RunWith(AndroidJUnit4::class)
 class LayoutPiecesDeviceTest {
 
@@ -65,34 +68,6 @@ class LayoutPiecesDeviceTest {
     @Test fun part7() = sweep(7)
     @Test fun part8() = sweep(8)
     @Test fun part9() = sweep(9)
-
-    /** The layouts that are not drawn by a scene, as [LayoutKits] have them. */
-    @Test fun customized() = onDevice {
-        LayoutPieces.facesOf(ThemeAppearance.ALLOWED_BASE_FACES).filterNot { it in SceneFaces.KEYS }.forEach { face ->
-            runCatching {
-                seen.clear()
-                song = null
-                wear(face, emptyMap())
-                ActivityScenario.launch<MainActivity>(DeviceScreenshots.intentFor(MainActivity::class.java)).use { scenario ->
-                    lateinit var player: MainActivity
-                    scenario.onActivity {
-                        player = it
-                        it.lifecycleScope.coroutineContext[Job]!!.children.first().cancel()
-                    }
-                    play(long = false)
-                    SystemClock.sleep(1_500)
-                    val strip = Bitmap.createBitmap(SIZE * LayoutKits.ALL.size, SIZE, Bitmap.Config.ARGB_8888)
-                    LayoutKits.ALL.forEachIndexed { at, (name, kit) ->
-                        val picture = picture(player, face, kit, long = name == "largest", dim = false)
-                        Canvas(strip).drawBitmap(picture, (at * SIZE).toFloat(), 0f, null)
-                    }
-                    keep("custom_$face.png") { file ->
-                        file.outputStream().use { strip.compress(Bitmap.CompressFormat.PNG, 100, it) }
-                    }
-                }
-            }.onFailure { android.util.Log.w("Screenshots", "customized $face", it) }
-        }
-    }
 
     private fun sweep(part: Int) = onDevice {
         LayoutPieces.facesOf(ThemeAppearance.ALLOWED_BASE_FACES)
@@ -144,10 +119,10 @@ class LayoutPiecesDeviceTest {
             play(long = false)
             SystemClock.sleep(1_500)
             val cells = ArrayList<Pair<String, List<Bitmap>>>()
-            for (piece in LayoutPieces.ASKED.sortedBy { if (it.dimmed) 2 else if (it.long) 1 else 0 }) {
+            for (piece in LayoutPieces.ALL.filterNot { it.onPhone }.sortedBy(::sitting)) {
                 check(!player.isFinishing) { "closed at $piece" }
                 val key = piece.key(face)
-                fun shoot() = piece.values.map { picture(player, face, piece.given + (key to it), piece.long, piece.dimmed) }
+                fun shoot() = piece.values.map { picture(player, face, piece.given + (key to it), piece.long, piece.dimmed, piece.paused) }
                 var minute = minute()
                 var pictures = shoot()
                 if (minute() != minute) {
@@ -172,17 +147,21 @@ class LayoutPiecesDeviceTest {
         }
     }
 
+    /** The pieces that are asked of the same song one after the other. */
+    private fun sitting(piece: LayoutPiece): Int = if (piece.dimmed) 3 else if (piece.paused) 2 else if (piece.long) 1 else 0
+
     private fun minute() = System.currentTimeMillis() / 60_000L
 
     private val seen = HashMap<String, Bitmap>()
-    private var song: Boolean? = null
+    private var song: Pair<Boolean, Boolean>? = null
     private var dimmed = false
 
     private fun picture(
-            player: MainActivity, face: String, settings: Map<String, Any>, long: Boolean, dim: Boolean
-    ): Bitmap = seen.getOrPut("$long $dim ${settings.toSortedMap()} ${minute()}") {
+            player: MainActivity, face: String, settings: Map<String, Any>, long: Boolean, dim: Boolean,
+            paused: Boolean = false
+    ): Bitmap = seen.getOrPut("$long $dim $paused ${settings.toSortedMap()} ${minute()}") {
         if (dimmed) ambient(player, false)
-        play(long)
+        play(long, paused)
         wear(face, settings)
         PreferencesBus.postValue(prefs)
         instrumentation.waitForIdleSync()
@@ -235,10 +214,10 @@ class LayoutPiecesDeviceTest {
     }
 
     /** A song that stands still, with an app's mark, three buttons and a queue. */
-    private fun play(long: Boolean) {
-        if (song == long) return
+    private fun play(long: Boolean, paused: Boolean = false) {
+        if (song == long to paused) return
         val first = song == null
-        song = long
+        song = long to paused
         val title = if (long) LayoutPieces.LONG_TITLE else "Harbour Lights"
         val artist = if (long) LayoutPieces.LONG_ARTIST else "The Long Weekend"
         instrumentation.runOnMainSync {
@@ -246,7 +225,7 @@ class LayoutPiecesDeviceTest {
                     .putExtra("title", title).putExtra("artist", artist).putExtra("cover", cover.path)
                     .putExtra("position", 83_000L).putExtra("duration", 236_000L)
                     .putExtra("playing", true).putExtra("buttons", true))
-            val state = MusicState.newBuilder().setTitle(title).setArtist(artist).setPlaying(true)
+            val state = MusicState.newBuilder().setTitle(title).setArtist(artist).setPlaying(!paused)
                     .setPositionMs(83_400L).setDurationMs(236_000L).setPositionAgeMs(0L)
                     .setPlaybackSpeed(.00001f).setSeekable(true).setVolume(.5f).build()
             connection.playbackClock.onMusicState(state, SystemClock.elapsedRealtime())

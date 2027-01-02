@@ -7,8 +7,8 @@ import com.svartifoss.snfell.common.scene.SceneFaces
  * layout is drawn with [given] and each of [values] in turn, and the pictures have to differ.
  *
  * Every layout is asked every one of these, on the watch and in the phone's preview. That is what
- * keeps a layout an assembly of pieces: one that answers to less says so, with a reason, where the
- * tests read it.
+ * keeps a layout an assembly of pieces: one that answers to less says so, with a reason, in
+ * [LayoutLimits].
  */
 class LayoutPiece(
         val id: String,
@@ -20,7 +20,20 @@ class LayoutPiece(
         /** Whether it needs a title and an artist that do not fit on one line. */
         val long: Boolean = false,
         /** Whether it is about the always-on screen. */
-        val dimmed: Boolean = false
+        val dimmed: Boolean = false,
+        /** Whether the song stands still, for what is only seen then. */
+        val paused: Boolean = false,
+        /**
+         * Whether it belongs to something that not every layout has, such as buttons. Those may leave
+         * it out, and then the phone must not offer it. Every other piece is there on every layout.
+         */
+        val some: Boolean = false,
+        /** The setting whose row says whether a layout has it, where that is not [key]'s own. */
+        val shownBy: ((face: String) -> String)? = null,
+        /** Whether it is about what the phone writes when it is picked, and the watch only reads. */
+        val onPhone: Boolean = false,
+        /** Whether it only ever changes the edge of a few letters. */
+        val fine: Boolean = false
 ) {
     override fun toString() = id
 }
@@ -41,43 +54,45 @@ object LayoutPieces {
 
     private fun piece(
             id: String, key: String, vararg values: Any, given: Map<String, Any> = emptyMap(),
-            long: Boolean = false, dimmed: Boolean = false
-    ) = LayoutPiece(id, { key }, values.toList(), given, long, dimmed)
+            long: Boolean = false, dimmed: Boolean = false, paused: Boolean = false, some: Boolean = false,
+            onPhone: Boolean = false, fine: Boolean = false
+    ) = LayoutPiece(id, { key }, values.toList(), given, long, dimmed, paused, some, onPhone = onPhone, fine = fine)
 
     /** What a line of text can have: [name] is the part of its settings' names. */
-    private fun text(name: String, shown: Map<String, Any>, font: String): List<LayoutPiece> {
+    private fun text(name: String, shown: Map<String, Any>, some: Boolean = false): List<LayoutPiece> {
         val own = "wear_${name}_font"
         val flex = shown + (own to FLEX)
         return listOf(
-                piece("$name.font", own, "bebas_neue", "playfair", given = shown),
-                piece("$name.weight", "${own}_weight", 200, 900, given = flex),
-                piece("$name.weight.$font", "${own}_weight", 300, 900, given = shown + (own to font)),
-                piece("$name.italic", "${own}_italic", false, true, given = shown),
-                piece("$name.size", "${own}_scale", 60, 140, given = shown),
-                piece("$name.tracking", "${own}_tracking", 0, 14, given = shown),
-                piece("$name.width", "${own}_flex_width", 50, 150, given = flex),
-                piece("$name.roundness", "${own}_flex_roundness", 0, 100, given = flex + ("${own}_weight" to 900)))
+                piece("$name.font", own, "bebas_neue", "playfair", given = shown, some = some),
+                piece("$name.weight", "${own}_weight", 200, 900, given = flex, some = some),
+                piece("$name.weight.playfair", "${own}_weight", 300, 900, given = shown + (own to "playfair"), some = some),
+                piece("$name.italic", "${own}_italic", false, true, given = shown, some = some),
+                piece("$name.size", "${own}_scale", 60, 140, given = shown, some = some),
+                piece("$name.tracking", "${own}_tracking", 0, 14, given = shown, some = some),
+                piece("$name.width", "${own}_flex_width", 50, 150, given = flex, some = some),
+                piece("$name.roundness", "${own}_flex_roundness", 0, 100,
+                        given = flex + mapOf("${own}_weight" to 900, "${own}_scale" to 140), some = some, fine = true))
     }
 
     /** What only the title and the artist have. */
     private fun words(name: String): List<LayoutPiece> {
         val shown = mapOf<String, Any>("wear_show_track_$name" to true)
+        // As it was picked, and not as it would read best over what is behind it.
+        val picked = shown + ("wear_${name}_adaptive_contrast" to false)
         return listOf(
                 piece("$name.show", "wear_show_track_$name", true, false),
                 piece("$name.opacity", "wear_${name}_font_opacity", 100, 40, given = shown),
                 // In a family that has small letters: four of the families a layout comes in have none.
                 piece("$name.case", "wear_${name}_text_case", "uppercase", "lowercase",
                         given = shown + ("wear_${name}_font" to "playfair")),
-                piece("$name.lines", "wear_${name}_text_mode", "marquee", if (name == "title") "wrap3" else "shrink",
-                        given = shown, long = true),
+                piece("$name.lines", "wear_${name}_text_mode", if (name == "title") "static" else "marquee",
+                        if (name == "title") "wrap3" else "shrink", given = shown, long = true),
                 piece("$name.color", "wear_${name}_custom_color", RED, GREEN,
-                        given = shown + ("wear_${name}_color_mode" to "custom")),
-                // As dark as it was picked, where it is not adapted to what is behind it.
+                        given = picked + ("wear_${name}_color_mode" to "custom")),
                 piece("$name.dark", "wear_${name}_custom_color", "#000000", "#707070",
-                        given = shown + mapOf("wear_${name}_color_mode" to "custom",
-                                "wear_${name}_adaptive_contrast" to false)),
+                        given = picked + ("wear_${name}_color_mode" to "custom")),
                 piece("$name.tone", "wear_${name}_color_modifier", "none", "greyscale",
-                        given = shown + ("wear_${name}_color_mode" to "expressive")),
+                        given = picked + ("wear_${name}_color_mode" to "expressive")),
                 piece("$name.shadow", "wear_${name}_shadow_style", "none", "neon",
                         given = shown + mapOf("wear_${name}_shadow_color_mode" to "custom",
                                 "wear_${name}_shadow_custom_color" to RED)),
@@ -92,8 +107,18 @@ object LayoutPieces {
     private val CLOCK = mapOf<String, Any>("always_show_time" to true)
     private val TIME = mapOf<String, Any>("wear_track_time_mode" to "always")
     private val RING = mapOf<String, Any>("wear_edge_progress_visible" to true)
+    /** In the colours of the cover: one that was picked is not turned. */
+    private val COVERS = RING + ("wear_color_treatment" to "expressive")
     private val NO_RING = mapOf<String, Any>("wear_edge_progress_visible" to false)
     private val ROW = mapOf<String, Any>("wear_mini_buttons_mode" to "always")
+    private val NO_ROW = mapOf<String, Any>("wear_mini_buttons_mode" to "never")
+    private val MARK = mapOf<String, Any>("wear_show_source_icon" to true)
+    private val WORDS = mapOf<String, Any>("wear_aod_show_track_info" to true)
+
+    /** Countdown's digits run out with the song, and have a switch of their own for it. */
+    private val ownProgress: (String) -> String = { face ->
+        if (face == "countdown") "wear_countdown_drain" else "wear_internal_progress_visible"
+    }
 
     private val coverShape: (String) -> String = { face ->
         when (face) {
@@ -103,84 +128,80 @@ object LayoutPieces {
         }
     }
 
-    /** The ones to ask about when only a few matter, as the beginnings of their names. */
-    private val ONLY: List<String> = listOf()
-
-    val ASKED: List<LayoutPiece> by lazy {
-        ALL.filter { piece -> ONLY.isEmpty() || ONLY.any { piece.id.startsWith(it) } }
-    }
-
     val ALL: List<LayoutPiece> = listOf(
             // The background, without the ground a layout may have of its own.
-            piece("ground.own", "wear_scene_ground", true, false, given = BARE - "wear_scene_ground"),
-            piece("ground.details", "wear_scene_details", true, false),
-            piece("ground.fill", "album_art_style", "hidden", "album", given = BARE + ("wear_background_layers" to "")),
+            piece("ground.own", "wear_scene_ground", true, false, given = BARE - "wear_scene_ground", some = true),
+            piece("ground.details", "wear_scene_details", true, false, some = true),
             piece("ground.cover", "album_art_style", "hidden", "cover", given = BARE),
             piece("ground.blur", "album_art_style", "cover", "blur", given = BARE),
             piece("ground.radius", "album_art_blur_radius", 8, 110, given = BARE + ("album_art_style" to "blur")),
             piece("ground.wash", "wear_background_layers", "1", "1|w.sunset.150", given = BARE),
             piece("ground.shade", "wear_background_layers", "1", "1|s.full_filter.150.custom.$RED", given = BARE),
             piece("ground.floor", "wear_background_layers", "1", "1|f.flood.150.custom.$GREEN", given = BARE),
-            // The same with the layout as it comes, whose own ground may cover it.
-            piece("ground.over", "wear_background_layers", "1", "1|s.full_filter.150.custom.$RED"),
-            // The cover.
-            piece("cover.filter", "album_art_filter", "none", "cyanotype"),
-            piece("cover.filter.bare", "album_art_filter", "none", "pixel", given = BARE),
-            LayoutPiece("cover.shape", coverShape, listOf("square", "cookie"))) +
-            words("title") + text("title", mapOf("wear_show_track_title" to true), "playfair") +
-            words("artist") + text("artist", mapOf("wear_show_track_artist" to true), "playfair") +
+            // The same picked with the layout as it comes, whose own ground may lie over it.
+            piece("ground.picked", "album_art_style", "hidden", "sunset", onPhone = true),
+            piece("ground.layered", "wear_background_layers", "1", "1|s.full_filter.150.custom.$RED", onPhone = true),
+            // The cover: as the layout has it, and as a background.
+            piece("cover.filter", "album_art_filter", "none", "cyanotype", some = true),
+            piece("cover.filter.behind", "album_art_filter", "none", "pixel", given = BARE),
+            LayoutPiece("cover.shape", coverShape, listOf("square", "cookie"), some = true)) +
+            words("title") + text("title", mapOf("wear_show_track_title" to true)) +
+            words("artist") + text("artist", mapOf("wear_show_track_artist" to true)) +
             listOf(
                     piece("clock.show", "always_show_time", true, false),
                     piece("clock.color", "wear_clock_custom_color", RED, GREEN,
                             given = CLOCK + ("wear_clock_color_mode" to "custom")),
                     piece("clock.opacity", "wear_clock_opacity", 100, 20, given = CLOCK)) +
-            text("clock", CLOCK, "playfair") +
+            text("clock", CLOCK) +
             listOf(
-                    piece("track_time.show", "wear_track_time_mode", "always", "never"),
-                    piece("track_time.count", "wear_track_time_count", "elapsed", "remaining",
-                            given = TIME + ("wear_mini_buttons_mode" to "never")),
-                    piece("track_time.opacity", "wear_track_time_font_opacity", 100, 40, given = TIME)) +
-            text("track_time", TIME, "playfair") +
+                    piece("track_time.show", "wear_track_time_mode", "always", "never", some = true),
+                    piece("track_time.count", "wear_track_time_count", "elapsed", "remaining", given = TIME + NO_ROW,
+                            some = true),
+                    piece("track_time.opacity", "wear_track_time_font_opacity", 100, 40, given = TIME, some = true)) +
+            text("track_time", TIME, some = true) +
             listOf(
-                    piece("mark.show", "wear_show_source_icon", true, false),
-                    piece("mark.size", "wear_source_icon_scale", 60, 160, given = mapOf("wear_show_source_icon" to true)),
-                    piece("mark.opacity", "wear_source_icon_opacity", 100, 30, given = mapOf("wear_show_source_icon" to true)),
+                    piece("mark.show", "wear_show_source_icon", true, false, some = true),
+                    piece("mark.size", "wear_source_icon_scale", 60, 160, given = MARK, some = true),
+                    piece("mark.opacity", "wear_source_icon_opacity", 100, 30, given = MARK, some = true),
                     // Where the text is.
-                    piece("place.align", "wear_text_block_align", "start", "end"),
-                    piece("place.height", "wear_text_block_position", "top", "bottom"),
+                    piece("place.align", "wear_text_block_align", "start", "end", given = NO_ROW, some = true),
+                    piece("place.height", "wear_text_block_position", "top", "bottom", given = NO_ROW, some = true),
                     // How far the song is.
                     piece("progress.ring", "wear_edge_progress_visible", true, false),
                     piece("progress.ring.style", "wear_progress_style", "solid", "dots", given = RING),
                     piece("progress.ring.color", "wear_progress_custom_color", RED, GREEN,
                             given = RING + ("wear_progress_color_mode" to "custom")),
-                    piece("progress.own", "wear_internal_progress_visible", true, false, given = NO_RING),
-                    piece("progress.own.color", "wear_progress_custom_color", RED, GREEN,
+                    LayoutPiece("progress.own", ownProgress, listOf(true, false), given = NO_RING, some = true),
+                    LayoutPiece("progress.own.color", { "wear_progress_custom_color" }, listOf(RED, GREEN),
                             given = NO_RING + mapOf("wear_progress_color_mode" to "custom",
-                                    "wear_internal_progress_visible" to true)),
+                                    "wear_internal_progress_visible" to true),
+                            some = true, shownBy = ownProgress),
                     // The controls.
-                    piece("controls.show", "wear_classic_icons_visible", true, false),
-                    piece("controls.style", "wear_transport_style", "light", "outline"),
-                    piece("controls.look", "wear_screen_theme", "default", "amoled"),
-                    piece("controls.icons", "wear_pause_icon", "a", "d"),
+                    piece("controls.show", "wear_classic_icons_visible", true, false, some = true),
+                    piece("controls.style", "wear_transport_style", "light", "outline", some = true),
+                    // Poster and Studio have only the mark of a paused song, without a row of buttons.
+                    piece("controls.look", "wear_screen_theme", "default", "amoled", given = NO_ROW, paused = true,
+                            some = true),
                     piece("buttons.show", "wear_mini_buttons_mode", "always", "never"),
                     piece("buttons.surface", "screen_buttons_bg_style", "transparent", "solid_album", given = ROW),
                     piece("buttons.place", "screen_buttons_curve_style", "arc", "side_right", given = ROW),
                     piece("buttons.opacity", "screen_buttons_opacity", 100, 30, given = ROW),
-                    piece("next.show", "wear_show_up_next_pill", false, true, given = mapOf("wear_mini_buttons_mode" to "never")),
-                    // The colours of all of it.
-                    piece("palette.treatment", "wear_color_treatment", "expressive", "monochrome"),
-                    piece("palette.tone", "wear_color_modifier", "none", "greyscale"),
-                    piece("palette.hue", "wear_color_hue_shift", 0, 160),
-                    piece("palette.fixed", "wear_normal_color", RED, GREEN, given = mapOf("wear_color_treatment" to "normal")),
+                    piece("next.show", "wear_show_up_next_pill", false, true, given = NO_ROW, some = true),
+                    // The colours of all of it, with something that has one on every layout.
+                    piece("palette.treatment", "wear_color_treatment", "expressive", "monochrome", given = RING),
+                    piece("palette.tone", "wear_color_modifier", "none", "greyscale", given = COVERS),
+                    piece("palette.hue", "wear_color_hue_shift", 0, 160, given = COVERS),
+                    piece("palette.fixed", "wear_normal_color", RED, GREEN,
+                            given = RING + ("wear_color_treatment" to "normal")),
                     // The always-on screen.
                     piece("dim.clock", "wear_aod_show_clock", true, false, dimmed = true),
                     piece("dim.words", "wear_aod_show_track_info", true, false, dimmed = true),
-                    piece("dim.progress", "wear_aod_show_progress", true, false, dimmed = true),
+                    piece("dim.progress", "wear_aod_show_progress", true, false, dimmed = true, some = true),
                     piece("dim.color", "wear_aod_custom_color", RED, GREEN,
                             given = mapOf("wear_aod_color_mode" to "custom"), dimmed = true),
                     piece("dim.strength", "wear_aod_intensity", 100, 40, dimmed = true),
-                    piece("dim.cover", "wear_aod_show_art", true, false, dimmed = true),
-                    piece("dim.title.font", "wear_title_font", "bebas_neue", "playfair", dimmed = true),
+                    piece("dim.cover", "wear_aod_show_art", true, false, dimmed = true, some = true),
+                    piece("dim.title.font", "wear_title_font", "bebas_neue", "playfair", given = WORDS, dimmed = true),
                     piece("dim.clock.font", "wear_clock_font", "bebas_neue", "playfair", dimmed = true))
 
     /** All the layouts there are, the drawn ones after the others. */

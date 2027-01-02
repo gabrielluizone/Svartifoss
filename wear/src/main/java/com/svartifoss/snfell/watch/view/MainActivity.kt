@@ -2780,6 +2780,8 @@ class MainActivity : WearCompanionWatchActivity(),
                 picked = SurfaceColorTreatment.fromPreference(artistColorMode).isPicked,
                 adapts = artistAdaptiveContrast)
         if (!artistAdaptiveContrast) return base
+        artistBackdropSpec.ground(currentAccentColor.takeIf { it != 0 })
+                ?.let { return AdaptiveTextContrast.adapt(base, it, Legibility.TEXT) }
         // A face that paints its own ground under the line (Split's panel, the bubbles of Chat) is not
         // measured on the shared backdrop: the cover that band reads is hidden behind it there.
         if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES || screenFace == "chat") return base
@@ -2810,6 +2812,8 @@ class MainActivity : WearCompanionWatchActivity(),
                 picked = SurfaceColorTreatment.fromPreference(titleColorMode).isPicked,
                 adapts = titleAdaptiveContrast)
         if (!titleAdaptiveContrast) return lifted
+        titleBackdropSpec.ground(currentAccentColor.takeIf { it != 0 })
+                ?.let { return AdaptiveTextContrast.adapt(lifted, it, Legibility.GLYPH) }
         if (screenFace in BackgroundLayerStack.SELF_BACKDROP_FACES || screenFace == "chat") return lifted
         return when (screenFace) {
             !in composeFaces -> CoverInk.letters(lifted, playerGround().band(classicArea(binding.textTitle))).ink
@@ -6246,16 +6250,16 @@ class MainActivity : WearCompanionWatchActivity(),
         return percent.coerceIn(0, SHADING_MAX_PERCENT) / 100f
     }
 
-    /** Colour that tints the shading gradient. Black by default; album/desaturated/custom resolve
-     *  to a dark, still-chromatic tone so the overlay keeps darkening while carrying the hue. */
+    /** Colour that tints the shading gradient. Black by default; album/desaturated resolve to a
+     *  dark, still-chromatic tone so the overlay keeps darkening while carrying the hue. One that was
+     *  picked is the one that is drawn, a pale one too: the text over it is measured on it. */
     private fun resolvedShadingColor(): Int {
         val accent = currentAccentColor.takeIf { it != 0 } ?: defaultSeekBarColor
         return when (shadingColorMode) {
             "album" -> PaletteTransforms.shadingTone(accent)
             "desaturated" ->
                 PaletteTransforms.shadingTone(PaletteTransforms.softenedAlbumAccent(accent))
-            "custom" -> parseHexColorOrNull(shadingCustomColor)
-                    ?.let { PaletteTransforms.shadingTone(it) } ?: Color.BLACK
+            "custom" -> parseHexColorOrNull(shadingCustomColor) ?: Color.BLACK
             else -> Color.BLACK
         }
     }
@@ -6301,8 +6305,7 @@ class MainActivity : WearCompanionWatchActivity(),
                 PaletteTransforms.shadingTone(resolvedTertiaryAccent())
             BackgroundLayerColor.DESATURATED ->
                 PaletteTransforms.shadingTone(PaletteTransforms.softenedAlbumAccent(accent))
-            BackgroundLayerColor.CUSTOM -> parseHexColorOrNull(layer.customColor)
-                    ?.let { PaletteTransforms.shadingTone(it) } ?: Color.BLACK
+            BackgroundLayerColor.CUSTOM -> parseHexColorOrNull(layer.customColor) ?: Color.BLACK
             else -> Color.BLACK
         }
     }

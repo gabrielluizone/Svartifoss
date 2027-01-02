@@ -16,8 +16,17 @@
 //
 // Nothing here compares pictures with older ones, so the tests only fail when a screen can no
 // longer be drawn at all. The pictures are for a person to look at.
+//
+// `-Ppieces` has the same setup and another question: whether every layout still lets a person change
+// every setting. It draws each one with each setting changed and fails when nothing happens:
+//
+//     ./gradlew :mobile:testGithubDebugUnitTest -Ppieces
+//
+// That is the phone's preview, in the `Tests` workflow. `LayoutPiecesDeviceTest` asks the player on a
+// Wear OS emulator, which takes ten of them: run the `Layout pieces on the watch` workflow.
 
-if (!project.hasProperty('screenshots')) {
+def pieces = project.hasProperty('pieces')
+if (!project.hasProperty('screenshots') && !pieces) {
     return
 }
 
@@ -29,12 +38,19 @@ android {
     sourceSets {
         test {
             java.srcDir 'src/screenshotTest/java'
-            java.srcDir "${rootProject.projectDir}/common/src/testShared/java"
+            if (pieces) {
+                java.srcDir 'src/piecesTest/java'
+                java.srcDir "${rootProject.projectDir}/common/src/testShared/java"
+            }
         }
         androidTest {
             java.srcDir 'src/screenshotAndroidTest/java'
-            java.srcDir "${rootProject.projectDir}/common/src/testShared/java"
-            assets.srcDir "${rootProject.projectDir}/mobile/src/main/res/raw"
+            if (pieces) {
+                java.srcDir 'src/piecesAndroidTest/java'
+                java.srcDir "${rootProject.projectDir}/common/src/testShared/java"
+                // What a new install has, which the phone's app keeps.
+                assets.srcDir "${rootProject.projectDir}/mobile/src/main/res/raw"
+            }
         }
     }
     defaultConfig {
@@ -67,11 +83,16 @@ dependencies {
 tasks.withType(Test).configureEach {
     // Instrumented tests are not `Test` tasks, so this only touches the JVM ones.
     filter {
-        includeTestsMatching '*ScreenshotTest'
-        // Keeps no picture, and asks that every layout can be drawn on every screen.
-        includeTestsMatching '*EverySceneDrawsTest'
-        // What text is measured on, which takes real pixels too.
-        includeTestsMatching '*BackdropGroundTest'
+        if (pieces) {
+            includeTestsMatching '*LayoutPiecesTest'
+            includeTestsMatching '*CustomizedLayouts*'
+        } else {
+            includeTestsMatching '*ScreenshotTest'
+            // Keeps no picture, and asks that every layout can be drawn on every screen.
+            includeTestsMatching '*EverySceneDrawsTest'
+            // What text is measured on, which takes real pixels too.
+            includeTestsMatching '*BackdropGroundTest'
+        }
     }
     systemProperty 'roborazzi.test.record', 'true'
     systemProperty 'screenshots.dir', outputDir.absolutePath

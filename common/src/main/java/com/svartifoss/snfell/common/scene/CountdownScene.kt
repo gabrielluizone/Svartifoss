@@ -13,6 +13,7 @@ import com.svartifoss.snfell.common.scene.SceneMath.CENTER
 import com.svartifoss.snfell.common.scene.SceneMath.SIZE
 import com.svartifoss.snfell.common.scene.SceneMath.halfWidth
 import com.svartifoss.snfell.common.scene.SceneMath.lerp
+import com.svartifoss.snfell.common.scene.ScenePen.Companion.BLACK
 import com.svartifoss.snfell.common.scene.ScenePen.Companion.WHITE
 
 /**
@@ -35,6 +36,10 @@ internal object CountdownScene : Scene() {
     private const val LONG = 100
 
     private val DIGITS = Lettering(SceneFont(WatchTypography.FLEX_FONT_KEY, 900, 88f, 144f), 112f, -2.4f)
+
+    /** What lies under the digits: they are made of the cover, and over the same cover nothing else
+     *  would tell them from it. On the black they are drawn for, it is not to be seen. */
+    private val UNDER = LetterEffects(shadow = BLACK, shadowBlur = 6f)
     private val TITLE = Lettering(SceneFont(WatchTypography.FLEX_FONT_KEY, 700), 17f, .3f)
     private val ARTIST = Lettering(SceneFont(WatchTypography.FLEX_FONT_KEY, 500), 15f, .3f)
 
@@ -124,6 +129,7 @@ internal object CountdownScene : Scene() {
         private val layout = Layout(song.type, song.showTitle, song.showArtist)
         private val rows = rows(pen, time, layout)
         private val digits = rows.letters
+        private val under = Lettering(digits.font, digits.size, digits.tracking, UNDER)
         private val upper = rows.upper
         private val lower = rows.lower
         private val title = Label(pen, song.type.title.said(song.title),
@@ -158,12 +164,16 @@ internal object CountdownScene : Scene() {
         }
 
         private fun digits(pen: ScenePen, now: SceneMoment) {
+            pen.text(above, CENTER, upper, under, faded(BLACK, time.alpha))
+            pen.text(below, CENTER, lower, under, faded(BLACK, time.alpha))
             if (now.countdownDrain && now.showHeard && now.progress != null) {
                 val cover = if (now.flow < .5f) still else filled
                 write(pen, cover, .27f * time.alpha)
                 pen.canvas.save()
                 pen.canvas.clipRect(0f, lerp(rows.top, rows.bottom, now.heard), SIZE, SIZE)
+                pen.through(now.heardInk)
                 write(pen, cover, time.alpha)
+                pen.through(null)
                 pen.canvas.restore()
             } else {
                 write(pen, if (now.countdownDrain && now.flow < .5f) still else filled, time.alpha)

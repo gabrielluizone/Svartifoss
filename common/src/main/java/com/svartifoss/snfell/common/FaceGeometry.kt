@@ -381,6 +381,19 @@ object FaceGeometry {
         const val TRACK_TIME_TOP_PADDING_DP = 5f
         const val TRACK_TIME_SP = 11f
         const val TRACK_TIME_LINE_HEIGHT_SP = 12f
+
+        /**
+         * How many lines of a title have room between the clock and the lines under it, on a screen of
+         * [screenDp]. The scales are the sizes chosen for the three, and 0 for one that is not shown.
+         * Five of them have it at the designed sizes.
+         */
+        fun titleLines(screenDp: Float, clockShown: Boolean, title: Float, artist: Float, time: Float): Int {
+            fun line(scale: Float, above: Float, height: Float) = if (scale <= 0f) 0f else above + height * maxOf(1f, scale)
+            val room = screenDp * (1f - BOTTOM_PADDING_FRACTION - TitleBand.movedTop(clockShown)) -
+                    line(artist, ARTIST_TOP_PADDING_DP, ARTIST_LINE_HEIGHT_SP) -
+                    line(time, TRACK_TIME_TOP_PADDING_DP, TRACK_TIME_LINE_HEIGHT_SP)
+            return (room / (TITLE_LINE_HEIGHT_SP * title)).toInt().coerceAtLeast(1)
+        }
     }
 
     /**
@@ -519,6 +532,9 @@ object FaceGeometry {
          * `RoundScreenText` for is measured at exactly this depth.
          */
         const val MAX_LINES = 3
+
+        /** [MAX_LINES] of a sentence at [scale] of its size: as many as have the same room. */
+        fun linesAt(scale: Float): Int = (MAX_LINES / scale + .2f).toInt().coerceIn(1, MAX_LINES)
 
         /** The always-on variant: the same sentence, wider, with the cover dropped - a filled
          *  disc is expensive on an always-on panel and its outline says nothing the text does not. */
@@ -751,6 +767,21 @@ object FaceGeometry {
         const val HEADER_ARTIST_SP = WatchTextSize.MIN_SP
         const val HEADER_ARTIST_TRACKING_EM = .18f
         const val HEADER_TITLE_SP = 13f
+
+        /**
+         * How many lines the title may take before it runs into the one being sung, which is in the
+         * middle of the screen: [screenDp] is the width of the screen, and the two scales are the
+         * sizes chosen for the title and for the artist above it, 0 where there is none.
+         */
+        fun headTitleLines(screenDp: Float, titleScale: Float, artistScale: Float): Int {
+            val room = screenDp * (.5f - HEADER_TOP) - CURRENT_LINE_HEIGHT_SP / 2f -
+                    HEADER_ARTIST_SP * HEADER_LEADING * artistScale
+            // A tenth of a line too many is only the space under its letters.
+            return (room / (HEADER_TITLE_SP * HEADER_LEADING * titleScale) + .1f).toInt().coerceAtLeast(1)
+        }
+
+        /** How high a line of the running head is, in parts of its letters. */
+        private const val HEADER_LEADING = 1.2f
 
         /** The lines before and after the one being sung, one row each. */
         const val NEIGHBOUR_SP = 12f

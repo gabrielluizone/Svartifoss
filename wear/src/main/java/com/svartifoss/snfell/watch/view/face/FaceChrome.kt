@@ -2,11 +2,14 @@ package com.svartifoss.snfell.watch.view.face
 
 import androidx.compose.ui.geometry.Rect
 import androidx.compose.foundation.shape.GenericShape
+import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.rememberTextMeasurer
 import com.svartifoss.snfell.common.CoverFrame
 import com.svartifoss.snfell.common.panel.SkinPen
 import androidx.compose.ui.draw.drawBehind
+import java.text.BreakIterator
+import java.util.Locale
 import kotlin.math.min
 import kotlin.math.max
 import kotlin.math.sqrt
@@ -1963,12 +1966,22 @@ private fun HeldTitleText(
                         result.size.height.toFloat())
                 if (held < fontSize.value) {
                     fontSize = held.sp
+                } else if (fontSize.value > WatchTextSize.MIN_TITLE_SP && result.breaksWord()) {
+                    // A word that is wider than its line, which would be broken in two.
+                    fontSize = maxOf(fontSize.value - 1f, WatchTextSize.MIN_TITLE_SP).sp
                 } else {
                     ready = true
                     onLineCount?.invoke(if (scrolls) 1 else result.lineCount)
                 }
             }
     )
+}
+
+/** Whether a line ends where no line may end: inside a word. The last one is cut, not broken. */
+private fun TextLayoutResult.breaksWord(): Boolean {
+    if (lineCount < 2) return false
+    val places = BreakIterator.getLineInstance(Locale.ROOT).apply { setText(layoutInput.text.text) }
+    return (0 until lineCount - 1).any { !places.isBoundary(getLineEnd(it)) }
 }
 
 /** Single line, font size stepped down until it fits - no wrap, no scroll. */
@@ -2895,12 +2908,16 @@ internal fun TrackTimeText(
 ) {
     val line = rememberCoverLine()
     val held = line.letters(color, CoverInk.Size.SMALL)
+    // A time in large or wide figures gives way where its line is too short: half a time is none.
+    val size = state.trackTimeTextSize(fontSize)
+    val length = (if (state.live) state.liveLabel else text).length
+    var part by remember(size, state.trackTimeFont, state.trackTimeTypography, length) { mutableStateOf(1f) }
     Text(
             // A live stream has no time to write, and every face draws this line through here, so
             // the swap is made once instead of at each of their call sites.
             text = if (state.live) state.liveLabel else text,
             color = state.trackTimeColor(held.color),
-            fontSize = state.trackTimeTextSize(fontSize),
+            fontSize = size * part,
             fontWeight = state.trackTimeFontWeight ?: fontWeight,
             fontStyle = state.trackTimeFontStyle ?: fontStyle,
             fontFamily = state.trackTimeFont ?: fontFamily,
@@ -2913,6 +2930,7 @@ internal fun TrackTimeText(
             textAlign = state.blockTextAlign(textAlign),
             maxLines = maxLines,
             overflow = overflow,
+            onTextLayout = { if (it.hasVisualOverflow && part > .5f) part -= .05f },
             modifier = modifier.then(line.modifier),
             style = LocalTextStyle.current.held(held).let {
                 if (fontFeatures == null) it else it.copy(fontFeatureSettings = fontFeatures)

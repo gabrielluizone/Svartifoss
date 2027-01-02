@@ -46,6 +46,7 @@ internal object TicketScene : Scene() {
 
     /** A title that would be smaller than this on one line gets two. */
     private const val ONE_LINE = 30.5f
+    private const val LEAST = 17f
 
     override fun prepare(song: SceneSong, pen: ScenePen): Prepared = Ticket(song, pen)
 
@@ -75,9 +76,9 @@ internal object TicketScene : Scene() {
         private val ink = song.colors.m[12]
         private val heading = song.type.title.lettering(TITLE, most = 1.15f)
         private val small = Lettering(song.type.time.face(LENGTH.font), LENGTH.size, LENGTH.tracking)
-        private val titleInk = song.type.title.ink(Legibility.on(song.titleInk ?: ink, paper))
+        private val titleInk = song.type.title.ink(song.titleOn(paper) ?: Legibility.on(ink, paper))
         private val artistInk = song.type.artist.ink(
-                song.artistInk?.let { Legibility.on(it, paper) } ?: faded(ink, .8f))
+                song.artistOn(paper) ?: faded(ink, .8f))
         private val title = if (song.title.isBlank()) TextFit.Fitted(heading.size, emptyList())
                 else fitted(song.type.title.said(song.title, TextCase.UPPERCASE), pen)
         private val lettering = heading.sized(title.size)
@@ -141,8 +142,11 @@ internal object TicketScene : Scene() {
             if (lines == 1) return TextFit.fit(title, heading.size, type.least(17f, heading.size), 1, width = width) { _, _ -> ROOM }
             if (lines > 2) return TextFit.fit(title, minOf(31f, heading.size), 13f, lines, height = 52f, leading = .86f,
                     width = width) { _, _ -> ROOM }
-            return if (width(title, ONE_LINE) <= ROOM) TextFit.fit(title, heading.size, minOf(ONE_LINE, heading.size), 1, width = width) { _, _ -> ROOM }
-                    else TextFit.fit(title, minOf(31f, heading.size), 17f, 2, width = width) { _, _ -> ROOM }
+            if (width(title, ONE_LINE) <= ROOM) return TextFit.fit(title, heading.size, minOf(ONE_LINE, heading.size), 1, width = width) { _, _ -> ROOM }
+            // A wider font than the narrow one it is drawn in gets smaller before a word is cut.
+            val least = if (heading.font == TITLE.font) LEAST
+                    else TextFit.sizeForWords(title, LEAST, SceneMath.LEAST_TITLE, ROOM, width = width)
+            return TextFit.fit(title, minOf(31f, heading.size), least, 2, width = width) { _, _ -> ROOM }
         }
     }
 

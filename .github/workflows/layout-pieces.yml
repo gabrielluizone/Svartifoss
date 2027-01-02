@@ -1,0 +1,98 @@
+name: Layout pieces on the watch
+
+# Changes every setting of every layout in the real player, on ten Wear OS emulators, and fails when
+# one that the phone offers does nothing there. Started by hand, after a layout was added or changed
+# in the watch app. The phone's half of it is a job of Tests and runs on every push.
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: layout-pieces-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    name: Phone, and the watch app
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: recursive }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+      - name: Install the Android platforms
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
+      - run: cp .github/ci/google-services.placeholder.json mobile/google-services.json
+      - name: Measure the phone and build the watch app
+        run: ./gradlew :mobile:testGithubDebugUnitTest :wear:assembleGithubDebug :wear:assembleGithubDebugAndroidTest -Ppieces --stacktrace
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: phone
+          path: build/screenshots/mobile/pieces_phone_*
+          retention-days: 7
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watch-apks
+          path: |
+            wear/build/outputs/apk/github/debug/*.apk
+            wear/build/outputs/apk/androidTest/github/debug/*.apk
+          retention-days: 1
+          if-no-files-found: error
+
+  watch:
+    name: Watch ${{ matrix.part }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: watch-apks, path: apks }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Measure
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: android-wear
+          arch: x86_64
+          profile: wearos_large_round
+          ram-size: 2048M
+          disk-size: 6000M
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          script: bash .github/ci/layout-pieces.sh part${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: watch-${{ matrix.part }}
+          path: out
+          retention-days: 7
+
+  compare:
+    name: What the watch does with what the phone offers
+    needs: watch
+    if: always() && needs.watch.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: all, merge-multiple: true }
+      - run: python3 .github/ci/layout_pieces.py all

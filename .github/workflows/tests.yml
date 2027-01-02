@@ -41,6 +41,10 @@ jobs:
           # job, so the large Robolectric jars are fetched once.
           - name: Watch windows, phone lists
             tasks: ":wear:testGithubDebugUnitTest --tests *WindowContrastScreenshotTest :mobile:testGithubDebugUnitTest --tests *ListRowsScreenshotTest -Pscreenshots"
+          # Draws every layout with every setting changed, and fails when one is fixed again or a row
+          # is offered that does nothing.
+          - name: Layout pieces
+            tasks: ":mobile:testGithubDebugUnitTest -Ppieces"
 
     steps:
       - name: Check out, with wearutils
@@ -76,7 +80,9 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: test-reports-${{ matrix.name }}
-          path: "*/build/reports/tests"
+          path: |
+            */build/reports/tests
+            build/screenshots/mobile/pieces_phone_*
           retention-days: 7
 
   community-themes:
