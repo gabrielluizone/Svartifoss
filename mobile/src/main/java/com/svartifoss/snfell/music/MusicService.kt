@@ -5051,10 +5051,32 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
         val found = audioOutputApp()?.takeIf { PhoneAudioOutputs.allowed(this) }
                 ?.let { audioOutputs.of(it) }
                 // The sound cannot be moved from here, but where it is can still be told.
-                ?: ConnectedAudioOutputs(this).read(playsElsewhere = currentMediaController
-                        ?.playbackInfo?.playbackType == MediaController.PlaybackInfo.PLAYBACK_TYPE_REMOTE)
+                ?: connectedAudioOutputs()
         Timber.d("Audio outputs: %s", found)
-        val entries = found.map { output ->
+        val entries = audioOutputEntries(found)
+                .ifEmpty { listOf(messageEntry(getString(R.string.error_no_audio_outputs))) }
+        val list = listMessage(CustomLists.AUDIO_OUTPUTS, entries).toBuilder()
+        found.firstOrNull { it.selected }?.let { list.activeEntryId = it.id }
+        Wearable.getMessageClient(applicationContext)
+                .sendMessage(node, CommPaths.MESSAGE_OPEN_PLAYERS_LIST, list.build().toByteArray())
+                .await()
+    }
+
+    /** Names the output in use for the quick panel of the watch at [node]. */
+    private suspend fun answerAudioOutputInUse(node: String) {
+        val inUse = connectedAudioOutputs().filter { it.selected }.take(1)
+        Wearable.getMessageClient(applicationContext)
+                .sendMessage(node, CommPaths.MESSAGE_AUDIO_OUTPUT_IN_USE,
+                        listMessage(CustomLists.AUDIO_OUTPUTS, audioOutputEntries(inUse)).toByteArray())
+                .await()
+    }
+
+    private fun connectedAudioOutputs(): List<AudioOutput> =
+            ConnectedAudioOutputs(this).read(playsElsewhere = currentMediaController
+                    ?.playbackInfo?.playbackType == MediaController.PlaybackInfo.PLAYBACK_TYPE_REMOTE)
+
+    private fun audioOutputEntries(outputs: List<AudioOutput>): List<CustomList.ListEntry> =
+        outputs.map { output ->
             val icon = ContextCompat.getDrawable(this, when (output.kind) {
                 AudioOutput.Kind.PHONE -> R.drawable.ic_phone
                 AudioOutput.Kind.HEADPHONES -> R.drawable.ic_headphones
@@ -5075,13 +5097,7 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
                         }
                     }
                     .build()
-        }.ifEmpty { listOf(messageEntry(getString(R.string.error_no_audio_outputs))) }
-        val list = listMessage(CustomLists.AUDIO_OUTPUTS, entries).toBuilder()
-        found.firstOrNull { it.selected }?.let { list.activeEntryId = it.id }
-        Wearable.getMessageClient(applicationContext)
-                .sendMessage(node, CommPaths.MESSAGE_OPEN_PLAYERS_LIST, list.build().toByteArray())
-                .await()
-    }
+        }
 
     private fun onAudioOutputSelected(id: String, node: String?) {
         val app = audioOutputApp() ?: return
@@ -5495,6 +5511,11 @@ class MusicService : LifecycleService(), MessageClient.OnMessageReceivedListener
             CommPaths.MESSAGE_AUDIO_OUTPUTS -> {
                 lifecycleScope.launchWithPlayServicesErrorHandling(this) {
                     answerAudioOutputs(event.sourceNodeId)
+                }
+            }
+            CommPaths.MESSAGE_REQUEST_AUDIO_OUTPUT -> {
+                lifecycleScope.launchWithPlayServicesErrorHandling(this) {
+                    answerAudioOutputInUse(event.sourceNodeId)
                 }
             }
             CommPaths.MESSAGE_PLAY_FROM_SEARCH -> {

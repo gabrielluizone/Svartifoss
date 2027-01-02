@@ -60,6 +60,7 @@ import com.matejdro.wearutils.lifecycle.SingleLiveEvent
 import com.matejdro.wearutils.preferences.definition.Preferences
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Job
 import kotlinx.coroutines.launch
 import timber.log.Timber
 import javax.inject.Inject
@@ -596,6 +597,25 @@ class MusicViewModel @Inject constructor(
             }
         }
     }
+
+    /** The output the sound comes out of, as the phone last named it. */
+    val audioOutput: LiveData<CustomListItemWithIcon?> = phoneConnection.audioOutput
+
+    /** Asks the phone for [audioOutput]. Silent on failure, like [requestSleepTimer]. */
+    fun requestAudioOutput() {
+        audioOutputRequest?.cancel()
+        audioOutputRequest = viewModelScope.launch {
+            try {
+                phoneConnection.requestAudioOutput()
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Timber.d(e, "Could not ask the phone for the audio output")
+            }
+        }
+    }
+
+    private var audioOutputRequest: Job? = null
 
     /** Seeks to [fraction] (0f..1f) of the current track's duration. No-op if not seekable. */
     fun seekTo(fraction: Float) {
