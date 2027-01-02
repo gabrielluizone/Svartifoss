@@ -2,6 +2,7 @@ package com.svartifoss.snfell.watch.view.panel
 
 import android.content.Context
 import android.content.res.ColorStateList
+import android.graphics.Bitmap
 import android.graphics.Canvas
 import android.graphics.Color
 import android.graphics.Paint
@@ -104,6 +105,9 @@ interface QuickPanelHost {
     /** Runs [tool]. The panel closes first for the ones that open another screen. */
     fun openTool(tool: QuickPanelTool)
 
+    /** Shows where the phone's sound can go, in place of the panel. */
+    fun openAudioOutputs()
+
     /** Runs the actions-menu entry at [index], as the panel's rows do. */
     fun runMenuAction(index: Int)
 
@@ -116,8 +120,8 @@ data class QuickPanelFavorite(val menuIndex: Int, val action: ButtonAction)
 
 /**
  * Builds and updates the blocks of the quick panel that the original panel did not have: a volume
- * row, a skip-and-position block, a row of tools, a grid of favourites and the button that opens
- * the full menu.
+ * row, a skip-and-position block, a row of tools, a grid of favourites, the output in use and the
+ * button that opens the full menu.
  *
  * ## One pill per block
  *
@@ -184,7 +188,10 @@ class QuickPanelBlockViews(
     private var sleepTimer = SleepTimerReading()
 
     private var favoritesRoot: LinearLayout? = null
-    private var actionsButtonRoot: LinearLayout? = null
+    private var actionsButton: TapPill? = null
+    private var outputPill: TapPill? = null
+    private var outputName: String? = null
+    private var outputIcon: Bitmap? = null
 
     private var lyricRoot: LinearLayout? = null
     private var lyricNow: TextView? = null
@@ -914,11 +921,40 @@ class QuickPanelBlockViews(
         return tile
     }
 
-    // --- The actions block as a button ---
+    // --- Blocks that are one pill to tap ---
 
     /** The pill that opens the full actions menu - the actions block in its button mode. */
     fun bindActionsButton(): View {
-        val root = actionsButtonRoot ?: LinearLayout(context).apply {
+        val pill = actionsButton ?: TapPill { host.openTool(QuickPanelTool.MENU) }.also { actionsButton = it }
+        pill.show(context.getString(R.string.quick_block_all_actions),
+                com.svartifoss.snfell.common.R.drawable.action_open_menu)
+        return pill.root
+    }
+
+    /** The output in use, by its name and with its kind for an icon. Opens the list of outputs. */
+    fun bindOutput(): View {
+        if (outputPill == null) outputPill = TapPill { host.openAudioOutputs() }
+        refreshOutput()
+        return checkNotNull(outputPill).root
+    }
+
+    /** What the phone says is in use, or null where it does not say. */
+    fun onAudioOutput(name: String?, icon: Bitmap?) {
+        outputName = name
+        outputIcon = icon
+        refreshOutput()
+    }
+
+    private fun refreshOutput() {
+        val pill = outputPill ?: return
+        val what = context.getString(R.string.quick_block_output)
+        pill.show(outputName ?: what, com.svartifoss.snfell.common.R.drawable.action_audio_output, outputIcon)
+        pill.root.contentDescription = listOfNotNull(what, outputName).joinToString(", ")
+    }
+
+    /** One row of the panel's own surface: an icon and a name, and all of it is the button. */
+    private inner class TapPill(onTap: () -> Unit) {
+        val root = LinearLayout(context).apply {
             orientation = LinearLayout.HORIZONTAL
             gravity = Gravity.CENTER_VERTICAL
             layoutParams = LinearLayout.LayoutParams(
@@ -929,37 +965,36 @@ class QuickPanelBlockViews(
             isFocusable = true
             setOnClickListener {
                 host.buzz()
-                host.openTool(QuickPanelTool.MENU)
+                onTap()
             }
             setOnTouchListener(pressFeedback)
-        }.also { actionsButtonRoot = it }
-        root.removeAllViews()
-        root.contentDescription = context.getString(R.string.quick_block_all_actions)
-
-        val icon = ImageView(context).apply {
-            layoutParams = LinearLayout.LayoutParams(dp(24f), dp(24f)).apply { marginEnd = dp(12f) }
-            setImageResource(com.svartifoss.snfell.common.R.drawable.action_open_menu)
         }
-        val label = TextView(context).apply {
+        private val icon = ImageView(context).apply {
+            layoutParams = LinearLayout.LayoutParams(dp(24f), dp(24f)).apply { marginEnd = dp(12f) }
+        }
+        private val label = TextView(context).apply {
             layoutParams = LinearLayout.LayoutParams(0, ViewGroup.LayoutParams.WRAP_CONTENT, 1f)
-            text = context.getString(R.string.quick_block_all_actions)
             textSize = 15f
             maxLines = 2
             ellipsize = android.text.TextUtils.TruncateAt.END
             includeFontPadding = false
-            setTypeface(skin.typeface() ?: Typeface.DEFAULT, Typeface.BOLD)
         }
-        root.addView(icon)
-        root.addView(label)
-        styleActionsButton(root)
-        return root
-    }
 
-    private fun styleActionsButton(root: LinearLayout) {
-        root.minimumHeight = skin.rowHeightPx()
-        root.background = skin.rowBackground()
-        (root.getChildAt(0) as? ImageView)?.setColorFilter(skin.tint())
-        (root.getChildAt(1) as? TextView)?.setTextColor(skin.tint())
+        init {
+            root.addView(icon)
+            root.addView(label)
+        }
+
+        fun show(name: String, iconRes: Int, picture: Bitmap? = null) {
+            root.minimumHeight = skin.rowHeightPx()
+            root.background = skin.rowBackground()
+            root.contentDescription = name
+            if (picture != null) icon.setImageBitmap(picture) else icon.setImageResource(iconRes)
+            icon.setColorFilter(skin.tint())
+            label.text = name
+            label.setTypeface(skin.typeface() ?: Typeface.DEFAULT, Typeface.BOLD)
+            label.setTextColor(skin.tint())
+        }
     }
 
     // --- Shared ---
