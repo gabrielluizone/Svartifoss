@@ -59,7 +59,8 @@ class SceneFace internal constructor(
          * the same, through [SceneType], but for the two that the next two sets are about.
          */
         val pictured: Set<SceneLine.Part> = emptySet(),
-        /** The text of [pictured] whose letters each have a place of their own, so that none can move. */
+        /** The text whose letters each have a place of their own, so that none can move: a flap of a
+         *  board, a window of a counter. */
         val placed: Set<SceneLine.Part> = emptySet(),
         /** The text of [pictured] that can have more than one line, and as many as are chosen. */
         val lined: Set<SceneLine.Part> = emptySet(),
@@ -184,7 +185,8 @@ object SceneFaces {
                     pictured = SONG, lined = TITLE) { SwellScene },
             SceneFace("cassette", R.string.scene_cassette, font = "caveat",
                     clockFont = AppSceneFonts.GOOGLE_SANS, aodClockFont = "caveat", timeFont = "fira_code",
-                    titleWeight = 700, artistWeight = 500, timeWeight = 500) { CassetteScene },
+                    titleWeight = 700, artistWeight = 500, timeWeight = 500,
+                    placed = setOf(SceneLine.Part.TIME)) { CassetteScene },
             SceneFace("acoustic", R.string.scene_acoustic, font = "fraunces",
                     titleWeight = 600, clockWeight = 500, hasCoverWindow = true,
                     own = mapOf(
