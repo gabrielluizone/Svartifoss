@@ -122,6 +122,11 @@ class AodPreviewScreenshotTest {
             set("expressive", "wear_aod_style" to style, "wear_aod_show_date" to true, "wear_aod_show_battery" to true)
             for (watchDp in listOf(192, 233)) shootPreview("aod_preview_all_${style}_$watchDp", watchDp = watchDp)
         }
+        for (style in listOf("lava", "hourglass", "classic")) {
+            set("expressive", "wear_aod_style" to style, "wear_aod_show_date" to true, "wear_aod_show_battery" to true,
+                    "wear_aod_show_transport" to false)
+            shootPreview("aod_preview_bare_$style", watchDp = 192)
+        }
         for (style in listOf("poster", "studio", "immersive")) {
             set("expressive", "wear_aod_style" to style, "wear_aod_show_pills" to false)
             shootPreview("aod_preview_no_up_next_$style")
@@ -248,6 +253,6 @@ class AodPreviewScreenshotTest {
         /** The older list, as `wear_aod_style_values` has it. */
         val STYLES = listOf("classic", "expressive", "material", "chrono", "minute_ring", "hex_frame",
                 "poster", "studio", "immersive", "carousel", "chat", "split", "note", "verse", "artist",
-                "ribbon", "frame", "eclipse")
+                "ribbon", "frame")
     }
 }

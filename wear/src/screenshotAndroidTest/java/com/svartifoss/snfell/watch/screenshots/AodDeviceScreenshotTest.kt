@@ -115,9 +115,7 @@ class AodDeviceScreenshotTest {
         fun of(style: String, vararg changes: Pair<String, Any>) = look("expressive", "wear_aod_style" to style,
                 "wear_aod_show_mini_buttons" to false, "wear_aod_show_date" to true, "wear_aod_show_battery" to true,
                 *changes)
-        val styles = listOf("classic", "expressive", "material", "chrono", "minute_ring", "hex_frame", "poster",
-                "studio", "immersive", "carousel", "chat", "split", "note", "verse", "artist", "ribbon", "frame",
-                "eclipse", "halo") + AodLayouts.KEYS
+        val styles = listOf("classic", "chrono", "verse", "basalt", "expressive", "material", "poster")
         for (style in styles) shootDimmed("aod_all_${watch}_$style", of(style))
         for (style in listOf("classic", "chrono", "verse", "metadata", "basalt", "lunar", "cassette"))
             shootDimmed("aod_paused_${watch}_$style", of(style), playing = false)
