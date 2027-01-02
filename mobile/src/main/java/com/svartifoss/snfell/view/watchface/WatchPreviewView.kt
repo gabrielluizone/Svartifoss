@@ -1418,16 +1418,16 @@ class WatchPreviewView @JvmOverloads constructor(
         // miniature cannot show, so it draws the line unellipsized and lets the caller's clip cut
         // it - the honest stand-in, since an ellipsis would claim text is being dropped when on
         // the watch it scrolls past.
+        // The mark before the line has its own room in the row, so the letters fit in the rest.
         val textAvailWidth = (availWidth - diameter - gap).coerceAtLeast(1f)
-        val fittingWidth = if (face == "immersive") textAvailWidth else availWidth
         val artistFits = { size: Float ->
             textPaint.textSize = size
-            textPaint.measureText(text) <= fittingWidth
+            textPaint.measureText(text) <= textAvailWidth
         }
         if (artistTextMode == "shrink" && !artistFits(textPaint.textSize)) {
             val designed = artistTypographySpec.scaled(designedSize)
             val floor = artistTypographySpec.scaled(shrinkFloor(designedSize, WatchTextSize.MIN_SP))
-            textPaint.textSize = findFittingTextSize(text, fittingWidth, designed, floor) ?: floor
+            textPaint.textSize = findFittingTextSize(text, textAvailWidth, designed, floor) ?: floor
         } else {
             textPaint.textSize = artistTypographySpec.scaled(designedSize)
         }
@@ -3298,8 +3298,8 @@ class WatchPreviewView @JvmOverloads constructor(
     }
 
     /**
-     * The Classic artist is an [OutlineTextView] of its own: it always uses the View renderer's
-     * smart two-line rule, independently of the title's selected overflow mode. Keep the plan
+     * The Classic artist is an [OutlineTextView] of its own, with its own overflow mode: the View
+     * renderer's rules for a line that is too long, not the title's. Keep the plan
      * separate from [TitlePlan] because the source-icon sibling changes the available width as
      * the artist itself shrinks.
      */
@@ -3365,6 +3365,28 @@ class WatchPreviewView @JvmOverloads constructor(
             return fitted
         }
 
+        // What the picked behaviour does with a name that is too long, as OutlineTextView does it:
+        // cut off at the full size, scroll at the full size, or give way until it fits.
+        val designedWidth = labelWidth(maxSize)
+        val wrapLines = TitleTextMode.wrapLines(artistTextMode)
+        if (wrapLines != null) {
+            textPaint.textSize = maxSize
+            val lines = splitLines(text, designedWidth, wrapLines).ifEmpty { listOf(text) }
+            return ClassicArtistPlan(
+                    maxSize,
+                    lines.dropLast(1) + ellipsize(lines.last(), designedWidth),
+                    marquee = false,
+                    labelWidth = designedWidth)
+        }
+        if (TitleTextMode.isMarquee(artistTextMode)) {
+            textPaint.textSize = maxSize
+            return ClassicArtistPlan(
+                    maxSize,
+                    listOf(text),
+                    marquee = textPaint.measureText(text) > designedWidth,
+                    labelWidth = designedWidth)
+        }
+
         val step = dp(1f).coerceAtLeast(.01f)
         var size = maxSize
         while (size > minSize) {
@@ -3376,9 +3398,21 @@ class WatchPreviewView @JvmOverloads constructor(
         }
 
         val minimumWidth = labelWidth(minSize)
-        return linesThatFit(minSize, minimumWidth)?.let { lines ->
-            ClassicArtistPlan(minSize, lines, marquee = false, labelWidth = minimumWidth)
-        } ?: ClassicArtistPlan(minSize, listOf(text), marquee = true, labelWidth = minimumWidth)
+        linesThatFit(minSize, minimumWidth)?.let { lines ->
+            return ClassicArtistPlan(minSize, lines, marquee = false, labelWidth = minimumWidth)
+        }
+        if (!TitleTextMode.isShrink(artistTextMode)) {
+            return ClassicArtistPlan(
+                    minSize, listOf(text), marquee = true, labelWidth = minimumWidth)
+        }
+        textPaint.textSize = minSize
+        val lines = splitLines(text, minimumWidth, CLASSIC_ARTIST_MAX_LINES)
+                .ifEmpty { listOf(text) }
+        return ClassicArtistPlan(
+                minSize,
+                lines.dropLast(1) + ellipsize(lines.last(), minimumWidth),
+                marquee = false,
+                labelWidth = minimumWidth)
     }
 
     /**
@@ -15412,11 +15446,12 @@ class WatchPreviewView @JvmOverloads constructor(
         var frameHeaderRowHeight = 0f
         var frameTimeRoom = card.width() - contentInset * 2f
         if (showTrackArtist || !isPlayingShown()) {
-            val artist = if (isPlayingShown()) displayArtist()
-            else context.getString(R.string.preview_playback_stopped)
+            val artist = artistTypographySpec.case.apply(
+                    if (isPlayingShown()) displayArtist()
+                    else context.getString(R.string.preview_playback_stopped))
+            val designedArtistSize = dp(FaceGeometry.Frame.ARTIST_TEXT_SIZE_SP)
             textPaint.typeface = artistTypeface(bold = true)
-            textPaint.textSize = artistTypographySpec.scaled(
-                    dp(FaceGeometry.Frame.ARTIST_TEXT_SIZE_SP))
+            textPaint.textSize = artistTypographySpec.scaled(designedArtistSize)
             textPaint.letterSpacing = artistTypographySpec.trackingEm
             val chipPadding = dp(FaceGeometry.Frame.ARTIST_HORIZONTAL_PADDING_DP)
             val chipVerticalPadding = dp(FaceGeometry.Frame.ARTIST_VERTICAL_PADDING_DP)
@@ -15427,10 +15462,17 @@ class WatchPreviewView @JvmOverloads constructor(
                 0f
             }
             val sourceGap = if (sourceDiameter > 0f) sourceDiameter * .33f else 0f
-            val label = ellipsize(
-                    artist,
-                    (maxChipWidth - chipPadding * 2f - sourceDiameter - sourceGap)
-                            .coerceAtLeast(1f))
+            // The chip wraps the name, so what the name does when it is too long comes first.
+            val artistRoom = (maxChipWidth - chipPadding * 2f - sourceDiameter - sourceGap)
+                    .coerceAtLeast(1f)
+            if (TitleTextMode.isShrink(artistTextMode)) {
+                val floor = artistTypographySpec.scaled(
+                        shrinkFloor(designedArtistSize, WatchTextSize.MIN_SP))
+                textPaint.textSize = findFittingTextSize(
+                        artist, artistRoom, textPaint.textSize, floor) ?: floor
+            }
+            val scrolls = TitleTextMode.isMarquee(artistTextMode)
+            val label = if (scrolls) artist else ellipsize(artist, artistRoom)
             val chipHeight = maxOf(
                     sourceDiameter + chipVerticalPadding * 2f,
                     textPaint.fontMetrics.descent - textPaint.fontMetrics.ascent +
@@ -15449,19 +15491,26 @@ class WatchPreviewView @JvmOverloads constructor(
             fillPaint.shader = null
             fillPaint.color = chipColor
             canvas.drawRoundRect(chip, chipHeight / 2f, chipHeight / 2f, fillPaint)
+            canvas.save()
+            // A name that scrolls on the wrist goes out of sight at the chip's own edge.
+            if (scrolls) {
+                canvas.clipRect(chip.left + chipPadding, chip.top, chip.right - chipPadding, chip.bottom)
+            }
             drawArtistLine(
                     canvas,
                     label,
                     chip.left + chipPadding,
                     chip.centerY() - (textPaint.fontMetrics.ascent + textPaint.fontMetrics.descent) / 2f,
-                    (chip.width() - chipPadding * 2f).coerceAtLeast(1f),
+                    // The chip was cut to this very name: half a point spares it a rounding.
+                    (chip.width() - chipPadding * 2f + .5f).coerceAtLeast(1f),
                     chipTextColor,
-                    dp(FaceGeometry.Frame.ARTIST_TEXT_SIZE_SP),
+                    designedArtistSize,
                     bold = true,
                     align = Paint.Align.LEFT,
                     sourceGlyph = isPlayingShown(),
                     glyphSize = dp(FaceGeometry.Frame.ARTIST_ICON_SIZE_DP)
             )
+            canvas.restore()
             frameHeaderRowHeight = chipHeight
             frameTimeRoom -= chip.width()
         }
