@@ -101,7 +101,6 @@ như nước xuyên qua đá.
     <string name="tutorial_quick_panel_title">Bảng hành động nhanh</string>
     <string name="tutorial_quick_panel_desc">Nhấn đúp vào giữa màn hình đang phát để mở bảng có bốn ô — ba nút tròn và một hàng rộng bên dưới. Nếu không tùy chỉnh, các ô sẽ phản ánh các nút mà ứng dụng đang phát đặt trong thông báo của nó, nhờ đó bạn có đúng các điều khiển thích, phát ngẫu nhiên và lặp lại. Gán bất kỳ hành động nào cho một ô hoặc đặt thành “Không có” để ẩn trong mục Hành động trên điện thoại.</string>
     <string name="tutorial_gestures_title">Nhấn một lần, hai lần &amp; nhấn giữ</string>
-    <string name="tutorial_gestures_desc">Bốn vùng cạnh đều hỗ trợ riêng hành động nhấn một lần, hai lần và nhấn giữ. Nhấn một lần ở giữa cũng có thể cấu hình; nhấn đúp luôn mở Hành động nhanh, còn nhấn giữ mở bộ chọn mặt, hàng đợi hoặc không làm gì tùy theo Cài đặt → Hành vi.</string>
 
     <string name="tutorial_buttons_title">Nút vật lý</string>
     <string name="tutorial_buttons_desc">Nếu đồng hồ có nút bên, bạn cũng có thể gán hành động nhấn một lần, hai lần và nhấn giữ cho chúng. Các nút vẫn hoạt động ngay cả khi màn hình tắt.</string>
@@ -461,20 +460,6 @@ Nếu gặp tình trạng này, bạn có thể bật tùy chọn để tắt ho
     <string name="quick_panel_default_repeat">Lặp lại</string>
     <string name="quick_panel_default_up_next">Tiếp theo</string>
     <string name="setting_wear_center_long_press">Nhấn giữ giữa</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Đổi mặt đồng hồ</item>
-        <item>Mở hàng đợi</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Không có gì</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_screen_face">Bố cục cơ sở</string>
     <string name="setting_wear_screen_face_description">Chọn cấu trúc được chủ đề này sử dụng. Chủ đề đã lưu có thể kết hợp bố cục này với phông chữ, màu sắc, độ mờ, đổ bóng, AOD và bảng điều khiển riêng.</string>
     <string name="setting_wear_show_track_title">Hiển thị tên bài hát</string>

@@ -192,7 +192,7 @@ private fun BoxWithConstraintsScope.RibbonProgress(state: NowPlayingFaceState, s
         drawRoundRect(line.toCome(.22f), cornerRadius = radius)
         if (animated > 0f) {
             drawRoundRect(
-                    color = line.played(state.progressColor),
+                    color = line.played(state),
                     size = Size(size.width * animated, size.height),
                     cornerRadius = radius)
         }

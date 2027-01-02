@@ -122,7 +122,7 @@ internal object KaleidoScene : Scene() {
         }
         if (now.showTitle) {
             pen.line(now.title, CENTER, CENTER + 27f, Lettering(SceneFont(now.titleFamily), 13f),
-                    now.ink(.62f), 108f)
+                    now.titleInk, 108f)
         }
     }
 }

@@ -87,7 +87,6 @@
     <string name="tutorial_taps_desc">La pantalla del reloj se divide en cuatro zonas — arriba, abajo, izquierda y derecha. Tocar una zona ejecuta la acción que le asignaste. Por defecto, la zona izquierda reproduce o pausa, la derecha salta a la siguiente pista, y arriba y abajo cambian el volumen.</string>
 
     <string name="tutorial_gestures_title">Pulsación simple, doble y larga</string>
-    <string name="tutorial_gestures_desc">Cada una de las cuatro zonas de los bordes admite acciones independientes para un toque, dos toques y una pulsación larga. El toque central también se puede configurar; dos toques siempre abren las Acciones rápidas, mientras que una pulsación larga abre el selector de esfera, la cola o nada, según Ajustes → Comportamiento.</string>
 
     <string name="tutorial_buttons_title">Botones físicos</string>
     <string name="tutorial_buttons_desc">Si tu reloj tiene botones laterales, también puedes asignarles acciones de pulsación simple, doble y larga. Siguen funcionando incluso con la pantalla apagada.</string>
@@ -1516,20 +1515,6 @@
     <string name="face_reset_migration_title">Actualiza la apariencia de tu reloj</string>
     <string name="quick_panel_link_summary">Toca dos veces el centro de la pantalla del reloj para abrirlo. Toca aquí para configurar sus cuatro espacios en Acciones.</string>
     <string name="setting_wear_center_long_press">Pulsación larga en centro</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Cambiar cara del reloj</item>
-        <item>Abrir la cola</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Nada</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="wear_font_google_sans_flex">Google Sans Flex</string>
     <string name="wear_font_google_sans_flex_description">Una versión variable de Google Sans con ancho, tamaño óptico, grado y redondez ajustables — desbloquea los controles de ejes de abajo.</string>
     <string name="setting_wear_progress_gradient">Mezclar la paleta en el anillo</string>

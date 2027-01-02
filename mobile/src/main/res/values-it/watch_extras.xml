@@ -37,6 +37,7 @@
         <item>Tutto il giorno</item>
     </string-array>
     <string-array name="wear_aod_shift_entries">
+        <item>@string/aod_shift_system</item>
         <item>Lieve</item>
         <item>Normale</item>
         <item>Ampio</item>

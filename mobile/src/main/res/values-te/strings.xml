@@ -606,7 +606,6 @@
     <string name="tutorial_quick_panel_title">త్వరిత చర్యల ప్యానెల్</string>
     <string name="tutorial_quick_panel_desc">ఇప్పుడు ప్లే అవుతున్న స్క్రీన్ మధ్యలో డబుల్-ట్యాప్ చేస్తే నాలుగు స్లాట్‌ల ప్యానెల్ తెరుచుకుంటుంది — మూడు గుండ్రని బటన్‌లు మరియు వాటి కింద ఒక వెడల్పాటి వరుస. మార్చకుండా వదిలితే, ప్లే చేస్తున్న యాప్ తన నోటిఫికేషన్‌లో చూపే బటన్‌లను ఇవి ప్రతిబింబిస్తాయి; అందువల్ల దాని నిజమైన like, shuffle, repeat నియంత్రణలు లభిస్తాయి. ఫోన్‌లోని Actions లో ఏ చర్యనైనా స్లాట్‌కు కేటాయించండి లేదా దాన్ని దాచడానికి \"ఏదీ లేదు\" గా సెట్ చేయండి.</string>
     <string name="tutorial_gestures_title">ఒక్కసారి, రెండుసార్లు &amp; దీర్ఘంగా నొక్కడం</string>
-    <string name="tutorial_gestures_desc">నాలుగు అంచు జోన్‌లూ వేర్వేరు single, double మరియు long-press చర్యలకు మద్దతు ఇస్తాయి. మధ్యలో single tap ను కూడా కాన్ఫిగర్ చేయవచ్చు; double-tap ఎల్లప్పుడూ Quick actions ను తెరుస్తుంది, long-press Settings → Behavior ప్రకారం face picker, queue లేదా ఏదీ కాకపోవడాన్ని అమలు చేస్తుంది.</string>
     <string name="tutorial_buttons_title">భౌతిక బటన్‌లు</string>
     <string name="tutorial_buttons_desc">మీ గడియారానికి సైడ్ బటన్‌లు ఉంటే, వాటికీ single, double మరియు long-press చర్యలను కేటాయించవచ్చు. స్క్రీన్ ఆఫ్‌లో ఉన్నా అవి పనిచేస్తూనే ఉంటాయి.</string>
     <string name="tutorial_rotary_title">తిరిగే క్రౌన్</string>
@@ -907,13 +906,6 @@
     <string name="quick_panel_default_repeat">రిపీట్</string>
     <string name="quick_panel_default_up_next">తదుపరి</string>
     <string name="setting_wear_center_long_press">మధ్యలో long-press</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>వాచ్ ఫేస్ మార్చు</item>
-        <item>Queue ను తెరువు</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>ఏదీ లేదు</item>
-    </string-array>
     <string name="setting_wear_screen_face">బేస్ లేఅవుట్</string>
     <string name="setting_wear_screen_face_description">ఈ థీమ్ ఉపయోగించే నిర్మాణాన్ని ఎంచుకోండి. సేవ్ చేసిన themes ఈ layout ను తమ font, colors, blur, shading, AOD మరియు panels తో కలపవచ్చు.</string>
     <string name="setting_wear_show_track_title">పాట శీర్షికను చూపు</string>

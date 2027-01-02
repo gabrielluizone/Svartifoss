@@ -124,7 +124,7 @@ internal object ConsoleScene : Scene() {
             pen.clock(it, CENTER, 118f, Lettering(SceneFont(now.clockFamily), 52f), now.ink(.85f))
         }
         if (now.showTitle) {
-            pen.line("> " + now.title, CENTER, 146f, Lettering(SceneFont(now.titleFamily), 16f), now.ink(.5f), 160f, min = 12f)
+            pen.line("> " + now.title, CENTER, 146f, Lettering(SceneFont(now.titleFamily), 16f), now.titleInk, 160f, min = 12f)
         }
         if (now.showProgress && !now.isMessage) {
             pen.text(bar((now.heard.coerceIn(0f, 1f) * BAR).roundToInt()), CENTER, 170f,

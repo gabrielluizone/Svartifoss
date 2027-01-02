@@ -13,7 +13,7 @@ The phone app has four primary destinations:
 
 Settings Search indexes the preference XML for both Watch and Settings. Controls and Actions use their own editors and are not preference-search destinations.
 
-On the watch, the now-playing screen is the hub. A center double-tap opens Quick actions; a configurable center long-press opens the face picker, queue, or nothing. Swipe up opens the action menu by default, while configurable actions can open Queue, Lyrics, Search, Library, and Shortcuts. Swipe right follows Wear OS back/dismiss behavior. The Tile, complication, launcher, and recent-app entry all lead into this runtime flow.
+On the watch, the now-playing screen is the hub. A center double-tap opens Quick actions; a center long-press opens the face picker until it is given another action. Swipe up opens the action menu by default, while configurable actions can open Queue, Lyrics, Search, Library, and Shortcuts. Swipe right follows Wear OS back/dismiss behavior. The Tile, complication, launcher, and recent-app entry all lead into this runtime flow.
 
 ## Target Information Architecture
 

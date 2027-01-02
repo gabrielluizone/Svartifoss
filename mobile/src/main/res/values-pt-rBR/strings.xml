@@ -106,7 +106,6 @@
     <string name="tutorial_taps_desc">A tela do relógio tem quatro zonas: cima, baixo, esquerda e direita. Cada uma executa a ação que você atribuir a ela. De fábrica, esquerda e direita trocam de faixa e um toque duplo nelas pula 10 segundos, a de cima abre a fila e a de baixo abre a letra. Em um podcast, audiolivro ou vídeo longo, esquerda e direita voltam e avançam alguns segundos em vez de trocar de faixa.</string>
 
     <string name="tutorial_gestures_title">Toque simples, duplo e longo</string>
-    <string name="tutorial_gestures_desc">Cada uma das quatro bordas aceita ações diferentes para toque simples, toque duplo e toque longo. Sem ação no toque longo, segurar uma zona ou um botão que troca de faixa avança ou volta pela música até você soltar. O toque simples no centro também é configurável; o toque duplo abre as Ações rápidas, e o toque longo abre o seletor de layouts, a fila ou nada, conforme Configurações → Comportamento.</string>
 
     <string name="tutorial_buttons_title">Botões físicos</string>
     <string name="tutorial_buttons_desc">Se o seu relógio tem um botão lateral sobrando, ele reproduz e pausa. Com dois, o primeiro pula para a próxima faixa. Dê a cada um ações próprias de toque simples, duplo e longo em Controles. Eles também funcionam na tela sempre ativa.</string>
@@ -1714,20 +1713,6 @@
     <string name="update_install_permission_needed">Permita a instalação de apps pelo Svartifoss e toque novamente em Atualizar celular.</string>
     <string name="update_phone_failed">Falha ao baixar a atualização do celular. Tente novamente.</string>
     <string name="setting_wear_center_long_press">Manter pressionado o centro</string>
-    <string-array name="wear_center_long_press_entries">
-        <item>Trocar o estilo do relógio</item>
-        <item>Abrir a fila</item>
-        <item>@string/action_restart</item>
-        <item>@string/action_like</item>
-        <item>Nada</item>
-    </string-array>
-    <string-array name="wear_center_long_press_values" translatable="false">
-        <item>faces</item>
-        <item>queue</item>
-        <item>restart</item>
-        <item>like</item>
-        <item>none</item>
-    </string-array>
     <string name="setting_wear_album_accent_source">Origem da cor do álbum</string>
     <string-array name="wear_album_accent_source_entries">
         <item>Equilibrado</item>

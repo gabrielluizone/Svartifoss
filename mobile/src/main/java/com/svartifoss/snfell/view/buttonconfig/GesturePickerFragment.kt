@@ -11,24 +11,15 @@ import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
-import androidx.appcompat.app.AlertDialog
 import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
 import androidx.fragment.app.DialogFragment
 import androidx.fragment.app.FragmentContainerView
-import androidx.preference.PreferenceManager
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.view.BuiltInIconPicker
-import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.view.settings.svtfsRuntimeAccent
 import com.svartifoss.snfell.actions.NullAction
-import com.svartifoss.snfell.actions.OpenFacePickerAction
-import com.svartifoss.snfell.actions.OpenPlaylistAction
 import com.svartifoss.snfell.actions.OpenQuickActionsPanelAction
-import com.svartifoss.snfell.actions.playback.LikeAction
-import com.svartifoss.snfell.actions.playback.RestartTrackAction
-import com.svartifoss.snfell.common.CenterLongPressAction
-import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.actions.playback.PlayPauseToggleAction
 import com.svartifoss.snfell.actions.playback.SkipToNextAction
@@ -48,6 +39,7 @@ import com.svartifoss.snfell.config.ActionConfig
 import com.svartifoss.snfell.config.CustomIconStorage
 import com.svartifoss.snfell.config.actionKeyOf
 import com.svartifoss.snfell.config.buttons.ButtonConfig
+import com.svartifoss.snfell.config.buttons.CenterHold
 import com.svartifoss.snfell.config.buttons.PlayerControls
 import com.svartifoss.snfell.databinding.ItemGestureActionBinding
 import com.svartifoss.snfell.databinding.PopupGesturePickerBinding
@@ -65,7 +57,6 @@ class GesturePickerFragment : DialogFragment() {
         private const val STATE_SAVED = "gesture_picker_saved"
         private const val STATE_ACTION = "gesture_picker_action_"
         private const val STATE_REPLACED = "gesture_picker_replaced"
-        private const val STATE_CENTER_HOLD = "gesture_picker_center_hold"
         private const val STATE_CHANGED = "gesture_picker_changed"
 
         private const val PARAM_SETS_PLAYBACK_ACTIONS = "SetsPlaybackActions"
@@ -121,7 +112,6 @@ class GesturePickerFragment : DialogFragment() {
     private lateinit var actions: Array<PhoneAction?>
     private val isCenter: Boolean
         get() = !baseButtonInfo.physicalButton && baseButtonInfo.buttonCode == CenterButton.TAP
-    private var pendingCenterHold: String? = null
 
     /** What the music app has in the place of this button. See [PlayerControls]. */
     private var ownAction: String? = null
@@ -163,22 +153,16 @@ class GesturePickerFragment : DialogFragment() {
             buttonConfig.getScreenAction(baseButtonInfo.copy(gesture = it))
         }
         ownAction = PlayerControls.ownAction(baseButtonInfo)
-        if (isCenter) {
-            // This gesture has one owner across both playback states, shared with Settings.
-            actions[GESTURE_LONG_TAP] = null
-        }
 
         // Picks not yet saved survive a rotation, or a return from the action picker after one:
         // reloaded from the saved config, they were silently dropped.
         if (savedInstanceState != null && savedInstanceState.getBoolean(STATE_SAVED)) {
             for (gesture in actions.indices) {
-                if (isCenter && gesture == GESTURE_LONG_TAP) continue
                 actions[gesture] = PhoneAction.deserialize(requireContext(),
                         savedInstanceState.getParcelable<PersistableBundle>(STATE_ACTION + gesture))
             }
             replacedAction = PhoneAction.deserialize(requireContext(),
                     savedInstanceState.getParcelable<PersistableBundle>(STATE_REPLACED))
-            pendingCenterHold = savedInstanceState.getString(STATE_CENTER_HOLD)
             anyActionChanged = savedInstanceState.getBoolean(STATE_CHANGED)
         }
     }
@@ -191,7 +175,6 @@ class GesturePickerFragment : DialogFragment() {
             outState.putParcelable(STATE_ACTION + gesture, action?.serialize())
         }
         outState.putParcelable(STATE_REPLACED, replacedAction?.serialize())
-        outState.putString(STATE_CENTER_HOLD, pendingCenterHold)
         outState.putBoolean(STATE_CHANGED, anyActionChanged)
     }
 
@@ -218,9 +201,7 @@ class GesturePickerFragment : DialogFragment() {
         (activity as? com.svartifoss.snfell.view.mainactivity.MainActivity)
             ?.applyAccentToView(view)
 
-        // The watch in the picture is black in both themes, and the card is not.
-        binding.inputPlace.show(baseButtonInfo, com.svartifoss.snfell.view.SvtfsAccent.contrastSafe(
-                svtfsRuntimeAccent(), android.graphics.Color.BLACK, minimumContrast = 4.5))
+        binding.inputPlace.show(baseButtonInfo, svtfsRuntimeAccent())
         markAccent = com.svartifoss.snfell.view.SvtfsAccent.contrastSafe(
                 svtfsRuntimeAccent(), ContextCompat.getColor(requireContext(), R.color.svtfs_divider),
                 minimumContrast = 3.0)
@@ -277,9 +258,7 @@ class GesturePickerFragment : DialogFragment() {
         binding.customizeIcon.setOnClickListener { startIconSelection() }
         binding.singlePress.root.setOnClickListener { changeAction(GESTURE_SINGLE_TAP) }
         binding.doublePress.root.setOnClickListener { changeAction(GESTURE_DOUBLE_TAP) }
-        binding.longPress.root.setOnClickListener {
-            if (isCenter) chooseCenterHold() else changeAction(GESTURE_LONG_TAP)
-        }
+        binding.longPress.root.setOnClickListener { changeAction(GESTURE_LONG_TAP) }
         binding.okButton.setOnClickListener { save() }
         binding.cancelButton.setOnClickListener { dismiss() }
     }
@@ -296,10 +275,7 @@ class GesturePickerFragment : DialogFragment() {
                 WindowManager.LayoutParams.WRAP_CONTENT)
     }
 
-    private fun centerHold(): CenterLongPressAction = CenterLongPressAction.resolve(
-            pendingCenterHold ?: PreferenceManager.getDefaultSharedPreferences(requireContext())
-                    .getString(MiscPreferences.WEAR_CENTER_LONG_PRESS.key, null))
-
+    /** What a press does, which for the centre is never nothing at all. See [CenterButton]. */
     private fun displayedAction(gesture: Int): PhoneAction? {
         actions[gesture]?.let { return it }
         if (!isCenter) return null
@@ -307,30 +283,8 @@ class GesturePickerFragment : DialogFragment() {
         return when (gesture) {
             GESTURE_SINGLE_TAP -> PlayPauseToggleAction(context)
             GESTURE_DOUBLE_TAP -> OpenQuickActionsPanelAction(context)
-            else -> when (centerHold()) {
-                CenterLongPressAction.FACES -> OpenFacePickerAction(context)
-                CenterLongPressAction.QUEUE -> OpenPlaylistAction(context)
-                CenterLongPressAction.RESTART -> RestartTrackAction(context)
-                CenterLongPressAction.LIKE -> LikeAction(context)
-                CenterLongPressAction.NONE -> null
-            }
+            else -> CenterHold(context, config).unassigned()
         }
-    }
-
-    private fun chooseCenterHold() {
-        val values = resources.getStringArray(R.array.wear_center_long_press_values)
-        val current = centerHold()
-        val selected = values.indexOfFirst { CenterLongPressAction.resolve(it) == current }
-        AlertDialog.Builder(requireContext())
-                .setTitle(R.string.setting_wear_center_long_press)
-                .setSingleChoiceItems(R.array.wear_center_long_press_entries, selected) { dialog, which ->
-                    pendingCenterHold = values[which]
-                    updateButton(buttons[GESTURE_LONG_TAP], displayedAction(GESTURE_LONG_TAP))
-                    dialog.dismiss()
-                }
-                .setNegativeButton(android.R.string.cancel, null)
-                .show()
-                .applySvtfsDialogStyling(accent = svtfsRuntimeAccent())
     }
 
     private fun changeAction(gesture: Int) {
@@ -485,17 +439,12 @@ class GesturePickerFragment : DialogFragment() {
     }
 
     fun save() {
-        pendingCenterHold?.let {
-            PreferenceManager.getDefaultSharedPreferences(requireContext()).edit()
-                    .putString(MiscPreferences.WEAR_CENTER_LONG_PRESS.key, it).apply()
-        }
         val anyActionHasConfigFragment = buttons
                 .mapNotNull { childFragmentManager.findFragmentById(it.configFragmentContainer.id) }
                 .isNotEmpty()
 
         if (anyActionChanged || anyActionHasConfigFragment) {
             for ((gesture, action) in actions.withIndex()) {
-                if (isCenter && gesture == GESTURE_LONG_TAP) continue
                 val button = buttons[gesture]
                 if (action != null) {
                     @Suppress("UNCHECKED_CAST")

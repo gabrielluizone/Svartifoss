@@ -1,6 +1,8 @@
 package com.svartifoss.snfell.watch.view.face
 
 import androidx.compose.animation.animateColorAsState
+import com.svartifoss.snfell.common.AodTransportRow
+import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.CoverFrame
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.watch.theme.FetchedFonts
@@ -17,6 +19,7 @@ import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.absoluteOffset
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
@@ -27,12 +30,14 @@ import androidx.compose.runtime.SideEffect
 import androidx.compose.runtime.Stable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.setValue
 import androidx.compose.runtime.withFrameNanos
+import androidx.compose.ui.AbsoluteAlignment
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
@@ -469,7 +474,8 @@ private fun SceneAmbient(face: SceneFace, state: NowPlayingFaceState) {
     val pen = remember { ScenePen(watchSceneFonts(context)) }
     val now = remember { SceneMoment() }
     val colors = rememberSceneColors(state)
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
+    var scale by remember { mutableFloatStateOf(1f) }
+    BoxWithConstraints(Modifier.fillMaxSize(), contentAlignment = AbsoluteAlignment.TopLeft) {
         Canvas(Modifier.fillMaxSize()) {
             now.take(face, state, colors)
             now.deal = SceneStudio.deal
@@ -477,6 +483,8 @@ private fun SceneAmbient(face: SceneFace, state: NowPlayingFaceState) {
             now.seconds = 0f
             now.decorated = false
             now.clock = state.clockText.takeIf { state.ambientShowClock && it.isNotBlank() }
+            now.clockNotes = state.ambientClockNotes
+            now.showTransport = state.ambientShowTransport
             now.showTitle = now.showTitle && state.ambientShowTrackInfo
             now.showArtist = now.showArtist && state.ambientShowTrackInfo
             now.showProgress = state.ambientShowProgress
@@ -487,7 +495,26 @@ private fun SceneAmbient(face: SceneFace, state: NowPlayingFaceState) {
             now.clockFamily = face.aodClockFamily(
                     WatchTypography.clockFontKey(state.clockFontKey, state.fontKey) ?: AppSceneFonts.GOOGLE_SANS)
             drawIntoCanvas {
-                SceneAlwaysOn.draw(face.scene, pen, it.nativeCanvas, size.minDimension, now, state.ambientRowTop)
+                scale = SceneAlwaysOn.draw(
+                        face.scene, pen, it.nativeCanvas, size.minDimension, now, state.ambientRowTop)
+            }
+        }
+        if (state.ambientShowTransport && state.song != null) {
+            val screen = minOf(maxWidth, maxHeight)
+            val one = screen * scale / SceneMath.SIZE
+            for (button in face.scene.alwaysOnButtons) {
+                // An empty zone has no picture there, and what is not drawn cannot be pressed.
+                val zone = when (button.index) {
+                    AodTransportRow.PREVIOUS -> ScreenQuadrant.LEFT
+                    AodTransportRow.NEXT -> ScreenQuadrant.RIGHT
+                    else -> null
+                }
+                if (zone != null && state.zoneIcons.getOrNull(zone) == null) continue
+                Box(Modifier
+                        .absoluteOffset(screen * (1f - scale) / 2f + one * (button.x - button.width / 2f),
+                                one * (button.y - button.height / 2f))
+                        .ambientControl(AmbientControl.transport(button.index))
+                        .size(one * button.width, one * button.height))
             }
         }
     }
