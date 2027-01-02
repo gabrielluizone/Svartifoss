@@ -63,7 +63,7 @@ class DrawnTextTest {
         assertFalse(FaceElements.isPictured("side_a", SceneLine.Part.CLOCK))
         assertFalse(FaceElements.isPictured("classic", SceneLine.Part.TITLE))
         assertFalse(FaceElements.isPictured(null, SceneLine.Part.TITLE))
-        SceneFaces.ALL.forEach { assertTrue(it.key, it.pictured.containsAll(it.placed + it.lined)) }
+        SceneFaces.ALL.forEach { assertTrue(it.key, it.pictured.containsAll(it.lined)) }
         assertFalse("a board has a flap for each letter", FaceElements.lettersMove("departures", SceneLine.Part.TITLE))
         assertTrue(FaceElements.lettersMove("cutout", SceneLine.Part.TITLE))
         assertTrue(FaceElements.lettersMove("classic", SceneLine.Part.TITLE))

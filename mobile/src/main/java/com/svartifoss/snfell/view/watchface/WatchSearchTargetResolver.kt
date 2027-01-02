@@ -128,10 +128,10 @@ internal object WatchSearchTargetResolver {
         fun redirect(targetSection: String, targetKey: String) =
                 Target(targetSection, targetKey, redirected = true)
 
-        // Text that is a piece of the drawing may have no room for more lines or for space between its
-        // letters, and the page does not offer those - see FaceElements.linesCanBeChosen.
+        // A text may have no room for more lines or for space between its letters, and the page does
+        // not offer those - see FaceElements.linesCanBeChosen. Note's artist leads to the title below.
         val drawn = TypographyEditorModel.specFor(key)
-        if (drawn != null && TypographyEditorModel.isPictured(drawn.target, face) &&
+        if (drawn != null && !(face == "note" && drawn.target == TypographyTarget.ARTIST) &&
                 !TypographyEditorModel.appliesToFace(drawn.target, drawn.control, face)) {
             return redirect(WatchFacePrefsFragment.SECTION_STYLE, "wear_screen_face")
         }

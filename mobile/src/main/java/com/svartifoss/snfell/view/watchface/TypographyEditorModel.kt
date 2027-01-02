@@ -132,12 +132,13 @@ internal object TypographyEditorModel {
     /**
      * The Artist controls that do nothing on Note, whose `Artist: Title` is one sentence: the
      * artist is a span inside the title's line, so it takes its weight, slant, tracking, opacity,
-     * case and colour, while the size and the three text effects are the title's for the whole
-     * sentence (NoteFace builds it that way so it reads as one line). Offered there, they changed
+     * case and colour, while the size, the three text effects and what happens to a sentence that
+     * does not fit are the title's for the whole of it (NoteFace builds it that way so it reads as one line). Offered there, they changed
      * nothing on the wrist.
      */
     val NOTE_ARTIST_FROM_TITLE: Set<TypographyControl> = setOf(
             TypographyControl.SIZE,
+            TypographyControl.TEXT_BEHAVIOR,
             TypographyControl.SHADOW,
             TypographyControl.SHADOW_COLOR,
             TypographyControl.SHADOW_STRENGTH,
@@ -154,12 +155,12 @@ internal object TypographyEditorModel {
     /** Whether [control] of [target] has anything to act on in [face]'s composition. */
     fun appliesToFace(target: TypographyTarget, control: TypographyControl, face: String): Boolean = when {
         control in GLOBAL -> true
+        face == "note" && target == TypographyTarget.ARTIST && control in NOTE_ARTIST_FROM_TITLE -> false
         control == TypographyControl.TRACKING ->
             partOf(target)?.let { FaceElements.lettersMove(face, it) } != false
         control == TypographyControl.TEXT_BEHAVIOR ->
             partOf(target)?.let { FaceElements.linesCanBeChosen(face, it) } != false
-        else -> !(face == "note" && target == TypographyTarget.ARTIST &&
-                control in NOTE_ARTIST_FROM_TITLE)
+        else -> true
     }
 
     /** Whether [face] draws [target] as a piece of its picture, see [FaceElements.isPictured]. */
