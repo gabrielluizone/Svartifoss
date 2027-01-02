@@ -33,6 +33,7 @@ import com.google.android.material.bottomsheet.BottomSheetDialog
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.chip.Chip
 import com.google.android.material.chip.ChipGroup
+import com.google.android.material.materialswitch.MaterialSwitch
 import com.google.android.material.switchmaterial.SwitchMaterial
 import com.h6ah4i.android.widget.advrecyclerview.animator.DraggableItemAnimator
 import com.h6ah4i.android.widget.advrecyclerview.draggable.DraggableItemAdapter
@@ -46,6 +47,7 @@ import com.svartifoss.snfell.actions.NullAction
 import com.svartifoss.snfell.actions.PhoneAction
 import com.svartifoss.snfell.view.ExpressiveParts
 import com.svartifoss.snfell.view.RowBlocks
+import com.svartifoss.snfell.view.settings.PhoneTheme
 import com.svartifoss.snfell.view.settings.PhoneTypeface
 import com.svartifoss.snfell.common.ActionsMode
 import com.svartifoss.snfell.common.FavoritesMode
@@ -810,7 +812,7 @@ class QuickPanelEditorActivity : SvtfsActivity(),
             checked: Boolean,
             onChange: (Boolean) -> Unit
     ) {
-        content.addView(SwitchMaterial(this).apply {
+        content.addView((if (PhoneTheme.isExpressive(this)) MaterialSwitch(this) else SwitchMaterial(this)).apply {
             setText(label)
             PhoneTypeface.applyTo(this)
             textSize = 14f

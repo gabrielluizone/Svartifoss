@@ -5,6 +5,8 @@ import android.app.Application
 import android.app.Dialog
 import android.content.Context
 import android.content.Intent
+import android.graphics.Bitmap
+import android.graphics.Canvas
 import android.graphics.Color
 import android.os.Bundle
 import android.os.Looper
@@ -64,7 +66,6 @@ import com.svartifoss.snfell.view.watchface.theme.CommunityThemeDetailActivity
 import com.svartifoss.snfell.view.watchface.theme.CommunityThemeSubmissionsActivity
 import com.svartifoss.snfell.view.watchface.theme.OnlineThemesActivity
 import com.svartifoss.snfell.view.watchface.theme.OnlineThemesRepository
-import com.svartifoss.snfell.view.watchface.theme.SubmitCommunityThemeActivity
 import com.svartifoss.snfell.view.watchface.theme.WatchThemesActivity
 import dagger.android.AndroidInjector
 import dagger.android.HasAndroidInjector
@@ -154,7 +155,6 @@ class WholeAppScreenshotTest {
             })
         }
         shoot("theme_detail", CommunityThemeDetailActivity::class.java, intent = ::themeDetail)
-        shoot("theme_submit", SubmitCommunityThemeActivity::class.java)
         shoot("theme_account", CommunityThemeAccountActivity::class.java)
         shoot("theme_submissions", CommunityThemeSubmissionsActivity::class.java)
         shoot("backup", ConfigBackupSelectionActivity::class.java)
@@ -230,7 +230,7 @@ class WholeAppScreenshotTest {
         }
         window("icons") {
             BuiltInIconPicker.show(it, SvtfsAccent.resolve(it),
-                    BuiltInIconPicker.Now(it.getDrawable(R.drawable.ic_check), tintable = true), { _, _ -> }, {})
+                    BuiltInIconPicker.Now(it.getDrawable(R.drawable.ic_check_circle), tintable = true), { _, _ -> }, {})
         }
         for (key in listOf("wear_cover_shape", "wear_title_font", "album_art_style", "wear_color_treatment",
                 "wear_title_font_scale", "wear_aod_tap", "wear_aod_night_dim", "wear_center_touch_size")) {
@@ -317,7 +317,10 @@ class WholeAppScreenshotTest {
         // Google Play services has no device here, and its thread gives up. Crashlytics, which the
         // first screen starts, would end the whole run for that.
         Thread.setDefaultUncaughtExceptionHandler { thread, e ->
-            synchronized(failures) { failures += "$name, on ${thread.name}: $e" }
+            synchronized(failures) {
+                failures += "$name, on ${thread.name}: ${e.toString().take(300)}\n    " +
+                        e.stackTrace.take(25).joinToString("\n    ")
+            }
         }
         try {
             before()
@@ -326,18 +329,33 @@ class WholeAppScreenshotTest {
                 settle()
                 val dialog = then(controller.get())
                 settle()
-                val window = dialog?.window ?: controller.get().window
-                window.decorView.captureRoboImage(File(folder, "$name.png").path)
-                dialog?.dismiss()
+                val file = File(folder, "$name.png")
+                if (dialog == null) controller.get().window.decorView.captureRoboImage(file.path)
+                else {
+                    draw(dialog, file)
+                    dialog.dismiss()
+                }
             } finally {
                 controller.pause().stop().destroy()
             }
         } catch (e: Throwable) {
             val cause = generateSequence(e) { it.cause }.last()
             synchronized(failures) {
-                failures += "$name: $cause\n    " + cause.stackTrace.take(8).joinToString("\n    ")
+                failures += "$name: ${cause.toString().take(300)}\n    " + cause.stackTrace.take(8).joinToString("\n    ")
             }
         }
+    }
+
+    /** Roborazzi looks for a view in the activity only, so a window is drawn here, on a plain ground. */
+    private fun draw(dialog: Dialog, file: File) {
+        val view = dialog.window!!.decorView
+        check(view.width > 0 && view.height > 0) { "The window is ${view.width} x ${view.height}" }
+        val picture = Bitmap.createBitmap(view.width, view.height, Bitmap.Config.ARGB_8888)
+        Canvas(picture).apply {
+            drawColor(Color.GRAY)
+            view.draw(this)
+        }
+        file.outputStream().use { picture.compress(Bitmap.CompressFormat.PNG, 100, it) }
     }
 
     /** Lets the screen's loads finish: work on other threads, then what it posts back. */

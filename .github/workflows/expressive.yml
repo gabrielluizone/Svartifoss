@@ -221,6 +221,8 @@ jobs:
         env:
           SVTFS_DESIGNS: ${{ matrix.part.design }}
           SVTFS_VARIANTS: ${{ matrix.part.variants }}
+          # Robolectric rewrites a class of Play services in a way that Java does not accept.
+          JAVA_TOOL_OPTIONS: -XX:-BytecodeVerificationRemote
         run: |
           set -o pipefail
           sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"

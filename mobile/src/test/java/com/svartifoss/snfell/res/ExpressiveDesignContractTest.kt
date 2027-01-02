@@ -35,6 +35,22 @@ class ExpressiveDesignContractTest {
         }
     }
 
+    /** A generated binding casts each view to the class in the layout, and a switch is of another
+     *  class in this design (PhoneFontInflater). The window of the double pinch closed the app. */
+    @Test
+    fun `a binding does not ask for the first design's switch`() {
+        val code = File("src/main/java").walkTopDown().filter { it.extension == "kt" }.joinToString("") { it.readText() }
+        val switch = Regex("<com\\.google\\.android\\.material\\.switchmaterial\\.SwitchMaterial[^>]*>")
+        for (layout in folders("layout").flatMap { it.listFiles().orEmpty().toList() }) {
+            val binding = layout.nameWithoutExtension.split('_').joinToString("") { it.replaceFirstChar(Char::uppercase) } + "Binding"
+            if (binding !in code) continue
+            for (found in switch.findAll(layout.readText())) {
+                assertTrue("${layout.name}: ${found.value}",
+                        "tools:viewBindingType=\"androidx.appcompat.widget.SwitchCompat\"" in found.value)
+            }
+        }
+    }
+
     @Test
     fun `it exists only with the colours of the system`() {
         for (folder in expressive) {

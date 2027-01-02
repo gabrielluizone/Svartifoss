@@ -8,6 +8,7 @@ import android.widget.ImageButton
 import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
+import com.svartifoss.snfell.view.ExpressiveParts
 import com.svartifoss.snfell.view.settings.PhoneTypeface
 import androidx.core.content.ContextCompat
 import androidx.core.graphics.ColorUtils
@@ -107,7 +108,7 @@ internal class PlaybackGlyphs(val face: String, private val store: FaceScopedPre
                 buttons.forEachIndexed { i, button ->
                     button.isSelected = i == index
                     button.imageTintList = ColorStateList.valueOf(if (i == index) accent else ink)
-                    button.background = if (i != index) null else GradientDrawable().apply {
+                    button.background = if (i != index) null else ExpressiveParts.chosenRow(context) ?: GradientDrawable().apply {
                         cornerRadius = dp(14).toFloat()
                         setColor(ColorUtils.setAlphaComponent(accent, 42))
                         setStroke(dp(1), accent)
