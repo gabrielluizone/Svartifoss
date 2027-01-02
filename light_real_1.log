@@ -1,0 +1,7 @@
+--------- beginning of main
+--------- beginning of system
+01-02 06:19:55.760 I/Choreographer( 7200): Skipped 42 frames!  The application may be doing too much work on its main thread.
+01-02 06:19:55.944 I/OpenGLRenderer( 7200): Initialized EGL, version 1.4
+01-02 06:19:57.923 I/Choreographer( 7200): Skipped 48 frames!  The application may be doing too much work on its main thread.
+01-02 06:19:58.048 I/OpenGLRenderer( 7200): Davey! duration=908ms; Flags=0, IntendedVsync=252915915980, Vsync=253715915948, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=253731411590, AnimationStart=253731500520, PerformTraversalsStart=253731714790, DrawStart=253732736170, SyncQueued=253738662430, SyncStart=253767836390, IssueDrawCommandsStart=253767901970, SwapBuffers=253768694290, FrameCompleted=253853583600, DequeueBufferDuration=74087000, QueueBufferDuration=955000, 
+01-02 06:20:00.500 I/OpenGLRenderer( 7200): Davey! duration=780ms; Flags=1, IntendedVsync=255524922445, Vsync=255991589093, OldestInputEvent=9223372036854775807, NewestInputEvent=0, HandleInputStart=256007880130, AnimationStart=256007924260, PerformTraversalsStart=256010565260, DrawStart=256182183730, SyncQueued=256182925570, SyncStart=256182997130, IssueDrawCommandsStart=256183126920, SwapBuffers=256186593190, FrameCompleted=256305483560, DequeueBufferDuration=24140000, QueueBufferDuration=579000, 
