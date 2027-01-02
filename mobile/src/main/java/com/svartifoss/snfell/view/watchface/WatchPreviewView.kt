@@ -3950,14 +3950,21 @@ class WatchPreviewView @JvmOverloads constructor(
         playerGroundKey = composedBackdropKey
         coverGroundFace = null
         val bare = GroundPicture(small.width, small.height, pixels)
-        sceneVeil = CoverInk.sceneVeil(face, bare)
+        sceneVeil = CoverInk.sceneVeil(face, bare, backgroundLayers.arePale)
         return bare.under(sceneVeil).also { playerGroundRead = it }
     }
 
     /** What is laid over the cover behind a scene, settled with [playerGround]. */
     private var sceneVeil = 0
 
+    /** What the scene being drawn has behind its words where its background is a pale one. */
+    private var scenePage: GroundPicture? = null
+
+    /** Whether the background of this scene is a pale one that was picked for it. */
+    private val isPaleScene: Boolean get() = face in SceneFaces.KEYS && backgroundLayers.arePale
+
     private fun coverGround(): GroundPicture? {
+        scenePage?.let { return it }
         val drawn = faceOnCover ?: return null
         val ground = playerGround() ?: return null
         if (coverGroundFace != drawn) {
@@ -4039,6 +4046,8 @@ class WatchPreviewView @JvmOverloads constructor(
         get() = titleBackdropSpec.isNone && titleOutlineSpec.isNone &&
                 (titleAdaptiveContrast || titleColorMode == MiscPreferences.TITLE_COLOR_FACE_DEFAULT)
     private val artistHeld: Boolean get() = artistBackdropSpec.isNone && artistAdaptiveContrast
+    private val clockHeld: Boolean
+        get() = clockColorMode != "custom" && (clockColorMode != "album" || clockAdaptiveContrast)
 
     /** As the watch's `progressPicked` and `accentPicked`. */
     private val progressPicked: Boolean get() = resolvedTreatment(progressMode, progressDesaturated).isPicked
@@ -4085,7 +4094,7 @@ class WatchPreviewView @JvmOverloads constructor(
             sampleBackdropBand(area.left, area.right, area.top, area.bottom)
 
     /** The strip the top-centre clock sits on, matching the watch's `clockBand`. */
-    private fun clockBand(): BackdropBand? = sampleBackdropBand(TextAreas.CLOCK)
+    private fun clockBand(): BackdropBand? = if (isPaleScene) null else sampleBackdropBand(TextAreas.CLOCK)
 
     /**
      * [composedBackdrop] read over a band, mirroring the watch's `sampleBackdropBand` through the
@@ -13594,6 +13603,8 @@ class WatchPreviewView @JvmOverloads constructor(
         // own 16sp curved-clock size. The miniature used a stale 13dp value for both.
         textPaint.textSize = dp(clockTypographySpec.scaled(sizeSp))
         val time = previewClockText()
+        if (ground == null && scenePage != null && clockHeld) textPaint.color = lineOnCover(
+                textPaint.color, x, y, textPaint.measureText(time), CoverInk.Size.SMALL, align)
         canvas.drawText(time, x, y, textPaint)
         // textPaint is shared across the whole preview; leaving the clock's tracking on it would
         // silently space out whatever draws next.
@@ -13932,7 +13943,7 @@ class WatchPreviewView @JvmOverloads constructor(
      */
     private fun miniButtonPaint(dp: (Float) -> Float): MiniButtonPaint {
         val neutralSkin = neutralMiniButtonSkin(dp)
-        val cover = if (face !in CoverInk.WITH_BUTTONS) null else playerGround()?.band(
+        val cover = if (face !in CoverInk.WITH_BUTTONS && !isPaleScene) null else playerGround()?.band(
                 TextAreas.miniButtons(MiniButtonPlacement.fromPreference(buttonsCurveStyle)))
         val buttonSurface = MiniButtonSurfaces.resolve(buttonsBgStyle, miniButtonPalette()).on(cover)
         val neutral = buttonSurface.followsFaceNeutral
@@ -14795,6 +14806,8 @@ class WatchPreviewView @JvmOverloads constructor(
         // Cut as a whole, its drawing with it, where it has no window.
         drawCoverFrame(canvas, geometry, key)
         textPaint.style = Paint.Style.FILL
+        if (isPaleScene) scenePage = playerGround()?.let { scenes.pageOf(face.scene, it) }
+        faceOnCover = key.takeIf { scenePage != null }
         val timeFamily = WatchTypography.trackTimeFontKey(wearTrackTimeFontKey) ?: wearFontKey
         val (written, ordinary) = scenes.linesOf(face.scene).partition { it.part in face.scene.onCard }
         for (card in scenes.deal.cards) {
@@ -14816,6 +14829,8 @@ class WatchPreviewView @JvmOverloads constructor(
                 drawSceneBlock(canvas, geometry, dp, it, now)
             }
         }
+        scenePage = null
+        faceOnCover = null
         if (face.scene.drawsOver) {
             scenes.drawOver(canvas, face.scene, geometry.cx - geometry.radius, geometry.cy - geometry.radius, screen)
         }
@@ -14968,7 +14983,8 @@ class WatchPreviewView @JvmOverloads constructor(
                     SceneLine.Side.END -> x - written
                 }
                 scenes.drawPausedMark(canvas, left - drawn * SceneLine.MARK_BEFORE,
-                        y - drawn * SceneLine.MARK_ABOVE, drawn * SceneLine.MARK)
+                        y - drawn * SceneLine.MARK_ABOVE, drawn * SceneLine.MARK,
+                        onCover(Color.WHITE, left, y - drawn, left + written, y, CoverInk.Size.SMALL))
                 resetTrackTextPaint()
             }
         } finally {

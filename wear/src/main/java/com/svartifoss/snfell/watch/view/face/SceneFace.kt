@@ -4,6 +4,8 @@ import androidx.compose.animation.animateColorAsState
 import com.svartifoss.snfell.common.AodTransportRow
 import com.svartifoss.snfell.common.ScreenQuadrant
 import com.svartifoss.snfell.common.CoverFrame
+import com.svartifoss.snfell.common.CoverInk
+import com.svartifoss.snfell.common.GroundPicture
 import com.svartifoss.snfell.common.TrackTimeFormat
 import com.svartifoss.snfell.watch.theme.FetchedFonts
 import com.svartifoss.snfell.watch.theme.UserFont
@@ -72,6 +74,7 @@ import androidx.compose.ui.unit.TextUnit
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.em
 import androidx.compose.ui.unit.sp
+import androidx.wear.compose.material3.LocalTextStyle
 import androidx.wear.compose.material3.Text
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.common.AlbumArtMotion
@@ -94,6 +97,7 @@ import com.svartifoss.snfell.common.scene.SceneFonts
 import com.svartifoss.snfell.common.scene.SceneLine
 import com.svartifoss.snfell.common.scene.SceneMath
 import com.svartifoss.snfell.common.scene.SceneMoment
+import com.svartifoss.snfell.common.scene.ScenePage
 import com.svartifoss.snfell.common.scene.ScenePen
 import com.svartifoss.snfell.common.scene.ScenePose
 import com.svartifoss.snfell.common.scene.SceneSong
@@ -149,8 +153,10 @@ internal fun ScenePlayerFace(key: String, state: NowPlayingFaceState, listener: 
                 val next = rememberNext(face, state)
                 val frames = rememberSceneFrames(face, state, next != null, screen)
                 ScenePictures(face, state, clock, next, frames, screen)
-                if (face.scene.deals) SceneCards(face, state, frames, screen)
-                SceneText(face, state, clock, frames, screen)
+                CompositionLocalProvider(LocalCoverGround provides rememberScenePage(face, state)) {
+                    if (face.scene.deals) SceneCards(face, state, frames, screen)
+                    SceneText(face, state, clock, frames, screen)
+                }
                 if (face.scene.drawsOver) SceneOver(face, state, clock, frames)
                 CenterGestureRegion(listener, touchScale = state.centerTouchScale, size = screen * .5f)
             }
@@ -446,6 +452,33 @@ private fun SceneCards(face: SceneFace, state: NowPlayingFaceState, frames: Scen
     }
 }
 
+/** What the words lie on where the background is a pale one that was picked, and null elsewhere. */
+@Composable
+private fun rememberScenePage(face: SceneFace, state: NowPlayingFaceState): GroundPicture? {
+    val background = state.coverGround ?: return null
+    val context = LocalContext.current
+    val colors = rememberSceneColors(state)
+    val made = SceneStudio.shown?.takeIf { it.scene === face.scene }
+    val top = SceneStudio.cards.lastOrNull()?.takeIf { face.scene.deals && it.shown.scene === face.scene }
+    return remember(background, made, top, colors, state.sceneGround, state.sceneDetails, state.showInternalProgress,
+            state.progressColor, state.song == null) {
+        if (made == null) return@remember background
+        val pen = ScenePen(watchSceneFonts(context))
+        val now = SceneMoment().apply {
+            take(face, state, colors)
+            decorated = false
+        }
+        ScenePage.of(background, pen) {
+            made.pictures.draw(pen, now)
+            if (top != null) {
+                now.deal = SceneStudio.deal
+                now.card = top.card
+                top.shown.pictures.drawCard(pen, now)
+            }
+        }
+    }
+}
+
 /** What is chosen for the texts, for a scene that draws some of them by itself. */
 private fun typesOf(state: NowPlayingFaceState, density: Float): SceneTypes {
     // The axes of a text that has Flex for itself are its own, and those of the theme's font otherwise.
@@ -695,9 +728,12 @@ private fun SceneText(
             val text = now.clock.orEmpty()
             val family = sceneFont(face, line.part, text, line.size, state)
             val fitted = size.value * fitOf(text, family, line, spec, size.value, scale)
+            val lain = rememberCoverLine(state.clockHeld)
+            val held = lain.letters(Color(line.clockIn(state.clockColor)), CoverInk.Size.SMALL)
             WithPausedMark(line, now, spec.scaled(fitted), place) {
-                Text(text = text, color = Color(line.clockIn(state.clockColor)), fontSize = spec.scaled(fitted).sp,
-                        fontFamily = family, maxLines = 1,
+                Text(text = text, color = held.color, fontSize = spec.scaled(fitted).sp,
+                        fontFamily = family, maxLines = 1, modifier = lain.modifier,
+                        style = LocalTextStyle.current.held(held),
                         letterSpacing = if (spec.trackingEm == 0f) TextUnit.Unspecified else spec.trackingEm.em)
             }
         }
@@ -781,16 +817,18 @@ private fun WithPausedMark(
     val context = LocalContext.current
     val pen = remember { ScenePen(watchSceneFonts(context)) }
     val letters = with(LocalDensity.current) { size.dp.toPx() }
+    val lain = rememberCoverLine()
+    val ink = lain.ink(Color.White, CoverInk.Size.SMALL).toArgb()
     // The triangle is a row with the text, which centres them together as the drawings do.
     Row(modifier) {
         Canvas(Modifier
                 .alignBy { (it.measuredHeight / 2f + SceneLine.MARK_ABOVE * letters).roundToInt() }
+                .then(lain.modifier)
                 .size((size * SceneLine.MARK * 1.36f).dp, (size * SceneLine.MARK * 1.64f).dp)) {
             val middle = Offset(this.size.width * (.5f / 1.36f), this.size.height / 2f)
             drawIntoCanvas {
                 pen.on(it.nativeCanvas, SceneMath.SIZE) {
-                    pen.playMark(middle.x, middle.y, letters * SceneLine.MARK, playing = false,
-                            color = ScenePen.WHITE)
+                    pen.playMark(middle.x, middle.y, letters * SceneLine.MARK, playing = false, color = ink)
                 }
             }
         }

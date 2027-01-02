@@ -298,15 +298,17 @@ data class NowPlayingFaceState(
          * back to. Faces read it through [titleTextColor], which preserves their own alpha.
          */
         val titleColor: Int? = null,
-        /** The cover that this layout writes on, null on one with a ground of its own. */
+        /** The cover that this layout writes on, null on one with a ground of its own. On a scene it is
+         *  the pale background that was picked for it, and null without one. */
         val coverGround: GroundPicture? = null,
         /** The black over the cover behind a scene, 0 where that is dark enough. */
         val sceneVeil: Int = 0,
         /** What lies behind the row of buttons of the layouts with one. */
         val rowGround: RowGround = RowGround(),
-        /** Whether the title, and the artist, are kept readable over [coverGround]. */
+        /** Whether the title, the artist and the clock are kept readable over [coverGround]. */
         val titleHeld: Boolean = true,
         val artistHeld: Boolean = true,
+        val clockHeld: Boolean = true,
         /** Queue entry immediately after the current item. The host refreshes it when a visual AOD
          *  that exposes Up Next becomes active. Empty values mean that the playing app did not
          *  publish a usable queue; ambient faces render a quiet unavailable state instead of stale
