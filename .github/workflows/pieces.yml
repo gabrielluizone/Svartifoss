@@ -1,0 +1,133 @@
+name: Pieces
+
+# What every layout lets a person change, measured on the phone's preview and on the real player.
+# Only on the branches that say so: it takes ten emulators.
+
+on:
+  push:
+    branches: ["claude/free-themes*"]
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pieces-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  phone:
+    if: contains(github.event.head_commit.message, '[pieces]') || contains(github.event.head_commit.message, '[pieces phone]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: recursive }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: true }
+      - name: Install the Android platforms
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
+      - run: cp .github/ci/google-services.placeholder.json mobile/google-services.json
+      - name: Measure
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p build/screenshots
+          for attempt in 1 2; do
+            if ./gradlew :mobile:testGithubDebugUnitTest -Pscreenshots --tests '*LayoutPiecesScreenshotTest' --stacktrace 2>&1 | tee build/screenshots/gradle.log; then exit 0; fi
+            sleep 20
+          done
+          exit 1
+      - name: Publish to the screenshots branch
+        if: always()
+        shell: bash
+        env:
+          FOLDER: ${{ github.ref_name }}/pieces-phone
+          SOURCE: build/screenshots
+        run: bash .github/ci/publish-pictures.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "$FOLDER" "$SOURCE" "${{ github.sha }}"
+
+  build:
+    if: contains(github.event.head_commit.message, '[pieces]') || contains(github.event.head_commit.message, '[pieces watch]')
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with: { submodules: recursive }
+      - uses: actions/setup-java@v4
+        with: { distribution: temurin, java-version: 21 }
+      - uses: gradle/actions/setup-gradle@v4
+        with: { cache-read-only: true }
+      - name: Install the Android platforms
+        run: |
+          sdkmanager="$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          yes | "$sdkmanager" --licenses > /dev/null || true
+          "$sdkmanager" "platforms;android-36" "platforms;android-36.1" "build-tools;35.0.0"
+      - name: Build
+        shell: bash
+        run: |
+          set -o pipefail
+          mkdir -p build/log
+          ./gradlew :wear:assembleGithubDebug :wear:assembleGithubDebugAndroidTest -Pscreenshots --stacktrace 2>&1 | tee build/log/build.log
+      - name: Publish the log of a failed build
+        if: failure()
+        run: bash .github/ci/publish-pictures.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "${{ github.ref_name }}/pieces-build" build/log "${{ github.sha }}"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: watch-apks
+          path: |
+            wear/build/outputs/apk/github/debug/*.apk
+            wear/build/outputs/apk/androidTest/github/debug/*.apk
+          retention-days: 1
+          if-no-files-found: error
+
+  watch:
+    name: watch ${{ matrix.part }}
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: watch-apks, path: apks }
+      - name: Enable KVM
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+      - name: Measure
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 33
+          target: android-wear
+          arch: x86_64
+          profile: wearos_large_round
+          ram-size: 2048M
+          disk-size: 6000M
+          force-avd-creation: false
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          disable-animations: false
+          script: bash .github/ci/watch-pieces.sh ${{ matrix.part }}
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: pieces-watch-${{ matrix.part }}
+          path: out
+          retention-days: 2
+
+  collect:
+    needs: watch
+    if: always() && needs.watch.result != 'skipped'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { pattern: pieces-watch-*, path: all, merge-multiple: true }
+      - run: bash .github/ci/publish-pictures.sh "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" "${{ github.ref_name }}/pieces-watch" all "${{ github.sha }}"
