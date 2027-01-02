@@ -520,6 +520,9 @@ object FaceGeometry {
          */
         const val MAX_LINES = 3
 
+        /** [MAX_LINES] of a sentence at [scale] of its size: as many as have the same room. */
+        fun linesAt(scale: Float): Int = (MAX_LINES / scale + .2f).toInt().coerceIn(1, MAX_LINES)
+
         /** The always-on variant: the same sentence, wider, with the cover dropped - a filled
          *  disc is expensive on an always-on panel and its outline says nothing the text does not. */
         object Ambient {

@@ -643,14 +643,15 @@ private fun artistColor(state: NowPlayingFaceState, line: SceneLine): Color =
 
 /** What a title is measured with, before its size is known. */
 @Composable
-private fun rememberLetters(family: FontFamily, spec: WatchTypography.TextSpec): Paint {
+private fun rememberLetters(family: FontFamily, spec: WatchTypography.TextSpec, features: String? = null): Paint {
     val typeface by LocalFontFamilyResolver.current.resolve(family, FontWeight(spec.weight),
             if (spec.italic) FontStyle.Italic else FontStyle.Normal)
-    return remember(typeface, spec.trackingEm) {
+    return remember(typeface, spec.trackingEm, features) {
         Paint(Paint.SUBPIXEL_TEXT_FLAG or Paint.LINEAR_TEXT_FLAG).also {
             it.typeface = typeface as? Typeface
             it.textSize = 100f
             it.letterSpacing = spec.trackingEm
+            it.fontFeatureSettings = features
         }
     }
 }
@@ -719,7 +720,8 @@ private fun SceneText(
 private fun fitOf(
         text: String, family: FontFamily, line: SceneLine, spec: WatchTypography.TextSpec, size: Float, scale: Float
 ): Float {
-    val letters = rememberLetters(family, spec)
+    // All the figures of a time are as wide as the widest, which in some families is a lot more.
+    val letters = rememberLetters(family, spec, if (line.part == SceneLine.Part.TIME) "tnum" else null)
     return line.fit(letters.measureText(text) * spec.scaled(size) / letters.textSize, scale)
 }
 
