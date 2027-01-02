@@ -71,7 +71,7 @@ internal object EncoreScene : Scene() {
     private class Bill(song: SceneSong, pen: ScenePen) : Prepared() {
         private val type = song.type.title
         private val title = if (song.showTitle) type.said(song.title, TextCase.UPPERCASE) else ""
-        private val solidInk = song.titleOn(BLACK) ?: song.colors.m[80]
+        private val solidInk = song.titleOn(song.page ?: BLACK) ?: song.open(song.colors.m[80])
         private val ink = type.ink(solidInk)
         private val covered = type.ink(Legibility.on(DARK, solidInk))
         private val still = type.ink(Legibility.on(DARK, PAUSED))

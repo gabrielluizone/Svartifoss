@@ -4,6 +4,7 @@ import androidx.annotation.StringRes
 import com.svartifoss.snfell.common.ActivityVisibility
 import com.svartifoss.snfell.common.FaceScopedPreferences
 import com.svartifoss.snfell.common.CoverShape
+import com.svartifoss.snfell.common.GroundPicture
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.R
@@ -112,7 +113,7 @@ class SceneFace internal constructor(
             title: String, artist: String, cover: SceneCover?, colors: SceneColors, scale: Float,
             titleInk: Int?, artistInk: Int?, showTitle: Boolean, showArtist: Boolean,
             type: SceneTypes = SceneTypes(), fontRevision: Int = 0, coverShape: CoverShape? = null,
-            titleHeld: Boolean = true, artistHeld: Boolean = true
+            titleHeld: Boolean = true, artistHeld: Boolean = true, page: Int? = null
     ): SceneSong {
         val drawsTitle = SceneLine.Part.TITLE in pictured
         val drawsArtist = SceneLine.Part.ARTIST in pictured
@@ -120,8 +121,14 @@ class SceneFace internal constructor(
                 titleInk.takeIf { drawsTitle }, artistInk.takeIf { drawsArtist },
                 showTitle || !drawsTitle, showArtist || !drawsArtist,
                 type.copy(title = ofPicture(type.title, drawsTitle), artist = ofPicture(type.artist, drawsArtist)),
-                fontRevision, coverShape.takeIf { hasCoverWindow }, titleHeld || !drawsTitle, artistHeld || !drawsArtist)
+                fontRevision, coverShape.takeIf { hasCoverWindow }, titleHeld || !drawsTitle, artistHeld || !drawsArtist, page)
     }
+
+    /**
+     * The colour behind the drawing where somebody picked a pale background, [background], and the
+     * scene has no ground of its own over it ([ground], for one that is [grounded]).
+     */
+    fun pageOf(background: GroundPicture?, ground: Boolean): Int? = background?.centre.takeUnless { grounded && ground }
 
     /** What lies around the letters of a text is a part of the pictures only where the text [isDrawn]. */
     private fun ofPicture(type: SceneType, isDrawn: Boolean): SceneType =

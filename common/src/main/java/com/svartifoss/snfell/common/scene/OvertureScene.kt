@@ -70,7 +70,7 @@ internal object OvertureScene : Scene() {
         override fun draw(pen: ScenePen, now: SceneMoment) {
             val canvas = pen.canvas
             if (now.ground) pen.picture(ground)
-            val ink = inkOn(now.ground)
+            val ink = now.open(inkOn(now.ground))
             if (cameo != null) canvas.drawOval(oval, pen.shade(cameo)) else window?.draw(pen, now)
             canvas.drawPath(frame, pen.stroke(BLACK, 3.2f).apply { shader = gilt })
             if (now.details) canvas.drawPath(beads, pen.stroke(faded(0xFF9A7426.toInt(), .6f), .8f))

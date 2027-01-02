@@ -125,7 +125,7 @@ internal object StarsScene : Scene() {
                 moveTo(stars[0].x, stars[0].y)
                 for (index in 1..reached) lineTo(stars[index].x, stars[index].y)
                 lineTo(x, y)
-            }, pen.stroke(now.lit(line), 1.5f, round = true))
+            }, pen.stroke(now.lit(now.open(line)), 1.5f, round = true))
 
             for (index in stars.indices) {
                 val star = stars[index]

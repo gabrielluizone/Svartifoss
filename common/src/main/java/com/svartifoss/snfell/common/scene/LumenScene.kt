@@ -95,9 +95,9 @@ internal object LumenScene : Scene() {
                 pen.pausedMark(CENTER, COVER_Y, 15f, shown = 1f - now.flow)
                 if (!now.showHeard) return
                 val reach = LINE * now.heard.coerceIn(.01f, 1f)
-                canvas.drawLine(CENTER - LINE, LINE_Y, CENTER + LINE, LINE_Y, pen.stroke(faded(WHITE, .12f), 1f))
+                canvas.drawLine(CENTER - LINE, LINE_Y, CENTER + LINE, LINE_Y, pen.stroke(faded(now.open(WHITE), .12f), 1f))
                 canvas.drawLine(CENTER - reach, LINE_Y, CENTER + reach, LINE_Y,
-                        pen.stroke(now.lit(faded(light, .85f)), 1.4f, round = true))
+                        pen.stroke(now.lit(faded(now.open(light), .85f)), 1.4f, round = true))
                 if (now.details) {
                     pen.glow(CENTER - reach, LINE_Y, 7f, now.lit(light), .6f)
                     pen.glow(CENTER + reach, LINE_Y, 7f, now.lit(light), .6f)

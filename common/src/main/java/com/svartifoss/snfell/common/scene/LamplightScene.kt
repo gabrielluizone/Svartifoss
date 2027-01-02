@@ -109,7 +109,7 @@ internal object LamplightScene : Scene() {
             if (!now.isMessage) {
                 if (now.showHeard) {
                     val end = lerp(lineLeft, lineRight, now.heard.coerceIn(0f, 1f))
-                    val ink = now.lit(if (now.ground) mix(graphite, WHITE, .55f) else faded(WHITE, .7f))
+                    val ink = now.lit(if (now.ground) mix(graphite, WHITE, .55f) else faded(now.open(WHITE), .7f))
                     canvas.drawLine(lineLeft, LINE_Y, end, LINE_Y + sin(end * .2f) * .5f, pen.stroke(ink, 1.2f, round = true))
                     canvas.save()
                     canvas.rotate(-35f, end, LINE_Y)

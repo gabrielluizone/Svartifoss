@@ -7,11 +7,13 @@ import com.svartifoss.snfell.common.BackgroundLayerStack
 import com.svartifoss.snfell.common.CatalogFontContract
 import com.svartifoss.snfell.common.FaceElements
 import com.svartifoss.snfell.common.FaceScopedPreferences
+import com.svartifoss.snfell.common.GroundPicture
 import com.svartifoss.snfell.common.MiscPreferences
 import com.svartifoss.snfell.common.PlayerBackgroundStyle
 import com.svartifoss.snfell.common.TextBlockPlacementSupport
 import com.svartifoss.snfell.common.ThemeAppearance
 import com.svartifoss.snfell.common.TransportRow
+import com.svartifoss.snfell.common.color.Legibility
 import kotlin.math.cos
 import kotlin.math.sin
 import org.junit.Assert.assertEquals
@@ -369,5 +371,21 @@ class SceneFacesTest {
                 assertTrue("${face.key} moves $speed dp a second", speed in 0f..4f)
             }
         }
+    }
+
+    /** What a scene draws on the open ground is light, and has to be seen on a pale page too. */
+    @Test
+    fun `the light parts of a drawing turn dark on a pale background that was picked`() {
+        val cream = 0xFFECE2CA.toInt()
+        val background = GroundPicture(2, 2, IntArray(4) { cream })
+        SceneFaces.ALL.forEach { face ->
+            assertNull(face.key, face.pageOf(null, ground = false))
+            assertEquals(face.key, cream, face.pageOf(background, ground = false))
+            assertEquals(face.key, if (face.grounded) null else cream, face.pageOf(background, ground = true))
+        }
+        val now = SceneMoment()
+        assertEquals(ScenePen.WHITE, now.open(ScenePen.WHITE))
+        now.page = cream
+        assertTrue(Legibility.ratio(now.open(ScenePen.WHITE), cream) >= Legibility.TEXT - .05)
     }
 }
