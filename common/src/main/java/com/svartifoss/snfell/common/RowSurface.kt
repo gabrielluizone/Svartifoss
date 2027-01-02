@@ -54,7 +54,7 @@ object RowSurface {
      *  stays off a ground that is nearly as dark, and the lightest it may get for that. */
     private const val CHOSEN_TONE = 30.0
     private const val CHOSEN_STEP = 14.0
-    private const val LIGHTEST_CHOSEN = 46.0
+    private const val LIGHTEST_CHOSEN = 44.0
     private const val MOST_CHROMA_CHOSEN = 48.0
 
     /**

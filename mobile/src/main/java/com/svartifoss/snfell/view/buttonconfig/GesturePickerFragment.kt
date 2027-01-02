@@ -527,7 +527,7 @@ class GesturePickerFragment : DialogFragment() {
                 BuiltInIconPicker.Now(action?.let { customIconStorage[it] }, action?.iconTintable ?: true,
                         action?.iconInk,
                         restore = if (action?.customIconUri == null && action?.iconInk == null) null else ({
-                            changeTo(GESTURE_SINGLE_TAP, copyOf(action).apply {
+                            changeTo(GESTURE_SINGLE_TAP, copyOf(requireNotNull(action)).apply {
                                 customIconUri = null
                                 iconInk = null
                             })

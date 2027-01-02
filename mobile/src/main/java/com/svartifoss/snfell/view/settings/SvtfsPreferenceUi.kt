@@ -72,7 +72,7 @@ internal fun Fragment.showSvtfsColorPickerDialog(
         onApply: (String) -> Unit,
         onPreviewColor: ((String) -> Unit)? = null,
         onPreviewCancelled: (() -> Unit)? = null
-) = showSvtfsColorPickerDialog(requireContext(), svtfsRuntimeAccent(), initialColor, onReset, onApply,
+): Unit = showSvtfsColorPickerDialog(requireContext(), svtfsRuntimeAccent(), initialColor, onReset, onApply,
         onPreviewColor, onPreviewCancelled)
 
 /** The same from a window that has no fragment. */
