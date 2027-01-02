@@ -193,10 +193,11 @@ object CoverInk {
      * The black that [face], where it is a scene, is given over the cover somebody put behind it, or
      * 0. A scene is drawn for a dark ground, with hairlines, lights and lettering of its own in it,
      * and comes on black. So a pale cover behind it is darkened until all of that is seen again, and
-     * the drawing keeps its colours. A cover that is dark enough gets nothing.
+     * the drawing keeps its colours. A cover that is dark enough gets nothing, and neither does a
+     * background that somebody picked a [pale] colour for: there the words turn over, see `ScenePage`.
      */
-    fun sceneVeil(face: String, ground: GroundPicture): Int {
-        if (SceneFaces.of(face) == null) return 0
+    fun sceneVeil(face: String, ground: GroundPicture, pale: Boolean = false): Int {
+        if (pale || SceneFaces.of(face) == null) return 0
         val veils = (0..SCENE_VEIL_STEPS).map { (it * 255f / 20f).roundToInt() shl 24 }
         return veils.firstOrNull { GroundVeil.under(it, ground.reading).typical <= SCENE_GROUND } ?: veils.last()
     }

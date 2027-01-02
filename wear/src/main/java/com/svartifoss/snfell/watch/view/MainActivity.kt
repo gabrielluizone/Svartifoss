@@ -6340,9 +6340,10 @@ class MainActivity : WearCompanionWatchActivity(),
         applyClassicInk()
         if (inAmbient) return
         val ground = playerGround()
+        val paleScene = isPaleScene
         updateFaceState {
             it.copy(
-                    coverGround = if (screenFace in CoverInk.LAYOUTS || screenFace == "chat") {
+                    coverGround = if (screenFace in CoverInk.LAYOUTS || screenFace == "chat" || paleScene) {
                         CoverInk.groundOf(screenFace, ground)
                     } else null,
                     sceneVeil = sceneVeil,
@@ -6353,7 +6354,7 @@ class MainActivity : WearCompanionWatchActivity(),
                             (titleAdaptiveContrast || titleAccentColor == 0),
                     artistHeld = artistBackdropSpec.isNone && artistAdaptiveContrast)
         }
-        val underButtons = if (screenFace !in CoverInk.WITH_BUTTONS) null else ground.band(
+        val underButtons = if (screenFace !in CoverInk.WITH_BUTTONS && !paleScene) null else ground.band(
                 TextAreas.miniButtons(MiniButtonPlacement.fromPreference(screenButtonsCurveStyle)))
         if (underButtons != miniButtonGround) {
             miniButtonGround = underButtons
@@ -6442,7 +6443,7 @@ class MainActivity : WearCompanionWatchActivity(),
         playerGroundKey = composedBackdropKey
         playerGroundFill = fill
         val bare = GroundPicture(small.width, small.height, pixels)
-        sceneVeil = CoverInk.sceneVeil(screenFace, bare)
+        sceneVeil = CoverInk.sceneVeil(screenFace, bare, playerBackgroundLayers().arePale)
         return bare.under(sceneVeil).also { playerGround = it }
     }
 
@@ -7379,7 +7380,12 @@ class MainActivity : WearCompanionWatchActivity(),
             clockBand()?.let(Legibility::inkOver) ?: Color.WHITE
 
     /** The strip the top-centre clock sits on. */
-    private fun clockBand(): BackdropBand? = sampleBackdropBand(TextAreas.CLOCK)
+    private fun clockBand(): BackdropBand? = if (isPaleScene) null else sampleBackdropBand(TextAreas.CLOCK)
+
+    /** Whether the background of this scene is a pale one that was picked for it. Its words are measured
+     *  on the drawing then, each where it lies. */
+    private val isPaleScene: Boolean
+        get() = SceneFaces.of(screenFace) != null && playerBackgroundLayers().arePale
 
     /**
      * What is behind a band of the player, measured on what the screen actually shows.
@@ -7890,8 +7896,10 @@ class MainActivity : WearCompanionWatchActivity(),
         binding.ambientClock.setTextSize(
                 TypedValue.COMPLEX_UNIT_SP, clockTypography.scaled(CLASSIC_CLOCK_SP))
         binding.ambientClock.letterSpacing = clockTypography.trackingEm
-        if (faceState.value.clockColor != color || faceState.value.clockShadowed != shadowed) {
-            updateFaceState { it.copy(clockColor = color, clockShadowed = shadowed) }
+        val held = clockColorMode != "custom" && (clockColorMode != "album" || clockAdaptiveContrast)
+        val state = faceState.value
+        if (state.clockColor != color || state.clockShadowed != shadowed || state.clockHeld != held) {
+            updateFaceState { it.copy(clockColor = color, clockShadowed = shadowed, clockHeld = held) }
         }
     }
 
