@@ -89,6 +89,7 @@ class ReadingSurveyDeviceTest {
         InstrumentationRegistry.getInstrumentation().context.assets.open("$cover.png").use { from ->
             file.outputStream().use { from.copyTo(it) }
         }
+        NoNotice.start(context.applicationContext as android.app.Application)
         ActivityScenario.launch<MainActivity>(intentFor(MainActivity::class.java)).use {
             InstrumentationRegistry.getInstrumentation().runOnMainSync {
                 SimulatedSongReceiver().onReceive(context, Intent()
