@@ -189,13 +189,17 @@ class WholeAppScreenshotTest {
                     then(activity)
                 }
         tab("watch", R.id.watch_face)
-        for (page in 1..3) tab("watch_$page", R.id.watch_face) { activity ->
-            activity.findViewById<TabLayout>(R.id.home_tabs)?.getTabAt(page)?.select()
+        tab("watch_1", R.id.watch_face) { activity ->
+            activity.findViewById<TabLayout>(R.id.home_tabs)?.getTabAt(1)?.select()
             null
         }
         tab("controls", R.id.controls)
         tab("actions", R.id.actions_menu)
         tab("settings", R.id.settings)
+        for (page in 1..4) tab("settings_$page", R.id.settings) { activity ->
+            activity.findViewById<TabLayout>(R.id.settings_tabs).getTabAt(page)?.select()
+            null
+        }
         shoot("main_shortcuts", MainActivity::class.java) { it.openSavedShortcuts(); null }
         shoot("main_drawer", MainActivity::class.java) {
             it.findViewById<DrawerLayout>(R.id.drawer_layout).openDrawer(GravityCompat.START, false)

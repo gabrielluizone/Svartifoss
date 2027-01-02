@@ -125,7 +125,7 @@ jobs:
           git config --global user.name "github-actions[bot]"
           git config --global user.email "41898282+github-actions[bot]@users.noreply.github.com"
           url="https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git"
-          for attempt in 1 2 3 4 5; do
+          for attempt in $(seq 14); do
             rm -rf branch
             # A branch of its own: `screenshots` changes too often while other branches are at work.
             if git clone -q --depth 1 -b expressive-shots "$url" branch; then old=$(git -C branch rev-parse HEAD); else
@@ -139,7 +139,7 @@ jobs:
             git commit -q -m "Screenshots ($FOLDER) of $GITHUB_SHA"
             if git push -q "--force-with-lease=expressive-shots:$old" "$url" fresh:expressive-shots; then exit 0; fi
             cd ..
-            sleep $((attempt * 5))
+            sleep $((RANDOM % 15 + attempt))
           done
           exit 1
 
