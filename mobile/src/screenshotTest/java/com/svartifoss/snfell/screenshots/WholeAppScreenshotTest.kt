@@ -292,11 +292,6 @@ class WholeAppScreenshotTest {
     }
 
     private fun eachDesign(variant: String, draw: () -> Unit) {
-        Runtime.getRuntime().addShutdownHook(Thread {
-            File(OUTPUT, "last_moment_$variant.txt").writeText(Thread.getAllStackTraces().entries.joinToString("\n\n") {
-                "${it.key.name}\n  " + it.value.take(40).joinToString("\n  ")
-            })
-        })
         val designs = System.getenv("SVTFS_DESIGNS").orEmpty().split(',').filter { it.isNotBlank() }
         assumeTrue("Only when asked for", designs.isNotEmpty())
         val asked = System.getenv("SVTFS_VARIANTS").orEmpty().split(',').filter { it.isNotBlank() }
@@ -308,7 +303,7 @@ class WholeAppScreenshotTest {
             folder = File(OUTPUT, "${design}_$variant").apply { mkdirs() }
             failures.clear()
             draw()
-            File(folder, "failures.txt").writeText(failures.joinToString("\n"))
+            File(folder, "failures.txt").writeText(synchronized(failures) { failures.joinToString("\n") })
         }
     }
 
@@ -316,6 +311,11 @@ class WholeAppScreenshotTest {
             name: String, type: Class<A>, intent: () -> Intent = { Intent(context, type) },
             before: () -> Unit = {}, then: (A) -> Dialog? = { null }) {
         HostActivity.next = null
+        // Google Play services has no device here, and its thread gives up. Crashlytics, which the
+        // first screen starts, would end the whole run for that.
+        Thread.setDefaultUncaughtExceptionHandler { thread, e ->
+            synchronized(failures) { failures += "$name, on ${thread.name}: $e" }
+        }
         try {
             before()
             val controller = Robolectric.buildActivity(type, intent()).setup()
@@ -331,7 +331,9 @@ class WholeAppScreenshotTest {
             }
         } catch (e: Throwable) {
             val cause = generateSequence(e) { it.cause }.last()
-            failures += "$name: $cause\n    " + cause.stackTrace.take(6).joinToString("\n    ")
+            synchronized(failures) {
+                failures += "$name: $cause\n    " + cause.stackTrace.take(8).joinToString("\n    ")
+            }
         }
     }
 

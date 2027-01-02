@@ -138,6 +138,15 @@
         <item name="android:textSize">11sp</item>
     </style>
 
+    <!-- The same beside the watch of Controls, on a phone on its side. -->
+    <style name="SvtfsCaption.Side" parent="TextAppearance.AppCompat.Caption">
+        <item name="android:fontFamily">@font/google_sans</item>
+        <item name="android:letterSpacing">0.08</item>
+        <item name="android:textAllCaps">true</item>
+        <item name="android:textColor">@color/svtfs_accent</item>
+        <item name="android:textSize">11sp</item>
+    </style>
+
     <!-- The heading of a card of an editor. -->
     <style name="SvtfsGroupHeading" parent="SvtfsRowText">
         <item name="android:textAllCaps">true</item>

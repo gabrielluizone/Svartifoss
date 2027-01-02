@@ -31,15 +31,11 @@
 
             <com.svartifoss.snfell.view.CenteredLabel
                 android:id="@+id/on_screen_buttons_caption"
+                style="@style/SvtfsCaption"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
-                android:fontFamily="@font/google_sans"
-                android:letterSpacing="0.08"
-                android:text="@string/on_screen_buttons"
-                android:textAllCaps="true"
-                android:textColor="@color/svtfs_accent"
-                android:textSize="11sp" />
+                android:text="@string/on_screen_buttons" />
 
             <!-- One set of controls for both tabs. It used to be a row of its own with a switch and
                  a description, which was the first thing anybody saw here. -->
@@ -183,17 +179,12 @@
 
         <TextView
             android:id="@+id/caption_physical_buttons"
-            style="@style/TextAppearance.AppCompat.Caption"
+            style="@style/SvtfsCaption.Side"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
             android:layout_marginEnd="8dp"
-            android:fontFamily="@font/google_sans"
-            android:letterSpacing="0.08"
             android:text="@string/physical_buttons"
-            android:textAllCaps="true"
-            android:textColor="@color/svtfs_accent"
-            android:textSize="11sp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 
@@ -225,17 +216,12 @@
 
         <TextView
             android:id="@+id/swipe_gestures_caption"
-            style="@style/TextAppearance.AppCompat.Caption"
+            style="@style/SvtfsCaption.Side"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_marginTop="16dp"
-            android:fontFamily="@font/google_sans"
-            android:letterSpacing="0.08"
             android:text="@string/swipe_gestures"
-            android:textAllCaps="true"
-            android:textColor="@color/svtfs_accent"
-            android:textSize="11sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/watch_button_container" />
 
@@ -260,8 +246,11 @@
             android:layout_marginStart="8dp"
             android:layout_marginTop="4dp"
             android:layout_marginEnd="8dp"
+            android:background="@drawable/controls_group"
             android:gravity="center_vertical"
             android:orientation="horizontal"
+            android:paddingTop="@dimen/controls_group_padding"
+            android:paddingBottom="@dimen/controls_group_padding"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/swipe_gestures_hint" />
@@ -270,17 +259,12 @@
 
         <TextView
             android:id="@+id/screen_buttons_caption"
-            style="@style/TextAppearance.AppCompat.Caption"
+            style="@style/SvtfsCaption.Side"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_marginTop="16dp"
-            android:fontFamily="@font/google_sans"
-            android:letterSpacing="0.08"
             android:text="@string/screen_buttons"
-            android:textAllCaps="true"
-            android:textColor="@color/svtfs_accent"
-            android:textSize="11sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/swipe_gesture_container" />
 
@@ -305,25 +289,23 @@
             android:layout_marginStart="8dp"
             android:layout_marginTop="4dp"
             android:layout_marginEnd="8dp"
+            android:background="@drawable/controls_group"
             android:gravity="center_vertical"
             android:orientation="horizontal"
+            android:paddingTop="@dimen/controls_group_padding"
+            android:paddingBottom="@dimen/controls_group_padding"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/screen_buttons_hint" />
 
 <TextView
             android:id="@+id/hand_gestures_caption"
-            style="@style/TextAppearance.AppCompat.Caption"
+            style="@style/SvtfsCaption.Side"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginStart="8dp"
             android:layout_marginTop="16dp"
-            android:fontFamily="@font/google_sans"
-            android:letterSpacing="0.08"
             android:text="@string/hand_gestures"
-            android:textAllCaps="true"
-            android:textColor="@color/svtfs_accent"
-            android:textSize="11sp"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/screen_button_container" />
 
@@ -373,8 +355,11 @@
             android:layout_marginStart="8dp"
             android:layout_marginTop="4dp"
             android:layout_marginEnd="8dp"
+            android:background="@drawable/controls_group"
             android:gravity="center_vertical"
             android:orientation="horizontal"
+            android:paddingTop="@dimen/controls_group_padding"
+            android:paddingBottom="@dimen/controls_group_padding"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@+id/hand_gestures_hint" />
@@ -443,7 +428,7 @@
             android:layout_marginStart="20dp"
             android:layout_marginTop="12dp"
             android:layout_marginEnd="20dp"
-            android:background="@drawable/update_card_bg"
+            android:background="@drawable/controls_restore"
             android:foreground="?attr/selectableItemBackground"
             android:clickable="true"
             android:focusable="true"

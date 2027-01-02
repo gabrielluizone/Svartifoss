@@ -17,6 +17,7 @@
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:layout_gravity="center"
+        android:background="@drawable/controls_tile_disc"
         android:contentDescription="@null"
         android:importantForAccessibility="no"
         android:padding="10dp"

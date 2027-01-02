@@ -166,6 +166,8 @@
         <item name="android:textStyle">bold</item>
     </style>
 
+    <style name="SvtfsCaption.Side" />
+
     <style name="SvtfsGroupHeading" parent="SvtfsRowText">
         <item name="android:textColor">@color/svtfs_accent</item>
         <item name="android:textSize">14sp</item>

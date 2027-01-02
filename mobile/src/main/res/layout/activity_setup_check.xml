@@ -86,9 +86,9 @@
             android:text="@string/music_apps_copy"
             android:textColor="?android:attr/textColorPrimary"
             android:visibility="gone"
-            app:backgroundTint="@android:color/transparent"
+            app:backgroundTint="@color/svtfs_clear_button"
             app:strokeColor="@color/svtfs_outline"
-            app:strokeWidth="1dp" />
+            app:strokeWidth="@dimen/card_stroke" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/button_done"

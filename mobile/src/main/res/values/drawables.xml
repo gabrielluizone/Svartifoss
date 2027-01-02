@@ -8,6 +8,9 @@
     <drawable name="link_pill">@android:color/transparent</drawable>
     <drawable name="rail_mark">@android:color/transparent</drawable>
     <drawable name="row_block_gap">@android:color/transparent</drawable>
+    <drawable name="controls_group">@android:color/transparent</drawable>
+    <drawable name="controls_restore">@drawable/update_card_bg</drawable>
+    <drawable name="controls_tile_disc">@android:color/transparent</drawable>
     <drawable name="seek_thumb">@android:color/transparent</drawable>
     <drawable name="seek_track">@android:color/transparent</drawable>
     <drawable name="search_bar">@android:color/transparent</drawable>

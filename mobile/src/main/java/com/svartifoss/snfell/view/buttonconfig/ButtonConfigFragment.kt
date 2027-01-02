@@ -21,6 +21,7 @@ import androidx.fragment.app.viewModels
 import androidx.lifecycle.Observer
 import androidx.preference.PreferenceManager
 import androidx.appcompat.app.AlertDialog
+import com.svartifoss.snfell.view.RowBlocks
 import com.svartifoss.snfell.view.applySvtfsDialogStyling
 import com.svartifoss.snfell.R
 import com.svartifoss.snfell.actions.PhoneAction
@@ -516,6 +517,7 @@ class ButtonConfigFragment : Fragment(), FourWayTouchLayout.UserActionListener {
             physicalButtonRows[buttonCode] = PhysicalButtonRow(
                     buttonBinding, buttonTitle, buttonInfo.supportsLongPress)
         }
+        RowBlocks.group(binding.watchButtonContainer)
         currentButtonConfig?.let(::updatePhysicalButtonRows)
     }
 

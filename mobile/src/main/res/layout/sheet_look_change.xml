@@ -179,7 +179,7 @@
             android:minHeight="48dp"
             android:textAllCaps="false"
             android:textSize="14sp"
-            app:cornerRadius="14dp"
+            app:cornerRadius="@dimen/keep_button_corner"
             tools:text="@string/face_update_keep" />
     </LinearLayout>
 </LinearLayout>

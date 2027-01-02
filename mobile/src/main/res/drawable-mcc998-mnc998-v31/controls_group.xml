@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The swipes, or the small buttons, as one block of Controls. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/svtfs_row_block" />
+    <corners android:radius="@dimen/row_block_corner" />
+</shape>

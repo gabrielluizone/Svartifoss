@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- The button under Controls that puts back what it came with. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@color/svtfs_tonal" />
+    <corners android:radius="28dp" />
+</shape>
