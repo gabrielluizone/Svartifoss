@@ -52,6 +52,16 @@ class TextGroundTest {
     }
 
     @Test
+    fun `two lines over the steps of a stair see every step`() {
+        val stairs = GroundPicture(48, 48, IntArray(48 * 48) {
+            if (it / 48 % 4 < 2) Legibility.WHITE else 0xFF1B3FD0.toInt() })
+        for (top in listOf(.50f, .52f, .54f, .56f, .58f)) for (height in listOf(.16f, .1875f, .25f, .375f)) {
+            val band = stairs.band(TextArea(.2f, .8f, top, top + height))
+            assertTrue("$top $height", CoverInk.letters(Legibility.WHITE, band).shadowed)
+        }
+    }
+
+    @Test
     fun `every zone and every line is measured on the glass`() {
         val areas = (0 until ScreenQuadrant.COUNT).map(TextAreas::zone) +
                 listOf(TextAreas.line(-.1f, .1f), TextAreas.line(.3f, .7f), TextAreas.line(.95f, 1.2f)) +
