@@ -104,15 +104,33 @@ class RowSurfaceTest {
         val accent = 0xFFE7D8B8.toInt()
         val resting = RowSurface.resting(accent, pale)
         val on = RowSurface.active(accent, resting, pale)
-        assertTrue(Legibility.ratio(on, resting or 0xFF000000.toInt()) >= 2.5)
+        assertTrue(Legibility.ratio(on, resting or 0xFF000000.toInt()) >= Legibility.TEXT)
         assertEquals("dark ones leave it as it is", accent,
                 RowSurface.active(accent, RowSurface.resting(accent), WindowColors.BLACK_GROUND))
         assertEquals("and so do dark ones on a light ground", accent,
                 RowSurface.active(accent, 0xFF262626.toInt(), pale))
     }
 
+    /** Expressive's buttons are light on any ground, and the one that is on was light as well. */
+    @Test
+    fun `a button that is on is dark among light ones`() {
+        ACCENTS.forEach { accent ->
+            val light = RowSurface.light(accent)
+            GROUNDS.forEach { below ->
+                val name = "%08x on %08x".format(accent, below)
+                val on = RowSurface.active(accent, light, ground(below))
+                assertEquals("$name has dark text", Legibility.WHITE, Legibility.ink(on))
+                assertTrue("$name cannot be read", Legibility.meets(Legibility.WHITE, on, Legibility.TEXT))
+                assertTrue("$name looks like the others", Legibility.ratio(on, light) >= Legibility.TEXT)
+                assertTrue("$name is lost on its ground", abs(tone(on) - tone(below)) >= 13.0)
+            }
+        }
+    }
+
     private companion object {
         const val OPAQUE = 0xFF000000.toInt()
+
+        fun tone(argb: Int): Double = ColorMath.lstarFromArgb(argb)
 
         val ACCENTS = listOf(
                 0xFFF2A65A.toInt(), 0xFF7FB08B.toInt(), 0xFFC4566B.toInt(), 0xFF6D5BA8.toInt(),

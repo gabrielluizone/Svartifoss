@@ -50,6 +50,13 @@ object RowSurface {
     /** And more of it through the quick panel's glass. */
     private const val GLASS_ALPHA = 0xB3
 
+    /** What is chosen among light surfaces: the tone Material gives its dark container, how far it
+     *  stays off a ground that is nearly as dark, and the lightest it may get for that. */
+    private const val CHOSEN_TONE = 30.0
+    private const val CHOSEN_STEP = 14.0
+    private const val LIGHTEST_CHOSEN = 46.0
+    private const val MOST_CHROMA_CHOSEN = 48.0
+
     /**
      * The pill for the theme's [accent] on [ground]. [lift] moves it further from the ground, for a
      * style whose rows stand higher or have two tones.
@@ -90,11 +97,26 @@ object RowSurface {
             else (WindowColors.onGround(color, ground, Legibility.GLYPH) and 0x00FFFFFF) or
                     (color and OPAQUE)
 
-    /** A button that is on, beside others filled with [resting]: the theme's [accent], which among
-     *  light ones is made as deep as it is in a list's row in use. */
-    fun active(accent: Int, resting: Int, ground: BackdropBand): Int {
-        val beside = WindowColors.groundUnder(QueueRowFill.Solid(resting), ground)
-        return if (isLight(ground) && isLight(beside)) mark(accent, beside) else accent
+    /** A button that is on, beside others filled with [resting]: dark among light ones, and the
+     *  theme's [accent] among dark ones. Either way it is the odd one out. */
+    fun active(accent: Int, resting: Int, ground: BackdropBand): Int =
+            if (isLight(WindowColors.groundUnder(QueueRowFill.Solid(resting), ground))) {
+                chosen(accent, ground)
+            } else {
+                accent
+            }
+
+    /**
+     * The surface of what is chosen: a dark container in the theme's colour, for white text and
+     * glyphs. It keeps its distance from [ground], which can be nearly as dark as it is.
+     */
+    fun chosen(accent: Int, ground: BackdropBand): Int {
+        val color = Hct.fromInt(accent or OPAQUE)
+        val chroma = if (color.chroma < LEAST_CHROMA) 0.0 else min(color.chroma, MOST_CHROMA_CHOSEN)
+        val groundTone = ColorMath.lstarFromY(ground.mean.coerceIn(0f, 1f) * 100.0)
+        val over = max(CHOSEN_TONE, groundTone + CHOSEN_STEP)
+        val tone = if (over <= LIGHTEST_CHOSEN) over else min(CHOSEN_TONE, groundTone - CHOSEN_STEP)
+        return HctSolver.solveToInt(color.hue, chroma, tone)
     }
 
     /** The theme's colour as an opaque surface of its own, light or dark whatever the ground. */
